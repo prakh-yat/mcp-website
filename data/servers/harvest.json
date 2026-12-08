@@ -1,0 +1,1677 @@
+{
+  "slug": "harvest",
+  "name": "Harvest",
+  "logo": "/connections/harvest.svg",
+  "category": "ops",
+  "categoryLabel": "Operations",
+  "color": "#fa5d00",
+  "seoTitle": "Harvest MCP Server: Connect Harvest to Claude & ChatGPT",
+  "description": "Hosted Harvest MCP server for Claude, ChatGPT and Cursor. Time tracking and invoicing for agencies: log hours and run timers. Starts read-only. Free plan.",
+  "h1": "Harvest MCP server",
+  "tagline": "Time tracking and invoicing for agencies: log hours and run timers, see budgets and unbilled work, send invoices and estimates, and manage expenses, people and time off.",
+  "heroSub": "Log two hours to a client's project by name, see how much of last month has not been billed, turn tracked time into a draft invoice, or check which projects are close to their budget.",
+  "answer": "Yes, Harvest works with MCP. Connect Harvest to Awwtomation with a browser sign-in (OAuth), then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 217 Harvest tools, read-only until you allow writes.",
+  "intro": [
+    "Every endpoint in Harvest's API is a tool, from timesheets and invoices to approvals and time off. Three more do the jobs that take several calls: logging time from a project and task name, adding up hours by client or person, and finding a record by name, which Harvest's own lists cannot do.",
+    "Teams use it to keep projects, people and schedules moving without switching tabs: the assistant reads Harvest, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "Open Harvest in Awwtomation, click Connect Harvest, sign in and approve. If your login has several Harvest accounts, choose the one this connection is for. There is no developer app or callback URL to set up, and no Account ID to look up. If you would rather use a personal access token, it goes under More options.",
+  "boundaryStep": "Reading changes nothing, and what the AI can see follows your role in Harvest: Administrators see everything, Managers what they manage, Members their own time and expenses. Logging time, invoicing and every other change waits until an owner or admin allows write actions in Awwtomation, and new connections start read-only. Each connection is locked to the one Harvest account you chose.",
+  "stats": {
+    "tools": 217,
+    "read": 97,
+    "write": 120,
+    "groups": 18,
+    "triggers": 10
+  },
+  "groups": [
+    "Time off",
+    "Invoices",
+    "Reports",
+    "Projects",
+    "Estimates",
+    "Users",
+    "Expenses",
+    "Roles",
+    "Clients",
+    "Integrations",
+    "Notifications",
+    "Timesheets"
+  ],
+  "tools": [
+    {
+      "name": "harvest_create_invoice",
+      "group": "Invoices",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a free-form invoice from line items you write yourself."
+    },
+    {
+      "name": "harvest_create_invoice_from_tracked_time",
+      "group": "Invoices",
+      "access": "write",
+      "curated": true,
+      "summary": "Create an invoice that pulls in a client's unbilled tracked time and expenses."
+    },
+    {
+      "name": "harvest_create_invoice_payment",
+      "group": "Invoices",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a new invoice payment object."
+    },
+    {
+      "name": "harvest_get_invoice",
+      "group": "Invoices",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves the invoice with the given ID."
+    },
+    {
+      "name": "harvest_list_invoices",
+      "group": "Invoices",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns a list of your invoices."
+    },
+    {
+      "name": "harvest_send_invoice_message",
+      "group": "Invoices",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a new invoice message object and sends it."
+    },
+    {
+      "name": "harvest_get_project_budget_report",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Budget against spend for every project: budget, budget_spent, budget_remaining."
+    },
+    {
+      "name": "harvest_get_time_report_by_project",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Hours and billable amounts per project for a date range."
+    },
+    {
+      "name": "harvest_get_time_report_by_team",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Hours and billable amounts per person for a date range: use it for utilisation."
+    },
+    {
+      "name": "harvest_get_uninvoiced_report",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "What is tracked but not invoiced yet, per project: uninvoiced hours, expenses and amount for a date range."
+    },
+    {
+      "name": "harvest_create_project",
+      "group": "Projects",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a new project object."
+    },
+    {
+      "name": "harvest_get_project",
+      "group": "Projects",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves the project with the given ID."
+    },
+    {
+      "name": "harvest_list_project_task_assignments",
+      "group": "Projects",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns a list of your task assignments for the project identified by PROJECT_ID."
+    },
+    {
+      "name": "harvest_list_project_user_assignments",
+      "group": "Projects",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns a list of user assignments for the project identified by PROJECT_ID."
+    },
+    {
+      "name": "harvest_list_projects",
+      "group": "Projects",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns a list of your projects."
+    },
+    {
+      "name": "harvest_update_project",
+      "group": "Projects",
+      "access": "write",
+      "curated": true,
+      "summary": "Updates the specific project by setting the values of the parameters passed."
+    },
+    {
+      "name": "harvest_create_estimate",
+      "group": "Estimates",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a new estimate object."
+    },
+    {
+      "name": "harvest_get_current_user",
+      "group": "Users",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves the currently authenticated user."
+    },
+    {
+      "name": "harvest_list_estimates",
+      "group": "Estimates",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns a list of your estimates."
+    },
+    {
+      "name": "harvest_list_my_project_assignments",
+      "group": "Users",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns a list of your active project assignments for the currently authenticated user."
+    },
+    {
+      "name": "harvest_list_users",
+      "group": "Users",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns a list of your users."
+    },
+    {
+      "name": "harvest_create_expense",
+      "group": "Expenses",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a new expense object."
+    },
+    {
+      "name": "harvest_list_expense_categories",
+      "group": "Expenses",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns a list of your expense categories."
+    },
+    {
+      "name": "harvest_list_expenses",
+      "group": "Expenses",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns a list of your expenses."
+    },
+    {
+      "name": "harvest_create_client",
+      "group": "Clients",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a new client object."
+    },
+    {
+      "name": "harvest_get_client",
+      "group": "Clients",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves the client with the given ID."
+    },
+    {
+      "name": "harvest_list_clients",
+      "group": "Clients",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns a list of your clients."
+    },
+    {
+      "name": "harvest_create_time_entry",
+      "group": "Timesheets",
+      "access": "write",
+      "curated": true,
+      "summary": "Log time or start a timer for a project and task."
+    },
+    {
+      "name": "harvest_delete_time_entry",
+      "group": "Timesheets",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete a time entry."
+    },
+    {
+      "name": "harvest_get_time_entry",
+      "group": "Timesheets",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves the time entry with the given ID."
+    },
+    {
+      "name": "harvest_list_time_entries",
+      "group": "Timesheets",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns a list of time entries."
+    },
+    {
+      "name": "harvest_restart_time_entry",
+      "group": "Timesheets",
+      "access": "write",
+      "curated": true,
+      "summary": "Restarting a time entry is only possible if it isn’t currently running."
+    },
+    {
+      "name": "harvest_stop_time_entry",
+      "group": "Timesheets",
+      "access": "write",
+      "curated": true,
+      "summary": "Stopping a time entry is only possible if it’s currently running."
+    },
+    {
+      "name": "harvest_update_time_entry",
+      "group": "Timesheets",
+      "access": "write",
+      "curated": true,
+      "summary": "Updates the specific time entry by setting the values of the parameters passed."
+    },
+    {
+      "name": "harvest_get_company",
+      "group": "Company",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves the company for the currently authenticated user."
+    },
+    {
+      "name": "harvest_list_tasks",
+      "group": "Tasks",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns a list of your tasks."
+    },
+    {
+      "name": "harvest_find_records",
+      "group": "Composites",
+      "access": "read",
+      "curated": true,
+      "summary": "Find a Harvest client, project, task, person or contact by part of its name (or a project's code, or a person's email), because Harvest's lists have no search."
+    },
+    {
+      "name": "harvest_get_time_summary",
+      "group": "Composites",
+      "access": "read",
+      "curated": true,
+      "summary": "Add up tracked time for a date range: total, billable and unbilled hours and billable amount, grouped by project, client, task, person or day, plus any timers running now."
+    },
+    {
+      "name": "harvest_log_time",
+      "group": "Composites",
+      "access": "write",
+      "curated": true,
+      "summary": "Log time to Harvest, or start a timer, from a project and task name: \"2 hours on Acme website, Design, today\"."
+    },
+    {
+      "name": "harvest_approve_time_off_request",
+      "group": "Time off",
+      "access": "write",
+      "curated": false,
+      "summary": "Approves a pending or changes_requested request."
+    },
+    {
+      "name": "harvest_bulk_approve_time_off_requests",
+      "group": "Time off",
+      "access": "write",
+      "curated": false,
+      "summary": "Approves every pending request in the given set."
+    },
+    {
+      "name": "harvest_bulk_decline_time_off_requests",
+      "group": "Time off",
+      "access": "write",
+      "curated": false,
+      "summary": "Declines every pending request in the given set."
+    },
+    {
+      "name": "harvest_bulk_update_pto_allocations",
+      "group": "Time off",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates or resets per-user yearly allocation overrides for many users in one request."
+    },
+    {
+      "name": "harvest_cancel_time_off_request",
+      "group": "Time off",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancels a time off request."
+    },
+    {
+      "name": "harvest_create_holiday_calendar",
+      "group": "Time off",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new holiday calendar."
+    },
+    {
+      "name": "harvest_create_holiday_calendar_entry",
+      "group": "Time off",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates one or more holiday entries in a calendar."
+    },
+    {
+      "name": "harvest_create_time_off_policy",
+      "group": "Time off",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new time off policy."
+    },
+    {
+      "name": "harvest_create_time_off_request",
+      "group": "Time off",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new time off request."
+    },
+    {
+      "name": "harvest_create_work_schedule",
+      "group": "Time off",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new work schedule."
+    },
+    {
+      "name": "harvest_deactivate_work_schedule",
+      "group": "Time off",
+      "access": "write",
+      "curated": false,
+      "summary": "Deactivates a non-default work schedule."
+    },
+    {
+      "name": "harvest_decline_time_off_request",
+      "group": "Time off",
+      "access": "write",
+      "curated": false,
+      "summary": "Declines a time off request."
+    },
+    {
+      "name": "harvest_delete_holiday_calendar",
+      "group": "Time off",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a holiday calendar."
+    },
+    {
+      "name": "harvest_delete_holiday_calendar_entry",
+      "group": "Time off",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a holiday calendar entry."
+    },
+    {
+      "name": "harvest_delete_time_off_policy",
+      "group": "Time off",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes or deactivates an existing time off policy."
+    },
+    {
+      "name": "harvest_get_holiday_calendar",
+      "group": "Time off",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves the details of an existing holiday calendar."
+    },
+    {
+      "name": "harvest_get_time_off_balances",
+      "group": "Time off",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns time off balances broken down per policy for a specific user and year."
+    },
+    {
+      "name": "harvest_get_time_off_policy",
+      "group": "Time off",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves the details of an existing time off policy."
+    },
+    {
+      "name": "harvest_get_time_off_request",
+      "group": "Time off",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves the details of an existing time off request."
+    },
+    {
+      "name": "harvest_get_work_schedule",
+      "group": "Time off",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves the details of an existing work schedule."
+    },
+    {
+      "name": "harvest_list_holiday_calendar_entries",
+      "group": "Time off",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of holiday entries for the calendar identified by HOLIDAY_CALENDAR_ID."
+    },
+    {
+      "name": "harvest_list_holiday_calendars",
+      "group": "Time off",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of holiday calendars."
+    },
+    {
+      "name": "harvest_list_pto_allocations",
+      "group": "Time off",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of customized and yearly time off allocations across users."
+    },
+    {
+      "name": "harvest_list_pto_user_assignments",
+      "group": "Time off",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of users alongside their assigned holiday calendars, assigned work schedules, and effective working hours."
+    },
+    {
+      "name": "harvest_list_time_off_policies",
+      "group": "Time off",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of time off policies."
+    },
+    {
+      "name": "harvest_list_time_off_requests",
+      "group": "Time off",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of time off requests."
+    },
+    {
+      "name": "harvest_list_work_schedules",
+      "group": "Time off",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of work schedules."
+    },
+    {
+      "name": "harvest_request_time_off_changes",
+      "group": "Time off",
+      "access": "write",
+      "curated": false,
+      "summary": "Requests changes on a time off request."
+    },
+    {
+      "name": "harvest_update_holiday_calendar",
+      "group": "Time off",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an existing holiday calendar."
+    },
+    {
+      "name": "harvest_update_holiday_calendar_entry",
+      "group": "Time off",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an existing holiday calendar entry."
+    },
+    {
+      "name": "harvest_update_pto_allocation",
+      "group": "Time off",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates or resets per-user yearly allocation overrides."
+    },
+    {
+      "name": "harvest_update_pto_user_assignment",
+      "group": "Time off",
+      "access": "write",
+      "curated": false,
+      "summary": "Assigns or unassigns a holiday calendar and work schedule for a specific user."
+    },
+    {
+      "name": "harvest_update_time_off_policy",
+      "group": "Time off",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an existing time off policy."
+    },
+    {
+      "name": "harvest_update_time_off_request",
+      "group": "Time off",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an unreviewed time off request."
+    },
+    {
+      "name": "harvest_update_work_schedule",
+      "group": "Time off",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an existing work schedule."
+    },
+    {
+      "name": "harvest_close_invoice",
+      "group": "Invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Mark an open invoice as closed (written off)."
+    },
+    {
+      "name": "harvest_create_invoice_item_category",
+      "group": "Invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new invoice item category object."
+    },
+    {
+      "name": "harvest_delete_invoice",
+      "group": "Invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an invoice."
+    },
+    {
+      "name": "harvest_delete_invoice_item_category",
+      "group": "Invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an invoice item category."
+    },
+    {
+      "name": "harvest_delete_invoice_message",
+      "group": "Invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an invoice message."
+    },
+    {
+      "name": "harvest_delete_invoice_payment",
+      "group": "Invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an invoice payment."
+    },
+    {
+      "name": "harvest_get_e_invoice_status",
+      "group": "Invoices",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves the Peppol readiness and the latest submission status for an invoice."
+    },
+    {
+      "name": "harvest_get_invoice_item_category",
+      "group": "Invoices",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves the invoice item category with the given ID."
+    },
+    {
+      "name": "harvest_get_invoice_message_template",
+      "group": "Invoices",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns the subject and body text as configured in Harvest of an invoice message for a specific invoice."
+    },
+    {
+      "name": "harvest_list_invoice_item_categories",
+      "group": "Invoices",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of your invoice item categories."
+    },
+    {
+      "name": "harvest_list_invoice_messages",
+      "group": "Invoices",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of messages associated with a given invoice."
+    },
+    {
+      "name": "harvest_list_invoice_payments",
+      "group": "Invoices",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of payments associate with a given invoice."
+    },
+    {
+      "name": "harvest_mark_invoice_draft",
+      "group": "Invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Move an open invoice back to draft."
+    },
+    {
+      "name": "harvest_mark_invoice_sent",
+      "group": "Invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Mark a draft invoice as sent, with no email."
+    },
+    {
+      "name": "harvest_reopen_invoice",
+      "group": "Invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Re-open a closed (written-off) invoice."
+    },
+    {
+      "name": "harvest_send_e_invoice",
+      "group": "Invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Sends an invoice over the Peppol network."
+    },
+    {
+      "name": "harvest_update_invoice",
+      "group": "Invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the specific invoice by setting the values of the parameters passed."
+    },
+    {
+      "name": "harvest_update_invoice_item_category",
+      "group": "Invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the specific invoice item category by setting the values of the parameters passed."
+    },
+    {
+      "name": "harvest_create_report_export",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Creates a report export."
+    },
+    {
+      "name": "harvest_create_saved_report",
+      "group": "Reports",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a saved report."
+    },
+    {
+      "name": "harvest_delete_saved_report",
+      "group": "Reports",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a saved report."
+    },
+    {
+      "name": "harvest_download_report_export",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Serves the completed export file with attachment headers, and returns a 200 OK response code."
+    },
+    {
+      "name": "harvest_generate_report",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Runs a report definition supplied in the request."
+    },
+    {
+      "name": "harvest_get_expense_detailed_report",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Expenses row by row for a date range, with totals per currency."
+    },
+    {
+      "name": "harvest_get_expense_report_by_category",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Expense totals per expense category for a date range."
+    },
+    {
+      "name": "harvest_get_expense_report_by_client",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Expense totals per client for a date range."
+    },
+    {
+      "name": "harvest_get_expense_report_by_project",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Expense totals per project for a date range."
+    },
+    {
+      "name": "harvest_get_expense_report_by_team",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Expense totals per person for a date range."
+    },
+    {
+      "name": "harvest_get_profitability_report",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Revenue, costs and margin for a date range, grouped by project, client, team or task."
+    },
+    {
+      "name": "harvest_get_report_export",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves the status of an export."
+    },
+    {
+      "name": "harvest_get_saved_report",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a saved report."
+    },
+    {
+      "name": "harvest_get_time_detailed_report",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Time entries row by row for a date range, with totals: who, client, project, task, hours and amounts."
+    },
+    {
+      "name": "harvest_get_time_report_by_client",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Hours and billable amounts per client for a date range."
+    },
+    {
+      "name": "harvest_get_time_report_by_task",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Hours and billable amounts per task for a date range."
+    },
+    {
+      "name": "harvest_list_saved_reports",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of saved reports, ordered by updated_at descending, then id descending."
+    },
+    {
+      "name": "harvest_run_saved_report",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Runs the stored definition of a saved report."
+    },
+    {
+      "name": "harvest_update_saved_report",
+      "group": "Reports",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a saved report."
+    },
+    {
+      "name": "harvest_create_task_assignment",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new task assignment object."
+    },
+    {
+      "name": "harvest_create_user_assignment",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new user assignment object."
+    },
+    {
+      "name": "harvest_delete_project",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a project and any time entries or expenses tracked to it."
+    },
+    {
+      "name": "harvest_delete_task_assignment",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a task assignment."
+    },
+    {
+      "name": "harvest_delete_user_assignment",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an user assignment."
+    },
+    {
+      "name": "harvest_get_task_assignment",
+      "group": "Projects",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves the task assignment with the given ID."
+    },
+    {
+      "name": "harvest_get_user_assignment",
+      "group": "Projects",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves the user assignment with the given ID."
+    },
+    {
+      "name": "harvest_list_tags",
+      "group": "Projects",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns the tag vocabulary for the account."
+    },
+    {
+      "name": "harvest_list_task_assignments",
+      "group": "Projects",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of your task assignments."
+    },
+    {
+      "name": "harvest_list_user_assignments",
+      "group": "Projects",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of your projects user assignments, active and archived."
+    },
+    {
+      "name": "harvest_update_task_assignment",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the specific task assignment by setting the values of the parameters passed."
+    },
+    {
+      "name": "harvest_update_user_assignment",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the specific user assignment by setting the values of the parameters passed."
+    },
+    {
+      "name": "harvest_archive_user",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Archive an user (is_active false): they can no longer sign in, and their history stays."
+    },
+    {
+      "name": "harvest_create_estimate_item_category",
+      "group": "Estimates",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new estimate item category object."
+    },
+    {
+      "name": "harvest_create_estimate_message",
+      "group": "Estimates",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new estimate message object."
+    },
+    {
+      "name": "harvest_create_user",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new user object and sends an invitation email to the address specified in the email parameter."
+    },
+    {
+      "name": "harvest_create_user_billable_rate",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new billable rate object."
+    },
+    {
+      "name": "harvest_create_user_cost_rate",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new cost rate object."
+    },
+    {
+      "name": "harvest_delete_estimate",
+      "group": "Estimates",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an estimate."
+    },
+    {
+      "name": "harvest_delete_estimate_item_category",
+      "group": "Estimates",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an estimate item category."
+    },
+    {
+      "name": "harvest_delete_estimate_message",
+      "group": "Estimates",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an estimate message."
+    },
+    {
+      "name": "harvest_delete_user",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an user."
+    },
+    {
+      "name": "harvest_get_estimate",
+      "group": "Estimates",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves the estimate with the given ID."
+    },
+    {
+      "name": "harvest_get_estimate_item_category",
+      "group": "Estimates",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves the estimate item category with the given ID."
+    },
+    {
+      "name": "harvest_get_user",
+      "group": "Users",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves the user with the given ID."
+    },
+    {
+      "name": "harvest_get_user_billable_rate",
+      "group": "Users",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves the billable rate with the given ID."
+    },
+    {
+      "name": "harvest_get_user_cost_rate",
+      "group": "Users",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves the cost rate with the given ID."
+    },
+    {
+      "name": "harvest_list_estimate_item_categories",
+      "group": "Estimates",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of your estimate item categories."
+    },
+    {
+      "name": "harvest_list_estimate_messages",
+      "group": "Estimates",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of messages associated with a given estimate."
+    },
+    {
+      "name": "harvest_list_user_billable_rates",
+      "group": "Users",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of billable rates for the user identified by USER_ID."
+    },
+    {
+      "name": "harvest_list_user_cost_rates",
+      "group": "Users",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of cost rates for the user identified by USER_ID."
+    },
+    {
+      "name": "harvest_list_user_project_assignments",
+      "group": "Users",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of active project assignments for the user identified by USER_ID."
+    },
+    {
+      "name": "harvest_list_user_teammates",
+      "group": "Users",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of assigned teammates for the user identified by USER_ID."
+    },
+    {
+      "name": "harvest_mark_estimate_accepted",
+      "group": "Estimates",
+      "access": "write",
+      "curated": false,
+      "summary": "Mark an open estimate as accepted."
+    },
+    {
+      "name": "harvest_mark_estimate_declined",
+      "group": "Estimates",
+      "access": "write",
+      "curated": false,
+      "summary": "Mark an open estimate as declined."
+    },
+    {
+      "name": "harvest_mark_estimate_sent",
+      "group": "Estimates",
+      "access": "write",
+      "curated": false,
+      "summary": "Mark a draft estimate as sent, with no email."
+    },
+    {
+      "name": "harvest_reopen_estimate",
+      "group": "Estimates",
+      "access": "write",
+      "curated": false,
+      "summary": "Re-open a closed estimate."
+    },
+    {
+      "name": "harvest_update_estimate",
+      "group": "Estimates",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the specific estimate by setting the values of the parameters passed."
+    },
+    {
+      "name": "harvest_update_estimate_item_category",
+      "group": "Estimates",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the specific estimate item category by setting the values of the parameters passed."
+    },
+    {
+      "name": "harvest_update_user",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the specific user by setting the values of the parameters passed."
+    },
+    {
+      "name": "harvest_update_user_teammates",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the the assigned teammates for a specific user."
+    },
+    {
+      "name": "harvest_approve_expense",
+      "group": "Expenses",
+      "access": "write",
+      "curated": false,
+      "summary": "Approves a submitted expense, with the same effect as the Approvals page’s approve action."
+    },
+    {
+      "name": "harvest_attach_expense_receipt",
+      "group": "Expenses",
+      "access": "write",
+      "curated": false,
+      "summary": "Attach or replace the receipt on an existing expense."
+    },
+    {
+      "name": "harvest_create_expense_category",
+      "group": "Expenses",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new expense category object."
+    },
+    {
+      "name": "harvest_create_expense_with_receipt",
+      "group": "Expenses",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an expense and attach a receipt file in one step."
+    },
+    {
+      "name": "harvest_delete_expense",
+      "group": "Expenses",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an expense."
+    },
+    {
+      "name": "harvest_delete_expense_category",
+      "group": "Expenses",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an expense category."
+    },
+    {
+      "name": "harvest_get_expense",
+      "group": "Expenses",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves the expense with the given ID."
+    },
+    {
+      "name": "harvest_get_expense_category",
+      "group": "Expenses",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves the expense category with the given ID."
+    },
+    {
+      "name": "harvest_update_expense",
+      "group": "Expenses",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the specific expense by setting the values of the parameters passed."
+    },
+    {
+      "name": "harvest_update_expense_category",
+      "group": "Expenses",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the specific expense category by setting the values of the parameters passed."
+    },
+    {
+      "name": "harvest_withdraw_expense",
+      "group": "Expenses",
+      "access": "write",
+      "curated": false,
+      "summary": "Withdraws an approved expense, returning it to submitted status, with the same effect as the Approvals page’s withdraw action."
+    },
+    {
+      "name": "harvest_create_custom_role",
+      "group": "Roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a custom role."
+    },
+    {
+      "name": "harvest_create_role",
+      "group": "Roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new role object."
+    },
+    {
+      "name": "harvest_delete_custom_role",
+      "group": "Roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes the custom role with the given ID."
+    },
+    {
+      "name": "harvest_delete_role",
+      "group": "Roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a role."
+    },
+    {
+      "name": "harvest_get_custom_role",
+      "group": "Roles",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves the custom role with the given ID."
+    },
+    {
+      "name": "harvest_get_role",
+      "group": "Roles",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves the role with the given ID."
+    },
+    {
+      "name": "harvest_list_custom_roles",
+      "group": "Roles",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of the account’s custom roles, sorted by descending ID."
+    },
+    {
+      "name": "harvest_list_permissions",
+      "group": "Roles",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns the account’s permission catalog, sorted by ascending ID."
+    },
+    {
+      "name": "harvest_list_roles",
+      "group": "Roles",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of roles in the account."
+    },
+    {
+      "name": "harvest_update_custom_role",
+      "group": "Roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the custom role with the given ID by setting the values of the parameters passed."
+    },
+    {
+      "name": "harvest_update_role",
+      "group": "Roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the specific role by setting the values of the parameters passed."
+    },
+    {
+      "name": "harvest_create_contact",
+      "group": "Clients",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new contact object."
+    },
+    {
+      "name": "harvest_delete_client",
+      "group": "Clients",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a client."
+    },
+    {
+      "name": "harvest_delete_contact",
+      "group": "Clients",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a contact."
+    },
+    {
+      "name": "harvest_get_contact",
+      "group": "Clients",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves the contact with the given ID."
+    },
+    {
+      "name": "harvest_list_contacts",
+      "group": "Clients",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of your contacts."
+    },
+    {
+      "name": "harvest_update_client",
+      "group": "Clients",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the specific client by setting the values of the parameters passed."
+    },
+    {
+      "name": "harvest_update_contact",
+      "group": "Clients",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the specific contact by setting the values of the parameters passed."
+    },
+    {
+      "name": "harvest_bulk_create_gusto_user_mappings",
+      "group": "Integrations",
+      "access": "write",
+      "curated": false,
+      "summary": "Links several teammates to Gusto people in one request."
+    },
+    {
+      "name": "harvest_create_gusto_sync_run",
+      "group": "Integrations",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates and queues a time-sheet sync run for a date range or a Gusto payroll."
+    },
+    {
+      "name": "harvest_create_gusto_user_mapping",
+      "group": "Integrations",
+      "access": "write",
+      "curated": false,
+      "summary": "Links a teammate to a Gusto person."
+    },
+    {
+      "name": "harvest_delete_gusto_user_mapping",
+      "group": "Integrations",
+      "access": "write",
+      "curated": false,
+      "summary": "Unlinks a teammate from their Gusto person."
+    },
+    {
+      "name": "harvest_delete_time_entry_external_reference",
+      "group": "Timesheets",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a time entry’s external reference."
+    },
+    {
+      "name": "harvest_get_gusto_settings",
+      "group": "Integrations",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns the account’s Gusto settings object."
+    },
+    {
+      "name": "harvest_get_gusto_sync_run",
+      "group": "Integrations",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves an existing sync run."
+    },
+    {
+      "name": "harvest_get_notification_preferences",
+      "group": "Notifications",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns the notification preferences for the authenticated user."
+    },
+    {
+      "name": "harvest_get_unread_notification_count",
+      "group": "Notifications",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns the number of unread notifications for the authenticated user, with a breakdown by category."
+    },
+    {
+      "name": "harvest_list_notifications",
+      "group": "Notifications",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of the authenticated user’s notifications, newest first."
+    },
+    {
+      "name": "harvest_mark_all_notifications_read",
+      "group": "Notifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Marks all of the authenticated user’s unread notifications as read and returns the updated unread count."
+    },
+    {
+      "name": "harvest_mark_notification_read",
+      "group": "Notifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Marks a single notification as read and returns the updated unread count."
+    },
+    {
+      "name": "harvest_peek_notifications",
+      "group": "Notifications",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns up to six of the authenticated user’s most recent notifications, along with the unread count."
+    },
+    {
+      "name": "harvest_preview_gusto_sync_run",
+      "group": "Integrations",
+      "access": "read",
+      "curated": false,
+      "summary": "Previews a time-sheet sync for a date range or a Gusto payroll."
+    },
+    {
+      "name": "harvest_put_notification_preferences",
+      "group": "Notifications",
+      "access": "write",
+      "curated": false,
+      "summary": "The PUT form of harvest_update_notification_preferences: the same body, and it merges the same way (omitted keys keep their value)."
+    },
+    {
+      "name": "harvest_update_gusto_settings",
+      "group": "Integrations",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the FLSA workweek anchor and the sync-reminder schedule."
+    },
+    {
+      "name": "harvest_update_notification_preferences",
+      "group": "Notifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the authenticated user’s notification preferences."
+    },
+    {
+      "name": "harvest_disconnect_e_invoicing",
+      "group": "Company",
+      "access": "write",
+      "curated": false,
+      "summary": "Disconnects the company’s Peppol enrollment."
+    },
+    {
+      "name": "harvest_enroll_e_invoicing",
+      "group": "Company",
+      "access": "write",
+      "curated": false,
+      "summary": "Enrolls the company as a Peppol sender."
+    },
+    {
+      "name": "harvest_get_reimbursement_settings",
+      "group": "Company",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves the company’s expense reimbursement preferences."
+    },
+    {
+      "name": "harvest_update_company",
+      "group": "Company",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the company setting the values of the parameters passed."
+    },
+    {
+      "name": "harvest_update_reimbursement_settings",
+      "group": "Company",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the company’s expense reimbursement preferences."
+    },
+    {
+      "name": "harvest_create_import",
+      "group": "Imports",
+      "access": "write",
+      "curated": false,
+      "summary": "Starts a CSV import and returns the import object."
+    },
+    {
+      "name": "harvest_create_task",
+      "group": "Tasks",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new task object."
+    },
+    {
+      "name": "harvest_delete_task",
+      "group": "Tasks",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a task."
+    },
+    {
+      "name": "harvest_download_import_csv_errors",
+      "group": "Imports",
+      "access": "read",
+      "curated": false,
+      "summary": "Downloads the rows that failed to import, as a text/csv file."
+    },
+    {
+      "name": "harvest_get_import",
+      "group": "Imports",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves the details of an existing import run."
+    },
+    {
+      "name": "harvest_get_task",
+      "group": "Tasks",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves the task with the given ID."
+    },
+    {
+      "name": "harvest_list_imports",
+      "group": "Imports",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns the account’s recent import runs, newest first."
+    },
+    {
+      "name": "harvest_revert_import",
+      "group": "Imports",
+      "access": "write",
+      "curated": false,
+      "summary": "Undoes a finished import by deleting the records it created."
+    },
+    {
+      "name": "harvest_update_task",
+      "group": "Tasks",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the specific task by setting the values of the parameters passed."
+    },
+    {
+      "name": "harvest_list_reimbursements",
+      "group": "Reimbursements",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of reimbursement requests, scoped to what the caller can see."
+    },
+    {
+      "name": "harvest_reject_reimbursement",
+      "group": "Reimbursements",
+      "access": "write",
+      "curated": false,
+      "summary": "Rejects a reimbursement request."
+    },
+    {
+      "name": "harvest_restore_reimbursement",
+      "group": "Reimbursements",
+      "access": "write",
+      "curated": false,
+      "summary": "Restores a rejected reimbursement request, clearing its rejection reason."
+    },
+    {
+      "name": "harvest_list_approvals",
+      "group": "Approvals",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns one period’s approvals, grouped by user."
+    },
+    {
+      "name": "harvest_submit_timesheet_for_approval",
+      "group": "Approvals",
+      "access": "write",
+      "curated": false,
+      "summary": "Submits an user’s timesheet for a date range, moving their time entries and expenses in that range into the submitted bucket."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Time entry added or changed",
+      "description": "Someone logs time, starts or stops a timer, or edits a time entry."
+    },
+    {
+      "label": "Invoice added or changed",
+      "description": "An invoice is created, edited, sent, paid or closed."
+    },
+    {
+      "label": "Estimate added or changed",
+      "description": "An estimate is created, edited, sent, accepted or declined."
+    },
+    {
+      "label": "Expense added or changed",
+      "description": "Someone logs or edits an expense."
+    },
+    {
+      "label": "Project added or changed",
+      "description": "A project is created, edited or archived."
+    },
+    {
+      "label": "Client added or changed",
+      "description": "A client is created, edited or archived."
+    },
+    {
+      "label": "Contact added or changed",
+      "description": "A client contact is created or edited."
+    },
+    {
+      "label": "Task added or changed",
+      "description": "A task is created, edited or archived."
+    },
+    {
+      "label": "Team member added or changed",
+      "description": "A person is invited, edited or archived."
+    },
+    {
+      "label": "Time off request added or changed",
+      "description": "Someone requests time off, or a request is approved, declined or cancelled."
+    }
+  ],
+  "fields": [
+    {
+      "label": "How you connect",
+      "required": false
+    },
+    {
+      "label": "Personal access token (instead of signing in)",
+      "required": false
+    }
+  ],
+  "docsUrl": "https://help.getharvest.com/api-v2/authentication-api/authentication/authentication/",
+  "prompts": [
+    {
+      "prompt": "Log 2 hours to the Acme website project under Design for today, with the note \"homepage review\"",
+      "tools": [
+        "log_time"
+      ],
+      "answer": "Done. 2 hours are logged today to the Acme website project under Design, with the note homepage review."
+    },
+    {
+      "prompt": "How many hours did the team log this month, per client, and how much of it is still unbilled?",
+      "tools": [
+        "get_time_summary",
+        "get_uninvoiced_report"
+      ],
+      "answer": "The team logged 612 hours this month across 9 clients. 438 are billable and $17,900 remains uninvoiced. Biggest unbilled client is Northwind at $6,400, followed by Acme at $4,200."
+    },
+    {
+      "prompt": "Which active projects are close to their budget?",
+      "tools": [
+        "get_project_budget_report"
+      ],
+      "answer": "3 active projects are close to budget. Acme Website has used 92% of 160 hours, Brightline App is at 88% and Orchard Rebrand at 81%. The rest are below 70%."
+    },
+    {
+      "prompt": "Create a draft invoice for Acme from last month's unbilled time and expenses, grouped by task",
+      "tools": [
+        "find_records",
+        "get_uninvoiced_report",
+        "create_invoice_from_tracked_time"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Harvest?",
+      "a": "Yes. Awwtomation hosts a Harvest MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Harvest to Claude?",
+      "a": "Connect Harvest in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Harvest with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Harvest. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Harvest?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Do I need a Harvest API token or Account ID?",
+      "a": "No. Click Connect Harvest, sign in and approve. Awwtomation is already registered with Harvest ID, so there is no developer app or callback URL, and the picker lists your accounts so you never look up an Account ID. If you prefer a token, a personal access token from id.getharvest.com/developers works instead under More options, and Awwtomation still finds your accounts by itself."
+    },
+    {
+      "q": "My login has several Harvest accounts. What happens?",
+      "a": "You choose one when you connect, and that connection only ever reaches that account. A request that names another account or token is refused. To work with a second account, connect it as a second connection."
+    },
+    {
+      "q": "What can the AI see?",
+      "a": "What your Harvest role allows. Administrators reach the whole account, Managers the projects and people they manage, and Members their own time and expenses. A sign-in or a token acts as you, so Awwtomation cannot widen that, and connecting with an Administrator's login gives the fullest picture."
+    }
+  ]
+}

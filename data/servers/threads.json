@@ -1,0 +1,410 @@
+{
+  "slug": "threads",
+  "name": "Threads",
+  "logo": "/connections/threads.svg",
+  "category": "content",
+  "categoryLabel": "Content & AI media",
+  "color": "#7b34ce",
+  "seoTitle": "Threads MCP Server: Connect Threads to Claude & ChatGPT",
+  "description": "Hosted Threads MCP server for Claude, ChatGPT and Cursor. Posts, replies, polls, mentions, keyword search. Read-only to start, free plan.",
+  "h1": "Threads MCP server",
+  "tagline": "Posts, replies, polls, mentions, keyword search, reply moderation and post and account insights for one Threads account.",
+  "heroSub": "Post a thread from a draft, answer mentions, hide or approve replies, search what people are saying about a topic, and see which posts earned the most views this month.",
+  "answer": "Yes, Threads works with MCP. Connect Threads to Awwtomation with a browser sign-in (OAuth), then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 39 Threads tools, read-only until you allow writes.",
+  "intro": [
+    "Every publishing, reply, search, profile and insights endpoint of the Threads API on one connection, plus one-call tools for posting and for ranking your posts.",
+    "Teams use it to research, create and publish content without switching tabs: the assistant reads Threads, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "In your own Meta app with the Threads use case, add your account as a Threads Tester and accept the invitation in Threads. Then open Use cases, Access the Threads API, Settings, generate an access token and add it in Awwtomation. No App Review is needed for your own account.",
+  "boundaryStep": "publish_post, publish_thread, delete_post and set_reply_hidden take effect the moment the AI calls them. New connections are read-only until an owner allows writes, and only clients you tick for Threads on the Awwtomation consent screen reach it.",
+  "stats": {
+    "tools": 39,
+    "read": 26,
+    "write": 13,
+    "groups": 9,
+    "triggers": 3
+  },
+  "groups": [
+    "Publishing",
+    "Composites",
+    "Replies",
+    "Posts",
+    "Profile",
+    "Insights",
+    "Locations",
+    "Diagnostics",
+    "Embed"
+  ],
+  "tools": [
+    {
+      "name": "threads_create_carousel_container",
+      "group": "Publishing",
+      "access": "write",
+      "curated": true,
+      "summary": "Step 2 of a carousel: combine 2 to 20 slide ids from threads_create_carousel_item_container."
+    },
+    {
+      "name": "threads_create_carousel_item_container",
+      "group": "Publishing",
+      "access": "write",
+      "curated": true,
+      "summary": "Step 1 of a carousel: create one slide from a public image or video link, once per slide (2 to 20 slides, mixed is fine)."
+    },
+    {
+      "name": "threads_create_image_container",
+      "group": "Publishing",
+      "access": "write",
+      "curated": true,
+      "summary": "Create an image post container from a public image link Threads downloads: JPEG or PNG, 8 MB at most, width 320 to 1440 (scaled), aspect ratio up to 10:1."
+    },
+    {
+      "name": "threads_create_text_container",
+      "group": "Publishing",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a text post container: up to 500 characters (emoji count as their UTF-8 bytes), up to 5 links."
+    },
+    {
+      "name": "threads_create_video_container",
+      "group": "Publishing",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a video post container from a public video link Threads downloads: MP4 or MOV, H264 or HEVC with AAC audio, up to 5 minutes and 1 GB, 23 to 60 FPS, 9:16 recommended."
+    },
+    {
+      "name": "threads_delete_post",
+      "group": "Publishing",
+      "access": "write",
+      "curated": true,
+      "summary": "Permanently delete one of the account's own posts or replies."
+    },
+    {
+      "name": "threads_get_container_status",
+      "group": "Publishing",
+      "access": "read",
+      "curated": true,
+      "summary": "Check a container before publishing it."
+    },
+    {
+      "name": "threads_publish_container",
+      "group": "Publishing",
+      "access": "write",
+      "curated": true,
+      "summary": "The step that actually posts: publish a container and get the new post's media id."
+    },
+    {
+      "name": "threads_repost_post",
+      "group": "Publishing",
+      "access": "write",
+      "curated": true,
+      "summary": "Repost a post to the connected account's Reposts tab."
+    },
+    {
+      "name": "threads_find_post_by_link",
+      "group": "Composites",
+      "access": "read",
+      "curated": true,
+      "summary": "Turn a threads.com link into the numeric media id the other tools need, for one of this account's OWN posts or replies."
+    },
+    {
+      "name": "threads_get_account_summary",
+      "group": "Composites",
+      "access": "read",
+      "curated": true,
+      "summary": "How the account is doing, in one call: the profile, totals over a date range (views, likes, replies, reposts, quotes, link clicks), follower count and how much of the daily quotas is used."
+    },
+    {
+      "name": "threads_get_post_overview",
+      "group": "Composites",
+      "access": "read",
+      "curated": true,
+      "summary": "One post in full, in one call: its text, media and link, its lifetime numbers (views, likes, replies, reposts, quotes, shares) and its latest 25 top-level replies."
+    },
+    {
+      "name": "threads_get_top_posts",
+      "group": "Composites",
+      "access": "read",
+      "curated": true,
+      "summary": "Rank this account's recent posts by a metric: which posts did best."
+    },
+    {
+      "name": "threads_list_conversation",
+      "group": "Replies",
+      "access": "read",
+      "curated": true,
+      "summary": "List every reply in a post's conversation, top-level and nested, as one flat list."
+    },
+    {
+      "name": "threads_list_my_replies",
+      "group": "Replies",
+      "access": "read",
+      "curated": true,
+      "summary": "List the replies the connected account itself has written, on any post, newest first."
+    },
+    {
+      "name": "threads_list_pending_replies",
+      "group": "Replies",
+      "access": "read",
+      "curated": true,
+      "summary": "List replies waiting for approval on a post created with enable_reply_approvals: true."
+    },
+    {
+      "name": "threads_list_replies",
+      "group": "Replies",
+      "access": "read",
+      "curated": true,
+      "summary": "List the top-level replies to a post, newest first by default."
+    },
+    {
+      "name": "threads_publish_post",
+      "group": "Composites",
+      "access": "write",
+      "curated": true,
+      "summary": "Publish one Threads post in a single call: the usual way to post."
+    },
+    {
+      "name": "threads_publish_thread",
+      "group": "Composites",
+      "access": "write",
+      "curated": true,
+      "summary": "Publish a chain of 2 to 10 text posts, each one a reply to the one before: what people mean by \"post a thread\"."
+    },
+    {
+      "name": "threads_set_pending_reply_approval",
+      "group": "Replies",
+      "access": "write",
+      "curated": true,
+      "summary": "Approve or ignore a reply held for approval, by its id from threads_list_pending_replies."
+    },
+    {
+      "name": "threads_set_reply_hidden",
+      "group": "Replies",
+      "access": "write",
+      "curated": true,
+      "summary": "Hide or unhide a top-level reply on one of the account's posts; its nested replies follow."
+    },
+    {
+      "name": "threads_get_post",
+      "group": "Posts",
+      "access": "read",
+      "curated": true,
+      "summary": "Read one post by its media id: text, media, permalink, timestamp, poll results, quoted or reposted post."
+    },
+    {
+      "name": "threads_get_profile",
+      "group": "Profile",
+      "access": "read",
+      "curated": true,
+      "summary": "Read the connected Threads account's own profile: id, username, name, profile picture, biography and verified status."
+    },
+    {
+      "name": "threads_get_publishing_limit",
+      "group": "Profile",
+      "access": "read",
+      "curated": true,
+      "summary": "How much of the account's rolling 24-hour quotas is used: posts (250), replies (1,000), deletions (100) and location searches (500)."
+    },
+    {
+      "name": "threads_list_ghost_posts",
+      "group": "Posts",
+      "access": "read",
+      "curated": true,
+      "summary": "List the connected account's ghost posts (text posts that archive themselves after 24 hours), with ghost_post_status ACTIVE or ARCHIVED and the expiry time."
+    },
+    {
+      "name": "threads_list_mentions",
+      "group": "Posts",
+      "access": "read",
+      "curated": true,
+      "summary": "List public posts by other people that @mention the connected account, newest first."
+    },
+    {
+      "name": "threads_list_posts",
+      "group": "Posts",
+      "access": "read",
+      "curated": true,
+      "summary": "List the connected account's own posts, newest first."
+    },
+    {
+      "name": "threads_list_profile_posts",
+      "group": "Profile",
+      "access": "read",
+      "curated": true,
+      "summary": "List the posts of another public Threads profile by exact username, newest first."
+    },
+    {
+      "name": "threads_lookup_profile",
+      "group": "Profile",
+      "access": "read",
+      "curated": true,
+      "summary": "Look up another public Threads profile by exact username: name, picture, biography, verified status, follower count and 7-day likes, quotes, replies, reposts and views."
+    },
+    {
+      "name": "threads_search_posts",
+      "group": "Posts",
+      "access": "read",
+      "curated": true,
+      "summary": "Search public Threads posts by keyword or topic tag."
+    },
+    {
+      "name": "threads_get_account_insights",
+      "group": "Insights",
+      "access": "read",
+      "curated": true,
+      "summary": "Account totals over a date range: views (daily time series), likes, replies, reposts, quotes, clicks (per link) and followers_count."
+    },
+    {
+      "name": "threads_get_follower_demographics",
+      "group": "Insights",
+      "access": "read",
+      "curated": true,
+      "summary": "Who follows the account, split by one breakdown: country, city, age or gender."
+    },
+    {
+      "name": "threads_get_post_insights",
+      "group": "Insights",
+      "access": "read",
+      "curated": true,
+      "summary": "Lifetime numbers for one post: views, likes, replies, reposts, quotes and shares (all six when metric is omitted)."
+    },
+    {
+      "name": "threads_get_location",
+      "group": "Locations",
+      "access": "read",
+      "curated": true,
+      "summary": "Read one tagged place by its id: name, address, city, country, coordinates, postal code."
+    },
+    {
+      "name": "threads_search_locations",
+      "group": "Locations",
+      "access": "read",
+      "curated": true,
+      "summary": "Find places to tag on a post, by name or by coordinates (or both)."
+    },
+    {
+      "name": "threads_get_post_embed",
+      "group": "Embed",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the embed HTML for a public post, for pasting into a website."
+    },
+    {
+      "name": "threads_get_token_info",
+      "group": "Diagnostics",
+      "access": "read",
+      "curated": true,
+      "summary": "Check this connection's own authorization: whether it is valid, when it expires, when data access expires, and exactly which permissions (scopes) it holds."
+    },
+    {
+      "name": "threads_create_container",
+      "group": "Publishing",
+      "access": "write",
+      "curated": false,
+      "summary": "The raw container endpoint."
+    },
+    {
+      "name": "threads_get_recently_searched_keywords",
+      "group": "Profile",
+      "access": "read",
+      "curated": false,
+      "summary": "The keywords this account searched recently through threads_search_posts, each with a timestamp in milliseconds."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "New post published",
+      "description": "A new post appears on the Threads account."
+    },
+    {
+      "label": "Account mentioned",
+      "description": "Someone mentions the account in a public post."
+    },
+    {
+      "label": "Reply posted",
+      "description": "The account replies to a post, its own or someone else's."
+    }
+  ],
+  "fields": [
+    {
+      "label": "Threads access token",
+      "required": false
+    },
+    {
+      "label": "Threads app ID (your own Meta app)",
+      "required": false
+    },
+    {
+      "label": "Threads app secret",
+      "required": false
+    },
+    {
+      "label": "Permissions to ask for",
+      "required": false
+    }
+  ],
+  "docsUrl": "https://developers.facebook.com/documentation/threads/get-started",
+  "prompts": [
+    {
+      "prompt": "Post this draft as a thread, one part per paragraph",
+      "tools": [
+        "publish_thread"
+      ],
+      "answer": "Done. Your draft is posted as a thread of 5 connected posts, one per paragraph, with the first post opening the thread. The thread is live on your profile now."
+    },
+    {
+      "prompt": "Rank my posts from last month by views and tell me what the best ones have in common",
+      "tools": [
+        "get_top_posts",
+        "get_account_summary"
+      ],
+      "answer": "Last month your top posts were the behind the scenes studio photo (18.4k views), the pricing breakdown (12.1k) and the launch poll (9.8k). The best ones start with a bold claim, are under 280 characters and invite replies."
+    },
+    {
+      "prompt": "Find this week's mentions of my account and draft a reply to each",
+      "tools": [
+        "list_mentions",
+        "get_post",
+        "publish_post"
+      ],
+      "answer": "This week you have 9 mentions. Done. A reply to each is drafted and posted, thanking people or answering questions. For example, you answered Leo's question about shipping times and thanked Amara for the shoutout."
+    },
+    {
+      "prompt": "Hide the replies on my latest post that are advertising something",
+      "tools": [
+        "list_posts",
+        "list_replies",
+        "set_reply_hidden"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Threads?",
+      "a": "Yes. Awwtomation hosts a Threads MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Threads to Claude?",
+      "a": "Connect Threads in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Threads with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Threads. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Threads?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Do I need my own Meta app to connect Threads?",
+      "a": "For now, yes. Threads has no personal API key: tokens come from a Meta app with the Threads use case. Creating one is free and takes a few minutes. Add your Threads account as a Threads Tester, accept the invitation under Website permissions in your Threads account settings, then generate a token on the use case's Settings page. Awwtomation's own Threads app, which needs no setup at all, comes once Meta approves it."
+    },
+    {
+      "q": "Does Threads need App Review?",
+      "a": "Not for your own account. A Threads Tester can use every permission straight away. App Review is what lets an app serve people with no role on it, and it also opens up public data: until a permission is approved, keyword search covers only your own posts, location search answers only for Menlo Park, mentions come only from the app's testers, and profile lookup works only for Meta's own accounts."
+    },
+    {
+      "q": "How does the AI post to Threads?",
+      "a": "publish_post does it in one call: text, an image, a video, or a carousel of 2 to 20 items, as a new post, a reply or a quote, with polls and topic tags. Media comes from public links Threads downloads, as there is no file upload. A video that takes long to process comes back with the steps to finish it, so it cannot post twice. publish_thread posts a chain of up to 10 parts. Each post is at most 500 characters, and an account can publish 250 posts in 24 hours."
+    }
+  ]
+}

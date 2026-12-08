@@ -1,0 +1,2073 @@
+{
+  "slug": "ramp",
+  "name": "Ramp",
+  "logo": "/connections/ramp.svg",
+  "category": "pay",
+  "categoryLabel": "Payments & finance",
+  "color": "#929b16",
+  "seoTitle": "Ramp MCP Server: Connect Ramp to Claude & ChatGPT",
+  "description": "Hosted Ramp MCP server for Claude and ChatGPT. Card spend, bills, vendor payments, reimbursements, cards and funds for one Ramp business. Starts read-only.",
+  "h1": "Ramp MCP server",
+  "tagline": "Card spend, bills, vendor payments, reimbursements, cards and funds for one Ramp business.",
+  "heroSub": "See where the money went by department, chase missing receipts, line up the bills due this week and lock a card, all on the Ramp business your app belongs to.",
+  "answer": "Yes, Ramp works with MCP. Connect Ramp to Awwtomation with the API key or token Ramp issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 272 Ramp tools, read-only until you allow writes.",
+  "intro": [
+    "Every transaction, card, fund, bill, payment, vendor, reimbursement, receipt, accounting and webhook operation the connection exposes, plus the Ramp events it can watch.",
+    "Teams use it to reconcile money in and money out without switching tabs: the assistant reads Ramp, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "In Ramp, go to Company, then Developer, and click Create New App. Add the Client Credentials grant, tick the scopes the AI should reach, and paste the app's Client ID and Client Secret. Awwtomation works out whether it is a production or a sandbox app and which scopes it holds.",
+  "boundaryStep": "Payments, bills and new cards take effect the moment the AI calls them, and a production app uses real company money. Tick only read scopes on the Ramp app for reporting, keep teammates on read-only in Awwtomation, or connect a sandbox app from demo.ramp.com first.",
+  "stats": {
+    "tools": 272,
+    "read": 116,
+    "write": 156,
+    "groups": 40,
+    "triggers": 28
+  },
+  "groups": [
+    "Accounting",
+    "Custom records",
+    "Vendor",
+    "Bill",
+    "Fund",
+    "User",
+    "AI spend",
+    "Payment",
+    "Purchase order",
+    "Unified request",
+    "Physical card",
+    "Webhooks"
+  ],
+  "tools": [
+    {
+      "name": "ramp_create_vendor",
+      "group": "Vendor",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a new vendor."
+    },
+    {
+      "name": "ramp_get_vendor",
+      "group": "Vendor",
+      "access": "read",
+      "curated": true,
+      "summary": "Fetch a vendor."
+    },
+    {
+      "name": "ramp_list_vendors",
+      "group": "Vendor",
+      "access": "read",
+      "curated": true,
+      "summary": "List vendors."
+    },
+    {
+      "name": "ramp_bills_overview",
+      "group": "Bill",
+      "access": "read",
+      "curated": true,
+      "summary": "Unpaid bills at a glance: what is overdue, what is due in the next 7 and 30 days, and totals by status and currency in normal money."
+    },
+    {
+      "name": "ramp_create_bill",
+      "group": "Bill",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a bill."
+    },
+    {
+      "name": "ramp_get_bill",
+      "group": "Bill",
+      "access": "read",
+      "curated": true,
+      "summary": "Fetch a bill."
+    },
+    {
+      "name": "ramp_list_bills",
+      "group": "Bill",
+      "access": "read",
+      "curated": true,
+      "summary": "List bills."
+    },
+    {
+      "name": "ramp_create_fund",
+      "group": "Fund",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a fund (beta at Ramp)."
+    },
+    {
+      "name": "ramp_get_fund",
+      "group": "Fund",
+      "access": "read",
+      "curated": true,
+      "summary": "Fetch a fund (beta at Ramp)."
+    },
+    {
+      "name": "ramp_list_funds",
+      "group": "Fund",
+      "access": "read",
+      "curated": true,
+      "summary": "List funds (beta at Ramp)."
+    },
+    {
+      "name": "ramp_get_user",
+      "group": "User",
+      "access": "read",
+      "curated": true,
+      "summary": "Fetch an user."
+    },
+    {
+      "name": "ramp_invite_user",
+      "group": "User",
+      "access": "write",
+      "curated": true,
+      "summary": "Invites a person to Ramp, which emails them, and waits for Ramp to finish (it happens in the background)."
+    },
+    {
+      "name": "ramp_list_users",
+      "group": "User",
+      "access": "read",
+      "curated": true,
+      "summary": "List users."
+    },
+    {
+      "name": "ramp_create_payment",
+      "group": "Payment",
+      "access": "write",
+      "curated": true,
+      "summary": "Create and initiate a payment (beta at Ramp)."
+    },
+    {
+      "name": "ramp_get_payment",
+      "group": "Payment",
+      "access": "read",
+      "curated": true,
+      "summary": "Fetch a payment (beta at Ramp)."
+    },
+    {
+      "name": "ramp_list_payments",
+      "group": "Payment",
+      "access": "read",
+      "curated": true,
+      "summary": "List payments (beta at Ramp)."
+    },
+    {
+      "name": "ramp_list_physical_cards",
+      "group": "Physical card",
+      "access": "read",
+      "curated": true,
+      "summary": "List physical cards (beta at Ramp)."
+    },
+    {
+      "name": "ramp_suspend_physical_card",
+      "group": "Physical card",
+      "access": "write",
+      "curated": true,
+      "summary": "Suspend a card (beta at Ramp)."
+    },
+    {
+      "name": "ramp_get_transaction",
+      "group": "Transaction",
+      "access": "read",
+      "curated": true,
+      "summary": "Fetch a transaction."
+    },
+    {
+      "name": "ramp_list_transactions",
+      "group": "Transaction",
+      "access": "read",
+      "curated": true,
+      "summary": "List transactions."
+    },
+    {
+      "name": "ramp_spend_summary",
+      "group": "Transaction",
+      "access": "read",
+      "curated": true,
+      "summary": "Card spend added up for a period."
+    },
+    {
+      "name": "ramp_transactions_to_review",
+      "group": "Transaction",
+      "access": "read",
+      "curated": true,
+      "summary": "Card transactions that still need something: a missing receipt or memo, a policy violation, or approval not finished."
+    },
+    {
+      "name": "ramp_get_reimbursement",
+      "group": "Reimbursement",
+      "access": "read",
+      "curated": true,
+      "summary": "Fetch a reimbursement."
+    },
+    {
+      "name": "ramp_list_departments",
+      "group": "Department",
+      "access": "read",
+      "curated": true,
+      "summary": "List departments."
+    },
+    {
+      "name": "ramp_list_locations",
+      "group": "Location",
+      "access": "read",
+      "curated": true,
+      "summary": "List locations."
+    },
+    {
+      "name": "ramp_list_reimbursements",
+      "group": "Reimbursement",
+      "access": "read",
+      "curated": true,
+      "summary": "List reimbursements."
+    },
+    {
+      "name": "ramp_business_overview",
+      "group": "Business",
+      "access": "read",
+      "curated": true,
+      "summary": "Start here."
+    },
+    {
+      "name": "ramp_create_transaction_memo",
+      "group": "Memo",
+      "access": "write",
+      "curated": true,
+      "summary": "Upload a new memo for a transaction."
+    },
+    {
+      "name": "ramp_get_business",
+      "group": "Business",
+      "access": "read",
+      "curated": true,
+      "summary": "Fetch the company information."
+    },
+    {
+      "name": "ramp_get_business_balance",
+      "group": "Business",
+      "access": "read",
+      "curated": true,
+      "summary": "Fetch the company balance information."
+    },
+    {
+      "name": "ramp_list_memos",
+      "group": "Memo",
+      "access": "read",
+      "curated": true,
+      "summary": "List memos."
+    },
+    {
+      "name": "ramp_list_receipts",
+      "group": "Receipt",
+      "access": "read",
+      "curated": true,
+      "summary": "List receipts."
+    },
+    {
+      "name": "ramp_upload_receipt",
+      "group": "Receipt",
+      "access": "write",
+      "curated": true,
+      "summary": "Upload a receipt."
+    },
+    {
+      "name": "ramp_list_approvals",
+      "group": "Approvals",
+      "access": "read",
+      "curated": true,
+      "summary": "List approval data for a set of Transactions, Reimbursements, or Bills (beta at Ramp)."
+    },
+    {
+      "name": "ramp_list_bank_accounts",
+      "group": "Bank accounts",
+      "access": "read",
+      "curated": true,
+      "summary": "List bank accounts."
+    },
+    {
+      "name": "ramp_list_entities",
+      "group": "Business entities",
+      "access": "read",
+      "curated": true,
+      "summary": "List business entities."
+    },
+    {
+      "name": "ramp_list_statements",
+      "group": "Statement",
+      "access": "read",
+      "curated": true,
+      "summary": "List statements."
+    },
+    {
+      "name": "ramp_list_virtual_cards",
+      "group": "Virtual cards",
+      "access": "read",
+      "curated": true,
+      "summary": "List virtual cards (beta at Ramp)."
+    },
+    {
+      "name": "ramp_list_merchants",
+      "group": "Merchant",
+      "access": "read",
+      "curated": true,
+      "summary": "List merchants."
+    },
+    {
+      "name": "ramp_create_accounting_connection",
+      "group": "Accounting",
+      "access": "write",
+      "curated": false,
+      "summary": "Register a new API based accounting connection."
+    },
+    {
+      "name": "ramp_create_accounting_field",
+      "group": "Accounting",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new custom accounting field."
+    },
+    {
+      "name": "ramp_create_field_option_filter_rules",
+      "group": "Accounting",
+      "access": "write",
+      "curated": false,
+      "summary": "Bulk create field option filter rules (needs the Ramp Plus plan)."
+    },
+    {
+      "name": "ramp_create_inventory_item_field",
+      "group": "Accounting",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new inventory item accounting field."
+    },
+    {
+      "name": "ramp_create_ramp_field",
+      "group": "Accounting",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Ramp-only accounting field (beta at Ramp)."
+    },
+    {
+      "name": "ramp_create_tax_code_field",
+      "group": "Accounting",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new tax code accounting field."
+    },
+    {
+      "name": "ramp_delete_accounting_connection",
+      "group": "Accounting",
+      "access": "write",
+      "curated": false,
+      "summary": "Disconnect an accounting connection."
+    },
+    {
+      "name": "ramp_delete_accounting_field",
+      "group": "Accounting",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a custom accounting field."
+    },
+    {
+      "name": "ramp_delete_accounting_field_option",
+      "group": "Accounting",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a custom accounting field option."
+    },
+    {
+      "name": "ramp_delete_accounting_vendor",
+      "group": "Accounting",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a vendor."
+    },
+    {
+      "name": "ramp_delete_field_option_filter_rules",
+      "group": "Accounting",
+      "access": "write",
+      "curated": false,
+      "summary": "Bulk delete field option filter rules (needs the Ramp Plus plan)."
+    },
+    {
+      "name": "ramp_delete_gl_account",
+      "group": "Accounting",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a general ledger account."
+    },
+    {
+      "name": "ramp_delete_inventory_item_field",
+      "group": "Accounting",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete inventory item accounting field."
+    },
+    {
+      "name": "ramp_delete_inventory_item_option",
+      "group": "Accounting",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an inventory item option."
+    },
+    {
+      "name": "ramp_delete_ramp_field",
+      "group": "Accounting",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a Ramp-only accounting field (beta at Ramp)."
+    },
+    {
+      "name": "ramp_delete_ramp_field_option",
+      "group": "Accounting",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a Ramp-only field option (beta at Ramp)."
+    },
+    {
+      "name": "ramp_delete_tax_code_field",
+      "group": "Accounting",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete tax code accounting field."
+    },
+    {
+      "name": "ramp_delete_tax_code_option",
+      "group": "Accounting",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a tax code option."
+    },
+    {
+      "name": "ramp_delete_tax_rate",
+      "group": "Accounting",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a tax rate."
+    },
+    {
+      "name": "ramp_get_accounting_connection",
+      "group": "Accounting",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch an accounting connection by ID."
+    },
+    {
+      "name": "ramp_get_accounting_field",
+      "group": "Accounting",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch a custom accounting field."
+    },
+    {
+      "name": "ramp_get_accounting_field_option",
+      "group": "Accounting",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch a custom accounting field option."
+    },
+    {
+      "name": "ramp_get_accounting_vendor",
+      "group": "Accounting",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch a vendor."
+    },
+    {
+      "name": "ramp_get_gl_account",
+      "group": "Accounting",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch a general ledger account."
+    },
+    {
+      "name": "ramp_get_inventory_item_field",
+      "group": "Accounting",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch inventory item accounting field."
+    },
+    {
+      "name": "ramp_get_ramp_field",
+      "group": "Accounting",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch a Ramp-only accounting field (beta at Ramp)."
+    },
+    {
+      "name": "ramp_get_tax_code_field",
+      "group": "Accounting",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch tax code accounting field."
+    },
+    {
+      "name": "ramp_list_accounting_connections",
+      "group": "Accounting",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch all accounting connections for the current business."
+    },
+    {
+      "name": "ramp_list_accounting_field_options",
+      "group": "Accounting",
+      "access": "read",
+      "curated": false,
+      "summary": "List options for a given custom accounting field."
+    },
+    {
+      "name": "ramp_list_accounting_fields",
+      "group": "Accounting",
+      "access": "read",
+      "curated": false,
+      "summary": "List custom accounting fields."
+    },
+    {
+      "name": "ramp_list_accounting_vendors",
+      "group": "Accounting",
+      "access": "read",
+      "curated": false,
+      "summary": "List vendors."
+    },
+    {
+      "name": "ramp_list_field_option_filter_rules",
+      "group": "Accounting",
+      "access": "read",
+      "curated": false,
+      "summary": "List field option filter rules (needs the Ramp Plus plan)."
+    },
+    {
+      "name": "ramp_list_gl_accounts",
+      "group": "Accounting",
+      "access": "read",
+      "curated": false,
+      "summary": "List general ledger accounts."
+    },
+    {
+      "name": "ramp_list_inventory_item_options",
+      "group": "Accounting",
+      "access": "read",
+      "curated": false,
+      "summary": "List inventory item options."
+    },
+    {
+      "name": "ramp_list_ramp_fields",
+      "group": "Accounting",
+      "access": "read",
+      "curated": false,
+      "summary": "List Ramp-only accounting fields (beta at Ramp)."
+    },
+    {
+      "name": "ramp_list_tax_code_options",
+      "group": "Accounting",
+      "access": "read",
+      "curated": false,
+      "summary": "List tax code options."
+    },
+    {
+      "name": "ramp_list_tax_rates",
+      "group": "Accounting",
+      "access": "read",
+      "curated": false,
+      "summary": "List tax rates."
+    },
+    {
+      "name": "ramp_mark_accounting_connection_ready_to_migrate",
+      "group": "Accounting",
+      "access": "write",
+      "curated": false,
+      "summary": "Mark an inactive accounting API based connection as ready to migrate."
+    },
+    {
+      "name": "ramp_mark_ready_to_sync",
+      "group": "Accounting",
+      "access": "write",
+      "curated": false,
+      "summary": "Mark objects as ready to sync to your accounting provider."
+    },
+    {
+      "name": "ramp_reactivate_accounting_connection",
+      "group": "Accounting",
+      "access": "write",
+      "curated": false,
+      "summary": "Reactivate a previously unlinked accounting connection."
+    },
+    {
+      "name": "ramp_replace_accounting_field_option",
+      "group": "Accounting",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a custom accounting field option."
+    },
+    {
+      "name": "ramp_report_accounting_sync",
+      "group": "Accounting",
+      "access": "write",
+      "curated": false,
+      "summary": "Post sync status."
+    },
+    {
+      "name": "ramp_set_accounting_codings",
+      "group": "Accounting",
+      "access": "write",
+      "curated": false,
+      "summary": "Post accounting coding selections to an object."
+    },
+    {
+      "name": "ramp_update_accounting_connection",
+      "group": "Accounting",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an accounting connection."
+    },
+    {
+      "name": "ramp_update_accounting_field",
+      "group": "Accounting",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a custom accounting field."
+    },
+    {
+      "name": "ramp_update_accounting_field_option",
+      "group": "Accounting",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a custom accounting field option."
+    },
+    {
+      "name": "ramp_update_accounting_vendor",
+      "group": "Accounting",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a vendor."
+    },
+    {
+      "name": "ramp_update_gl_account",
+      "group": "Accounting",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a general ledger account."
+    },
+    {
+      "name": "ramp_update_inventory_item_field",
+      "group": "Accounting",
+      "access": "write",
+      "curated": false,
+      "summary": "Update inventory item accounting field."
+    },
+    {
+      "name": "ramp_update_inventory_item_option",
+      "group": "Accounting",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an inventory item option."
+    },
+    {
+      "name": "ramp_update_ramp_field",
+      "group": "Accounting",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a Ramp-only accounting field (beta at Ramp)."
+    },
+    {
+      "name": "ramp_update_ramp_field_option",
+      "group": "Accounting",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a Ramp-only field option (beta at Ramp)."
+    },
+    {
+      "name": "ramp_update_tax_code_field",
+      "group": "Accounting",
+      "access": "write",
+      "curated": false,
+      "summary": "Update tax code accounting field."
+    },
+    {
+      "name": "ramp_update_tax_code_option",
+      "group": "Accounting",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a tax code option."
+    },
+    {
+      "name": "ramp_update_tax_rate",
+      "group": "Accounting",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a tax rate."
+    },
+    {
+      "name": "ramp_upload_accounting_entities",
+      "group": "Accounting",
+      "access": "write",
+      "curated": false,
+      "summary": "Upload entities (beta at Ramp)."
+    },
+    {
+      "name": "ramp_upload_accounting_field_options",
+      "group": "Accounting",
+      "access": "write",
+      "curated": false,
+      "summary": "Upload new options."
+    },
+    {
+      "name": "ramp_upload_accounting_vendors",
+      "group": "Accounting",
+      "access": "write",
+      "curated": false,
+      "summary": "Upload vendors."
+    },
+    {
+      "name": "ramp_upload_gl_accounts",
+      "group": "Accounting",
+      "access": "write",
+      "curated": false,
+      "summary": "Upload general ledger accounts."
+    },
+    {
+      "name": "ramp_upload_inventory_item_options",
+      "group": "Accounting",
+      "access": "write",
+      "curated": false,
+      "summary": "Upload inventory item options."
+    },
+    {
+      "name": "ramp_upload_ramp_field_options",
+      "group": "Accounting",
+      "access": "write",
+      "curated": false,
+      "summary": "Upload new options for a Ramp-only field (beta at Ramp)."
+    },
+    {
+      "name": "ramp_upload_tax_code_options",
+      "group": "Accounting",
+      "access": "write",
+      "curated": false,
+      "summary": "Upload tax code options."
+    },
+    {
+      "name": "ramp_upload_tax_rates",
+      "group": "Accounting",
+      "access": "write",
+      "curated": false,
+      "summary": "Upload tax rates."
+    },
+    {
+      "name": "ramp_add_matrix_table_column",
+      "group": "Custom records",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a result column to an existing Matrix table (needs the Ramp Plus plan) (beta at Ramp)."
+    },
+    {
+      "name": "ramp_append_custom_table_cells",
+      "group": "Custom records",
+      "access": "write",
+      "curated": false,
+      "summary": "Append cells to a Custom Table (needs the Ramp Plus plan) (beta at Ramp)."
+    },
+    {
+      "name": "ramp_append_matrix_table_cells",
+      "group": "Custom records",
+      "access": "write",
+      "curated": false,
+      "summary": "Append cells to Matrix table rows (needs the Ramp Plus plan) (beta at Ramp)."
+    },
+    {
+      "name": "ramp_append_native_table_cells",
+      "group": "Custom records",
+      "access": "write",
+      "curated": false,
+      "summary": "Append cells to a Native Ramp table (needs the Ramp Plus plan) (beta at Ramp)."
+    },
+    {
+      "name": "ramp_change_custom_table_row_key",
+      "group": "Custom records",
+      "access": "write",
+      "curated": false,
+      "summary": "Change the external key of a Custom Table row (needs the Ramp Plus plan) (beta at Ramp)."
+    },
+    {
+      "name": "ramp_create_custom_table",
+      "group": "Custom records",
+      "access": "write",
+      "curated": false,
+      "summary": "Create Custom Table (needs the Ramp Plus plan) (beta at Ramp)."
+    },
+    {
+      "name": "ramp_create_custom_table_column",
+      "group": "Custom records",
+      "access": "write",
+      "curated": false,
+      "summary": "Create Custom Table column (needs the Ramp Plus plan) (beta at Ramp)."
+    },
+    {
+      "name": "ramp_create_matrix_table",
+      "group": "Custom records",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Matrix table (needs the Ramp Plus plan) (beta at Ramp)."
+    },
+    {
+      "name": "ramp_create_native_table_column",
+      "group": "Custom records",
+      "access": "write",
+      "curated": false,
+      "summary": "Create Native Ramp table field (needs the Ramp Plus plan) (beta at Ramp)."
+    },
+    {
+      "name": "ramp_delete_custom_table_rows",
+      "group": "Custom records",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete rows from a Custom Table (needs the Ramp Plus plan) (beta at Ramp)."
+    },
+    {
+      "name": "ramp_delete_matrix_table_row",
+      "group": "Custom records",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a single Matrix table row by ID (needs the Ramp Plus plan) (beta at Ramp)."
+    },
+    {
+      "name": "ramp_extend_native_table",
+      "group": "Custom records",
+      "access": "write",
+      "curated": false,
+      "summary": "Extend Native Ramp table (needs the Ramp Plus plan) (beta at Ramp)."
+    },
+    {
+      "name": "ramp_list_custom_table_columns",
+      "group": "Custom records",
+      "access": "read",
+      "curated": false,
+      "summary": "List Custom Table columns (needs the Ramp Plus plan) (beta at Ramp)."
+    },
+    {
+      "name": "ramp_list_custom_table_rows",
+      "group": "Custom records",
+      "access": "read",
+      "curated": false,
+      "summary": "List Custom Table rows (needs the Ramp Plus plan) (beta at Ramp)."
+    },
+    {
+      "name": "ramp_list_custom_tables",
+      "group": "Custom records",
+      "access": "read",
+      "curated": false,
+      "summary": "List Custom Tables (needs the Ramp Plus plan) (beta at Ramp)."
+    },
+    {
+      "name": "ramp_list_matrix_table_rows",
+      "group": "Custom records",
+      "access": "read",
+      "curated": false,
+      "summary": "List Matrix table rows (needs the Ramp Plus plan) (beta at Ramp)."
+    },
+    {
+      "name": "ramp_list_matrix_tables",
+      "group": "Custom records",
+      "access": "read",
+      "curated": false,
+      "summary": "List all Matrix tables for the business (needs the Ramp Plus plan) (beta at Ramp)."
+    },
+    {
+      "name": "ramp_list_native_table_columns",
+      "group": "Custom records",
+      "access": "read",
+      "curated": false,
+      "summary": "List Custom Columns for a Native Ramp table (needs the Ramp Plus plan) (beta at Ramp)."
+    },
+    {
+      "name": "ramp_list_native_table_rows",
+      "group": "Custom records",
+      "access": "read",
+      "curated": false,
+      "summary": "List Custom Column values for rows of a Native Ramp table (needs the Ramp Plus plan) (beta at Ramp)."
+    },
+    {
+      "name": "ramp_list_native_tables",
+      "group": "Custom records",
+      "access": "read",
+      "curated": false,
+      "summary": "List Native Ramp tables (needs the Ramp Plus plan) (beta at Ramp)."
+    },
+    {
+      "name": "ramp_remove_custom_table_cells",
+      "group": "Custom records",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove cells from a Custom Table (needs the Ramp Plus plan) (beta at Ramp)."
+    },
+    {
+      "name": "ramp_remove_matrix_table_cells",
+      "group": "Custom records",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove cells from Matrix table rows (needs the Ramp Plus plan) (beta at Ramp)."
+    },
+    {
+      "name": "ramp_remove_native_table_cells",
+      "group": "Custom records",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove cells from a Native Ramp table (needs the Ramp Plus plan) (beta at Ramp)."
+    },
+    {
+      "name": "ramp_rename_custom_table_column",
+      "group": "Custom records",
+      "access": "write",
+      "curated": false,
+      "summary": "Change the API name of a Custom Table's Column (needs the Ramp Plus plan) (beta at Ramp)."
+    },
+    {
+      "name": "ramp_rename_matrix_table",
+      "group": "Custom records",
+      "access": "write",
+      "curated": false,
+      "summary": "Change the API name of a Matrix table (needs the Ramp Plus plan) (beta at Ramp)."
+    },
+    {
+      "name": "ramp_rename_matrix_table_column",
+      "group": "Custom records",
+      "access": "write",
+      "curated": false,
+      "summary": "Change the API name of a Matrix table column (input or result) (needs the Ramp Plus plan) (beta at Ramp)."
+    },
+    {
+      "name": "ramp_rename_native_table_column",
+      "group": "Custom records",
+      "access": "write",
+      "curated": false,
+      "summary": "Change the API name of a Native Table's Custom Record Column (needs the Ramp Plus plan) (beta at Ramp)."
+    },
+    {
+      "name": "ramp_set_custom_table_rows",
+      "group": "Custom records",
+      "access": "write",
+      "curated": false,
+      "summary": "Set values for rows of a Custom Table (needs the Ramp Plus plan) (beta at Ramp)."
+    },
+    {
+      "name": "ramp_set_native_table_rows",
+      "group": "Custom records",
+      "access": "write",
+      "curated": false,
+      "summary": "Set values for rows of a Native Ramp table (needs the Ramp Plus plan) (beta at Ramp)."
+    },
+    {
+      "name": "ramp_upsert_matrix_table_rows",
+      "group": "Custom records",
+      "access": "write",
+      "curated": false,
+      "summary": "Upsert Matrix table rows (needs the Ramp Plus plan) (beta at Ramp)."
+    },
+    {
+      "name": "ramp_add_vendor_bank_accounts",
+      "group": "Vendor",
+      "access": "write",
+      "curated": false,
+      "summary": "Add to a vendor's bank account details."
+    },
+    {
+      "name": "ramp_archive_vendor_bank_account",
+      "group": "Vendor",
+      "access": "write",
+      "curated": false,
+      "summary": "Archive a vendor bank account."
+    },
+    {
+      "name": "ramp_create_vendor_agreement",
+      "group": "Vendor",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a vendor agreement (beta at Ramp)."
+    },
+    {
+      "name": "ramp_create_vendor_contact",
+      "group": "Vendor",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a vendor contact."
+    },
+    {
+      "name": "ramp_delete_vendor",
+      "group": "Vendor",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a vendor."
+    },
+    {
+      "name": "ramp_delete_vendor_agreement",
+      "group": "Vendor",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a vendor agreement (beta at Ramp)."
+    },
+    {
+      "name": "ramp_get_vendor_agreement",
+      "group": "Vendor",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch a vendor agreement (beta at Ramp)."
+    },
+    {
+      "name": "ramp_get_vendor_bank_account",
+      "group": "Vendor",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch a vendor bank account."
+    },
+    {
+      "name": "ramp_get_vendor_contact",
+      "group": "Vendor",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch a vendor contact."
+    },
+    {
+      "name": "ramp_get_vendor_credit",
+      "group": "Vendor",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch a vendor credit (beta at Ramp)."
+    },
+    {
+      "name": "ramp_hold_vendor",
+      "group": "Vendor",
+      "access": "write",
+      "curated": false,
+      "summary": "Place a hold on a vendor."
+    },
+    {
+      "name": "ramp_link_vendor_agreement",
+      "group": "Vendor",
+      "access": "write",
+      "curated": false,
+      "summary": "Link purchase orders or documents to a vendor agreement (beta at Ramp)."
+    },
+    {
+      "name": "ramp_link_vendor_agreement_spend_request",
+      "group": "Vendor",
+      "access": "write",
+      "curated": false,
+      "summary": "Link a spend request to a vendor agreement (beta at Ramp)."
+    },
+    {
+      "name": "ramp_list_all_vendor_credits",
+      "group": "Vendor",
+      "access": "read",
+      "curated": false,
+      "summary": "List all vendor credits for all vendors of a business (beta at Ramp)."
+    },
+    {
+      "name": "ramp_list_child_vendors",
+      "group": "Vendor",
+      "access": "read",
+      "curated": false,
+      "summary": "List child vendors of a parent vendor."
+    },
+    {
+      "name": "ramp_list_vendor_agreements",
+      "group": "Vendor",
+      "access": "read",
+      "curated": false,
+      "summary": "List vendor agreements (beta at Ramp)."
+    },
+    {
+      "name": "ramp_list_vendor_bank_accounts",
+      "group": "Vendor",
+      "access": "read",
+      "curated": false,
+      "summary": "List vendor bank accounts."
+    },
+    {
+      "name": "ramp_list_vendor_contacts",
+      "group": "Vendor",
+      "access": "read",
+      "curated": false,
+      "summary": "List vendor contacts for vendor."
+    },
+    {
+      "name": "ramp_list_vendor_credits",
+      "group": "Vendor",
+      "access": "read",
+      "curated": false,
+      "summary": "List vendor credits by vendor (beta at Ramp)."
+    },
+    {
+      "name": "ramp_list_vendor_payment_methods",
+      "group": "Vendor",
+      "access": "read",
+      "curated": false,
+      "summary": "List available payment methods for a vendor (beta at Ramp)."
+    },
+    {
+      "name": "ramp_release_vendor_hold",
+      "group": "Vendor",
+      "access": "write",
+      "curated": false,
+      "summary": "Release Vendor Hold."
+    },
+    {
+      "name": "ramp_unlink_vendor_agreement",
+      "group": "Vendor",
+      "access": "write",
+      "curated": false,
+      "summary": "Unlink purchase orders or documents from a vendor agreement (beta at Ramp)."
+    },
+    {
+      "name": "ramp_update_vendor",
+      "group": "Vendor",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a vendor."
+    },
+    {
+      "name": "ramp_update_vendor_agreement",
+      "group": "Vendor",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a vendor agreement (beta at Ramp)."
+    },
+    {
+      "name": "ramp_upload_vendor_agreement_documents",
+      "group": "Vendor",
+      "access": "write",
+      "curated": false,
+      "summary": "Upload documents for a vendor agreement (beta at Ramp)."
+    },
+    {
+      "name": "ramp_archive_bill",
+      "group": "Bill",
+      "access": "write",
+      "curated": false,
+      "summary": "Archive a bill."
+    },
+    {
+      "name": "ramp_associate_bills",
+      "group": "Bill",
+      "access": "write",
+      "curated": false,
+      "summary": "Associate Bills (beta at Ramp)."
+    },
+    {
+      "name": "ramp_create_draft_bill",
+      "group": "Bill",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a draft bill (beta at Ramp)."
+    },
+    {
+      "name": "ramp_get_bill_remittance_receipt",
+      "group": "Bill",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch a bill remittance receipt."
+    },
+    {
+      "name": "ramp_get_draft_bill",
+      "group": "Bill",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch a draft bill."
+    },
+    {
+      "name": "ramp_hold_bill",
+      "group": "Bill",
+      "access": "write",
+      "curated": false,
+      "summary": "Hold Bill (beta at Ramp)."
+    },
+    {
+      "name": "ramp_list_draft_bills",
+      "group": "Bill",
+      "access": "read",
+      "curated": false,
+      "summary": "List draft bills."
+    },
+    {
+      "name": "ramp_release_bill_hold",
+      "group": "Bill",
+      "access": "write",
+      "curated": false,
+      "summary": "Release Bill Hold (beta at Ramp)."
+    },
+    {
+      "name": "ramp_remove_bill_association",
+      "group": "Bill",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove Bill Association (beta at Ramp)."
+    },
+    {
+      "name": "ramp_submit_draft_bill",
+      "group": "Bill",
+      "access": "write",
+      "curated": false,
+      "summary": "Submit a draft bill (beta at Ramp)."
+    },
+    {
+      "name": "ramp_update_bill",
+      "group": "Bill",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a bill."
+    },
+    {
+      "name": "ramp_update_draft_bill",
+      "group": "Bill",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a draft bill (beta at Ramp)."
+    },
+    {
+      "name": "ramp_upload_bill_attachment",
+      "group": "Bill",
+      "access": "write",
+      "curated": false,
+      "summary": "Upload a file attachment to an existing bill."
+    },
+    {
+      "name": "ramp_upload_draft_bill_attachment",
+      "group": "Bill",
+      "access": "write",
+      "curated": false,
+      "summary": "Upload a file attachment to an existing draft bill."
+    },
+    {
+      "name": "ramp_add_fund_members",
+      "group": "Fund",
+      "access": "write",
+      "curated": false,
+      "summary": "Add members to a fund (beta at Ramp)."
+    },
+    {
+      "name": "ramp_remove_fund_members",
+      "group": "Fund",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove members from a fund (beta at Ramp)."
+    },
+    {
+      "name": "ramp_suspend_fund",
+      "group": "Fund",
+      "access": "write",
+      "curated": false,
+      "summary": "Suspend a fund (beta at Ramp)."
+    },
+    {
+      "name": "ramp_suspend_fund_member",
+      "group": "Fund",
+      "access": "write",
+      "curated": false,
+      "summary": "Suspend a fund member (beta at Ramp)."
+    },
+    {
+      "name": "ramp_terminate_fund",
+      "group": "Fund",
+      "access": "write",
+      "curated": false,
+      "summary": "Terminate a fund (beta at Ramp)."
+    },
+    {
+      "name": "ramp_unsuspend_fund",
+      "group": "Fund",
+      "access": "write",
+      "curated": false,
+      "summary": "Unsuspend a fund (beta at Ramp)."
+    },
+    {
+      "name": "ramp_unsuspend_fund_member",
+      "group": "Fund",
+      "access": "write",
+      "curated": false,
+      "summary": "Unsuspend a fund member (beta at Ramp)."
+    },
+    {
+      "name": "ramp_update_fund",
+      "group": "Fund",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a fund (beta at Ramp)."
+    },
+    {
+      "name": "ramp_create_user_invite",
+      "group": "User",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an user invite."
+    },
+    {
+      "name": "ramp_deactivate_user",
+      "group": "User",
+      "access": "write",
+      "curated": false,
+      "summary": "Deactivate an user."
+    },
+    {
+      "name": "ramp_get_user_invite_status",
+      "group": "User",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch deferred task status."
+    },
+    {
+      "name": "ramp_manage_user_invite",
+      "group": "User",
+      "access": "write",
+      "curated": false,
+      "summary": "Manage an user's invite lifecycle (beta at Ramp)."
+    },
+    {
+      "name": "ramp_reactivate_user",
+      "group": "User",
+      "access": "write",
+      "curated": false,
+      "summary": "Reactivate an user."
+    },
+    {
+      "name": "ramp_update_user",
+      "group": "User",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an user."
+    },
+    {
+      "name": "ramp_add_purchase_order_line_items",
+      "group": "Purchase order",
+      "access": "write",
+      "curated": false,
+      "summary": "Add line items to an existing purchase order (needs the Ramp Plus plan)."
+    },
+    {
+      "name": "ramp_archive_purchase_order",
+      "group": "Purchase order",
+      "access": "write",
+      "curated": false,
+      "summary": "Archive a purchase order (needs the Ramp Plus plan)."
+    },
+    {
+      "name": "ramp_cancel_payment",
+      "group": "Payment",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel a payment (beta at Ramp)."
+    },
+    {
+      "name": "ramp_create_procurement_request",
+      "group": "Unified request",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a procurement request (needs the Ramp Plus plan)."
+    },
+    {
+      "name": "ramp_create_purchase_order",
+      "group": "Purchase order",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a purchase order (needs the Ramp Plus plan)."
+    },
+    {
+      "name": "ramp_delete_procurement_request",
+      "group": "Unified request",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a procurement request (needs the Ramp Plus plan)."
+    },
+    {
+      "name": "ramp_delete_purchase_order_line_item",
+      "group": "Purchase order",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a single line item from an existing purchase order (needs the Ramp Plus plan)."
+    },
+    {
+      "name": "ramp_get_ai_spend_settings",
+      "group": "AI spend",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve the business's AI spend settings (beta at Ramp)."
+    },
+    {
+      "name": "ramp_get_ai_tagging_settings",
+      "group": "AI spend",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve the business's Ramp Router semantic tagging settings (beta at Ramp)."
+    },
+    {
+      "name": "ramp_get_payment_remittance_receipt",
+      "group": "Payment",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch a payment remittance receipt (beta at Ramp)."
+    },
+    {
+      "name": "ramp_get_purchase_order",
+      "group": "Purchase order",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch a purchase order (needs the Ramp Plus plan)."
+    },
+    {
+      "name": "ramp_get_unified_request",
+      "group": "Unified request",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an unified request."
+    },
+    {
+      "name": "ramp_list_ai_spend_api_keys",
+      "group": "AI spend",
+      "access": "read",
+      "curated": false,
+      "summary": "List provider API keys and their estimated spend (beta at Ramp)."
+    },
+    {
+      "name": "ramp_list_ai_spend_by_user",
+      "group": "AI spend",
+      "access": "read",
+      "curated": false,
+      "summary": "List Ramp users with estimated AI spend during the requested period (beta at Ramp)."
+    },
+    {
+      "name": "ramp_list_ai_usage",
+      "group": "AI spend",
+      "access": "read",
+      "curated": false,
+      "summary": "List AI usage and estimated spend grouped by the requested dimensions (beta at Ramp)."
+    },
+    {
+      "name": "ramp_list_purchase_orders",
+      "group": "Purchase order",
+      "access": "read",
+      "curated": false,
+      "summary": "List purchase orders (needs the Ramp Plus plan)."
+    },
+    {
+      "name": "ramp_list_request_attachments",
+      "group": "Unified request",
+      "access": "read",
+      "curated": false,
+      "summary": "List attachments on a procurement request (needs the Ramp Plus plan)."
+    },
+    {
+      "name": "ramp_list_unified_requests",
+      "group": "Unified request",
+      "access": "read",
+      "curated": false,
+      "summary": "List unified requests with pagination."
+    },
+    {
+      "name": "ramp_preview_check",
+      "group": "Payment",
+      "access": "read",
+      "curated": false,
+      "summary": "Preview how an address and memo are truncated when printed on a check (beta at Ramp)."
+    },
+    {
+      "name": "ramp_replace_ai_spend_settings",
+      "group": "AI spend",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace the business's AI spend settings (beta at Ramp)."
+    },
+    {
+      "name": "ramp_replace_ai_tagging_settings",
+      "group": "AI spend",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace the business's Ramp Router semantic tagging settings (beta at Ramp)."
+    },
+    {
+      "name": "ramp_reset_ai_spend_settings",
+      "group": "AI spend",
+      "access": "write",
+      "curated": false,
+      "summary": "Reset the business's AI spend settings to defaults (beta at Ramp)."
+    },
+    {
+      "name": "ramp_retry_payment",
+      "group": "Payment",
+      "access": "write",
+      "curated": false,
+      "summary": "Retry a failed payment (beta at Ramp)."
+    },
+    {
+      "name": "ramp_submit_procurement_request",
+      "group": "Unified request",
+      "access": "write",
+      "curated": false,
+      "summary": "Submit a procurement draft request (needs the Ramp Plus plan)."
+    },
+    {
+      "name": "ramp_update_payment",
+      "group": "Payment",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a payment (beta at Ramp)."
+    },
+    {
+      "name": "ramp_update_procurement_request",
+      "group": "Unified request",
+      "access": "write",
+      "curated": false,
+      "summary": "Edit a procurement request (needs the Ramp Plus plan)."
+    },
+    {
+      "name": "ramp_update_purchase_order",
+      "group": "Purchase order",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a purchase order (needs the Ramp Plus plan)."
+    },
+    {
+      "name": "ramp_update_purchase_order_line_item",
+      "group": "Purchase order",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a single line item on an existing purchase order (needs the Ramp Plus plan)."
+    },
+    {
+      "name": "ramp_upload_request_attachment",
+      "group": "Unified request",
+      "access": "write",
+      "curated": false,
+      "summary": "Upload an attachment to an unified request (needs the Ramp Plus plan)."
+    },
+    {
+      "name": "ramp_create_physical_card",
+      "group": "Physical card",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a physical card (beta at Ramp)."
+    },
+    {
+      "name": "ramp_get_physical_card",
+      "group": "Physical card",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch a physical card (beta at Ramp)."
+    },
+    {
+      "name": "ramp_terminate_physical_card",
+      "group": "Physical card",
+      "access": "write",
+      "curated": false,
+      "summary": "Terminate a card (beta at Ramp)."
+    },
+    {
+      "name": "ramp_unsuspend_physical_card",
+      "group": "Physical card",
+      "access": "write",
+      "curated": false,
+      "summary": "Unsuspend a card (beta at Ramp)."
+    },
+    {
+      "name": "ramp_update_physical_card",
+      "group": "Physical card",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a physical card (beta at Ramp)."
+    },
+    {
+      "name": "ramp_create_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new webhook subscription."
+    },
+    {
+      "name": "ramp_delete_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a webhook subscription by id."
+    },
+    {
+      "name": "ramp_get_webhook",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a webhook subscription by id."
+    },
+    {
+      "name": "ramp_list_webhooks",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all webhook subscriptions."
+    },
+    {
+      "name": "ramp_send_mock_webhook_event",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a mock webhook event for active subscriptions matching the event type."
+    },
+    {
+      "name": "ramp_verify_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Verify a webhook subscription."
+    },
+    {
+      "name": "ramp_split_transaction",
+      "group": "Transaction",
+      "access": "write",
+      "curated": false,
+      "summary": "Split a transaction into line items, or update an existing split (beta at Ramp)."
+    },
+    {
+      "name": "ramp_create_department",
+      "group": "Department",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a department."
+    },
+    {
+      "name": "ramp_create_item_receipt",
+      "group": "Item receipts",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an item receipt (needs the Ramp Plus plan)."
+    },
+    {
+      "name": "ramp_create_location",
+      "group": "Location",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a location."
+    },
+    {
+      "name": "ramp_create_mileage_reimbursement",
+      "group": "Reimbursement",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a mileage reimbursement."
+    },
+    {
+      "name": "ramp_create_spend_program",
+      "group": "Spend program",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a spend program."
+    },
+    {
+      "name": "ramp_delete_item_receipt",
+      "group": "Item receipts",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an item receipt (needs the Ramp Plus plan)."
+    },
+    {
+      "name": "ramp_get_department",
+      "group": "Department",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch a department."
+    },
+    {
+      "name": "ramp_get_item_receipt",
+      "group": "Item receipts",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch an item receipt (needs the Ramp Plus plan)."
+    },
+    {
+      "name": "ramp_get_location",
+      "group": "Location",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch a location."
+    },
+    {
+      "name": "ramp_get_spend_program",
+      "group": "Spend program",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch a spend program."
+    },
+    {
+      "name": "ramp_list_item_receipts",
+      "group": "Item receipts",
+      "access": "read",
+      "curated": false,
+      "summary": "List item receipts (needs the Ramp Plus plan)."
+    },
+    {
+      "name": "ramp_list_spend_program_workflow_nodes",
+      "group": "Spend program",
+      "access": "read",
+      "curated": false,
+      "summary": "List External Approval Request nodes for a spend program."
+    },
+    {
+      "name": "ramp_list_spend_programs",
+      "group": "Spend program",
+      "access": "read",
+      "curated": false,
+      "summary": "List spend programs."
+    },
+    {
+      "name": "ramp_submit_reimbursement_receipt",
+      "group": "Reimbursement",
+      "access": "write",
+      "curated": false,
+      "summary": "Upload a receipt for a reimbursement."
+    },
+    {
+      "name": "ramp_update_department",
+      "group": "Department",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a department."
+    },
+    {
+      "name": "ramp_update_location",
+      "group": "Location",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a location."
+    },
+    {
+      "name": "ramp_add_receipt_opt_out",
+      "group": "Receipt integrations",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a new email to receipt integrations opt-out list."
+    },
+    {
+      "name": "ramp_decide_blank_canvas_approval",
+      "group": "Blankcanvas",
+      "access": "write",
+      "curated": false,
+      "summary": "Approve or reject a blank canvas workflow step."
+    },
+    {
+      "name": "ramp_get_banking_balance_history",
+      "group": "Banking",
+      "access": "read",
+      "curated": false,
+      "summary": "Get balance history for a banking account."
+    },
+    {
+      "name": "ramp_get_receipt",
+      "group": "Receipt",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch a receipt."
+    },
+    {
+      "name": "ramp_get_transaction_memo",
+      "group": "Memo",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch a transaction memo."
+    },
+    {
+      "name": "ramp_list_banking_accounts",
+      "group": "Banking",
+      "access": "read",
+      "curated": false,
+      "summary": "List banking accounts."
+    },
+    {
+      "name": "ramp_list_receipt_opt_outs",
+      "group": "Receipt integrations",
+      "access": "read",
+      "curated": false,
+      "summary": "List emails opted out of receipt integrations."
+    },
+    {
+      "name": "ramp_list_syncable_banking_transactions",
+      "group": "Banking",
+      "access": "read",
+      "curated": false,
+      "summary": "List syncable banking transactions."
+    },
+    {
+      "name": "ramp_remove_receipt_opt_out",
+      "group": "Receipt integrations",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove an email from receipt integration opt-out list."
+    },
+    {
+      "name": "ramp_update_blank_canvas_metadata",
+      "group": "Blankcanvas",
+      "access": "write",
+      "curated": false,
+      "summary": "Update metadata for a blank canvas external approval request."
+    },
+    {
+      "name": "ramp_upload_blank_canvas_document",
+      "group": "Blankcanvas",
+      "access": "write",
+      "curated": false,
+      "summary": "Upload a document for a blank canvas workflow step."
+    },
+    {
+      "name": "ramp_add_approval_step",
+      "group": "Approvals",
+      "access": "write",
+      "curated": false,
+      "summary": "Add an approver to an approval instance (beta at Ramp)."
+    },
+    {
+      "name": "ramp_create_comment",
+      "group": "Comments",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a comment on an object's discussion thread (beta at Ramp)."
+    },
+    {
+      "name": "ramp_get_bank_account",
+      "group": "Bank accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Get bank account details."
+    },
+    {
+      "name": "ramp_get_cashback",
+      "group": "Cashback",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch a cashback payment."
+    },
+    {
+      "name": "ramp_get_entity",
+      "group": "Business entities",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a business entity."
+    },
+    {
+      "name": "ramp_get_statement",
+      "group": "Statement",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch a statement."
+    },
+    {
+      "name": "ramp_get_transfer",
+      "group": "Transfer payment",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch a transfer payment."
+    },
+    {
+      "name": "ramp_get_trip",
+      "group": "Trips",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch a trip."
+    },
+    {
+      "name": "ramp_get_virtual_card",
+      "group": "Virtual cards",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch a virtual card (beta at Ramp)."
+    },
+    {
+      "name": "ramp_list_cashbacks",
+      "group": "Cashback",
+      "access": "read",
+      "curated": false,
+      "summary": "List cashback payments."
+    },
+    {
+      "name": "ramp_list_comments",
+      "group": "Comments",
+      "access": "read",
+      "curated": false,
+      "summary": "List comments on an object's discussion thread (beta at Ramp)."
+    },
+    {
+      "name": "ramp_list_transfers",
+      "group": "Transfer payment",
+      "access": "read",
+      "curated": false,
+      "summary": "List transfer payments."
+    },
+    {
+      "name": "ramp_list_trips",
+      "group": "Trips",
+      "access": "read",
+      "curated": false,
+      "summary": "List all trips for the business."
+    },
+    {
+      "name": "ramp_create_spend_request_from_document",
+      "group": "Spend request",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a draft spend request via OCR (needs the Ramp Plus plan)."
+    },
+    {
+      "name": "ramp_get_custom_form_response",
+      "group": "Customform",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch a custom form collection response by ID."
+    },
+    {
+      "name": "ramp_list_audit_log_events",
+      "group": "Audit log",
+      "access": "read",
+      "curated": false,
+      "summary": "Get audit log events (needs the Ramp Plus plan)."
+    },
+    {
+      "name": "ramp_list_billing_statements",
+      "group": "Billingstatement",
+      "access": "read",
+      "curated": false,
+      "summary": "List billing statements (beta at Ramp)."
+    },
+    {
+      "name": "ramp_list_repayments",
+      "group": "Repayment",
+      "access": "read",
+      "curated": false,
+      "summary": "List repayments."
+    },
+    {
+      "name": "ramp_list_roles",
+      "group": "Role",
+      "access": "read",
+      "curated": false,
+      "summary": "List custom roles."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Card transaction authorized",
+      "description": "A card purchase is authorized."
+    },
+    {
+      "label": "Card transaction settled",
+      "description": "A card transaction settles, including refunds and reversals."
+    },
+    {
+      "label": "Card transaction declined",
+      "description": "A card purchase is declined."
+    },
+    {
+      "label": "Transaction needs review",
+      "description": "A transaction needs review or coding."
+    },
+    {
+      "label": "Receipt added to a transaction",
+      "description": "A receipt is attached to a transaction."
+    },
+    {
+      "label": "Transaction ready to sync",
+      "description": "A transaction is ready to go to the accounting system."
+    },
+    {
+      "label": "Transaction synced",
+      "description": "A transaction is marked as synced to the accounting system."
+    },
+    {
+      "label": "Bill created",
+      "description": "A new bill is added."
+    },
+    {
+      "label": "Bill approved",
+      "description": "A bill is approved."
+    },
+    {
+      "label": "Bill rejected",
+      "description": "A bill is rejected."
+    },
+    {
+      "label": "Bill paid",
+      "description": "A bill's payment completes."
+    },
+    {
+      "label": "Bill edited",
+      "description": "A bill's invoice number, coding or payment details change."
+    }
+  ],
+  "fields": [
+    {
+      "label": "Client ID",
+      "required": true
+    },
+    {
+      "label": "Client Secret",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://docs.ramp.com/developer-api/v1/getting-started",
+  "prompts": [
+    {
+      "prompt": "How much did we spend on cards last month, by department?",
+      "tools": [
+        "spend_summary",
+        "list_departments"
+      ],
+      "answer": "Card spend last month was $184,300. Engineering led at $62,400, followed by Marketing at $48,900, Sales at $39,700 and Operations at $21,300. Marketing was up 9%."
+    },
+    {
+      "prompt": "Which October transactions are still missing a receipt or a memo, and who do I need to chase?",
+      "tools": [
+        "transactions_to_review",
+        "get_transaction",
+        "create_transaction_memo"
+      ],
+      "answer": "11 October transactions still need a receipt or memo, totaling $3,420. Most belong to Sales, including 5 for Marco R. I added a memo to the two I could identify."
+    },
+    {
+      "prompt": "What bills are overdue or due this week, and how much is that in total?",
+      "tools": [
+        "bills_overview",
+        "get_bill"
+      ],
+      "answer": "6 bills are overdue or due this week, totaling $27,940. 2 are overdue, including the Northwind invoice at $8,400, and 4 are due by Friday."
+    },
+    {
+      "prompt": "Lock Sam's card, he just reported it lost",
+      "tools": [
+        "list_users",
+        "list_physical_cards",
+        "suspend_physical_card"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Ramp?",
+      "a": "Yes. Awwtomation hosts a Ramp MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Ramp to Claude?",
+      "a": "Connect Ramp in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Ramp with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Ramp. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Ramp?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What does Awwtomation need to connect Ramp?",
+      "a": "Two values from an app in your Ramp account: its Client ID and Client Secret, under Company, then Developer. You need to be a Ramp admin, and there is nothing to apply for. Awwtomation works out on its own whether the app is a production or a sandbox one, how it signs in, and which scopes it holds, and the connection is locked to the business that owns the app."
+    },
+    {
+      "q": "Why not use Ramp's own MCP server?",
+      "a": "Ramp's own server is built for assistants that a person signs in to directly, and Ramp asks third-party gateways to have their redirect address approved first. Awwtomation connects to Ramp's Developer API instead, which an admin can set up today and which reaches far more of Ramp: accounting setup, custom records, procurement, audit logs and webhooks included."
+    },
+    {
+      "q": "Can the AI see full card numbers?",
+      "a": "No. Awwtomation leaves out Ramp's card vault and embedded card calls and never asks for their permissions, even when your app holds them, so only the last four digits are ever shown. A full card number or security code sent to a tool is refused before it reaches Ramp."
+    }
+  ]
+}

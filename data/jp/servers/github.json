@@ -1,0 +1,82 @@
+{
+  "slug": "github",
+  "jaPath": "/jp/github-mcp/",
+  "seoTitle": "GitHub MCPサーバー：ClaudeでPRとActionsを扱う設定",
+  "description": "ClaudeやChatGPTからGitHubを操作できるホスト型MCPサーバーです。プルリクエストのレビュー、Actionsの失敗調査、Issueの整理、リリースの公開をAIに任せられます。接続は読み取り専用で始まります。",
+  "h1": "GitHub MCPサーバー",
+  "tagline": "リポジトリ、PRとレビュー、Issue、Actionsのログ、リリースまで。GitHubアカウント1つ分をAIの作業範囲にします。",
+  "heroSub": "PRの差分を読んでレビューを残す、落ちたワークフローの原因を突き止めて再実行する、ブランチを切ってコミットしPRを出す、ノート付きでリリースを公開する。こうした日々のGitHub作業を、チャットで頼めるようになります。",
+  "answer": "GitHub MCPサーバーは、GitHubのリポジトリやプルリクエスト、ActionsをClaudeやChatGPTから呼び出せるようにする仕組みです。Awwtomationなら、GitHubの個人用アクセストークンを登録し、AIクライアントにhttps://app.awwtomation.com/mcpを追加するだけで使えます。接続は読み取り専用で始まり、書き込みは許可したときだけ有効になります。",
+  "intro": [
+    "リポジトリとプルリクエストを中心に、Copilotやcode scanningまでGitHub REST APIを広く収録しています。操作の内訳は読み取り630、書き込み553です。よく使う62個が厳選セットとして最初から読み込まれ、残りは必要になったときに検索して呼び出します。REST APIにない操作はGraphQLで補います。",
+    "開発チームなら、CIが落ちた理由の確認、レビュー待ちPRの洗い出し、リリースノートの下書きといった定型作業を任せやすいはずです。GitHubの情報をSlackやNotionなど他の接続と組み合わせて、1回の回答にまとめることもできます。"
+  ],
+  "connectStep": "個人用アクセストークン（Personal access token）を貼り付けて接続します。接続フォームのリンクからGitHubのclassicトークン作成ページを開くと、repo・workflow・projectなどのスコープがあらかじめ選ばれています。有効期限を決めて「Generate token」を押し、表示された値をコピーしてください。特定のリポジトリだけを対象にしたいときは、fine-grainedトークンも使えます。",
+  "boundaryStep": "pulls_merge、push_files、repos_delete_file、actions_create_workflow_dispatchなどの書き込みツールは、AIが呼び出した瞬間に実行されます。そのため新しい接続は、オーナーか管理者が書き込みを許可するまで読み取り専用です。GitHubに届くのは、Awwtomationの同意画面でGitHubを選んだAIクライアントだけです。",
+  "groups": {
+    "Repos": "リポジトリ",
+    "Actions": "Actions",
+    "Pulls": "プルリクエスト",
+    "Issues": "Issue",
+    "Projects": "Projects",
+    "Orgs": "組織",
+    "Users": "ユーザー",
+    "Activity": "アクティビティ",
+    "Agents": "エージェント",
+    "Code scanning": "コードスキャン",
+    "Code security": "コードセキュリティ",
+    "Codespaces": "Codespaces"
+  },
+  "prompts": [
+    {
+      "prompt": "mainのCIがまた落ちています。原因を調べて、テストがたまたま失敗しただけなら落ちたジョブを再実行してください。",
+      "tools": ["actions_list_workflow_runs_for_repo", "get_failed_job_logs", "actions_re_run_workflow_failed_jobs"],
+      "answer": "checkout-flowのテストがタイムアウトしていました。1つ前のコミットでは通っていたため一時的な失敗と判断し、失敗したジョブを再実行中です。"
+    },
+    {
+      "prompt": "請求まわりの修正PRをレビューして、危なそうな箇所にコメントを付けてください。",
+      "tools": ["pulls_list", "pulls_get_diff", "pulls_create_review"],
+      "answer": "PR #318をレビューし、日割り計算の端数処理の変更と、請求先顧客のnullチェック漏れの2点にコメントしました。それ以外は問題なさそうです。"
+    },
+    {
+      "prompt": "package.jsonのバージョンを上げるブランチを作って、PRまで出しておいてください。",
+      "tools": ["repos_get_content", "create_branch", "push_files", "pulls_create"],
+      "answer": "ブランチbump-version-1.4.0でpackage.jsonを1.3.2から1.4.0に更新し、レビュー用にPR #92を作成しました。"
+    },
+    {
+      "prompt": "前回のv2.3.0以降にmainへ入った変更を洗い出し、ノートを付けてv2.4.0をリリースしてください。",
+      "tools": ["repos_compare_commits", "repos_create_release"],
+      "answer": "v2.3.0とmainの差分を機能追加・修正・その他に分けてリリースノートを書き、v2.4.0として公開しました。"
+    }
+  ],
+  "faq": [
+    {
+      "q": "GitHubのMCPサーバーはありますか？",
+      "a": "あります。AwwtomationがGitHub MCPサーバーをホストしているため、ローカルへのインストールやサーバーの運用は必要ありません。AIクライアントにAwwtomationを一度追加し、サインインすれば使えます。"
+    },
+    {
+      "q": "GitHubをClaudeに接続する方法は？",
+      "a": "まずAwwtomationでGitHubを接続します。次にClaudeの「カスタマイズ」>「コネクタ」でカスタムコネクタを追加してhttps://app.awwtomation.com/mcpを入力し、OAuthで許可します。Claude Codeなら「claude mcp add --transport http awwtomation https://app.awwtomation.com/mcp」を1回実行するだけです。"
+    },
+    {
+      "q": "ChatGPTでもGitHub MCPを使えますか？",
+      "a": "使えます。Web版ChatGPTの「プラグイン」で「カスタム MCP サーバーを追加」を選び、URLを入力して認証をOAuthにします。開発者モードは不要です。読み書きの両方ができるのはBusiness・Enterprise・Eduで、Proは読み取りと取得に限られます。CursorやWindsurf、Codexなど他のMCPクライアントでも同じURLで動きます。"
+    },
+    {
+      "q": "AIがGitHubのデータを変更することはありますか？",
+      "a": "許可した場合だけです。Freeプランは読み取り専用です。有料プランでも新しい接続は読み取り専用で始まり、オーナーか管理者が書き込み操作をオンにするまで変更はできません。チームメンバーごと・接続ごとに「アクセスなし」「読み取り」「読み取りと書き込み」も設定できます。"
+    },
+    {
+      "q": "GitHubの接続にはどんなトークンを使いますか？",
+      "a": "使うのは個人用アクセストークン（Personal access token）です。接続フォームのリンクを開くと、classicトークンの作成ページがrepo、workflow、project、gist、read:org、notifications、read:user、user:emailの8スコープを選んだ状態で表示されます。期限を決めて「Generate token」をクリックし、表示されたghp_から始まる値を接続フォームに入れます。リポジトリの削除や組織の管理にかかわるスコープは含まれていないので、そのツールを使いたい場合はdelete_repoやadmin:orgを自分で追加します。github_pat_から始まるfine-grainedトークンでも接続できます。"
+    },
+    {
+      "q": "fine-grainedトークンとclassicトークンはどちらがよいですか？",
+      "a": "範囲を絞りたいならfine-grainedトークンです。届くのは1つのオーナー（自分か1つの組織）で、選んだリポジトリと権限に限られます。ただしGitHubの制約で、Checks APIの呼び出し、Packagesの読み取り、ユーザー所有のProjects、複数組織にまたがる利用はできず、checks_list_for_refなどは失敗します。組織が承認制にしている場合、承認待ちのトークンは公開データしか読めません。classicトークンは、自分のアカウントで見られるすべてのリポジトリに届きます。"
+    },
+    {
+      "q": "SAMLシングルサインオンを使う組織でも使えますか？",
+      "a": "トークンをその組織向けに認可すれば使えます。classicトークンの場合は「Settings」→「Developer settings」→「Personal access tokens」で該当トークンの「Configure SSO」から組織を認可してください。認可するまで、GitHubはその組織のリソースを返しません。fine-grainedトークンは、作成時にその組織をリソースオーナーに選べば認可されます。組織がclassicトークンを禁止している場合は、GitHubが403を返します。"
+    }
+  ]
+}

@@ -1,0 +1,1126 @@
+{
+  "slug": "recharge",
+  "name": "Recharge",
+  "logo": "/connections/recharge.webp",
+  "category": "ecom",
+  "categoryLabel": "Ecommerce",
+  "color": "#0129f1",
+  "seoTitle": "Recharge MCP Server: Connect Recharge to Claude & ChatGPT",
+  "description": "Hosted Recharge MCP server for Claude and ChatGPT. Subscriptions, upcoming charges and skips, orders, one-time add-ons. Read-only to start, free plan.",
+  "h1": "Recharge MCP server",
+  "tagline": "Subscriptions, upcoming charges and skips, orders, one-time add-ons, discounts and subscriber accounts on your Recharge store.",
+  "heroSub": "Skip one item in a subscriber's next box, move a charge date, swap a variant, put a discount on every future charge, refund a paid charge and count active subscribers in one call.",
+  "answer": "Yes, Recharge works with MCP. Connect Recharge to Awwtomation with the API key or token Recharge issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 137 Recharge tools, read-only until you allow writes.",
+  "intro": [
+    "Every Recharge Admin API tool the agent can call, each sent with the API version it needs, plus the Recharge webhook events Awwtomation can watch.",
+    "Teams use it to run the store without switching tabs: the assistant reads Recharge, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "Paste an Admin API token from the Recharge merchant portal: Tools & apps → API tokens → Create an API Token (not the Storefront token). Give it Read and Write for what the AI may change, and Store read access so the connection shows your store name.",
+  "boundaryStep": "Cancelling a subscription, skipping a charge and refund_charge take effect as soon as the AI calls them. Tick Recharge on the Awwtomation consent screen only for clients that need it, or give the token Read access only if the AI should just look.",
+  "stats": {
+    "tools": 137,
+    "read": 55,
+    "write": 82,
+    "groups": 21,
+    "triggers": 47
+  },
+  "groups": [
+    "Subscriptions",
+    "Charges",
+    "Addresses",
+    "Customers",
+    "Collections",
+    "Discounts",
+    "Orders",
+    "Credits",
+    "Plans",
+    "Async batches",
+    "Metafields",
+    "Products"
+  ],
+  "tools": [
+    {
+      "name": "recharge_activate_subscription",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": true,
+      "summary": "Reactivate a cancelled subscription."
+    },
+    {
+      "name": "recharge_cancel_subscription",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": true,
+      "summary": "Cancel an active subscription."
+    },
+    {
+      "name": "recharge_count_subscriptions",
+      "group": "Subscriptions",
+      "access": "read",
+      "curated": true,
+      "summary": "Count subscriptions, optionally by status (ACTIVE / CANCELLED / EXPIRED), customer, address, variant or dates."
+    },
+    {
+      "name": "recharge_create_subscription",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a subscription on an address: a product variant (external_variant_id) with a charge/order interval and a first charge date."
+    },
+    {
+      "name": "recharge_get_subscription",
+      "group": "Subscriptions",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one subscription with price, quantity, interval, next charge date and status (include address, customer, metafields...)."
+    },
+    {
+      "name": "recharge_list_subscriptions",
+      "group": "Subscriptions",
+      "access": "read",
+      "curated": true,
+      "summary": "List subscriptions filtered by status, customer, address, variant, dates or ids."
+    },
+    {
+      "name": "recharge_set_subscription_next_charge_date",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": true,
+      "summary": "Move a subscription's next charge date (YYYY-MM-DD)."
+    },
+    {
+      "name": "recharge_update_subscription",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": true,
+      "summary": "Update a subscription: quantity, price, variant, interval, properties, SKU or title."
+    },
+    {
+      "name": "recharge_apply_charge_discount",
+      "group": "Charges",
+      "access": "write",
+      "curated": true,
+      "summary": "Apply a discount (by discount_code or discount_id) to one queued charge."
+    },
+    {
+      "name": "recharge_count_charges",
+      "group": "Charges",
+      "access": "read",
+      "curated": true,
+      "summary": "Count charges, optionally by status, customer, address, subscription, discount or scheduled date."
+    },
+    {
+      "name": "recharge_get_charge",
+      "group": "Charges",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one charge with its line items, discounts, shipping, taxes and status."
+    },
+    {
+      "name": "recharge_list_charges",
+      "group": "Charges",
+      "access": "read",
+      "curated": true,
+      "summary": "List charges (scheduled, queued, paid, failed, refunded, skipped) filtered by status, customer, address, dates or discount."
+    },
+    {
+      "name": "recharge_refund_charge",
+      "group": "Charges",
+      "access": "write",
+      "curated": true,
+      "summary": "Refund a paid charge in full (full_refund: true) or partially (amount)."
+    },
+    {
+      "name": "recharge_skip_charge",
+      "group": "Charges",
+      "access": "write",
+      "curated": true,
+      "summary": "Skip one or more subscriptions/onetimes (purchase_item_ids) in a queued charge."
+    },
+    {
+      "name": "recharge_unskip_charge",
+      "group": "Charges",
+      "access": "write",
+      "curated": true,
+      "summary": "Unskip previously skipped purchase items (purchase_item_ids) in a charge."
+    },
+    {
+      "name": "recharge_count_customers",
+      "group": "Customers",
+      "access": "read",
+      "curated": true,
+      "summary": "Count customers, optionally by status (ACTIVE / INACTIVE) and created/updated dates."
+    },
+    {
+      "name": "recharge_get_customer",
+      "group": "Customers",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one customer, optionally with addresses, subscriptions, payment methods, metafields (include)."
+    },
+    {
+      "name": "recharge_get_customer_delivery_schedule",
+      "group": "Customers",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a customer's projected upcoming deliveries (what ships when) for up to 365 days."
+    },
+    {
+      "name": "recharge_list_addresses",
+      "group": "Addresses",
+      "access": "read",
+      "curated": true,
+      "summary": "List addresses, filtered by customer, discount, dates or ids."
+    },
+    {
+      "name": "recharge_list_customers",
+      "group": "Customers",
+      "access": "read",
+      "curated": true,
+      "summary": "List customers, filtered by email, external (Shopify) customer id, dates, ids or hash."
+    },
+    {
+      "name": "recharge_update_address",
+      "group": "Addresses",
+      "access": "write",
+      "curated": true,
+      "summary": "Update an address: shipping fields, order note/attributes, its payment method, or apply/remove its discount."
+    },
+    {
+      "name": "recharge_update_customer",
+      "group": "Customers",
+      "access": "write",
+      "curated": true,
+      "summary": "Update a customer's name, email, phone, external id or tax exemption."
+    },
+    {
+      "name": "recharge_create_discount",
+      "group": "Discounts",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a discount code (percentage, fixed_amount or shipping) with usage limits, dates and product scope."
+    },
+    {
+      "name": "recharge_get_order",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one order (a processed or scheduled prepaid shipment) with line items, addresses and totals."
+    },
+    {
+      "name": "recharge_list_discounts",
+      "group": "Discounts",
+      "access": "read",
+      "curated": true,
+      "summary": "List discounts, filtered by code, value type, status, dates or ids."
+    },
+    {
+      "name": "recharge_list_orders",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "List orders filtered by customer, address, charge, status, type, dates or external order id."
+    },
+    {
+      "name": "recharge_list_plans",
+      "group": "Plans",
+      "access": "read",
+      "curated": true,
+      "summary": "List plans (subscription/prepaid/onetime options with intervals and discounts) per product."
+    },
+    {
+      "name": "recharge_create_onetime",
+      "group": "One-time products",
+      "access": "write",
+      "curated": true,
+      "summary": "Add an one-time product to an address's next (or a chosen) charge."
+    },
+    {
+      "name": "recharge_list_onetimes",
+      "group": "One-time products",
+      "access": "read",
+      "curated": true,
+      "summary": "List one-time products, filtered by customer, address, variant, dates or ids."
+    },
+    {
+      "name": "recharge_list_payment_methods",
+      "group": "Payment methods",
+      "access": "read",
+      "curated": true,
+      "summary": "List payment methods (card/PayPal/etc."
+    },
+    {
+      "name": "recharge_get_store",
+      "group": "Store",
+      "access": "read",
+      "curated": true,
+      "summary": "Get store details: name, email, currency, timezone, e-commerce platform, checkout platform and default API version."
+    },
+    {
+      "name": "recharge_list_events",
+      "group": "Events",
+      "access": "read",
+      "curated": true,
+      "summary": "List store events from the last 7 days: what changed on which object, by whom (API, customer portal, merchant portal, Recharge)."
+    },
+    {
+      "name": "recharge_bulk_create_subscriptions",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Create up to 20 subscriptions on one address in one call."
+    },
+    {
+      "name": "recharge_bulk_delete_subscriptions",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete up to 20 subscriptions on one address in one call."
+    },
+    {
+      "name": "recharge_bulk_update_subscriptions",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Update up to 20 subscriptions on one address in one call."
+    },
+    {
+      "name": "recharge_change_subscription_address",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Move a subscription to another address of the same customer."
+    },
+    {
+      "name": "recharge_delete_subscription",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Permanently delete a subscription."
+    },
+    {
+      "name": "recharge_gift_skipped_subscriptions",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Skip purchase items and send them as a gift to a recipient address."
+    },
+    {
+      "name": "recharge_add_charge_free_gift",
+      "group": "Charges",
+      "access": "write",
+      "curated": false,
+      "summary": "Add free gift variants to a queued charge."
+    },
+    {
+      "name": "recharge_capture_charge_payment",
+      "group": "Charges",
+      "access": "write",
+      "curated": false,
+      "summary": "Capture the funds of a previously authorized charge (authorize/capture flow, within 7 days)."
+    },
+    {
+      "name": "recharge_process_charge",
+      "group": "Charges",
+      "access": "write",
+      "curated": false,
+      "summary": "Process (bill) a queued or errored charge right now."
+    },
+    {
+      "name": "recharge_remove_charge_discount",
+      "group": "Charges",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove the discount from one queued charge without deleting the discount."
+    },
+    {
+      "name": "recharge_remove_charge_free_gift",
+      "group": "Charges",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove free gift variants from a queued charge."
+    },
+    {
+      "name": "recharge_reschedule_charge",
+      "group": "Charges",
+      "access": "write",
+      "curated": false,
+      "summary": "Move a queued charge to a new date."
+    },
+    {
+      "name": "recharge_count_addresses",
+      "group": "Addresses",
+      "access": "read",
+      "curated": false,
+      "summary": "Count addresses, optionally by discount or dates."
+    },
+    {
+      "name": "recharge_create_address",
+      "group": "Addresses",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a shipping address for an existing Recharge customer (subscriptions and charges hang off addresses)."
+    },
+    {
+      "name": "recharge_create_customer",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a customer in Recharge."
+    },
+    {
+      "name": "recharge_delete_address",
+      "group": "Addresses",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an address."
+    },
+    {
+      "name": "recharge_delete_customer",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a customer AND cancel/delete all of their addresses, subscriptions and onetimes."
+    },
+    {
+      "name": "recharge_get_address",
+      "group": "Addresses",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one address, optionally with its customer, subscriptions, payment methods, discount and charge activity (include)."
+    },
+    {
+      "name": "recharge_get_customer_credit_summary",
+      "group": "Customers",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a customer's store-credit balance summary."
+    },
+    {
+      "name": "recharge_merge_addresses",
+      "group": "Addresses",
+      "access": "write",
+      "curated": false,
+      "summary": "Merge up to 10 source addresses into one target address (all must share one presentment currency)."
+    },
+    {
+      "name": "recharge_send_customer_notification",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Email a customer a Recharge notification template: upcoming_charge, get_account_access, or shopify_update_payment_information."
+    },
+    {
+      "name": "recharge_skip_address_future_charge",
+      "group": "Addresses",
+      "access": "write",
+      "curated": false,
+      "summary": "Skip a future charge date for some of an address's subscriptions (creates a SKIPPED charge for that date if none exists)."
+    },
+    {
+      "name": "recharge_validate_address",
+      "group": "Addresses",
+      "access": "read",
+      "curated": false,
+      "summary": "Validate a US shipping address (street, city, state, zip) before using it."
+    },
+    {
+      "name": "recharge_add_collection_products",
+      "group": "Collections",
+      "access": "write",
+      "curated": false,
+      "summary": "Add products (by external product id) to a collection."
+    },
+    {
+      "name": "recharge_apply_address_discount",
+      "group": "Discounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Apply a discount (discount_code or discount_id) to an address so it applies to all its future charges."
+    },
+    {
+      "name": "recharge_change_order_variant",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Swap the Shopify variant on a scheduled order's line item."
+    },
+    {
+      "name": "recharge_clone_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Clone an order onto a successful prepaid charge, scheduled for a new date."
+    },
+    {
+      "name": "recharge_count_discounts",
+      "group": "Discounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Count discounts, optionally by status, discount_type or dates."
+    },
+    {
+      "name": "recharge_count_orders",
+      "group": "Orders",
+      "access": "read",
+      "curated": false,
+      "summary": "Count orders, optionally by status, customer, address, charge, subscription or dates."
+    },
+    {
+      "name": "recharge_create_collection",
+      "group": "Collections",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a product collection in Recharge (used by bundles and the customer portal)."
+    },
+    {
+      "name": "recharge_delay_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Delay the next queued prepaid order by one interval (later orders and charges shift too)."
+    },
+    {
+      "name": "recharge_delete_collection",
+      "group": "Collections",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a collection that is not in use in the customer portal."
+    },
+    {
+      "name": "recharge_delete_discount",
+      "group": "Discounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a discount."
+    },
+    {
+      "name": "recharge_delete_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a scheduled (queued) order."
+    },
+    {
+      "name": "recharge_get_collection",
+      "group": "Collections",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one Recharge product collection."
+    },
+    {
+      "name": "recharge_get_discount",
+      "group": "Discounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one discount with its value, status, usage limits and product scope."
+    },
+    {
+      "name": "recharge_list_collection_products",
+      "group": "Collections",
+      "access": "read",
+      "curated": false,
+      "summary": "List which products are in which collections."
+    },
+    {
+      "name": "recharge_list_collections",
+      "group": "Collections",
+      "access": "read",
+      "curated": false,
+      "summary": "List Recharge product collections, optionally by title."
+    },
+    {
+      "name": "recharge_remove_address_discount",
+      "group": "Discounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove the discount from an address (or from one charge) without deleting the discount."
+    },
+    {
+      "name": "recharge_remove_collection_products",
+      "group": "Collections",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove products (by external product id) from a collection."
+    },
+    {
+      "name": "recharge_update_collection",
+      "group": "Collections",
+      "access": "write",
+      "curated": false,
+      "summary": "Rename a collection or change its description or sort order."
+    },
+    {
+      "name": "recharge_update_discount",
+      "group": "Discounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a discount's value, code, status, dates, usage limits or product scope."
+    },
+    {
+      "name": "recharge_update_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a scheduled order: addresses, customer, line items, scheduled_at, external order id or status."
+    },
+    {
+      "name": "recharge_bulk_create_plans",
+      "group": "Plans",
+      "access": "write",
+      "curated": false,
+      "summary": "Create up to 20 plans for one product in one call."
+    },
+    {
+      "name": "recharge_bulk_delete_plans",
+      "group": "Plans",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete up to 20 plans of one product in one call."
+    },
+    {
+      "name": "recharge_bulk_update_plans",
+      "group": "Plans",
+      "access": "write",
+      "curated": false,
+      "summary": "Update up to 20 plans of one product in one call."
+    },
+    {
+      "name": "recharge_create_credit_account",
+      "group": "Credits",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a store-credit account for a customer (Recharge Retain)."
+    },
+    {
+      "name": "recharge_create_credit_adjustment",
+      "group": "Credits",
+      "access": "write",
+      "curated": false,
+      "summary": "Add (credit) or deduct (debit) store credit on a credit account."
+    },
+    {
+      "name": "recharge_create_plan",
+      "group": "Plans",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a subscription/prepaid/onetime plan (interval + discount) for a product."
+    },
+    {
+      "name": "recharge_delete_plan",
+      "group": "Plans",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a plan."
+    },
+    {
+      "name": "recharge_get_credit_account",
+      "group": "Credits",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one store-credit account with its balance (Recharge Retain)."
+    },
+    {
+      "name": "recharge_list_credit_account_adjustments",
+      "group": "Credits",
+      "access": "read",
+      "curated": false,
+      "summary": "List the credit adjustments (credits and debits) of one credit account (Recharge Retain)."
+    },
+    {
+      "name": "recharge_list_credit_accounts",
+      "group": "Credits",
+      "access": "read",
+      "curated": false,
+      "summary": "List store-credit accounts, filtered by customer or expiry (Recharge Retain)."
+    },
+    {
+      "name": "recharge_list_credit_adjustments",
+      "group": "Credits",
+      "access": "read",
+      "curated": false,
+      "summary": "List credit adjustments (credits and debits) across all credit accounts (Recharge Retain)."
+    },
+    {
+      "name": "recharge_update_credit_account",
+      "group": "Credits",
+      "access": "write",
+      "curated": false,
+      "summary": "Rename a credit account, change its expiry, or assign it to a customer (Recharge Retain)."
+    },
+    {
+      "name": "recharge_update_plan",
+      "group": "Plans",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a plan's title, discount, intervals, channel visibility or sort order."
+    },
+    {
+      "name": "recharge_add_async_batch_tasks",
+      "group": "Async batches",
+      "access": "write",
+      "curated": false,
+      "summary": "Add up to 1,000 tasks to an async batch before processing it."
+    },
+    {
+      "name": "recharge_count_metafields",
+      "group": "Metafields",
+      "access": "read",
+      "curated": false,
+      "summary": "Count metafields for one owner resource type."
+    },
+    {
+      "name": "recharge_count_products",
+      "group": "Products",
+      "access": "read",
+      "curated": false,
+      "summary": "Count products in the Recharge product catalog."
+    },
+    {
+      "name": "recharge_create_async_batch",
+      "group": "Async batches",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an async batch (a bulk job) of one batch_type, e.g. discount_create or bulk_plans_create."
+    },
+    {
+      "name": "recharge_create_metafield",
+      "group": "Metafields",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a metafield (custom key/value) on a store, customer, address, subscription, order or charge."
+    },
+    {
+      "name": "recharge_create_product",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a product to the Recharge product catalog (Custom stores)."
+    },
+    {
+      "name": "recharge_create_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Subscribe a URL to a Recharge event topic (e.g. subscription/created, charge/failed)."
+    },
+    {
+      "name": "recharge_delete_metafield",
+      "group": "Metafields",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a metafield."
+    },
+    {
+      "name": "recharge_delete_product",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a product from the Recharge product catalog (Custom stores)."
+    },
+    {
+      "name": "recharge_delete_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a webhook subscription."
+    },
+    {
+      "name": "recharge_get_async_batch",
+      "group": "Async batches",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an async batch's status and its success / failure task counts."
+    },
+    {
+      "name": "recharge_get_metafield",
+      "group": "Metafields",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one metafield by id."
+    },
+    {
+      "name": "recharge_get_product",
+      "group": "Products",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one Recharge catalog product by its external product id (Custom stores)."
+    },
+    {
+      "name": "recharge_get_webhook",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one webhook subscription."
+    },
+    {
+      "name": "recharge_list_async_batch_tasks",
+      "group": "Async batches",
+      "access": "read",
+      "curated": false,
+      "summary": "List the tasks of an async batch with each task's status and result."
+    },
+    {
+      "name": "recharge_list_async_batches",
+      "group": "Async batches",
+      "access": "read",
+      "curated": false,
+      "summary": "List async batches (bulk jobs) with their status."
+    },
+    {
+      "name": "recharge_list_metafields",
+      "group": "Metafields",
+      "access": "read",
+      "curated": false,
+      "summary": "List metafields for one owner resource type (owner_resource is required), optionally one owner id."
+    },
+    {
+      "name": "recharge_list_products",
+      "group": "Products",
+      "access": "read",
+      "curated": false,
+      "summary": "List products in the Recharge product catalog."
+    },
+    {
+      "name": "recharge_list_webhooks",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "List the store's webhook subscriptions (a private token sees all of them)."
+    },
+    {
+      "name": "recharge_process_async_batch",
+      "group": "Async batches",
+      "access": "write",
+      "curated": false,
+      "summary": "Start processing an async batch (its tasks run in the background)."
+    },
+    {
+      "name": "recharge_test_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Send an empty test delivery to a webhook's URL."
+    },
+    {
+      "name": "recharge_update_metafield",
+      "group": "Metafields",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a metafield's value, value type, description or owner."
+    },
+    {
+      "name": "recharge_update_product",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a Recharge catalog product (Custom stores)."
+    },
+    {
+      "name": "recharge_update_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a webhook's URL, topic, API version or included objects."
+    },
+    {
+      "name": "recharge_create_bundle_selection",
+      "group": "Bundles",
+      "access": "write",
+      "curated": false,
+      "summary": "Choose the contents of a bundle subscription for its upcoming shipment (Recharge Plus)."
+    },
+    {
+      "name": "recharge_create_checkout",
+      "group": "Checkouts",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Recharge checkout (BigCommerce / Custom stores only; Shopify checkouts go through Shopify)."
+    },
+    {
+      "name": "recharge_create_payment_method",
+      "group": "Payment methods",
+      "access": "write",
+      "curated": false,
+      "summary": "Store a tokenized payment method for a customer (BigCommerce / Custom / RCS stores; never raw card data)."
+    },
+    {
+      "name": "recharge_delete_bundle_selection",
+      "group": "Bundles",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a bundle selection (Recharge Plus)."
+    },
+    {
+      "name": "recharge_delete_onetime",
+      "group": "One-time products",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an one-time product before it is charged."
+    },
+    {
+      "name": "recharge_delete_payment_method",
+      "group": "Payment methods",
+      "access": "write",
+      "curated": false,
+      "summary": "Permanently delete a payment method (BigCommerce / Custom / RCS)."
+    },
+    {
+      "name": "recharge_get_bundle_selection",
+      "group": "Bundles",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one bundle selection: the items chosen for a bundle subscription (Recharge Plus)."
+    },
+    {
+      "name": "recharge_get_checkout",
+      "group": "Checkouts",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a Recharge checkout by its token (BigCommerce / Custom stores only)."
+    },
+    {
+      "name": "recharge_get_checkout_shipping_rates",
+      "group": "Checkouts",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the available shipping rates for a Recharge checkout (BigCommerce / Custom only)."
+    },
+    {
+      "name": "recharge_get_onetime",
+      "group": "One-time products",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one one-time product."
+    },
+    {
+      "name": "recharge_get_payment_method",
+      "group": "Payment methods",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one payment method (type, processor, card brand/last4, billing address, status)."
+    },
+    {
+      "name": "recharge_list_bundle_selections",
+      "group": "Bundles",
+      "access": "read",
+      "curated": false,
+      "summary": "List bundle selections, filtered by purchase item (bundle subscription) or bundle variant (Recharge Plus)."
+    },
+    {
+      "name": "recharge_process_checkout",
+      "group": "Checkouts",
+      "access": "write",
+      "curated": false,
+      "summary": "Charge a Recharge checkout with a tokenized payment method (BigCommerce / Custom only)."
+    },
+    {
+      "name": "recharge_update_bundle_selection",
+      "group": "Bundles",
+      "access": "write",
+      "curated": false,
+      "summary": "Change the contents chosen for a bundle subscription (Recharge Plus)."
+    },
+    {
+      "name": "recharge_update_checkout",
+      "group": "Checkouts",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a Recharge checkout: line items, addresses, email, discount, shipping (BigCommerce / Custom only)."
+    },
+    {
+      "name": "recharge_update_onetime",
+      "group": "One-time products",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an one-time product: quantity, price, date, variant, address or properties."
+    },
+    {
+      "name": "recharge_update_payment_method",
+      "group": "Payment methods",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a payment method's billing address, default flag or processor (BigCommerce / Custom / RCS)."
+    },
+    {
+      "name": "recharge_create_customer_entitlement",
+      "group": "Entitlements",
+      "access": "write",
+      "curated": false,
+      "summary": "Grant a customer an entitlement feature, optionally with an expiry."
+    },
+    {
+      "name": "recharge_delete_customer_entitlement",
+      "group": "Entitlements",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove an entitlement from a customer."
+    },
+    {
+      "name": "recharge_list_customer_entitlements",
+      "group": "Entitlements",
+      "access": "read",
+      "curated": false,
+      "summary": "List a customer's entitlements (granted features such as membership perks, with expiry)."
+    },
+    {
+      "name": "recharge_update_customer_entitlement",
+      "group": "Entitlements",
+      "access": "write",
+      "curated": false,
+      "summary": "Change when a customer's entitlement expires."
+    },
+    {
+      "name": "recharge_get_account",
+      "group": "Account",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one Recharge staff account."
+    },
+    {
+      "name": "recharge_get_token_information",
+      "group": "Account",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the API token's name, contact email and granted permission scopes."
+    },
+    {
+      "name": "recharge_list_accounts",
+      "group": "Account",
+      "access": "read",
+      "curated": false,
+      "summary": "List the store's Recharge staff accounts."
+    },
+    {
+      "name": "recharge_list_shipping_countries",
+      "group": "Store",
+      "access": "read",
+      "curated": false,
+      "summary": "List the countries the store ships to."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Subscription created",
+      "description": "A customer starts a new subscription, at checkout or through the API."
+    },
+    {
+      "label": "Subscription updated",
+      "description": "A subscription changes, such as its quantity, price, product or next charge date."
+    },
+    {
+      "label": "Subscription cancelled",
+      "description": "A subscription is cancelled by the customer, your team or the API."
+    },
+    {
+      "label": "Subscription reactivated",
+      "description": "A cancelled subscription is turned back on."
+    },
+    {
+      "label": "Subscription paused",
+      "description": "A customer pauses a subscription from the customer portal."
+    },
+    {
+      "label": "Subscription skipped",
+      "description": "A subscription is skipped in an upcoming charge."
+    },
+    {
+      "label": "Subscription unskipped",
+      "description": "A skipped subscription is put back into an upcoming charge."
+    },
+    {
+      "label": "Subscription product swapped",
+      "description": "A subscription is switched to a different product or variant."
+    },
+    {
+      "label": "Subscription left a skipped charge",
+      "description": "A subscription drops out of a skipped charge because the charge moved or its frequency changed."
+    },
+    {
+      "label": "Subscription deleted",
+      "description": "A subscription is permanently deleted."
+    },
+    {
+      "label": "Charge created",
+      "description": "A new upcoming charge is scheduled."
+    },
+    {
+      "label": "Charge coming up",
+      "description": "A charge is a few days away, 3 by default or as set in your notification settings."
+    }
+  ],
+  "fields": [
+    {
+      "label": "Admin API token",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://docs.getrecharge.com/docs/recharge-api-key",
+  "prompts": [
+    {
+      "prompt": "Skip the protein bars in Dana Lee's next box but keep the coffee",
+      "tools": [
+        "list_customers",
+        "list_charges",
+        "get_charge",
+        "skip_charge"
+      ],
+      "answer": "Done. The protein bars are skipped on Dana Lee's next charge, and the coffee is still in her box. The next charge date stays March 12."
+    },
+    {
+      "prompt": "How many active subscribers do we have, and how many charges failed this month",
+      "tools": [
+        "count_subscriptions",
+        "count_charges"
+      ],
+      "answer": "You have 1,284 active subscribers. This month 37 charges failed, about 2.9% of 1,290 attempts, most of them expired cards."
+    },
+    {
+      "prompt": "Create a WINBACK20 code for 20% off and apply it to every future charge on Sam Ortiz's address",
+      "tools": [
+        "create_discount",
+        "list_customers",
+        "list_addresses",
+        "update_address"
+      ],
+      "answer": "Done. WINBACK20 is created for 20% off and applied to Sam Ortiz's address, so it will apply to all of his future charges."
+    },
+    {
+      "prompt": "Who cancelled in the last 7 days, and what reasons did they give",
+      "tools": [
+        "list_subscriptions",
+        "get_customer"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Recharge?",
+      "a": "Yes. Awwtomation hosts a Recharge MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Recharge to Claude?",
+      "a": "Connect Recharge in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Recharge with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Recharge. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Recharge?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Which Recharge API token does the MCP server need?",
+      "a": "One Admin API token. In the Recharge merchant portal open Tools & apps → API tokens → Create an API Token, then set Read and Write access for the resources the AI may change, or Read access only for a look-only setup. Include Store read access so Awwtomation can label the connection with your store name. A Storefront API token (it starts with strfnt_) is rejected at connect, because it can't call the Admin API."
+    },
+    {
+      "q": "Can I connect two Recharge stores to one Awwtomation workspace?",
+      "a": "No. A Recharge API token belongs to exactly one store and a Awwtomation workspace holds one Recharge connection, so every call is scoped to that store. To work on a second store, connect it in a separate Awwtomation workspace with that store's own token. The connection profile tells the AI which store, currency, timezone and checkout platform it is working in."
+    },
+    {
+      "q": "Why can't the AI see Recharge charges older than 90 days?",
+      "a": "Recharge no longer returns them. Since March 2025, processed charges older than 90 days drop out of Recharge's charge endpoints, so the connector points the AI at list_orders for billing history instead. Charges are still the place for anything upcoming: status queued means a scheduled bill, and skip_charge, unskip_charge and apply_charge_discount act on those."
+    }
+  ]
+}

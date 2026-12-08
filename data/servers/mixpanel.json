@@ -1,0 +1,910 @@
+{
+  "slug": "mixpanel",
+  "name": "Mixpanel",
+  "logo": "/connections/mixpanel.svg",
+  "category": "analytics",
+  "categoryLabel": "Analytics & SEO",
+  "color": "#7856ff",
+  "seoTitle": "Mixpanel MCP Server: Connect Mixpanel to Claude & ChatGPT",
+  "description": "Hosted Mixpanel MCP server for Claude and ChatGPT. Funnel, retention and segmentation queries, saved reports, cohorts and user profiles from one project.",
+  "h1": "Mixpanel MCP server",
+  "tagline": "Funnel, retention and segmentation queries, saved reports, cohorts and user profiles from one project.",
+  "heroSub": "Run segmentation, funnel and retention queries, export raw events, pull JQL results, and write back user and group profiles, scoped to the single project the service account points at.",
+  "answer": "Yes, Mixpanel works with MCP. Connect Mixpanel to Awwtomation with the API key or token Mixpanel issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 105 Mixpanel tools, read-only until you allow writes.",
+  "intro": [
+    "Every query, export, import and profile call an agent can make on this connection, plus the drops and spikes Awwtomation can watch for.",
+    "Teams use it to answer questions about traffic and performance without switching tabs: the assistant reads Mixpanel, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "Make a service account in Organization Settings → Service Accounts, then paste the Service Account username, Service Account secret and Project ID. Data region (us, eu, or in) is optional. One project per connection.",
+  "boundaryStep": "Profile deletes, schema deletes and event imports run as soon as the AI calls them. Tick Mixpanel on the Awwtomation consent screen only for clients that should write data. A read-only teammate stays on queries and exports, and the rest of the catalog stays searchable.",
+  "stats": {
+    "tools": 105,
+    "read": 44,
+    "write": 61,
+    "groups": 41,
+    "triggers": 9
+  },
+  "groups": [
+    "Warehouse imports",
+    "User profiles",
+    "Group profiles",
+    "Event breakdown",
+    "Experiment actions",
+    "Experiment management",
+    "Flag management",
+    "Segmentation",
+    "Delete schemas",
+    "Identities",
+    "Project membership",
+    "Retrieve pipelines"
+  ],
+  "tools": [
+    {
+      "name": "mixpanel_profile_batch_update",
+      "group": "User profiles",
+      "access": "write",
+      "curated": true,
+      "summary": "Update Multiple Profiles."
+    },
+    {
+      "name": "mixpanel_profile_set",
+      "group": "User profiles",
+      "access": "write",
+      "curated": true,
+      "summary": "Set Property."
+    },
+    {
+      "name": "mixpanel_group_set_property",
+      "group": "Group profiles",
+      "access": "write",
+      "curated": true,
+      "summary": "Update Property."
+    },
+    {
+      "name": "mixpanel_list_recent_events",
+      "group": "Event breakdown",
+      "access": "read",
+      "curated": true,
+      "summary": "Aggregate Event Counts."
+    },
+    {
+      "name": "mixpanel_query_event_properties",
+      "group": "Event breakdown",
+      "access": "read",
+      "curated": true,
+      "summary": "Aggregrated Event Property Values."
+    },
+    {
+      "name": "mixpanel_query_events_top_properties",
+      "group": "Event breakdown",
+      "access": "read",
+      "curated": true,
+      "summary": "Top Event Properties."
+    },
+    {
+      "name": "mixpanel_query_events_top_property_values",
+      "group": "Event breakdown",
+      "access": "read",
+      "curated": true,
+      "summary": "Top Event Property Values."
+    },
+    {
+      "name": "mixpanel_query_months_top_event_names",
+      "group": "Event breakdown",
+      "access": "read",
+      "curated": true,
+      "summary": "Top Events."
+    },
+    {
+      "name": "mixpanel_query_top_events",
+      "group": "Event breakdown",
+      "access": "read",
+      "curated": true,
+      "summary": "Today's Top Events."
+    },
+    {
+      "name": "mixpanel_segmentation_numeric_query",
+      "group": "Segmentation",
+      "access": "read",
+      "curated": true,
+      "summary": "Numerically Bucket."
+    },
+    {
+      "name": "mixpanel_segmentation_query",
+      "group": "Segmentation",
+      "access": "read",
+      "curated": true,
+      "summary": "Query Segmentation Report."
+    },
+    {
+      "name": "mixpanel_segmentation_query_average",
+      "group": "Segmentation",
+      "access": "read",
+      "curated": true,
+      "summary": "Numerically Average."
+    },
+    {
+      "name": "mixpanel_segmentation_sum_query",
+      "group": "Segmentation",
+      "access": "read",
+      "curated": true,
+      "summary": "Numerically Sum."
+    },
+    {
+      "name": "mixpanel_list_all_schemas_for_project",
+      "group": "Retrieve schemas",
+      "access": "read",
+      "curated": true,
+      "summary": "List Schemas."
+    },
+    {
+      "name": "mixpanel_list_project_service_accounts",
+      "group": "Project membership",
+      "access": "read",
+      "curated": true,
+      "summary": "List Service Accounts For Project."
+    },
+    {
+      "name": "mixpanel_funnels_list_saved",
+      "group": "Funnels",
+      "access": "read",
+      "curated": true,
+      "summary": "List Saved Funnels."
+    },
+    {
+      "name": "mixpanel_funnels_query",
+      "group": "Funnels",
+      "access": "read",
+      "curated": true,
+      "summary": "Query Saved Report."
+    },
+    {
+      "name": "mixpanel_import_events",
+      "group": "Events",
+      "access": "write",
+      "curated": true,
+      "summary": "Import Events"
+    },
+    {
+      "name": "mixpanel_list_all_annotations_for_project",
+      "group": "Retrieve annotations",
+      "access": "read",
+      "curated": true,
+      "summary": "List Annotations."
+    },
+    {
+      "name": "mixpanel_list_lookup_tables",
+      "group": "Lookup tables",
+      "access": "read",
+      "curated": true,
+      "summary": "List Lookup Tables."
+    },
+    {
+      "name": "mixpanel_retention_frequency_query",
+      "group": "Retention",
+      "access": "read",
+      "curated": true,
+      "summary": "Query Frequency Report"
+    },
+    {
+      "name": "mixpanel_retention_query",
+      "group": "Retention",
+      "access": "read",
+      "curated": true,
+      "summary": "Query Retention Report"
+    },
+    {
+      "name": "mixpanel_activity_stream_query",
+      "group": "Activity feed",
+      "access": "read",
+      "curated": true,
+      "summary": "Profile Event Activity"
+    },
+    {
+      "name": "mixpanel_cohorts_list",
+      "group": "Cohorts",
+      "access": "read",
+      "curated": true,
+      "summary": "List Saved Cohorts."
+    },
+    {
+      "name": "mixpanel_create_annotation",
+      "group": "Create annotations",
+      "access": "write",
+      "curated": true,
+      "summary": "Create Annotations."
+    },
+    {
+      "name": "mixpanel_engage_query",
+      "group": "Engage",
+      "access": "read",
+      "curated": true,
+      "summary": "Query Profiles"
+    },
+    {
+      "name": "mixpanel_raw_event_export",
+      "group": "Export",
+      "access": "read",
+      "curated": true,
+      "summary": "Download Data."
+    },
+    {
+      "name": "mixpanel_insights_query",
+      "group": "Everything else",
+      "access": "read",
+      "curated": true,
+      "summary": "Query Saved Report."
+    },
+    {
+      "name": "mixpanel_query_jql",
+      "group": "Everything else",
+      "access": "read",
+      "curated": true,
+      "summary": "Custom JQL Query"
+    },
+    {
+      "name": "mixpanel_create_event_stream_import",
+      "group": "Warehouse imports",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an event stream import."
+    },
+    {
+      "name": "mixpanel_create_groups_import",
+      "group": "Warehouse imports",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a groups import."
+    },
+    {
+      "name": "mixpanel_create_lookup_table_import",
+      "group": "Warehouse imports",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a lookup table import."
+    },
+    {
+      "name": "mixpanel_create_people_import",
+      "group": "Warehouse imports",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a people (user profiles) import."
+    },
+    {
+      "name": "mixpanel_delete_warehouse_import",
+      "group": "Warehouse imports",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a warehouse import."
+    },
+    {
+      "name": "mixpanel_get_import_history",
+      "group": "Warehouse imports",
+      "access": "read",
+      "curated": false,
+      "summary": "Get import job history."
+    },
+    {
+      "name": "mixpanel_get_warehouse_import",
+      "group": "Warehouse imports",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a specific warehouse import."
+    },
+    {
+      "name": "mixpanel_list_warehouse_imports",
+      "group": "Warehouse imports",
+      "access": "read",
+      "curated": false,
+      "summary": "List all warehouse imports."
+    },
+    {
+      "name": "mixpanel_run_an_import",
+      "group": "Warehouse imports",
+      "access": "write",
+      "curated": false,
+      "summary": "Run an import."
+    },
+    {
+      "name": "mixpanel_update_warehouse_import",
+      "group": "Warehouse imports",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a warehouse import."
+    },
+    {
+      "name": "mixpanel_delete_profile",
+      "group": "User profiles",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete Profile."
+    },
+    {
+      "name": "mixpanel_profile_append_to_list_property",
+      "group": "User profiles",
+      "access": "write",
+      "curated": false,
+      "summary": "Append to List Property."
+    },
+    {
+      "name": "mixpanel_profile_delete_property",
+      "group": "User profiles",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete Property."
+    },
+    {
+      "name": "mixpanel_profile_numerical_add",
+      "group": "User profiles",
+      "access": "write",
+      "curated": false,
+      "summary": "Increment Numerical Property."
+    },
+    {
+      "name": "mixpanel_profile_remove_from_list_property",
+      "group": "User profiles",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove from List Property."
+    },
+    {
+      "name": "mixpanel_profile_set_property_once",
+      "group": "User profiles",
+      "access": "write",
+      "curated": false,
+      "summary": "Set Property Once."
+    },
+    {
+      "name": "mixpanel_user_profile_union",
+      "group": "User profiles",
+      "access": "write",
+      "curated": false,
+      "summary": "Union To List Property."
+    },
+    {
+      "name": "mixpanel_delete_group",
+      "group": "Group profiles",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete Group."
+    },
+    {
+      "name": "mixpanel_group_batch_update",
+      "group": "Group profiles",
+      "access": "write",
+      "curated": false,
+      "summary": "Batch Update Group Profiles."
+    },
+    {
+      "name": "mixpanel_group_delete_property",
+      "group": "Group profiles",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete Property."
+    },
+    {
+      "name": "mixpanel_group_remove_from_list_property",
+      "group": "Group profiles",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove from List Property."
+    },
+    {
+      "name": "mixpanel_group_set_property_once",
+      "group": "Group profiles",
+      "access": "write",
+      "curated": false,
+      "summary": "Set Property Once."
+    },
+    {
+      "name": "mixpanel_group_union",
+      "group": "Group profiles",
+      "access": "write",
+      "curated": false,
+      "summary": "Union To List Property."
+    },
+    {
+      "name": "mixpanel_archive_experiment",
+      "group": "Experiment actions",
+      "access": "write",
+      "curated": false,
+      "summary": "Archive Experiment"
+    },
+    {
+      "name": "mixpanel_create_experiment",
+      "group": "Experiment management",
+      "access": "write",
+      "curated": false,
+      "summary": "Create Experiment"
+    },
+    {
+      "name": "mixpanel_create_feature_flag",
+      "group": "Flag management",
+      "access": "write",
+      "curated": false,
+      "summary": "Create Feature Flag"
+    },
+    {
+      "name": "mixpanel_decide_experiment",
+      "group": "Experiment actions",
+      "access": "write",
+      "curated": false,
+      "summary": "Decide Experiment"
+    },
+    {
+      "name": "mixpanel_delete_experiment",
+      "group": "Experiment management",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete Experiment"
+    },
+    {
+      "name": "mixpanel_delete_feature_flag",
+      "group": "Flag management",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete Feature Flag"
+    },
+    {
+      "name": "mixpanel_force_conclude_experiment",
+      "group": "Experiment actions",
+      "access": "write",
+      "curated": false,
+      "summary": "Force Conclude Experiment"
+    },
+    {
+      "name": "mixpanel_get_experiment",
+      "group": "Experiment management",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Experiment"
+    },
+    {
+      "name": "mixpanel_get_feature_flag",
+      "group": "Flag management",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Feature Flag"
+    },
+    {
+      "name": "mixpanel_launch_experiment",
+      "group": "Experiment actions",
+      "access": "write",
+      "curated": false,
+      "summary": "Launch Experiment"
+    },
+    {
+      "name": "mixpanel_list_experiments",
+      "group": "Experiment management",
+      "access": "read",
+      "curated": false,
+      "summary": "List Experiments"
+    },
+    {
+      "name": "mixpanel_list_feature_flags",
+      "group": "Flag management",
+      "access": "read",
+      "curated": false,
+      "summary": "List Feature Flags"
+    },
+    {
+      "name": "mixpanel_unarchive_experiment",
+      "group": "Experiment actions",
+      "access": "write",
+      "curated": false,
+      "summary": "Unarchive Experiment"
+    },
+    {
+      "name": "mixpanel_update_experiment",
+      "group": "Experiment management",
+      "access": "write",
+      "curated": false,
+      "summary": "Update Experiment"
+    },
+    {
+      "name": "mixpanel_update_feature_flag",
+      "group": "Flag management",
+      "access": "write",
+      "curated": false,
+      "summary": "Update Feature Flag"
+    },
+    {
+      "name": "mixpanel_add_service_accounts_to_projects",
+      "group": "Project membership",
+      "access": "write",
+      "curated": false,
+      "summary": "Add Service Accounts To Projects."
+    },
+    {
+      "name": "mixpanel_create_identity",
+      "group": "Identities",
+      "access": "write",
+      "curated": false,
+      "summary": "Create Identity"
+    },
+    {
+      "name": "mixpanel_delete_all_schemas_in_project",
+      "group": "Delete schemas",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete all Schemas."
+    },
+    {
+      "name": "mixpanel_delete_schema_by_entity_and_name",
+      "group": "Delete schemas",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete for Entity and Name."
+    },
+    {
+      "name": "mixpanel_delete_schemas_for_entity",
+      "group": "Delete schemas",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete for Entity."
+    },
+    {
+      "name": "mixpanel_get_warehouse_pipeline_status",
+      "group": "Retrieve pipelines",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Pipeline"
+    },
+    {
+      "name": "mixpanel_identity_create_alias",
+      "group": "Identities",
+      "access": "write",
+      "curated": false,
+      "summary": "Create Alias"
+    },
+    {
+      "name": "mixpanel_identity_merge",
+      "group": "Identities",
+      "access": "write",
+      "curated": false,
+      "summary": "Merge Identities"
+    },
+    {
+      "name": "mixpanel_list_schemas_by_entity_and_name",
+      "group": "Retrieve schemas",
+      "access": "read",
+      "curated": false,
+      "summary": "List for Entity and Name."
+    },
+    {
+      "name": "mixpanel_list_schemas_for_entity",
+      "group": "Retrieve schemas",
+      "access": "read",
+      "curated": false,
+      "summary": "List for Entity."
+    },
+    {
+      "name": "mixpanel_list_warehouse_pipeline_jobs",
+      "group": "Retrieve pipelines",
+      "access": "read",
+      "curated": false,
+      "summary": "List Pipelines."
+    },
+    {
+      "name": "mixpanel_list_warehouse_pipeline_sync_dates",
+      "group": "Retrieve pipelines",
+      "access": "read",
+      "curated": false,
+      "summary": "List Pipeline Logs."
+    },
+    {
+      "name": "mixpanel_remove_service_accounts_from_projects",
+      "group": "Project membership",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove Service Accounts From Projects."
+    },
+    {
+      "name": "mixpanel_get_annotation",
+      "group": "Retrieve annotations",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Annotation."
+    },
+    {
+      "name": "mixpanel_get_service_account",
+      "group": "Retrieve service accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Service Account."
+    },
+    {
+      "name": "mixpanel_list_service_accounts",
+      "group": "Retrieve service accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "List Service Accounts."
+    },
+    {
+      "name": "mixpanel_replace_lookup_table",
+      "group": "Lookup tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace a Lookup Table"
+    },
+    {
+      "name": "mixpanel_track_event",
+      "group": "Events",
+      "access": "write",
+      "curated": false,
+      "summary": "Track Events"
+    },
+    {
+      "name": "mixpanel_upload_schema_by_entity_and_name",
+      "group": "Create schemas",
+      "access": "write",
+      "curated": false,
+      "summary": "Create/Replace One"
+    },
+    {
+      "name": "mixpanel_upload_schemas_for_project",
+      "group": "Create schemas",
+      "access": "write",
+      "curated": false,
+      "summary": "Create/Replace Multiple"
+    },
+    {
+      "name": "mixpanel_cancel_warehouse_pipeline",
+      "group": "Delete pipelines",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete Pipeline."
+    },
+    {
+      "name": "mixpanel_create_annotation_tag",
+      "group": "Create annotation tag",
+      "access": "write",
+      "curated": false,
+      "summary": "Create Annotation Tag."
+    },
+    {
+      "name": "mixpanel_create_deletion",
+      "group": "Create a deletion",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Deletion."
+    },
+    {
+      "name": "mixpanel_create_retrieval",
+      "group": "Create a retrieval",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Retrieval."
+    },
+    {
+      "name": "mixpanel_create_service_account",
+      "group": "Create service accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Create Service Account."
+    },
+    {
+      "name": "mixpanel_create_warehouse_pipeline",
+      "group": "Create pipelines",
+      "access": "write",
+      "curated": false,
+      "summary": "Create Pipeline"
+    },
+    {
+      "name": "mixpanel_delete_annotation",
+      "group": "Delete annotation",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete Annotation."
+    },
+    {
+      "name": "mixpanel_delete_deletion",
+      "group": "Cancel a deletion",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel a Deletion."
+    },
+    {
+      "name": "mixpanel_delete_service_account",
+      "group": "Delete service accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete Service Account."
+    },
+    {
+      "name": "mixpanel_edit_warehouse_pipeline",
+      "group": "Edit pipelines",
+      "access": "write",
+      "curated": false,
+      "summary": "Edit Pipeline."
+    },
+    {
+      "name": "mixpanel_get_annotation_tags",
+      "group": "Get annotation tags",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Annotation Tags."
+    },
+    {
+      "name": "mixpanel_get_deletion",
+      "group": "Check status of deletion",
+      "access": "read",
+      "curated": false,
+      "summary": "Check Status of Deletion."
+    },
+    {
+      "name": "mixpanel_get_flag_definitions",
+      "group": "Get flag definitions",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Feature Flag Definitions."
+    },
+    {
+      "name": "mixpanel_get_retrieval",
+      "group": "Check status of retrieval",
+      "access": "read",
+      "curated": false,
+      "summary": "Check Status of Retrieval."
+    },
+    {
+      "name": "mixpanel_get_variant_assignments",
+      "group": "Get variant assignments",
+      "access": "read",
+      "curated": false,
+      "summary": "Evaluate Feature Flags (GET)."
+    },
+    {
+      "name": "mixpanel_patch_annotation",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Patch Annotation."
+    },
+    {
+      "name": "mixpanel_pause_warehouse_pipeline",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Pause Pipeline."
+    },
+    {
+      "name": "mixpanel_resume_warehouse_pipeline",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Resume Pipeline."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Event volume dropped",
+      "description": "A tracked event fires far less often than in the previous period."
+    },
+    {
+      "label": "Event volume spiked",
+      "description": "A tracked event fires far more often than in the previous period."
+    },
+    {
+      "label": "Funnel conversion dropped",
+      "description": "The conversion rate through a funnel falls below your target."
+    },
+    {
+      "label": "Retention dropped",
+      "description": "The share of users coming back falls below your target."
+    },
+    {
+      "label": "Usage frequency dropped",
+      "description": "Users are coming back on fewer days than they used to."
+    },
+    {
+      "label": "Revenue below target",
+      "description": "The summed revenue property for the period falls below your target."
+    },
+    {
+      "label": "A key event stopped firing",
+      "description": "An event that is normally in your top events disappears from the list."
+    },
+    {
+      "label": "Saved report crossed a line",
+      "description": "A metric in a saved Insights report crosses the number you set."
+    },
+    {
+      "label": "Audience size changed",
+      "description": "The number of user profiles matching a filter moves past your threshold."
+    }
+  ],
+  "fields": [
+    {
+      "label": "Service Account username",
+      "required": true
+    },
+    {
+      "label": "Service Account secret",
+      "required": true
+    },
+    {
+      "label": "Project ID",
+      "required": true
+    },
+    {
+      "label": "Data region (us, eu, or in)",
+      "required": false
+    },
+    {
+      "label": "Project Token (optional)",
+      "required": false
+    },
+    {
+      "label": "GDPR OAuth Token (optional)",
+      "required": false
+    }
+  ],
+  "docsUrl": "https://developer.mixpanel.com/reference/service-accounts",
+  "prompts": [
+    {
+      "prompt": "What were our top events last month and which ones are spiking today",
+      "tools": [
+        "query_months_top_event_names",
+        "query_top_events",
+        "list_recent_events"
+      ],
+      "answer": "Last month's top events were Page View (1.2M), Search (284k) and Add to Cart (96k). Today Checkout Started is spiking at 3.1x its daily average, and Coupon Applied is up 80%."
+    },
+    {
+      "prompt": "Tag every profile in the churn-risk cohort with plan_status = at_risk",
+      "tools": [
+        "cohorts_list",
+        "engage_query",
+        "profile_batch_update"
+      ],
+      "answer": "Done. All 342 profiles in the churn-risk cohort now have plan_status set to at_risk. The update ran in one batch with no failures."
+    },
+    {
+      "prompt": "Kick off a people import from the warehouse and tell me when it finishes",
+      "tools": [
+        "create_people_import",
+        "run_an_import",
+        "get_import_history"
+      ],
+      "answer": "The people import from the warehouse started and completed in about 4 minutes. It processed 18,420 profiles, updated 17,960 and created 460 new ones, with zero errors."
+    },
+    {
+      "prompt": "Did retention drop for users who signed up after our last release annotation",
+      "tools": [
+        "list_all_annotations_for_project",
+        "retention_query",
+        "segmentation_query"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Mixpanel?",
+      "a": "Yes. Awwtomation hosts a Mixpanel MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Mixpanel to Claude?",
+      "a": "Connect Mixpanel in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Mixpanel with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Mixpanel. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Mixpanel?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "How does Awwtomation authenticate with Mixpanel, OAuth or a pasted key?",
+      "a": "It uses a Service Account, Mixpanel's recommended method, so there is no OAuth redirect and no token to refresh. You create the account in Organization Settings → Service Accounts (org level, not inside a project) and paste the Service Account username, Service Account secret and the numeric Project ID. Project Token and GDPR OAuth Token are optional fields you can leave blank."
+    },
+    {
+      "q": "Can one connection query more than one Mixpanel project?",
+      "a": "No. The Project ID you paste at setup is auto-filled on every query, so the connection stays locked to that single project. If you work across several projects, connect each one separately and the agent picks the connection rather than guessing a project ID."
+    },
+    {
+      "q": "Does this work if our data lives in the EU or India?",
+      "a": "Yes. The connect form has an optional Data region field that accepts us, eu, or in, so an EU or India project is set once at connect time rather than per query. It sits on the same form as the service account credentials and the Project ID."
+    }
+  ]
+}

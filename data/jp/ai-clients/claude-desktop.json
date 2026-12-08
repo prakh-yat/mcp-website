@@ -1,0 +1,129 @@
+{
+  "slug": "claude-desktop",
+  "jaPath": "/jp/claude-mcp/",
+  "name": "Claude Desktop",
+  "logo": "https://cdn.simpleicons.org/claude/CC785C",
+  "group": "desktop",
+  "seoTitle": "Claude MCPの設定方法：320以上の業務ツールにURL1つで接続",
+  "description": "ClaudeでMCPを使うための設定手順です。「カスタマイズ」>「コネクタ」でAwwtomationのURLを追加してOAuthでサインインすれば、ShopifyやHubSpotなど320以上の業務ツールにつながります。",
+  "h1": "Claude MCPの設定：カスタムコネクタでShopify・HubSpotなどの業務ツールに接続",
+  "heroSub": "Claudeの「カスタマイズ」>「コネクタ」でURLを1つ追加し、OAuthでサインインするだけです。いま使っているツールの注文、取引、決済、チケットを、Claudeがその場で読めるようになります。設定ファイルの編集も、APIキーも、自前のサーバーもいりません。",
+  "quickAnswer": "ClaudeにMCPサーバーを追加するには、「カスタマイズ」>「コネクタ」で「+」から「カスタムコネクタを追加」を選び、https://app.awwtomation.com/mcpを入力して「続行」をクリックします。サインイン方法はOAuth、OAuthクライアントは「自動登録（DCR）」を選んで「追加」し、Awwtomationにサインインします。このコネクタ1つで、Awwtomationに接続したすべてのツールにClaudeが届きます。",
+  "surfaces": [
+    {
+      "name": "Claude Desktopアプリ",
+      "where": "macOS・Windows",
+      "status": "supported",
+      "auth": "カスタムコネクタで追加し、サインインはOAuth"
+    },
+    {
+      "name": "TeamとEnterpriseの組織",
+      "where": "デスクトップとWeb",
+      "status": "supported",
+      "auth": "オーナーが一度追加すれば、メンバーはそれぞれサインインするだけ"
+    },
+    {
+      "name": "Cowork",
+      "where": "デスクトップアプリの中",
+      "status": "supported",
+      "auth": "Claudeアカウントに追加したコネクタをそのまま使用"
+    },
+    {
+      "name": "Claude iOS・Androidアプリ",
+      "where": "iPhone・iPad・Android",
+      "status": "supported",
+      "auth": "デスクトップかWebで追加すると、次のログインから表示"
+    }
+  ],
+  "steps": [
+    {
+      "title": "Awwtomationでツールを接続する",
+      "text": "app.awwtomation.comにサインインし、ShopifyやHubSpot、Stripeなど使いたいツールを接続します。接続は読み取り専用で始まります。"
+    },
+    {
+      "title": "Claudeで「コネクタ」を開く",
+      "text": "Claudeのデスクトップアプリかclaude.aiで「カスタマイズ」（Customize）>「コネクタ」（Connectors）を開き、「+」をクリックして「カスタムコネクタを追加」（Add custom connector）を選びます。TeamとEnterpriseでは、先にオーナーが「組織設定」>「コネクタ」から追加します。"
+    },
+    {
+      "title": "URLを入力して「続行」をクリック",
+      "text": "下のURLを入力して「続行」（Continue）をクリックし、表示されたコネクタ名を確認します（例：Awwtomation）。APIキーやトークンを貼る欄はありません。",
+      "code": {
+        "label": "MCPサーバーのURL",
+        "value": "https://app.awwtomation.com/mcp"
+      }
+    },
+    {
+      "title": "OAuthと「自動登録（DCR）」を選んで追加",
+      "text": "サインイン方法は「OAuth」を選び、OAuthクライアントは「自動登録（DCR）」（Automatic registration。画面によってはRegister automatically）を選んで「追加」をクリックします。Awwtomationは動的クライアント登録（DCR）に対応し、Client ID Metadata Documents（CIMD）には対応していないため、CIMDの選択肢は使いません。クライアントIDとシークレットは空欄のままです。"
+    },
+    {
+      "title": "サインインして許可する",
+      "text": "Claudeが開くAwwtomationの同意画面でサインインし、Claudeに使わせるコネクタだけにチェックを入れて許可します。"
+    },
+    {
+      "title": "チャットでオンにする",
+      "text": "チャットの「+」メニューからAwwtomationをオンにし、最初にlist_connectionsを実行させて、使えるツールを確かめます。",
+      "code": {
+        "label": "試すプロンプト",
+        "value": "list_connectionsで、いま使えるツールを一覧にしてください。"
+      }
+    }
+  ],
+  "highlights": [
+    {
+      "title": "設定ファイルの編集は不要",
+      "text": "リモートのコネクタにはAnthropicのクラウドから接続するため、claude_desktop_config.jsonを触る必要はありません。このファイルはローカルMCPサーバー用です。"
+    },
+    {
+      "title": "ClaudeのFreeプランでも使える",
+      "text": "カスタムコネクタはFree、Pro、Max、Ultra、Team、Enterpriseで使え、Freeは1つまでです。Awwtomationは接続したすべてのツールをその1つで提供するので、枠は1つで足ります。"
+    },
+    {
+      "title": "デスクトップ、Web、スマートフォンで共通",
+      "text": "リモートコネクタはClaudeアカウントにひも付くため、デスクトップアプリで追加したものはclaude.ai、Cowork、モバイルアプリにも表示されます。"
+    }
+  ],
+  "prompts": [
+    "昨日のShopifyの売上を、先週の同じ日と比べて教えてください。",
+    "今月クローズ予定のHubSpotの取引を、担当者ごとに一覧にしてください。",
+    "今月の売上が最も大きかったKlaviyoのキャンペーンはどれですか？",
+    "直近14日間のMeta Adsの広告費とShopifyの売上を並べてください。",
+    "この1週間で失敗したStripeの決済を洗い出してください。",
+    "期日を30日以上過ぎているQuickBooksの請求書はどれですか？"
+  ],
+  "faq": [
+    {
+      "q": "ClaudeにMCPサーバーを追加するには？",
+      "a": "「カスタマイズ」>「コネクタ」を開き、「+」から「カスタムコネクタを追加」を選びます。https://app.awwtomation.com/mcpのようなリモートMCPサーバーのURLを入力して「続行」を押し、名前を確認したら、サインイン方法をOAuth、OAuthクライアントを「自動登録（DCR）」にして「追加」をクリックします。TeamやEnterpriseの場合は、組織のオーナーが「組織設定」>「コネクタ」で追加する手順になります。"
+    },
+    {
+      "q": "claude_desktop_config.jsonの編集は必要ですか？",
+      "a": "ありません。このファイルは、パソコン上で動かすローカルMCPサーバーのためのものです。Awwtomationはリモートサーバーなので、カスタムコネクタとして画面から追加します。"
+    },
+    {
+      "q": "ClaudeのFreeプランでもMCPコネクタを使えますか？",
+      "a": "使えます。Freeアカウントで追加できるカスタムコネクタは1つですが、Awwtomationは接続したすべてのツールをその1つで提供します。なお、Awwtomation側のFreeプランは読み取り専用で、接続は2つまでです。"
+    },
+    {
+      "q": "Claude CodeでMCPを設定するには？",
+      "a": "ターミナルで「claude mcp add --transport http awwtomation https://app.awwtomation.com/mcp」を実行し、案内に従ってOAuthでサインインします。デスクトップアプリと同じURLなので、接続したツールも同じものが使えます。"
+    },
+    {
+      "q": "Claudeを接続するのにAPIキーは必要ですか？",
+      "a": "必要ありません。AwwtomationへのサインインはOAuthで行うため、ClaudeがAPIキーを持つことはありません。ShopifyやHubSpot、Stripeの認証情報はサーバー側に保管されます。"
+    },
+    {
+      "q": "Claudeが触れられるツールはどれですか？",
+      "a": "Claudeが使えるのは、Awwtomationの同意画面で選んだコネクタに限られます。接続は読み取り専用で始まり、書き込みはオーナーか管理者が接続ごとに書き込み操作をオンにした場合だけ有効になります。チームメンバーごとに「アクセスなし」「読み取り」「読み取りと書き込み」も設定できます。"
+    },
+    {
+      "q": "デスクトップで追加したコネクタは、claude.aiやスマホでも使えますか？",
+      "a": "使えます。リモートコネクタはClaudeアカウントにひも付くため、デスクトップアプリで追加したものはclaude.aiとCoworkに表示され、モバイルアプリにも次のログインから現れます。"
+    }
+  ],
+  "related": [
+    "claude-web",
+    "claude-code",
+    "claude-connectors"
+  ]
+}

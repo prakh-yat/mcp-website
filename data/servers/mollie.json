@@ -1,0 +1,1108 @@
+{
+  "slug": "mollie",
+  "name": "Mollie",
+  "logo": "/connections/mollie.svg",
+  "category": "pay",
+  "categoryLabel": "Payments & finance",
+  "color": "#7b34ce",
+  "seoTitle": "Mollie MCP Server: Connect Mollie to Claude & ChatGPT",
+  "description": "Mollie MCP server for Claude and ChatGPT. Payments in plain words: payments and refunds, payment links, customers and subscriptions, invoices. Free plan.",
+  "h1": "Mollie MCP server",
+  "tagline": "Payments in plain words: payments and refunds, payment links, customers and subscriptions, invoices, balances and payouts to your bank.",
+  "heroSub": "Find out why a payment failed, refund a customer, send a payment link, or see what lands in your bank next, all by asking, with Mollie's own sign-in.",
+  "answer": "Yes, Mollie works with MCP. Connect Mollie to Awwtomation with a browser sign-in (OAuth), then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 133 Mollie tools, read-only until you allow writes.",
+  "intro": [
+    "Every endpoint of the Mollie API is available, including terminals, payouts and business accounts. The everyday ones load by default and the rest are one search away. A few tools do a whole job at once: one payment or customer with everything around it, your balance with what is coming, and a refund or a recurring charge that checks first.",
+    "Teams use it to reconcile money in and money out without switching tabs: the assistant reads Mollie, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "Open Mollie in Awwtomation, click Connect Mollie, sign in to Mollie and approve. There is no developer app and no callback URL to set up. If your organization has several website profiles, choose which one this connection uses. To work only on test data, use a test API key under More options instead.",
+  "boundaryStep": "Reading changes nothing in your account. Refunds, charges, payment links and every other change wait until an owner or admin allows write actions in Awwtomation, and new connections start read-only. Each connection stays on the website profile you chose, and card numbers are refused outright.",
+  "stats": {
+    "tools": 133,
+    "read": 84,
+    "write": 49,
+    "groups": 22,
+    "triggers": 27
+  },
+  "groups": [
+    "Business accounts",
+    "Balances",
+    "Customers",
+    "Organization",
+    "Payments",
+    "Settlements",
+    "Payment methods",
+    "Subscriptions",
+    "Webhooks",
+    "Payment links",
+    "Profiles",
+    "Refunds"
+  ],
+  "tools": [
+    {
+      "name": "mollie_account_overview",
+      "group": "Organization",
+      "access": "read",
+      "curated": true,
+      "summary": "Who this connection is, in one call: sign-in or key, live or test, the website profile and its payment methods, plus for a sign-in or access token the organization, granted permissions, onboarding status and primary balance."
+    },
+    {
+      "name": "mollie_balance_summary",
+      "group": "Balances",
+      "access": "read",
+      "curated": true,
+      "summary": "Where the money is: a balance, money in and out by category for a period (default the last 30 days), the open settlement and the next one going to the bank."
+    },
+    {
+      "name": "mollie_cancel_payment",
+      "group": "Payments",
+      "access": "write",
+      "curated": true,
+      "summary": "Cancel a payment."
+    },
+    {
+      "name": "mollie_charge_customer",
+      "group": "Customers",
+      "access": "write",
+      "curated": true,
+      "summary": "Charge a customer's saved mandate now, with no checkout and no action from them."
+    },
+    {
+      "name": "mollie_create_customer",
+      "group": "Customers",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a customer, needed for recurring payments and to show saved cards at checkout."
+    },
+    {
+      "name": "mollie_create_customer_payment",
+      "group": "Customers",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a payment linked to a customer."
+    },
+    {
+      "name": "mollie_create_payment",
+      "group": "Payments",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a payment and get a checkout link for the customer to pay."
+    },
+    {
+      "name": "mollie_customer_overview",
+      "group": "Customers",
+      "access": "read",
+      "curated": true,
+      "summary": "Everything about one customer in one call: their record, mandates, subscriptions and last 10 payments."
+    },
+    {
+      "name": "mollie_get_customer",
+      "group": "Customers",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one customer by id."
+    },
+    {
+      "name": "mollie_get_payment",
+      "group": "Payments",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one payment by id (tr_...): status, amount, amountRefunded, amountRemaining, method, customer and checkout link."
+    },
+    {
+      "name": "mollie_list_balance_transactions",
+      "group": "Balances",
+      "access": "read",
+      "curated": true,
+      "summary": "Each movement on a balance: payments, refunds, fees, chargebacks, payouts."
+    },
+    {
+      "name": "mollie_list_balances",
+      "group": "Balances",
+      "access": "read",
+      "curated": true,
+      "summary": "List the organization's balances per currency: available and pending amounts."
+    },
+    {
+      "name": "mollie_list_customers",
+      "group": "Customers",
+      "access": "read",
+      "curated": true,
+      "summary": "List customers, newest first."
+    },
+    {
+      "name": "mollie_list_payments",
+      "group": "Payments",
+      "access": "read",
+      "curated": true,
+      "summary": "List payments, newest first, for this connection's website profile."
+    },
+    {
+      "name": "mollie_list_permissions",
+      "group": "Organization",
+      "access": "read",
+      "curated": true,
+      "summary": "Which permissions this connection has (payments.read and so on), with granted true or false."
+    },
+    {
+      "name": "mollie_list_settlements",
+      "group": "Settlements",
+      "access": "read",
+      "curated": true,
+      "summary": "List payouts of your balance to your bank account, newest first."
+    },
+    {
+      "name": "mollie_payment_overview",
+      "group": "Payments",
+      "access": "read",
+      "curated": true,
+      "summary": "Everything about one payment in one call: status and amounts, with its refunds, chargebacks and captures, the customer, and what can still be done with it."
+    },
+    {
+      "name": "mollie_settlement_overview",
+      "group": "Settlements",
+      "access": "read",
+      "curated": true,
+      "summary": "One settlement (a payout to your bank) with the first payments, refunds, chargebacks and captures in it."
+    },
+    {
+      "name": "mollie_update_payment",
+      "group": "Payments",
+      "access": "write",
+      "curated": true,
+      "summary": "Change a payment that is still open: its description, redirectUrl, cancelUrl, webhookUrl, metadata, method, locale or dueDate."
+    },
+    {
+      "name": "mollie_list_methods",
+      "group": "Payment methods",
+      "access": "read",
+      "curated": true,
+      "summary": "List the payment methods this profile can use right now, optionally for an amount (amount, for example {\"value\":\"10.00\",\"currency\":\"EUR\"}), a sequenceType, a locale or a billingCountry."
+    },
+    {
+      "name": "mollie_cancel_subscription",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": true,
+      "summary": "Cancel a subscription so it stops charging."
+    },
+    {
+      "name": "mollie_create_subscription",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": true,
+      "summary": "Charge a customer on a schedule from their mandate."
+    },
+    {
+      "name": "mollie_create_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": true,
+      "summary": "Have Mollie send events to a URL."
+    },
+    {
+      "name": "mollie_list_all_subscriptions",
+      "group": "Subscriptions",
+      "access": "read",
+      "curated": true,
+      "summary": "List every subscription on this profile, newest first."
+    },
+    {
+      "name": "mollie_list_customer_subscriptions",
+      "group": "Subscriptions",
+      "access": "read",
+      "curated": true,
+      "summary": "List one customer's subscriptions."
+    },
+    {
+      "name": "mollie_list_webhooks",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": true,
+      "summary": "List webhooks: which events go to which URL."
+    },
+    {
+      "name": "mollie_cancel_refund",
+      "group": "Refunds",
+      "access": "write",
+      "curated": true,
+      "summary": "Cancel a refund that is still queued or pending."
+    },
+    {
+      "name": "mollie_create_payment_link",
+      "group": "Payment links",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a shareable link a customer can pay at, with no website needed."
+    },
+    {
+      "name": "mollie_create_refund",
+      "group": "Refunds",
+      "access": "write",
+      "curated": true,
+      "summary": "Refund a payment, in full or in part."
+    },
+    {
+      "name": "mollie_list_all_refunds",
+      "group": "Refunds",
+      "access": "read",
+      "curated": true,
+      "summary": "List all refunds on this profile, newest first."
+    },
+    {
+      "name": "mollie_list_payment_link_payments",
+      "group": "Payment links",
+      "access": "read",
+      "curated": true,
+      "summary": "List the payments made through one payment link: who paid it."
+    },
+    {
+      "name": "mollie_list_payment_links",
+      "group": "Payment links",
+      "access": "read",
+      "curated": true,
+      "summary": "List payment links, newest first."
+    },
+    {
+      "name": "mollie_list_payment_refunds",
+      "group": "Refunds",
+      "access": "read",
+      "curated": true,
+      "summary": "List the refunds of one payment."
+    },
+    {
+      "name": "mollie_list_profiles",
+      "group": "Profiles",
+      "access": "read",
+      "curated": true,
+      "summary": "List every website profile in the organization."
+    },
+    {
+      "name": "mollie_refund_payment",
+      "group": "Refunds",
+      "access": "write",
+      "curated": true,
+      "summary": "Refund a payment: everything still refundable, or an amount."
+    },
+    {
+      "name": "mollie_create_sales_invoice",
+      "group": "Sales invoices",
+      "access": "write",
+      "curated": true,
+      "summary": "Create an invoice to send to your own customer."
+    },
+    {
+      "name": "mollie_list_sales_invoices",
+      "group": "Sales invoices",
+      "access": "read",
+      "curated": true,
+      "summary": "List invoices you send to your own customers."
+    },
+    {
+      "name": "mollie_list_mandates",
+      "group": "Mandates",
+      "access": "read",
+      "curated": true,
+      "summary": "List a customer's mandates: their saved permission to be charged."
+    },
+    {
+      "name": "mollie_create_capture",
+      "group": "Captures",
+      "access": "write",
+      "curated": true,
+      "summary": "Capture money held on an authorized payment (captureMode manual, Klarna, some cards)."
+    },
+    {
+      "name": "mollie_list_all_chargebacks",
+      "group": "Chargebacks",
+      "access": "read",
+      "curated": true,
+      "summary": "List all chargebacks on this profile, newest first."
+    },
+    {
+      "name": "mollie_list_invoices",
+      "group": "Invoices",
+      "access": "read",
+      "curated": true,
+      "summary": "List the invoices Mollie bills you for its fees."
+    },
+    {
+      "name": "mollie_cancel_draft_transfer",
+      "group": "Business accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel a draft transfer that has not been approved."
+    },
+    {
+      "name": "mollie_create_business_transfer",
+      "group": "Business accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Send a SEPA credit transfer from a Mollie Business Account."
+    },
+    {
+      "name": "mollie_create_draft_transfer",
+      "group": "Business accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Prepare a transfer from a Mollie Business Account for someone to approve in Mollie."
+    },
+    {
+      "name": "mollie_get_business_account",
+      "group": "Business accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Get business account."
+    },
+    {
+      "name": "mollie_get_business_account_transaction",
+      "group": "Business accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Get transaction."
+    },
+    {
+      "name": "mollie_get_business_transfer",
+      "group": "Business accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Get transfer."
+    },
+    {
+      "name": "mollie_get_draft_transfer",
+      "group": "Business accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Get draft transfer."
+    },
+    {
+      "name": "mollie_list_business_account_transactions",
+      "group": "Business accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "List transactions."
+    },
+    {
+      "name": "mollie_list_business_accounts",
+      "group": "Business accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "List business accounts."
+    },
+    {
+      "name": "mollie_list_draft_transfers",
+      "group": "Business accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "List draft transfers."
+    },
+    {
+      "name": "mollie_verify_payee",
+      "group": "Business accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Check a recipient's name against their IBAN before sending money."
+    },
+    {
+      "name": "mollie_create_balance_transfer",
+      "group": "Balances",
+      "access": "write",
+      "curated": false,
+      "summary": "Move money from one connected organization's balance to another."
+    },
+    {
+      "name": "mollie_create_checkout_session",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Create Checkout Session."
+    },
+    {
+      "name": "mollie_delete_customer",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a customer for good."
+    },
+    {
+      "name": "mollie_get_balance",
+      "group": "Balances",
+      "access": "read",
+      "curated": false,
+      "summary": "Get balance."
+    },
+    {
+      "name": "mollie_get_balance_report",
+      "group": "Balances",
+      "access": "read",
+      "curated": false,
+      "summary": "A summary of money in and out of a balance for a period."
+    },
+    {
+      "name": "mollie_get_balance_transfer",
+      "group": "Balances",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a Connect balance transfer."
+    },
+    {
+      "name": "mollie_get_checkout_session",
+      "group": "Payments",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Checkout Session."
+    },
+    {
+      "name": "mollie_get_current_organization",
+      "group": "Organization",
+      "access": "read",
+      "curated": false,
+      "summary": "The organization this connection belongs to: name, address, VAT and registration numbers."
+    },
+    {
+      "name": "mollie_get_next_settlement",
+      "group": "Settlements",
+      "access": "read",
+      "curated": false,
+      "summary": "What goes to your bank next, and when."
+    },
+    {
+      "name": "mollie_get_onboarding_status",
+      "group": "Organization",
+      "access": "read",
+      "curated": false,
+      "summary": "Whether the organization is approved to take payments and receive settlements, and what is still missing."
+    },
+    {
+      "name": "mollie_get_open_settlement",
+      "group": "Settlements",
+      "access": "read",
+      "curated": false,
+      "summary": "What has built up and is not yet scheduled to go to your bank."
+    },
+    {
+      "name": "mollie_get_organization",
+      "group": "Organization",
+      "access": "read",
+      "curated": false,
+      "summary": "Get organization."
+    },
+    {
+      "name": "mollie_get_partner_status",
+      "group": "Organization",
+      "access": "read",
+      "curated": false,
+      "summary": "Get partner status."
+    },
+    {
+      "name": "mollie_get_permission",
+      "group": "Organization",
+      "access": "read",
+      "curated": false,
+      "summary": "Get permission."
+    },
+    {
+      "name": "mollie_get_primary_balance",
+      "group": "Balances",
+      "access": "read",
+      "curated": false,
+      "summary": "The organization's main balance: available, pending, and where and how often it is paid out."
+    },
+    {
+      "name": "mollie_get_settlement",
+      "group": "Settlements",
+      "access": "read",
+      "curated": false,
+      "summary": "Get settlement."
+    },
+    {
+      "name": "mollie_list_balance_transfers",
+      "group": "Balances",
+      "access": "read",
+      "curated": false,
+      "summary": "List all Connect balance transfers."
+    },
+    {
+      "name": "mollie_list_capabilities",
+      "group": "Organization",
+      "access": "read",
+      "curated": false,
+      "summary": "List capabilities."
+    },
+    {
+      "name": "mollie_list_customer_payments",
+      "group": "Customers",
+      "access": "read",
+      "curated": false,
+      "summary": "List one customer's payments, newest first."
+    },
+    {
+      "name": "mollie_list_settlement_captures",
+      "group": "Settlements",
+      "access": "read",
+      "curated": false,
+      "summary": "List settlement captures."
+    },
+    {
+      "name": "mollie_list_settlement_chargebacks",
+      "group": "Settlements",
+      "access": "read",
+      "curated": false,
+      "summary": "List settlement chargebacks."
+    },
+    {
+      "name": "mollie_list_settlement_payments",
+      "group": "Settlements",
+      "access": "read",
+      "curated": false,
+      "summary": "List settlement payments."
+    },
+    {
+      "name": "mollie_list_settlement_refunds",
+      "group": "Settlements",
+      "access": "read",
+      "curated": false,
+      "summary": "List settlement refunds."
+    },
+    {
+      "name": "mollie_release_payment_authorization",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Release money held on an authorized payment instead of capturing it (Klarna, cards with manual capture)."
+    },
+    {
+      "name": "mollie_submit_onboarding_data",
+      "group": "Organization",
+      "access": "write",
+      "curated": false,
+      "summary": "Send onboarding details on behalf of the organization."
+    },
+    {
+      "name": "mollie_update_customer",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Update customer."
+    },
+    {
+      "name": "mollie_disable_method",
+      "group": "Payment methods",
+      "access": "write",
+      "curated": false,
+      "summary": "Turn off a payment method for a website profile."
+    },
+    {
+      "name": "mollie_disable_method_issuer",
+      "group": "Payment methods",
+      "access": "write",
+      "curated": false,
+      "summary": "Disable payment method issuer."
+    },
+    {
+      "name": "mollie_enable_method",
+      "group": "Payment methods",
+      "access": "write",
+      "curated": false,
+      "summary": "Turn on a payment method for a website profile (methodId such as ideal, creditcard, bancontact)."
+    },
+    {
+      "name": "mollie_enable_method_issuer",
+      "group": "Payment methods",
+      "access": "write",
+      "curated": false,
+      "summary": "Enable payment method issuer."
+    },
+    {
+      "name": "mollie_get_method",
+      "group": "Payment methods",
+      "access": "read",
+      "curated": false,
+      "summary": "Get payment method."
+    },
+    {
+      "name": "mollie_list_all_methods",
+      "group": "Payment methods",
+      "access": "read",
+      "curated": false,
+      "summary": "List every payment method Mollie offers, active on this profile or not, with its limits and pricing when asked with include=pricing."
+    },
+    {
+      "name": "mollie_request_apple_pay_session",
+      "group": "Payment methods",
+      "access": "read",
+      "curated": false,
+      "summary": "Request Apple Pay payment session."
+    },
+    {
+      "name": "mollie_delete_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a webhook."
+    },
+    {
+      "name": "mollie_get_subscription",
+      "group": "Subscriptions",
+      "access": "read",
+      "curated": false,
+      "summary": "Get subscription."
+    },
+    {
+      "name": "mollie_get_webhook",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a webhook."
+    },
+    {
+      "name": "mollie_get_webhook_event",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one delivered event by id (event_...) with its entity, when a webhook delivered only an id."
+    },
+    {
+      "name": "mollie_list_subscription_payments",
+      "group": "Subscriptions",
+      "access": "read",
+      "curated": false,
+      "summary": "List the payments a subscription has made."
+    },
+    {
+      "name": "mollie_test_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Send a test event to a webhook's URL to check it works."
+    },
+    {
+      "name": "mollie_update_subscription",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a subscription: amount, description, interval, startDate, times, mandateId, metadata or webhookUrl."
+    },
+    {
+      "name": "mollie_update_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a webhook's name, url or eventTypes."
+    },
+    {
+      "name": "mollie_create_profile",
+      "group": "Profiles",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a website profile."
+    },
+    {
+      "name": "mollie_delete_payment_link",
+      "group": "Payment links",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a payment link nobody has opened or paid."
+    },
+    {
+      "name": "mollie_delete_profile",
+      "group": "Profiles",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a website profile with its API keys."
+    },
+    {
+      "name": "mollie_get_current_profile",
+      "group": "Profiles",
+      "access": "read",
+      "curated": false,
+      "summary": "The website profile this API key belongs to."
+    },
+    {
+      "name": "mollie_get_payment_link",
+      "group": "Payment links",
+      "access": "read",
+      "curated": false,
+      "summary": "Get payment link."
+    },
+    {
+      "name": "mollie_get_profile",
+      "group": "Profiles",
+      "access": "read",
+      "curated": false,
+      "summary": "Get profile."
+    },
+    {
+      "name": "mollie_get_refund",
+      "group": "Refunds",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one refund (re_...) of a payment."
+    },
+    {
+      "name": "mollie_get_terminal",
+      "group": "Terminals",
+      "access": "read",
+      "curated": false,
+      "summary": "Get terminal."
+    },
+    {
+      "name": "mollie_get_terminal_pairing_code",
+      "group": "Terminals",
+      "access": "read",
+      "curated": false,
+      "summary": "Get terminal pairing code."
+    },
+    {
+      "name": "mollie_list_terminal_pairing_codes",
+      "group": "Terminals",
+      "access": "read",
+      "curated": false,
+      "summary": "List terminal pairing codes."
+    },
+    {
+      "name": "mollie_list_terminals",
+      "group": "Terminals",
+      "access": "read",
+      "curated": false,
+      "summary": "List terminals."
+    },
+    {
+      "name": "mollie_request_terminal_pairing_code",
+      "group": "Terminals",
+      "access": "write",
+      "curated": false,
+      "summary": "Get a code to pair a new card reader with this profile."
+    },
+    {
+      "name": "mollie_revoke_terminal_pairing_code",
+      "group": "Terminals",
+      "access": "write",
+      "curated": false,
+      "summary": "Revoke terminal pairing code."
+    },
+    {
+      "name": "mollie_update_payment_link",
+      "group": "Payment links",
+      "access": "write",
+      "curated": false,
+      "summary": "Update payment link."
+    },
+    {
+      "name": "mollie_update_profile",
+      "group": "Profiles",
+      "access": "write",
+      "curated": false,
+      "summary": "Update profile."
+    },
+    {
+      "name": "mollie_delete_sales_invoice",
+      "group": "Sales invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a sales invoice that is still a draft."
+    },
+    {
+      "name": "mollie_get_sales_invoice",
+      "group": "Sales invoices",
+      "access": "read",
+      "curated": false,
+      "summary": "Get sales invoice."
+    },
+    {
+      "name": "mollie_update_sales_invoice",
+      "group": "Sales invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a draft invoice, or move it on with status."
+    },
+    {
+      "name": "mollie_cancel_payout",
+      "group": "Payouts",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel a payout that has not been sent yet."
+    },
+    {
+      "name": "mollie_create_mandate",
+      "group": "Mandates",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a mandate by hand when you already hold permission to charge, for example a signed SEPA form: method directdebit, consumerName, consumerAccount (IBAN)."
+    },
+    {
+      "name": "mollie_create_payout",
+      "group": "Payouts",
+      "access": "write",
+      "curated": false,
+      "summary": "Pay out from a balance to its configured bank account, on the next scheduled business day."
+    },
+    {
+      "name": "mollie_get_mandate",
+      "group": "Mandates",
+      "access": "read",
+      "curated": false,
+      "summary": "Get mandate."
+    },
+    {
+      "name": "mollie_get_payout",
+      "group": "Payouts",
+      "access": "read",
+      "curated": false,
+      "summary": "Get payout."
+    },
+    {
+      "name": "mollie_get_unmatched_credit_transfer",
+      "group": "Unmatched credit transfers",
+      "access": "read",
+      "curated": false,
+      "summary": "Get unmatched credit transfer."
+    },
+    {
+      "name": "mollie_list_payouts",
+      "group": "Payouts",
+      "access": "read",
+      "curated": false,
+      "summary": "List payouts."
+    },
+    {
+      "name": "mollie_list_unmatched_credit_transfers",
+      "group": "Unmatched credit transfers",
+      "access": "read",
+      "curated": false,
+      "summary": "List unmatched credit transfers."
+    },
+    {
+      "name": "mollie_match_unmatched_credit_transfer",
+      "group": "Unmatched credit transfers",
+      "access": "write",
+      "curated": false,
+      "summary": "Apply an incoming bank transfer with no clear match to the payment it belongs to."
+    },
+    {
+      "name": "mollie_return_unmatched_credit_transfer",
+      "group": "Unmatched credit transfers",
+      "access": "write",
+      "curated": false,
+      "summary": "Send an incoming bank transfer with no clear match back to the sender."
+    },
+    {
+      "name": "mollie_revoke_mandate",
+      "group": "Mandates",
+      "access": "write",
+      "curated": false,
+      "summary": "Revoke a mandate."
+    },
+    {
+      "name": "mollie_create_client_link",
+      "group": "Partner clients",
+      "access": "write",
+      "curated": false,
+      "summary": "Make a link that signs a merchant up to Mollie and asks them to approve your app."
+    },
+    {
+      "name": "mollie_create_payment_route",
+      "group": "Routing",
+      "access": "write",
+      "curated": false,
+      "summary": "Send part of a paid payment to a connected organization's balance."
+    },
+    {
+      "name": "mollie_get_capture",
+      "group": "Captures",
+      "access": "read",
+      "curated": false,
+      "summary": "Get capture."
+    },
+    {
+      "name": "mollie_get_chargeback",
+      "group": "Chargebacks",
+      "access": "read",
+      "curated": false,
+      "summary": "Get payment chargeback."
+    },
+    {
+      "name": "mollie_get_client",
+      "group": "Partner clients",
+      "access": "read",
+      "curated": false,
+      "summary": "Get client."
+    },
+    {
+      "name": "mollie_get_payment_route",
+      "group": "Routing",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a delayed route."
+    },
+    {
+      "name": "mollie_list_captures",
+      "group": "Captures",
+      "access": "read",
+      "curated": false,
+      "summary": "List the captures of one payment."
+    },
+    {
+      "name": "mollie_list_clients",
+      "group": "Partner clients",
+      "access": "read",
+      "curated": false,
+      "summary": "List clients."
+    },
+    {
+      "name": "mollie_list_payment_chargebacks",
+      "group": "Chargebacks",
+      "access": "read",
+      "curated": false,
+      "summary": "List the chargebacks on one payment."
+    },
+    {
+      "name": "mollie_list_payment_routes",
+      "group": "Routing",
+      "access": "read",
+      "curated": false,
+      "summary": "List payment routes."
+    },
+    {
+      "name": "mollie_get_invoice",
+      "group": "Invoices",
+      "access": "read",
+      "curated": false,
+      "summary": "Get invoice."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Payment paid",
+      "description": "A customer pays a payment."
+    },
+    {
+      "label": "Payment authorized",
+      "description": "Money is held on a payment, waiting to be captured."
+    },
+    {
+      "label": "Payment pending",
+      "description": "A payment has started and is waiting for its result."
+    },
+    {
+      "label": "Payment failed",
+      "description": "A payment fails."
+    },
+    {
+      "label": "Payment canceled",
+      "description": "A payment is canceled."
+    },
+    {
+      "label": "Payment expired",
+      "description": "A payment runs out of time before the customer pays."
+    },
+    {
+      "label": "Refund queued",
+      "description": "A refund is waiting until the balance can cover it."
+    },
+    {
+      "label": "Refund pending",
+      "description": "A refund will be sent on the next working day and can still be canceled."
+    },
+    {
+      "label": "Refund processing",
+      "description": "A refund has gone to the bank."
+    },
+    {
+      "label": "Refund completed",
+      "description": "A refund reaches the customer."
+    },
+    {
+      "label": "Refund failed",
+      "description": "A refund fails."
+    },
+    {
+      "label": "Refund canceled",
+      "description": "A refund is canceled before it is sent."
+    }
+  ],
+  "fields": [
+    {
+      "label": "How you connect",
+      "required": false
+    },
+    {
+      "label": "API key or access token (instead of signing in)",
+      "required": false
+    }
+  ],
+  "docsUrl": "https://docs.mollie.com/reference/authentication",
+  "prompts": [
+    {
+      "prompt": "Which payments failed or expired this week, and how much were they for?",
+      "tools": [
+        "list_payments",
+        "get_payment"
+      ],
+      "answer": "This week 14 payments failed or expired, totaling EUR 1,286.40. 9 expired unpaid (EUR 742) and 5 failed at the card step (EUR 544.40). The largest is EUR 249 for an annual plan."
+    },
+    {
+      "prompt": "Refund EUR 15 on this payment and tell me when the customer gets it back",
+      "tools": [
+        "get_payment",
+        "create_refund"
+      ],
+      "answer": "Done. EUR 15.00 was refunded on this payment. The customer's bank should show it in 2 to 3 business days, and iDEAL refunds usually land sooner."
+    },
+    {
+      "prompt": "Make a payment link for the EUR 49.95 deposit that expires at the end of the month",
+      "tools": [
+        "create_payment_link",
+        "list_payment_link_payments"
+      ],
+      "answer": "Done. Your payment link for the EUR 49.95 deposit is ready and expires on the last day of this month. No payments have come through it yet."
+    },
+    {
+      "prompt": "Show this customer's mandates and subscriptions, and cancel the one on the old plan",
+      "tools": [
+        "list_customers",
+        "list_mandates",
+        "list_customer_subscriptions",
+        "cancel_subscription"
+      ]
+    },
+    {
+      "prompt": "How much is on my balance, and when does the next payout reach my bank?",
+      "tools": [
+        "list_balances",
+        "get_next_settlement",
+        "list_settlements"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Mollie?",
+      "a": "Yes. Awwtomation hosts a Mollie MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Mollie to Claude?",
+      "a": "Connect Mollie in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Mollie with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Mollie. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Mollie?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Do I need a Mollie API key or developer app?",
+      "a": "No. You open Mollie in Awwtomation, click Connect Mollie, sign in and approve. Mollie's sign-in works with no app registration, so there is nothing to create first. If you prefer not to sign in, an API key or advanced access token from Developers, API keys in Mollie works instead, under More options."
+    },
+    {
+      "q": "Is this my live account or test mode?",
+      "a": "A sign-in works on live data, and a request can ask for test data instead. An API key is fixed: a live_ key only reaches live data and a test_ key only reaches test data. Test and live records never mix, and the AI can check which one it is on with the connection profile."
+    },
+    {
+      "q": "Can the AI move money?",
+      "a": "Only if you allow it. New connections start read-only, and refunds, captures, recurring charges, subscriptions and payouts stay blocked until an owner or admin allows write actions in Awwtomation. Those tools say they move real money and tell the AI to ask you first, and each one protects a retry so it cannot run twice."
+    }
+  ]
+}

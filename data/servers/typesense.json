@@ -1,0 +1,1289 @@
+{
+  "slug": "typesense",
+  "name": "Typesense",
+  "logo": "/connections/typesense.webp",
+  "category": "ops",
+  "categoryLabel": "Operations",
+  "color": "#789d37",
+  "seoTitle": "Typesense MCP Server: Connect Typesense to Claude & ChatGPT",
+  "description": "Hosted Typesense MCP server for Claude and ChatGPT. Search your collections, add and change documents, tune results with synonyms and curation. Free plan.",
+  "h1": "Typesense MCP server",
+  "tagline": "Search your collections, add and change documents, tune results with synonyms and curation, and manage your Typesense Cloud clusters.",
+  "heroSub": "Search any collection, filter and facet the results, import documents and see which ones failed, change schemas, and shape results with synonyms, curation and presets, on Typesense Cloud or your own server.",
+  "answer": "Yes, Typesense works with MCP. Connect Typesense to Awwtomation with the API key or token Typesense issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 166 Typesense tools, read-only until you allow writes.",
+  "intro": [
+    "Works with the collections you already have. It reads each schema for you, so a search does not fail for want of a field list, and it has tools for both current and older Typesense versions.",
+    "Teams use it to keep projects, people and schedules moving without switching tabs: the assistant reads Typesense, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "On Typesense Cloud, open your cluster and press Generate API Keys to get its hostname and keys. Paste the hostname and the admin key here. On your own server, use its https address and the key it was started with. A Cluster Management API key is optional and adds clusters, backups and billing.",
+  "boundaryStep": "A search-only key can only search, whatever the AI asks. With an admin key, deleting a collection or documents is permanent and happens as soon as the AI calls it. Tick Typesense on the Awwtomation consent screen only for clients that should change data. Teammates start on read-only.",
+  "stats": {
+    "tools": 166,
+    "read": 86,
+    "write": 80,
+    "groups": 23,
+    "triggers": 0
+  },
+  "groups": [
+    "Cloud clusters",
+    "Operations",
+    "Curation",
+    "Synonyms",
+    "Cloud search tuning",
+    "Analytics",
+    "Rate limits",
+    "Cloud monitoring",
+    "Documents",
+    "Cloud billing",
+    "Collections",
+    "Cloud access"
+  ],
+  "tools": [
+    {
+      "name": "typesense_cloud_get_cluster",
+      "group": "Cloud clusters",
+      "access": "read",
+      "curated": true,
+      "summary": "Read one cluster's configuration, status and hostnames."
+    },
+    {
+      "name": "typesense_cloud_list_clusters",
+      "group": "Cloud clusters",
+      "access": "read",
+      "curated": true,
+      "summary": "List the clusters on the Typesense Cloud account with id, status, name, memory, regions and hostnames."
+    },
+    {
+      "name": "typesense_get_metrics",
+      "group": "Operations",
+      "access": "read",
+      "curated": true,
+      "summary": "Read current CPU, memory, disk and network use on the server."
+    },
+    {
+      "name": "typesense_list_curation_sets",
+      "group": "Curation",
+      "access": "read",
+      "curated": true,
+      "summary": "List curation sets, the rules that pin or hide results for chosen queries, with their items."
+    },
+    {
+      "name": "typesense_list_synonym_sets",
+      "group": "Synonyms",
+      "access": "read",
+      "curated": true,
+      "summary": "List synonym sets with their items."
+    },
+    {
+      "name": "typesense_upsert_curation_set",
+      "group": "Curation",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a curation set, or replace all of its items."
+    },
+    {
+      "name": "typesense_upsert_synonym_set",
+      "group": "Synonyms",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a synonym set, or replace all of its items."
+    },
+    {
+      "name": "typesense_create_analytics_rule",
+      "group": "Analytics",
+      "access": "write",
+      "curated": true,
+      "summary": "Create an analytics rule."
+    },
+    {
+      "name": "typesense_list_analytics_rules",
+      "group": "Analytics",
+      "access": "read",
+      "curated": true,
+      "summary": "List analytics rules, which turn searches and clicks into popular queries, no-hit queries, counters and logs."
+    },
+    {
+      "name": "typesense_delete_document",
+      "group": "Documents",
+      "access": "write",
+      "curated": true,
+      "summary": "Permanently delete one document by its id."
+    },
+    {
+      "name": "typesense_delete_documents_by_filter",
+      "group": "Documents",
+      "access": "write",
+      "curated": true,
+      "summary": "Permanently delete every document matching query filter_by, such as status:=cancelled."
+    },
+    {
+      "name": "typesense_export_documents",
+      "group": "Documents",
+      "access": "read",
+      "curated": true,
+      "summary": "Read documents straight out of a collection, with no ranking, optionally filtered."
+    },
+    {
+      "name": "typesense_get_document",
+      "group": "Documents",
+      "access": "read",
+      "curated": true,
+      "summary": "Read one document by its id."
+    },
+    {
+      "name": "typesense_import_documents",
+      "group": "Documents",
+      "access": "write",
+      "curated": true,
+      "summary": "Add or change many documents in one call."
+    },
+    {
+      "name": "typesense_index_document",
+      "group": "Documents",
+      "access": "write",
+      "curated": true,
+      "summary": "Add one document, or change it with action=upsert (replaces the whole document), update (changes the given fields, must exist) or emplace (changes the given fields, creates when missing)."
+    },
+    {
+      "name": "typesense_update_document",
+      "group": "Documents",
+      "access": "write",
+      "curated": true,
+      "summary": "Change some fields of one document and leave the others alone."
+    },
+    {
+      "name": "typesense_update_documents_by_filter",
+      "group": "Documents",
+      "access": "write",
+      "curated": true,
+      "summary": "Change the same fields on every document matching a filter."
+    },
+    {
+      "name": "typesense_create_collection",
+      "group": "Collections",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a collection."
+    },
+    {
+      "name": "typesense_delete_collection",
+      "group": "Collections",
+      "access": "write",
+      "curated": true,
+      "summary": "Permanently delete a collection and all its documents."
+    },
+    {
+      "name": "typesense_describe_collection",
+      "group": "Collections",
+      "access": "read",
+      "curated": true,
+      "summary": "Everything needed to search one collection: its schema, which fields work in query_by, facet_by and sort_by, and a few sample documents."
+    },
+    {
+      "name": "typesense_get_collection",
+      "group": "Collections",
+      "access": "read",
+      "curated": true,
+      "summary": "Read one collection's schema: its fields with types and flags, num_documents, default_sorting_field and synonym_sets."
+    },
+    {
+      "name": "typesense_list_collections",
+      "group": "Collections",
+      "access": "read",
+      "curated": true,
+      "summary": "List the collections on this Typesense server with name, num_documents and created_at."
+    },
+    {
+      "name": "typesense_overview",
+      "group": "Collections",
+      "access": "read",
+      "curated": true,
+      "summary": "Start here."
+    },
+    {
+      "name": "typesense_update_collection",
+      "group": "Collections",
+      "access": "write",
+      "curated": true,
+      "summary": "Change a collection's schema without reindexing it yourself."
+    },
+    {
+      "name": "typesense_create_api_key",
+      "group": "Keys",
+      "access": "write",
+      "curated": true,
+      "summary": "Create an API key limited to named actions and collections, such as a search-only key for a website."
+    },
+    {
+      "name": "typesense_generate_scoped_search_key",
+      "group": "Keys",
+      "access": "read",
+      "curated": true,
+      "summary": "Make a scoped search key from a search-only key, with a filter or expiry users cannot change, such as one customer's documents only."
+    },
+    {
+      "name": "typesense_list_api_keys",
+      "group": "Keys",
+      "access": "read",
+      "curated": true,
+      "summary": "List API keys with id, description, actions, collections, expires_at and the first characters of the value."
+    },
+    {
+      "name": "typesense_list_aliases",
+      "group": "Aliases",
+      "access": "read",
+      "curated": true,
+      "summary": "List aliases: each gives name and collection_name."
+    },
+    {
+      "name": "typesense_list_presets",
+      "group": "Presets",
+      "access": "read",
+      "curated": true,
+      "summary": "List search presets: saved sets of search parameters that a search names with its preset parameter."
+    },
+    {
+      "name": "typesense_list_stopword_sets",
+      "group": "Stopwords",
+      "access": "read",
+      "curated": true,
+      "summary": "List stopword sets."
+    },
+    {
+      "name": "typesense_upsert_alias",
+      "group": "Aliases",
+      "access": "write",
+      "curated": true,
+      "summary": "Create an alias, or point an existing one at another collection."
+    },
+    {
+      "name": "typesense_upsert_preset",
+      "group": "Presets",
+      "access": "write",
+      "curated": true,
+      "summary": "Create or replace a search preset."
+    },
+    {
+      "name": "typesense_upsert_stopword_set",
+      "group": "Stopwords",
+      "access": "write",
+      "curated": true,
+      "summary": "Create or replace a stopword set: words a search should ignore."
+    },
+    {
+      "name": "typesense_multi_search",
+      "group": "Search",
+      "access": "read",
+      "curated": true,
+      "summary": "Run several searches in one call, across one or more collections, and get a result for each in results."
+    },
+    {
+      "name": "typesense_search_documents",
+      "group": "Search",
+      "access": "read",
+      "curated": true,
+      "summary": "Search one collection."
+    },
+    {
+      "name": "typesense_cloud_cancel_cloning_operation",
+      "group": "Cloud clusters",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel a clone that has not started."
+    },
+    {
+      "name": "typesense_cloud_cancel_configuration_change",
+      "group": "Cloud clusters",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel a configuration change that has not started."
+    },
+    {
+      "name": "typesense_cloud_cancel_restart",
+      "group": "Cloud clusters",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel a rolling restart that has not started."
+    },
+    {
+      "name": "typesense_cloud_create_cloning_operation",
+      "group": "Cloud clusters",
+      "access": "write",
+      "curated": false,
+      "summary": "Copy a cluster and its data into a new cluster, for example for staging."
+    },
+    {
+      "name": "typesense_cloud_create_cluster",
+      "group": "Cloud clusters",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a cluster on Typesense Cloud."
+    },
+    {
+      "name": "typesense_cloud_create_configuration_change",
+      "group": "Cloud clusters",
+      "access": "write",
+      "curated": false,
+      "summary": "Schedule a change to a cluster's size, version, availability or regions."
+    },
+    {
+      "name": "typesense_cloud_create_restart",
+      "group": "Cloud clusters",
+      "access": "write",
+      "curated": false,
+      "summary": "Restart Typesense on every node, one at a time, which applies changed server parameters."
+    },
+    {
+      "name": "typesense_cloud_create_server_parameter",
+      "group": "Cloud clusters",
+      "access": "write",
+      "curated": false,
+      "summary": "Set a Typesense server parameter on a cluster."
+    },
+    {
+      "name": "typesense_cloud_delete_server_parameter",
+      "group": "Cloud clusters",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a server parameter, going back to its default after the next restart."
+    },
+    {
+      "name": "typesense_cloud_get_cloning_operation",
+      "group": "Cloud clusters",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one clone and how far along it is."
+    },
+    {
+      "name": "typesense_cloud_get_configuration_change",
+      "group": "Cloud clusters",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one configuration change and how far along it is."
+    },
+    {
+      "name": "typesense_cloud_get_restart",
+      "group": "Cloud clusters",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one rolling restart."
+    },
+    {
+      "name": "typesense_cloud_get_server_parameter",
+      "group": "Cloud clusters",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one server parameter."
+    },
+    {
+      "name": "typesense_cloud_list_cloning_operations",
+      "group": "Cloud clusters",
+      "access": "read",
+      "curated": false,
+      "summary": "List a cluster's clones."
+    },
+    {
+      "name": "typesense_cloud_list_cluster_options",
+      "group": "Cloud clusters",
+      "access": "read",
+      "curated": false,
+      "summary": "List the regions, memory, vCPU and disk options a cluster can use."
+    },
+    {
+      "name": "typesense_cloud_list_configuration_changes",
+      "group": "Cloud clusters",
+      "access": "read",
+      "curated": false,
+      "summary": "List a cluster's configuration changes, past and pending."
+    },
+    {
+      "name": "typesense_cloud_list_restarts",
+      "group": "Cloud clusters",
+      "access": "read",
+      "curated": false,
+      "summary": "List a cluster's rolling restarts."
+    },
+    {
+      "name": "typesense_cloud_list_server_parameters",
+      "group": "Cloud clusters",
+      "access": "read",
+      "curated": false,
+      "summary": "List the Typesense server parameters set on a cluster."
+    },
+    {
+      "name": "typesense_cloud_terminate_cluster",
+      "group": "Cloud clusters",
+      "access": "write",
+      "curated": false,
+      "summary": "Permanently terminate a cluster and all its data."
+    },
+    {
+      "name": "typesense_cloud_update_cluster",
+      "group": "Cloud clusters",
+      "access": "write",
+      "curated": false,
+      "summary": "Rename a cluster or turn automatic capacity upgrades on or off."
+    },
+    {
+      "name": "typesense_cloud_update_server_parameter",
+      "group": "Cloud clusters",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a server parameter's value."
+    },
+    {
+      "name": "typesense_clear_search_cache",
+      "group": "Operations",
+      "access": "write",
+      "curated": false,
+      "summary": "Empty the search result cache on this node."
+    },
+    {
+      "name": "typesense_compact_database",
+      "group": "Operations",
+      "access": "write",
+      "curated": false,
+      "summary": "Compact the on-disk database on this node to reclaim disk space."
+    },
+    {
+      "name": "typesense_get_api_stats",
+      "group": "Operations",
+      "access": "read",
+      "curated": false,
+      "summary": "Read recent requests per second and latency per endpoint."
+    },
+    {
+      "name": "typesense_get_cluster_status",
+      "group": "Operations",
+      "access": "read",
+      "curated": false,
+      "summary": "Read this node's status within its cluster."
+    },
+    {
+      "name": "typesense_get_debug_info",
+      "group": "Operations",
+      "access": "read",
+      "curated": false,
+      "summary": "Read the server's version and its state."
+    },
+    {
+      "name": "typesense_get_health",
+      "group": "Operations",
+      "access": "read",
+      "curated": false,
+      "summary": "Check the server is up and ready."
+    },
+    {
+      "name": "typesense_get_health_with_resource_usage",
+      "group": "Operations",
+      "access": "read",
+      "curated": false,
+      "summary": "Check health and include resource usage figures from the server."
+    },
+    {
+      "name": "typesense_get_schema_changes",
+      "group": "Operations",
+      "access": "read",
+      "curated": false,
+      "summary": "See collection schema changes still in progress, with how many documents have been altered and validated so far."
+    },
+    {
+      "name": "typesense_reset_cluster_peers",
+      "group": "Operations",
+      "access": "write",
+      "curated": false,
+      "summary": "Emergency recovery for a cluster stuck without a leader: makes this node reset its list of peers."
+    },
+    {
+      "name": "typesense_set_slow_request_log",
+      "group": "Operations",
+      "access": "write",
+      "curated": false,
+      "summary": "Log requests slower than this many milliseconds on the server."
+    },
+    {
+      "name": "typesense_take_snapshot",
+      "group": "Operations",
+      "access": "write",
+      "curated": false,
+      "summary": "Write a backup snapshot of this node to a folder on the server's own disk, for example query snapshot_path=/tmp/typesense-snapshot."
+    },
+    {
+      "name": "typesense_trigger_leader_election",
+      "group": "Operations",
+      "access": "write",
+      "curated": false,
+      "summary": "Start a leader election from this node."
+    },
+    {
+      "name": "typesense_delete_collection_override",
+      "group": "Curation",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a curation rule (override) from a collection, on Typesense v29 and older."
+    },
+    {
+      "name": "typesense_delete_collection_synonym",
+      "group": "Synonyms",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a synonym from a collection, on Typesense v29 and older."
+    },
+    {
+      "name": "typesense_delete_curation_set",
+      "group": "Curation",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a curation set and all its items."
+    },
+    {
+      "name": "typesense_delete_curation_set_item",
+      "group": "Curation",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete one item from a curation set."
+    },
+    {
+      "name": "typesense_delete_synonym_set",
+      "group": "Synonyms",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a synonym set and all its items."
+    },
+    {
+      "name": "typesense_delete_synonym_set_item",
+      "group": "Synonyms",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete one item from a synonym set."
+    },
+    {
+      "name": "typesense_get_collection_override",
+      "group": "Curation",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one curation rule (override) of a collection on Typesense v29 and older."
+    },
+    {
+      "name": "typesense_get_collection_synonym",
+      "group": "Synonyms",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one synonym of a collection on Typesense v29 and older."
+    },
+    {
+      "name": "typesense_get_curation_set",
+      "group": "Curation",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one curation set and its items."
+    },
+    {
+      "name": "typesense_get_curation_set_item",
+      "group": "Curation",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one item of a curation set."
+    },
+    {
+      "name": "typesense_get_synonym_set",
+      "group": "Synonyms",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one synonym set and its items."
+    },
+    {
+      "name": "typesense_get_synonym_set_item",
+      "group": "Synonyms",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one item of a synonym set."
+    },
+    {
+      "name": "typesense_list_collection_overrides",
+      "group": "Curation",
+      "access": "read",
+      "curated": false,
+      "summary": "List a collection's curation rules (overrides) on Typesense v29 and older."
+    },
+    {
+      "name": "typesense_list_collection_synonyms",
+      "group": "Synonyms",
+      "access": "read",
+      "curated": false,
+      "summary": "List a collection's synonyms on Typesense v29 and older."
+    },
+    {
+      "name": "typesense_list_curation_set_items",
+      "group": "Curation",
+      "access": "read",
+      "curated": false,
+      "summary": "List the items in one curation set."
+    },
+    {
+      "name": "typesense_list_synonym_set_items",
+      "group": "Synonyms",
+      "access": "read",
+      "curated": false,
+      "summary": "List the items in one synonym set."
+    },
+    {
+      "name": "typesense_upsert_collection_override",
+      "group": "Curation",
+      "access": "write",
+      "curated": false,
+      "summary": "Add or replace a curation rule (override) on a collection, on Typesense v29 and older."
+    },
+    {
+      "name": "typesense_upsert_collection_synonym",
+      "group": "Synonyms",
+      "access": "write",
+      "curated": false,
+      "summary": "Add or replace a synonym on a collection, on Typesense v29 and older."
+    },
+    {
+      "name": "typesense_upsert_curation_set_item",
+      "group": "Curation",
+      "access": "write",
+      "curated": false,
+      "summary": "Add or replace one item in a curation set."
+    },
+    {
+      "name": "typesense_upsert_synonym_set_item",
+      "group": "Synonyms",
+      "access": "write",
+      "curated": false,
+      "summary": "Add or replace one item in a synonym set."
+    },
+    {
+      "name": "typesense_cloud_accept_synonym_suggestion",
+      "group": "Cloud search tuning",
+      "access": "write",
+      "curated": false,
+      "summary": "Accept a pending synonym suggestion, which changes live search results."
+    },
+    {
+      "name": "typesense_cloud_delete_analytics_notification",
+      "group": "Cloud search tuning",
+      "access": "write",
+      "curated": false,
+      "summary": "Stop emailed reports for an analytics rule."
+    },
+    {
+      "name": "typesense_cloud_delete_synonym_suggestion_settings",
+      "group": "Cloud search tuning",
+      "access": "write",
+      "curated": false,
+      "summary": "Stop synonym suggestions and delete the stored key."
+    },
+    {
+      "name": "typesense_cloud_dismiss_synonym_suggestion",
+      "group": "Cloud search tuning",
+      "access": "write",
+      "curated": false,
+      "summary": "Dismiss a pending synonym suggestion."
+    },
+    {
+      "name": "typesense_cloud_get_analytics_notification",
+      "group": "Cloud search tuning",
+      "access": "read",
+      "curated": false,
+      "summary": "Read the report schedule of one analytics rule."
+    },
+    {
+      "name": "typesense_cloud_get_synonym_suggestion_settings",
+      "group": "Cloud search tuning",
+      "access": "read",
+      "curated": false,
+      "summary": "Read a cluster's weekly synonym suggestion settings."
+    },
+    {
+      "name": "typesense_cloud_list_analytics_notifications",
+      "group": "Cloud search tuning",
+      "access": "read",
+      "curated": false,
+      "summary": "List the analytics rules that have emailed reports scheduled."
+    },
+    {
+      "name": "typesense_cloud_list_synonym_suggestions",
+      "group": "Cloud search tuning",
+      "access": "read",
+      "curated": false,
+      "summary": "List synonym suggestions."
+    },
+    {
+      "name": "typesense_cloud_run_synonym_suggestions",
+      "group": "Cloud search tuning",
+      "access": "write",
+      "curated": false,
+      "summary": "Run synonym suggestions now."
+    },
+    {
+      "name": "typesense_cloud_set_analytics_notification",
+      "group": "Cloud search tuning",
+      "access": "write",
+      "curated": false,
+      "summary": "Schedule or replace emailed reports for an analytics rule."
+    },
+    {
+      "name": "typesense_cloud_set_synonym_suggestion_settings",
+      "group": "Cloud search tuning",
+      "access": "write",
+      "curated": false,
+      "summary": "Set up or replace weekly synonym suggestions."
+    },
+    {
+      "name": "typesense_create_rate_limit_rule",
+      "group": "Rate limits",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a rate limit rule."
+    },
+    {
+      "name": "typesense_delete_active_throttle",
+      "group": "Rate limits",
+      "access": "write",
+      "curated": false,
+      "summary": "Lift a current limit or ban by its id from typesense_list_active_throttles."
+    },
+    {
+      "name": "typesense_delete_analytics_rule",
+      "group": "Analytics",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an analytics rule."
+    },
+    {
+      "name": "typesense_delete_rate_limit_exceed",
+      "group": "Rate limits",
+      "access": "write",
+      "curated": false,
+      "summary": "Clear one client's count of going over its limit."
+    },
+    {
+      "name": "typesense_delete_rate_limit_rule",
+      "group": "Rate limits",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a rate limit rule."
+    },
+    {
+      "name": "typesense_flush_analytics",
+      "group": "Analytics",
+      "access": "write",
+      "curated": false,
+      "summary": "Write the analytics held in memory to disk now, instead of waiting for the next scheduled flush."
+    },
+    {
+      "name": "typesense_get_analytics_rule",
+      "group": "Analytics",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one analytics rule."
+    },
+    {
+      "name": "typesense_get_analytics_status",
+      "group": "Analytics",
+      "access": "read",
+      "curated": false,
+      "summary": "See how many analytics events are waiting to be written."
+    },
+    {
+      "name": "typesense_get_rate_limit_rule",
+      "group": "Rate limits",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one rate limit rule by its numeric id."
+    },
+    {
+      "name": "typesense_list_active_throttles",
+      "group": "Rate limits",
+      "access": "read",
+      "curated": false,
+      "summary": "List the clients being limited or banned right now."
+    },
+    {
+      "name": "typesense_list_analytics_events",
+      "group": "Analytics",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one user's recent analytics events for a rule."
+    },
+    {
+      "name": "typesense_list_rate_limit_exceeds",
+      "group": "Rate limits",
+      "access": "read",
+      "curated": false,
+      "summary": "See how many times each client went over its limit."
+    },
+    {
+      "name": "typesense_list_rate_limit_rules",
+      "group": "Rate limits",
+      "access": "read",
+      "curated": false,
+      "summary": "List the rate limit rules set on this server."
+    },
+    {
+      "name": "typesense_send_analytics_event",
+      "group": "Analytics",
+      "access": "write",
+      "curated": false,
+      "summary": "Record a click, conversion or visit against an analytics rule."
+    },
+    {
+      "name": "typesense_update_rate_limit_rule",
+      "group": "Rate limits",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace a rate limit rule, with the same body as typesense_create_rate_limit_rule."
+    },
+    {
+      "name": "typesense_upsert_analytics_rule",
+      "group": "Analytics",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an analytics rule, or create it under this name."
+    },
+    {
+      "name": "typesense_cloud_get_access_logs",
+      "group": "Cloud monitoring",
+      "access": "read",
+      "curated": false,
+      "summary": "Read each request's time, method, path, client IP and API key prefix."
+    },
+    {
+      "name": "typesense_cloud_get_api_keys_last_used",
+      "group": "Cloud monitoring",
+      "access": "read",
+      "curated": false,
+      "summary": "See when each API key was last used, to find ones safe to revoke."
+    },
+    {
+      "name": "typesense_cloud_get_cluster_metrics",
+      "group": "Cloud monitoring",
+      "access": "read",
+      "curated": false,
+      "summary": "Read per-node metrics for a cluster over a time window, such as memory, CPU and search rate."
+    },
+    {
+      "name": "typesense_cloud_get_search_insights",
+      "group": "Cloud monitoring",
+      "access": "read",
+      "curated": false,
+      "summary": "Read a collection's top no-hit and popular queries, top facet values and field names."
+    },
+    {
+      "name": "typesense_cloud_get_slow_requests",
+      "group": "Cloud monitoring",
+      "access": "read",
+      "curated": false,
+      "summary": "Read slow requests, including their search parameters."
+    },
+    {
+      "name": "typesense_cloud_get_top_api_keys",
+      "group": "Cloud monitoring",
+      "access": "read",
+      "curated": false,
+      "summary": "See which API keys make the most requests."
+    },
+    {
+      "name": "typesense_cloud_get_top_ips",
+      "group": "Cloud monitoring",
+      "access": "read",
+      "curated": false,
+      "summary": "See which client IPs make the most requests."
+    },
+    {
+      "name": "typesense_cloud_get_top_paths",
+      "group": "Cloud monitoring",
+      "access": "read",
+      "curated": false,
+      "summary": "See which request paths are used most."
+    },
+    {
+      "name": "typesense_cloud_get_billing_summary",
+      "group": "Cloud billing",
+      "access": "read",
+      "curated": false,
+      "summary": "Read prepaid credit, spend by month, the upcoming invoice and the billing cycle."
+    },
+    {
+      "name": "typesense_cloud_get_invoice",
+      "group": "Cloud billing",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one invoice with its line items, amounts in cents, and invoice_html_url to view it."
+    },
+    {
+      "name": "typesense_cloud_list_account_usage",
+      "group": "Cloud billing",
+      "access": "read",
+      "curated": false,
+      "summary": "List the invoiced node-hours and bandwidth behind the account's invoices."
+    },
+    {
+      "name": "typesense_cloud_list_cluster_costs",
+      "group": "Cloud billing",
+      "access": "read",
+      "curated": false,
+      "summary": "See what each cluster cost per calendar month."
+    },
+    {
+      "name": "typesense_cloud_list_invoices",
+      "group": "Cloud billing",
+      "access": "read",
+      "curated": false,
+      "summary": "List invoices, with amounts in cents."
+    },
+    {
+      "name": "typesense_cloud_list_prices",
+      "group": "Cloud billing",
+      "access": "read",
+      "curated": false,
+      "summary": "List node-hour and bandwidth prices by region and configuration."
+    },
+    {
+      "name": "typesense_cloud_update_billing_cycle",
+      "group": "Cloud billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Switch the account between weekly and monthly billing."
+    },
+    {
+      "name": "typesense_cloud_create_cluster_api_key",
+      "group": "Cloud access",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a cluster API key limited to named actions and collections."
+    },
+    {
+      "name": "typesense_cloud_delete_backup",
+      "group": "Cloud backups",
+      "access": "write",
+      "curated": false,
+      "summary": "Permanently delete a backup."
+    },
+    {
+      "name": "typesense_cloud_delete_cluster_api_key",
+      "group": "Cloud access",
+      "access": "write",
+      "curated": false,
+      "summary": "Revoke a cluster API key by its id from typesense_cloud_list_cluster_api_keys."
+    },
+    {
+      "name": "typesense_cloud_get_backup_settings",
+      "group": "Cloud backups",
+      "access": "read",
+      "curated": false,
+      "summary": "Read a cluster's backup settings and their estimated cost."
+    },
+    {
+      "name": "typesense_cloud_get_ip_allowlist",
+      "group": "Cloud access",
+      "access": "read",
+      "curated": false,
+      "summary": "Read which IPv4 addresses may reach a cluster."
+    },
+    {
+      "name": "typesense_cloud_list_backups",
+      "group": "Cloud backups",
+      "access": "read",
+      "curated": false,
+      "summary": "List a cluster's kept backups."
+    },
+    {
+      "name": "typesense_cloud_list_cluster_api_keys",
+      "group": "Cloud access",
+      "access": "read",
+      "curated": false,
+      "summary": "List a cluster's API keys with id, description, scope and the first characters of the value."
+    },
+    {
+      "name": "typesense_cloud_restore_backup",
+      "group": "Cloud backups",
+      "access": "write",
+      "curated": false,
+      "summary": "Restore a backup, either onto a new cluster, which is billed, or onto the backed-up cluster, which replaces all its data."
+    },
+    {
+      "name": "typesense_cloud_set_backup_settings",
+      "group": "Cloud backups",
+      "access": "write",
+      "curated": false,
+      "summary": "Turn backups on or off, or change their schedule, retention and regions."
+    },
+    {
+      "name": "typesense_cloud_set_ip_allowlist",
+      "group": "Cloud access",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace a cluster's whole IP allowlist."
+    },
+    {
+      "name": "typesense_create_conversation_model",
+      "group": "Conversations",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a conversation model so a search can answer in sentences with conversation=true."
+    },
+    {
+      "name": "typesense_create_nl_search_model",
+      "group": "Nl search",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a natural language search model."
+    },
+    {
+      "name": "typesense_delete_api_key",
+      "group": "Keys",
+      "access": "write",
+      "curated": false,
+      "summary": "Revoke an API key by its numeric id from typesense_list_api_keys."
+    },
+    {
+      "name": "typesense_delete_conversation_model",
+      "group": "Conversations",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a conversation model."
+    },
+    {
+      "name": "typesense_delete_nl_search_model",
+      "group": "Nl search",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a natural language search model."
+    },
+    {
+      "name": "typesense_get_api_key",
+      "group": "Keys",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one API key's details by its numeric id from typesense_list_api_keys."
+    },
+    {
+      "name": "typesense_get_conversation_model",
+      "group": "Conversations",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one conversation model."
+    },
+    {
+      "name": "typesense_get_nl_search_model",
+      "group": "Nl search",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one natural language search model."
+    },
+    {
+      "name": "typesense_list_conversation_models",
+      "group": "Conversations",
+      "access": "read",
+      "curated": false,
+      "summary": "List conversation models, the language model settings used for answers from search results."
+    },
+    {
+      "name": "typesense_list_nl_search_models",
+      "group": "Nl search",
+      "access": "read",
+      "curated": false,
+      "summary": "List natural language search models, which turn a sentence into filters and sorts."
+    },
+    {
+      "name": "typesense_update_conversation_model",
+      "group": "Conversations",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a conversation model."
+    },
+    {
+      "name": "typesense_update_nl_search_model",
+      "group": "Nl search",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a natural language search model."
+    },
+    {
+      "name": "typesense_delete_alias",
+      "group": "Aliases",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an alias."
+    },
+    {
+      "name": "typesense_delete_preset",
+      "group": "Presets",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a search preset."
+    },
+    {
+      "name": "typesense_delete_stemming_dictionary",
+      "group": "Stemming",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a custom stemming dictionary."
+    },
+    {
+      "name": "typesense_delete_stopword_set",
+      "group": "Stopwords",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a stopword set."
+    },
+    {
+      "name": "typesense_get_alias",
+      "group": "Aliases",
+      "access": "read",
+      "curated": false,
+      "summary": "See which collection an alias points at."
+    },
+    {
+      "name": "typesense_get_preset",
+      "group": "Presets",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one search preset."
+    },
+    {
+      "name": "typesense_get_stemming_dictionary",
+      "group": "Stemming",
+      "access": "read",
+      "curated": false,
+      "summary": "Read a stemming dictionary's word and root pairs."
+    },
+    {
+      "name": "typesense_get_stopword_set",
+      "group": "Stopwords",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one stopword set."
+    },
+    {
+      "name": "typesense_import_stemming_dictionary",
+      "group": "Stemming",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or fill a custom stemming dictionary from word and root pairs."
+    },
+    {
+      "name": "typesense_list_stemming_dictionaries",
+      "group": "Stemming",
+      "access": "read",
+      "curated": false,
+      "summary": "List custom stemming dictionaries by id."
+    },
+    {
+      "name": "typesense_delete_personalization_model",
+      "group": "Personalization",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a personalization model."
+    },
+    {
+      "name": "typesense_get_personalization_model",
+      "group": "Personalization",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one personalization model."
+    },
+    {
+      "name": "typesense_list_personalization_models",
+      "group": "Personalization",
+      "access": "read",
+      "curated": false,
+      "summary": "List uploaded personalization models."
+    },
+    {
+      "name": "typesense_cloud_get_account",
+      "group": "Cloud account",
+      "access": "read",
+      "curated": false,
+      "summary": "Which Typesense Cloud account the Cluster Management API key belongs to, and what it may do (capabilities)."
+    }
+  ],
+  "triggers": [],
+  "fields": [
+    {
+      "label": "Server address",
+      "required": true
+    },
+    {
+      "label": "API key",
+      "required": true
+    },
+    {
+      "label": "Cluster Management API key",
+      "required": false
+    },
+    {
+      "label": "A collection this key can search",
+      "required": false
+    }
+  ],
+  "docsUrl": "https://typesense.org/docs/latest/api/api-keys.html",
+  "prompts": [
+    {
+      "prompt": "Which collections do I have, and how many documents are in each?",
+      "tools": [
+        "overview",
+        "list_collections"
+      ],
+      "answer": "You have 5 collections. products holds 18,420 documents, articles 1,260, brands 214, reviews 9,870 and stores 48. The products collection is the largest and was last updated this morning."
+    },
+    {
+      "prompt": "Search products for trail shoes under 100, sorted by rating, and show how many there are per brand",
+      "tools": [
+        "describe_collection",
+        "search_documents"
+      ],
+      "answer": "There are 37 trail shoes under 100, sorted by rating. The top is Ridgeline Trail at 4.8 stars for $89. Brands: Northpeak (12), Stridewell (9), Alpina (7), Cairn (5), others (4)."
+    },
+    {
+      "prompt": "Import these products and tell me exactly which ones failed and why",
+      "tools": [
+        "import_documents",
+        "get_collection"
+      ],
+      "answer": "Imported 96 of 100 products, and 4 failed. Two had a price that isn't a number, one was missing the required sku field, and one had a rating of 7 against a 0 to 5 schema."
+    },
+    {
+      "prompt": "Make sneakers also find trainers, and pin product 422 to the top when someone searches for sneakers",
+      "tools": [
+        "upsert_synonym_set",
+        "upsert_curation_set",
+        "update_collection"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Typesense?",
+      "a": "Yes. Awwtomation hosts a Typesense MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Typesense to Claude?",
+      "a": "Connect Typesense in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Typesense with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Typesense. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Typesense?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What does the Typesense MCP server need to connect?",
+      "a": "Your server's address and an API key. On Typesense Cloud, open your cluster and press Generate API Keys, then paste the hostname, which looks like abc123.a1.typesense.net, and the admin key. On your own server, use its https address and the key it was started with. Awwtomation checks that the address is Typesense before it sends the key, and stores the key encrypted."
+    },
+    {
+      "q": "Does it work with a self-hosted Typesense server?",
+      "a": "Yes, when the server can be reached from the internet over https. A custom port and a reverse proxy path both work. A server on plain http, on a private network or only on your own computer cannot be connected, because Awwtomation refuses to send a key unprotected or to reach private addresses."
+    },
+    {
+      "q": "Can I connect a search-only key?",
+      "a": "Yes. The AI can then search, but Typesense will refuse anything else, including listing your collections, so name the collection when you ask. If the key is limited to certain collections, name one of them under More options when you connect, because that is the only way to check such a key. You can also set the connection itself to read-only in Awwtomation."
+    }
+  ]
+}

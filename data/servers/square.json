@@ -1,0 +1,2361 @@
+{
+  "slug": "square",
+  "name": "Square",
+  "logo": "/connections/square.svg",
+  "category": "pay",
+  "categoryLabel": "Payments & finance",
+  "color": "#7b34ce",
+  "seoTitle": "Square MCP Server: Connect Square to Claude & ChatGPT",
+  "description": "Hosted Square MCP server for Claude, ChatGPT and Cursor. Sales and refunds, orders, items and stock, customers, invoices, payment links. Starts read-only.",
+  "h1": "Square MCP server",
+  "tagline": "Sales and refunds, orders, items and stock, customers, invoices, payment links, bookings, team hours and payouts for one Square business.",
+  "heroSub": "See what each location sold today, refund an order, bill a customer by email, send a payment link, check what is running low and fix a price, all on the Square business you connect.",
+  "answer": "Yes, Square works with MCP. Connect Square to Awwtomation with the API key or token Square issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 312 Square tools, read-only until you allow writes.",
+  "intro": [
+    "Every Square API operation a seller's own account can call, from payments and orders to loyalty, gift cards, Terminal and timecards, with the everyday tools loaded by default and the rest one search away.",
+    "Teams use it to reconcile money in and money out without switching tabs: the assistant reads Square, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "In the Square Developer Console, sign in with your Square account, create an app (free, no review) and open Credentials. Copy the Production access token into Awwtomation, or the Sandbox one for test data. Awwtomation works out which it is and locks the connection to that business.",
+  "boundaryStep": "Payments, refunds, invoices, payment links and bookings take effect the moment the AI calls them, and a production connection moves real money. New connections start read-only until an owner or admin allows writes, and only clients you tick on the Awwtomation consent screen reach Square.",
+  "stats": {
+    "tools": 312,
+    "read": 145,
+    "write": 167,
+    "groups": 41,
+    "triggers": 39
+  },
+  "groups": [
+    "Labor",
+    "Loyalty",
+    "Terminal",
+    "Catalog",
+    "Bookings",
+    "Inventory",
+    "Customers",
+    "Subscriptions",
+    "Team",
+    "Booking custom attributes",
+    "Location custom attributes",
+    "Merchant custom attributes"
+  ],
+  "tools": [
+    {
+      "name": "square_search_timecards",
+      "group": "Labor",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns a paginated list of Timecard records for a business."
+    },
+    {
+      "name": "square_get_catalog_object",
+      "group": "Catalog",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns a single CatalogItem as a CatalogObject based on the provided ID."
+    },
+    {
+      "name": "square_search_catalog_items",
+      "group": "Catalog",
+      "access": "read",
+      "curated": true,
+      "summary": "Searches for catalog items or item variations by matching supported search attribute values, including custom attribute values, against one or more of the specified query filters."
+    },
+    {
+      "name": "square_upsert_catalog_object",
+      "group": "Catalog",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a new or updates the specified CatalogObject."
+    },
+    {
+      "name": "square_batch_get_inventory_counts",
+      "group": "Inventory",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns current counts for the provided CatalogObjects at the requested Locations."
+    },
+    {
+      "name": "square_create_booking",
+      "group": "Bookings",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a booking."
+    },
+    {
+      "name": "square_list_bookings",
+      "group": "Bookings",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve a collection of bookings."
+    },
+    {
+      "name": "square_search_booking_availability",
+      "group": "Bookings",
+      "access": "read",
+      "curated": true,
+      "summary": "Searches for availabilities for booking."
+    },
+    {
+      "name": "square_create_customer",
+      "group": "Customers",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a new customer for a business."
+    },
+    {
+      "name": "square_get_customer",
+      "group": "Customers",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns details for a single customer."
+    },
+    {
+      "name": "square_list_customers",
+      "group": "Customers",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists customer profiles associated with a Square account."
+    },
+    {
+      "name": "square_search_team_members",
+      "group": "Team",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns a paginated list of TeamMember objects for a business."
+    },
+    {
+      "name": "square_update_customer",
+      "group": "Customers",
+      "access": "write",
+      "curated": true,
+      "summary": "Updates a customer profile."
+    },
+    {
+      "name": "square_get_invoice",
+      "group": "Invoices",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves an invoice by invoice ID."
+    },
+    {
+      "name": "square_list_invoices",
+      "group": "Invoices",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns a list of invoices for a given location."
+    },
+    {
+      "name": "square_create_payment_link",
+      "group": "Checkout",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a Square-hosted checkout page."
+    },
+    {
+      "name": "square_list_disputes",
+      "group": "Disputes",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns a list of disputes associated with a particular account."
+    },
+    {
+      "name": "square_get_order",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves an Order by ID."
+    },
+    {
+      "name": "square_search_orders",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "Search all orders for one or more locations."
+    },
+    {
+      "name": "square_create_payment",
+      "group": "Payments",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a payment using the provided source."
+    },
+    {
+      "name": "square_get_payment",
+      "group": "Payments",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves details for a specific payment."
+    },
+    {
+      "name": "square_list_payments",
+      "group": "Payments",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves a list of payments taken by the account making the request."
+    },
+    {
+      "name": "square_create_and_send_invoice",
+      "group": "Composites",
+      "access": "write",
+      "curated": true,
+      "summary": "Bill a customer in one call: finds the customer by email (creating them when new) or takes customer_id, creates the order from line items given in normal money (25.50, not cents), creates the invoice due on due_date (default 7 days from today) and, unless send is false, publishes it so Square emails it."
+    },
+    {
+      "name": "square_find_customers",
+      "group": "Composites",
+      "access": "read",
+      "curated": true,
+      "summary": "Find customers by name, email or phone in one call."
+    },
+    {
+      "name": "square_sales_summary",
+      "group": "Composites",
+      "access": "read",
+      "curated": true,
+      "summary": "Sales totals for a period, ready to report: completed payments per currency with sales, tips, the total collected, refunds, Square's fees and net, broken down by day (default), location or payment type, across every active location."
+    },
+    {
+      "name": "square_set_stock_level",
+      "group": "Composites",
+      "access": "write",
+      "curated": true,
+      "summary": "Set the counted stock of one item variation at a location (a physical count, as after a stock take): give variation_id or sku, the quantity on hand, and location_id unless the business has one location."
+    },
+    {
+      "name": "square_stock_levels",
+      "group": "Composites",
+      "access": "read",
+      "curated": true,
+      "summary": "Stock on hand per item variation and location in one call: finds items (by text in the name, description or SKU, or every item), then reads their IN_STOCK counts."
+    },
+    {
+      "name": "square_update_item_price",
+      "group": "Composites",
+      "access": "write",
+      "curated": true,
+      "summary": "Change the price of one item variation, keeping everything else about the item: give variation_id or sku and the new price in normal money (\"12.50\", not cents)."
+    },
+    {
+      "name": "square_list_locations",
+      "group": "Locations",
+      "access": "read",
+      "curated": true,
+      "summary": "Provides details about all of the seller's locations, including those with an inactive status."
+    },
+    {
+      "name": "square_list_payouts",
+      "group": "Payouts",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves a list of all payouts for the default location."
+    },
+    {
+      "name": "square_list_refunds",
+      "group": "Refunds",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves a list of refunds for the account making the request."
+    },
+    {
+      "name": "square_refund_payment",
+      "group": "Refunds",
+      "access": "write",
+      "curated": true,
+      "summary": "Refunds a payment."
+    },
+    {
+      "name": "square_bulk_publish_scheduled_shifts",
+      "group": "Labor",
+      "access": "write",
+      "curated": false,
+      "summary": "Publishes 1 - 100 scheduled shifts."
+    },
+    {
+      "name": "square_create_break_type",
+      "group": "Labor",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new BreakType."
+    },
+    {
+      "name": "square_create_scheduled_shift",
+      "group": "Labor",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a scheduled shift by providing draft shift details such as job ID, team member assignment, and start and end times."
+    },
+    {
+      "name": "square_create_timecard",
+      "group": "Labor",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new Timecard."
+    },
+    {
+      "name": "square_delete_break_type",
+      "group": "Labor",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes an existing BreakType."
+    },
+    {
+      "name": "square_delete_timecard",
+      "group": "Labor",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a Timecard."
+    },
+    {
+      "name": "square_get_break_type",
+      "group": "Labor",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a single BreakType specified by id."
+    },
+    {
+      "name": "square_get_scheduled_shift",
+      "group": "Labor",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a scheduled shift by ID."
+    },
+    {
+      "name": "square_get_team_member_wage",
+      "group": "Labor",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a single TeamMemberWage specified by id."
+    },
+    {
+      "name": "square_get_timecard",
+      "group": "Labor",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a single Timecard specified by id."
+    },
+    {
+      "name": "square_list_break_types",
+      "group": "Labor",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a paginated list of BreakType instances for a business."
+    },
+    {
+      "name": "square_list_team_member_wages",
+      "group": "Labor",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a paginated list of TeamMemberWage instances for a business."
+    },
+    {
+      "name": "square_list_workweek_configs",
+      "group": "Labor",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of WorkweekConfig instances for a business."
+    },
+    {
+      "name": "square_publish_scheduled_shift",
+      "group": "Labor",
+      "access": "write",
+      "curated": false,
+      "summary": "Publishes a scheduled shift."
+    },
+    {
+      "name": "square_search_scheduled_shifts",
+      "group": "Labor",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a paginated list of scheduled shifts, with optional filter and sort settings."
+    },
+    {
+      "name": "square_update_break_type",
+      "group": "Labor",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an existing BreakType."
+    },
+    {
+      "name": "square_update_scheduled_shift",
+      "group": "Labor",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the draft shift details for a scheduled shift."
+    },
+    {
+      "name": "square_update_timecard",
+      "group": "Labor",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an existing Timecard."
+    },
+    {
+      "name": "square_update_workweek_config",
+      "group": "Labor",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a WorkweekConfig."
+    },
+    {
+      "name": "square_accumulate_loyalty_points",
+      "group": "Loyalty",
+      "access": "write",
+      "curated": false,
+      "summary": "Adds points earned from a purchase to a loyalty account."
+    },
+    {
+      "name": "square_adjust_loyalty_points",
+      "group": "Loyalty",
+      "access": "write",
+      "curated": false,
+      "summary": "Adds points to or subtracts points from a buyer's account."
+    },
+    {
+      "name": "square_calculate_loyalty_points",
+      "group": "Loyalty",
+      "access": "read",
+      "curated": false,
+      "summary": "Calculates the number of points a buyer can earn from a purchase."
+    },
+    {
+      "name": "square_cancel_loyalty_promotion",
+      "group": "Loyalty",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancels a loyalty promotion."
+    },
+    {
+      "name": "square_create_loyalty_account",
+      "group": "Loyalty",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a loyalty account."
+    },
+    {
+      "name": "square_create_loyalty_promotion",
+      "group": "Loyalty",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a loyalty promotion for a loyalty program."
+    },
+    {
+      "name": "square_create_loyalty_reward",
+      "group": "Loyalty",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a loyalty reward."
+    },
+    {
+      "name": "square_delete_loyalty_reward",
+      "group": "Loyalty",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a loyalty reward by doing the following: - Returns the loyalty points back to the loyalty account."
+    },
+    {
+      "name": "square_get_loyalty_account",
+      "group": "Loyalty",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a loyalty account."
+    },
+    {
+      "name": "square_get_loyalty_program",
+      "group": "Loyalty",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves the loyalty program in a seller's account, specified by the program ID or the keyword main."
+    },
+    {
+      "name": "square_get_loyalty_promotion",
+      "group": "Loyalty",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a loyalty promotion."
+    },
+    {
+      "name": "square_get_loyalty_reward",
+      "group": "Loyalty",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a loyalty reward."
+    },
+    {
+      "name": "square_list_loyalty_promotions",
+      "group": "Loyalty",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists the loyalty promotions associated with a loyalty program."
+    },
+    {
+      "name": "square_redeem_loyalty_reward",
+      "group": "Loyalty",
+      "access": "write",
+      "curated": false,
+      "summary": "Redeems a loyalty reward."
+    },
+    {
+      "name": "square_search_loyalty_accounts",
+      "group": "Loyalty",
+      "access": "read",
+      "curated": false,
+      "summary": "Searches for loyalty accounts in a loyalty program."
+    },
+    {
+      "name": "square_search_loyalty_events",
+      "group": "Loyalty",
+      "access": "read",
+      "curated": false,
+      "summary": "Searches for loyalty events."
+    },
+    {
+      "name": "square_search_loyalty_rewards",
+      "group": "Loyalty",
+      "access": "read",
+      "curated": false,
+      "summary": "Searches for loyalty rewards."
+    },
+    {
+      "name": "square_cancel_terminal_action",
+      "group": "Terminal",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancels a Terminal action request if the status of the request permits it."
+    },
+    {
+      "name": "square_cancel_terminal_checkout",
+      "group": "Terminal",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancels a Terminal checkout request if the status of the request permits it."
+    },
+    {
+      "name": "square_cancel_terminal_refund",
+      "group": "Terminal",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancels an Interac Terminal refund request by refund request ID if the status of the request permits it."
+    },
+    {
+      "name": "square_create_terminal_action",
+      "group": "Terminal",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a Terminal action request and sends it to the specified device."
+    },
+    {
+      "name": "square_create_terminal_checkout",
+      "group": "Terminal",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a Terminal checkout request and sends it to the specified device to take a payment for the requested amount."
+    },
+    {
+      "name": "square_create_terminal_refund",
+      "group": "Terminal",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a request to refund an Interac payment completed on a Square Terminal."
+    },
+    {
+      "name": "square_dismiss_terminal_action",
+      "group": "Terminal",
+      "access": "write",
+      "curated": false,
+      "summary": "Dismisses a Terminal action request if the status and type of the request permits it."
+    },
+    {
+      "name": "square_dismiss_terminal_checkout",
+      "group": "Terminal",
+      "access": "write",
+      "curated": false,
+      "summary": "Dismisses a Terminal checkout request if the status and type of the request permits it."
+    },
+    {
+      "name": "square_dismiss_terminal_refund",
+      "group": "Terminal",
+      "access": "write",
+      "curated": false,
+      "summary": "Dismisses a Terminal refund request if the status and type of the request permits it."
+    },
+    {
+      "name": "square_get_terminal_action",
+      "group": "Terminal",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a Terminal action request by action_id."
+    },
+    {
+      "name": "square_get_terminal_checkout",
+      "group": "Terminal",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a Terminal checkout request by checkout_id."
+    },
+    {
+      "name": "square_get_terminal_refund",
+      "group": "Terminal",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves an Interac Terminal refund object by ID."
+    },
+    {
+      "name": "square_search_terminal_actions",
+      "group": "Terminal",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a filtered list of Terminal action requests created by the account making the request."
+    },
+    {
+      "name": "square_search_terminal_checkouts",
+      "group": "Terminal",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a filtered list of Terminal checkout requests created by the application making the request."
+    },
+    {
+      "name": "square_search_terminal_refunds",
+      "group": "Terminal",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a filtered list of Interac Terminal refund requests created by the seller making the request."
+    },
+    {
+      "name": "square_batch_delete_catalog_objects",
+      "group": "Catalog",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a set of CatalogItems based on the provided list of target IDs and returns a set of successfully deleted IDs in the response."
+    },
+    {
+      "name": "square_batch_get_catalog_objects",
+      "group": "Catalog",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a set of objects based on the provided ID."
+    },
+    {
+      "name": "square_batch_upsert_catalog_objects",
+      "group": "Catalog",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates or updates up to 10,000 target objects based on the provided list of objects."
+    },
+    {
+      "name": "square_create_catalog_image",
+      "group": "Catalog",
+      "access": "write",
+      "curated": false,
+      "summary": "Uploads an image file to be represented by a CatalogImage object that can be linked to an existing CatalogObject instance."
+    },
+    {
+      "name": "square_delete_catalog_object",
+      "group": "Catalog",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a single CatalogObject based on the provided ID and returns the set of successfully deleted IDs in the response."
+    },
+    {
+      "name": "square_get_catalog_info",
+      "group": "Catalog",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves information about the Square Catalog API, such as batch size limits that can be used by the BatchUpsertCatalogObjects endpoint."
+    },
+    {
+      "name": "square_list_catalog_objects",
+      "group": "Catalog",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of all CatalogObjects of the specified types in the catalog."
+    },
+    {
+      "name": "square_search_catalog_objects",
+      "group": "Catalog",
+      "access": "read",
+      "curated": false,
+      "summary": "Searches for CatalogObject of any type by matching supported search attribute values, excluding custom attribute values on items or item variations, against one or more of the specified query filters."
+    },
+    {
+      "name": "square_update_catalog_image",
+      "group": "Catalog",
+      "access": "write",
+      "curated": false,
+      "summary": "Uploads a new image file to replace the existing one in the specified CatalogImage object."
+    },
+    {
+      "name": "square_update_item_modifier_lists",
+      "group": "Catalog",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the CatalogModifierList objects that apply to the targeted CatalogItem without having to perform an upsert on the entire item."
+    },
+    {
+      "name": "square_update_item_taxes",
+      "group": "Catalog",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the CatalogTax objects that apply to the targeted CatalogItem without having to perform an upsert on the entire item."
+    },
+    {
+      "name": "square_batch_change_inventory",
+      "group": "Inventory",
+      "access": "write",
+      "curated": false,
+      "summary": "Applies adjustments and counts to the provided item quantities."
+    },
+    {
+      "name": "square_batch_get_inventory_changes",
+      "group": "Inventory",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns historical physical counts and adjustments based on the provided filter criteria."
+    },
+    {
+      "name": "square_bulk_get_bookings",
+      "group": "Bookings",
+      "access": "read",
+      "curated": false,
+      "summary": "Bulk-Retrieves a list of bookings by booking IDs."
+    },
+    {
+      "name": "square_bulk_get_team_member_booking_profiles",
+      "group": "Bookings",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves one or more team members' booking profiles."
+    },
+    {
+      "name": "square_cancel_booking",
+      "group": "Bookings",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancels an existing booking."
+    },
+    {
+      "name": "square_create_inventory_adjustment_reason",
+      "group": "Inventory",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a custom inventory adjustment reason."
+    },
+    {
+      "name": "square_delete_inventory_adjustment_reason",
+      "group": "Inventory",
+      "access": "write",
+      "curated": false,
+      "summary": "Soft deletes a custom inventory adjustment reason."
+    },
+    {
+      "name": "square_get_booking",
+      "group": "Bookings",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a booking."
+    },
+    {
+      "name": "square_get_business_booking_profile",
+      "group": "Bookings",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a seller's booking profile."
+    },
+    {
+      "name": "square_get_inventory_adjustment",
+      "group": "Inventory",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns the InventoryAdjustment object with the provided adjustment_id."
+    },
+    {
+      "name": "square_get_inventory_adjustment_reason",
+      "group": "Inventory",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns the inventory adjustment reason identified by the provided reason_id."
+    },
+    {
+      "name": "square_get_inventory_count",
+      "group": "Inventory",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves the current calculated stock count for a given CatalogObject at a given set of Locations."
+    },
+    {
+      "name": "square_get_inventory_physical_count",
+      "group": "Inventory",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns the InventoryPhysicalCount object with the provided physical_count_id."
+    },
+    {
+      "name": "square_get_location_booking_profile",
+      "group": "Bookings",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a seller's location booking profile."
+    },
+    {
+      "name": "square_get_team_member_booking_profile",
+      "group": "Bookings",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a team member's booking profile."
+    },
+    {
+      "name": "square_list_inventory_adjustment_reasons",
+      "group": "Inventory",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns the standard and custom inventory adjustment reasons available to the seller."
+    },
+    {
+      "name": "square_list_location_booking_profiles",
+      "group": "Bookings",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists location booking profiles of a seller."
+    },
+    {
+      "name": "square_list_team_member_booking_profiles",
+      "group": "Bookings",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists booking profiles for team members."
+    },
+    {
+      "name": "square_restore_inventory_adjustment_reason",
+      "group": "Inventory",
+      "access": "write",
+      "curated": false,
+      "summary": "Restores a soft-deleted custom inventory adjustment reason."
+    },
+    {
+      "name": "square_update_booking",
+      "group": "Bookings",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a booking."
+    },
+    {
+      "name": "square_update_inventory_adjustment",
+      "group": "Inventory",
+      "access": "write",
+      "curated": false,
+      "summary": "Applies an update to the provided adjustment."
+    },
+    {
+      "name": "square_update_inventory_adjustment_reason",
+      "group": "Inventory",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a custom inventory adjustment reason."
+    },
+    {
+      "name": "square_add_group_to_customer",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Adds a group membership to a customer."
+    },
+    {
+      "name": "square_bulk_create_customers",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates multiple customer profiles for a business."
+    },
+    {
+      "name": "square_bulk_create_team_members",
+      "group": "Team",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates multiple TeamMember objects."
+    },
+    {
+      "name": "square_bulk_delete_customers",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes multiple customer profiles."
+    },
+    {
+      "name": "square_bulk_get_customers",
+      "group": "Customers",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves multiple customer profiles."
+    },
+    {
+      "name": "square_bulk_swap_subscription_plan",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Schedules a plan variation change for all active subscriptions under a given plan variation."
+    },
+    {
+      "name": "square_bulk_update_customers",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates multiple customer profiles."
+    },
+    {
+      "name": "square_bulk_update_team_members",
+      "group": "Team",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates multiple TeamMember objects."
+    },
+    {
+      "name": "square_cancel_subscription",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Schedules a CANCEL action to cancel an active subscription."
+    },
+    {
+      "name": "square_change_subscription_billing_anchor_date",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Changes the billing anchor date for a subscription."
+    },
+    {
+      "name": "square_create_subscription",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Enrolls a customer in a subscription."
+    },
+    {
+      "name": "square_create_team_job",
+      "group": "Team",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a job in a seller account."
+    },
+    {
+      "name": "square_create_team_member",
+      "group": "Team",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a single TeamMember object."
+    },
+    {
+      "name": "square_delete_customer",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a customer profile from a business."
+    },
+    {
+      "name": "square_delete_subscription_action",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a scheduled action for a subscription."
+    },
+    {
+      "name": "square_get_subscription",
+      "group": "Subscriptions",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a specific subscription."
+    },
+    {
+      "name": "square_get_team_job",
+      "group": "Team",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a specified job."
+    },
+    {
+      "name": "square_get_team_member",
+      "group": "Team",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a TeamMember object for the given TeamMember.id."
+    },
+    {
+      "name": "square_get_team_member_wage_setting",
+      "group": "Team",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a WageSetting object for a team member specified by TeamMember.id."
+    },
+    {
+      "name": "square_list_subscription_events",
+      "group": "Subscriptions",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists all events for a specific subscription."
+    },
+    {
+      "name": "square_list_team_jobs",
+      "group": "Team",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists jobs in a seller account."
+    },
+    {
+      "name": "square_pause_subscription",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Schedules a PAUSE action to pause an active subscription."
+    },
+    {
+      "name": "square_remove_group_from_customer",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Removes a group membership from a customer."
+    },
+    {
+      "name": "square_resume_subscription",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Schedules a RESUME action to resume a paused or a deactivated subscription."
+    },
+    {
+      "name": "square_search_customers",
+      "group": "Customers",
+      "access": "read",
+      "curated": false,
+      "summary": "Searches the customer profiles associated with a Square account using one or more supported query filters."
+    },
+    {
+      "name": "square_search_subscriptions",
+      "group": "Subscriptions",
+      "access": "read",
+      "curated": false,
+      "summary": "Searches for subscriptions."
+    },
+    {
+      "name": "square_swap_subscription_plan",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Schedules a SWAP_PLAN action to swap a subscription plan variation in an existing subscription."
+    },
+    {
+      "name": "square_update_subscription",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a subscription by modifying or clearing subscription field values."
+    },
+    {
+      "name": "square_update_team_job",
+      "group": "Team",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the title or tip eligibility of a job."
+    },
+    {
+      "name": "square_update_team_member",
+      "group": "Team",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a single TeamMember object."
+    },
+    {
+      "name": "square_update_team_member_wage_setting",
+      "group": "Team",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates or updates a WageSetting object."
+    },
+    {
+      "name": "square_bulk_delete_booking_custom_attributes",
+      "group": "Booking custom attributes",
+      "access": "write",
+      "curated": false,
+      "summary": "Bulk deletes bookings custom attributes."
+    },
+    {
+      "name": "square_bulk_delete_location_custom_attributes",
+      "group": "Location custom attributes",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes custom attributes for locations as a bulk operation."
+    },
+    {
+      "name": "square_bulk_delete_merchant_custom_attributes",
+      "group": "Merchant custom attributes",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes custom attributes for a merchant as a bulk operation."
+    },
+    {
+      "name": "square_bulk_delete_order_custom_attributes",
+      "group": "Order custom attributes",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes order custom attributes as a bulk operation."
+    },
+    {
+      "name": "square_bulk_upsert_booking_custom_attributes",
+      "group": "Booking custom attributes",
+      "access": "write",
+      "curated": false,
+      "summary": "Bulk upserts bookings custom attributes."
+    },
+    {
+      "name": "square_bulk_upsert_location_custom_attributes",
+      "group": "Location custom attributes",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates or updates custom attributes for locations as a bulk operation."
+    },
+    {
+      "name": "square_bulk_upsert_merchant_custom_attributes",
+      "group": "Merchant custom attributes",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates or updates custom attributes for a merchant as a bulk operation."
+    },
+    {
+      "name": "square_bulk_upsert_order_custom_attributes",
+      "group": "Order custom attributes",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates or updates order custom attributes as a bulk operation."
+    },
+    {
+      "name": "square_create_booking_custom_attribute_definition",
+      "group": "Booking custom attributes",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a bookings custom attribute definition."
+    },
+    {
+      "name": "square_create_location_custom_attribute_definition",
+      "group": "Location custom attributes",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a location-related custom attribute definition for a Square seller account."
+    },
+    {
+      "name": "square_create_merchant_custom_attribute_definition",
+      "group": "Merchant custom attributes",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a merchant-related custom attribute definition for a Square seller account."
+    },
+    {
+      "name": "square_create_order_custom_attribute_definition",
+      "group": "Order custom attributes",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates an order-related custom attribute definition."
+    },
+    {
+      "name": "square_delete_booking_custom_attribute",
+      "group": "Booking custom attributes",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a bookings custom attribute."
+    },
+    {
+      "name": "square_delete_booking_custom_attribute_definition",
+      "group": "Booking custom attributes",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a bookings custom attribute definition."
+    },
+    {
+      "name": "square_delete_location_custom_attribute",
+      "group": "Location custom attributes",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a custom attribute associated with a location."
+    },
+    {
+      "name": "square_delete_location_custom_attribute_definition",
+      "group": "Location custom attributes",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a location-related custom attribute definition from a Square seller account."
+    },
+    {
+      "name": "square_delete_merchant_custom_attribute",
+      "group": "Merchant custom attributes",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a custom attribute associated with a merchant."
+    },
+    {
+      "name": "square_delete_merchant_custom_attribute_definition",
+      "group": "Merchant custom attributes",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a merchant-related custom attribute definition from a Square seller account."
+    },
+    {
+      "name": "square_delete_order_custom_attribute",
+      "group": "Order custom attributes",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a custom attribute associated with a customer profile."
+    },
+    {
+      "name": "square_delete_order_custom_attribute_definition",
+      "group": "Order custom attributes",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes an order-related custom attribute definition from a Square seller account."
+    },
+    {
+      "name": "square_get_booking_custom_attribute",
+      "group": "Booking custom attributes",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a bookings custom attribute."
+    },
+    {
+      "name": "square_get_booking_custom_attribute_definition",
+      "group": "Booking custom attributes",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a bookings custom attribute definition."
+    },
+    {
+      "name": "square_get_location_custom_attribute",
+      "group": "Location custom attributes",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a custom attribute associated with a location."
+    },
+    {
+      "name": "square_get_location_custom_attribute_definition",
+      "group": "Location custom attributes",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a location-related custom attribute definition from a Square seller account."
+    },
+    {
+      "name": "square_get_merchant_custom_attribute",
+      "group": "Merchant custom attributes",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a custom attribute associated with a merchant."
+    },
+    {
+      "name": "square_get_merchant_custom_attribute_definition",
+      "group": "Merchant custom attributes",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a merchant-related custom attribute definition from a Square seller account."
+    },
+    {
+      "name": "square_get_order_custom_attribute",
+      "group": "Order custom attributes",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a custom attribute associated with an order."
+    },
+    {
+      "name": "square_get_order_custom_attribute_definition",
+      "group": "Order custom attributes",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves an order-related custom attribute definition from a Square seller account."
+    },
+    {
+      "name": "square_list_booking_custom_attribute_definitions",
+      "group": "Booking custom attributes",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all bookings custom attribute definitions."
+    },
+    {
+      "name": "square_list_booking_custom_attributes",
+      "group": "Booking custom attributes",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists a booking's custom attributes."
+    },
+    {
+      "name": "square_list_location_custom_attribute_definitions",
+      "group": "Location custom attributes",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists the location-related custom attribute definitions that belong to a Square seller account."
+    },
+    {
+      "name": "square_list_location_custom_attributes",
+      "group": "Location custom attributes",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists the custom attributes associated with a location."
+    },
+    {
+      "name": "square_list_merchant_custom_attribute_definitions",
+      "group": "Merchant custom attributes",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists the merchant-related custom attribute definitions that belong to a Square seller account."
+    },
+    {
+      "name": "square_list_merchant_custom_attributes",
+      "group": "Merchant custom attributes",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists the custom attributes associated with a merchant."
+    },
+    {
+      "name": "square_list_order_custom_attribute_definitions",
+      "group": "Order custom attributes",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists the order-related custom attribute definitions that belong to a Square seller account."
+    },
+    {
+      "name": "square_list_order_custom_attributes",
+      "group": "Order custom attributes",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists the custom attributes associated with an order."
+    },
+    {
+      "name": "square_update_booking_custom_attribute_definition",
+      "group": "Booking custom attributes",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a bookings custom attribute definition."
+    },
+    {
+      "name": "square_update_location_custom_attribute_definition",
+      "group": "Location custom attributes",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a location-related custom attribute definition for a Square seller account."
+    },
+    {
+      "name": "square_update_merchant_custom_attribute_definition",
+      "group": "Merchant custom attributes",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a merchant-related custom attribute definition for a Square seller account."
+    },
+    {
+      "name": "square_update_order_custom_attribute_definition",
+      "group": "Order custom attributes",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an order-related custom attribute definition for a Square seller account."
+    },
+    {
+      "name": "square_upsert_booking_custom_attribute",
+      "group": "Booking custom attributes",
+      "access": "write",
+      "curated": false,
+      "summary": "Upserts a bookings custom attribute."
+    },
+    {
+      "name": "square_upsert_location_custom_attribute",
+      "group": "Location custom attributes",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates or updates a custom attribute for a location."
+    },
+    {
+      "name": "square_upsert_merchant_custom_attribute",
+      "group": "Merchant custom attributes",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates or updates a custom attribute for a merchant."
+    },
+    {
+      "name": "square_upsert_order_custom_attribute",
+      "group": "Order custom attributes",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates or updates a custom attribute for an order."
+    },
+    {
+      "name": "square_bulk_upsert_customer_custom_attributes",
+      "group": "Customer custom attributes",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates or updates custom attributes for customer profiles as a bulk operation."
+    },
+    {
+      "name": "square_cancel_invoice",
+      "group": "Invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancels an invoice."
+    },
+    {
+      "name": "square_create_customer_custom_attribute_definition",
+      "group": "Customer custom attributes",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a customer-related custom attribute definition for a Square seller account."
+    },
+    {
+      "name": "square_create_invoice",
+      "group": "Invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a draft invoice for an order created using the Orders API."
+    },
+    {
+      "name": "square_create_invoice_attachment",
+      "group": "Invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Uploads a file and attaches it to an invoice."
+    },
+    {
+      "name": "square_delete_customer_custom_attribute",
+      "group": "Customer custom attributes",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a custom attribute associated with a customer profile."
+    },
+    {
+      "name": "square_delete_customer_custom_attribute_definition",
+      "group": "Customer custom attributes",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a customer-related custom attribute definition from a Square seller account."
+    },
+    {
+      "name": "square_delete_invoice",
+      "group": "Invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes the specified invoice."
+    },
+    {
+      "name": "square_delete_invoice_attachment",
+      "group": "Invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Removes an attachment from an invoice and permanently deletes the file."
+    },
+    {
+      "name": "square_get_customer_custom_attribute",
+      "group": "Customer custom attributes",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a custom attribute associated with a customer profile."
+    },
+    {
+      "name": "square_get_customer_custom_attribute_definition",
+      "group": "Customer custom attributes",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a customer-related custom attribute definition from a Square seller account."
+    },
+    {
+      "name": "square_list_customer_custom_attribute_definitions",
+      "group": "Customer custom attributes",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists the customer-related custom attribute definitions that belong to a Square seller account."
+    },
+    {
+      "name": "square_list_customer_custom_attributes",
+      "group": "Customer custom attributes",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists the custom attributes associated with a customer profile."
+    },
+    {
+      "name": "square_publish_invoice",
+      "group": "Invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Publishes the specified draft invoice."
+    },
+    {
+      "name": "square_search_invoices",
+      "group": "Invoices",
+      "access": "read",
+      "curated": false,
+      "summary": "Searches for invoices from a location specified in the filter."
+    },
+    {
+      "name": "square_update_customer_custom_attribute_definition",
+      "group": "Customer custom attributes",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a customer-related custom attribute definition for a Square seller account."
+    },
+    {
+      "name": "square_update_invoice",
+      "group": "Invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an invoice."
+    },
+    {
+      "name": "square_upsert_customer_custom_attribute",
+      "group": "Customer custom attributes",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates or updates a custom attribute for a customer profile."
+    },
+    {
+      "name": "square_accept_dispute",
+      "group": "Disputes",
+      "access": "write",
+      "curated": false,
+      "summary": "Accepts the loss on a dispute."
+    },
+    {
+      "name": "square_create_dispute_evidence_file",
+      "group": "Disputes",
+      "access": "write",
+      "curated": false,
+      "summary": "Uploads a file to use as evidence in a dispute challenge."
+    },
+    {
+      "name": "square_create_dispute_evidence_text",
+      "group": "Disputes",
+      "access": "write",
+      "curated": false,
+      "summary": "Uploads text to use as evidence for a dispute challenge."
+    },
+    {
+      "name": "square_delete_dispute_evidence",
+      "group": "Disputes",
+      "access": "write",
+      "curated": false,
+      "summary": "Removes specified evidence from a dispute."
+    },
+    {
+      "name": "square_delete_payment_link",
+      "group": "Checkout",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a payment link."
+    },
+    {
+      "name": "square_get_checkout_location_settings",
+      "group": "Checkout",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves the location-level settings for a Square-hosted checkout page."
+    },
+    {
+      "name": "square_get_checkout_merchant_settings",
+      "group": "Checkout",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves the merchant-level settings for a Square-hosted checkout page."
+    },
+    {
+      "name": "square_get_dispute",
+      "group": "Disputes",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns details about a specific dispute."
+    },
+    {
+      "name": "square_get_dispute_evidence",
+      "group": "Disputes",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns the metadata for the evidence specified in the request URL path."
+    },
+    {
+      "name": "square_get_payment_link",
+      "group": "Checkout",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a payment link."
+    },
+    {
+      "name": "square_list_dispute_evidence",
+      "group": "Disputes",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of evidence associated with a dispute."
+    },
+    {
+      "name": "square_list_payment_links",
+      "group": "Checkout",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists all payment links."
+    },
+    {
+      "name": "square_submit_dispute_evidence",
+      "group": "Disputes",
+      "access": "write",
+      "curated": false,
+      "summary": "Submits evidence to the cardholder's bank."
+    },
+    {
+      "name": "square_update_checkout_location_settings",
+      "group": "Checkout",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the location-level settings for a Square-hosted checkout page."
+    },
+    {
+      "name": "square_update_checkout_merchant_settings",
+      "group": "Checkout",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the merchant-level settings for a Square-hosted checkout page."
+    },
+    {
+      "name": "square_update_payment_link",
+      "group": "Checkout",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a payment link."
+    },
+    {
+      "name": "square_batch_get_orders",
+      "group": "Orders",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a set of orders by their IDs."
+    },
+    {
+      "name": "square_calculate_order",
+      "group": "Orders",
+      "access": "read",
+      "curated": false,
+      "summary": "Enables applications to preview order pricing without creating an order."
+    },
+    {
+      "name": "square_cancel_transfer_order",
+      "group": "Transfer order",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancels a transfer order in STARTED or PARTIALLY_RECEIVED status."
+    },
+    {
+      "name": "square_clone_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new order, in the DRAFT state, by duplicating an existing order."
+    },
+    {
+      "name": "square_create_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new order that can include information about products for purchase and settings to apply to the purchase."
+    },
+    {
+      "name": "square_create_transfer_order",
+      "group": "Transfer order",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new transfer order in DRAFT status."
+    },
+    {
+      "name": "square_create_webhook_subscription",
+      "group": "Webhook subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a webhook subscription."
+    },
+    {
+      "name": "square_delete_transfer_order",
+      "group": "Transfer order",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a transfer order in DRAFT status."
+    },
+    {
+      "name": "square_delete_webhook_subscription",
+      "group": "Webhook subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a webhook subscription."
+    },
+    {
+      "name": "square_get_transfer_order",
+      "group": "Transfer order",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a specific TransferOrder by ID."
+    },
+    {
+      "name": "square_get_webhook_subscription",
+      "group": "Webhook subscriptions",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a webhook subscription identified by its ID."
+    },
+    {
+      "name": "square_list_webhook_event_types",
+      "group": "Webhook subscriptions",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists all webhook event types that can be subscribed to."
+    },
+    {
+      "name": "square_list_webhook_subscriptions",
+      "group": "Webhook subscriptions",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists all webhook subscriptions owned by your application."
+    },
+    {
+      "name": "square_pay_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Pay for an order using one or more approved payments or settle an order with a total of 0."
+    },
+    {
+      "name": "square_receive_transfer_order",
+      "group": "Transfer order",
+      "access": "write",
+      "curated": false,
+      "summary": "Records receipt of CatalogItemVariations for a transfer order."
+    },
+    {
+      "name": "square_search_transfer_orders",
+      "group": "Transfer order",
+      "access": "read",
+      "curated": false,
+      "summary": "Searches for transfer orders using filters."
+    },
+    {
+      "name": "square_start_transfer_order",
+      "group": "Transfer order",
+      "access": "write",
+      "curated": false,
+      "summary": "Changes a DRAFT transfer order to STARTED status."
+    },
+    {
+      "name": "square_test_webhook_subscription",
+      "group": "Webhook subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Tests a webhook subscription by sending a test event to the notification URL."
+    },
+    {
+      "name": "square_update_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an open order by adding, replacing, or deleting fields."
+    },
+    {
+      "name": "square_update_transfer_order",
+      "group": "Transfer order",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an existing transfer order."
+    },
+    {
+      "name": "square_update_webhook_subscription",
+      "group": "Webhook subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a webhook subscription."
+    },
+    {
+      "name": "square_update_webhook_subscription_signature_key",
+      "group": "Webhook subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a webhook subscription by replacing the existing signature key with a new one."
+    },
+    {
+      "name": "square_bulk_create_vendors",
+      "group": "Vendors",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates one or more Vendor objects to represent suppliers to a seller."
+    },
+    {
+      "name": "square_bulk_get_vendors",
+      "group": "Vendors",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves one or more vendors of specified Vendor IDs."
+    },
+    {
+      "name": "square_bulk_update_vendors",
+      "group": "Vendors",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates one or more of existing Vendor objects as suppliers to a seller."
+    },
+    {
+      "name": "square_cancel_payment",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancels (voids) a payment."
+    },
+    {
+      "name": "square_cancel_payment_by_idempotency_key",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancels (voids) a payment identified by the idempotency key that is specified in the request."
+    },
+    {
+      "name": "square_complete_payment",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Completes (captures) a payment."
+    },
+    {
+      "name": "square_create_gift_card",
+      "group": "Gift cards",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a digital gift card or registers a physical (plastic) gift card."
+    },
+    {
+      "name": "square_create_vendor",
+      "group": "Vendors",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a single Vendor object to represent a supplier to a seller."
+    },
+    {
+      "name": "square_get_gift_card",
+      "group": "Gift cards",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a gift card using the gift card ID."
+    },
+    {
+      "name": "square_get_gift_card_from_gan",
+      "group": "Gift cards",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a gift card using the gift card account number (GAN)."
+    },
+    {
+      "name": "square_get_gift_card_from_nonce",
+      "group": "Gift cards",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a gift card using a secure payment token that represents the gift card."
+    },
+    {
+      "name": "square_get_vendor",
+      "group": "Vendors",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves the vendor of a specified Vendor ID."
+    },
+    {
+      "name": "square_link_customer_to_gift_card",
+      "group": "Gift cards",
+      "access": "write",
+      "curated": false,
+      "summary": "Links a customer to a gift card, which is also referred to as adding a card on file."
+    },
+    {
+      "name": "square_list_gift_cards",
+      "group": "Gift cards",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists all gift cards."
+    },
+    {
+      "name": "square_search_vendors",
+      "group": "Vendors",
+      "access": "read",
+      "curated": false,
+      "summary": "Searches for vendors using a filter against supported Vendor properties and a supported sorter."
+    },
+    {
+      "name": "square_unlink_customer_from_gift_card",
+      "group": "Gift cards",
+      "access": "write",
+      "curated": false,
+      "summary": "Unlinks a customer from a gift card, which is also referred to as removing a card on file."
+    },
+    {
+      "name": "square_update_payment",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a payment with the APPROVED status."
+    },
+    {
+      "name": "square_update_vendor",
+      "group": "Vendors",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an existing Vendor object as a supplier to a seller."
+    },
+    {
+      "name": "square_create_bank_account",
+      "group": "Bank accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Store a bank account on file for a square account."
+    },
+    {
+      "name": "square_create_customer_group",
+      "group": "Customer groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new customer group for a business."
+    },
+    {
+      "name": "square_create_device_code",
+      "group": "Devices",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a DeviceCode that can be used to login to a Square Terminal device to enter the connected terminal mode."
+    },
+    {
+      "name": "square_delete_customer_group",
+      "group": "Customer groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a customer group as identified by the group_id value."
+    },
+    {
+      "name": "square_disable_bank_account",
+      "group": "Bank accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Disable a bank account."
+    },
+    {
+      "name": "square_get_bank_account",
+      "group": "Bank accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve details of a BankAccount bank account linked to a Square account."
+    },
+    {
+      "name": "square_get_bank_account_by_v1_id",
+      "group": "Bank accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns details of a BankAccount identified by V1 bank account ID."
+    },
+    {
+      "name": "square_get_customer_group",
+      "group": "Customer groups",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a specific customer group as identified by the group_id value."
+    },
+    {
+      "name": "square_get_device",
+      "group": "Devices",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves Device with the associated device_id."
+    },
+    {
+      "name": "square_get_device_code",
+      "group": "Devices",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves DeviceCode with the associated ID."
+    },
+    {
+      "name": "square_list_bank_accounts",
+      "group": "Bank accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of BankAccount objects linked to a Square account."
+    },
+    {
+      "name": "square_list_customer_groups",
+      "group": "Customer groups",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves the list of customer groups of a business."
+    },
+    {
+      "name": "square_list_device_codes",
+      "group": "Devices",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists all DeviceCodes associated with the merchant."
+    },
+    {
+      "name": "square_list_devices",
+      "group": "Devices",
+      "access": "read",
+      "curated": false,
+      "summary": "List devices associated with the merchant."
+    },
+    {
+      "name": "square_update_customer_group",
+      "group": "Customer groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a customer group as identified by the group_id value."
+    },
+    {
+      "name": "square_create_card",
+      "group": "Cards",
+      "access": "write",
+      "curated": false,
+      "summary": "Adds a card on file to an existing merchant."
+    },
+    {
+      "name": "square_create_location",
+      "group": "Locations",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a location."
+    },
+    {
+      "name": "square_disable_card",
+      "group": "Cards",
+      "access": "write",
+      "curated": false,
+      "summary": "Disables the card, preventing any further updates or charges."
+    },
+    {
+      "name": "square_disable_event_search",
+      "group": "Events",
+      "access": "write",
+      "curated": false,
+      "summary": "Disables events to prevent them from being searchable."
+    },
+    {
+      "name": "square_enable_event_search",
+      "group": "Events",
+      "access": "write",
+      "curated": false,
+      "summary": "Enables events to make them searchable."
+    },
+    {
+      "name": "square_get_card",
+      "group": "Cards",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves details for a specific Card."
+    },
+    {
+      "name": "square_get_location",
+      "group": "Locations",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves details of a single location."
+    },
+    {
+      "name": "square_list_cards",
+      "group": "Cards",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a list of cards owned by the account making the request."
+    },
+    {
+      "name": "square_list_event_types",
+      "group": "Events",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists all event types that you can subscribe to as webhooks or query using the Events API."
+    },
+    {
+      "name": "square_search_events",
+      "group": "Events",
+      "access": "read",
+      "curated": false,
+      "summary": "Search for Square API events that occur within a 28-day timeframe."
+    },
+    {
+      "name": "square_update_location",
+      "group": "Locations",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a location."
+    },
+    {
+      "name": "square_bulk_get_channels",
+      "group": "Channels",
+      "access": "read",
+      "curated": false,
+      "summary": "bulk get channels."
+    },
+    {
+      "name": "square_delete_snippet",
+      "group": "Snippets",
+      "access": "write",
+      "curated": false,
+      "summary": "Removes your snippet from a Square Online site."
+    },
+    {
+      "name": "square_get_cash_drawer_shift",
+      "group": "Cash drawers",
+      "access": "read",
+      "curated": false,
+      "summary": "Provides the summary details for a single cash drawer shift."
+    },
+    {
+      "name": "square_get_channel",
+      "group": "Channels",
+      "access": "read",
+      "curated": false,
+      "summary": "get channel."
+    },
+    {
+      "name": "square_get_payout",
+      "group": "Payouts",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves details of a specific payout identified by a payout ID."
+    },
+    {
+      "name": "square_get_refund",
+      "group": "Refunds",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a specific refund using the refund_id."
+    },
+    {
+      "name": "square_get_snippet",
+      "group": "Snippets",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves your snippet from a Square Online site."
+    },
+    {
+      "name": "square_list_cash_drawer_shift_events",
+      "group": "Cash drawers",
+      "access": "read",
+      "curated": false,
+      "summary": "Provides a paginated list of events for a single cash drawer shift."
+    },
+    {
+      "name": "square_list_cash_drawer_shifts",
+      "group": "Cash drawers",
+      "access": "read",
+      "curated": false,
+      "summary": "Provides the details for all of the cash drawer shifts for a location in a date range."
+    },
+    {
+      "name": "square_list_channels",
+      "group": "Channels",
+      "access": "read",
+      "curated": false,
+      "summary": "list channels."
+    },
+    {
+      "name": "square_list_payout_entries",
+      "group": "Payouts",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a list of all payout entries for a specific payout."
+    },
+    {
+      "name": "square_upsert_snippet",
+      "group": "Snippets",
+      "access": "write",
+      "curated": false,
+      "summary": "Adds a snippet to a Square Online site or updates the existing snippet on the site."
+    },
+    {
+      "name": "square_create_gift_card_activity",
+      "group": "Gift card activities",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a gift card activity to manage the balance or state of a gift card."
+    },
+    {
+      "name": "square_get_customer_segment",
+      "group": "Customer segments",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a specific customer segment as identified by the segment_id value."
+    },
+    {
+      "name": "square_get_merchant",
+      "group": "Merchants",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves the Merchant object for the given merchant_id."
+    },
+    {
+      "name": "square_list_customer_segments",
+      "group": "Customer segments",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves the list of customer segments of a business."
+    },
+    {
+      "name": "square_list_gift_card_activities",
+      "group": "Gift card activities",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists gift card activities."
+    },
+    {
+      "name": "square_list_merchants",
+      "group": "Merchants",
+      "access": "read",
+      "curated": false,
+      "summary": "Provides details about the merchant associated with a given access token."
+    },
+    {
+      "name": "square_get_token_status",
+      "group": "OAuth",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns what this connection's access token is: its permissions (scopes), when it expires (empty for a personal access token, which does not expire), the application id and the merchant id."
+    },
+    {
+      "name": "square_register_apple_pay_domain",
+      "group": "Apple pay",
+      "access": "write",
+      "curated": false,
+      "summary": "Activates a domain for use with Apple Pay on the Web and Square."
+    },
+    {
+      "name": "square_list_sites",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists the Square Online sites that belong to a seller."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Payment taken",
+      "description": "A payment is taken at any of your locations, in person or online."
+    },
+    {
+      "label": "Payment changed",
+      "description": "A payment completes, fails or is canceled, or its tip changes."
+    },
+    {
+      "label": "Refund issued",
+      "description": "All or part of a payment is refunded to the buyer."
+    },
+    {
+      "label": "Refund status changed",
+      "description": "A refund completes, is rejected or fails."
+    },
+    {
+      "label": "Order created",
+      "description": "A new order is placed in person, online or through an app."
+    },
+    {
+      "label": "Order updated",
+      "description": "An order changes: it is paid, completed, canceled or edited."
+    },
+    {
+      "label": "Pickup or delivery updated",
+      "description": "A pickup, delivery or shipment moves to its next step."
+    },
+    {
+      "label": "Invoice created",
+      "description": "A new invoice is drafted."
+    },
+    {
+      "label": "Invoice sent",
+      "description": "An invoice is sent or scheduled for a customer."
+    },
+    {
+      "label": "Invoice paid",
+      "description": "A customer pays all or part of an invoice."
+    },
+    {
+      "label": "Invoice canceled",
+      "description": "A sent invoice is canceled and can no longer be paid."
+    },
+    {
+      "label": "Invoice refunded",
+      "description": "A paid invoice is refunded."
+    }
+  ],
+  "fields": [
+    {
+      "label": "Access token",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://developer.squareup.com/docs/build-basics/access-tokens",
+  "prompts": [
+    {
+      "prompt": "How much did each of my Square locations sell this week, after refunds and fees?",
+      "tools": [
+        "sales_summary",
+        "list_locations"
+      ],
+      "answer": "This week net sales were $18,940 across three locations. Downtown led with $8,420, then Riverside at $6,310 and Airport at $4,210. After $412 in refunds and $540 in fees, you keep $17,988."
+    },
+    {
+      "prompt": "Send maya@studio.com an invoice for two design sessions at $150 each, due next Friday",
+      "tools": [
+        "find_customers",
+        "create_and_send_invoice"
+      ],
+      "answer": "Done. An invoice for two design sessions at $150 each, $300 total, was sent to maya@studio.com. It's due next Friday, and she can pay by card from the link in the email."
+    },
+    {
+      "prompt": "What is running low at the Downtown store? Set the oat milk count to 24 after today's delivery",
+      "tools": [
+        "stock_levels",
+        "set_stock_level"
+      ],
+      "answer": "Four items are low at Downtown: oat milk (6), vanilla syrup (4), 12 oz cups (38) and sleeves (52). Done. Oat milk is now set to 24 after today's delivery."
+    },
+    {
+      "prompt": "Refund the last order from jo@shop.com in full",
+      "tools": [
+        "find_customers",
+        "search_orders",
+        "refund_payment"
+      ]
+    },
+    {
+      "prompt": "Make a $45 payment link for a gift voucher I can text to a customer",
+      "tools": [
+        "create_payment_link"
+      ]
+    },
+    {
+      "prompt": "Who is booked tomorrow, and is there a free 60 minute slot at 3pm for a haircut?",
+      "tools": [
+        "list_bookings",
+        "search_booking_availability"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Square?",
+      "a": "Yes. Awwtomation hosts a Square MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Square to Claude?",
+      "a": "Connect Square in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Square with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Square. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Square?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What does Awwtomation need to connect a Square account?",
+      "a": "The access token of an app in your Square Developer Console. Sign in at developer.squareup.com with your Square account, create an app (it is free and Square reviews nothing), open Credentials and copy the Production access token. Awwtomation checks it, finds out whether it is a production or a sandbox token, and locks the connection to that one Square business. The token is stored encrypted and never reaches your AI client."
+    },
+    {
+      "q": "Which Square locations can the agent work with?",
+      "a": "Every location in the business. When a call needs a location and the business has only one active location, Awwtomation fills it in. With several, searches such as search_orders cover every active location, and anything that writes, like an order or a booking, asks which location you mean instead of guessing. sales_summary totals every location and can break the numbers down by location."
+    },
+    {
+      "q": "Can the agent take payments or give refunds?",
+      "a": "Yes. refund_payment refunds a payment in full or in part, create_payment charges a customer's card on file or records a cash or outside payment, and create_payment_link and create_and_send_invoice ask customers to pay. Card numbers can never be typed in: Square only takes cards through its own checkout. These run as soon as the AI calls them, so keep teammates on read-only or try a sandbox connection first."
+    }
+  ]
+}

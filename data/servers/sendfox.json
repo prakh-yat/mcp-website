@@ -1,0 +1,486 @@
+{
+  "slug": "sendfox",
+  "name": "SendFox",
+  "logo": "/connections/sendfox.webp",
+  "category": "crm",
+  "categoryLabel": "CRM & messaging",
+  "color": "#5b98c5",
+  "seoTitle": "SendFox MCP Server: Connect SendFox to Claude & ChatGPT",
+  "description": "SendFox MCP server for Claude and ChatGPT. Contacts, lists, campaign stats, automation sequences, custom fields and signup forms for your newsletter.",
+  "h1": "SendFox MCP server",
+  "tagline": "Contacts, lists, campaign stats, automation sequences, custom fields and signup forms for your newsletter.",
+  "heroSub": "Bulk-import a batch of contacts, upsert people by email, draft a campaign and send it, then read back open, click and bounce rates, without opening the dashboard.",
+  "answer": "Yes, SendFox works with MCP. Connect SendFox to Awwtomation with the API key or token SendFox issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 48 SendFox tools, read-only until you allow writes.",
+  "intro": [
+    "Every contact, list, campaign, automation, custom field, form and domain operation the agent can call, plus the account changes Awwtomation can watch.",
+    "Teams use it to work the pipeline and the inbox without switching tabs: the assistant reads SendFox, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "Paste your Personal access token into the connect form, no OAuth popup and no refresh cycle. The token is scoped to one SendFox account, so the connection is locked to that account's contacts, lists and campaigns.",
+  "boundaryStep": "Sending a campaign or globally unsubscribing a contact runs as soon as the AI calls it. Tick SendFox on the Awwtomation consent screen only for clients that should email your list. The Free plan is read-only, and the rarer calls stay searchable.",
+  "stats": {
+    "tools": 48,
+    "read": 19,
+    "write": 29,
+    "groups": 8,
+    "triggers": 9
+  },
+  "groups": [
+    "Contacts",
+    "Automations",
+    "Lists",
+    "Campaigns",
+    "Contact fields",
+    "Domains",
+    "Forms",
+    "Account"
+  ],
+  "tools": [
+    {
+      "name": "sendfox_batch_import_contacts",
+      "group": "Contacts",
+      "access": "write",
+      "curated": true,
+      "summary": "Bulk import up to 1,000 contacts in one request (creates new ones, updates existing by email)."
+    },
+    {
+      "name": "sendfox_create_contact",
+      "group": "Contacts",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a contact, or update the existing one with that email (UPSERT by email)."
+    },
+    {
+      "name": "sendfox_delete_contact",
+      "group": "Contacts",
+      "access": "write",
+      "curated": true,
+      "summary": "Soft-delete a contact and cancel any of their scheduled deliverables."
+    },
+    {
+      "name": "sendfox_get_contact",
+      "group": "Contacts",
+      "access": "read",
+      "curated": true,
+      "summary": "Fetch a single contact by its numeric id."
+    },
+    {
+      "name": "sendfox_get_contact_activity",
+      "group": "Contacts",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a contact's email activity, paginated deliverables plus a contact-level engagement summary (opens, clicks)."
+    },
+    {
+      "name": "sendfox_list_contacts",
+      "group": "Contacts",
+      "access": "read",
+      "curated": true,
+      "summary": "List contacts (100 per page)."
+    },
+    {
+      "name": "sendfox_list_unsubscribed_contacts",
+      "group": "Contacts",
+      "access": "read",
+      "curated": true,
+      "summary": "List contacts who have globally unsubscribed."
+    },
+    {
+      "name": "sendfox_unsubscribe_contact",
+      "group": "Contacts",
+      "access": "write",
+      "curated": true,
+      "summary": "Globally unsubscribe a contact by email, they stop receiving all future emails."
+    },
+    {
+      "name": "sendfox_update_contact",
+      "group": "Contacts",
+      "access": "write",
+      "curated": true,
+      "summary": "Update a contact's name, list memberships, or custom fields."
+    },
+    {
+      "name": "sendfox_add_automation_email",
+      "group": "Automations",
+      "access": "write",
+      "curated": true,
+      "summary": "Add an email step to an automation."
+    },
+    {
+      "name": "sendfox_add_contact_to_list",
+      "group": "Lists",
+      "access": "write",
+      "curated": true,
+      "summary": "Add an EXISTING contact to a list (idempotent, no duplicate if already a member)."
+    },
+    {
+      "name": "sendfox_create_automation",
+      "group": "Automations",
+      "access": "write",
+      "curated": true,
+      "summary": "Create an automation."
+    },
+    {
+      "name": "sendfox_create_list",
+      "group": "Lists",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a new contact list."
+    },
+    {
+      "name": "sendfox_delete_list",
+      "group": "Lists",
+      "access": "write",
+      "curated": true,
+      "summary": "Soft-delete a list."
+    },
+    {
+      "name": "sendfox_get_automation",
+      "group": "Automations",
+      "access": "read",
+      "curated": true,
+      "summary": "Get an automation with its triggers, items (emails), and per-campaign stats."
+    },
+    {
+      "name": "sendfox_get_list",
+      "group": "Lists",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a list including its average open and click rates."
+    },
+    {
+      "name": "sendfox_list_automations",
+      "group": "Automations",
+      "access": "read",
+      "curated": true,
+      "summary": "List automations for the account."
+    },
+    {
+      "name": "sendfox_list_contacts_in_list",
+      "group": "Lists",
+      "access": "read",
+      "curated": true,
+      "summary": "List the contacts that belong to a specific list."
+    },
+    {
+      "name": "sendfox_list_lists",
+      "group": "Lists",
+      "access": "read",
+      "curated": true,
+      "summary": "List the account's contact lists."
+    },
+    {
+      "name": "sendfox_remove_contact_from_list",
+      "group": "Lists",
+      "access": "write",
+      "curated": true,
+      "summary": "Remove a contact from a list (membership only, the contact is NOT deleted from the account)."
+    },
+    {
+      "name": "sendfox_update_list",
+      "group": "Lists",
+      "access": "write",
+      "curated": true,
+      "summary": "Rename a contact list."
+    },
+    {
+      "name": "sendfox_create_campaign",
+      "group": "Campaigns",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a campaign."
+    },
+    {
+      "name": "sendfox_get_campaign",
+      "group": "Campaigns",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a campaign's details (title, subject, content, status)."
+    },
+    {
+      "name": "sendfox_get_campaign_stats",
+      "group": "Campaigns",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a campaign's performance: sent count and open / click / bounce / unsubscribe / spam counts and rates."
+    },
+    {
+      "name": "sendfox_list_campaigns",
+      "group": "Campaigns",
+      "access": "read",
+      "curated": true,
+      "summary": "List campaigns (100 per page) with status and timestamps."
+    },
+    {
+      "name": "sendfox_send_campaign",
+      "group": "Campaigns",
+      "access": "write",
+      "curated": true,
+      "summary": "Send a draft campaign immediately."
+    },
+    {
+      "name": "sendfox_update_campaign",
+      "group": "Campaigns",
+      "access": "write",
+      "curated": true,
+      "summary": "Update a DRAFT campaign (not yet sent)."
+    },
+    {
+      "name": "sendfox_create_contact_field",
+      "group": "Contact fields",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a custom contact field."
+    },
+    {
+      "name": "sendfox_create_form",
+      "group": "Forms",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a subscription form linked to one or more lists."
+    },
+    {
+      "name": "sendfox_list_contact_fields",
+      "group": "Contact fields",
+      "access": "read",
+      "curated": true,
+      "summary": "List the account's custom contact fields (20 per page)."
+    },
+    {
+      "name": "sendfox_list_domains",
+      "group": "Domains",
+      "access": "read",
+      "curated": true,
+      "summary": "List the account's sender / whitelabel domains."
+    },
+    {
+      "name": "sendfox_list_forms",
+      "group": "Forms",
+      "access": "read",
+      "curated": true,
+      "summary": "List subscription forms."
+    },
+    {
+      "name": "sendfox_get_current_user",
+      "group": "Account",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the authenticated SendFox user, id, name, email, current contacts_count and the plan's contact_limit."
+    },
+    {
+      "name": "sendfox_delete_automation",
+      "group": "Automations",
+      "access": "write",
+      "curated": false,
+      "summary": "Soft-delete an automation and cancel all its scheduled deliverables."
+    },
+    {
+      "name": "sendfox_delete_automation_email",
+      "group": "Automations",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove one email from an automation."
+    },
+    {
+      "name": "sendfox_update_automation",
+      "group": "Automations",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an automation's title, trigger, or active status."
+    },
+    {
+      "name": "sendfox_update_automation_email",
+      "group": "Automations",
+      "access": "write",
+      "curated": false,
+      "summary": "Update one email inside an automation."
+    },
+    {
+      "name": "sendfox_delete_campaign",
+      "group": "Campaigns",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a DRAFT campaign (soft delete)."
+    },
+    {
+      "name": "sendfox_create_domain",
+      "group": "Domains",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a sender domain (creates the SendGrid whitelabel domain)."
+    },
+    {
+      "name": "sendfox_delete_contact_field",
+      "group": "Contact fields",
+      "access": "write",
+      "curated": false,
+      "summary": "Permanently delete a custom contact field."
+    },
+    {
+      "name": "sendfox_delete_domain",
+      "group": "Domains",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a sender domain (deletes it from SendGrid and soft-deletes locally)."
+    },
+    {
+      "name": "sendfox_delete_form",
+      "group": "Forms",
+      "access": "write",
+      "curated": false,
+      "summary": "Soft-delete a subscription form."
+    },
+    {
+      "name": "sendfox_get_contact_field",
+      "group": "Contact fields",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a single custom contact field."
+    },
+    {
+      "name": "sendfox_get_domain",
+      "group": "Domains",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a sender domain including the DNS records needed to verify it."
+    },
+    {
+      "name": "sendfox_get_form",
+      "group": "Forms",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a single subscription form."
+    },
+    {
+      "name": "sendfox_update_contact_field",
+      "group": "Contact fields",
+      "access": "write",
+      "curated": false,
+      "summary": "Rename a custom contact field's label (the name slug auto-regenerates)."
+    },
+    {
+      "name": "sendfox_update_form",
+      "group": "Forms",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a form."
+    },
+    {
+      "name": "sendfox_validate_domain",
+      "group": "Domains",
+      "access": "write",
+      "curated": false,
+      "summary": "Trigger DNS validation for a sender domain via SendGrid."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Contact added",
+      "description": "A new contact is added to your SendFox account."
+    },
+    {
+      "label": "Contact unsubscribed",
+      "description": "Someone opts out of your emails."
+    },
+    {
+      "label": "List created",
+      "description": "A new contact list is created."
+    },
+    {
+      "label": "Contact joined a list",
+      "description": "A contact is added to one of your lists."
+    },
+    {
+      "label": "Campaign created",
+      "description": "A new email campaign is drafted or scheduled."
+    },
+    {
+      "label": "Automation created",
+      "description": "A new automation sequence is set up."
+    },
+    {
+      "label": "Signup form created",
+      "description": "A new signup form or landing page is created."
+    },
+    {
+      "label": "Custom field added",
+      "description": "A new contact field is added to the account."
+    },
+    {
+      "label": "Sending domain added",
+      "description": "A new sending domain is added for verification."
+    }
+  ],
+  "fields": [
+    {
+      "label": "Personal access token",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://help.sendfox.com/category/270-api-integrations",
+  "prompts": [
+    {
+      "prompt": "Which of last month's campaigns had the worst unsubscribe rate?",
+      "tools": [
+        "list_campaigns",
+        "get_campaign_stats"
+      ],
+      "answer": "Last month's worst unsubscribe rate was the Pricing Change announcement at 1.9%, followed by the Weekend Sale at 1.1%. The average was 0.4%, and all others were under 0.6%."
+    },
+    {
+      "prompt": "Add these 400 webinar signups to the Q4 list without creating duplicates",
+      "tools": [
+        "list_lists",
+        "batch_import_contacts",
+        "list_contacts_in_list"
+      ],
+      "answer": "Done. 400 webinar signups were added to the Q4 list. 37 already existed, so no duplicates were created, and 363 are new contacts."
+    },
+    {
+      "prompt": "Draft a campaign for the beta list announcing the new pricing page",
+      "tools": [
+        "list_lists",
+        "create_campaign",
+        "get_campaign"
+      ],
+      "answer": "Done. A draft campaign for the beta list is created, announcing the new pricing page with a short intro and a link. It's saved as a draft."
+    },
+    {
+      "prompt": "Who's on the onboarding list but hasn't opened an email in 60 days?",
+      "tools": [
+        "list_lists",
+        "list_contacts_in_list",
+        "get_contact_activity"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for SendFox?",
+      "a": "Yes. Awwtomation hosts a SendFox MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect SendFox to Claude?",
+      "a": "Connect SendFox in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use SendFox with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick SendFox. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in SendFox?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Does this work on a free SendFox account?",
+      "a": "No. SendFox's API requires a paid plan, Lifetime or Empire, so a free account can't connect. Once you're connected, get_current_user is the fastest sanity check: it returns the authenticated user plus the current contacts_count and the plan's contact_limit."
+    },
+    {
+      "q": "What does the connect form ask for, and does the token expire?",
+      "a": "One field: a Personal access token, which you copy out of SendFox and paste once. There are no OAuth popups and no refresh cycle to keep alive. The token is scoped to a single SendFox account, so the connection can only ever see that account's contacts, lists, campaigns and automations."
+    },
+    {
+      "q": "What can the agent reach beyond contacts and campaigns?",
+      "a": "Lists, create, rename, soft-delete, and add or remove a contact's membership, plus automations and the individual email steps inside them, custom contact fields, subscription forms, and sender domains. get_automation returns an automation's triggers, its email items and per-campaign stats in one call. create_domain adds a sender domain by creating the SendGrid whitelabel domain behind it."
+    }
+  ]
+}

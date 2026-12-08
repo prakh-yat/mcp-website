@@ -1,0 +1,2969 @@
+{
+  "slug": "linear",
+  "name": "Linear",
+  "logo": "/connections/linear-app-icon-logo-png_seeklogo-586481.webp",
+  "category": "ops",
+  "categoryLabel": "Operations",
+  "color": "#738dff",
+  "seoTitle": "Linear MCP Server: Connect Linear to Claude & ChatGPT",
+  "description": "Hosted Linear MCP server for Claude and ChatGPT. Issues, cycles, projects, milestones and the comments, labels and workflow states around them. Free plan.",
+  "h1": "Linear MCP server",
+  "tagline": "Issues, cycles, projects, milestones and the comments, labels and workflow states around them",
+  "heroSub": "File and triage issues, move them through workflow states, post comments and project updates, open cycles and milestones, and read anything else the workspace holds.",
+  "answer": "Yes, Linear works with MCP. Connect Linear to Awwtomation with the API key or token Linear issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 506 Linear tools, read-only until you allow writes.",
+  "intro": [
+    "Every issue, project, cycle, comment, document and team operation your agent can call, plus the webhook events it can watch.",
+    "Teams use it to keep projects, people and schedules moving without switching tabs: the assistant reads Linear, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "Paste a personal API key from your Linear account settings into the API key field. The connection authenticates as your own user, carries your exact workspace permissions, and is locked to that one workspace.",
+  "boundaryStep": "When a client signs in, tick Linear on the Awwtomation consent screen only if it should edit issues. Deleting or archiving an issue happens as soon as the AI calls it. Keep reporting teammates on read-only; tools past the defaults stay searchable.",
+  "stats": {
+    "tools": 506,
+    "read": 153,
+    "write": 353,
+    "groups": 41,
+    "triggers": 24
+  },
+  "groups": [
+    "Integration",
+    "Delete",
+    "Issue",
+    "Attachment",
+    "Release",
+    "Notification",
+    "Project",
+    "Initiative",
+    "Issue import",
+    "Release pipeline",
+    "Team",
+    "Agent session"
+  ],
+  "tools": [
+    {
+      "name": "linear_issue",
+      "group": "Issue",
+      "access": "read",
+      "curated": true,
+      "summary": "One specific issue, looked up by its unique identifier."
+    },
+    {
+      "name": "linear_issue_add_label",
+      "group": "Issue",
+      "access": "write",
+      "curated": true,
+      "summary": "Adds a label to an issue."
+    },
+    {
+      "name": "linear_issue_archive",
+      "group": "Issue",
+      "access": "write",
+      "curated": true,
+      "summary": "Archives an issue."
+    },
+    {
+      "name": "linear_issue_create",
+      "group": "Issue",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a new issue."
+    },
+    {
+      "name": "linear_issue_delete",
+      "group": "Issue",
+      "access": "write",
+      "curated": true,
+      "summary": "Deletes (trashes) an issue."
+    },
+    {
+      "name": "linear_issue_remove_label",
+      "group": "Issue",
+      "access": "write",
+      "curated": true,
+      "summary": "Removes a label from an issue."
+    },
+    {
+      "name": "linear_issue_update",
+      "group": "Issue",
+      "access": "write",
+      "curated": true,
+      "summary": "Updates an issue."
+    },
+    {
+      "name": "linear_issues",
+      "group": "Issue",
+      "access": "read",
+      "curated": true,
+      "summary": "All issues."
+    },
+    {
+      "name": "linear_attachment_create",
+      "group": "Attachment",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a new attachment, or updates existing if the same `url` and `issueId` is used."
+    },
+    {
+      "name": "linear_attachment_link_url",
+      "group": "Attachment",
+      "access": "write",
+      "curated": true,
+      "summary": "Link any URL to an issue."
+    },
+    {
+      "name": "linear_attachments",
+      "group": "Attachment",
+      "access": "read",
+      "curated": true,
+      "summary": "All issue attachments."
+    },
+    {
+      "name": "linear_notifications",
+      "group": "Notification",
+      "access": "read",
+      "curated": true,
+      "summary": "The authenticated user's notifications."
+    },
+    {
+      "name": "linear_project",
+      "group": "Project",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns a single project by its identifier or URL slug."
+    },
+    {
+      "name": "linear_project_create",
+      "group": "Project",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a new project."
+    },
+    {
+      "name": "linear_projects",
+      "group": "Project",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns all projects in the workspace, with optional filtering and sorting."
+    },
+    {
+      "name": "linear_initiative_create",
+      "group": "Initiative",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a new initiative."
+    },
+    {
+      "name": "linear_initiatives",
+      "group": "Initiative",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns all initiatives in the workspace, with optional filtering and sorting."
+    },
+    {
+      "name": "linear_team",
+      "group": "Team",
+      "access": "read",
+      "curated": true,
+      "summary": "Fetches a specific team by its ID."
+    },
+    {
+      "name": "linear_team_create",
+      "group": "Team",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a new team."
+    },
+    {
+      "name": "linear_teams",
+      "group": "Team",
+      "access": "read",
+      "curated": true,
+      "summary": "All teams whose issues the user can access."
+    },
+    {
+      "name": "linear_cycle_create",
+      "group": "Cycle",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a new cycle."
+    },
+    {
+      "name": "linear_cycles",
+      "group": "Cycle",
+      "access": "read",
+      "curated": true,
+      "summary": "All cycles accessible to the user."
+    },
+    {
+      "name": "linear_comment",
+      "group": "Comment",
+      "access": "read",
+      "curated": true,
+      "summary": "A specific comment."
+    },
+    {
+      "name": "linear_comment_create",
+      "group": "Comment",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a new comment."
+    },
+    {
+      "name": "linear_comment_update",
+      "group": "Comment",
+      "access": "write",
+      "curated": true,
+      "summary": "Updates a comment."
+    },
+    {
+      "name": "linear_comments",
+      "group": "Comment",
+      "access": "read",
+      "curated": true,
+      "summary": "All comments the user has access to in the workspace."
+    },
+    {
+      "name": "linear_document_create",
+      "group": "Document",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a new document."
+    },
+    {
+      "name": "linear_documents",
+      "group": "Document",
+      "access": "read",
+      "curated": true,
+      "summary": "All documents the user has access to in the workspace."
+    },
+    {
+      "name": "linear_issue_label_create",
+      "group": "Issue label",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a new label."
+    },
+    {
+      "name": "linear_issue_labels",
+      "group": "Issue label",
+      "access": "read",
+      "curated": true,
+      "summary": "All issue labels."
+    },
+    {
+      "name": "linear_project_update",
+      "group": "Project update",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns a single project update by its identifier."
+    },
+    {
+      "name": "linear_project_update_create",
+      "group": "Project update",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a new project update."
+    },
+    {
+      "name": "linear_project_updates",
+      "group": "Project update",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns all project status updates in the workspace, with optional filtering."
+    },
+    {
+      "name": "linear_user",
+      "group": "User",
+      "access": "read",
+      "curated": true,
+      "summary": "Fetches a specific user by their ID."
+    },
+    {
+      "name": "linear_users",
+      "group": "User",
+      "access": "read",
+      "curated": true,
+      "summary": "All users in the workspace."
+    },
+    {
+      "name": "linear_viewer",
+      "group": "User",
+      "access": "read",
+      "curated": true,
+      "summary": "The currently authenticated user making the API request."
+    },
+    {
+      "name": "linear_project_milestone_create",
+      "group": "Project milestone",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a new project milestone."
+    },
+    {
+      "name": "linear_project_milestones",
+      "group": "Project milestone",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns all project milestones in the workspace, with optional filtering."
+    },
+    {
+      "name": "linear_workflow_states",
+      "group": "Workflow state",
+      "access": "read",
+      "curated": true,
+      "summary": "All issue workflow states (issue statuses)."
+    },
+    {
+      "name": "linear_custom_views",
+      "group": "Custom view",
+      "access": "read",
+      "curated": true,
+      "summary": "All custom views accessible to the user, including personal views and shared workspace views."
+    },
+    {
+      "name": "linear_favorite_create",
+      "group": "Favorite",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a new favorite for the authenticated user."
+    },
+    {
+      "name": "linear_favorites",
+      "group": "Favorite",
+      "access": "read",
+      "curated": true,
+      "summary": "The authenticated user's favorites."
+    },
+    {
+      "name": "linear_issue_relation_create",
+      "group": "Issue relation",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a new issue relation."
+    },
+    {
+      "name": "linear_organization",
+      "group": "Everything else",
+      "access": "read",
+      "curated": true,
+      "summary": "The authenticated user's workspace."
+    },
+    {
+      "name": "linear_search_issues",
+      "group": "Everything else",
+      "access": "read",
+      "curated": true,
+      "summary": "Search issues by text query using full-text and vector search."
+    },
+    {
+      "name": "linear_airbyte_integration_connect",
+      "group": "Integration",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates an integration api key for Airbyte to connect with Linear."
+    },
+    {
+      "name": "linear_integration",
+      "group": "Integration",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a single integration by its identifier."
+    },
+    {
+      "name": "linear_integration_asks_connect_channel",
+      "group": "Integration",
+      "access": "write",
+      "curated": false,
+      "summary": "Connect a Slack channel to Asks."
+    },
+    {
+      "name": "linear_integration_customer_data_attributes_refresh",
+      "group": "Integration",
+      "access": "write",
+      "curated": false,
+      "summary": "[INTERNAL] Refreshes the customer data attributes from the specified integration service."
+    },
+    {
+      "name": "linear_integration_discord",
+      "group": "Integration",
+      "access": "write",
+      "curated": false,
+      "summary": "Integrates the workspace with Discord."
+    },
+    {
+      "name": "linear_integration_figma",
+      "group": "Integration",
+      "access": "write",
+      "curated": false,
+      "summary": "Integrates the workspace with Figma."
+    },
+    {
+      "name": "linear_integration_front",
+      "group": "Integration",
+      "access": "write",
+      "curated": false,
+      "summary": "Integrates the workspace with Front."
+    },
+    {
+      "name": "linear_integration_git_hub_enterprise_server_connect",
+      "group": "Integration",
+      "access": "write",
+      "curated": false,
+      "summary": "Connects the workspace with a GitHub Enterprise Server."
+    },
+    {
+      "name": "linear_integration_git_hub_personal",
+      "group": "Integration",
+      "access": "write",
+      "curated": false,
+      "summary": "Connect your GitHub account to Linear."
+    },
+    {
+      "name": "linear_integration_github_commit_create",
+      "group": "Integration",
+      "access": "write",
+      "curated": false,
+      "summary": "Generates a webhook for the GitHub commit integration."
+    },
+    {
+      "name": "linear_integration_github_connect",
+      "group": "Integration",
+      "access": "write",
+      "curated": false,
+      "summary": "Connects the workspace with the GitHub App."
+    },
+    {
+      "name": "linear_integration_github_import_connect",
+      "group": "Integration",
+      "access": "write",
+      "curated": false,
+      "summary": "Connects the workspace with the GitHub Import App."
+    },
+    {
+      "name": "linear_integration_github_import_refresh",
+      "group": "Integration",
+      "access": "write",
+      "curated": false,
+      "summary": "Refreshes the data for a GitHub import integration."
+    },
+    {
+      "name": "linear_integration_gitlab_connect",
+      "group": "Integration",
+      "access": "write",
+      "curated": false,
+      "summary": "Connects the workspace with a GitLab Access Token."
+    },
+    {
+      "name": "linear_integration_gitlab_test_connection",
+      "group": "Integration",
+      "access": "write",
+      "curated": false,
+      "summary": "Tests connectivity to a self-hosted GitLab instance and clears auth errors if successful."
+    },
+    {
+      "name": "linear_integration_gong",
+      "group": "Integration",
+      "access": "write",
+      "curated": false,
+      "summary": "Integrates the workspace with Gong."
+    },
+    {
+      "name": "linear_integration_google_calendar_personal_connect",
+      "group": "Integration",
+      "access": "write",
+      "curated": false,
+      "summary": "[Internal] Connects the Google Calendar to the user to this Linear account via OAuth2."
+    },
+    {
+      "name": "linear_integration_google_sheets",
+      "group": "Integration",
+      "access": "write",
+      "curated": false,
+      "summary": "Integrates the workspace with Google Sheets."
+    },
+    {
+      "name": "linear_integration_intercom",
+      "group": "Integration",
+      "access": "write",
+      "curated": false,
+      "summary": "Integrates the workspace with Intercom."
+    },
+    {
+      "name": "linear_integration_intercom_delete",
+      "group": "Integration",
+      "access": "write",
+      "curated": false,
+      "summary": "Disconnects the workspace from Intercom."
+    },
+    {
+      "name": "linear_integration_jira_fetch_project_statuses",
+      "group": "Integration",
+      "access": "write",
+      "curated": false,
+      "summary": "[INTERNAL] Fetches Jira project statuses and stores them in integration settings."
+    },
+    {
+      "name": "linear_integration_jira_personal",
+      "group": "Integration",
+      "access": "write",
+      "curated": false,
+      "summary": "Connect your Jira account to Linear."
+    },
+    {
+      "name": "linear_integration_jira_update",
+      "group": "Integration",
+      "access": "write",
+      "curated": false,
+      "summary": "[INTERNAL] Updates a Jira Integration."
+    },
+    {
+      "name": "linear_integration_launch_darkly_connect",
+      "group": "Integration",
+      "access": "write",
+      "curated": false,
+      "summary": "[INTERNAL] Integrates the workspace with LaunchDarkly."
+    },
+    {
+      "name": "linear_integration_launch_darkly_personal_connect",
+      "group": "Integration",
+      "access": "write",
+      "curated": false,
+      "summary": "[INTERNAL] Integrates your personal account with LaunchDarkly."
+    },
+    {
+      "name": "linear_integration_mcp_server_connect",
+      "group": "Integration",
+      "access": "write",
+      "curated": false,
+      "summary": "[INTERNAL] Connects the workspace with an MCP server."
+    },
+    {
+      "name": "linear_integration_mcp_server_personal_connect",
+      "group": "Integration",
+      "access": "write",
+      "curated": false,
+      "summary": "[INTERNAL] Connects the user's personal account with an MCP server."
+    },
+    {
+      "name": "linear_integration_microsoft_personal_connect",
+      "group": "Integration",
+      "access": "write",
+      "curated": false,
+      "summary": "Connects the user's personal Microsoft account to Linear."
+    },
+    {
+      "name": "linear_integration_microsoft_teams",
+      "group": "Integration",
+      "access": "write",
+      "curated": false,
+      "summary": "Integrates the workspace with Microsoft Teams."
+    },
+    {
+      "name": "linear_integration_microsoft_teams_project_post",
+      "group": "Integration",
+      "access": "write",
+      "curated": false,
+      "summary": "[Internal] Connect a project to a Microsoft Teams channel."
+    },
+    {
+      "name": "linear_integration_opsgenie_connect",
+      "group": "Integration",
+      "access": "write",
+      "curated": false,
+      "summary": "[INTERNAL] Integrates the workspace with Opsgenie."
+    },
+    {
+      "name": "linear_integration_opsgenie_refresh_schedule_mappings",
+      "group": "Integration",
+      "access": "write",
+      "curated": false,
+      "summary": "[INTERNAL] Refresh Opsgenie schedule mappings."
+    },
+    {
+      "name": "linear_integration_pager_duty_connect",
+      "group": "Integration",
+      "access": "write",
+      "curated": false,
+      "summary": "[INTERNAL] Integrates the workspace with PagerDuty."
+    },
+    {
+      "name": "linear_integration_pager_duty_refresh_schedule_mappings",
+      "group": "Integration",
+      "access": "write",
+      "curated": false,
+      "summary": "[INTERNAL] Refresh PagerDuty schedule mappings."
+    },
+    {
+      "name": "linear_integration_salesforce",
+      "group": "Integration",
+      "access": "write",
+      "curated": false,
+      "summary": "Integrates the workspace with Salesforce."
+    },
+    {
+      "name": "linear_integration_salesforce_metadata_refresh",
+      "group": "Integration",
+      "access": "write",
+      "curated": false,
+      "summary": "[INTERNAL] Refreshes the Salesforce integration metadata."
+    },
+    {
+      "name": "linear_integration_sentry_connect",
+      "group": "Integration",
+      "access": "write",
+      "curated": false,
+      "summary": "Integrates the workspace with Sentry."
+    },
+    {
+      "name": "linear_integration_slack",
+      "group": "Integration",
+      "access": "write",
+      "curated": false,
+      "summary": "Integrates the workspace with Slack."
+    },
+    {
+      "name": "linear_integration_slack_asks",
+      "group": "Integration",
+      "access": "write",
+      "curated": false,
+      "summary": "Integrates the workspace with the Slack Asks app."
+    },
+    {
+      "name": "linear_integration_slack_custom_view_notifications",
+      "group": "Integration",
+      "access": "write",
+      "curated": false,
+      "summary": "Slack integration for custom view notifications."
+    },
+    {
+      "name": "linear_integration_slack_import_emojis",
+      "group": "Integration",
+      "access": "write",
+      "curated": false,
+      "summary": "Imports custom emojis from your Slack workspace."
+    },
+    {
+      "name": "linear_integration_slack_initiative_post",
+      "group": "Integration",
+      "access": "write",
+      "curated": false,
+      "summary": "[Internal] Slack integration for initiative notifications."
+    },
+    {
+      "name": "linear_integration_slack_org_initiative_updates_post",
+      "group": "Integration",
+      "access": "write",
+      "curated": false,
+      "summary": "[Internal] Slack integration for workspace-level initiative update notifications."
+    },
+    {
+      "name": "linear_integration_slack_org_project_updates_post",
+      "group": "Integration",
+      "access": "write",
+      "curated": false,
+      "summary": "Slack integration for workspace-level project update notifications."
+    },
+    {
+      "name": "linear_integration_slack_personal",
+      "group": "Integration",
+      "access": "write",
+      "curated": false,
+      "summary": "Integrates your personal notifications with Slack."
+    },
+    {
+      "name": "linear_integration_slack_post",
+      "group": "Integration",
+      "access": "write",
+      "curated": false,
+      "summary": "Slack integration for team notifications."
+    },
+    {
+      "name": "linear_integration_slack_project_post",
+      "group": "Integration",
+      "access": "write",
+      "curated": false,
+      "summary": "Slack integration for project notifications."
+    },
+    {
+      "name": "linear_integration_slack_workflow_access_update",
+      "group": "Integration",
+      "access": "write",
+      "curated": false,
+      "summary": "[Internal] Enables Linear Agent Slack workflow access for a Slack or Slack Asks integration."
+    },
+    {
+      "name": "linear_integration_update",
+      "group": "Integration",
+      "access": "write",
+      "curated": false,
+      "summary": "[INTERNAL] Updates the integration."
+    },
+    {
+      "name": "linear_integration_zendesk",
+      "group": "Integration",
+      "access": "write",
+      "curated": false,
+      "summary": "Integrates the workspace with Zendesk."
+    },
+    {
+      "name": "linear_integrations",
+      "group": "Integration",
+      "access": "read",
+      "curated": false,
+      "summary": "All integrations for the workspace."
+    },
+    {
+      "name": "linear_jira_integration_connect",
+      "group": "Integration",
+      "access": "write",
+      "curated": false,
+      "summary": "[INTERNAL] Connects the workspace with a Jira Personal Access Token."
+    },
+    {
+      "name": "linear_refresh_google_sheets_data",
+      "group": "Integration",
+      "access": "write",
+      "curated": false,
+      "summary": "Manually update Google Sheets data."
+    },
+    {
+      "name": "linear_update_integration_slack_scopes",
+      "group": "Integration",
+      "access": "write",
+      "curated": false,
+      "summary": "[Internal] Updates existing Slack and Asks integration scopes."
+    },
+    {
+      "name": "linear_agent_skill_delete",
+      "group": "Delete",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes an agent skill."
+    },
+    {
+      "name": "linear_attachment_delete",
+      "group": "Delete",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes an issue attachment."
+    },
+    {
+      "name": "linear_comment_delete",
+      "group": "Delete",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a comment."
+    },
+    {
+      "name": "linear_custom_view_delete",
+      "group": "Delete",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a custom view."
+    },
+    {
+      "name": "linear_customer_delete",
+      "group": "Delete",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a customer."
+    },
+    {
+      "name": "linear_customer_need_delete",
+      "group": "Delete",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a customer need."
+    },
+    {
+      "name": "linear_customer_status_delete",
+      "group": "Delete",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a customer status."
+    },
+    {
+      "name": "linear_customer_tier_delete",
+      "group": "Delete",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a customer tier."
+    },
+    {
+      "name": "linear_email_intake_address_delete",
+      "group": "Delete",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes an email intake address object."
+    },
+    {
+      "name": "linear_emoji_delete",
+      "group": "Delete",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes an emoji."
+    },
+    {
+      "name": "linear_entity_external_link_delete",
+      "group": "Delete",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes an entity external link."
+    },
+    {
+      "name": "linear_favorite_delete",
+      "group": "Delete",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a favorite, removing it from the user's sidebar."
+    },
+    {
+      "name": "linear_git_automation_state_delete",
+      "group": "Delete",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a Git automation rule."
+    },
+    {
+      "name": "linear_git_automation_target_branch_delete",
+      "group": "Delete",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a Git target branch definition and its associated automation rules."
+    },
+    {
+      "name": "linear_initiative_delete",
+      "group": "Delete",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes (trashes) an initiative."
+    },
+    {
+      "name": "linear_initiative_relation_delete",
+      "group": "Delete",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes an initiative relation."
+    },
+    {
+      "name": "linear_initiative_to_project_delete",
+      "group": "Delete",
+      "access": "write",
+      "curated": false,
+      "summary": "Removes a project from an initiative."
+    },
+    {
+      "name": "linear_integration_archive",
+      "group": "Delete",
+      "access": "write",
+      "curated": false,
+      "summary": "Archives an integration."
+    },
+    {
+      "name": "linear_integration_delete",
+      "group": "Delete",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes an integration."
+    },
+    {
+      "name": "linear_integration_template_delete",
+      "group": "Delete",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes an integration template connection, removing the link between a template and an integration."
+    },
+    {
+      "name": "linear_issue_label_delete",
+      "group": "Delete",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes an issue label."
+    },
+    {
+      "name": "linear_issue_relation_delete",
+      "group": "Delete",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes an issue relation."
+    },
+    {
+      "name": "linear_issue_to_release_delete",
+      "group": "Delete",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes an issue-to-release association by its identifier, removing the issue from the release."
+    },
+    {
+      "name": "linear_issue_to_release_delete_by_issue_and_release",
+      "group": "Delete",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes an issue-to-release association by looking up the issue and release identifiers, removing the issue from the release."
+    },
+    {
+      "name": "linear_organization_domain_delete",
+      "group": "Delete",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a domain."
+    },
+    {
+      "name": "linear_organization_invite_delete",
+      "group": "Delete",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes (archives) a workspace invite, preventing it from being accepted."
+    },
+    {
+      "name": "linear_project_label_delete",
+      "group": "Delete",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a project label."
+    },
+    {
+      "name": "linear_project_milestone_delete",
+      "group": "Delete",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a project milestone."
+    },
+    {
+      "name": "linear_project_relation_delete",
+      "group": "Delete",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a project relation."
+    },
+    {
+      "name": "linear_reaction_delete",
+      "group": "Delete",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a reaction."
+    },
+    {
+      "name": "linear_release_note_delete",
+      "group": "Delete",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a release note."
+    },
+    {
+      "name": "linear_resend_organization_invite",
+      "group": "Delete",
+      "access": "write",
+      "curated": false,
+      "summary": "Re-sends a workspace invitation email for the specified invite ID."
+    },
+    {
+      "name": "linear_resend_organization_invite_by_email",
+      "group": "Delete",
+      "access": "write",
+      "curated": false,
+      "summary": "Re-sends a workspace invitation email to the specified email address, if an outstanding invite exists for that address."
+    },
+    {
+      "name": "linear_roadmap_to_project_delete",
+      "group": "Delete",
+      "access": "write",
+      "curated": false,
+      "summary": "[Deprecated] Deletes a roadmap-to-project association."
+    },
+    {
+      "name": "linear_team_delete",
+      "group": "Delete",
+      "access": "write",
+      "curated": false,
+      "summary": "Archives a team and schedules its data for deletion."
+    },
+    {
+      "name": "linear_team_key_delete",
+      "group": "Delete",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a previously used team key."
+    },
+    {
+      "name": "linear_team_membership_delete",
+      "group": "Delete",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a team membership, removing the user from the team."
+    },
+    {
+      "name": "linear_template_delete",
+      "group": "Delete",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a template."
+    },
+    {
+      "name": "linear_time_schedule_delete",
+      "group": "Delete",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a time schedule."
+    },
+    {
+      "name": "linear_triage_responsibility_delete",
+      "group": "Delete",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a triage responsibility."
+    },
+    {
+      "name": "linear_view_preferences_delete",
+      "group": "Delete",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a view preferences object."
+    },
+    {
+      "name": "linear_webhook_delete",
+      "group": "Delete",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a Webhook."
+    },
+    {
+      "name": "linear_issue_batch_create",
+      "group": "Issue",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a list of issues in one transaction."
+    },
+    {
+      "name": "linear_issue_batch_update",
+      "group": "Issue",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates multiple issues at once."
+    },
+    {
+      "name": "linear_issue_description_update_from_front",
+      "group": "Issue",
+      "access": "write",
+      "curated": false,
+      "summary": "[INTERNAL] Updates an issue description from the Front app to handle Front attachments correctly."
+    },
+    {
+      "name": "linear_issue_external_sync_disable",
+      "group": "Issue",
+      "access": "write",
+      "curated": false,
+      "summary": "Disables external sync on an issue."
+    },
+    {
+      "name": "linear_issue_figma_file_key_search",
+      "group": "Issue",
+      "access": "read",
+      "curated": false,
+      "summary": "Find issues that are related to a given Figma file key."
+    },
+    {
+      "name": "linear_issue_reminder",
+      "group": "Issue",
+      "access": "write",
+      "curated": false,
+      "summary": "Adds an issue reminder."
+    },
+    {
+      "name": "linear_issue_search",
+      "group": "Issue",
+      "access": "read",
+      "curated": false,
+      "summary": "[DEPRECATED] Search issues."
+    },
+    {
+      "name": "linear_issue_share",
+      "group": "Issue",
+      "access": "write",
+      "curated": false,
+      "summary": "Shares an issue with an user who would not otherwise be able to access it."
+    },
+    {
+      "name": "linear_issue_subscribe",
+      "group": "Issue",
+      "access": "write",
+      "curated": false,
+      "summary": "Subscribes an user to an issue."
+    },
+    {
+      "name": "linear_issue_unarchive",
+      "group": "Issue",
+      "access": "write",
+      "curated": false,
+      "summary": "Unarchives an issue."
+    },
+    {
+      "name": "linear_issue_unshare",
+      "group": "Issue",
+      "access": "write",
+      "curated": false,
+      "summary": "Stops sharing an issue with an user."
+    },
+    {
+      "name": "linear_issue_unsubscribe",
+      "group": "Issue",
+      "access": "write",
+      "curated": false,
+      "summary": "Unsubscribes an user from an issue."
+    },
+    {
+      "name": "linear_issue_vcs_branch_search",
+      "group": "Issue",
+      "access": "read",
+      "curated": false,
+      "summary": "Find issue based on the VCS branch name."
+    },
+    {
+      "name": "linear_attachment",
+      "group": "Attachment",
+      "access": "read",
+      "curated": false,
+      "summary": "One specific issue attachment."
+    },
+    {
+      "name": "linear_attachment_link_discord",
+      "group": "Attachment",
+      "access": "write",
+      "curated": false,
+      "summary": "Link an existing Discord message to an issue."
+    },
+    {
+      "name": "linear_attachment_link_front",
+      "group": "Attachment",
+      "access": "write",
+      "curated": false,
+      "summary": "Link an existing Front conversation to an issue."
+    },
+    {
+      "name": "linear_attachment_link_git_hub_issue",
+      "group": "Attachment",
+      "access": "write",
+      "curated": false,
+      "summary": "Link a GitHub issue to a Linear issue."
+    },
+    {
+      "name": "linear_attachment_link_git_hub_pr",
+      "group": "Attachment",
+      "access": "write",
+      "curated": false,
+      "summary": "Link a GitHub pull request to an issue."
+    },
+    {
+      "name": "linear_attachment_link_git_lab_mr",
+      "group": "Attachment",
+      "access": "write",
+      "curated": false,
+      "summary": "Link an existing GitLab MR to an issue."
+    },
+    {
+      "name": "linear_attachment_link_intercom",
+      "group": "Attachment",
+      "access": "write",
+      "curated": false,
+      "summary": "Link an existing Intercom conversation to an issue."
+    },
+    {
+      "name": "linear_attachment_link_jira_issue",
+      "group": "Attachment",
+      "access": "write",
+      "curated": false,
+      "summary": "Link an existing Jira issue to an issue."
+    },
+    {
+      "name": "linear_attachment_link_salesforce",
+      "group": "Attachment",
+      "access": "write",
+      "curated": false,
+      "summary": "Link an existing Salesforce case to an issue."
+    },
+    {
+      "name": "linear_attachment_link_slack",
+      "group": "Attachment",
+      "access": "write",
+      "curated": false,
+      "summary": "Link an existing Slack message to an issue."
+    },
+    {
+      "name": "linear_attachment_link_zendesk",
+      "group": "Attachment",
+      "access": "write",
+      "curated": false,
+      "summary": "Link an existing Zendesk ticket to an issue."
+    },
+    {
+      "name": "linear_attachment_sync_to_slack",
+      "group": "Attachment",
+      "access": "write",
+      "curated": false,
+      "summary": "Begin syncing the thread for an existing Slack message attachment with a comment thread on its issue."
+    },
+    {
+      "name": "linear_attachment_update",
+      "group": "Attachment",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an existing issue attachment."
+    },
+    {
+      "name": "linear_attachments_for_url",
+      "group": "Attachment",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns issue attachments for a given `url`."
+    },
+    {
+      "name": "linear_latest_release_by_access_key",
+      "group": "Release",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns the latest release for the pipeline associated with the access key."
+    },
+    {
+      "name": "linear_recent_releases_by_access_key",
+      "group": "Release",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns recent in-progress and completed releases for the pipeline associated with the access key, ordered with in-progress first then most recently completed."
+    },
+    {
+      "name": "linear_release",
+      "group": "Release",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch a single release by its UUID or slug identifier."
+    },
+    {
+      "name": "linear_release_archive",
+      "group": "Release",
+      "access": "write",
+      "curated": false,
+      "summary": "Archives a release."
+    },
+    {
+      "name": "linear_release_complete",
+      "group": "Release",
+      "access": "write",
+      "curated": false,
+      "summary": "Marks a release as completed."
+    },
+    {
+      "name": "linear_release_complete_by_access_key",
+      "group": "Release",
+      "access": "write",
+      "curated": false,
+      "summary": "Marks a release as completed using an access key."
+    },
+    {
+      "name": "linear_release_create",
+      "group": "Release",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new release in a pipeline."
+    },
+    {
+      "name": "linear_release_delete",
+      "group": "Release",
+      "access": "write",
+      "curated": false,
+      "summary": "Moves a release to the trash bin."
+    },
+    {
+      "name": "linear_release_search",
+      "group": "Release",
+      "access": "read",
+      "curated": false,
+      "summary": "Search releases with optional text matching against name, version, and pipeline name."
+    },
+    {
+      "name": "linear_release_sync",
+      "group": "Release",
+      "access": "write",
+      "curated": false,
+      "summary": "Syncs release data by resolving issue and pull request references and associating them with a release."
+    },
+    {
+      "name": "linear_release_sync_by_access_key",
+      "group": "Release",
+      "access": "write",
+      "curated": false,
+      "summary": "Syncs release data using an access key for CI/CD integration."
+    },
+    {
+      "name": "linear_release_unarchive",
+      "group": "Release",
+      "access": "write",
+      "curated": false,
+      "summary": "Unarchives a release."
+    },
+    {
+      "name": "linear_release_update",
+      "group": "Release",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an existing release by ID."
+    },
+    {
+      "name": "linear_release_update_by_pipeline",
+      "group": "Release",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a release by pipeline identifier."
+    },
+    {
+      "name": "linear_release_update_by_pipeline_by_access_key",
+      "group": "Release",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a release by pipeline using an access key."
+    },
+    {
+      "name": "linear_releases",
+      "group": "Release",
+      "access": "read",
+      "curated": false,
+      "summary": "All releases in the workspace, with optional filtering and sorting."
+    },
+    {
+      "name": "linear_notification",
+      "group": "Notification",
+      "access": "read",
+      "curated": false,
+      "summary": "A specific notification by ID."
+    },
+    {
+      "name": "linear_notification_archive",
+      "group": "Notification",
+      "access": "write",
+      "curated": false,
+      "summary": "Archives a notification."
+    },
+    {
+      "name": "linear_notification_archive_all",
+      "group": "Notification",
+      "access": "write",
+      "curated": false,
+      "summary": "Archives a notification and all related notifications."
+    },
+    {
+      "name": "linear_notification_mark_read_all",
+      "group": "Notification",
+      "access": "write",
+      "curated": false,
+      "summary": "Marks notification and all related notifications as read."
+    },
+    {
+      "name": "linear_notification_mark_unread_all",
+      "group": "Notification",
+      "access": "write",
+      "curated": false,
+      "summary": "Marks notification and all related notifications as unread."
+    },
+    {
+      "name": "linear_notification_snooze_all",
+      "group": "Notification",
+      "access": "write",
+      "curated": false,
+      "summary": "Snoozes a notification and all related notifications."
+    },
+    {
+      "name": "linear_notification_unarchive",
+      "group": "Notification",
+      "access": "write",
+      "curated": false,
+      "summary": "Unarchives a notification."
+    },
+    {
+      "name": "linear_notification_unsnooze_all",
+      "group": "Notification",
+      "access": "write",
+      "curated": false,
+      "summary": "Unsnoozes a notification and all related notifications."
+    },
+    {
+      "name": "linear_notification_update",
+      "group": "Notification",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a notification."
+    },
+    {
+      "name": "linear_project_add_label",
+      "group": "Project",
+      "access": "write",
+      "curated": false,
+      "summary": "Adds a label to a project."
+    },
+    {
+      "name": "linear_project_create_slack_channel",
+      "group": "Project",
+      "access": "write",
+      "curated": false,
+      "summary": "[Internal] Creates a Slack channel for an existing project."
+    },
+    {
+      "name": "linear_project_delete",
+      "group": "Project",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes (trashes) a project."
+    },
+    {
+      "name": "linear_project_external_sync_disable",
+      "group": "Project",
+      "access": "write",
+      "curated": false,
+      "summary": "Disables external sync on a project."
+    },
+    {
+      "name": "linear_project_remove_label",
+      "group": "Project",
+      "access": "write",
+      "curated": false,
+      "summary": "Removes a label from a project."
+    },
+    {
+      "name": "linear_project_unarchive",
+      "group": "Project",
+      "access": "write",
+      "curated": false,
+      "summary": "Restores a previously trashed or archived project."
+    },
+    {
+      "name": "linear_project_update_m",
+      "group": "Project",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a project."
+    },
+    {
+      "name": "linear_initiative",
+      "group": "Initiative",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a single initiative by its identifier or URL slug."
+    },
+    {
+      "name": "linear_initiative_add_label",
+      "group": "Initiative",
+      "access": "write",
+      "curated": false,
+      "summary": "[Internal]Adds a label to an initiative."
+    },
+    {
+      "name": "linear_initiative_archive",
+      "group": "Initiative",
+      "access": "write",
+      "curated": false,
+      "summary": "Archives an initiative."
+    },
+    {
+      "name": "linear_initiative_lead_team_update",
+      "group": "Initiative",
+      "access": "write",
+      "curated": false,
+      "summary": "[Internal] Updates an initiative's lead team, optionally applying it to matching editable sub-initiatives."
+    },
+    {
+      "name": "linear_initiative_remove_label",
+      "group": "Initiative",
+      "access": "write",
+      "curated": false,
+      "summary": "[Internal]Removes a label from an initiative."
+    },
+    {
+      "name": "linear_initiative_unarchive",
+      "group": "Initiative",
+      "access": "write",
+      "curated": false,
+      "summary": "Unarchives an initiative."
+    },
+    {
+      "name": "linear_initiative_update_m",
+      "group": "Initiative",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an initiative."
+    },
+    {
+      "name": "linear_issue_import_create_asana",
+      "group": "Issue import",
+      "access": "write",
+      "curated": false,
+      "summary": "Kicks off an Asana import job."
+    },
+    {
+      "name": "linear_issue_import_create_clubhouse",
+      "group": "Issue import",
+      "access": "write",
+      "curated": false,
+      "summary": "Kicks off a Shortcut (formerly Clubhouse) import job."
+    },
+    {
+      "name": "linear_issue_import_create_csv_jira",
+      "group": "Issue import",
+      "access": "write",
+      "curated": false,
+      "summary": "Kicks off a Jira import job from a CSV."
+    },
+    {
+      "name": "linear_issue_import_create_github",
+      "group": "Issue import",
+      "access": "write",
+      "curated": false,
+      "summary": "Kicks off a GitHub import job."
+    },
+    {
+      "name": "linear_issue_import_create_jira",
+      "group": "Issue import",
+      "access": "write",
+      "curated": false,
+      "summary": "Kicks off a Jira import job."
+    },
+    {
+      "name": "linear_issue_import_create_linear_v_2",
+      "group": "Issue import",
+      "access": "write",
+      "curated": false,
+      "summary": "[INTERNAL] Kicks off a Linear to Linear import job."
+    },
+    {
+      "name": "linear_issue_import_delete",
+      "group": "Issue import",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes an import job."
+    },
+    {
+      "name": "linear_issue_import_process",
+      "group": "Issue import",
+      "access": "write",
+      "curated": false,
+      "summary": "Kicks off import processing."
+    },
+    {
+      "name": "linear_issue_import_update",
+      "group": "Issue import",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the mapping for the issue import."
+    },
+    {
+      "name": "linear_administrable_teams",
+      "group": "Team",
+      "access": "read",
+      "curated": false,
+      "summary": "All teams whose settings the user can administer."
+    },
+    {
+      "name": "linear_archived_teams",
+      "group": "Team",
+      "access": "read",
+      "curated": false,
+      "summary": "[Internal] All archived teams of the workspace."
+    },
+    {
+      "name": "linear_release_pipeline",
+      "group": "Release pipeline",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch a single release pipeline by its UUID or slug identifier."
+    },
+    {
+      "name": "linear_release_pipeline_archive",
+      "group": "Release pipeline",
+      "access": "write",
+      "curated": false,
+      "summary": "Archives a release pipeline."
+    },
+    {
+      "name": "linear_release_pipeline_by_access_key",
+      "group": "Release pipeline",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a release pipeline by ID."
+    },
+    {
+      "name": "linear_release_pipeline_create",
+      "group": "Release pipeline",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new release pipeline with default stages."
+    },
+    {
+      "name": "linear_release_pipeline_delete",
+      "group": "Release pipeline",
+      "access": "write",
+      "curated": false,
+      "summary": "Moves a release pipeline to the trash bin."
+    },
+    {
+      "name": "linear_release_pipeline_unarchive",
+      "group": "Release pipeline",
+      "access": "write",
+      "curated": false,
+      "summary": "Unarchives a release pipeline."
+    },
+    {
+      "name": "linear_release_pipeline_update",
+      "group": "Release pipeline",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an existing release pipeline."
+    },
+    {
+      "name": "linear_release_pipelines",
+      "group": "Release pipeline",
+      "access": "read",
+      "curated": false,
+      "summary": "All release pipelines in the workspace, with optional filtering and sorting."
+    },
+    {
+      "name": "linear_team_cycles_delete",
+      "group": "Team",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes all cycle data for a team, disabling the cycles feature."
+    },
+    {
+      "name": "linear_team_unarchive",
+      "group": "Team",
+      "access": "write",
+      "curated": false,
+      "summary": "Unarchives a team and cancels deletion."
+    },
+    {
+      "name": "linear_team_update",
+      "group": "Team",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a team's settings, properties, or configuration."
+    },
+    {
+      "name": "linear_agent_session",
+      "group": "Agent session",
+      "access": "read",
+      "curated": false,
+      "summary": "A specific agent session."
+    },
+    {
+      "name": "linear_agent_session_create",
+      "group": "Agent session",
+      "access": "write",
+      "curated": false,
+      "summary": "[Internal] Creates a new agent session on behalf of the current user"
+    },
+    {
+      "name": "linear_agent_session_create_on_comment",
+      "group": "Agent session",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new agent session on a root comment."
+    },
+    {
+      "name": "linear_agent_session_create_on_issue",
+      "group": "Agent session",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new agent session on an issue."
+    },
+    {
+      "name": "linear_agent_session_update",
+      "group": "Agent session",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an agent session."
+    },
+    {
+      "name": "linear_agent_session_update_external_url",
+      "group": "Agent session",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the externalUrl of an agent session, which is an agent-hosted page associated with this session."
+    },
+    {
+      "name": "linear_agent_sessions",
+      "group": "Agent session",
+      "access": "read",
+      "curated": false,
+      "summary": "All agent sessions."
+    },
+    {
+      "name": "linear_customer",
+      "group": "Customer",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a single customer by ID or slug."
+    },
+    {
+      "name": "linear_customer_create",
+      "group": "Customer",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new customer."
+    },
+    {
+      "name": "linear_customer_merge",
+      "group": "Customer",
+      "access": "write",
+      "curated": false,
+      "summary": "Merges two customers by transferring all needs from the source customer to the target customer."
+    },
+    {
+      "name": "linear_customer_need",
+      "group": "Customer need",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a single customer need by ID or hash."
+    },
+    {
+      "name": "linear_customer_need_archive",
+      "group": "Customer need",
+      "access": "write",
+      "curated": false,
+      "summary": "Archives a customer need."
+    },
+    {
+      "name": "linear_customer_need_create",
+      "group": "Customer need",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new customer need."
+    },
+    {
+      "name": "linear_customer_need_create_from_attachment",
+      "group": "Customer need",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new customer need from an existing issue attachment."
+    },
+    {
+      "name": "linear_customer_need_unarchive",
+      "group": "Customer need",
+      "access": "write",
+      "curated": false,
+      "summary": "Unarchives a customer need."
+    },
+    {
+      "name": "linear_customer_need_update",
+      "group": "Customer need",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an existing customer need."
+    },
+    {
+      "name": "linear_customer_needs",
+      "group": "Customer need",
+      "access": "read",
+      "curated": false,
+      "summary": "All customer needs in the workspace, with optional filtering."
+    },
+    {
+      "name": "linear_customer_unsync",
+      "group": "Customer",
+      "access": "write",
+      "curated": false,
+      "summary": "Unsyncs a managed customer from its current data source integration."
+    },
+    {
+      "name": "linear_customer_update",
+      "group": "Customer",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an existing customer."
+    },
+    {
+      "name": "linear_customer_upsert",
+      "group": "Customer",
+      "access": "write",
+      "curated": false,
+      "summary": "Upserts a customer, creating it if no match is found, or updating it otherwise."
+    },
+    {
+      "name": "linear_customers",
+      "group": "Customer",
+      "access": "read",
+      "curated": false,
+      "summary": "All customers in the workspace, with optional filtering and sorting."
+    },
+    {
+      "name": "linear_cycle",
+      "group": "Cycle",
+      "access": "read",
+      "curated": false,
+      "summary": "One specific cycle, looked up by ID or slug."
+    },
+    {
+      "name": "linear_cycle_archive",
+      "group": "Cycle",
+      "access": "write",
+      "curated": false,
+      "summary": "Archives a cycle."
+    },
+    {
+      "name": "linear_cycle_shift_all",
+      "group": "Cycle",
+      "access": "write",
+      "curated": false,
+      "summary": "Shifts all cycles starts and ends by a certain number of days, starting from the provided cycle onwards."
+    },
+    {
+      "name": "linear_cycle_start_upcoming_cycle_today",
+      "group": "Cycle",
+      "access": "write",
+      "curated": false,
+      "summary": "Starts the upcoming cycle as of midnight today."
+    },
+    {
+      "name": "linear_cycle_update",
+      "group": "Cycle",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a cycle."
+    },
+    {
+      "name": "linear_agent_activities",
+      "group": "Agent activity",
+      "access": "read",
+      "curated": false,
+      "summary": "All agent activities."
+    },
+    {
+      "name": "linear_agent_activity",
+      "group": "Agent activity",
+      "access": "read",
+      "curated": false,
+      "summary": "A specific agent activity."
+    },
+    {
+      "name": "linear_agent_activity_create",
+      "group": "Agent activity",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates an agent activity."
+    },
+    {
+      "name": "linear_agent_activity_create_prompt",
+      "group": "Agent activity",
+      "access": "write",
+      "curated": false,
+      "summary": "[Internal] Creates a prompt agent activity from Linear user input."
+    },
+    {
+      "name": "linear_agent_activity_delete_queued",
+      "group": "Agent activity",
+      "access": "write",
+      "curated": false,
+      "summary": "[Internal] Deletes a queued prompt activity, removing it from the queue."
+    },
+    {
+      "name": "linear_agent_activity_send_queued",
+      "group": "Agent activity",
+      "access": "write",
+      "curated": false,
+      "summary": "[Internal] Immediately sends a queued prompt activity to the agent, bypassing the queue."
+    },
+    {
+      "name": "linear_comment_resolve",
+      "group": "Comment",
+      "access": "write",
+      "curated": false,
+      "summary": "Resolves a comment thread."
+    },
+    {
+      "name": "linear_comment_unresolve",
+      "group": "Comment",
+      "access": "write",
+      "curated": false,
+      "summary": "Unresolves a previously resolved comment thread."
+    },
+    {
+      "name": "linear_document",
+      "group": "Document",
+      "access": "read",
+      "curated": false,
+      "summary": "A specific document by ID or slug."
+    },
+    {
+      "name": "linear_document_delete",
+      "group": "Document",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes (trashes) a document."
+    },
+    {
+      "name": "linear_document_unarchive",
+      "group": "Document",
+      "access": "write",
+      "curated": false,
+      "summary": "Restores a previously trashed document by unarchiving it."
+    },
+    {
+      "name": "linear_document_update",
+      "group": "Document",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a document."
+    },
+    {
+      "name": "linear_initiative_update",
+      "group": "Initiative update",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a single initiative update by its identifier."
+    },
+    {
+      "name": "linear_initiative_update_archive",
+      "group": "Initiative update",
+      "access": "write",
+      "curated": false,
+      "summary": "Archives an initiative update."
+    },
+    {
+      "name": "linear_initiative_update_create",
+      "group": "Initiative update",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates an initiative update."
+    },
+    {
+      "name": "linear_initiative_update_unarchive",
+      "group": "Initiative update",
+      "access": "write",
+      "curated": false,
+      "summary": "Unarchives an initiative update."
+    },
+    {
+      "name": "linear_initiative_update_update",
+      "group": "Initiative update",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an initiative update."
+    },
+    {
+      "name": "linear_initiative_updates",
+      "group": "Initiative update",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all initiative status updates in the workspace, with optional filtering."
+    },
+    {
+      "name": "linear_issue_label",
+      "group": "Issue label",
+      "access": "read",
+      "curated": false,
+      "summary": "One specific label, looked up by its unique identifier."
+    },
+    {
+      "name": "linear_issue_label_restore",
+      "group": "Issue label",
+      "access": "write",
+      "curated": false,
+      "summary": "Restores a previously retired label, making it available for use again."
+    },
+    {
+      "name": "linear_issue_label_retire",
+      "group": "Issue label",
+      "access": "write",
+      "curated": false,
+      "summary": "Retires a label."
+    },
+    {
+      "name": "linear_issue_label_update",
+      "group": "Issue label",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a label."
+    },
+    {
+      "name": "linear_project_label",
+      "group": "Project label",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a single project label by its identifier."
+    },
+    {
+      "name": "linear_project_label_create",
+      "group": "Project label",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new project label."
+    },
+    {
+      "name": "linear_project_label_restore",
+      "group": "Project label",
+      "access": "write",
+      "curated": false,
+      "summary": "Restores a previously retired project label, making it available for use on new projects."
+    },
+    {
+      "name": "linear_project_label_retire",
+      "group": "Project label",
+      "access": "write",
+      "curated": false,
+      "summary": "Retires a project label."
+    },
+    {
+      "name": "linear_project_label_update",
+      "group": "Project label",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a project label."
+    },
+    {
+      "name": "linear_project_labels",
+      "group": "Project label",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all project labels in the workspace, with optional filtering."
+    },
+    {
+      "name": "linear_project_status",
+      "group": "Project status",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a single project status by its identifier."
+    },
+    {
+      "name": "linear_project_status_archive",
+      "group": "Project status",
+      "access": "write",
+      "curated": false,
+      "summary": "Archives a project status."
+    },
+    {
+      "name": "linear_project_status_create",
+      "group": "Project status",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new project status."
+    },
+    {
+      "name": "linear_project_status_unarchive",
+      "group": "Project status",
+      "access": "write",
+      "curated": false,
+      "summary": "Unarchives a project status."
+    },
+    {
+      "name": "linear_project_status_update",
+      "group": "Project status",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a project status."
+    },
+    {
+      "name": "linear_project_statuses",
+      "group": "Project status",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all project statuses in the workspace."
+    },
+    {
+      "name": "linear_project_update_archive",
+      "group": "Project update",
+      "access": "write",
+      "curated": false,
+      "summary": "Archives a project update."
+    },
+    {
+      "name": "linear_project_update_unarchive",
+      "group": "Project update",
+      "access": "write",
+      "curated": false,
+      "summary": "Unarchives a project update."
+    },
+    {
+      "name": "linear_project_update_update",
+      "group": "Project update",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a project update."
+    },
+    {
+      "name": "linear_release_stage",
+      "group": "Release stage",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch a single release stage by its UUID."
+    },
+    {
+      "name": "linear_release_stage_archive",
+      "group": "Release stage",
+      "access": "write",
+      "curated": false,
+      "summary": "Archives a release stage."
+    },
+    {
+      "name": "linear_release_stage_create",
+      "group": "Release stage",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new release stage in a pipeline."
+    },
+    {
+      "name": "linear_release_stage_unarchive",
+      "group": "Release stage",
+      "access": "write",
+      "curated": false,
+      "summary": "Unarchives a release stage."
+    },
+    {
+      "name": "linear_release_stage_update",
+      "group": "Release stage",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an existing release stage."
+    },
+    {
+      "name": "linear_release_stages",
+      "group": "Release stage",
+      "access": "read",
+      "curated": false,
+      "summary": "All release stages in the workspace, with optional filtering."
+    },
+    {
+      "name": "linear_time_schedule",
+      "group": "Time schedule",
+      "access": "read",
+      "curated": false,
+      "summary": "A specific time schedule."
+    },
+    {
+      "name": "linear_time_schedule_create",
+      "group": "Time schedule",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new time schedule."
+    },
+    {
+      "name": "linear_time_schedule_refresh_integration_schedule",
+      "group": "Time schedule",
+      "access": "write",
+      "curated": false,
+      "summary": "Refresh the integration schedule information."
+    },
+    {
+      "name": "linear_time_schedule_update",
+      "group": "Time schedule",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a time schedule."
+    },
+    {
+      "name": "linear_time_schedule_upsert_external",
+      "group": "Time schedule",
+      "access": "write",
+      "curated": false,
+      "summary": "Upsert an external time schedule."
+    },
+    {
+      "name": "linear_time_schedules",
+      "group": "Time schedule",
+      "access": "read",
+      "curated": false,
+      "summary": "All time schedules."
+    },
+    {
+      "name": "linear_user_change_role",
+      "group": "User admin payload",
+      "access": "write",
+      "curated": false,
+      "summary": "Changes the workspace role of an user."
+    },
+    {
+      "name": "linear_user_discord_connect",
+      "group": "User",
+      "access": "write",
+      "curated": false,
+      "summary": "Connects the Discord user to this Linear account via OAuth2."
+    },
+    {
+      "name": "linear_user_external_user_disconnect",
+      "group": "User",
+      "access": "write",
+      "curated": false,
+      "summary": "Disconnects the external user from this Linear account."
+    },
+    {
+      "name": "linear_user_revoke_all_sessions",
+      "group": "User admin payload",
+      "access": "write",
+      "curated": false,
+      "summary": "Revokes all active sessions for an user, forcing them to re-authenticate."
+    },
+    {
+      "name": "linear_user_revoke_session",
+      "group": "User admin payload",
+      "access": "write",
+      "curated": false,
+      "summary": "Revokes a specific authentication session for an user."
+    },
+    {
+      "name": "linear_user_suspend",
+      "group": "User admin payload",
+      "access": "write",
+      "curated": false,
+      "summary": "Suspends an user, deactivating their account and revoking access to the workspace."
+    },
+    {
+      "name": "linear_user_unlink_from_identity_provider",
+      "group": "User admin payload",
+      "access": "write",
+      "curated": false,
+      "summary": "Unlinks a guest user from their identity provider."
+    },
+    {
+      "name": "linear_user_unsuspend",
+      "group": "User admin payload",
+      "access": "write",
+      "curated": false,
+      "summary": "Re-activates a suspended user, restoring their access to the workspace."
+    },
+    {
+      "name": "linear_user_update",
+      "group": "User",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an user's profile information."
+    },
+    {
+      "name": "linear_available_users",
+      "group": "Auth resolver response",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch users belonging to this user account."
+    },
+    {
+      "name": "linear_email_token_user_account_auth",
+      "group": "Auth resolver response",
+      "access": "write",
+      "curated": false,
+      "summary": "Authenticates an user account via email and authentication token."
+    },
+    {
+      "name": "linear_google_user_account_auth",
+      "group": "Auth resolver response",
+      "access": "write",
+      "curated": false,
+      "summary": "Authenticate user account through Google OAuth."
+    },
+    {
+      "name": "linear_passkey_login_finish",
+      "group": "Auth resolver response",
+      "access": "write",
+      "curated": false,
+      "summary": "[INTERNAL] Finish passkey login process."
+    },
+    {
+      "name": "linear_project_milestone",
+      "group": "Project milestone",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a single project milestone by its identifier."
+    },
+    {
+      "name": "linear_project_milestone_move",
+      "group": "Project milestone",
+      "access": "write",
+      "curated": false,
+      "summary": "[Internal] Moves a project milestone to another project, can be called to undo a prior move."
+    },
+    {
+      "name": "linear_project_milestone_update",
+      "group": "Project milestone",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a project milestone."
+    },
+    {
+      "name": "linear_saml_token_user_account_auth",
+      "group": "Auth resolver response",
+      "access": "write",
+      "curated": false,
+      "summary": "Authenticates an user account via email and authentication token for SAML."
+    },
+    {
+      "name": "linear_template",
+      "group": "Template",
+      "access": "read",
+      "curated": false,
+      "summary": "A specific template."
+    },
+    {
+      "name": "linear_template_create",
+      "group": "Template",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new template."
+    },
+    {
+      "name": "linear_template_update",
+      "group": "Template",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an existing template."
+    },
+    {
+      "name": "linear_templates",
+      "group": "Template",
+      "access": "read",
+      "curated": false,
+      "summary": "All templates in the workspace, including both team-scoped and workspace-level templates."
+    },
+    {
+      "name": "linear_templates_for_integration",
+      "group": "Template",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all templates that are associated with the integration type."
+    },
+    {
+      "name": "linear_workflow_state",
+      "group": "Workflow state",
+      "access": "read",
+      "curated": false,
+      "summary": "One specific workflow state (issue status), looked up by its unique identifier."
+    },
+    {
+      "name": "linear_workflow_state_archive",
+      "group": "Workflow state",
+      "access": "write",
+      "curated": false,
+      "summary": "Archives a state."
+    },
+    {
+      "name": "linear_workflow_state_create",
+      "group": "Workflow state",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new state, adding it to the workflow of a team."
+    },
+    {
+      "name": "linear_workflow_state_update",
+      "group": "Workflow state",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a state."
+    },
+    {
+      "name": "linear_agent_skill",
+      "group": "Agent skill",
+      "access": "read",
+      "curated": false,
+      "summary": "A specific agent skill."
+    },
+    {
+      "name": "linear_agent_skill_create",
+      "group": "Agent skill",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates an agent skill."
+    },
+    {
+      "name": "linear_agent_skill_update",
+      "group": "Agent skill",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an agent skill."
+    },
+    {
+      "name": "linear_agent_skills",
+      "group": "Agent skill",
+      "access": "read",
+      "curated": false,
+      "summary": "All agent skills."
+    },
+    {
+      "name": "linear_custom_view",
+      "group": "Custom view",
+      "access": "read",
+      "curated": false,
+      "summary": "One specific custom view, looked up by ID or slug."
+    },
+    {
+      "name": "linear_custom_view_create",
+      "group": "Custom view",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new custom view."
+    },
+    {
+      "name": "linear_custom_view_update",
+      "group": "Custom view",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a custom view."
+    },
+    {
+      "name": "linear_customer_status",
+      "group": "Customer status",
+      "access": "read",
+      "curated": false,
+      "summary": "One specific customer status."
+    },
+    {
+      "name": "linear_customer_status_create",
+      "group": "Customer status",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new customer status."
+    },
+    {
+      "name": "linear_customer_status_update",
+      "group": "Customer status",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a customer status."
+    },
+    {
+      "name": "linear_customer_statuses",
+      "group": "Customer status",
+      "access": "read",
+      "curated": false,
+      "summary": "All customer statuses defined in the workspace."
+    },
+    {
+      "name": "linear_customer_tier",
+      "group": "Customer tier",
+      "access": "read",
+      "curated": false,
+      "summary": "One specific customer tier."
+    },
+    {
+      "name": "linear_customer_tier_create",
+      "group": "Customer tier",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new customer tier."
+    },
+    {
+      "name": "linear_customer_tier_update",
+      "group": "Customer tier",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a customer tier."
+    },
+    {
+      "name": "linear_customer_tiers",
+      "group": "Customer tier",
+      "access": "read",
+      "curated": false,
+      "summary": "All customer tiers defined in the workspace."
+    },
+    {
+      "name": "linear_email_intake_address",
+      "group": "Email intake address",
+      "access": "read",
+      "curated": false,
+      "summary": "One specific email intake address."
+    },
+    {
+      "name": "linear_email_intake_address_create",
+      "group": "Email intake address",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new email intake address."
+    },
+    {
+      "name": "linear_email_intake_address_rotate",
+      "group": "Email intake address",
+      "access": "write",
+      "curated": false,
+      "summary": "Rotates an existing email intake address."
+    },
+    {
+      "name": "linear_email_intake_address_update",
+      "group": "Email intake address",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an existing email intake address."
+    },
+    {
+      "name": "linear_favorite",
+      "group": "Favorite",
+      "access": "read",
+      "curated": false,
+      "summary": "A specific favorite by ID."
+    },
+    {
+      "name": "linear_favorite_update",
+      "group": "Favorite",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a favorite's position, parent folder, or folder name."
+    },
+    {
+      "name": "linear_initiative_relation",
+      "group": "Initiative relation",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a single initiative relation by its identifier."
+    },
+    {
+      "name": "linear_initiative_relation_create",
+      "group": "Initiative relation",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new parent-child relation between two initiatives."
+    },
+    {
+      "name": "linear_initiative_relation_update",
+      "group": "Initiative relation",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an initiative relation."
+    },
+    {
+      "name": "linear_initiative_relations",
+      "group": "Initiative relation",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all initiative parent-child relations in the workspace."
+    },
+    {
+      "name": "linear_initiative_to_project",
+      "group": "Initiative to project",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a single initiative-to-project association by its identifier."
+    },
+    {
+      "name": "linear_initiative_to_project_create",
+      "group": "Initiative to project",
+      "access": "write",
+      "curated": false,
+      "summary": "Associates a project with an initiative."
+    },
+    {
+      "name": "linear_initiative_to_project_update",
+      "group": "Initiative to project",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an initiative-to-project association, such as its sort order."
+    },
+    {
+      "name": "linear_initiative_to_projects",
+      "group": "Initiative to project",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all initiative-to-project associations in the workspace."
+    },
+    {
+      "name": "linear_issue_relation",
+      "group": "Issue relation",
+      "access": "read",
+      "curated": false,
+      "summary": "One specific issue relation, looked up by its unique identifier."
+    },
+    {
+      "name": "linear_issue_relation_update",
+      "group": "Issue relation",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an issue relation."
+    },
+    {
+      "name": "linear_issue_relations",
+      "group": "Issue relation",
+      "access": "read",
+      "curated": false,
+      "summary": "All issue relations."
+    },
+    {
+      "name": "linear_agent_session_sandbox",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "[Internal] Retrieves coding agent sandbox details for a given agent session ID."
+    },
+    {
+      "name": "linear_application_info",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves public information about an OAuth application by its client ID."
+    },
+    {
+      "name": "linear_archived_integrations",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Recently archived GitHub integrations."
+    },
+    {
+      "name": "linear_attachment_sources",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "[Internal] Get a list of all unique attachment sources in the workspace."
+    },
+    {
+      "name": "linear_audit_entries",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "All audit log entries."
+    },
+    {
+      "name": "linear_audit_entry_types",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "List of audit entry types."
+    },
+    {
+      "name": "linear_authentication_sessions",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "User's active sessions."
+    },
+    {
+      "name": "linear_contact_create",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a support contact message from an authenticated user."
+    },
+    {
+      "name": "linear_contact_sales_create",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "[INTERNAL] Submits a sales pricing inquiry from the website."
+    },
+    {
+      "name": "linear_create_csv_export_report",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a CSV export report for the workspace."
+    },
+    {
+      "name": "linear_create_initiative_update_reminder",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a notification to remind an user about an initiative update."
+    },
+    {
+      "name": "linear_create_organization_from_onboarding",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new workspace from onboarding."
+    },
+    {
+      "name": "linear_create_project_update_reminder",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a notification to remind an user about a project update."
+    },
+    {
+      "name": "linear_custom_view_details_suggestion",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "[INTERNAL] Suggests metadata (name, description, icon) for a view based on its filters using AI."
+    },
+    {
+      "name": "linear_custom_view_has_subscribers",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Whether a custom view has active notification subscribers other than the current user."
+    },
+    {
+      "name": "linear_document_content_history",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "A collection of document content history entries."
+    },
+    {
+      "name": "linear_document_content_history_entries",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "[Internal] Fetches document content history entries by their IDs, including content data."
+    },
+    {
+      "name": "linear_document_content_history_timeline",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "[Internal] Fetches the fresh document content history timeline for the client history dialog."
+    },
+    {
+      "name": "linear_email_intake_address_refresh_ses_domain_status",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Requests an immediate, on-demand SES domain verification status check for an email intake address and keeps it in the frequent (per-minute) check lane for a short window."
+    },
+    {
+      "name": "linear_email_unsubscribe",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Unsubscribes the user from one type of email."
+    },
+    {
+      "name": "linear_email_user_account_auth_challenge",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Finds or creates a new user account by email and sends an email with token."
+    },
+    {
+      "name": "linear_emoji",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "A specific custom emoji by ID or name."
+    },
+    {
+      "name": "linear_emoji_create",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a custom emoji."
+    },
+    {
+      "name": "linear_emojis",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "All custom emojis in the workspace."
+    },
+    {
+      "name": "linear_entity_external_link",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a single entity external link by its identifier."
+    },
+    {
+      "name": "linear_entity_external_link_create",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new external link on an initiative, project, team, release, or cycle."
+    },
+    {
+      "name": "linear_entity_external_link_update",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an existing entity external link's URL, label, or sort order."
+    },
+    {
+      "name": "linear_external_user",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a single external user by their identifier."
+    },
+    {
+      "name": "linear_external_users",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "All external users for the organization."
+    },
+    {
+      "name": "linear_failures_for_oauth_webhooks",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "[INTERNAL] Webhook failure events for webhooks that belong to an OAuth application."
+    },
+    {
+      "name": "linear_fetch_data",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "[Internal] Fetch an arbitrary set of data using natural language query."
+    },
+    {
+      "name": "linear_file_upload",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "XHR request payload to upload an images, video and other attachments directly to Linear's cloud storage."
+    },
+    {
+      "name": "linear_file_upload_dangerously_delete",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "[INTERNAL] Permanently delete an uploaded file by asset URL."
+    },
+    {
+      "name": "linear_git_automation_state_create",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new Git automation rule that maps a Git event to a workflow state transition for a team."
+    },
+    {
+      "name": "linear_git_automation_state_update",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an existing Git automation rule, including its workflow state, target branch, and triggering event."
+    },
+    {
+      "name": "linear_git_automation_target_branch_create",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new Git target branch definition that scopes automation rules to pull requests targeting a specific branch pattern."
+    },
+    {
+      "name": "linear_git_automation_target_branch_update",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an existing Git target branch definition, including its branch pattern and regex flag."
+    },
+    {
+      "name": "linear_image_upload_from_url",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Upload an image from an URL to Linear."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Issue created",
+      "description": "A new issue is created in the workspace."
+    },
+    {
+      "label": "Issue updated",
+      "description": "An issue changes state, assignee, priority, estimate, or title."
+    },
+    {
+      "label": "Issue deleted",
+      "description": "An issue is deleted or archived."
+    },
+    {
+      "label": "Comment posted",
+      "description": "Someone comments on an issue."
+    },
+    {
+      "label": "Comment edited",
+      "description": "An existing comment is edited."
+    },
+    {
+      "label": "Project created",
+      "description": "A new project is created."
+    },
+    {
+      "label": "Project updated",
+      "description": "A project's status, lead, dates, or scope change."
+    },
+    {
+      "label": "Project update posted",
+      "description": "Someone posts a written project update."
+    },
+    {
+      "label": "Cycle created",
+      "description": "A new cycle (sprint) is created."
+    },
+    {
+      "label": "Cycle updated",
+      "description": "A cycle starts, ends, or its dates change."
+    },
+    {
+      "label": "Label created",
+      "description": "A new issue label is created."
+    },
+    {
+      "label": "Reaction added",
+      "description": "Someone reacts to an issue or comment."
+    }
+  ],
+  "fields": [
+    {
+      "label": "API key",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://linear.app/developers/graphql",
+  "prompts": [
+    {
+      "prompt": "Which issues in the current cycle still haven't been started?",
+      "tools": [
+        "cycles",
+        "workflow_states",
+        "issues"
+      ],
+      "answer": "7 issues in the current cycle have not been started, all in Backlog or Todo. Highest priority is ENG-412, a checkout bug, and ENG-418 for a login timeout. Dana owns 3 of them."
+    },
+    {
+      "prompt": "Add the needs-design label to every open bug assigned to me",
+      "tools": [
+        "viewer",
+        "issues",
+        "issue_labels",
+        "issue_add_label"
+      ],
+      "answer": "Done. The needs-design label is added to the 6 open bugs assigned to you, including ENG-401 and ENG-407."
+    },
+    {
+      "prompt": "Create a project for the Q4 billing revamp with three milestones",
+      "tools": [
+        "teams",
+        "project_create",
+        "project_milestone_create"
+      ],
+      "answer": "Done. Project Q4 Billing Revamp is created with three milestones: Design signoff, Beta release and General availability, due in October, November and December."
+    },
+    {
+      "prompt": "Who has commented on issues in the Payments project this week?",
+      "tools": [
+        "project",
+        "issues",
+        "comments",
+        "users"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Linear?",
+      "a": "Yes. Awwtomation hosts a Linear MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Linear to Claude?",
+      "a": "Connect Linear in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Linear with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Linear. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Linear?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What parts of Linear can the agent actually reach?",
+      "a": "It covers the full GraphQL API, so issues with their labels and relations, comments, projects with milestones and updates, teams and workflow states, cycles, users, documents, initiatives, roadmaps, attachments, favorites, notifications and custom views are all in scope. Reads and writes are both available, so an agent can report on a cycle and then move issues through it in the same conversation."
+    },
+    {
+      "q": "Do I need to create an OAuth app or have an admin install an integration?",
+      "a": "No. You connect with a personal API key: copy it from your Linear settings and paste it into the API key field on the connect form. Nothing is installed in the workspace, and Awwtomation hosts the server, so there is nothing for you to deploy."
+    },
+    {
+      "q": "Whose permissions does the agent act with?",
+      "a": "Your own. The MCP authenticates as the Linear user the API key belongs to and carries that user's exact workspace permissions, so anything you cannot see or change in the app, the agent cannot either. The connection is locked to that single workspace."
+    }
+  ]
+}

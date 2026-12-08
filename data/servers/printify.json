@@ -1,0 +1,435 @@
+{
+  "slug": "printify",
+  "name": "Printify",
+  "logo": "/connections/printify.webp",
+  "category": "ecom",
+  "categoryLabel": "Ecommerce",
+  "color": "#49a600",
+  "seoTitle": "Printify MCP Server: Connect Printify to Claude & ChatGPT",
+  "description": "Printify MCP server for Claude and ChatGPT. Blueprints, print providers, artwork uploads, product listings and print-on-demand orders across your shops.",
+  "h1": "Printify MCP server",
+  "tagline": "Blueprints, print providers, artwork uploads, product listings and print-on-demand orders across your shops",
+  "heroSub": "Price a blueprint across print providers, build products from uploaded artwork and publish them to a connected store, then approve, track, or cancel the orders that come back.",
+  "answer": "Yes, Printify works with MCP. Connect Printify to Awwtomation with the API key or token Printify issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 39 Printify tools, read-only until you allow writes.",
+  "intro": [
+    "Every catalog, product, order, upload, webhook and shop call Awwtomation exposes, plus the order and publishing events it can watch for.",
+    "Teams use it to run the store without switching tabs: the assistant reads Printify, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "Paste a Personal Access Token from Printify's dashboard (My Profile → Connections), no OAuth popup or refresh to manage. Then choose which shops to connect and the workspace each belongs in, that sets shop_id.",
+  "boundaryStep": "Only clients you tick on the Awwtomation consent screen reach Printify, and for those, sending an order to production, canceling one or deleting a live product happens the moment the AI calls it. A read-only teammate stays on quotes and reports.",
+  "stats": {
+    "tools": 39,
+    "read": 22,
+    "write": 17,
+    "groups": 7,
+    "triggers": 14
+  },
+  "groups": [
+    "Products",
+    "Catalog",
+    "Orders",
+    "Catalog v2",
+    "Uploads",
+    "Webhooks",
+    "Shops"
+  ],
+  "tools": [
+    {
+      "name": "printify_create_product",
+      "group": "Products",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a product from a catalog blueprint + print provider: choose variants, set their prices (in CENTS), and place uploaded images into print areas."
+    },
+    {
+      "name": "printify_delete_product",
+      "group": "Products",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete a product from the shop."
+    },
+    {
+      "name": "printify_get_product",
+      "group": "Products",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve a single product by id."
+    },
+    {
+      "name": "printify_list_products",
+      "group": "Products",
+      "access": "read",
+      "curated": true,
+      "summary": "List a shop's products, paginated."
+    },
+    {
+      "name": "printify_publish_product",
+      "group": "Products",
+      "access": "write",
+      "curated": true,
+      "summary": "Start publishing a product to its connected sales channel."
+    },
+    {
+      "name": "printify_update_product",
+      "group": "Products",
+      "access": "write",
+      "curated": true,
+      "summary": "Update a product."
+    },
+    {
+      "name": "printify_calculate_order_shipping",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "Calculate shipping cost for a would-be order WITHOUT creating it (synchronous quote, persists nothing, usable read-only)."
+    },
+    {
+      "name": "printify_cancel_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Cancel an order."
+    },
+    {
+      "name": "printify_get_blueprint",
+      "group": "Catalog",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve a single blueprint by id."
+    },
+    {
+      "name": "printify_get_order",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "Get full details of one order: address_to, line_items (metadata, cost, shipping_cost, per-item status), metadata (order_type, shop_order_id, shop_order_label), total_price, total_shipping, total_tax (all in CENTS), status, and shipments (carrier, number, url) once fulfilled."
+    },
+    {
+      "name": "printify_get_shipping_info",
+      "group": "Catalog",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve shipping cost + handling time for all variants of a blueprint from a specific print provider."
+    },
+    {
+      "name": "printify_list_blueprint_print_providers",
+      "group": "Catalog",
+      "access": "read",
+      "curated": true,
+      "summary": "List the print providers (factories) that can fulfil a specific blueprint."
+    },
+    {
+      "name": "printify_list_blueprints",
+      "group": "Catalog",
+      "access": "read",
+      "curated": true,
+      "summary": "List every blueprint (blank product, e.g. \"Unisex Heavy Cotton Tee\") in the Printify catalog."
+    },
+    {
+      "name": "printify_list_orders",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "List a shop's orders, paginated."
+    },
+    {
+      "name": "printify_list_variants",
+      "group": "Catalog",
+      "access": "read",
+      "curated": true,
+      "summary": "List every variant (color/size combination) of a blueprint offered by a specific print provider."
+    },
+    {
+      "name": "printify_send_order_to_production",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Approve an on-hold order and send it to production."
+    },
+    {
+      "name": "printify_submit_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Submit (create) an order."
+    },
+    {
+      "name": "printify_list_shipping_methods",
+      "group": "Catalog v2",
+      "access": "read",
+      "curated": true,
+      "summary": "Catalog V2 shipping summary (beta): which shipping tiers a blueprint+print-provider offers."
+    },
+    {
+      "name": "printify_archive_upload",
+      "group": "Uploads",
+      "access": "write",
+      "curated": true,
+      "summary": "Archive an uploaded image, removing it from the active media library."
+    },
+    {
+      "name": "printify_create_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": true,
+      "summary": "Subscribe a webhook for ONE event topic on a shop."
+    },
+    {
+      "name": "printify_get_upload",
+      "group": "Uploads",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve a single uploaded image by id."
+    },
+    {
+      "name": "printify_list_uploads",
+      "group": "Uploads",
+      "access": "read",
+      "curated": true,
+      "summary": "List images in the account's media library, paginated."
+    },
+    {
+      "name": "printify_list_webhooks",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": true,
+      "summary": "List all webhooks configured for a shop."
+    },
+    {
+      "name": "printify_upload_image",
+      "group": "Uploads",
+      "access": "write",
+      "curated": true,
+      "summary": "Upload an image to the media library."
+    },
+    {
+      "name": "printify_list_shops",
+      "group": "Shops",
+      "access": "read",
+      "curated": true,
+      "summary": "List every shop (sales channel) connected to the authenticated Printify account."
+    },
+    {
+      "name": "printify_get_product_gpsr",
+      "group": "Products",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a product's GPSR (EU General Product Safety Regulation) safety information, the structured responsible-person/manufacturer/safety record."
+    },
+    {
+      "name": "printify_notify_unpublish",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Notify Printify that a product was unpublished (removed) from an external/CUSTOM sales channel, so Printify updates its publish state."
+    },
+    {
+      "name": "printify_set_publishing_failed",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Report that publishing to a CUSTOM/external sales channel failed."
+    },
+    {
+      "name": "printify_set_publishing_succeeded",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Report that publishing to a CUSTOM/external sales channel succeeded."
+    },
+    {
+      "name": "printify_get_print_provider",
+      "group": "Catalog",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a single print provider plus the blueprints it offers."
+    },
+    {
+      "name": "printify_list_print_providers",
+      "group": "Catalog",
+      "access": "read",
+      "curated": false,
+      "summary": "List every print provider in the Printify system (not scoped to any blueprint)."
+    },
+    {
+      "name": "printify_submit_express_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Submit a Printify Express (expedited) order."
+    },
+    {
+      "name": "printify_get_economy_shipping",
+      "group": "Catalog v2",
+      "access": "read",
+      "curated": false,
+      "summary": "Catalog V2 ECONOMY shipping cost lookup (beta) for a blueprint+print-provider."
+    },
+    {
+      "name": "printify_get_express_shipping",
+      "group": "Catalog v2",
+      "access": "read",
+      "curated": false,
+      "summary": "Catalog V2 EXPRESS shipping cost lookup (beta) for a blueprint+print-provider."
+    },
+    {
+      "name": "printify_get_priority_shipping",
+      "group": "Catalog v2",
+      "access": "read",
+      "curated": false,
+      "summary": "Catalog V2 PRIORITY shipping cost lookup (beta) for a blueprint+print-provider."
+    },
+    {
+      "name": "printify_get_standard_shipping",
+      "group": "Catalog v2",
+      "access": "read",
+      "curated": false,
+      "summary": "Catalog V2 STANDARD shipping cost lookup (beta) for a blueprint+print-provider."
+    },
+    {
+      "name": "printify_delete_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete (unsubscribe) a webhook by id."
+    },
+    {
+      "name": "printify_update_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a webhook (primarily its target `url`, optionally rotate its `secret`)."
+    },
+    {
+      "name": "printify_disconnect_shop",
+      "group": "Shops",
+      "access": "write",
+      "curated": false,
+      "summary": "Disconnect a shop from the Printify account."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Order created",
+      "description": "A new order arrives in the Printify shop."
+    },
+    {
+      "label": "Order updated",
+      "description": "An order changes, status, address, line items, or costs."
+    },
+    {
+      "label": "Order sent to production",
+      "description": "An order is approved and handed to the print provider to make."
+    },
+    {
+      "label": "Order shipped",
+      "description": "An order ships and gets a tracking number."
+    },
+    {
+      "label": "Order delivered",
+      "description": "A shipment is marked delivered to the customer."
+    },
+    {
+      "label": "Product publishing started",
+      "description": "A product starts publishing to a connected storefront."
+    },
+    {
+      "label": "Product published",
+      "description": "A product finishes publishing to a connected storefront and is live."
+    },
+    {
+      "label": "Product publishing failed",
+      "description": "A product failed to publish to the storefront, so it never went live."
+    },
+    {
+      "label": "Product deleted",
+      "description": "A product is removed from the Printify shop."
+    },
+    {
+      "label": "Store disconnected",
+      "description": "A connected storefront loses its link to Printify and stops syncing."
+    },
+    {
+      "label": "Product created",
+      "description": "A new product is added to the Printify shop."
+    },
+    {
+      "label": "Artwork uploaded",
+      "description": "A new artwork file appears in the media library."
+    }
+  ],
+  "fields": [
+    {
+      "label": "Personal Access Token",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://developers.printify.com/#authentication",
+  "prompts": [
+    {
+      "prompt": "Show me every on-hold order in my Etsy shop and what's blocking it",
+      "tools": [
+        "list_shops",
+        "list_orders",
+        "get_order"
+      ],
+      "answer": "4 orders are on hold in your Etsy shop. 3 have an address problem, such as missing postcode, and 1 is waiting on a payment top-up for $18.20."
+    },
+    {
+      "prompt": "Bump prices 10% on every hoodie variant in my main shop",
+      "tools": [
+        "list_products",
+        "get_product",
+        "update_product"
+      ],
+      "answer": "Done. Prices on all 12 hoodie variants in your main shop were raised by 10%. The black medium went from $39.00 to $42.90."
+    },
+    {
+      "prompt": "Upload this logo and build a black tee product priced at $28, then publish it",
+      "tools": [
+        "upload_image",
+        "create_product",
+        "publish_product"
+      ],
+      "answer": "Done. Your logo is uploaded and the black tee is created at $28 and published to your shop, with 5 sizes available."
+    },
+    {
+      "prompt": "Compare shipping to Germany across the print providers for this tee",
+      "tools": [
+        "list_blueprint_print_providers",
+        "get_shipping_info",
+        "calculate_order_shipping"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Printify?",
+      "a": "Yes. Awwtomation hosts a Printify MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Printify to Claude?",
+      "a": "Connect Printify in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Printify with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Printify. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Printify?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What do I need to connect a Printify account?",
+      "a": "A Personal Access Token, not OAuth. Printify shows it on one screen, dashboard, then My Profile → Connections, and you paste it into the Personal Access Token field on the connect form. There is no redirect URL to register and no token refresh to manage; the token is sent server-side over HTTPS as an Authorization: Bearer header. After that you pick which shops to connect and which workspace each belongs in, and shop_id is filled in from that choice."
+    },
+    {
+      "q": "Does it cover the whole Printify API?",
+      "a": "It maps 39 operations across seven modules: shops, the product catalog (blueprints, print providers, variants, shipping), Catalog v2's beta shipping lookups, products, image uploads, orders, and webhooks. That splits 22 read to 17 write, and includes narrower records like get_product_gpsr for a product's EU safety information. Twenty-five tools load by default and the rest stay searchable, so the full surface is reachable without filling your client's context."
+    },
+    {
+      "q": "Can the agent place, approve, and cancel real orders?",
+      "a": "Yes, if you let it. submit_order creates an order and submit_express_order does the Printify Express version; send_order_to_production approves an on-hold order and hands it to the print provider; cancel_order stops one. Those calls commit real production work at the print provider as soon as the AI makes them, so tick Printify on the consent screen only for clients that should order; a read-only teammate gets quotes and reports only."
+    }
+  ]
+}

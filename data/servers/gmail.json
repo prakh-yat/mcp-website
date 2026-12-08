@@ -1,0 +1,843 @@
+{
+  "slug": "gmail",
+  "name": "Gmail",
+  "logo": "/connections/gmail.svg",
+  "category": "ops",
+  "categoryLabel": "Operations",
+  "color": "#fc413d",
+  "seoTitle": "Gmail MCP Server: Connect Gmail to Claude & ChatGPT",
+  "description": "Hosted Gmail MCP server for Claude and ChatGPT. Inbox threads, drafts, labels, filters, send-as aliases and vacation replies from one mailbox. Free plan.",
+  "h1": "Gmail MCP server",
+  "tagline": "Inbox threads, drafts, labels, filters, send-as aliases and vacation replies from one mailbox.",
+  "heroSub": "Search threads, draft and send replies, relabel and archive messages and threads, and read filters, labels and send-as aliases, the agent works the one mailbox you authorized with.",
+  "answer": "Yes, Gmail works with MCP. Connect Gmail to Awwtomation with a browser sign-in (OAuth), then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 96 Gmail tools, read-only until you allow writes.",
+  "intro": [
+    "Every message, thread, draft, label, filter and settings operation the connection exposes, plus the mailbox events an agent can watch.",
+    "Teams use it to keep projects, people and schedules moving without switching tabs: the assistant reads Gmail, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "Enable the Gmail API in your Google Cloud project, paste the OAuth Client ID and OAuth Client Secret, then authorize once, ticking every consent box. The connection reaches only the account you sign in with.",
+  "boundaryStep": "Tick Gmail on the Awwtomation consent screen only for clients that should act on your inbox. Sending, forwarding, trashing and permanent deletes run the moment the AI calls them. A read-only teammate can only search and summarize, and the long tail stays searchable.",
+  "stats": {
+    "tools": 96,
+    "read": 32,
+    "write": 64,
+    "groups": 15,
+    "triggers": 17
+  },
+  "groups": [
+    "Messages",
+    "Threads",
+    "Settings",
+    "Settings send as",
+    "Drafts",
+    "Labels",
+    "Settings cse keypairs",
+    "Settings cse identities",
+    "Settings send as smime info",
+    "Settings delegates",
+    "Settings filters",
+    "Settings forwarding addresses"
+  ],
+  "tools": [
+    {
+      "name": "gmail_archive_message",
+      "group": "Messages",
+      "access": "write",
+      "curated": true,
+      "summary": "Archive a message: removes it from the inbox but keeps it in All Mail, searchable and undeleted."
+    },
+    {
+      "name": "gmail_batch_get_messages",
+      "group": "Messages",
+      "access": "read",
+      "curated": true,
+      "summary": "Read MANY messages in ONE request."
+    },
+    {
+      "name": "gmail_forward",
+      "group": "Messages",
+      "access": "write",
+      "curated": true,
+      "summary": "Forward an email to someone else."
+    },
+    {
+      "name": "gmail_get_message",
+      "group": "Messages",
+      "access": "read",
+      "curated": true,
+      "summary": "Gets the specified message."
+    },
+    {
+      "name": "gmail_mark_as_read",
+      "group": "Messages",
+      "access": "write",
+      "curated": true,
+      "summary": "Mark one message as read (removes the UNREAD label)."
+    },
+    {
+      "name": "gmail_mark_as_unread",
+      "group": "Messages",
+      "access": "write",
+      "curated": true,
+      "summary": "Mark one message as unread (adds the UNREAD label)."
+    },
+    {
+      "name": "gmail_mark_message_spam",
+      "group": "Messages",
+      "access": "write",
+      "curated": true,
+      "summary": "Report a message as spam: adds SPAM and removes INBOX."
+    },
+    {
+      "name": "gmail_modify_message_labels",
+      "group": "Messages",
+      "access": "write",
+      "curated": true,
+      "summary": "Modifies the labels and the Classification Label values on the specified message."
+    },
+    {
+      "name": "gmail_move_to_inbox",
+      "group": "Messages",
+      "access": "write",
+      "curated": true,
+      "summary": "Un-archive a message by putting the INBOX label back on it."
+    },
+    {
+      "name": "gmail_reply",
+      "group": "Messages",
+      "access": "write",
+      "curated": true,
+      "summary": "Reply to an email, keeping it in the same conversation."
+    },
+    {
+      "name": "gmail_search_messages",
+      "group": "Messages",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists the messages in the user's mailbox."
+    },
+    {
+      "name": "gmail_send_message",
+      "group": "Messages",
+      "access": "write",
+      "curated": true,
+      "summary": "Sends the specified message to the recipients in the `To`, `Cc`, and `Bcc` headers."
+    },
+    {
+      "name": "gmail_star_message",
+      "group": "Messages",
+      "access": "write",
+      "curated": true,
+      "summary": "Star a message (adds the STARRED label)."
+    },
+    {
+      "name": "gmail_trash_message",
+      "group": "Messages",
+      "access": "write",
+      "curated": true,
+      "summary": "Moves the specified message to the trash."
+    },
+    {
+      "name": "gmail_unmark_message_spam",
+      "group": "Messages",
+      "access": "write",
+      "curated": true,
+      "summary": "Rescue a message from the spam folder: removes SPAM and puts INBOX back."
+    },
+    {
+      "name": "gmail_unstar_message",
+      "group": "Messages",
+      "access": "write",
+      "curated": true,
+      "summary": "Remove the star from a message (removes the STARRED label)."
+    },
+    {
+      "name": "gmail_untrash_message",
+      "group": "Messages",
+      "access": "write",
+      "curated": true,
+      "summary": "Removes the specified message from the trash."
+    },
+    {
+      "name": "gmail_archive_thread",
+      "group": "Threads",
+      "access": "write",
+      "curated": true,
+      "summary": "Archive a whole conversation: removes INBOX from every message in it, keeping them in All Mail."
+    },
+    {
+      "name": "gmail_get_thread",
+      "group": "Threads",
+      "access": "read",
+      "curated": true,
+      "summary": "Gets the specified thread."
+    },
+    {
+      "name": "gmail_list_recent_threads",
+      "group": "Threads",
+      "access": "read",
+      "curated": true,
+      "summary": "What is in the inbox right now, with no arguments at all."
+    },
+    {
+      "name": "gmail_mark_thread_as_read",
+      "group": "Threads",
+      "access": "write",
+      "curated": true,
+      "summary": "Mark an entire conversation as read (removes UNREAD from every message in it)."
+    },
+    {
+      "name": "gmail_modify_thread_labels",
+      "group": "Threads",
+      "access": "write",
+      "curated": true,
+      "summary": "Modifies the labels applied to the thread."
+    },
+    {
+      "name": "gmail_search_threads",
+      "group": "Threads",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists the threads in the user's mailbox."
+    },
+    {
+      "name": "gmail_trash_thread",
+      "group": "Threads",
+      "access": "write",
+      "curated": true,
+      "summary": "Moves the specified thread to the trash."
+    },
+    {
+      "name": "gmail_get_vacation_responder",
+      "group": "Settings",
+      "access": "read",
+      "curated": true,
+      "summary": "Gets vacation responder settings."
+    },
+    {
+      "name": "gmail_update_vacation_responder",
+      "group": "Settings",
+      "access": "write",
+      "curated": true,
+      "summary": "Updates vacation responder settings."
+    },
+    {
+      "name": "gmail_list_send_as_aliases",
+      "group": "Settings send as",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists the send-as aliases for the specified account."
+    },
+    {
+      "name": "gmail_create_draft",
+      "group": "Drafts",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a draft with the `DRAFT` label."
+    },
+    {
+      "name": "gmail_create_label",
+      "group": "Labels",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a label."
+    },
+    {
+      "name": "gmail_delete_draft",
+      "group": "Drafts",
+      "access": "write",
+      "curated": true,
+      "summary": "Immediately and permanently deletes the specified draft."
+    },
+    {
+      "name": "gmail_delete_label",
+      "group": "Labels",
+      "access": "write",
+      "curated": true,
+      "summary": "Immediately and permanently deletes the specified label and removes it from any messages and threads that it's applied to."
+    },
+    {
+      "name": "gmail_get_draft",
+      "group": "Drafts",
+      "access": "read",
+      "curated": true,
+      "summary": "Gets the specified draft."
+    },
+    {
+      "name": "gmail_list_drafts",
+      "group": "Drafts",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists the drafts in the user's mailbox."
+    },
+    {
+      "name": "gmail_list_labels",
+      "group": "Labels",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists all labels in the user's mailbox."
+    },
+    {
+      "name": "gmail_send_draft",
+      "group": "Drafts",
+      "access": "write",
+      "curated": true,
+      "summary": "Sends the specified, existing draft to the recipients in the `To`, `Cc`, and `Bcc` headers."
+    },
+    {
+      "name": "gmail_update_draft",
+      "group": "Drafts",
+      "access": "write",
+      "curated": true,
+      "summary": "Replaces a draft's content."
+    },
+    {
+      "name": "gmail_update_label",
+      "group": "Labels",
+      "access": "write",
+      "curated": true,
+      "summary": "Updates the specified label."
+    },
+    {
+      "name": "gmail_create_filter",
+      "group": "Settings filters",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a filter."
+    },
+    {
+      "name": "gmail_list_filters",
+      "group": "Settings filters",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists the message filters of a Gmail user."
+    },
+    {
+      "name": "gmail_get_profile",
+      "group": "Users",
+      "access": "read",
+      "curated": true,
+      "summary": "Gets the current user's Gmail profile."
+    },
+    {
+      "name": "gmail_get_attachment",
+      "group": "Messages attachments",
+      "access": "read",
+      "curated": true,
+      "summary": "Gets the specified message attachment."
+    },
+    {
+      "name": "gmail_list_history",
+      "group": "History",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists the history of all changes to the given mailbox."
+    },
+    {
+      "name": "gmail_batch_delete_messages_permanently",
+      "group": "Messages",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes many messages by message ID."
+    },
+    {
+      "name": "gmail_batch_modify_message_labels",
+      "group": "Messages",
+      "access": "write",
+      "curated": false,
+      "summary": "Modifies the labels and the Classification Label values on the specified messages."
+    },
+    {
+      "name": "gmail_delete_message_permanently",
+      "group": "Messages",
+      "access": "write",
+      "curated": false,
+      "summary": "Immediately and permanently deletes the specified message."
+    },
+    {
+      "name": "gmail_import_message",
+      "group": "Messages",
+      "access": "write",
+      "curated": false,
+      "summary": "Imports a message into only this user's mailbox, with standard email delivery scanning and classification similar to receiving via SMTP."
+    },
+    {
+      "name": "gmail_insert_message",
+      "group": "Messages",
+      "access": "write",
+      "curated": false,
+      "summary": "Directly inserts a message into only this user's mailbox similar to `IMAP APPEND`, bypassing most scanning and classification."
+    },
+    {
+      "name": "gmail_delete_thread_permanently",
+      "group": "Threads",
+      "access": "write",
+      "curated": false,
+      "summary": "Immediately and permanently deletes the specified thread."
+    },
+    {
+      "name": "gmail_mark_thread_as_unread",
+      "group": "Threads",
+      "access": "write",
+      "curated": false,
+      "summary": "Mark an entire conversation as unread (adds UNREAD to it)."
+    },
+    {
+      "name": "gmail_mark_thread_spam",
+      "group": "Threads",
+      "access": "write",
+      "curated": false,
+      "summary": "Report a whole conversation as spam: adds SPAM and removes INBOX."
+    },
+    {
+      "name": "gmail_unmark_thread_spam",
+      "group": "Threads",
+      "access": "write",
+      "curated": false,
+      "summary": "Rescue a whole conversation from spam: removes SPAM and puts INBOX back."
+    },
+    {
+      "name": "gmail_untrash_thread",
+      "group": "Threads",
+      "access": "write",
+      "curated": false,
+      "summary": "Removes the specified thread from the trash."
+    },
+    {
+      "name": "gmail_settings_get_auto_forwarding",
+      "group": "Settings",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets the auto-forwarding setting for the specified account."
+    },
+    {
+      "name": "gmail_settings_get_imap",
+      "group": "Settings",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets IMAP settings."
+    },
+    {
+      "name": "gmail_settings_get_language",
+      "group": "Settings",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets language settings."
+    },
+    {
+      "name": "gmail_settings_get_pop",
+      "group": "Settings",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets POP settings."
+    },
+    {
+      "name": "gmail_settings_update_auto_forwarding",
+      "group": "Settings",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the auto-forwarding setting for the specified account."
+    },
+    {
+      "name": "gmail_settings_update_imap",
+      "group": "Settings",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates IMAP settings."
+    },
+    {
+      "name": "gmail_settings_update_language",
+      "group": "Settings",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates language settings."
+    },
+    {
+      "name": "gmail_settings_update_pop",
+      "group": "Settings",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates POP settings."
+    },
+    {
+      "name": "gmail_get_send_as_alias",
+      "group": "Settings send as",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets the specified send-as alias."
+    },
+    {
+      "name": "gmail_settings_send_as_create",
+      "group": "Settings send as",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a custom \"from\" send-as alias."
+    },
+    {
+      "name": "gmail_settings_send_as_delete",
+      "group": "Settings send as",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes the specified send-as alias."
+    },
+    {
+      "name": "gmail_settings_send_as_patch",
+      "group": "Settings send as",
+      "access": "write",
+      "curated": false,
+      "summary": "Patch the specified send-as alias."
+    },
+    {
+      "name": "gmail_settings_send_as_update",
+      "group": "Settings send as",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a send-as alias."
+    },
+    {
+      "name": "gmail_settings_send_as_verify",
+      "group": "Settings send as",
+      "access": "write",
+      "curated": false,
+      "summary": "Sends a verification email to the specified send-as alias address."
+    },
+    {
+      "name": "gmail_get_label",
+      "group": "Labels",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets the specified label."
+    },
+    {
+      "name": "gmail_patch_label",
+      "group": "Labels",
+      "access": "write",
+      "curated": false,
+      "summary": "Patch the specified label."
+    },
+    {
+      "name": "gmail_settings_cse_keypairs_create",
+      "group": "Settings cse keypairs",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates and uploads a client-side encryption S/MIME public key certificate chain and private key metadata for the authenticated user."
+    },
+    {
+      "name": "gmail_settings_cse_keypairs_disable",
+      "group": "Settings cse keypairs",
+      "access": "write",
+      "curated": false,
+      "summary": "Turns off a client-side encryption key pair."
+    },
+    {
+      "name": "gmail_settings_cse_keypairs_enable",
+      "group": "Settings cse keypairs",
+      "access": "write",
+      "curated": false,
+      "summary": "Turns on a client-side encryption key pair that was turned off."
+    },
+    {
+      "name": "gmail_settings_cse_keypairs_get",
+      "group": "Settings cse keypairs",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves an existing client-side encryption key pair."
+    },
+    {
+      "name": "gmail_settings_cse_keypairs_list",
+      "group": "Settings cse keypairs",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists client-side encryption key pairs for an authenticated user."
+    },
+    {
+      "name": "gmail_settings_cse_keypairs_obliterate",
+      "group": "Settings cse keypairs",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a client-side encryption key pair permanently and immediately."
+    },
+    {
+      "name": "gmail_settings_cse_identities_create",
+      "group": "Settings cse identities",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates and configures a client-side encryption identity that's authorized to send mail from the user account."
+    },
+    {
+      "name": "gmail_settings_cse_identities_delete",
+      "group": "Settings cse identities",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a client-side encryption identity."
+    },
+    {
+      "name": "gmail_settings_cse_identities_get",
+      "group": "Settings cse identities",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a client-side encryption identity configuration."
+    },
+    {
+      "name": "gmail_settings_cse_identities_list",
+      "group": "Settings cse identities",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists the client-side encrypted identities for an authenticated user."
+    },
+    {
+      "name": "gmail_settings_cse_identities_patch",
+      "group": "Settings cse identities",
+      "access": "write",
+      "curated": false,
+      "summary": "Associates a different key pair with an existing client-side encryption identity."
+    },
+    {
+      "name": "gmail_settings_send_as_smime_info_delete",
+      "group": "Settings send as smime info",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes the specified S/MIME config for the specified send-as alias."
+    },
+    {
+      "name": "gmail_settings_send_as_smime_info_get",
+      "group": "Settings send as smime info",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets the specified S/MIME config for the specified send-as alias."
+    },
+    {
+      "name": "gmail_settings_send_as_smime_info_insert",
+      "group": "Settings send as smime info",
+      "access": "write",
+      "curated": false,
+      "summary": "Insert (upload) the given S/MIME config for the specified send-as alias."
+    },
+    {
+      "name": "gmail_settings_send_as_smime_info_list",
+      "group": "Settings send as smime info",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists S/MIME configs for the specified send-as alias."
+    },
+    {
+      "name": "gmail_settings_send_as_smime_info_set_default",
+      "group": "Settings send as smime info",
+      "access": "write",
+      "curated": false,
+      "summary": "Sets the default S/MIME config for the specified send-as alias."
+    },
+    {
+      "name": "gmail_delete_filter",
+      "group": "Settings filters",
+      "access": "write",
+      "curated": false,
+      "summary": "Immediately and permanently deletes the specified filter."
+    },
+    {
+      "name": "gmail_get_filter",
+      "group": "Settings filters",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets a filter."
+    },
+    {
+      "name": "gmail_list_delegates",
+      "group": "Settings delegates",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists the delegates for the specified account."
+    },
+    {
+      "name": "gmail_list_forwarding_addresses",
+      "group": "Settings forwarding addresses",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists the forwarding addresses for the specified account."
+    },
+    {
+      "name": "gmail_settings_delegates_create",
+      "group": "Settings delegates",
+      "access": "write",
+      "curated": false,
+      "summary": "Adds a delegate with its verification status set directly to `accepted`, without sending any verification email."
+    },
+    {
+      "name": "gmail_settings_delegates_delete",
+      "group": "Settings delegates",
+      "access": "write",
+      "curated": false,
+      "summary": "Removes the specified delegate (which can be of any verification status), and revokes any verification that may have been required for using it."
+    },
+    {
+      "name": "gmail_settings_delegates_get",
+      "group": "Settings delegates",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets the specified delegate."
+    },
+    {
+      "name": "gmail_settings_forwarding_addresses_create",
+      "group": "Settings forwarding addresses",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a forwarding address."
+    },
+    {
+      "name": "gmail_settings_forwarding_addresses_delete",
+      "group": "Settings forwarding addresses",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes the specified forwarding address and revokes any verification that may have been required."
+    },
+    {
+      "name": "gmail_settings_forwarding_addresses_get",
+      "group": "Settings forwarding addresses",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets the specified forwarding address."
+    },
+    {
+      "name": "gmail_stop_mailbox_watch",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Turn off push notification delivery for the given user mailbox."
+    },
+    {
+      "name": "gmail_watch_mailbox",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Set up or update a push notification watch on the given user mailbox."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Email received",
+      "description": "A new message lands in the connected mailbox."
+    },
+    {
+      "label": "Email deleted",
+      "description": "A message is removed from the connected mailbox."
+    },
+    {
+      "label": "Label added to an email",
+      "description": "Any label is applied to a message."
+    },
+    {
+      "label": "Label removed from an email",
+      "description": "Any label is taken off a message."
+    },
+    {
+      "label": "Email starred",
+      "description": "A message is starred in the mailbox."
+    },
+    {
+      "label": "Email marked important",
+      "description": "A message is flagged as important."
+    },
+    {
+      "label": "Email marked as read",
+      "description": "An unread message is opened or marked read."
+    },
+    {
+      "label": "Email archived",
+      "description": "A message leaves the inbox without being deleted."
+    },
+    {
+      "label": "Email received from a watched sender",
+      "description": "A message arrives from an address or domain you are watching."
+    },
+    {
+      "label": "Email with an attachment received",
+      "description": "A message carrying a file attachment arrives."
+    },
+    {
+      "label": "New conversation started",
+      "description": "A new email thread appears in the mailbox."
+    },
+    {
+      "label": "Draft created",
+      "description": "A new draft is saved in the mailbox."
+    }
+  ],
+  "fields": [
+    {
+      "label": "OAuth Client ID",
+      "required": true
+    },
+    {
+      "label": "OAuth Client Secret",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://developers.google.com/workspace/gmail/api/guides",
+  "prompts": [
+    {
+      "prompt": "Which unread threads from this week still have no reply from me",
+      "tools": [
+        "search_threads",
+        "get_thread",
+        "batch_get_messages"
+      ],
+      "answer": "4 unread threads from this week have no reply from you. The oldest is Wednesday's question from Dana about the Q4 budget, then a vendor quote request, a recruiter note and an invoice query."
+    },
+    {
+      "prompt": "Archive every Jira notification older than a week and mark it read",
+      "tools": [
+        "search_messages",
+        "archive_message",
+        "mark_as_read"
+      ],
+      "answer": "Done. 23 Jira notifications older than a week are archived and marked read. Your inbox now has 41 conversations."
+    },
+    {
+      "prompt": "Draft a reply to Priya's contract email and leave it in drafts",
+      "tools": [
+        "search_messages",
+        "get_message",
+        "create_draft"
+      ],
+      "answer": "I read Priya's contract email and left a draft reply in your drafts. It confirms the revised payment terms, asks about the notice period and suggests a call Thursday."
+    },
+    {
+      "prompt": "Do my filters and labels still match the newsletters hitting my inbox",
+      "tools": [
+        "list_filters",
+        "list_labels",
+        "search_messages"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Gmail?",
+      "a": "Yes. Awwtomation hosts a Gmail MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Gmail to Claude?",
+      "a": "Connect Gmail in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Gmail with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Gmail. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Gmail?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Do I need my own Google Cloud OAuth client to connect Gmail?",
+      "a": "Yes. Enable the Gmail API in your own Google Cloud project, then paste the OAuth Client ID and OAuth Client Secret into the connect form and authorize once. There is no API key or app password to generate afterwards, the authorization itself is what grants access."
+    },
+    {
+      "q": "Why did my connection stop working after about a week?",
+      "a": "Look at the Audience setting on your Google Cloud project. If it is set to External and the app is still in Testing, Google expires the authorization after 7 days regardless of how the connection is used. Publish the app first, then authorize again."
+    },
+    {
+      "q": "Which mailbox does the connection actually reach?",
+      "a": "Exactly the account you sign in with during the authorize step. There is no mailbox ID to look up or switch between afterwards, so the way to scope access is to authorize with the account you actually want the agent to have, a shared ops inbox rather than a founder's personal one, for example."
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "server": "klaviyo",
+  "serverName": "Klaviyo",
+  "logo": "/connections/klaviyo.webp",
+  "color": "#7b34ce",
+  "client": "claude",
+  "clientName": "Claude",
+  "seoTitle": "Connect Klaviyo to Claude (MCP): Setup, Tools & Prompts",
+  "description": "Connect Klaviyo to Claude with one hosted MCP URL: read-only access, the full Klaviyo tool catalogue and tested prompts. Start free.",
+  "h1": "Connect Klaviyo to Claude",
+  "keyword": "how to connect klaviyo to claude",
+  "answer": "Connect Klaviyo in Awwtomation, add https://app.awwtomation.com/mcp to Claude as a remote MCP server with OAuth, approve the consent screen, then ask a read-only question. No local install; Klaviyo credentials stay on Awwtomation's server.",
+  "connectStep": "Paste a Private API key from your Klaviyo account; one field, stored as a password. The connection reaches only the account that issued the key.",
+  "steps": [
+    {
+      "title": "Open Connectors",
+      "text": "In Claude (desktop app or claude.ai) go to Customize, then Connectors, click + and choose Add custom connector."
+    },
+    {
+      "title": "Paste the Awwtomation URL",
+      "text": "Paste the server URL exactly as shown and click Continue. Check the name Claude fills in. There is no token to create or paste.",
+      "code": {
+        "label": "Server URL",
+        "value": "https://app.awwtomation.com/mcp"
+      }
+    },
+    {
+      "title": "Pick automatic registration",
+      "text": "Leave the sign-in method on OAuth and pick Automatic registration (DCR) for the OAuth client. On some forms that option reads Register automatically. Then click Add. Awwtomation supports DCR, not CIMD."
+    },
+    {
+      "title": "Sign in and pick tools",
+      "text": "Claude opens the Awwtomation consent screen. Sign in and tick only the connectors this client should reach."
+    },
+    {
+      "title": "Ask a read-only question",
+      "text": "Start a chat, enable the connector from the tools menu and ask the first-check prompt below."
+    }
+  ],
+  "prompts": [
+    {
+      "role": "first_check",
+      "text": "Show open, click and conversion rates for every campaign sent in the last 30 days.",
+      "tools": [
+        "klaviyo_get_campaigns",
+        "klaviyo_query_campaign_values"
+      ]
+    },
+    {
+      "role": "prompt",
+      "text": "Which flows earn the most revenue per recipient, and which messages underperform?",
+      "tools": [
+        "klaviyo_get_flows",
+        "klaviyo_query_flow_values"
+      ]
+    },
+    {
+      "role": "prompt",
+      "text": "How big is each segment, and how has Placed Order trended weekly this quarter?",
+      "tools": [
+        "klaviyo_get_segments",
+        "klaviyo_get_metrics",
+        "klaviyo_query_metric_aggregates"
+      ]
+    },
+    {
+      "role": "prompt",
+      "text": "Compare our campaign open and click rates with a published benchmark report (name the source).",
+      "tools": [
+        "klaviyo_query_campaign_values"
+      ]
+    }
+  ],
+  "nativePrompt": {
+    "text": "Which flows earn the most revenue per recipient, and which messages underperform? Turn the answer into a short brief I can paste into Slack.",
+    "why": "Claude is where a report becomes a brief for the team.",
+    "tools": [
+      "klaviyo_get_flows",
+      "klaviyo_query_flow_values"
+    ]
+  },
+  "writeExample": {
+    "text": "Move everyone in the Repeat Buyers segment onto the VIP list.",
+    "tools": [
+      "klaviyo_get_segments",
+      "klaviyo_get_profiles_for_segment",
+      "klaviyo_add_profiles_to_list"
+    ]
+  },
+  "multiAccount": "Each Klaviyo account needs its own connection.",
+  "troubleshooting": [
+    "Klaviyo tools are missing: the Awwtomation consent screen was approved without Klaviyo ticked. Sign in again from Claude and tick Klaviyo.",
+    "Answers come from the wrong Klaviyo account: the connection was authorized against another one. Ask Claude to run list_connections to see which Klaviyo account it reached.",
+    "Claude says it has no tool for the job: the tool sits outside the curated default set. Ask Claude to use klaviyo_search_tools to find it."
+  ],
+  "faq": [
+    {
+      "q": "Is there an official Klaviyo connector for Claude?",
+      "a": "Klaviyo's own AI options exist. Awwtomation adds several Klaviyo accounts behind one URL, read-only teammates, and Klaviyo next to every other tool you connect."
+    },
+    {
+      "q": "Can Claude change my Klaviyo data?",
+      "a": "Only if you allow it. Connections start read-only; write tools are switched on per client on the consent screen."
+    },
+    {
+      "q": "Can I connect more than one Klaviyo account?",
+      "a": "Each Klaviyo account needs its own connection. Every connection appears under one Awwtomation URL, so the assistant can compare accounts in one answer."
+    },
+    {
+      "q": "What does it cost?",
+      "a": "The Free plan covers read-only tools and two connections. Paid plans add workspaces, connections and write actions."
+    },
+    {
+      "q": "Which Claude plan do I need?",
+      "a": "Any Claude plan. Anthropic lists custom connectors on Free, Pro, Max, Ultra, Team and Enterprise. Free allows one, and Awwtomation only needs one. On Team and Enterprise, an Owner adds it under Organization settings, then Connectors, before members connect."
+    }
+  ]
+}

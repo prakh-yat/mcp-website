@@ -1,0 +1,82 @@
+{
+  "slug": "gmail",
+  "jaPath": "/jp/gmail-mcp/",
+  "seoTitle": "Gmail MCPサーバー：受信トレイをClaudeやChatGPTで整理",
+  "description": "Gmailの受信トレイをClaudeやChatGPTから扱えるMCPサーバーです。未返信スレッドの確認、返信の下書き、ラベルの整理やアーカイブを会話で頼めます。接続は読み取り専用から始まります。",
+  "h1": "Gmail MCPサーバー",
+  "tagline": "スレッドの検索から下書き、ラベル、フィルタ、送信用エイリアス、不在時の自動返信まで。認可した1つのメールボックスが対象です。",
+  "heroSub": "スレッドを探して返信を下書きし、そのまま送ることもできます。メッセージのラベル付け替えやアーカイブ、フィルタや送信用エイリアスの確認も、チャットからまとめて頼めます。",
+  "answer": "Gmail MCPサーバーは、GmailのメールをClaudeやChatGPTが検索・要約・下書きできるようにする仕組みです。Awwtomationでは自分のGoogle OAuthクライアントでGmailを認可し、AIクライアントにhttps://app.awwtomation.com/mcpを追加すると、96のGmailツールが使えます。送信や削除は、書き込みを許可するまで動きません。",
+  "intro": [
+    "メッセージ、スレッド、下書き、ラベル、フィルタ、各種設定の操作を96ツールに収めています。読み取りは32、書き込みは64で、よく使う42個が最初から読み込まれます。メールの受信、ラベルの付与、添付ファイル付きメールの着信など17種類のイベントも監視できます。",
+    "営業やカスタマー対応の担当者なら、返信漏れの確認、通知メールの一括整理、定型の返信文の下書きを任せられます。HubSpotやNotionなど他の接続と組み合わせて、メールの内容を記録や次の作業につなげることもできます。"
+  ],
+  "connectStep": "Google CloudプロジェクトでGmail APIを有効にし、OAuth Client IDとOAuth Client Secretを接続フォームに貼り付けます。認可は一度だけで、同意画面のチェックボックスはすべてオンにしてください。接続が届くのは、そのときサインインしたアカウントのメールボックスだけです。",
+  "boundaryStep": "送信、転送、ゴミ箱への移動、完全削除は、AIが呼び出したその場で実行されます。Awwtomationの同意画面でGmailを選ぶのは、受信トレイを操作してよいAIクライアントだけにしてください。読み取り専用のチームメンバーは、検索と要約だけを使えます。",
+  "groups": {
+    "Messages": "メッセージ",
+    "Threads": "スレッド",
+    "Settings": "設定",
+    "Settings send as": "送信用エイリアス",
+    "Drafts": "下書き",
+    "Labels": "ラベル",
+    "Settings cse keypairs": "CSE鍵ペア",
+    "Settings cse identities": "CSE ID",
+    "Settings send as smime info": "S/MIME情報",
+    "Settings delegates": "委任",
+    "Settings filters": "フィルタ",
+    "Settings forwarding addresses": "転送先アドレス"
+  },
+  "prompts": [
+    {
+      "prompt": "今週の未読で、私が返事をしていないスレッドを一覧にしてください。",
+      "tools": ["search_threads", "get_thread", "batch_get_messages"],
+      "answer": "該当するスレッドは4件です。一番古いのは水曜日に届いた山本さんからのQ4予算の質問で、ほかに見積もり依頼、採用担当からの連絡、請求書の問い合わせがあります。"
+    },
+    {
+      "prompt": "1週間以上前のJira通知をまとめてアーカイブし、既読にしてください。",
+      "tools": ["search_messages", "archive_message", "mark_as_read"],
+      "answer": "1週間より古いJira通知23件をアーカイブし、既読にしました。受信トレイのスレッドは41件になっています。"
+    },
+    {
+      "prompt": "高橋さんから来た契約のメールに返信案を作って、下書きに入れておいてください。",
+      "tools": ["search_messages", "get_message", "create_draft"],
+      "answer": "高橋さんの契約メールを読み、返信案を下書きに保存しました。修正後の支払条件を了承しつつ解約予告期間を確認し、木曜日の打ち合わせを提案する内容です。"
+    },
+    {
+      "prompt": "いまのフィルタとラベルで、届いているニュースレターをきちんと振り分けられているか確認してください。",
+      "tools": ["list_filters", "list_labels", "search_messages"],
+      "answer": "既存のフィルタとラベルを最近のニュースレターと照らし合わせ、どのフィルタにも当てはまらずに受信トレイへ届いている送信元を一覧にしました。"
+    }
+  ],
+  "faq": [
+    {
+      "q": "GmailのMCPサーバーはありますか？",
+      "a": "あります。AwwtomationがGmail MCPサーバーをホストしているため、インストールやサーバーの運用は必要ありません。AIクライアントにAwwtomationを一度追加し、サインインすれば使えます。"
+    },
+    {
+      "q": "GmailをClaudeに接続する方法は？",
+      "a": "まずAwwtomationでGmailを接続します。次にClaudeの「カスタマイズ」>「コネクタ」でカスタムコネクタを追加してhttps://app.awwtomation.com/mcpを入力し、OAuthで許可します。Claude Codeなら「claude mcp add --transport http awwtomation https://app.awwtomation.com/mcp」を1回実行するだけです。"
+    },
+    {
+      "q": "ChatGPTでGmailを使えますか？",
+      "a": "使えます。Web版ChatGPTの「プラグイン」で「カスタム MCP サーバーを追加」を選び、URLを入力して認証をOAuthにします。開発者モードは不要です。読み書きの両方ができるのはBusiness・Enterprise・Eduで、Proは読み取りと取得に限られます。CursorやWindsurf、Codexなど他のMCPクライアントでも使えます。"
+    },
+    {
+      "q": "AIが勝手にメールを送ることはありますか？",
+      "a": "書き込みを許可しない限りありません。Freeプランは読み取り専用です。有料プランでも新しい接続は読み取り専用で始まり、オーナーか管理者が書き込み操作をオンにするまで送信や削除はできません。チームメンバーごと・接続ごとに「アクセスなし」「読み取り」「読み取りと書き込み」も設定できます。"
+    },
+    {
+      "q": "Gmailの接続に自分のGoogle Cloud OAuthクライアントは必要ですか？",
+      "a": "必要です。自分のGoogle CloudプロジェクトでGmail APIを有効にし、OAuth Client IDとOAuth Client Secretを接続フォームに入れて一度認可します。APIキーやアプリパスワードを別に発行する必要はなく、認可そのものがアクセス権になります。"
+    },
+    {
+      "q": "1週間ほどで接続が切れてしまいました。なぜですか？",
+      "a": "Google CloudプロジェクトのAudience（対象）の設定を確認してください。Externalのままアプリが「テスト中」の状態だと、使い方に関係なく7日で認可が失効します。アプリを公開してから、もう一度認可してください。"
+    },
+    {
+      "q": "どのメールボックスに接続されますか？",
+      "a": "認可のときにサインインしたアカウントのメールボックスだけです。あとから別のメールボックスに切り替える設定はないため、AIに見せたいアカウントでサインインしてください。たとえば創業者個人の受信トレイではなく、共有の業務用アドレスで認可する、といった使い分けができます。"
+    }
+  ]
+}

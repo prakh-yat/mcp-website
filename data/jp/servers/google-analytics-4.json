@@ -1,0 +1,72 @@
+{
+  "slug": "google-analytics-4",
+  "jaPath": "/jp/ga4-mcp/",
+  "seoTitle": "GA4 MCPサーバー：ClaudeやChatGPTでアクセス解析",
+  "description": "Google Analytics 4（GA4）のレポートをClaudeやChatGPTから取得できるMCPサーバーです。チャネル別のセッションや収益、キーイベント、オーディエンスを会話で確認できます。読み取り専用で始まります。",
+  "h1": "Google Analytics 4（GA4）MCPサーバー",
+  "tagline": "期間を指定したセッション・収益・チャネルのレポートと、オーディエンス、キーイベント、カスタムディメンション、データストリームの設定をAIから確認できます。",
+  "heroSub": "好きな期間でセッション、収益、チャネル別の数字を取り出し、いまサイトにいるユーザー数も確かめられます。オーディエンスやキーイベント、カスタムディメンションの点検も、GA4の管理画面を開かずに済みます。",
+  "answer": "GA4 MCPサーバーは、Google Analytics 4のレポートと管理機能をClaudeやChatGPTから呼び出せるようにするものです。Awwtomationでは自分のGoogle OAuthクライアントでGA4を認可し、AIクライアントにhttps://app.awwtomation.com/mcpを追加すると、21のGA4ツールが使えます。最初は読み取り専用です。",
+  "intro": [
+    "接続したプロパティに対するレポートと管理の呼び出しを21ツールにまとめています。17が読み取り、4が書き込みで、すべて最初から読み込まれます。加えて、セッションの減少、トラフィックの急増、コンバージョンや収益の低下など7種類の変化をAwwtomationが監視できます。",
+    "マーケティング担当者やWeb担当者なら、月次の数字の比較やキャンペーン後の流入の確認を、探索レポートを組み立てずに質問するだけで済ませられます。Search ConsoleやGoogle Adsの接続と合わせれば、検索流入から広告費までを1つの回答にまとめられます。"
+  ],
+  "connectStep": "自分のGoogle Cloudプロジェクトで、Analytics Admin APIとAnalytics Data APIの2つを有効にしておきます。接続フォームにOAuth Client IDとOAuth Client Secretを入れたら、GA4プロパティを見られるGoogleアカウントで認可し、つなぐプロパティを選びます。",
+  "boundaryStep": "書き込みは4つだけで、プロパティの設定項目、キーイベント、カスタムディメンション、オーディエンスを、AIが呼び出した時点で変更します。Awwtomationの同意画面でGoogle Analytics 4を選ぶのは、プロパティに触れてよいAIクライアントだけにしてください。チームメンバーは、レポートと管理情報を参照できる読み取り専用から始まります。",
+  "groups": {
+    "Admin": "管理",
+    "Reporting": "レポート"
+  },
+  "prompts": [
+    {
+      "prompt": "先月のチャネル別セッションと収益を、その前の月と並べて見せてください。",
+      "tools": ["get_property", "batch_run_reports"],
+      "answer": "先月はセッション48,200、収益$61,400で、前月の44,100と$55,900を上回りました。伸びが最も大きいのはOrganic Searchの14%増で、Paid Socialは収益が6%減っています。"
+    },
+    {
+      "prompt": "purchase、begin_checkout、signupのうち、キーイベントになっていないものを設定してください。",
+      "tools": ["get_metadata", "list_key_events", "create_key_event"],
+      "answer": "purchaseとbegin_checkoutが未設定だったので追加しました。signupは設定済みで、キーイベントは合計3つになりました。"
+    },
+    {
+      "prompt": "plan_tierというカスタムディメンションを作り、メタデータに出てくるか確認してください。",
+      "tools": ["list_custom_dimensions", "create_custom_dimension", "get_metadata"],
+      "answer": "イベントスコープのカスタムディメンションplan_tierを作成しました。メタデータにcustomEvent:plan_tierとして表示されており、レポートで使える状態です。"
+    },
+    {
+      "prompt": "どのデータストリームとGoogle Adsリンクがこのプロパティにデータを送っているか調べて、先週の受信量をそれぞれ出してください。",
+      "tools": ["list_data_streams", "list_google_ads_links", "run_report"],
+      "answer": "プロパティに紐づくデータストリームとGoogle Adsのリンクを一覧にし、それぞれの先週のセッション数とイベント数を表にまとめました。"
+    }
+  ],
+  "faq": [
+    {
+      "q": "GA4のMCPサーバーはありますか？",
+      "a": "あります。AwwtomationがGoogle Analytics 4のMCPサーバーをホストしているため、インストールやサーバーの運用は必要ありません。AIクライアントにAwwtomationを一度追加し、サインインすれば使えます。"
+    },
+    {
+      "q": "GA4をClaudeに接続する方法は？",
+      "a": "まずAwwtomationでGoogle Analytics 4を接続します。次にClaudeの「カスタマイズ」>「コネクタ」でカスタムコネクタを追加してhttps://app.awwtomation.com/mcpを入力し、OAuthで許可します。Claude Codeなら「claude mcp add --transport http awwtomation https://app.awwtomation.com/mcp」を1回実行するだけです。"
+    },
+    {
+      "q": "ChatGPTでGA4のデータを分析できますか？",
+      "a": "できます。Web版ChatGPTの「プラグイン」で「カスタム MCP サーバーを追加」を選び、URLを入力して認証をOAuthにします。開発者モードは不要です。読み書きの両方ができるのはBusiness・Enterprise・Eduで、Proは読み取りと取得に限られます。CursorやWindsurf、Codexなど他のMCPクライアントでも使えます。"
+    },
+    {
+      "q": "AIがGA4の設定を変更することはありますか？",
+      "a": "許可した場合だけです。Freeプランは読み取り専用です。有料プランでも新しい接続は読み取り専用で始まり、オーナーか管理者が書き込み操作をオンにするまで変更はできません。チームメンバーごと・接続ごとに「アクセスなし」「読み取り」「読み取りと書き込み」も設定できます。"
+    },
+    {
+      "q": "GA4の接続に自分のGoogle Cloudプロジェクトは必要ですか？",
+      "a": "必要です。接続には自分のGoogle OAuthクライアントを使うため、そのプロジェクトのOAuth Client IDとOAuth Client Secretを入力します。先に「APIとサービス」→「ライブラリ」でGoogle Analytics Admin APIとAnalytics Data APIを有効にしてから認可してください。APIキーを貼り付ける工程はなく、最後は通常のGoogleの同意画面です。"
+    },
+    {
+      "q": "1つの接続で、どのプロパティが対象になりますか？",
+      "a": "認可したGoogleアカウントが見られるプロパティのうち、自分で選んだものだけです。同意画面のあとで、接続するプロパティと、それぞれを入れるワークスペースを選びます。レポートも管理の呼び出しも、この範囲の外には出ません。"
+    },
+    {
+      "q": "レポートだけでなく、GA4の設定も変えられますか？",
+      "a": "変えられますが、範囲は限られています。ほとんどはレポートと管理情報の読み取りで、書き込みはオーディエンスの作成、カスタムディメンションの作成、イベントのキーイベント化、表示名・タイムゾーン・通貨などプロパティ項目の更新の4種類です。いずれも呼び出した時点で反映されるため、分析だけを行うメンバーは読み取り専用のままにしておくと安心です。"
+    }
+  ]
+}

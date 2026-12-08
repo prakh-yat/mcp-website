@@ -1,0 +1,129 @@
+{
+  "slug": "chatgpt",
+  "jaPath": "/jp/chatgpt-mcp/",
+  "name": "ChatGPT",
+  "logo": "/ai-clients/openai.svg",
+  "group": "desktop",
+  "seoTitle": "ChatGPT MCPの設定方法：320以上の業務ツールを追加",
+  "description": "ChatGPTでMCPを使うための設定手順です。「プラグイン」からAwwtomationをカスタムMCPサーバーとして追加し、OAuthでサインインすれば、ShopifyやQuickBooksなど320以上の業務ツールにつながります。",
+  "h1": "ChatGPT MCPの設定：カスタムMCPサーバーでShopify・Stripeなどの業務ツールに接続",
+  "heroSub": "ChatGPTの「プラグイン」でAwwtomationのURLをカスタムMCPサーバーとして登録し、OAuthでサインインすれば準備は完了です。以後は、注文や決済、広告キャンペーン、請求書のデータをチャットで尋ねられます。APIキーの発行も、サーバーの用意も必要ありません。",
+  "quickAnswer": "ChatGPTにMCPサーバーを追加するには、Web版の「プラグイン」でプラスボタンから「カスタム MCP サーバーを追加」を選び、https://app.awwtomation.com/mcpを入力します。認証をOAuthにしてリスクの警告に同意し、「プラグインとして作成」を選んだら、インストールしてサインインします。読み取りと書き込みの両方を使えるのはBusiness・Enterprise・Eduで、Proは読み取りと取得のみです。",
+  "surfaces": [
+    {
+      "name": "ChatGPT Business・Enterprise・Edu",
+      "where": "chatgpt.com",
+      "status": "supported",
+      "auth": "OAuthでサインイン。読み取りと書き込みの両方に対応"
+    },
+    {
+      "name": "Businessの管理者・オーナー",
+      "where": "chatgpt.com（Business）",
+      "status": "supported",
+      "auth": "プラグインの作成と公開ができるのは管理者とオーナーだけ"
+    },
+    {
+      "name": "ChatGPT Pro",
+      "where": "chatgpt.com",
+      "status": "advanced",
+      "auth": "読み取りと取得の権限のみ"
+    },
+    {
+      "name": "ChatGPT iOS・Androidアプリ",
+      "where": "iPhone・iPad・Android",
+      "status": "not-available",
+      "auth": "カスタムMCPサーバーはWeb版だけで使えます"
+    }
+  ],
+  "steps": [
+    {
+      "title": "Awwtomationでツールを接続する",
+      "text": "app.awwtomation.comにサインインし、ShopifyやHubSpot、Stripeなど使いたいツールを接続します。接続は読み取り専用で始まります。"
+    },
+    {
+      "title": "「プラグイン」を開く",
+      "text": "Web版のChatGPT（chatgpt.com）で「プラグイン」（Plugins）を開き、プラスボタンを選びます。開発者モードを先にオンにする必要はありません。Businessワークスペースでは、作成と公開ができるのは管理者とオーナーだけです。"
+    },
+    {
+      "title": "「カスタム MCP サーバーを追加」を選ぶ",
+      "text": "「カスタム MCP サーバーを追加」（Add custom MCP server）を選び、名前にAwwtomationと入力して、Connection欄のサーバーURLに下のURLを入れます。",
+      "code": {
+        "label": "MCPサーバーのURL",
+        "value": "https://app.awwtomation.com/mcp"
+      }
+    },
+    {
+      "title": "OAuthを選び、警告を確認して作成する",
+      "text": "認証方式をOAuthにします。リスクに関する警告を読み、「理解したうえで続行します」（I understand and want to continue）にチェックを入れてから、「プラグインとして作成」（Create as a plugin）を選びます。トークンやクライアントIDの入力はありません。"
+    },
+    {
+      "title": "インストールしてサインインする",
+      "text": "作成したプラグインをインストールし、表示されるAwwtomationの同意画面でサインインします。ChatGPTに使わせるコネクタだけにチェックを入れて許可してください。"
+    },
+    {
+      "title": "チャットで呼び出す",
+      "text": "新しいチャットで「@」を入力してAwwtomationを選び、まずlist_connectionsで使えるツールを確かめます。最初は読み取りの依頼から試すと安心です。",
+      "code": {
+        "label": "試すプロンプト",
+        "value": "Awwtomationのlist_connectionsで、いま使えるツールを一覧にしてください。"
+      }
+    }
+  ],
+  "highlights": [
+    {
+      "title": "「プラグイン」から直接追加",
+      "text": "OpenAIのヘルプページによると、カスタムMCPサーバーは「プラグイン」から直接追加でき、事前に開発者モードをオンにする手順はなくなりました。"
+    },
+    {
+      "title": "プランごとの範囲がはっきりしている",
+      "text": "読み取りと書き込みを含むMCPのフル機能はBusiness・Enterprise・Edu向けです。Proは読み取りと取得の権限でのみ接続でき、Free・Go・Plusはヘルプページに記載がありません。"
+    },
+    {
+      "title": "プロンプトでサーバーを指定する",
+      "text": "「@」でAwwtomationを選ぶか、「Awwtomationでlist_connectionsを実行して」のように、使うサーバーとツールを指定してください。追加したプラグインが増えるほど、この指定が効いてきます。"
+    }
+  ],
+  "prompts": [
+    "Awwtomationで、昨日のShopify注文のうち$200を超えるものを一覧にしてください。",
+    "在庫がゼロになっている商品を教えてください。",
+    "先週のMeta Adsの広告費とストアの売上を並べて、費用対効果を見せてください。",
+    "Klaviyoのフローのうち、クリック率が最も低いものはどれですか？",
+    "この7日間に失敗したStripeの決済をリストアップしてください。",
+    "QuickBooksで先月の損益計算書を作ってください。"
+  ],
+  "faq": [
+    {
+      "q": "ChatGPTでMCPは使えますか？",
+      "a": "対応しています。Web版のChatGPTでは「プラグイン」からカスタムMCPサーバーを追加し、チャットの中でそのツールを呼び出せます。OpenAIは、フル機能をBusiness・Enterprise・Eduに、読み取りと取得をProに提供するとしています。"
+    },
+    {
+      "q": "ChatGPTのMCP設定はどう進めますか？",
+      "a": "「プラグイン」でプラスボタンを選び、「カスタム MCP サーバーを追加」をクリックします。https://app.awwtomation.com/mcpを入力して認証をOAuthにし、警告に同意して「プラグインとして作成」を選んだら、インストールしてAwwtomationにサインインします。チャットでは「@」でAwwtomationを呼び出します。"
+    },
+    {
+      "q": "開発者モードはまだ必要ですか？",
+      "a": "必要ありません。OpenAIのヘルプページでは、開発者モードをオンにしなくても「プラグイン」からカスタムMCPサーバーを直接追加できると案内されています。"
+    },
+    {
+      "q": "カスタムMCPサーバーを使えるChatGPTのプランは？",
+      "a": "OpenAIによると、読み取りと書き込みを含むフル機能はWeb版のBusiness・Enterprise・Eduで使え、Proは読み取りと取得だけです。Free・Go・Plusはヘルプページに記載がありません。Businessでは、プラグインを作成して公開できるのは管理者とオーナーに限られます。"
+    },
+    {
+      "q": "ChatGPTをAwwtomationにつなぐのにAPIキーは必要ですか？",
+      "a": "いいえ。サインインはOAuthなので、ChatGPTがAPIキーを持つことはありません。各ツールの認証情報はAwwtomationのサーバー側に保管されます。"
+    },
+    {
+      "q": "ChatGPTがツールのデータを変更することはありますか？",
+      "a": "許可した範囲だけです。AwwtomationのFreeプランは読み取り専用で、有料プランでも新しい接続はオーナーか管理者が書き込み操作をオンにするまで読み取り専用です。さらに、同意画面でチェックを入れたコネクタにしか届きません。"
+    },
+    {
+      "q": "スマートフォンのChatGPTアプリでも使えますか？",
+      "a": "カスタムMCPサーバーはWeb版のChatGPT専用で、OpenAIによるとモバイルアプリでは使えません。設定と利用はchatgpt.comで行ってください。"
+    }
+  ],
+  "related": [
+    "openai-dots",
+    "codex",
+    "claude-web"
+  ]
+}

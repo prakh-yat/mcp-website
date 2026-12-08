@@ -1,0 +1,1210 @@
+{
+  "slug": "walmart-connect-ads",
+  "name": "Walmart Connect Ads",
+  "logo": "/connections/walmart-ads.webp",
+  "category": "ads",
+  "categoryLabel": "Advertising",
+  "color": "#001e62",
+  "seoTitle": "Walmart Connect Ads MCP Server: Connect to Claude & ChatGPT",
+  "description": "Hosted Walmart Connect Ads MCP server for Claude, ChatGPT and Cursor. Sponsored Products, Brands and Videos campaigns, keywords and bids. Starts read-only.",
+  "h1": "Walmart Connect Ads MCP server",
+  "tagline": "Sponsored Products, Brands and Videos campaigns, keywords and bids, Display campaigns and creatives, and performance reports.",
+  "heroSub": "Pull last week's Sponsored Search spend and ROAS by campaign, find the search terms shoppers use to buy your items, raise bids on the winners and pause a Display campaign, without opening Ad Center.",
+  "answer": "Yes, Walmart Connect Ads works with MCP. Connect Walmart Connect Ads to Awwtomation with the API key or token Walmart Connect Ads issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 153 Walmart Connect Ads tools, read-only until you allow writes.",
+  "intro": [
+    "Every Sponsored Search and Display operation in the Walmart Connect partner API, with one-call report and snapshot helpers loaded by default.",
+    "Teams use it to review and tune campaigns without switching tabs: the assistant reads Walmart Connect Ads, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "Paste the Consumer ID, auth token and RSA private key your partner account got in Walmart's Partner Onboarding Hub, then pick an advertiser that granted you access in Ad Center (Admin → API partner access). Awwtomation signs every request.",
+  "boundaryStep": "create_campaigns, update_campaigns, update_keywords and set_display_campaign_status change live spend the moment the AI calls them. Connections start read-only; tick Walmart Connect Ads on the Awwtomation consent screen only for clients that should edit.",
+  "stats": {
+    "tools": 153,
+    "read": 75,
+    "write": 78,
+    "groups": 28,
+    "triggers": 0
+  },
+  "groups": [
+    "Display creatives",
+    "Reports",
+    "Sponsored videos",
+    "Brand assets",
+    "Display itemsets",
+    "Keywords",
+    "Display audiences",
+    "Display folders",
+    "Bid multipliers",
+    "Display assets",
+    "Display reports",
+    "Display ad groups"
+  ],
+  "tools": [
+    {
+      "name": "walmart_ads_add_display_creatives_to_ad_groups",
+      "group": "Display creatives",
+      "access": "write",
+      "curated": true,
+      "summary": "Display: Attach approved creatives to Display ad groups with their click-through (and optional third-party tracking) URLs."
+    },
+    {
+      "name": "walmart_ads_list_display_ad_group_creatives",
+      "group": "Display creatives",
+      "access": "read",
+      "curated": true,
+      "summary": "Display: List which creatives are attached to which Display ad groups, with their tracking URLs (filter by Filter[adGroupId] / Filter[creativeId])."
+    },
+    {
+      "name": "walmart_ads_list_display_creatives",
+      "group": "Display creatives",
+      "access": "read",
+      "curated": true,
+      "summary": "Display: List the advertiser's Display creatives with status (DRAFT, PENDING_APPROVAL, APPROVED, REJECTED), folder and associated items."
+    },
+    {
+      "name": "walmart_ads_create_entity_snapshot",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Sponsored Search: Request a bulk export of the advertiser's campaign structure (campaigns, ad groups, keywords, items, bid multipliers, placements, profiles, negative keywords, ad group media) as an async snapshot."
+    },
+    {
+      "name": "walmart_ads_create_report_snapshot",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Sponsored Search: Request a Sponsored Search performance report (async snapshot, CSV) for one report type and date range."
+    },
+    {
+      "name": "walmart_ads_download_snapshot",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Read the rows of any Walmart Connect snapshot: waits until it is ready, downloads the gzip/zip file (adding this connection's signed headers when Walmart requires them) and returns the parsed CSV or JSON rows with paging."
+    },
+    {
+      "name": "walmart_ads_get_latest_report_dates",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Sponsored Search: The latest date that has data, per report and recommendation type."
+    },
+    {
+      "name": "walmart_ads_get_stats",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Sponsored Search: Today's near-real-time Sponsored Search delivery (impressions, clicks, ad spend) and budget cap-out status per campaign (optionally one campaignId)."
+    },
+    {
+      "name": "walmart_ads_run_sponsored_search_report",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Sponsored Search: the one-call performance report."
+    },
+    {
+      "name": "walmart_ads_upload_media_file",
+      "group": "Sponsored videos",
+      "access": "write",
+      "curated": true,
+      "summary": "Sponsored Search: Step 2 of a Sponsored Videos upload."
+    },
+    {
+      "name": "walmart_ads_create_keywords",
+      "group": "Keywords",
+      "access": "write",
+      "curated": true,
+      "summary": "Sponsored Search: Add keywords to a keyword-bidded campaign."
+    },
+    {
+      "name": "walmart_ads_create_negative_keywords",
+      "group": "Keywords",
+      "access": "write",
+      "curated": true,
+      "summary": "Sponsored Search: Add negative keywords that stop ads showing for a search term."
+    },
+    {
+      "name": "walmart_ads_get_keyword_analytics",
+      "group": "Keywords",
+      "access": "read",
+      "curated": true,
+      "summary": "Sponsored Search: Keyword research for items: returns the keywords shoppers used to find and buy the given items, with search volume, bid and performance signals."
+    },
+    {
+      "name": "walmart_ads_get_suggested_keywords",
+      "group": "Keywords",
+      "access": "read",
+      "curated": true,
+      "summary": "Sponsored Search: Get keyword suggestions with suggested bids for a keyword-bidded ad group, based on the items in it (adGroupId required)."
+    },
+    {
+      "name": "walmart_ads_list_keywords",
+      "group": "Keywords",
+      "access": "read",
+      "curated": true,
+      "summary": "Sponsored Search: List the keywords in a keyword-bidded (manual) Sponsored Search campaign with match type, bid and state (campaignId required)."
+    },
+    {
+      "name": "walmart_ads_list_negative_keywords",
+      "group": "Keywords",
+      "access": "read",
+      "curated": true,
+      "summary": "Sponsored Search: List the negative keywords of a keyword-bidded Sponsored Search campaign (campaignId required)."
+    },
+    {
+      "name": "walmart_ads_update_keywords",
+      "group": "Keywords",
+      "access": "write",
+      "curated": true,
+      "summary": "Sponsored Search: Change keyword bids or states."
+    },
+    {
+      "name": "walmart_ads_create_display_report_snapshot",
+      "group": "Display reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Display: Request a Display performance report (async snapshot)."
+    },
+    {
+      "name": "walmart_ads_get_display_stats",
+      "group": "Display reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Display: Near-real-time Display delivery (impressions, clicks, spend) for up to 50 campaigns or ad groups, for today or campaign-to-date."
+    },
+    {
+      "name": "walmart_ads_list_placement_bid_multipliers",
+      "group": "Bid multipliers",
+      "access": "read",
+      "curated": true,
+      "summary": "Sponsored Search: List a campaign's placement bid multipliers (Buy-Box, Search Ingrid, Home Page, Stock Up) (campaignId required)."
+    },
+    {
+      "name": "walmart_ads_list_platform_bid_multipliers",
+      "group": "Bid multipliers",
+      "access": "read",
+      "curated": true,
+      "summary": "Sponsored Search: List a campaign's platform bid multipliers (Desktop, Mobile, App) (campaignId required)."
+    },
+    {
+      "name": "walmart_ads_run_display_report",
+      "group": "Display reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Display: the one-call performance report."
+    },
+    {
+      "name": "walmart_ads_update_placement_bid_multipliers",
+      "group": "Bid multipliers",
+      "access": "write",
+      "curated": true,
+      "summary": "Sponsored Search: Change placement bid multipliers."
+    },
+    {
+      "name": "walmart_ads_update_platform_bid_multipliers",
+      "group": "Bid multipliers",
+      "access": "write",
+      "curated": true,
+      "summary": "Sponsored Search: Change platform bid multipliers."
+    },
+    {
+      "name": "walmart_ads_create_display_ad_groups",
+      "group": "Display ad groups",
+      "access": "write",
+      "curated": true,
+      "summary": "Display: Create Display ad groups (line items) in a campaign with targeting, CPM max bid, budget, flight dates, frequency caps and creative rotation."
+    },
+    {
+      "name": "walmart_ads_create_display_campaigns",
+      "group": "Display campaigns",
+      "access": "write",
+      "curated": true,
+      "summary": "Display: Create Display campaigns (up to 10 per call)."
+    },
+    {
+      "name": "walmart_ads_list_display_ad_groups",
+      "group": "Display ad groups",
+      "access": "read",
+      "curated": true,
+      "summary": "Display: List the Display ad groups (line items) of a campaign with targeting, bids, budget, flight and status."
+    },
+    {
+      "name": "walmart_ads_list_display_campaigns",
+      "group": "Display campaigns",
+      "access": "read",
+      "curated": true,
+      "summary": "Display: List the advertiser's Display campaigns with status, budget, flight dates and objective, filtered and paged."
+    },
+    {
+      "name": "walmart_ads_patch_display_ad_groups",
+      "group": "Display ad groups",
+      "access": "write",
+      "curated": true,
+      "summary": "Display: Partially update Display ad groups (line items): send adGroupId and only the fields to change, including targeting, bids, budget, flight and frequency caps."
+    },
+    {
+      "name": "walmart_ads_patch_display_campaigns",
+      "group": "Display campaigns",
+      "access": "write",
+      "curated": true,
+      "summary": "Display: Partially update Display campaigns: send campaignId and only the fields to change (up to 10 per call); pass null to clear a field."
+    },
+    {
+      "name": "walmart_ads_set_display_ad_group_status",
+      "group": "Display ad groups",
+      "access": "write",
+      "curated": true,
+      "summary": "Display: Pause, resume, archive or unarchive Display ad groups."
+    },
+    {
+      "name": "walmart_ads_set_display_campaign_status",
+      "group": "Display campaigns",
+      "access": "write",
+      "curated": true,
+      "summary": "Display: Pause, resume, archive or unarchive Display campaigns."
+    },
+    {
+      "name": "walmart_ads_create_campaigns",
+      "group": "Campaigns",
+      "access": "write",
+      "curated": true,
+      "summary": "Sponsored Search: Create one or more Sponsored Search campaigns (Sponsored Products auto or keyword-bidded, Sponsored Brands, Sponsored Videos)."
+    },
+    {
+      "name": "walmart_ads_list_campaigns",
+      "group": "Campaigns",
+      "access": "read",
+      "curated": true,
+      "summary": "Sponsored Search: List the advertiser's Sponsored Search campaigns (Sponsored Products, Sponsored Brands `sba` and Sponsored Videos `video`) with status, budgets, dates, targeting type and bidding strategy."
+    },
+    {
+      "name": "walmart_ads_update_campaigns",
+      "group": "Campaigns",
+      "access": "write",
+      "curated": true,
+      "summary": "Sponsored Search: Update, pause, resume, end or extend Sponsored Search campaigns."
+    },
+    {
+      "name": "walmart_ads_create_ad_groups",
+      "group": "Ad groups",
+      "access": "write",
+      "curated": true,
+      "summary": "Sponsored Search: Create ad groups in a Sponsored Search campaign."
+    },
+    {
+      "name": "walmart_ads_create_ad_items",
+      "group": "Ad items",
+      "access": "write",
+      "curated": true,
+      "summary": "Sponsored Search: Add items (products) to Sponsored Search ad groups."
+    },
+    {
+      "name": "walmart_ads_get_review_status",
+      "group": "Reviews",
+      "access": "read",
+      "curated": true,
+      "summary": "Sponsored Search: Get the Walmart Connect review status of Sponsored Brands and Sponsored Videos ad groups (optionally one adGroupId), including rejection reasons."
+    },
+    {
+      "name": "walmart_ads_list_ad_groups",
+      "group": "Ad groups",
+      "access": "read",
+      "curated": true,
+      "summary": "Sponsored Search: List the advertiser's Sponsored Search ad groups, optionally for one campaign (campaignId) or by name (filter[name]) or change date (filter[lastModifiedDate], yyyy-MM-dd)."
+    },
+    {
+      "name": "walmart_ads_list_ad_items",
+      "group": "Ad items",
+      "access": "read",
+      "curated": true,
+      "summary": "Sponsored Search: List the items (products) advertised in a Sponsored Search campaign with their ad group, bid and status (campaignId required)."
+    },
+    {
+      "name": "walmart_ads_list_campaign_placements",
+      "group": "Placements",
+      "access": "read",
+      "curated": true,
+      "summary": "Sponsored Search: List which placements (Search Carousel, Item Buybox, Item Carousel, ...) a keyword-bidded campaign includes or excludes (campaignId required)."
+    },
+    {
+      "name": "walmart_ads_list_display_targeting",
+      "group": "Display targeting",
+      "access": "read",
+      "curated": true,
+      "summary": "Display: Search the contextual categories and behavioral audiences available for Display targeting and get their ids."
+    },
+    {
+      "name": "walmart_ads_update_ad_groups",
+      "group": "Ad groups",
+      "access": "write",
+      "curated": true,
+      "summary": "Sponsored Search: Rename, enable, disable or delete Sponsored Search ad groups."
+    },
+    {
+      "name": "walmart_ads_update_ad_items",
+      "group": "Ad items",
+      "access": "write",
+      "curated": true,
+      "summary": "Sponsored Search: Change the bid or status (enabled | disabled | deleted) of advertised items."
+    },
+    {
+      "name": "walmart_ads_update_campaign_placements",
+      "group": "Placements",
+      "access": "write",
+      "curated": true,
+      "summary": "Sponsored Search: Include or exclude placements on a keyword-bidded campaign."
+    },
+    {
+      "name": "walmart_ads_create_campaign_recommendations_snapshot",
+      "group": "Recommendations",
+      "access": "read",
+      "curated": true,
+      "summary": "Sponsored Search: Request campaign recommendations (async snapshot): outOfBudget (campaigns running out of budget with suggested budgets) or itemAlerts (item issues hurting delivery)."
+    },
+    {
+      "name": "walmart_ads_create_recommendations_snapshot",
+      "group": "Recommendations",
+      "access": "read",
+      "curated": true,
+      "summary": "Sponsored Search: Request item or keyword recommendations for the advertiser (async snapshot): which items to advertise, or keywords with suggested bids and match types."
+    },
+    {
+      "name": "walmart_ads_get_display_delivery_estimate",
+      "group": "Display forecasts",
+      "access": "read",
+      "curated": true,
+      "summary": "Display: Forecast how many impressions a Display ad group will actually win given its bid, budget, pacing, frequency caps and targeting."
+    },
+    {
+      "name": "walmart_ads_search_catalog_items",
+      "group": "Catalog",
+      "access": "read",
+      "curated": true,
+      "summary": "Sponsored Search: Search the advertiser's own published Walmart.com catalog for items to advertise, by text or by item ids."
+    },
+    {
+      "name": "walmart_ads_clone_display_creative",
+      "group": "Display creatives",
+      "access": "write",
+      "curated": false,
+      "summary": "Display: Copy a Display creative under a new name."
+    },
+    {
+      "name": "walmart_ads_create_display_creative",
+      "group": "Display creatives",
+      "access": "write",
+      "curated": false,
+      "summary": "Display: Create a Display creative (v2): name, folder, featured items and one entry per ad unit (marquee, skyline, gallery, tile, brandbox, video) with headline, images, logo and CTA."
+    },
+    {
+      "name": "walmart_ads_delete_display_creative",
+      "group": "Display creatives",
+      "access": "write",
+      "curated": false,
+      "summary": "Display: Delete a Display creative."
+    },
+    {
+      "name": "walmart_ads_escalate_display_creative_moderation",
+      "group": "Display creatives",
+      "access": "write",
+      "curated": false,
+      "summary": "Display: Escalate a Display creative's moderation decision to Walmart Connect with a description and optional attachments."
+    },
+    {
+      "name": "walmart_ads_get_display_background_color_recommendation",
+      "group": "Display creatives",
+      "access": "read",
+      "curated": false,
+      "summary": "Display: Get the result of a background-color recommendation."
+    },
+    {
+      "name": "walmart_ads_get_display_creative",
+      "group": "Display creatives",
+      "access": "read",
+      "curated": false,
+      "summary": "Display: Get a Display creative's full definition (v2): metadata and every ad unit."
+    },
+    {
+      "name": "walmart_ads_get_display_creative_ad_unit_preview",
+      "group": "Display creatives",
+      "access": "read",
+      "curated": false,
+      "summary": "Display: Get the rendered preview image of one ad unit of a Display creative (pathParams.creativeId and adUnitName, e.g. marqueeDesktop)."
+    },
+    {
+      "name": "walmart_ads_get_display_creative_moderation_comments",
+      "group": "Display creatives",
+      "access": "read",
+      "curated": false,
+      "summary": "Display: Read the moderation comments (reasons for rejection or requested changes) on a Display creative (creativeId required; filter RESOLVED | UNRESOLVED)."
+    },
+    {
+      "name": "walmart_ads_get_display_creative_preview_status",
+      "group": "Display creatives",
+      "access": "read",
+      "curated": false,
+      "summary": "Display: Check whether a Display creative's preview images have finished rendering."
+    },
+    {
+      "name": "walmart_ads_get_display_creative_submit_status",
+      "group": "Display creatives",
+      "access": "read",
+      "curated": false,
+      "summary": "Display: Check the moderation status of a submitted Display creative."
+    },
+    {
+      "name": "walmart_ads_get_display_moderation_assist",
+      "group": "Display creatives",
+      "access": "read",
+      "curated": false,
+      "summary": "Display: Get the findings of a moderation pre-check (pathParams.creativeId and jobId)."
+    },
+    {
+      "name": "walmart_ads_list_display_creative_previews",
+      "group": "Display creatives",
+      "access": "read",
+      "curated": false,
+      "summary": "Display: List the rendered preview images of the advertiser's Display creatives (by type REFRESHED | SUBMITTED | APPROVED)."
+    },
+    {
+      "name": "walmart_ads_move_display_creative",
+      "group": "Display creatives",
+      "access": "write",
+      "curated": false,
+      "summary": "Display: Move a Display creative into another folder."
+    },
+    {
+      "name": "walmart_ads_patch_display_creative",
+      "group": "Display creatives",
+      "access": "write",
+      "curated": false,
+      "summary": "Display: Partially update a Display creative (v2): send only the metadata or ad units to change (pathParams.creativeId)."
+    },
+    {
+      "name": "walmart_ads_remove_display_creatives_from_ad_groups",
+      "group": "Display creatives",
+      "access": "write",
+      "curated": false,
+      "summary": "Display: Detach creatives from Display ad groups."
+    },
+    {
+      "name": "walmart_ads_request_display_creative_preview",
+      "group": "Display creatives",
+      "access": "read",
+      "curated": false,
+      "summary": "Display: Start rendering preview images for every ad unit of a Display creative."
+    },
+    {
+      "name": "walmart_ads_resolve_display_creative_comment",
+      "group": "Display creatives",
+      "access": "write",
+      "curated": false,
+      "summary": "Display: Mark a moderation comment on a Display creative as resolved."
+    },
+    {
+      "name": "walmart_ads_restore_display_creative",
+      "group": "Display creatives",
+      "access": "write",
+      "curated": false,
+      "summary": "Display: Restore a deleted Display creative."
+    },
+    {
+      "name": "walmart_ads_start_display_background_color_recommendation",
+      "group": "Display creatives",
+      "access": "read",
+      "curated": false,
+      "summary": "Display: Start background-color recommendations for Skyline v3 creatives from uploaded image assets."
+    },
+    {
+      "name": "walmart_ads_start_display_moderation_assist",
+      "group": "Display creatives",
+      "access": "read",
+      "curated": false,
+      "summary": "Display: Run Walmart's automated moderation pre-check on a Display creative before submitting it (pathParams.creativeId); returns a jobId."
+    },
+    {
+      "name": "walmart_ads_submit_display_creative",
+      "group": "Display creatives",
+      "access": "write",
+      "curated": false,
+      "summary": "Display: Submit a Display creative for Walmart Connect moderation (required before it can serve)."
+    },
+    {
+      "name": "walmart_ads_submit_display_creative_moderation_response",
+      "group": "Display creatives",
+      "access": "write",
+      "curated": false,
+      "summary": "Display: Answer a Display creative moderation request: provide substantiation (ADDITIONAL_INFO), ACKNOWLEDGE a decision, or APPEAL it, with optional attachments."
+    },
+    {
+      "name": "walmart_ads_update_display_ad_group_creatives",
+      "group": "Display creatives",
+      "access": "write",
+      "curated": false,
+      "summary": "Display: Change the click and tracking URLs of creatives already attached to Display ad groups."
+    },
+    {
+      "name": "walmart_ads_update_display_creative",
+      "group": "Display creatives",
+      "access": "write",
+      "curated": false,
+      "summary": "Display: Replace a Display creative (v2) with a full metadata + adUnits body (pathParams.creativeId)."
+    },
+    {
+      "name": "walmart_ads_complete_media_upload",
+      "group": "Sponsored videos",
+      "access": "write",
+      "curated": false,
+      "summary": "Sponsored Search: Step 3 of a Sponsored Videos upload: register the uploaded file as a media asset."
+    },
+    {
+      "name": "walmart_ads_create_ad_group_media",
+      "group": "Sponsored videos",
+      "access": "write",
+      "curated": false,
+      "summary": "Sponsored Search: Attach an uploaded, available video (mediaId from list_media) to a Sponsored Videos ad group."
+    },
+    {
+      "name": "walmart_ads_create_audit_snapshot",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Sponsored Search: Request an audit log of changes to specific campaigns, ad groups, keywords, items, multipliers, placements or profiles over a date range (async snapshot)."
+    },
+    {
+      "name": "walmart_ads_create_insight_snapshot",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Sponsored Search: Request an insight snapshot: advancedInsights (the advertiser's item catalog with price, Buy Box, inventory, ratings and page-view insights) or advertiserAttributesV2 (every advertiser this partner can reach, with access levels)."
+    },
+    {
+      "name": "walmart_ads_delete_media",
+      "group": "Sponsored videos",
+      "access": "write",
+      "curated": false,
+      "summary": "Sponsored Search: Delete a Sponsored Videos media file (pathParams.mediaId)."
+    },
+    {
+      "name": "walmart_ads_get_report_snapshot",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Sponsored Search: Check a v2 Sponsored Search snapshot (performance report or campaign recommendations) and get its file link when jobStatus is done."
+    },
+    {
+      "name": "walmart_ads_get_snapshot",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Sponsored Search: Check a v1 Sponsored Search snapshot (entity, audit, item/keyword recommendations, insight/advertiser attributes) and get its file link when jobStatus is done."
+    },
+    {
+      "name": "walmart_ads_list_ad_group_media",
+      "group": "Sponsored videos",
+      "access": "read",
+      "curated": false,
+      "summary": "Sponsored Search: List the videos attached to a Sponsored Videos ad group (campaignId and adGroupId required)."
+    },
+    {
+      "name": "walmart_ads_list_media",
+      "group": "Sponsored videos",
+      "access": "read",
+      "curated": false,
+      "summary": "Sponsored Search: List the advertiser's Sponsored Videos media (uploaded videos) with processing status, optionally for one mediaId or status."
+    },
+    {
+      "name": "walmart_ads_start_media_upload",
+      "group": "Sponsored videos",
+      "access": "write",
+      "curated": false,
+      "summary": "Sponsored Search: Step 1 of a Sponsored Videos upload: get a 15-minute upload URL (uploadUrl) and caption URL (captionUrl) plus a mediaUploadRequestId."
+    },
+    {
+      "name": "walmart_ads_update_ad_group_media",
+      "group": "Sponsored videos",
+      "access": "write",
+      "curated": false,
+      "summary": "Sponsored Search: Swap the video on a Sponsored Videos ad group."
+    },
+    {
+      "name": "walmart_ads_update_media",
+      "group": "Sponsored videos",
+      "access": "write",
+      "curated": false,
+      "summary": "Sponsored Search: Rename a Sponsored Videos media file."
+    },
+    {
+      "name": "walmart_ads_upload_media_captions",
+      "group": "Sponsored videos",
+      "access": "write",
+      "curated": false,
+      "summary": "Sponsored Search: Replace the closed-caption file of a Sponsored Videos media (pathParams.mediaId)."
+    },
+    {
+      "name": "walmart_ads_create_brand_assets",
+      "group": "Brand assets",
+      "access": "write",
+      "curated": false,
+      "summary": "Sponsored Search: Create Sponsored Brands brand assets."
+    },
+    {
+      "name": "walmart_ads_delete_brand_asset",
+      "group": "Brand assets",
+      "access": "write",
+      "curated": false,
+      "summary": "Sponsored Search: Delete a brand asset by id (pathParams.brandAssetId)."
+    },
+    {
+      "name": "walmart_ads_delete_brand_asset_custom_image",
+      "group": "Brand assets",
+      "access": "write",
+      "curated": false,
+      "summary": "Sponsored Search: Remove the custom image from a brand asset (pathParams.brandAssetId)."
+    },
+    {
+      "name": "walmart_ads_get_brand_asset",
+      "group": "Brand assets",
+      "access": "read",
+      "curated": false,
+      "summary": "Sponsored Search: Get one Sponsored Brands brand asset (Brand Asset Manager): name, promoted brand, headline, click URL, images and review status."
+    },
+    {
+      "name": "walmart_ads_list_brand_asset_reviews",
+      "group": "Brand assets",
+      "access": "read",
+      "curated": false,
+      "summary": "Sponsored Search: Get the review status and reviewer comments for brand assets (optionally one brandAssetId)."
+    },
+    {
+      "name": "walmart_ads_submit_brand_asset_reviews",
+      "group": "Brand assets",
+      "access": "write",
+      "curated": false,
+      "summary": "Sponsored Search: Submit brand assets for Walmart Connect review."
+    },
+    {
+      "name": "walmart_ads_update_brand_assets",
+      "group": "Brand assets",
+      "access": "write",
+      "curated": false,
+      "summary": "Sponsored Search: Update Sponsored Brands brand assets."
+    },
+    {
+      "name": "walmart_ads_upload_brand_asset_custom_image",
+      "group": "Brand assets",
+      "access": "write",
+      "curated": false,
+      "summary": "Sponsored Search: Upload the custom lifestyle image of a brand asset."
+    },
+    {
+      "name": "walmart_ads_upload_brand_asset_logo_image",
+      "group": "Brand assets",
+      "access": "write",
+      "curated": false,
+      "summary": "Sponsored Search: Upload the logo image of a brand asset."
+    },
+    {
+      "name": "walmart_ads_create_display_itemsets",
+      "group": "Display itemsets",
+      "access": "write",
+      "curated": false,
+      "summary": "Display: Create itemsets (groups of items, brands or categories) used for Display attribution and targeting."
+    },
+    {
+      "name": "walmart_ads_get_display_itemset_expression",
+      "group": "Display itemsets",
+      "access": "read",
+      "curated": false,
+      "summary": "Display: Get the rule expression that defines an itemset."
+    },
+    {
+      "name": "walmart_ads_get_display_itemset_items",
+      "group": "Display itemsets",
+      "access": "read",
+      "curated": false,
+      "summary": "Display: List the items and brands inside an itemset."
+    },
+    {
+      "name": "walmart_ads_list_display_brand_landing_pages",
+      "group": "Display itemsets",
+      "access": "read",
+      "curated": false,
+      "summary": "Display: List the advertiser's Walmart.com brand and shelf landing pages that Display creatives can click through to."
+    },
+    {
+      "name": "walmart_ads_list_display_campaign_itemsets",
+      "group": "Display itemsets",
+      "access": "read",
+      "curated": false,
+      "summary": "Display: List which itemsets are attached to which Display campaigns (Filter[campaignId], Filter[itemsetId])."
+    },
+    {
+      "name": "walmart_ads_list_display_itemsets",
+      "group": "Display itemsets",
+      "access": "read",
+      "curated": false,
+      "summary": "Display: List the advertiser's itemsets with status (BUILDING, BUILT, DRAFT, FAILED, INVALID, PENDING), role and class."
+    },
+    {
+      "name": "walmart_ads_set_display_campaign_itemsets",
+      "group": "Display itemsets",
+      "access": "write",
+      "curated": false,
+      "summary": "Display: Attach (or detach) the itemsets that define a Display campaign's featured and halo items for attribution."
+    },
+    {
+      "name": "walmart_ads_update_display_itemsets",
+      "group": "Display itemsets",
+      "access": "write",
+      "curated": false,
+      "summary": "Display: Update itemsets (items, brands, name)."
+    },
+    {
+      "name": "walmart_ads_update_negative_keywords",
+      "group": "Keywords",
+      "access": "write",
+      "curated": false,
+      "summary": "Sponsored Search: Enable, pause or archive negative keywords."
+    },
+    {
+      "name": "walmart_ads_clone_display_folder",
+      "group": "Display folders",
+      "access": "write",
+      "curated": false,
+      "summary": "Display: Copy a Display creative folder with its creatives."
+    },
+    {
+      "name": "walmart_ads_create_display_audience",
+      "group": "Display audiences",
+      "access": "write",
+      "curated": false,
+      "summary": "Display: Create a custom Display audience (rule-based, item propensity, lookalike, brand affinity or advanced) from Walmart shopper signals."
+    },
+    {
+      "name": "walmart_ads_create_display_brand_audience",
+      "group": "Display audiences",
+      "access": "write",
+      "curated": false,
+      "summary": "Display: Create a brand audience from the advertiser's brand buyers: HISTORICAL, LAPSED_BUYERS or PREDICTIVE."
+    },
+    {
+      "name": "walmart_ads_create_display_folder",
+      "group": "Display folders",
+      "access": "write",
+      "curated": false,
+      "summary": "Display: Create a folder for organizing Display creatives (optionally inside folderId)."
+    },
+    {
+      "name": "walmart_ads_delete_display_folder",
+      "group": "Display folders",
+      "access": "write",
+      "curated": false,
+      "summary": "Display: Delete a Display creative folder."
+    },
+    {
+      "name": "walmart_ads_estimate_display_audience_size",
+      "group": "Display audiences",
+      "access": "read",
+      "curated": false,
+      "summary": "Display: Estimate the size of a custom audience definition (or an existing audienceId) before creating or using it."
+    },
+    {
+      "name": "walmart_ads_get_display_audience_insights",
+      "group": "Display audiences",
+      "access": "read",
+      "curated": false,
+      "summary": "Display: Profile an audience over a date range by AGE, INCOME, GENDER, DMA, REGION or RESIDENTIAL_STATUS."
+    },
+    {
+      "name": "walmart_ads_get_display_brand_audience_status",
+      "group": "Display audiences",
+      "access": "read",
+      "curated": false,
+      "summary": "Display: Check the build status of a brand audience request (requestId required)."
+    },
+    {
+      "name": "walmart_ads_list_display_audiences",
+      "group": "Display audiences",
+      "access": "read",
+      "curated": false,
+      "summary": "Display: List the advertiser's custom and brand audiences with status."
+    },
+    {
+      "name": "walmart_ads_list_display_folders",
+      "group": "Display folders",
+      "access": "read",
+      "curated": false,
+      "summary": "Display: List the advertiser's Display creative folders (Filter[folderId], Filter[search], startIndex, count)."
+    },
+    {
+      "name": "walmart_ads_move_display_folder",
+      "group": "Display folders",
+      "access": "write",
+      "curated": false,
+      "summary": "Display: Move a Display creative folder into another folder."
+    },
+    {
+      "name": "walmart_ads_restore_display_folder",
+      "group": "Display folders",
+      "access": "write",
+      "curated": false,
+      "summary": "Display: Restore a deleted Display creative folder."
+    },
+    {
+      "name": "walmart_ads_update_display_audience",
+      "group": "Display audiences",
+      "access": "write",
+      "curated": false,
+      "summary": "Display: Update a custom Display audience's name, description, objective or definition (audienceId required)."
+    },
+    {
+      "name": "walmart_ads_update_display_folder",
+      "group": "Display folders",
+      "access": "write",
+      "curated": false,
+      "summary": "Display: Rename a Display creative folder (pathParams.folderId; body {\"name\": \"...\"})."
+    },
+    {
+      "name": "walmart_ads_create_display_entity_snapshot",
+      "group": "Display reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Display: Request a bulk export of the advertiser's Display campaigns and line items (async snapshot, JSON)."
+    },
+    {
+      "name": "walmart_ads_create_placement_bid_multipliers",
+      "group": "Bid multipliers",
+      "access": "write",
+      "curated": false,
+      "summary": "Sponsored Search: Raise bids on a placement by a percentage."
+    },
+    {
+      "name": "walmart_ads_create_platform_bid_multipliers",
+      "group": "Bid multipliers",
+      "access": "write",
+      "curated": false,
+      "summary": "Sponsored Search: Raise bids on a device platform by a percentage."
+    },
+    {
+      "name": "walmart_ads_generate_display_video_captions",
+      "group": "Display assets",
+      "access": "write",
+      "curated": false,
+      "summary": "Display: Start automatic closed-caption generation for a Display video asset."
+    },
+    {
+      "name": "walmart_ads_get_display_latest_report_date",
+      "group": "Display reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Display: The latest date with processed Display performance data."
+    },
+    {
+      "name": "walmart_ads_get_display_snapshot",
+      "group": "Display reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Display: Check a Display report or entity snapshot and get its file link when jobStatus is done."
+    },
+    {
+      "name": "walmart_ads_get_display_video_caption_status",
+      "group": "Display assets",
+      "access": "read",
+      "curated": false,
+      "summary": "Display: Check an automatic caption job."
+    },
+    {
+      "name": "walmart_ads_get_display_video_captions",
+      "group": "Display assets",
+      "access": "read",
+      "curated": false,
+      "summary": "Display: Get the latest caption file of a Display video asset."
+    },
+    {
+      "name": "walmart_ads_upload_display_image",
+      "group": "Display assets",
+      "access": "write",
+      "curated": false,
+      "summary": "Display: Upload an image or logo for Display creatives; returns the assetId used in create_display_creative."
+    },
+    {
+      "name": "walmart_ads_upload_display_video",
+      "group": "Display assets",
+      "access": "write",
+      "curated": false,
+      "summary": "Display: Upload a video asset for Display video creatives; returns its assetId."
+    },
+    {
+      "name": "walmart_ads_upload_display_video_captions",
+      "group": "Display assets",
+      "access": "write",
+      "curated": false,
+      "summary": "Display: Upload a .vtt caption file for a Display video asset."
+    },
+    {
+      "name": "walmart_ads_update_display_ad_groups",
+      "group": "Display ad groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Display: Replace Display ad groups (full update)."
+    },
+    {
+      "name": "walmart_ads_update_display_campaigns",
+      "group": "Display campaigns",
+      "access": "write",
+      "curated": false,
+      "summary": "Display: Replace Display campaigns (full update, up to 10 per call)."
+    },
+    {
+      "name": "walmart_ads_delete_campaigns",
+      "group": "Campaigns",
+      "access": "write",
+      "curated": false,
+      "summary": "Sponsored Search: Permanently delete Sponsored Search campaigns that have NEVER gone live."
+    },
+    {
+      "name": "walmart_ads_delete_sba_custom_image",
+      "group": "Sponsored brands",
+      "access": "write",
+      "curated": false,
+      "summary": "Sponsored Search: Remove the custom image from a Sponsored Brands profile (pathParams.sbaProfileId; Walmart retires this endpoint on 2027-01-31)."
+    },
+    {
+      "name": "walmart_ads_list_sba_profiles",
+      "group": "Sponsored brands",
+      "access": "read",
+      "curated": false,
+      "summary": "Sponsored Search: Get the Sponsored Brands profile (brand name, headline, click URL, logo, status) of a Sponsored Brands ad group (campaignId and adGroupId required)."
+    },
+    {
+      "name": "walmart_ads_update_sba_profiles",
+      "group": "Sponsored brands",
+      "access": "write",
+      "curated": false,
+      "summary": "Sponsored Search: Update a Sponsored Brands profile."
+    },
+    {
+      "name": "walmart_ads_upload_sba_custom_image",
+      "group": "Sponsored brands",
+      "access": "write",
+      "curated": false,
+      "summary": "Sponsored Search: Upload the custom lifestyle image of a Sponsored Brands profile (Walmart retires this endpoint on 2027-01-31)."
+    },
+    {
+      "name": "walmart_ads_cancel_review",
+      "group": "Reviews",
+      "access": "write",
+      "curated": false,
+      "summary": "Sponsored Search: Cancel a pending Sponsored Brands or Sponsored Videos review."
+    },
+    {
+      "name": "walmart_ads_create_campaign_placements",
+      "group": "Placements",
+      "access": "write",
+      "curated": false,
+      "summary": "Sponsored Search: Set the placements of a keyword-bidded campaign."
+    },
+    {
+      "name": "walmart_ads_get_conversion_events_report",
+      "group": "Conversions",
+      "access": "read",
+      "curated": false,
+      "summary": "Conversions: Report the conversion events received by the Conversions API for an event name and date range (startDate, endDate, eventName required; timeZone defaults to UTC)."
+    },
+    {
+      "name": "walmart_ads_list_display_brands",
+      "group": "Display catalog",
+      "access": "read",
+      "curated": false,
+      "summary": "Display: List the brands the advertiser can use in Display itemsets and targeting (optionally filter[brandName])."
+    },
+    {
+      "name": "walmart_ads_list_display_geo_targets",
+      "group": "Display targeting",
+      "access": "read",
+      "curated": false,
+      "summary": "Display: Search the geo targets (states, cities, DMAs) available for Display targeting and get their ids."
+    },
+    {
+      "name": "walmart_ads_list_display_items",
+      "group": "Display catalog",
+      "access": "read",
+      "curated": false,
+      "summary": "Display: Search the Walmart catalog items the advertiser can feature in Display campaigns and creatives."
+    },
+    {
+      "name": "walmart_ads_list_display_keyword_targeting",
+      "group": "Display targeting",
+      "access": "read",
+      "curated": false,
+      "summary": "Display: List the keywords a Display ad group targets, with match type and review status."
+    },
+    {
+      "name": "walmart_ads_list_display_taxonomies",
+      "group": "Display catalog",
+      "access": "read",
+      "curated": false,
+      "summary": "Display: Browse the Walmart product taxonomy (department, category, sub-category) for the advertiser's brands."
+    },
+    {
+      "name": "walmart_ads_register_conversion_events",
+      "group": "Conversions",
+      "access": "write",
+      "curated": false,
+      "summary": "Conversions: Register custom conversion event names with Walmart Connect's Conversions API."
+    },
+    {
+      "name": "walmart_ads_send_conversion_events",
+      "group": "Conversions",
+      "access": "write",
+      "curated": false,
+      "summary": "Conversions: Send conversion events (purchases and other actions off Walmart) to Walmart Connect's Conversions API for measurement."
+    },
+    {
+      "name": "walmart_ads_submit_review",
+      "group": "Reviews",
+      "access": "write",
+      "curated": false,
+      "summary": "Sponsored Search: Submit a Sponsored Brands or Sponsored Videos ad group for review before it can go live."
+    },
+    {
+      "name": "walmart_ads_apply_display_recommendations",
+      "group": "Display recommendations",
+      "access": "write",
+      "curated": false,
+      "summary": "Display: Accept or reject Display recommendations."
+    },
+    {
+      "name": "walmart_ads_get_display_reach_estimate",
+      "group": "Display forecasts",
+      "access": "read",
+      "curated": false,
+      "summary": "Display: Forecast the audience a Display ad group can reach: impressions and unique households for its targeting (daily, 30-day or lifetime)."
+    },
+    {
+      "name": "walmart_ads_get_top_search_trends",
+      "group": "Insights",
+      "access": "read",
+      "curated": false,
+      "summary": "Sponsored Search: Get the download link for Walmart.com's Top Search Trends report (the most searched keywords, refreshed daily after 4 PM PT)."
+    },
+    {
+      "name": "walmart_ads_list_alerts",
+      "group": "Insights",
+      "access": "read",
+      "curated": false,
+      "summary": "Sponsored Search: List the alerts and recommendations Walmart Connect has raised for the advertiser (budget cap-outs, item issues and similar)."
+    },
+    {
+      "name": "walmart_ads_list_display_recommendations",
+      "group": "Display recommendations",
+      "access": "read",
+      "curated": false,
+      "summary": "Display: List Walmart Connect's optimization recommendations for Display campaigns and ad groups (budget reallocation, targeting, schedule, bid) with expected outcomes."
+    },
+    {
+      "name": "walmart_ads_get_api_usage",
+      "group": "Account",
+      "access": "read",
+      "curated": false,
+      "summary": "Sponsored Search: Show how many API operations this partner credential used in the last hour, per operation, to stay under Walmart's hourly rate limit."
+    }
+  ],
+  "triggers": [],
+  "fields": [
+    {
+      "label": "Auth type",
+      "required": false
+    },
+    {
+      "label": "Consumer ID",
+      "required": true
+    },
+    {
+      "label": "Auth token",
+      "required": true
+    },
+    {
+      "label": "Private key",
+      "required": true
+    },
+    {
+      "label": "Environment",
+      "required": false
+    },
+    {
+      "label": "Key version",
+      "required": false
+    },
+    {
+      "label": "Advertiser IDs",
+      "required": false
+    }
+  ],
+  "docsUrl": "https://developer.walmart.com/advertising-partners-search/docs/introduction-to-walmart-connect-ads-apis",
+  "prompts": [
+    {
+      "prompt": "How did our Sponsored Products campaigns do last week on spend, attributed sales and ROAS?",
+      "tools": [
+        "list_campaigns",
+        "run_sponsored_search_report"
+      ],
+      "answer": "Last week your Sponsored Products campaigns spent $4,860 and drove $19,440 in attributed sales, a 4.0 ROAS. Best was Pantry Staples at 6.1 ROAS. Home Storage was weakest at 2.2."
+    },
+    {
+      "prompt": "Find the search terms shoppers use to buy our top items and add the ones we aren't bidding on yet",
+      "tools": [
+        "get_keyword_analytics",
+        "list_keywords",
+        "create_keywords"
+      ],
+      "answer": "Customers buy your top items with searches like organic oat flour and gluten free pasta. Done. Nine of those terms you weren't bidding on were added as exact match keywords, with starting bids from $0.45 to $0.90."
+    },
+    {
+      "prompt": "Which campaigns have already hit their daily budget today, and what has each spent so far?",
+      "tools": [
+        "get_stats"
+      ],
+      "answer": "Three campaigns have hit their daily budget today. Pantry Staples spent $250 of $250, Back to School $150 of $150, and Snacks Core $90 of $90. Each stopped serving by mid afternoon."
+    },
+    {
+      "prompt": "Pause our Holiday Display campaign and show me which creatives are still pending approval",
+      "tools": [
+        "list_display_campaigns",
+        "set_display_campaign_status",
+        "list_display_creatives"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Walmart Connect Ads?",
+      "a": "Yes. Awwtomation hosts a Walmart Connect Ads MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Walmart Connect Ads to Claude?",
+      "a": "Connect Walmart Connect Ads in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Walmart Connect Ads with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Walmart Connect Ads. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Walmart Connect Ads?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What credentials does the Walmart Connect Ads MCP server need?",
+      "a": "Walmart Connect partner API credentials: the Consumer ID and auth token Walmart issues in the Partner Onboarding Hub after you upload an RSA public key, plus the matching private key. Key version is almost always 1, and Environment is production or sandbox, each with its own set. There is no OAuth. Awwtomation signs every request with your private key, a fresh signature each time because Walmart accepts one for only five minutes, and stores the key encrypted."
+    },
+    {
+      "q": "Can an advertiser connect without being a Walmart Connect API partner?",
+      "a": "Not directly. Walmart offers its Ads APIs only to Walmart Connect Partner Network partners, who apply through the Partner Onboarding Hub: an onboarding form, a legal agreement, a sandbox demo Walmart reviews, and a production demo with a short video. An advertiser that is not a partner grants an existing partner access in Ad Center instead. Reporting Only partners can read and request reports but cannot create or edit campaigns."
+    },
+    {
+      "q": "How do I choose which Walmart advertiser the AI works on?",
+      "a": "After you paste the credentials, Awwtomation lists every advertiser that granted your partner account access, and you connect each one into its own workspace. The first listing can take a minute while Walmart prepares it. Every call is then made for that advertiser, and a request naming a different one is refused. If the list does not load, type the Advertiser IDs, the number in Ad Center's page address under Reports, then Advertiser."
+    }
+  ]
+}

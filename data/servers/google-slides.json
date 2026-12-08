@@ -1,0 +1,730 @@
+{
+  "slug": "google-slides",
+  "name": "Google Slides",
+  "logo": "/connections/google-slides.svg",
+  "category": "ops",
+  "categoryLabel": "Operations",
+  "color": "#b88d00",
+  "seoTitle": "Google Slides MCP Server: Connect to Claude & ChatGPT",
+  "description": "Hosted Google Slides MCP server for Claude and ChatGPT. Decks your Google account can open: slides with their text, templates. Starts read-only. Free plan.",
+  "h1": "Google Slides MCP server",
+  "tagline": "Decks your Google account can open: slides with their text, templates, tables, images, charts, comments and sharing.",
+  "heroSub": "Summarize a deck, add three slides with their bullets, turn a template into a client proposal, drop in a chart from Sheets, then look at the result as images, from the AI client you already use.",
+  "answer": "Yes, Google Slides works with MCP. Connect Google Slides to Awwtomation with a browser sign-in (OAuth), then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 80 Google Slides tools, read-only until you allow writes.",
+  "intro": [
+    "Every tool the connection exposes: slides, text, tables, images, charts and comments through the Slides API, finding and sharing decks through Drive, plus the change triggers.",
+    "Teams use it to keep projects, people and schedules moving without switching tabs: the assistant reads Google Slides, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "Connect with your own Google Cloud OAuth client: enable the Slides and Drive APIs, paste the OAuth Client ID and OAuth Client Secret, and authorize once. There is no deck picker; it reaches every deck that Google account can open.",
+  "boundaryStep": "Connections start read-only. Once an owner allows writes, add_slide, delete_slide_or_element, share_presentation and trash_presentation run the moment the AI calls them. Tick Google Slides on the Awwtomation consent screen only for clients that should edit.",
+  "stats": {
+    "tools": 80,
+    "read": 15,
+    "write": 65,
+    "groups": 12,
+    "triggers": 12
+  },
+  "groups": [
+    "Drive",
+    "Tables",
+    "Text",
+    "Elements",
+    "Slides",
+    "Comments",
+    "Presentations",
+    "Charts",
+    "Images",
+    "Lines",
+    "Presentations pages",
+    "Video"
+  ],
+  "tools": [
+    {
+      "name": "google_slides_copy_presentation",
+      "group": "Drive",
+      "access": "write",
+      "curated": true,
+      "summary": "Duplicate a whole presentation, every slide, layout, theme and speaker note."
+    },
+    {
+      "name": "google_slides_create_from_template",
+      "group": "Drive",
+      "access": "write",
+      "curated": true,
+      "summary": "Make a new deck FROM A TEMPLATE in one call: copies the template (which is never changed), then replaces every {{token}} with its text and every image token with a picture."
+    },
+    {
+      "name": "google_slides_export_presentation_text",
+      "group": "Drive",
+      "access": "read",
+      "curated": true,
+      "summary": "The text of every slide as one plain-text document, in slide order: the fastest way to read or summarise a whole deck."
+    },
+    {
+      "name": "google_slides_get_export_links",
+      "group": "Drive",
+      "access": "read",
+      "curated": true,
+      "summary": "Download links for a presentation as PDF, PowerPoint (.pptx), OpenDocument (.odp) and plain text, plus the link to open it."
+    },
+    {
+      "name": "google_slides_get_presentation_file_info",
+      "group": "Drive",
+      "access": "read",
+      "curated": true,
+      "summary": "Drive-side facts about a presentation that the Slides API does not hold: who owns it, who last edited it and when, which folders it sits in, whether it is shared or trashed, and the `webViewLink` to hand to a person."
+    },
+    {
+      "name": "google_slides_list_drive_folders",
+      "group": "Drive",
+      "access": "read",
+      "curated": true,
+      "summary": "List Drive FOLDERS, so you can file a presentation somewhere or search inside one."
+    },
+    {
+      "name": "google_slides_list_presentations",
+      "group": "Drive",
+      "access": "read",
+      "curated": true,
+      "summary": "FIND presentations: start here whenever you have a deck's name but not its id."
+    },
+    {
+      "name": "google_slides_move_presentation",
+      "group": "Drive",
+      "access": "write",
+      "curated": true,
+      "summary": "Move a presentation into a different Drive folder, the step to run after create_presentation, which always creates at the top level of My Drive."
+    },
+    {
+      "name": "google_slides_rename_presentation",
+      "group": "Drive",
+      "access": "write",
+      "curated": true,
+      "summary": "Rename a presentation: body { name: 'Board update, October' }."
+    },
+    {
+      "name": "google_slides_share_presentation",
+      "group": "Drive",
+      "access": "write",
+      "curated": true,
+      "summary": "Share a presentation."
+    },
+    {
+      "name": "google_slides_trash_presentation",
+      "group": "Drive",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete a presentation the way a person means it: move it to the trash, where it stays recoverable for 30 days."
+    },
+    {
+      "name": "google_slides_add_bullets",
+      "group": "Text",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates bullets for paragraphs."
+    },
+    {
+      "name": "google_slides_add_text_box",
+      "group": "Text",
+      "access": "write",
+      "curated": true,
+      "summary": "Put a text box with text on a slide in one call: body { pageObjectId: 'SLIDE_ID', text: 'Draft, not for distribution', x: 40, y: 360, width: 640, height: 30, fontSize: 12, bold: true, color: '#C00000', alignment: 'CENTER' }."
+    },
+    {
+      "name": "google_slides_create_table",
+      "group": "Tables",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a new table."
+    },
+    {
+      "name": "google_slides_delete_text",
+      "group": "Text",
+      "access": "write",
+      "curated": true,
+      "summary": "Deletes text from a shape or a table cell."
+    },
+    {
+      "name": "google_slides_fill_template",
+      "group": "Text",
+      "access": "write",
+      "curated": true,
+      "summary": "Fill a template deck in ONE call: replace every placeholder token across all slides with its value, and every shape containing an image token with a picture."
+    },
+    {
+      "name": "google_slides_format_paragraph",
+      "group": "Text",
+      "access": "write",
+      "curated": true,
+      "summary": "Updates the styling of paragraphs within a Shape or Table."
+    },
+    {
+      "name": "google_slides_format_text",
+      "group": "Text",
+      "access": "write",
+      "curated": true,
+      "summary": "Updates the styling of text within a Shape or Table."
+    },
+    {
+      "name": "google_slides_insert_text",
+      "group": "Text",
+      "access": "write",
+      "curated": true,
+      "summary": "Inserts text into a shape or table cell."
+    },
+    {
+      "name": "google_slides_replace_all_text",
+      "group": "Text",
+      "access": "write",
+      "curated": true,
+      "summary": "Replaces all instances of specified text."
+    },
+    {
+      "name": "google_slides_set_speaker_notes",
+      "group": "Text",
+      "access": "write",
+      "curated": true,
+      "summary": "Write a slide's speaker notes: body { slideObjectId: 'SLIDE_ID', notes: 'Pause here for questions.' }."
+    },
+    {
+      "name": "google_slides_set_text",
+      "group": "Text",
+      "access": "write",
+      "curated": true,
+      "summary": "REPLACE the text of a title, body placeholder, text box, shape or table cell in one call: body { objectId: 'BOX_ID', text: 'Q4 results' }."
+    },
+    {
+      "name": "google_slides_add_slide",
+      "group": "Slides",
+      "access": "write",
+      "curated": true,
+      "summary": "ADD SLIDES WITH THEIR CONTENT in one call: body { layout: 'TITLE_AND_BODY', title: 'Q3 results', body: ['Revenue up 12%', 'Churn down to 2.1%'], insertionIndex: 3 }, or up to 20 at once with body { slides: [ { title, body }, ..."
+    },
+    {
+      "name": "google_slides_create_shape",
+      "group": "Elements",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a new shape."
+    },
+    {
+      "name": "google_slides_delete_slide_or_element",
+      "group": "Slides",
+      "access": "write",
+      "curated": true,
+      "summary": "Deletes a page or page element from the presentation."
+    },
+    {
+      "name": "google_slides_duplicate_slide_or_element",
+      "group": "Slides",
+      "access": "write",
+      "curated": true,
+      "summary": "Duplicates a slide or page element."
+    },
+    {
+      "name": "google_slides_format_shape",
+      "group": "Elements",
+      "access": "write",
+      "curated": true,
+      "summary": "Updates the properties of a Shape."
+    },
+    {
+      "name": "google_slides_move_or_resize_element",
+      "group": "Elements",
+      "access": "write",
+      "curated": true,
+      "summary": "Updates the transform of a page element."
+    },
+    {
+      "name": "google_slides_move_slides",
+      "group": "Slides",
+      "access": "write",
+      "curated": true,
+      "summary": "Updates the position of a set of slides in the presentation."
+    },
+    {
+      "name": "google_slides_set_slide_background",
+      "group": "Slides",
+      "access": "write",
+      "curated": true,
+      "summary": "Updates the properties of a Page."
+    },
+    {
+      "name": "google_slides_add_comment",
+      "group": "Comments",
+      "access": "write",
+      "curated": true,
+      "summary": "Inserts a CommentThread into the presentation."
+    },
+    {
+      "name": "google_slides_batch_update_presentation",
+      "group": "Presentations",
+      "access": "write",
+      "curated": true,
+      "summary": "Applies one or more updates to the presentation."
+    },
+    {
+      "name": "google_slides_create_presentation",
+      "group": "Presentations",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a blank presentation using the title given in the request."
+    },
+    {
+      "name": "google_slides_list_comments",
+      "group": "Comments",
+      "access": "read",
+      "curated": true,
+      "summary": "The comment threads on a presentation: each thread's commentId, status (OPEN or RESOLVED), the quoted text it is anchored to, the first post and every reply with author, time and postId, and which slide it sits on."
+    },
+    {
+      "name": "google_slides_list_layouts",
+      "group": "Presentations",
+      "access": "read",
+      "curated": true,
+      "summary": "The slide layouts this deck's theme offers, each with its layoutId, its name (TITLE_AND_BODY, SECTION_HEADER, ...) and display name, which master it belongs to, and the placeholders it brings (title, body, subtitle, picture)."
+    },
+    {
+      "name": "google_slides_read_presentation",
+      "group": "Presentations",
+      "access": "read",
+      "curated": true,
+      "summary": "READ A DECK before you edit it: a compact outline of every slide in order, with each element's objectId, kind (title, body, text box, image, table, chart, video, line, group), position and size in points, and its text, plus each slide's speaker notes and the deck's revisionId."
+    },
+    {
+      "name": "google_slides_read_slide",
+      "group": "Presentations",
+      "access": "read",
+      "curated": true,
+      "summary": "The same compact outline as read_presentation for ONE slide: each element's objectId, kind, position, size and text, and the slide's speaker notes."
+    },
+    {
+      "name": "google_slides_reply_to_comment",
+      "group": "Comments",
+      "access": "write",
+      "curated": true,
+      "summary": "Adds a reply to a CommentThread."
+    },
+    {
+      "name": "google_slides_insert_image",
+      "group": "Images",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates an image."
+    },
+    {
+      "name": "google_slides_insert_sheets_chart",
+      "group": "Charts",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates an embedded Google Sheets chart."
+    },
+    {
+      "name": "google_slides_list_sheet_charts",
+      "group": "Charts",
+      "access": "read",
+      "curated": true,
+      "summary": "The charts in a Google Sheets spreadsheet, with the numeric chartId that insert_sheets_chart needs: { spreadsheetId: ID_OR_LINK }."
+    },
+    {
+      "name": "google_slides_replace_image",
+      "group": "Images",
+      "access": "write",
+      "curated": true,
+      "summary": "Replaces an existing image with a new image."
+    },
+    {
+      "name": "google_slides_replace_shapes_with_image",
+      "group": "Images",
+      "access": "write",
+      "curated": true,
+      "summary": "Replaces all shapes matching some criteria with an image."
+    },
+    {
+      "name": "google_slides_get_slide_thumbnail",
+      "group": "Presentations pages",
+      "access": "read",
+      "curated": true,
+      "summary": "Generates a thumbnail of the latest version of the specified page in the presentation and returns a URL to the thumbnail image."
+    },
+    {
+      "name": "google_slides_get_slide_thumbnails",
+      "group": "Presentations pages",
+      "access": "read",
+      "curated": true,
+      "summary": "SEE several slides in one call: each is rendered and attached as an image, in order."
+    },
+    {
+      "name": "google_slides_list_presentation_permissions",
+      "group": "Drive",
+      "access": "read",
+      "curated": false,
+      "summary": "See who a presentation is shared with, and how."
+    },
+    {
+      "name": "google_slides_remove_presentation_permission",
+      "group": "Drive",
+      "access": "write",
+      "curated": false,
+      "summary": "Revoke one person's or one link's access to a presentation, using the permissionId from list_presentation_permissions."
+    },
+    {
+      "name": "google_slides_untrash_presentation",
+      "group": "Drive",
+      "access": "write",
+      "curated": false,
+      "summary": "Restore a trashed presentation to where it was."
+    },
+    {
+      "name": "google_slides_update_presentation_permission",
+      "group": "Drive",
+      "access": "write",
+      "curated": false,
+      "summary": "Change an existing share's role, e.g. demote an editor to a viewer with body { role: 'reader' }."
+    },
+    {
+      "name": "google_slides_delete_table_column",
+      "group": "Tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a column from a table."
+    },
+    {
+      "name": "google_slides_delete_table_row",
+      "group": "Tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a row from a table."
+    },
+    {
+      "name": "google_slides_format_table_borders",
+      "group": "Tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the properties of the table borders in a Table."
+    },
+    {
+      "name": "google_slides_format_table_cells",
+      "group": "Tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the properties of a TableCell."
+    },
+    {
+      "name": "google_slides_insert_table_columns",
+      "group": "Tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Inserts columns into a table."
+    },
+    {
+      "name": "google_slides_insert_table_rows",
+      "group": "Tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Inserts rows into a table."
+    },
+    {
+      "name": "google_slides_merge_table_cells",
+      "group": "Tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Merges cells in a Table."
+    },
+    {
+      "name": "google_slides_remove_bullets",
+      "group": "Text",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes bullets from paragraphs."
+    },
+    {
+      "name": "google_slides_set_table_column_width",
+      "group": "Tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the properties of a Table column."
+    },
+    {
+      "name": "google_slides_set_table_row_height",
+      "group": "Tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the properties of a Table row."
+    },
+    {
+      "name": "google_slides_unmerge_table_cells",
+      "group": "Tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Unmerges cells in a Table."
+    },
+    {
+      "name": "google_slides_create_slide",
+      "group": "Slides",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new slide."
+    },
+    {
+      "name": "google_slides_group_elements",
+      "group": "Elements",
+      "access": "write",
+      "curated": false,
+      "summary": "Groups objects, such as page elements."
+    },
+    {
+      "name": "google_slides_set_alt_text",
+      "group": "Elements",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the alt text title and/or description of a page element."
+    },
+    {
+      "name": "google_slides_set_z_order",
+      "group": "Elements",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the Z-order of page elements."
+    },
+    {
+      "name": "google_slides_ungroup_elements",
+      "group": "Elements",
+      "access": "write",
+      "curated": false,
+      "summary": "Ungroups objects, such as groups."
+    },
+    {
+      "name": "google_slides_update_slide_properties",
+      "group": "Slides",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the properties of a Slide Updates the properties of a Slide."
+    },
+    {
+      "name": "google_slides_delete_comment",
+      "group": "Comments",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a CommentThread."
+    },
+    {
+      "name": "google_slides_delete_comment_reply",
+      "group": "Comments",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a reply Post from a CommentThread."
+    },
+    {
+      "name": "google_slides_edit_comment",
+      "group": "Comments",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an existing post (head post or reply) of a CommentThread."
+    },
+    {
+      "name": "google_slides_get_presentation",
+      "group": "Presentations",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets the latest version of the specified presentation."
+    },
+    {
+      "name": "google_slides_create_line",
+      "group": "Lines",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a line."
+    },
+    {
+      "name": "google_slides_format_image",
+      "group": "Images",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the properties of an Image."
+    },
+    {
+      "name": "google_slides_format_line",
+      "group": "Lines",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the properties of a Line."
+    },
+    {
+      "name": "google_slides_refresh_sheets_chart",
+      "group": "Charts",
+      "access": "write",
+      "curated": false,
+      "summary": "Refreshes a Google Sheets chart."
+    },
+    {
+      "name": "google_slides_replace_shapes_with_sheets_chart",
+      "group": "Charts",
+      "access": "write",
+      "curated": false,
+      "summary": "Replaces all shapes matching some criteria with a Google Sheets chart."
+    },
+    {
+      "name": "google_slides_reroute_line",
+      "group": "Lines",
+      "access": "write",
+      "curated": false,
+      "summary": "Reroutes a line such that it's connected at the two closest connection sites on the connected page elements."
+    },
+    {
+      "name": "google_slides_update_line_category",
+      "group": "Lines",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the category of a line."
+    },
+    {
+      "name": "google_slides_get_slide",
+      "group": "Presentations pages",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets the latest version of the specified page in the presentation."
+    },
+    {
+      "name": "google_slides_insert_video",
+      "group": "Video",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a video."
+    },
+    {
+      "name": "google_slides_update_video_properties",
+      "group": "Video",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the properties of a Video."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Presentation created",
+      "description": "A new Google Slides deck shows up in the connected Google account."
+    },
+    {
+      "label": "Presentation edited",
+      "description": "Someone edits a deck, so its last-modified time moves forward."
+    },
+    {
+      "label": "Presentation removed",
+      "description": "A deck is trashed or otherwise stops showing up in the account."
+    },
+    {
+      "label": "Slide added",
+      "description": "A new slide appears in a deck you are watching."
+    },
+    {
+      "label": "Slide removed",
+      "description": "A slide is deleted from a deck you are watching."
+    },
+    {
+      "label": "Slides reordered",
+      "description": "The order of the slides in a deck you are watching changes."
+    },
+    {
+      "label": "Slide text changed",
+      "description": "The text on a slide in a deck you are watching changes."
+    },
+    {
+      "label": "Speaker notes changed",
+      "description": "A slide's speaker notes change in a deck you are watching."
+    },
+    {
+      "label": "Comment added",
+      "description": "Someone starts a new comment thread on a deck you are watching."
+    },
+    {
+      "label": "Comment replied to",
+      "description": "Someone replies in a comment thread on a deck you are watching."
+    },
+    {
+      "label": "Comment resolved or reopened",
+      "description": "A comment thread on a deck you are watching is resolved or reopened."
+    },
+    {
+      "label": "Sharing changed",
+      "description": "Someone gains or loses access to a deck, including link sharing."
+    }
+  ],
+  "fields": [
+    {
+      "label": "OAuth Client ID",
+      "required": true
+    },
+    {
+      "label": "OAuth Client Secret",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://developers.google.com/workspace/slides/api/guides/overview",
+  "prompts": [
+    {
+      "prompt": "Summarize the Q3 board deck and list the comments still open on it",
+      "tools": [
+        "list_presentations",
+        "export_presentation_text",
+        "list_comments"
+      ],
+      "answer": "The Q3 board deck has 18 slides. Revenue was $2.4M, up 11%, with churn steady at 2.1%. 4 comments are still open: two on the hiring plan, one on pricing and one on the roadmap."
+    },
+    {
+      "prompt": "Add three slides after slide 4 covering pricing, timeline and next steps",
+      "tools": [
+        "list_presentations",
+        "read_presentation",
+        "add_slide"
+      ],
+      "answer": "Done. Three new slides sit after slide 4: Pricing, Timeline and Next steps, each with a title and short starter bullets. The deck is now 21 slides."
+    },
+    {
+      "prompt": "Make an Acme proposal from our sales template and share it with sam@acme.com",
+      "tools": [
+        "create_from_template",
+        "share_presentation"
+      ],
+      "answer": "Done. The Acme proposal is created from your sales template and shared with sam@acme.com as an editor. It has 12 slides."
+    },
+    {
+      "prompt": "Put the revenue chart from the Finance spreadsheet on slide 6 and show me how it looks",
+      "tools": [
+        "list_sheet_charts",
+        "insert_sheets_chart",
+        "get_slide_thumbnail"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Google Slides?",
+      "a": "Yes. Awwtomation hosts a Google Slides MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Google Slides to Claude?",
+      "a": "Connect Google Slides in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Google Slides with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Google Slides. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Google Slides?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Which presentations can the agent reach?",
+      "a": "There is no deck to pick during setup. The connection reaches exactly the presentations the Google account you authorized with can open, so scope is decided by which account you use. To hand over less, authorize with an account that only has access to the decks you want an agent touching. Drive actions such as share, move and trash check the file first and refuse anything that is not a presentation, so a Docs or Sheets link is turned away."
+    },
+    {
+      "q": "Why does it need the Google Drive API as well as Slides?",
+      "a": "The Slides API only works on a deck whose id you already have, and it cannot list, search, copy, rename, share or trash one. Drive is what finds a deck by name with list_presentations, copies a template, files a new deck with move_presentation and shares it. Enable the Google Sheets API too if you want list_sheet_charts and insert_sheets_chart to place spreadsheet charts on slides; everything else works without it."
+    },
+    {
+      "q": "Can the AI fill in a template deck?",
+      "a": "Yes. create_from_template copies your template, which is never changed, then replaces every {{token}} with its text and every image token with a picture, in one call. fill_template does the same to a deck that already exists, and replace_all_text swaps a word or phrase across every slide. add_slide adds slides with their title and bullets already in place, up to 20 in one call."
+    }
+  ]
+}

@@ -1,0 +1,937 @@
+{
+  "slug": "brandwatch",
+  "name": "Brandwatch",
+  "logo": "/connections/brandwatch.svg",
+  "category": "analytics",
+  "categoryLabel": "Analytics & SEO",
+  "color": "#4b9dbe",
+  "seoTitle": "Brandwatch MCP Server: Connect to Claude & ChatGPT",
+  "description": "Brandwatch MCP server for Claude and ChatGPT. Mentions, sentiment, trends, topics, top sites and authors, saved queries, tags. Starts read-only. Free plan.",
+  "h1": "Brandwatch MCP server",
+  "tagline": "Mentions, sentiment, trends, topics, top sites and authors, saved queries, tags, categories, rules and alerts from Brandwatch Consumer Research.",
+  "heroSub": "Ask what people are saying about your brand this week, how sentiment moved and which sites and authors drive it. Your agent answers from your Brandwatch queries, and changes stay off until you turn them on.",
+  "answer": "Yes, Brandwatch works with MCP. Connect Brandwatch to Awwtomation with the API key or token Brandwatch issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 111 Brandwatch tools, read-only until you allow writes.",
+  "intro": [
+    "Every endpoint in Brandwatch's published Consumer Research, Data Upload and Analysis APIs, plus routes its own Python library uses, such as editing query groups and rules. Ready-made tools add finding a query by name, a one-call brand snapshot, share of voice and a bounded export.",
+    "Teams use it to answer questions about traffic and performance without switching tabs: the assistant reads Brandwatch, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "Set up a separate Brandwatch user with the Regular or Admin role, then enter its username and password in Awwtomation. Awwtomation swaps the password for an access token straight away and does not keep it. Then choose one project, or all of them. A token you already have can go under More options instead.",
+  "boundaryStep": "A connection starts read-only, which blocks changes to queries, tags, mentions and alerts. A connection held to one project refuses any other. The token lasts a year by default, so you connect again when it ends. Brandwatch's rate limit is shared across your whole company, so the agent is told how much is left on every answer.",
+  "stats": {
+    "tools": 111,
+    "read": 68,
+    "write": 43,
+    "groups": 16,
+    "triggers": 6
+  },
+  "groups": [
+    "Data",
+    "Lists",
+    "Queries",
+    "Data upload",
+    "Mentions",
+    "Reference",
+    "Rules",
+    "Tags",
+    "Categories",
+    "Custom alerts",
+    "Query groups",
+    "Signals"
+  ],
+  "tools": [
+    {
+      "name": "brandwatch_brand_snapshot",
+      "group": "Data",
+      "access": "read",
+      "curated": true,
+      "summary": "A one call summary of a saved query, by name or id, over days or dates: total mentions, sentiment split, daily trend, top topics, top sites and top authors."
+    },
+    {
+      "name": "brandwatch_count_mentions",
+      "group": "Data",
+      "access": "read",
+      "curated": true,
+      "summary": "How many mentions match a query and filters in a date range."
+    },
+    {
+      "name": "brandwatch_get_chart",
+      "group": "Data",
+      "access": "read",
+      "curated": true,
+      "summary": "Build any chart: an aggregate broken down by two dimensions, the same data as a Brandwatch dashboard."
+    },
+    {
+      "name": "brandwatch_get_multi_aggregate_chart",
+      "group": "Data",
+      "access": "read",
+      "curated": true,
+      "summary": "Several measures on the same breakdown in one call, up to 10, which saves requests over repeated brandwatch_get_chart calls."
+    },
+    {
+      "name": "brandwatch_get_top_authors",
+      "group": "Data",
+      "access": "read",
+      "curated": true,
+      "summary": "The authors behind most of a query's mentions, with volumes."
+    },
+    {
+      "name": "brandwatch_get_top_shared_urls",
+      "group": "Data",
+      "access": "read",
+      "curated": true,
+      "summary": "The links shared most inside a query's mentions, also called X Stories in Brandwatch."
+    },
+    {
+      "name": "brandwatch_get_top_sites",
+      "group": "Data",
+      "access": "read",
+      "curated": true,
+      "summary": "The sites most of a query's mentions come from, with volumes."
+    },
+    {
+      "name": "brandwatch_get_topics",
+      "group": "Data",
+      "access": "read",
+      "curated": true,
+      "summary": "What people are talking about: the words, phrases, hashtags, people and more in a query's mentions, like the Word Cloud in Brandwatch."
+    },
+    {
+      "name": "brandwatch_share_of_voice",
+      "group": "Data",
+      "access": "read",
+      "curated": true,
+      "summary": "Share of voice: each saved query's mentions and percent of the total, from queries by name or id, or a query group id."
+    },
+    {
+      "name": "brandwatch_create_validated_query",
+      "group": "Queries",
+      "access": "write",
+      "curated": true,
+      "summary": "Save a new keyword query, after checking its boolean search with Brandwatch first."
+    },
+    {
+      "name": "brandwatch_delete_query",
+      "group": "Queries",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete a saved query."
+    },
+    {
+      "name": "brandwatch_get_query",
+      "group": "Queries",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one query's full settings: boolean search, languages, content sources, start date, backfill progress (percentComplete) and whether it is sampled."
+    },
+    {
+      "name": "brandwatch_list_queries",
+      "group": "Queries",
+      "access": "read",
+      "curated": true,
+      "summary": "List a project's saved queries and channels: id, name, type (monitor, twitter, publicfacebook, instagram), languages, content sources."
+    },
+    {
+      "name": "brandwatch_replace_query",
+      "group": "Queries",
+      "access": "write",
+      "curated": true,
+      "summary": "Replace a query's settings, including its boolean search."
+    },
+    {
+      "name": "brandwatch_update_query",
+      "group": "Queries",
+      "access": "write",
+      "curated": true,
+      "summary": "Change part of a query: its name, display name, or move it from draft to active."
+    },
+    {
+      "name": "brandwatch_validate_query",
+      "group": "Queries",
+      "access": "read",
+      "curated": true,
+      "summary": "Check a boolean search before saving it."
+    },
+    {
+      "name": "brandwatch_create_tag",
+      "group": "Tags",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a tag, plain or one that applies itself through rules."
+    },
+    {
+      "name": "brandwatch_export_mentions",
+      "group": "Mentions",
+      "access": "read",
+      "curated": true,
+      "summary": "Collect up to 500 mentions of a saved query into one short table: id, date, url, title, short snippet, author, site, sentiment, reach."
+    },
+    {
+      "name": "brandwatch_get_mentions_full_text",
+      "group": "Mentions",
+      "access": "read",
+      "curated": true,
+      "summary": "Same as brandwatch_list_mentions but with each mention's full text where Brandwatch may share it."
+    },
+    {
+      "name": "brandwatch_get_metrics",
+      "group": "Reference",
+      "access": "read",
+      "curated": true,
+      "summary": "The accepted values for sentiment, account type, gender, subtype and content sources."
+    },
+    {
+      "name": "brandwatch_list_mentions",
+      "group": "Mentions",
+      "access": "read",
+      "curated": true,
+      "summary": "Read the mentions a query or query group found in a date range, with snippets, links, authors, sentiment and tags."
+    },
+    {
+      "name": "brandwatch_list_rules",
+      "group": "Rules",
+      "access": "read",
+      "curated": true,
+      "summary": "List a project's rules: what each one matches (filter), what it does (ruleAction), whether it is on, and which queries it covers."
+    },
+    {
+      "name": "brandwatch_list_tags",
+      "group": "Tags",
+      "access": "read",
+      "curated": true,
+      "summary": "List a project's tags with their ids, names and automatic rules."
+    },
+    {
+      "name": "brandwatch_search_locations",
+      "group": "Reference",
+      "access": "read",
+      "curated": true,
+      "summary": "Find location ids by the start of a name, for query, rule and mention filters."
+    },
+    {
+      "name": "brandwatch_search_mentions",
+      "group": "Mentions",
+      "access": "read",
+      "curated": true,
+      "summary": "Read mentions for a saved query by NAME or id, with flat filters: days or dates, text, sentiment, content source, language."
+    },
+    {
+      "name": "brandwatch_update_mentions",
+      "group": "Mentions",
+      "access": "write",
+      "curated": true,
+      "summary": "Change mentions in Brandwatch: sentiment, tags, categories, priority, status, assignment, checked, starred, location."
+    },
+    {
+      "name": "brandwatch_create_category",
+      "group": "Categories",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a category with at least one subcategory, plain or applying itself through rules."
+    },
+    {
+      "name": "brandwatch_create_custom_alert",
+      "group": "Custom alerts",
+      "access": "write",
+      "curated": true,
+      "summary": "Create an alert that emails people about a query, on a schedule or when volume jumps."
+    },
+    {
+      "name": "brandwatch_list_categories",
+      "group": "Categories",
+      "access": "read",
+      "curated": true,
+      "summary": "List a project's categories with their subcategories under children."
+    },
+    {
+      "name": "brandwatch_list_custom_alerts",
+      "group": "Custom alerts",
+      "access": "read",
+      "curated": true,
+      "summary": "List a project's custom alerts: name, queries, schedule, thresholds, recipients and when each runs next."
+    },
+    {
+      "name": "brandwatch_list_query_groups",
+      "group": "Query groups",
+      "access": "read",
+      "curated": true,
+      "summary": "List a project's query groups with the queries in each."
+    },
+    {
+      "name": "brandwatch_run_analysis",
+      "group": "Analysis",
+      "access": "write",
+      "curated": true,
+      "summary": "Ask the Analysis API about any keywords for one day, without saving a query, and wait up to about 40 seconds for the answer."
+    },
+    {
+      "name": "brandwatch_get_me",
+      "group": "Account",
+      "access": "read",
+      "curated": true,
+      "summary": "Who is connected: the user, their role and their Brandwatch client in one answer, with the client's query and mention limits."
+    },
+    {
+      "name": "brandwatch_get_project",
+      "group": "Projects",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one Brandwatch project with its queries and default language."
+    },
+    {
+      "name": "brandwatch_list_projects",
+      "group": "Projects",
+      "access": "read",
+      "curated": true,
+      "summary": "List the Brandwatch projects this connection can use: id, name, description, time zone, client."
+    },
+    {
+      "name": "brandwatch_list_workflow",
+      "group": "Workflow",
+      "access": "read",
+      "curated": true,
+      "summary": "List a project's workflow options: who mentions can be assigned to, and the priority, status and checked values."
+    },
+    {
+      "name": "brandwatch_compare_topics_by_gender",
+      "group": "Data",
+      "access": "read",
+      "curated": false,
+      "summary": "Compare a query's topics between genders: which topics lean to each."
+    },
+    {
+      "name": "brandwatch_get_demographics",
+      "group": "Data",
+      "access": "read",
+      "curated": false,
+      "summary": "The top demographic breakdown of a query's authors."
+    },
+    {
+      "name": "brandwatch_get_top_facebook_users",
+      "group": "Data",
+      "access": "read",
+      "curated": false,
+      "summary": "The Facebook users behind most of a channel's mentions."
+    },
+    {
+      "name": "brandwatch_get_top_shared_sites",
+      "group": "Data",
+      "access": "read",
+      "curated": false,
+      "summary": "The sites whose links are shared most inside a query's mentions."
+    },
+    {
+      "name": "brandwatch_get_top_x_authors",
+      "group": "Data",
+      "access": "read",
+      "curated": false,
+      "summary": "The X (Twitter) accounts behind most of a query's mentions, with volumes."
+    },
+    {
+      "name": "brandwatch_get_topics_classic",
+      "group": "Data",
+      "access": "read",
+      "curated": false,
+      "summary": "The older topics call, with burst scores and sentiment per topic."
+    },
+    {
+      "name": "brandwatch_get_volume_by_date_ranges",
+      "group": "Data",
+      "access": "read",
+      "curated": false,
+      "summary": "Daily volume for saved date ranges on a query, for comparing periods."
+    },
+    {
+      "name": "brandwatch_get_x_emoticons",
+      "group": "Data",
+      "access": "read",
+      "curated": false,
+      "summary": "The emoji and emoticons used most in a query's X (Twitter) mentions."
+    },
+    {
+      "name": "brandwatch_get_x_hashtags",
+      "group": "Data",
+      "access": "read",
+      "curated": false,
+      "summary": "The hashtags used most in a query's X (Twitter) mentions, with volumes."
+    },
+    {
+      "name": "brandwatch_get_x_mentioned_authors",
+      "group": "Data",
+      "access": "read",
+      "curated": false,
+      "summary": "The accounts named most in a query's X (Twitter) mentions."
+    },
+    {
+      "name": "brandwatch_list_facebook_comments",
+      "group": "Data",
+      "access": "read",
+      "curated": false,
+      "summary": "The comments in a Facebook channel's data."
+    },
+    {
+      "name": "brandwatch_list_facebook_posts",
+      "group": "Data",
+      "access": "read",
+      "curated": false,
+      "summary": "The posts in a Facebook channel's data, with their metadata."
+    },
+    {
+      "name": "brandwatch_list_x_posts",
+      "group": "Data",
+      "access": "read",
+      "curated": false,
+      "summary": "The X (Twitter) posts in a channel's data with their metadata."
+    },
+    {
+      "name": "brandwatch_create_author_list",
+      "group": "Lists",
+      "access": "write",
+      "curated": false,
+      "summary": "Save a list of authors."
+    },
+    {
+      "name": "brandwatch_create_location_list",
+      "group": "Lists",
+      "access": "write",
+      "curated": false,
+      "summary": "Save a list of locations."
+    },
+    {
+      "name": "brandwatch_create_site_list",
+      "group": "Lists",
+      "access": "write",
+      "curated": false,
+      "summary": "Save a list of sites."
+    },
+    {
+      "name": "brandwatch_delete_author_list",
+      "group": "Lists",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an author list."
+    },
+    {
+      "name": "brandwatch_delete_location_list",
+      "group": "Lists",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a location list."
+    },
+    {
+      "name": "brandwatch_delete_site_list",
+      "group": "Lists",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a site list."
+    },
+    {
+      "name": "brandwatch_get_author_list",
+      "group": "Lists",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one author list with its authors and sharing."
+    },
+    {
+      "name": "brandwatch_get_location_list",
+      "group": "Lists",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one location list with its places and sharing."
+    },
+    {
+      "name": "brandwatch_get_site_list",
+      "group": "Lists",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one site list with its domains and sharing."
+    },
+    {
+      "name": "brandwatch_list_author_lists",
+      "group": "Lists",
+      "access": "read",
+      "curated": false,
+      "summary": "List a project's author lists with the authors in each."
+    },
+    {
+      "name": "brandwatch_list_location_lists",
+      "group": "Lists",
+      "access": "read",
+      "curated": false,
+      "summary": "List a project's location lists with the places in each."
+    },
+    {
+      "name": "brandwatch_list_site_lists",
+      "group": "Lists",
+      "access": "read",
+      "curated": false,
+      "summary": "List a project's site lists with the domains in each."
+    },
+    {
+      "name": "brandwatch_update_author_list",
+      "group": "Lists",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace an author list."
+    },
+    {
+      "name": "brandwatch_update_location_list",
+      "group": "Lists",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace a location list."
+    },
+    {
+      "name": "brandwatch_update_site_list",
+      "group": "Lists",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace a site list."
+    },
+    {
+      "name": "brandwatch_create_query",
+      "group": "Queries",
+      "access": "write",
+      "curated": false,
+      "summary": "Save a new keyword query in a project."
+    },
+    {
+      "name": "brandwatch_get_query_date_range",
+      "group": "Queries",
+      "access": "read",
+      "curated": false,
+      "summary": "List the saved date ranges on a query, with the ids that brandwatch_get_volume_by_date_ranges takes."
+    },
+    {
+      "name": "brandwatch_list_queries_detailed",
+      "group": "Queries",
+      "access": "read",
+      "curated": false,
+      "summary": "List a project's queries with their full settings, including the boolean search, start date, location and image filters."
+    },
+    {
+      "name": "brandwatch_validate_project_query",
+      "group": "Queries",
+      "access": "read",
+      "curated": false,
+      "summary": "Check a boolean search inside one project, needed when contentSources names a custom data source."
+    },
+    {
+      "name": "brandwatch_validate_rule_search",
+      "group": "Queries",
+      "access": "read",
+      "curated": false,
+      "summary": "Check the search text of a rule, tag or category before saving it."
+    },
+    {
+      "name": "brandwatch_create_custom_data_source",
+      "group": "Data upload",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a custom data source to upload your own documents into."
+    },
+    {
+      "name": "brandwatch_delete_custom_data_source",
+      "group": "Data upload",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a custom data source."
+    },
+    {
+      "name": "brandwatch_delete_documents",
+      "group": "Data upload",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete uploaded documents from a custom data source, a whole batch or up to 1000 by guid or url."
+    },
+    {
+      "name": "brandwatch_get_upload_usage",
+      "group": "Data upload",
+      "access": "read",
+      "curated": false,
+      "summary": "How many documents have been uploaded this month and the monthly limit."
+    },
+    {
+      "name": "brandwatch_list_custom_data_sources",
+      "group": "Data upload",
+      "access": "read",
+      "curated": false,
+      "summary": "List your custom data sources, the places your own documents such as tickets or surveys go."
+    },
+    {
+      "name": "brandwatch_update_custom_data_source",
+      "group": "Data upload",
+      "access": "write",
+      "curated": false,
+      "summary": "Set which projects can use a custom data source."
+    },
+    {
+      "name": "brandwatch_upload_documents",
+      "group": "Data upload",
+      "access": "write",
+      "curated": false,
+      "summary": "Upload your own documents, such as reviews or tickets, into a custom data source, up to 1000 a call."
+    },
+    {
+      "name": "brandwatch_backfill_rule",
+      "group": "Rules",
+      "access": "write",
+      "curated": false,
+      "summary": "Run a rule over mentions already collected."
+    },
+    {
+      "name": "brandwatch_backfill_tag",
+      "group": "Tags",
+      "access": "write",
+      "curated": false,
+      "summary": "Apply a tag's rules to mentions already collected, back to a date."
+    },
+    {
+      "name": "brandwatch_create_rule",
+      "group": "Rules",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a rule that acts on matching mentions from now on."
+    },
+    {
+      "name": "brandwatch_delete_rule",
+      "group": "Rules",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a rule so it stops acting on mentions."
+    },
+    {
+      "name": "brandwatch_delete_tag",
+      "group": "Tags",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a tag from the project."
+    },
+    {
+      "name": "brandwatch_find_mention",
+      "group": "Mentions",
+      "access": "read",
+      "curated": false,
+      "summary": "Find one mention in a query by its url or resourceId."
+    },
+    {
+      "name": "brandwatch_get_rule",
+      "group": "Rules",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one rule with its filter and action."
+    },
+    {
+      "name": "brandwatch_get_tag",
+      "group": "Tags",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one tag with its name and automatic rules."
+    },
+    {
+      "name": "brandwatch_list_exclusion_snippets",
+      "group": "Reference",
+      "access": "read",
+      "curated": false,
+      "summary": "Ready-made exclusions for job adverts, marketplace deals and the like."
+    },
+    {
+      "name": "brandwatch_list_filters",
+      "group": "Reference",
+      "access": "read",
+      "curated": false,
+      "summary": "The name of every filter that mentions and chart tools accept, beyond the common ones they show."
+    },
+    {
+      "name": "brandwatch_list_image_logos",
+      "group": "Reference",
+      "access": "read",
+      "curated": false,
+      "summary": "Logos Brandwatch can spot in images."
+    },
+    {
+      "name": "brandwatch_list_image_objects",
+      "group": "Reference",
+      "access": "read",
+      "curated": false,
+      "summary": "Objects and actions Brandwatch can spot in images."
+    },
+    {
+      "name": "brandwatch_update_rule",
+      "group": "Rules",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace a rule, or turn it on or off with enabled."
+    },
+    {
+      "name": "brandwatch_update_tag",
+      "group": "Tags",
+      "access": "write",
+      "curated": false,
+      "summary": "Rename a tag or replace its automatic rules."
+    },
+    {
+      "name": "brandwatch_backfill_category",
+      "group": "Categories",
+      "access": "write",
+      "curated": false,
+      "summary": "Apply a category's rules to mentions already collected, back to a date."
+    },
+    {
+      "name": "brandwatch_create_query_group",
+      "group": "Query groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Group saved queries so they can be read together."
+    },
+    {
+      "name": "brandwatch_create_signal_group",
+      "group": "Signals",
+      "access": "write",
+      "curated": false,
+      "summary": "Subscribe people to Signals on some queries."
+    },
+    {
+      "name": "brandwatch_delete_category",
+      "group": "Categories",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a category, its subcategories and their rules."
+    },
+    {
+      "name": "brandwatch_delete_custom_alert",
+      "group": "Custom alerts",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a custom alert."
+    },
+    {
+      "name": "brandwatch_delete_query_group",
+      "group": "Query groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a query group."
+    },
+    {
+      "name": "brandwatch_delete_signal_group",
+      "group": "Signals",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a Signals subscription."
+    },
+    {
+      "name": "brandwatch_get_custom_alert",
+      "group": "Custom alerts",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one custom alert with its schedule, thresholds, recipients and filter."
+    },
+    {
+      "name": "brandwatch_get_query_group",
+      "group": "Query groups",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one query group with its queries, sharing settings and users."
+    },
+    {
+      "name": "brandwatch_get_signal_group",
+      "group": "Signals",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one Signals subscription with its queries and subscribers."
+    },
+    {
+      "name": "brandwatch_list_signal_groups",
+      "group": "Signals",
+      "access": "read",
+      "curated": false,
+      "summary": "List a project's Signals subscriptions: which queries are watched for unusual changes and who is told."
+    },
+    {
+      "name": "brandwatch_update_category",
+      "group": "Categories",
+      "access": "write",
+      "curated": false,
+      "summary": "Rename a category or replace its subcategories."
+    },
+    {
+      "name": "brandwatch_update_custom_alert",
+      "group": "Custom alerts",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a custom alert, or pause it with enabled."
+    },
+    {
+      "name": "brandwatch_update_query_group",
+      "group": "Query groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace a query group's name and queries."
+    },
+    {
+      "name": "brandwatch_update_signal_group",
+      "group": "Signals",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace a Signals subscription."
+    },
+    {
+      "name": "brandwatch_create_analysis",
+      "group": "Analysis",
+      "access": "write",
+      "curated": false,
+      "summary": "Ask the Analysis API about any keywords over at most 24 hours, without saving a query."
+    },
+    {
+      "name": "brandwatch_get_analysis",
+      "group": "Analysis",
+      "access": "read",
+      "curated": false,
+      "summary": "Read an Analysis API result."
+    },
+    {
+      "name": "brandwatch_get_analysis_usage",
+      "group": "Analysis",
+      "access": "read",
+      "curated": false,
+      "summary": "How much of the Analysis API allowance has been used, month by month."
+    },
+    {
+      "name": "brandwatch_get_current_client",
+      "group": "Account",
+      "access": "read",
+      "curated": false,
+      "summary": "The connected Brandwatch client, the organization that is billed: name, mention archive size, pricing model, query limits and the rate limit set for it."
+    },
+    {
+      "name": "brandwatch_get_current_user",
+      "group": "Account",
+      "access": "read",
+      "curated": false,
+      "summary": "The connected Brandwatch user's profile: username, names, role, API roles, client id and products."
+    },
+    {
+      "name": "brandwatch_list_projects_detailed",
+      "group": "Projects",
+      "access": "read",
+      "curated": false,
+      "summary": "List projects with more detail than brandwatch_list_projects: their queries and default language."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "New query",
+      "description": "A saved query or channel is added to the project."
+    },
+    {
+      "label": "New query group",
+      "description": "A query group is added to the project."
+    },
+    {
+      "label": "New tag",
+      "description": "A tag is added to the project."
+    },
+    {
+      "label": "New category",
+      "description": "A category is added to the project."
+    },
+    {
+      "label": "New rule",
+      "description": "A rule is added to the project."
+    },
+    {
+      "label": "New custom alert",
+      "description": "A custom alert is added to the project."
+    }
+  ],
+  "fields": [
+    {
+      "label": "Brandwatch username",
+      "required": false
+    },
+    {
+      "label": "Brandwatch password",
+      "required": false
+    },
+    {
+      "label": "Organization client ID",
+      "required": false
+    },
+    {
+      "label": "Access token",
+      "required": false
+    }
+  ],
+  "docsUrl": "https://developers.brandwatch.com/docs/authenticate",
+  "prompts": [
+    {
+      "prompt": "Give me a snapshot of our brand query for the last 7 days: volume, sentiment, trend, topics, top sites and authors",
+      "tools": [
+        "brand_snapshot"
+      ],
+      "answer": "Your brand query had 3,420 mentions in the last 7 days, up 12% on last week. Sentiment is 58% positive, 31% neutral and 11% negative. Top topics are pricing and support. Top sites are Reddit and X."
+    },
+    {
+      "prompt": "Show this week's negative mentions of our brand from news sites, with links",
+      "tools": [
+        "search_mentions"
+      ],
+      "answer": "I found 9 negative mentions from news sites this week. The biggest is a delivery delays piece on a regional news site with a reach of 180,000. Another covers a pricing change, and the links are below."
+    },
+    {
+      "prompt": "What is our share of voice against our two competitors this month?",
+      "tools": [
+        "share_of_voice"
+      ],
+      "answer": "This month you hold 38% share of voice with 4,120 mentions. Competitor A has 41% and Competitor B 21%. You gained 3 points on last month, mostly from social coverage of the product launch."
+    },
+    {
+      "prompt": "Which phrases are trending in our query, and how do people feel about them?",
+      "tools": [
+        "list_queries",
+        "get_topics"
+      ]
+    },
+    {
+      "prompt": "Check this boolean search, then save it as a new query in English",
+      "tools": [
+        "create_validated_query"
+      ]
+    },
+    {
+      "prompt": "Tag these mentions as complaints and mark them high priority",
+      "tools": [
+        "update_mentions"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Brandwatch?",
+      "a": "Yes. Awwtomation hosts a Brandwatch MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Brandwatch to Claude?",
+      "a": "Connect Brandwatch in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Brandwatch with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Brandwatch. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Brandwatch?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Does Awwtomation keep my Brandwatch password?",
+      "a": "No. It sends the username and password to Brandwatch once to get an access token, then stores only the token, encrypted. Brandwatch has no other way to issue a token, so use a separate user rather than your own login. If you already have a token, you can paste that instead."
+    },
+    {
+      "q": "Why do some X and LinkedIn mentions have no text?",
+      "a": "Brandwatch's licensing holds it back from the API. X posts come without text or author, LinkedIn without text, and online news as a short snippet. The link and metadata are still there, and counts and charts include them."
+    },
+    {
+      "q": "Can my agent use too much of Brandwatch's API?",
+      "a": "Brandwatch allows 30 calls in any 10 minutes by default for your whole company. Every answer tells the agent how many are left, each ready-made tool says what it costs and stops at a fixed number of calls, and your account manager can tell you about a higher limit."
+    }
+  ]
+}

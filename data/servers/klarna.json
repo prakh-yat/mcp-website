@@ -1,0 +1,646 @@
+{
+  "slug": "klarna",
+  "name": "Klarna",
+  "logo": "/connections/klarna.svg",
+  "category": "pay",
+  "categoryLabel": "Payments & finance",
+  "color": "#c2809c",
+  "seoTitle": "Klarna MCP Server: Connect Klarna to Claude & ChatGPT",
+  "description": "Hosted Klarna MCP server for Claude and ChatGPT. Order management, captures and refunds, payment links, saved customers, disputes and payouts. Free plan.",
+  "h1": "Klarna MCP server",
+  "tagline": "Order management, captures and refunds, payment links, saved customers, disputes and payouts, for the Klarna merchant account you connect.",
+  "heroSub": "Capture or refund an order, make a payment link, answer a dispute with evidence, and reconcile a payout against your bank, all by asking, on live or playground.",
+  "answer": "Yes, Klarna works with MCP. Connect Klarna to Awwtomation with the API key or token Klarna issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 72 Klarna tools, read-only until you allow writes.",
+  "intro": [
+    "Every Klarna merchant API a key can call is here: Order Management, Payments, Hosted Payment Page, Customer Token, Settlements, Merchant Card Service, in-store and Disputes. The everyday tools load by default and the rest are one search away. A few do a whole job at once, such as capturing what is left on an order after checking it first.",
+    "Teams use it to reconcile money in and money out without switching tabs: the assistant reads Klarna, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "In the Klarna Merchant Portal, open Settings, then Klarna API keys, and select Generate new Klarna API key. Klarna shows the key once, so download it. Open Klarna in Awwtomation, paste the key and connect. Awwtomation works out whether it is live or playground and which region it belongs to, so there is nothing else to fill in.",
+  "boundaryStep": "Captures, refunds, cancellations, customer token charges and dispute decisions take effect the moment the AI calls them, and on a live key they move real money, so ask it to confirm first. New connections start read-only until an owner or admin allows writes in Awwtomation, because a Klarna key has no read-only setting of its own. Amounts with decimals and card numbers are refused before anything is sent.",
+  "stats": {
+    "tools": 72,
+    "read": 30,
+    "write": 42,
+    "groups": 10,
+    "triggers": 4
+  },
+  "groups": [
+    "Orders",
+    "Disputes",
+    "Settlements",
+    "Disputes v3",
+    "Payments",
+    "Merchant card service",
+    "Hosted payment page",
+    "Customer tokens",
+    "In store",
+    "Account"
+  ],
+  "tools": [
+    {
+      "name": "klarna_add_capture_shipping_info",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Add tracking details (carrier, tracking number, return tracking) to a capture."
+    },
+    {
+      "name": "klarna_cancel_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Cancel an order so the customer owes nothing."
+    },
+    {
+      "name": "klarna_capture_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Capture part or all of an order: this moves real money, starts the customer's payment plan and tells Klarna the goods shipped."
+    },
+    {
+      "name": "klarna_capture_remaining_amount",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Capture everything still uncaptured on an order: this moves real money and starts the customer's payment plan."
+    },
+    {
+      "name": "klarna_extend_order_authorization_time",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Extend how long an order can still be captured, when its expires_at is close."
+    },
+    {
+      "name": "klarna_get_capture",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one capture on an order."
+    },
+    {
+      "name": "klarna_get_order",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one order: status, amounts, order lines, addresses, captures and refunds."
+    },
+    {
+      "name": "klarna_get_refund",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one refund on an order."
+    },
+    {
+      "name": "klarna_list_captures",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "List every capture on an order, with capture_id, amount, date and order lines."
+    },
+    {
+      "name": "klarna_order_overview",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "Everything about one order in one call: status, amounts, what can be captured, refunded or cancelled now, its captures and refunds, any disputes, and its settlement lines."
+    },
+    {
+      "name": "klarna_refund_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Refund part or all of a captured order: this returns real money to the customer and cannot be undone."
+    },
+    {
+      "name": "klarna_refund_remaining_amount",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Refund everything captured and not yet refunded on an order: this returns real money to the customer and cannot be undone."
+    },
+    {
+      "name": "klarna_release_remaining_authorization",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Give up the uncaptured rest of a partly captured order, so it can no longer be captured and the customer owes only what was captured."
+    },
+    {
+      "name": "klarna_update_order_amount",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Change a not yet fully captured order's total and order lines."
+    },
+    {
+      "name": "klarna_update_order_customer_details",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Change the billing or shipping address on an order."
+    },
+    {
+      "name": "klarna_update_order_merchant_references",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Set merchant_reference1 and merchant_reference2 on an order, your own order numbers that also appear in settlement reports."
+    },
+    {
+      "name": "klarna_accept_dispute_loss",
+      "group": "Disputes",
+      "access": "write",
+      "curated": true,
+      "summary": "Accept a dispute as lost: the disputed amount goes back to the customer and the dispute closes."
+    },
+    {
+      "name": "klarna_get_dispute",
+      "group": "Disputes",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one dispute with its reason, amounts, deadlines, customer and merchant evidence and attachments."
+    },
+    {
+      "name": "klarna_get_payout",
+      "group": "Settlements",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one payout by its payment_reference, the reference on your bank statement and in klarna_list_payouts."
+    },
+    {
+      "name": "klarna_get_payout_summary",
+      "group": "Settlements",
+      "access": "read",
+      "curated": true,
+      "summary": "Sum payouts per currency over a date range: sales, returns, fees, holds and amount paid."
+    },
+    {
+      "name": "klarna_get_payouts_transactions_report_csv",
+      "group": "Settlements",
+      "access": "read",
+      "curated": true,
+      "summary": "Get all payouts and transactions in a date range as CSV text."
+    },
+    {
+      "name": "klarna_list_disputes",
+      "group": "Disputes",
+      "access": "read",
+      "curated": true,
+      "summary": "List payment disputes with deadlines and state."
+    },
+    {
+      "name": "klarna_list_payout_transactions",
+      "group": "Settlements",
+      "access": "read",
+      "curated": true,
+      "summary": "List the sales, returns, fees and other lines in a payout or for one order."
+    },
+    {
+      "name": "klarna_list_payouts",
+      "group": "Settlements",
+      "access": "read",
+      "curated": true,
+      "summary": "List the payouts Klarna has paid to your bank, with totals per payout."
+    },
+    {
+      "name": "klarna_payout_overview",
+      "group": "Settlements",
+      "access": "read",
+      "curated": true,
+      "summary": "One payout with its transactions, totalled per transaction type, for reconciling a bank deposit."
+    },
+    {
+      "name": "klarna_respond_to_dispute",
+      "group": "Disputes",
+      "access": "write",
+      "curated": true,
+      "summary": "Answer a dispute's representment request with your evidence: uploaded attachments, additional_information, and optionally partner_proposed_refund_amount in minor units."
+    },
+    {
+      "name": "klarna_upload_dispute_attachment",
+      "group": "Disputes",
+      "access": "write",
+      "curated": true,
+      "summary": "Upload one evidence file for a dispute and get its id."
+    },
+    {
+      "name": "klarna_create_order_from_authorization",
+      "group": "Payments",
+      "access": "write",
+      "curated": true,
+      "summary": "Turn a customer's authorization into an order."
+    },
+    {
+      "name": "klarna_create_payment_link",
+      "group": "Payments",
+      "access": "write",
+      "curated": true,
+      "summary": "Make a Klarna payment link in one step: creates a payment session and a hosted payment page, and returns redirect_url for the customer, a QR code link, and both session ids."
+    },
+    {
+      "name": "klarna_create_payment_session",
+      "group": "Payments",
+      "access": "write",
+      "curated": true,
+      "summary": "Start a Klarna payment: returns session_id, client_token for Klarna's checkout widget, and the payment methods on offer."
+    },
+    {
+      "name": "klarna_get_payment_session",
+      "group": "Payments",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a payment session: status, expires_at, amounts, order lines, and authorization_token once the customer has authorized."
+    },
+    {
+      "name": "klarna_update_payment_session",
+      "group": "Payments",
+      "access": "write",
+      "curated": true,
+      "summary": "Change the amounts, order lines or customer on a payment session that has not been authorized yet."
+    },
+    {
+      "name": "klarna_disable_hosted_payment_page",
+      "group": "Hosted payment page",
+      "access": "write",
+      "curated": true,
+      "summary": "Turn a hosted payment page off so its link stops working."
+    },
+    {
+      "name": "klarna_get_hosted_payment_page",
+      "group": "Hosted payment page",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a hosted payment page's status (WAITING, BACK, IN_PROGRESS, MANUAL_ID_CHECK, COMPLETED, CANCELLED, FAILED, DISABLED, ERROR), and the authorization_token or order_id once paid."
+    },
+    {
+      "name": "klarna_create_order_with_customer_token",
+      "group": "Customer tokens",
+      "access": "write",
+      "curated": true,
+      "summary": "Charge a saved customer by creating an order on their token, with no customer present."
+    },
+    {
+      "name": "klarna_get_customer_token",
+      "group": "Customer tokens",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a customer token's status, payment method type and masked card or bank details."
+    },
+    {
+      "name": "klarna_update_customer_token_status",
+      "group": "Customer tokens",
+      "access": "write",
+      "curated": true,
+      "summary": "Cancel a customer token by setting status to CANCELLED, so it can no longer be charged."
+    },
+    {
+      "name": "klarna_account_overview",
+      "group": "Account",
+      "access": "read",
+      "curated": true,
+      "summary": "Start here: which Klarna system this connection is on (live or playground, region), the merchant id when known, the latest payouts and the disputes waiting on you."
+    },
+    {
+      "name": "klarna_acknowledge_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Acknowledge a Kustom checkout order so it stops being sent as new."
+    },
+    {
+      "name": "klarna_add_order_shipping_info",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Add tracking details to an order before it is captured."
+    },
+    {
+      "name": "klarna_extend_capture_due_date",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Give the customer more days to pay a capture."
+    },
+    {
+      "name": "klarna_list_due_date_extension_options",
+      "group": "Orders",
+      "access": "read",
+      "curated": false,
+      "summary": "List the extra days a capture's due date can be extended by, and what each costs."
+    },
+    {
+      "name": "klarna_resend_capture_customer_communication",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Send the customer their payment details for a capture again."
+    },
+    {
+      "name": "klarna_appeal_dispute",
+      "group": "Disputes",
+      "access": "write",
+      "curated": false,
+      "summary": "Appeal Klarna's preliminary decision on a dispute while it is in PRE_ARBITRATION."
+    },
+    {
+      "name": "klarna_download_dispute_attachment",
+      "group": "Disputes",
+      "access": "read",
+      "curated": false,
+      "summary": "Download a dispute's attachment."
+    },
+    {
+      "name": "klarna_enroll_merchant_in_disputes",
+      "group": "Disputes",
+      "access": "write",
+      "curated": false,
+      "summary": "Turn on the Disputes API for one merchant id."
+    },
+    {
+      "name": "klarna_enroll_partner_in_disputes",
+      "group": "Disputes",
+      "access": "write",
+      "curated": false,
+      "summary": "Turn on the Disputes API for all merchants under a partner account."
+    },
+    {
+      "name": "klarna_get_payout_report_pdf",
+      "group": "Settlements",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one payout's summary as a PDF."
+    },
+    {
+      "name": "klarna_get_payout_transactions_report_csv",
+      "group": "Settlements",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one payout with all its transactions as CSV text, for reconciliation."
+    },
+    {
+      "name": "klarna_get_payouts_summary_report_pdf",
+      "group": "Settlements",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a summary of all payouts in a date range as a PDF."
+    },
+    {
+      "name": "klarna_accept_dispute_loss_v3",
+      "group": "Disputes v3",
+      "access": "write",
+      "curated": false,
+      "summary": "Older Disputes API v3: accept a dispute as lost."
+    },
+    {
+      "name": "klarna_cancel_authorization",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel an authorization the customer gave, when no order will be made from it."
+    },
+    {
+      "name": "klarna_cancel_payment_session",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel a payment session that has not been completed, for example an in-store payment the customer gave up on."
+    },
+    {
+      "name": "klarna_create_customer_token_from_authorization",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Save a customer's authorization as a reusable customer token for subscriptions or later purchases."
+    },
+    {
+      "name": "klarna_download_dispute_attachment_v3",
+      "group": "Disputes v3",
+      "access": "read",
+      "curated": false,
+      "summary": "Older Disputes API v3: download a dispute's attachment."
+    },
+    {
+      "name": "klarna_enroll_merchant_in_disputes_v3",
+      "group": "Disputes v3",
+      "access": "write",
+      "curated": false,
+      "summary": "Older Disputes API v3: turn it on for one merchant id."
+    },
+    {
+      "name": "klarna_enroll_partner_in_disputes_v3",
+      "group": "Disputes v3",
+      "access": "write",
+      "curated": false,
+      "summary": "Older Disputes API v3: turn it on for a partner account."
+    },
+    {
+      "name": "klarna_get_dispute_v3",
+      "group": "Disputes v3",
+      "access": "read",
+      "curated": false,
+      "summary": "Older Disputes API v3: get one dispute."
+    },
+    {
+      "name": "klarna_list_disputes_v3",
+      "group": "Disputes v3",
+      "access": "read",
+      "curated": false,
+      "summary": "Older Disputes API v3: list disputes."
+    },
+    {
+      "name": "klarna_respond_to_dispute_v3",
+      "group": "Disputes v3",
+      "access": "write",
+      "curated": false,
+      "summary": "Older Disputes API v3: answer Klarna's evidence request."
+    },
+    {
+      "name": "klarna_upload_dispute_attachment_v3",
+      "group": "Disputes v3",
+      "access": "write",
+      "curated": false,
+      "summary": "Older Disputes API v3: upload one evidence file."
+    },
+    {
+      "name": "klarna_create_card_promise",
+      "group": "Merchant card service",
+      "access": "write",
+      "curated": false,
+      "summary": "Promise a virtual card for an order, for merchants settling Klarna orders with virtual cards."
+    },
+    {
+      "name": "klarna_create_card_settlement",
+      "group": "Merchant card service",
+      "access": "write",
+      "curated": false,
+      "summary": "Issue the funded virtual card for a completed order."
+    },
+    {
+      "name": "klarna_get_card_order_cancellation",
+      "group": "Merchant card service",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the status of a virtual card order's cancellation request."
+    },
+    {
+      "name": "klarna_get_card_promise",
+      "group": "Merchant card service",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a virtual card promise."
+    },
+    {
+      "name": "klarna_get_card_settlement",
+      "group": "Merchant card service",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a virtual card settlement."
+    },
+    {
+      "name": "klarna_get_card_settlement_by_order",
+      "group": "Merchant card service",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the virtual card settlement for an order."
+    },
+    {
+      "name": "klarna_request_card_order_cancellation",
+      "group": "Merchant card service",
+      "access": "write",
+      "curated": false,
+      "summary": "Ask for a virtual card order to be cancelled."
+    },
+    {
+      "name": "klarna_create_hosted_payment_page",
+      "group": "Hosted payment page",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Klarna-hosted payment page for an existing payment session, and get its redirect_url."
+    },
+    {
+      "name": "klarna_send_hosted_payment_page",
+      "group": "Hosted payment page",
+      "access": "write",
+      "curated": false,
+      "summary": "Send a hosted payment page's link to a customer by email or SMS."
+    },
+    {
+      "name": "klarna_get_in_store_distribution",
+      "group": "In store",
+      "access": "read",
+      "curated": false,
+      "summary": "Check an in-store payment's status (WAITING, DISTRIBUTED, ACCESSED, COMPLETED, CANCELED, FAILED), with its QR code and payment link, and order_id once paid."
+    },
+    {
+      "name": "klarna_retry_in_store_distribution",
+      "group": "In store",
+      "access": "write",
+      "curated": false,
+      "summary": "Send a failed in-store payment again, when klarna_get_in_store_distribution says FAILED with retryable true."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "New payout",
+      "description": "Klarna pays out to your bank account."
+    },
+    {
+      "label": "New dispute",
+      "description": "A customer opens a dispute on an order."
+    },
+    {
+      "label": "Dispute changed",
+      "description": "A dispute changes, for example when Klarna asks for evidence or makes a decision."
+    },
+    {
+      "label": "Dispute closed",
+      "description": "A dispute closes with an outcome."
+    }
+  ],
+  "fields": [
+    {
+      "label": "Klarna API key",
+      "required": true
+    },
+    {
+      "label": "Username (only for older credentials)",
+      "required": false
+    }
+  ],
+  "docsUrl": "https://docs.klarna.com/acquirer/klarna/get-started/integration-resilience/authentication/",
+  "prompts": [
+    {
+      "prompt": "What can still be captured or refunded on this order?",
+      "tools": [
+        "get_order",
+        "list_captures"
+      ],
+      "answer": "This order has 120 SEK still capturable and 380 SEK refundable. A 260 SEK capture is already done and recorded. Nothing else is pending."
+    },
+    {
+      "prompt": "Refund SEK 150 on this order and tell me what is left to refund",
+      "tools": [
+        "get_order",
+        "refund_order"
+      ],
+      "answer": "Done. Refunded SEK 150 on this order. SEK 230 is left to refund, from the SEK 380 captured, and the customer will see it within a few days."
+    },
+    {
+      "prompt": "Which disputes are waiting on me, and when are they due?",
+      "tools": [
+        "list_disputes",
+        "get_dispute"
+      ],
+      "answer": "2 disputes are waiting on you. The first is for a missing item, due on December 12, and the second is a wrong amount charge, due December 19."
+    },
+    {
+      "prompt": "Answer this dispute with the attached proof of delivery",
+      "tools": [
+        "get_dispute",
+        "upload_dispute_attachment",
+        "respond_to_dispute"
+      ]
+    },
+    {
+      "prompt": "Break down last month's payouts and list the fees on the biggest one",
+      "tools": [
+        "get_payout_summary",
+        "list_payouts",
+        "list_payout_transactions"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Klarna?",
+      "a": "Yes. Awwtomation hosts a Klarna MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Klarna to Claude?",
+      "a": "Connect Klarna in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Klarna with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Klarna. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Klarna?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Do I need a developer app?",
+      "a": "No. A merchant admin generates an API key under Settings, Klarna API keys in the Merchant Portal, and pastes it into Awwtomation. If you have an older username and password from Klarna, they work too: put the username under More options."
+    },
+    {
+      "q": "Do I need a Klarna merchant account?",
+      "a": "Yes. Klarna reviews a business before opening a live merchant account, and the keys come from that account's Merchant Portal. To try things first, make a test account at portal.playground.klarna.com and use its key."
+    },
+    {
+      "q": "Is this live or a test?",
+      "a": "The key decides. One starting klarna_live_ works on real orders, and one starting klarna_test_ works on Klarna's playground, with no real money. Awwtomation also finds the region, Europe, North America or Oceania, and the AI can read all of this from the connection profile."
+    }
+  ]
+}

@@ -1,0 +1,2497 @@
+{
+  "slug": "gusto",
+  "name": "Gusto",
+  "logo": "/connections/gusto.svg",
+  "category": "pay",
+  "categoryLabel": "Payments & finance",
+  "color": "#f45d48",
+  "seoTitle": "Gusto MCP Server: Connect Gusto to Claude & ChatGPT",
+  "description": "Gusto MCP server for Claude and ChatGPT. Look up people and pay, review payrolls and their totals, put hours and bonuses on the next payroll. Free plan.",
+  "h1": "Gusto MCP server",
+  "tagline": "Look up people and pay, review payrolls and their totals, put hours and bonuses on the next payroll, and check time off, contractors and benefits.",
+  "heroSub": "Ask when the next payroll is due, add this week's hours and a bonus to it, see what payroll cost last quarter, and check who works in which department, all from your AI client, with Social Security and bank numbers masked.",
+  "answer": "Yes, Gusto works with MCP. Connect Gusto to Awwtomation with a browser sign-in (OAuth), then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 333 Gusto tools, read-only until you allow writes.",
+  "intro": [
+    "Every operation in Gusto's API reference, from employees, jobs and pay to payrolls, contractors, benefits, time off, time sheets and reports, plus the tools on Gusto's own MCP server and the changes Awwtomation can watch.",
+    "Teams use it to reconcile money in and money out without switching tabs: the assistant reads Gusto, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "Click Sign in with Gusto, sign in as a primary or full-access admin and pick the company on Gusto's page. If Awwtomation's form asks for a Client ID and Secret instead, create an application at dev.gusto.com with Awwtomation's redirect URL and enter its details, typing demo under Environment for a new app.",
+  "boundaryStep": "Updating a person, a pay rate or a payroll happens the moment the AI calls it. Putting hours on a payroll does not run it. Running payroll moves real money, so have the AI confirm the amount and date with you first. Connections start read-only.",
+  "stats": {
+    "tools": 333,
+    "read": 167,
+    "write": 166,
+    "groups": 41,
+    "triggers": 8
+  },
+  "groups": [
+    "Payrolls",
+    "Companies",
+    "Employees",
+    "Contractors",
+    "Company benefits",
+    "Employee benefits",
+    "Employee addresses",
+    "Employee employments",
+    "Jobs and compensations",
+    "Time off requests",
+    "Contractor payments",
+    "External payrolls"
+  ],
+  "tools": [
+    {
+      "name": "gusto_get_payroll",
+      "group": "Payrolls",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a single payroll."
+    },
+    {
+      "name": "gusto_get_upcoming_payroll",
+      "group": "Payrolls",
+      "access": "read",
+      "curated": true,
+      "summary": "The next payroll to be run: its uuid, check date, pay period and the deadline to change it, plus the others coming up in the next 3 months."
+    },
+    {
+      "name": "gusto_list_pay_periods",
+      "group": "Payrolls",
+      "access": "read",
+      "curated": true,
+      "summary": "Get pay periods for a company."
+    },
+    {
+      "name": "gusto_list_payrolls",
+      "group": "Payrolls",
+      "access": "read",
+      "curated": true,
+      "summary": "Get all payrolls for a company."
+    },
+    {
+      "name": "gusto_payroll_summary",
+      "group": "Payrolls",
+      "access": "read",
+      "curated": true,
+      "summary": "Processed payrolls over a date range with totals added up: for each payroll its uuid, check date, pay period, gross pay, net pay and taxes, then the grand totals in US dollars."
+    },
+    {
+      "name": "gusto_prepare_payroll",
+      "group": "Payrolls",
+      "access": "write",
+      "curated": true,
+      "summary": "Prepare a payroll for update."
+    },
+    {
+      "name": "gusto_update_payroll",
+      "group": "Payrolls",
+      "access": "write",
+      "curated": true,
+      "summary": "Put hours, earnings, time off or a memo on an unprocessed payroll, the safe way: it prepares the payroll, checks every name and job against what Gusto offers that employee, adds the required version numbers, and sends only what you changed."
+    },
+    {
+      "name": "gusto_company_overview",
+      "group": "Companies",
+      "access": "read",
+      "curated": true,
+      "summary": "One call for the connected company: name, status, entity type, locations, pay schedules and departments."
+    },
+    {
+      "name": "gusto_get_company",
+      "group": "Companies",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a company."
+    },
+    {
+      "name": "gusto_list_company_custom_fields",
+      "group": "Companies",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the custom fields of a company."
+    },
+    {
+      "name": "gusto_employee_profile",
+      "group": "Employees",
+      "access": "read",
+      "curated": true,
+      "summary": "Everything about one employee in one call: details, jobs and pay, home and work addresses, benefits, garnishments and termination."
+    },
+    {
+      "name": "gusto_get_employee",
+      "group": "Employees",
+      "access": "read",
+      "curated": true,
+      "summary": "Get an employee."
+    },
+    {
+      "name": "gusto_list_employees",
+      "group": "Employees",
+      "access": "read",
+      "curated": true,
+      "summary": "Get employees of a company."
+    },
+    {
+      "name": "gusto_roster_summary",
+      "group": "Employees",
+      "access": "read",
+      "curated": true,
+      "summary": "Headcount and a compact staff list: counts by status, department and work location, and for each person their uuid, name, email, department and job title."
+    },
+    {
+      "name": "gusto_update_employee",
+      "group": "Employees",
+      "access": "write",
+      "curated": true,
+      "summary": "Update an employee."
+    },
+    {
+      "name": "gusto_get_contractor",
+      "group": "Contractors",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a contractor."
+    },
+    {
+      "name": "gusto_list_contractors",
+      "group": "Contractors",
+      "access": "read",
+      "curated": true,
+      "summary": "Get contractors of a company."
+    },
+    {
+      "name": "gusto_update_contractor",
+      "group": "Contractors",
+      "access": "write",
+      "curated": true,
+      "summary": "Update a contractor."
+    },
+    {
+      "name": "gusto_list_employee_benefits",
+      "group": "Employee benefits",
+      "access": "read",
+      "curated": true,
+      "summary": "Get all benefits for an employee."
+    },
+    {
+      "name": "gusto_get_employee_employment_history",
+      "group": "Employee employments",
+      "access": "read",
+      "curated": true,
+      "summary": "Get employment history for an employee."
+    },
+    {
+      "name": "gusto_list_employee_home_addresses",
+      "group": "Employee addresses",
+      "access": "read",
+      "curated": true,
+      "summary": "Get an employee's home addresses."
+    },
+    {
+      "name": "gusto_list_employee_terminations",
+      "group": "Employee employments",
+      "access": "read",
+      "curated": true,
+      "summary": "Get terminations for an employee."
+    },
+    {
+      "name": "gusto_list_employee_work_addresses",
+      "group": "Employee addresses",
+      "access": "read",
+      "curated": true,
+      "summary": "Get an employee's work addresses."
+    },
+    {
+      "name": "gusto_list_job_compensations",
+      "group": "Jobs and compensations",
+      "access": "read",
+      "curated": true,
+      "summary": "Get compensations for a job."
+    },
+    {
+      "name": "gusto_list_time_off_requests",
+      "group": "Time off requests",
+      "access": "read",
+      "curated": true,
+      "summary": "Get time off requests for a company."
+    },
+    {
+      "name": "gusto_update_compensation",
+      "group": "Jobs and compensations",
+      "access": "write",
+      "curated": true,
+      "summary": "Update a compensation."
+    },
+    {
+      "name": "gusto_create_time_sheet",
+      "group": "Time tracking",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a time sheet."
+    },
+    {
+      "name": "gusto_list_contractor_payments",
+      "group": "Contractor payments",
+      "access": "read",
+      "curated": true,
+      "summary": "Get contractor payments for a company."
+    },
+    {
+      "name": "gusto_list_pay_schedules",
+      "group": "Pay schedules",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the pay schedules for a company."
+    },
+    {
+      "name": "gusto_list_time_off_policies",
+      "group": "Time off policies",
+      "access": "read",
+      "curated": true,
+      "summary": "Get all time off policies for a company."
+    },
+    {
+      "name": "gusto_list_time_sheets",
+      "group": "Time tracking",
+      "access": "read",
+      "curated": true,
+      "summary": "Get all time sheets for a company."
+    },
+    {
+      "name": "gusto_update_time_sheet",
+      "group": "Time tracking",
+      "access": "write",
+      "curated": true,
+      "summary": "Update a time sheet."
+    },
+    {
+      "name": "gusto_create_general_ledger_report",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Create a general ledger report."
+    },
+    {
+      "name": "gusto_get_department",
+      "group": "Departments",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a department."
+    },
+    {
+      "name": "gusto_get_report",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a report."
+    },
+    {
+      "name": "gusto_list_departments",
+      "group": "Departments",
+      "access": "read",
+      "curated": true,
+      "summary": "Get all departments of a company."
+    },
+    {
+      "name": "gusto_get_location",
+      "group": "Locations",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a location."
+    },
+    {
+      "name": "gusto_list_locations",
+      "group": "Locations",
+      "access": "read",
+      "curated": true,
+      "summary": "Get all company locations."
+    },
+    {
+      "name": "gusto_list_earning_types",
+      "group": "Earning types",
+      "access": "read",
+      "curated": true,
+      "summary": "Get all earning types for a company."
+    },
+    {
+      "name": "gusto_call_official_tool",
+      "group": "Everything else",
+      "access": "write",
+      "curated": true,
+      "summary": "Call a tool on Gusto's own MCP server, such as running a payroll (Sign in with Gusto connections)."
+    },
+    {
+      "name": "gusto_list_official_tools",
+      "group": "Everything else",
+      "access": "read",
+      "curated": true,
+      "summary": "List the tools on Gusto's own MCP server (Sign in with Gusto connections)."
+    },
+    {
+      "name": "gusto_calculate_payroll",
+      "group": "Payrolls",
+      "access": "write",
+      "curated": false,
+      "summary": "Calculate a payroll (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_calculate_payroll_gross_up",
+      "group": "Payrolls",
+      "access": "read",
+      "curated": false,
+      "summary": "Calculate gross up for a payroll (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_cancel_payroll",
+      "group": "Payrolls",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel a payroll (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_create_off_cycle_payroll",
+      "group": "Payrolls",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an off-cycle payroll (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_delete_payroll",
+      "group": "Payrolls",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a payroll (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_generate_printable_payroll_checks",
+      "group": "Payrolls",
+      "access": "write",
+      "curated": false,
+      "summary": "Generate printable payroll checks (pdf) (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_get_employee_pay_stub_pdf",
+      "group": "Payrolls",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an employee pay stub (pdf) (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_get_payroll_partner_disbursements",
+      "group": "Payrolls",
+      "access": "read",
+      "curated": false,
+      "summary": "Get partner disbursements for a payroll (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_get_payroll_receipt",
+      "group": "Payrolls",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a single payroll receipt (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_list_employee_pay_stubs",
+      "group": "Payrolls",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an employee's pay stubs (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_list_payroll_blockers",
+      "group": "Payrolls",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all payroll blockers for a company (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_list_payroll_reversals",
+      "group": "Payrolls",
+      "access": "read",
+      "curated": false,
+      "summary": "Get approved payroll reversals (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_skip_payroll",
+      "group": "Payrolls",
+      "access": "write",
+      "curated": false,
+      "summary": "Skip a payroll (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_submit_payroll",
+      "group": "Payrolls",
+      "access": "write",
+      "curated": false,
+      "summary": "Submit payroll (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_update_payroll_by_id",
+      "group": "Payrolls",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a payroll by ID."
+    },
+    {
+      "name": "gusto_update_payroll_partner_disbursements",
+      "group": "Payrolls",
+      "access": "write",
+      "curated": false,
+      "summary": "Update partner disbursements for a payroll (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_accept_company_terms_of_service",
+      "group": "Companies",
+      "access": "write",
+      "curated": false,
+      "summary": "Accept terms of service for a specific user (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_check_user_terms_of_service",
+      "group": "Companies",
+      "access": "read",
+      "curated": false,
+      "summary": "Check terms of service status for a specific user (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_create_company_admin",
+      "group": "Companies",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an admin for the company (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_create_partner_managed_company",
+      "group": "Companies",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a partner managed company (Gusto Embedded apps only) (needs system access: your own Gusto app)."
+    },
+    {
+      "name": "gusto_disassociate_partner_managed_company",
+      "group": "Companies",
+      "access": "write",
+      "curated": false,
+      "summary": "Disassociate a partner managed company (Gusto Embedded apps only) (needs system access: your own Gusto app)."
+    },
+    {
+      "name": "gusto_finish_company_onboarding",
+      "group": "Companies",
+      "access": "write",
+      "curated": false,
+      "summary": "Finish company onboarding (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_get_company_migration_readiness",
+      "group": "Companies",
+      "access": "read",
+      "curated": false,
+      "summary": "Check company migration readiness (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_get_company_onboarding_status",
+      "group": "Companies",
+      "access": "read",
+      "curated": false,
+      "summary": "Get company onboarding status (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_get_company_terms_of_service",
+      "group": "Companies",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the terms of service status for a company (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_list_company_admins",
+      "group": "Companies",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all the admins at a company."
+    },
+    {
+      "name": "gusto_list_company_suspensions",
+      "group": "Companies",
+      "access": "read",
+      "curated": false,
+      "summary": "Get suspensions for this company (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_migrate_company_to_embedded",
+      "group": "Companies",
+      "access": "write",
+      "curated": false,
+      "summary": "Migrate company to embedded payroll (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_provision_company",
+      "group": "Companies",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a company (needs system access: your own Gusto app)."
+    },
+    {
+      "name": "gusto_suspend_company",
+      "group": "Companies",
+      "access": "write",
+      "curated": false,
+      "summary": "Suspend a company's account (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_update_company",
+      "group": "Companies",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a company."
+    },
+    {
+      "name": "gusto_create_employee",
+      "group": "Employees",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an employee."
+    },
+    {
+      "name": "gusto_create_historical_employee",
+      "group": "Employees",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a historical employee (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_delete_onboarding_employee",
+      "group": "Employees",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an onboarding employee."
+    },
+    {
+      "name": "gusto_get_employee_onboarding_status",
+      "group": "Employees",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the employee's onboarding status (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_list_employee_custom_fields",
+      "group": "Employees",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an employee's custom fields."
+    },
+    {
+      "name": "gusto_list_employee_payment_details",
+      "group": "Employees",
+      "access": "read",
+      "curated": false,
+      "summary": "Get employee payment details for a company (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_list_employee_time_off_activities",
+      "group": "Employees",
+      "access": "read",
+      "curated": false,
+      "summary": "Get employee time off activities."
+    },
+    {
+      "name": "gusto_update_employee_onboarding_documents_config",
+      "group": "Employees",
+      "access": "write",
+      "curated": false,
+      "summary": "Update employee onboarding documents config (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_update_employee_onboarding_status",
+      "group": "Employees",
+      "access": "write",
+      "curated": false,
+      "summary": "Update the employee's onboarding status (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_update_historical_employee",
+      "group": "Employees",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a historical employee (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_cancel_contractor_rehire",
+      "group": "Contractors",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel a pending contractor rehire (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_cancel_contractor_termination",
+      "group": "Contractors",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel a pending contractor termination (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_create_contractor",
+      "group": "Contractors",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a contractor."
+    },
+    {
+      "name": "gusto_delete_contractor",
+      "group": "Contractors",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a contractor (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_get_contractor_address",
+      "group": "Contractors",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a contractor address (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_get_contractor_onboarding_status",
+      "group": "Contractors",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the contractor's onboarding status (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_list_contractor_payment_details",
+      "group": "Contractors",
+      "access": "read",
+      "curated": false,
+      "summary": "List contractor payment details (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_schedule_contractor_rehire",
+      "group": "Contractors",
+      "access": "write",
+      "curated": false,
+      "summary": "Schedule a contractor rehire (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_schedule_contractor_termination",
+      "group": "Contractors",
+      "access": "write",
+      "curated": false,
+      "summary": "Schedule a contractor termination (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_update_contractor_address",
+      "group": "Contractors",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or update a contractor's address (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_update_contractor_onboarding_status",
+      "group": "Contractors",
+      "access": "write",
+      "curated": false,
+      "summary": "Change the contractor's onboarding status (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_bulk_update_employee_benefits",
+      "group": "Company benefits",
+      "access": "write",
+      "curated": false,
+      "summary": "Bulk update employee benefits for a company benefit."
+    },
+    {
+      "name": "gusto_create_company_benefit",
+      "group": "Company benefits",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a company benefit."
+    },
+    {
+      "name": "gusto_delete_company_benefit",
+      "group": "Company benefits",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a company benefit."
+    },
+    {
+      "name": "gusto_get_benefit_contribution_exclusions",
+      "group": "Company benefits",
+      "access": "read",
+      "curated": false,
+      "summary": "Get contribution exclusions for a company benefit."
+    },
+    {
+      "name": "gusto_get_benefit_requirements",
+      "group": "Company benefits",
+      "access": "read",
+      "curated": false,
+      "summary": "Get benefit fields requirements by benefit type."
+    },
+    {
+      "name": "gusto_get_company_benefit",
+      "group": "Company benefits",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a company benefit."
+    },
+    {
+      "name": "gusto_get_company_benefit_summary",
+      "group": "Company benefits",
+      "access": "read",
+      "curated": false,
+      "summary": "Get company benefit summary by company benefit id."
+    },
+    {
+      "name": "gusto_get_supported_benefit",
+      "group": "Company benefits",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a supported benefit."
+    },
+    {
+      "name": "gusto_list_company_benefits",
+      "group": "Company benefits",
+      "access": "read",
+      "curated": false,
+      "summary": "Get benefits for a company."
+    },
+    {
+      "name": "gusto_list_employee_benefits_for_company_benefit",
+      "group": "Company benefits",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all employee benefits for a company benefit."
+    },
+    {
+      "name": "gusto_list_supported_benefits",
+      "group": "Company benefits",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all supported benefits."
+    },
+    {
+      "name": "gusto_update_benefit_contribution_exclusions",
+      "group": "Company benefits",
+      "access": "write",
+      "curated": false,
+      "summary": "Update contribution exclusions for a company benefit."
+    },
+    {
+      "name": "gusto_update_company_benefit",
+      "group": "Company benefits",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a company benefit."
+    },
+    {
+      "name": "gusto_create_employee_benefit",
+      "group": "Employee benefits",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an employee benefit."
+    },
+    {
+      "name": "gusto_create_employee_ytd_benefit_amounts",
+      "group": "Employee benefits",
+      "access": "write",
+      "curated": false,
+      "summary": "Create year-to-date benefit amounts from a different company."
+    },
+    {
+      "name": "gusto_create_section603_high_earner_status",
+      "group": "Employee benefits",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Section 603 high earner status."
+    },
+    {
+      "name": "gusto_delete_employee_benefit",
+      "group": "Employee benefits",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an employee benefit."
+    },
+    {
+      "name": "gusto_get_employee_benefit",
+      "group": "Employee benefits",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an employee benefit."
+    },
+    {
+      "name": "gusto_get_employee_ytd_benefit_amounts",
+      "group": "Employee benefits",
+      "access": "read",
+      "curated": false,
+      "summary": "Get year-to-date benefit amounts from a different company."
+    },
+    {
+      "name": "gusto_get_section603_high_earner_status",
+      "group": "Employee benefits",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a Section 603 high earner status for a specific year."
+    },
+    {
+      "name": "gusto_list_section603_high_earner_statuses",
+      "group": "Employee benefits",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all Section 603 high earner statuses for an employee."
+    },
+    {
+      "name": "gusto_update_employee_benefit",
+      "group": "Employee benefits",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an employee benefit."
+    },
+    {
+      "name": "gusto_update_section603_high_earner_status",
+      "group": "Employee benefits",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a Section 603 high earner status."
+    },
+    {
+      "name": "gusto_approve_time_off_request",
+      "group": "Time off requests",
+      "access": "write",
+      "curated": false,
+      "summary": "Approve a time off request (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_create_approved_time_off_request",
+      "group": "Time off requests",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an admin-approved time off request (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_create_compensation",
+      "group": "Jobs and compensations",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a compensation."
+    },
+    {
+      "name": "gusto_create_employee_home_address",
+      "group": "Employee addresses",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an employee's home address."
+    },
+    {
+      "name": "gusto_create_employee_rehire",
+      "group": "Employee employments",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an employee rehire."
+    },
+    {
+      "name": "gusto_create_employee_termination",
+      "group": "Employee employments",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an employee termination."
+    },
+    {
+      "name": "gusto_create_employee_work_address",
+      "group": "Employee addresses",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an employee work address."
+    },
+    {
+      "name": "gusto_create_job",
+      "group": "Jobs and compensations",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a job (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_create_time_off_request",
+      "group": "Time off requests",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a time off request (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_decline_time_off_request",
+      "group": "Time off requests",
+      "access": "write",
+      "curated": false,
+      "summary": "Decline a time off request (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_delete_compensation",
+      "group": "Jobs and compensations",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a compensation."
+    },
+    {
+      "name": "gusto_delete_employee_rehire",
+      "group": "Employee employments",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an employee rehire."
+    },
+    {
+      "name": "gusto_delete_employee_termination",
+      "group": "Employee employments",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an employee termination."
+    },
+    {
+      "name": "gusto_delete_home_address",
+      "group": "Employee addresses",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an employee's home address."
+    },
+    {
+      "name": "gusto_delete_job",
+      "group": "Jobs and compensations",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an individual job (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_delete_time_off_request",
+      "group": "Time off requests",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a time off request (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_delete_work_address",
+      "group": "Employee addresses",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an employee's work address."
+    },
+    {
+      "name": "gusto_get_compensation",
+      "group": "Jobs and compensations",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a compensation."
+    },
+    {
+      "name": "gusto_get_employee_rehire",
+      "group": "Employee employments",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an employee rehire."
+    },
+    {
+      "name": "gusto_get_employee_termination",
+      "group": "Employee employments",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an employee termination."
+    },
+    {
+      "name": "gusto_get_home_address",
+      "group": "Employee addresses",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an employee's home address."
+    },
+    {
+      "name": "gusto_get_job",
+      "group": "Jobs and compensations",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a job (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_get_time_off_request",
+      "group": "Time off requests",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a time off request (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_get_work_address",
+      "group": "Employee addresses",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an employee work address."
+    },
+    {
+      "name": "gusto_list_employee_jobs",
+      "group": "Jobs and compensations",
+      "access": "read",
+      "curated": false,
+      "summary": "Get jobs for an employee (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_list_time_off_balances",
+      "group": "Time off requests",
+      "access": "read",
+      "curated": false,
+      "summary": "Get time off balances for a company (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_preview_time_off_request",
+      "group": "Time off requests",
+      "access": "read",
+      "curated": false,
+      "summary": "Preview a time off request (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_search_time_off_requests",
+      "group": "Time off requests",
+      "access": "read",
+      "curated": false,
+      "summary": "List time off requests for a company (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_update_employee_rehire",
+      "group": "Employee employments",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an employee rehire."
+    },
+    {
+      "name": "gusto_update_employee_termination",
+      "group": "Employee employments",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an employee termination."
+    },
+    {
+      "name": "gusto_update_home_address",
+      "group": "Employee addresses",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an employee's home address."
+    },
+    {
+      "name": "gusto_update_job",
+      "group": "Jobs and compensations",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a job (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_update_work_address",
+      "group": "Employee addresses",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an employee work address."
+    },
+    {
+      "name": "gusto_add_employees_to_time_off_policy",
+      "group": "Time off policies",
+      "access": "write",
+      "curated": false,
+      "summary": "Add employees to a time off policy."
+    },
+    {
+      "name": "gusto_assign_pay_schedules",
+      "group": "Pay schedules",
+      "access": "write",
+      "curated": false,
+      "summary": "Assign pay schedules for a company (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_calculate_accruing_time_off_hours",
+      "group": "Time off policies",
+      "access": "read",
+      "curated": false,
+      "summary": "Calculate accruing time off hours."
+    },
+    {
+      "name": "gusto_cancel_contractor_payment",
+      "group": "Contractor payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel a contractor payment (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_create_contractor_payment",
+      "group": "Contractor payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a contractor payment (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_create_external_payroll",
+      "group": "External payrolls",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an external payroll for a company (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_create_pay_schedule",
+      "group": "Pay schedules",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new pay schedule (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_create_payroll_sync",
+      "group": "Time tracking",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a payroll sync."
+    },
+    {
+      "name": "gusto_create_time_off_policy",
+      "group": "Time off policies",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a time off policy (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_create_time_sheets_batch",
+      "group": "Time tracking",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a batch of time sheets."
+    },
+    {
+      "name": "gusto_deactivate_time_off_policy",
+      "group": "Time off policies",
+      "access": "write",
+      "curated": false,
+      "summary": "Deactivate a time off policy (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_delete_external_payroll",
+      "group": "External payrolls",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an external payroll (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_delete_time_sheet",
+      "group": "Time tracking",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a time sheet."
+    },
+    {
+      "name": "gusto_finish_external_payroll_tax_liabilities",
+      "group": "External payrolls",
+      "access": "write",
+      "curated": false,
+      "summary": "Finalize tax liabilities options and convert into processed payrolls (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_fund_demo_contractor_payment",
+      "group": "Contractor payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Fund a contractor payment (demo environment only) (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_get_contractor_payment",
+      "group": "Contractor payments",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a single contractor payment."
+    },
+    {
+      "name": "gusto_get_contractor_payment_pdf",
+      "group": "Contractor payments",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a contractor payment PDF (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_get_contractor_payment_receipt",
+      "group": "Contractor payments",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a single contractor payment receipt (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_get_external_payroll",
+      "group": "External payrolls",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an external payroll (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_get_external_payroll_tax_liabilities",
+      "group": "External payrolls",
+      "access": "read",
+      "curated": false,
+      "summary": "Get tax liabilities (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_get_external_payroll_tax_suggestions",
+      "group": "External payrolls",
+      "access": "read",
+      "curated": false,
+      "summary": "Get tax suggestions for an external payroll (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_get_pay_schedule",
+      "group": "Pay schedules",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a pay schedule."
+    },
+    {
+      "name": "gusto_get_payroll_sync",
+      "group": "Time tracking",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a payroll sync."
+    },
+    {
+      "name": "gusto_get_time_off_policy",
+      "group": "Time off policies",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a time off policy."
+    },
+    {
+      "name": "gusto_get_time_sheet",
+      "group": "Time tracking",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a time sheet."
+    },
+    {
+      "name": "gusto_get_time_sheets_batch",
+      "group": "Time tracking",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a batch of time sheets."
+    },
+    {
+      "name": "gusto_list_external_payrolls",
+      "group": "External payrolls",
+      "access": "read",
+      "curated": false,
+      "summary": "Get external payrolls for a company (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_list_pay_schedule_assignments",
+      "group": "Pay schedules",
+      "access": "read",
+      "curated": false,
+      "summary": "Get pay schedule assignments for a company."
+    },
+    {
+      "name": "gusto_list_payments_for_contractor",
+      "group": "Contractor payments",
+      "access": "read",
+      "curated": false,
+      "summary": "Get contractor payments (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_list_termination_pay_periods",
+      "group": "Pay schedules",
+      "access": "read",
+      "curated": false,
+      "summary": "Get termination pay periods for a company."
+    },
+    {
+      "name": "gusto_preview_contractor_payment_debit_date",
+      "group": "Contractor payments",
+      "access": "read",
+      "curated": false,
+      "summary": "Preview contractor payment debit date (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_preview_pay_schedule_assignment",
+      "group": "Pay schedules",
+      "access": "read",
+      "curated": false,
+      "summary": "Preview pay schedule assignments for a company (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_preview_pay_schedule_dates",
+      "group": "Pay schedules",
+      "access": "read",
+      "curated": false,
+      "summary": "Preview pay schedule dates (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_remove_employees_from_time_off_policy",
+      "group": "Time off policies",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove employees from a time off policy (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_update_external_payroll",
+      "group": "External payrolls",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an external payroll (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_update_external_payroll_tax_liabilities",
+      "group": "External payrolls",
+      "access": "write",
+      "curated": false,
+      "summary": "Update tax liabilities (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_update_pay_schedule",
+      "group": "Pay schedules",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a pay schedule (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_update_time_off_balances",
+      "group": "Time off policies",
+      "access": "write",
+      "curated": false,
+      "summary": "Update employee time off balances (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_update_time_off_policy",
+      "group": "Time off policies",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a time off policy (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_cancel_contractor_payment_group",
+      "group": "Contractor payment groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel a contractor payment group (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_create_contractor_payment_group",
+      "group": "Contractor payment groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a contractor payment group (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_create_webhook_subscription",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a webhook subscription (needs system access: your own Gusto app)."
+    },
+    {
+      "name": "gusto_delete_webhook_subscription",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a webhook subscription (needs system access: your own Gusto app)."
+    },
+    {
+      "name": "gusto_fund_demo_contractor_payment_group",
+      "group": "Contractor payment groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Fund a contractor payment group (demo environment only) (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_get_contractor_group_partner_disbursements",
+      "group": "Contractor payment groups",
+      "access": "read",
+      "curated": false,
+      "summary": "Get partner disbursements for a contractor payment group (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_get_contractor_payment_group",
+      "group": "Contractor payment groups",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a contractor payment group (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_get_webhook_subscription",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a webhook subscription (needs system access: your own Gusto app)."
+    },
+    {
+      "name": "gusto_get_webhooks_health",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the webhooks health status (needs system access: your own Gusto app)."
+    },
+    {
+      "name": "gusto_list_contractor_payment_groups",
+      "group": "Contractor payment groups",
+      "access": "read",
+      "curated": false,
+      "summary": "Get contractor payment groups for a company (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_list_webhook_subscriptions",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "List webhook subscriptions (needs system access: your own Gusto app)."
+    },
+    {
+      "name": "gusto_preview_contractor_payment_group",
+      "group": "Contractor payment groups",
+      "access": "read",
+      "curated": false,
+      "summary": "Preview a contractor payment group (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_request_webhook_verification_token",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Request a verification token for a webhook subscription (needs system access: your own Gusto app)."
+    },
+    {
+      "name": "gusto_update_contractor_group_partner_disbursements",
+      "group": "Contractor payment groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Update partner disbursements for a contractor payment group (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_update_webhook_subscription",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a webhook subscription (needs system access: your own Gusto app)."
+    },
+    {
+      "name": "gusto_verify_webhook_subscription",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Verify a webhook subscription (needs system access: your own Gusto app)."
+    },
+    {
+      "name": "gusto_add_employees_to_holiday_pay_policy",
+      "group": "Holiday pay policies",
+      "access": "write",
+      "curated": false,
+      "summary": "Add employees to a company's holiday pay policy (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_add_people_to_department",
+      "group": "Departments",
+      "access": "write",
+      "curated": false,
+      "summary": "Add people to a department."
+    },
+    {
+      "name": "gusto_create_annual_fica_wage_report",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Create an employees annual FICA wage report (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_create_bulk_report_batch",
+      "group": "Reports",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a bulk report batch (Gusto Embedded apps only) (needs system access: your own Gusto app)."
+    },
+    {
+      "name": "gusto_create_custom_report",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Create a custom report (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_create_department",
+      "group": "Departments",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a department."
+    },
+    {
+      "name": "gusto_create_holiday_pay_policy",
+      "group": "Holiday pay policies",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a holiday pay policy for a company (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_create_i9_documents",
+      "group": "I 9 verification",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an employee's I-9 authorization verification documents (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_delete_department",
+      "group": "Departments",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a department."
+    },
+    {
+      "name": "gusto_delete_holiday_pay_policy",
+      "group": "Holiday pay policies",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a company's holiday pay policy (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_delete_i9_document",
+      "group": "I 9 verification",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an employee's I-9 verification document (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_employer_sign_i9",
+      "group": "I 9 verification",
+      "access": "write",
+      "curated": false,
+      "summary": "Employer sign an employee's Form I-9 (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_get_bulk_report_batch",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a bulk report batch (Gusto Embedded apps only) (needs system access: your own Gusto app)."
+    },
+    {
+      "name": "gusto_get_employee_i9_authorization",
+      "group": "I 9 verification",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an employee's I-9 authorization (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_get_holiday_pay_policy",
+      "group": "Holiday pay policies",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a company's holiday pay policy (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_get_i9_document_options",
+      "group": "I 9 verification",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an employee's I-9 verification document options (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_get_report_template",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a report template (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_list_i9_documents",
+      "group": "I 9 verification",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an employee's I-9 verification documents (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_preview_paid_holidays",
+      "group": "Holiday pay policies",
+      "access": "read",
+      "curated": false,
+      "summary": "Preview a company's paid holidays (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_remove_employees_from_holiday_pay_policy",
+      "group": "Holiday pay policies",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove employees from a company's holiday pay policy (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_remove_people_from_department",
+      "group": "Departments",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove people from a department."
+    },
+    {
+      "name": "gusto_update_department",
+      "group": "Departments",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a department."
+    },
+    {
+      "name": "gusto_update_employee_i9_authorization",
+      "group": "I 9 verification",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or update an employee's I-9 authorization (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_update_holiday_pay_policy",
+      "group": "Holiday pay policies",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a company's holiday pay policy (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_cancel_contractor_portal_invitation",
+      "group": "Member portal invitations",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel a contractor member portal invitation (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_cancel_employee_portal_invitation",
+      "group": "Member portal invitations",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel an employee member portal invitation (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_create_contractor_portal_invitation",
+      "group": "Member portal invitations",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a contractor member portal invitation (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_create_employee_bank_account",
+      "group": "Employee payment method",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an employee bank account (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_create_employee_portal_invitation",
+      "group": "Member portal invitations",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an employee member portal invitation (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_delete_employee_bank_account",
+      "group": "Employee payment method",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an employee bank account (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_get_contractor_portal_invitation",
+      "group": "Member portal invitations",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a contractor member portal invitation (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_get_employee_payment_method",
+      "group": "Employee payment method",
+      "access": "read",
+      "curated": false,
+      "summary": "Get payment method for an employee (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_get_employee_portal_invitation",
+      "group": "Member portal invitations",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an employee member portal invitation (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_list_employee_bank_accounts",
+      "group": "Employee payment method",
+      "access": "read",
+      "curated": false,
+      "summary": "List employee bank accounts (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_update_employee_bank_account",
+      "group": "Employee payment method",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an employee bank account (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_update_employee_payment_method",
+      "group": "Employee payment method",
+      "access": "write",
+      "curated": false,
+      "summary": "Update payment method for an employee (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_accept_salary_estimate",
+      "group": "Salary estimates",
+      "access": "write",
+      "curated": false,
+      "summary": "Accept a salary estimate."
+    },
+    {
+      "name": "gusto_create_bank_account_from_plaid_token",
+      "group": "Bank accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a bank account from a plaid processor token (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_create_company_bank_account",
+      "group": "Bank accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a company bank account (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_create_garnishment",
+      "group": "Garnishments",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a garnishment."
+    },
+    {
+      "name": "gusto_create_location",
+      "group": "Locations",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a company location."
+    },
+    {
+      "name": "gusto_create_recurring_reimbursement",
+      "group": "Reimbursements",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a recurring reimbursement."
+    },
+    {
+      "name": "gusto_create_salary_estimate",
+      "group": "Salary estimates",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a salary estimate for an employee."
+    },
+    {
+      "name": "gusto_create_signatory",
+      "group": "Signatories",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a signatory (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_delete_company_bank_account",
+      "group": "Bank accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a company bank account (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_delete_recurring_reimbursement",
+      "group": "Reimbursements",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a recurring reimbursement."
+    },
+    {
+      "name": "gusto_delete_signatory",
+      "group": "Signatories",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a signatory (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_generate_demo_w2_form",
+      "group": "Employee forms",
+      "access": "write",
+      "curated": false,
+      "summary": "Generate a W2 form (demo environment only) (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_get_child_support_garnishment_data",
+      "group": "Garnishments",
+      "access": "read",
+      "curated": false,
+      "summary": "Get child support garnishment data."
+    },
+    {
+      "name": "gusto_get_employee_form",
+      "group": "Employee forms",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an employee form (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_get_employee_form_pdf",
+      "group": "Employee forms",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the employee form pdf (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_get_garnishment",
+      "group": "Garnishments",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a garnishment."
+    },
+    {
+      "name": "gusto_get_location_minimum_wages",
+      "group": "Locations",
+      "access": "read",
+      "curated": false,
+      "summary": "Get minimum wages for a location."
+    },
+    {
+      "name": "gusto_get_recurring_reimbursement",
+      "group": "Reimbursements",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a recurring reimbursement."
+    },
+    {
+      "name": "gusto_get_salary_estimate",
+      "group": "Salary estimates",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a salary estimate."
+    },
+    {
+      "name": "gusto_invite_signatory",
+      "group": "Signatories",
+      "access": "write",
+      "curated": false,
+      "summary": "Invite a signatory (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_list_company_bank_accounts",
+      "group": "Bank accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all company bank accounts (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_list_employee_forms",
+      "group": "Employee forms",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all employee forms (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_list_employee_garnishments",
+      "group": "Garnishments",
+      "access": "read",
+      "curated": false,
+      "summary": "Get garnishments for an employee."
+    },
+    {
+      "name": "gusto_list_recurring_reimbursements",
+      "group": "Reimbursements",
+      "access": "read",
+      "curated": false,
+      "summary": "Get recurring reimbursements for an employee."
+    },
+    {
+      "name": "gusto_list_signatories",
+      "group": "Signatories",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the signatories for a company (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_search_bls_occupations",
+      "group": "Salary estimates",
+      "access": "read",
+      "curated": false,
+      "summary": "Search for BLS occupations (needs system access: your own Gusto app)."
+    },
+    {
+      "name": "gusto_sign_employee_form",
+      "group": "Employee forms",
+      "access": "write",
+      "curated": false,
+      "summary": "Sign an employee form (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_update_garnishment",
+      "group": "Garnishments",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a garnishment."
+    },
+    {
+      "name": "gusto_update_location",
+      "group": "Locations",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a location."
+    },
+    {
+      "name": "gusto_update_recurring_reimbursement",
+      "group": "Reimbursements",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a recurring reimbursement."
+    },
+    {
+      "name": "gusto_update_salary_estimate",
+      "group": "Salary estimates",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a salary estimate."
+    },
+    {
+      "name": "gusto_update_signatory",
+      "group": "Signatories",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a signatory (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_verify_company_bank_account",
+      "group": "Bank accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Verify a company bank account (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_create_contractor_bank_account",
+      "group": "Contractor payment method",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a contractor bank account (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_create_earning_type",
+      "group": "Earning types",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a custom earning type."
+    },
+    {
+      "name": "gusto_deactivate_earning_type",
+      "group": "Earning types",
+      "access": "write",
+      "curated": false,
+      "summary": "Deactivate an earning type."
+    },
+    {
+      "name": "gusto_generate_demo_1099_form",
+      "group": "Contractor forms",
+      "access": "write",
+      "curated": false,
+      "summary": "Generate a 1099 form (demo environment only) (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_get_company_attachment",
+      "group": "Company attachment",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Company Attachment Details (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_get_company_attachment_download_url",
+      "group": "Company attachment",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a temporary url to download the Company Attachment file (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_get_company_form",
+      "group": "Company forms",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a company form (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_get_company_form_pdf",
+      "group": "Company forms",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a company form pdf (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_get_contractor_document",
+      "group": "Contractor documents",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a contractor document (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_get_contractor_document_pdf",
+      "group": "Contractor documents",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the contractor document pdf (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_get_contractor_form",
+      "group": "Contractor forms",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a contractor form (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_get_contractor_form_pdf",
+      "group": "Contractor forms",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the contractor form pdf (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_get_contractor_payment_method",
+      "group": "Contractor payment method",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a contractor's payment method (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_get_employee_federal_taxes",
+      "group": "Employee tax setup",
+      "access": "read",
+      "curated": false,
+      "summary": "Get federal taxes for an employee (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_get_employee_state_taxes",
+      "group": "Employee tax setup",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an employee's state taxes (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_list_company_attachments",
+      "group": "Company attachment",
+      "access": "read",
+      "curated": false,
+      "summary": "Get List of Company Attachments (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_list_company_forms",
+      "group": "Company forms",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all company forms (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_list_contractor_bank_accounts",
+      "group": "Contractor payment method",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all contractor bank accounts (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_list_contractor_documents",
+      "group": "Contractor documents",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all contractor documents (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_list_contractor_forms",
+      "group": "Contractor forms",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all contractor forms (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_sign_company_form",
+      "group": "Company forms",
+      "access": "write",
+      "curated": false,
+      "summary": "Sign a company form (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_sign_contractor_document",
+      "group": "Contractor documents",
+      "access": "write",
+      "curated": false,
+      "summary": "Sign a contractor document (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_update_contractor_payment_method",
+      "group": "Contractor payment method",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a contractor's payment method (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_update_earning_type",
+      "group": "Earning types",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an earning type."
+    },
+    {
+      "name": "gusto_update_employee_federal_taxes",
+      "group": "Employee tax setup",
+      "access": "write",
+      "curated": false,
+      "summary": "Update federal taxes for an employee (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_update_employee_state_taxes",
+      "group": "Employee tax setup",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an employee's state taxes (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_upload_company_attachment",
+      "group": "Company attachment",
+      "access": "write",
+      "curated": false,
+      "summary": "Create Company Attachment and Upload File (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_get_state_tax_requirements",
+      "group": "Tax requirements",
+      "access": "read",
+      "curated": false,
+      "summary": "Get tax requirements for a state (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_get_wire_in_request",
+      "group": "Wire in requests",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a single Wire In Request (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_list_tax_requirements",
+      "group": "Tax requirements",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all tax requirements for a company (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_list_wire_in_requests",
+      "group": "Wire in requests",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all Wire In Requests for a company (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_submit_wire_in_request",
+      "group": "Wire in requests",
+      "access": "write",
+      "curated": false,
+      "summary": "Submit a wire in request (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_update_state_tax_requirements",
+      "group": "Tax requirements",
+      "access": "write",
+      "curated": false,
+      "summary": "Update tax requirements for a state (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_get_company_federal_tax_details",
+      "group": "Federal tax details",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a company's federal tax details (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_update_company_federal_tax_details",
+      "group": "Federal tax details",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a company's federal tax details (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_create_flow",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a flow (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_create_payroll_cancellation_batch",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a payroll cancellation batch (Gusto Embedded apps only) (needs system access: your own Gusto app)."
+    },
+    {
+      "name": "gusto_create_payroll_digest_batch",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a payroll digest batch (Gusto Embedded apps only) (needs system access: your own Gusto app)."
+    },
+    {
+      "name": "gusto_create_people_batch",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a people batch (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_disconnect_app_integration",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Disconnect an app integration (needs system access: your own Gusto app)."
+    },
+    {
+      "name": "gusto_get_company_industry",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a company industry selection (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_get_company_payment_configs",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a company's payment configs (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_get_generated_document",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a generated document (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_get_invoice_data",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve invoicing data for companies (Gusto Embedded apps only) (needs system access: your own Gusto app)."
+    },
+    {
+      "name": "gusto_get_notification",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a notification's details (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_get_payroll_cancellation_batch",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a payroll cancellation batch (Gusto Embedded apps only) (needs system access: your own Gusto app)."
+    },
+    {
+      "name": "gusto_get_payroll_digest_batch",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a payroll digest batch (Gusto Embedded apps only) (needs system access: your own Gusto app)."
+    },
+    {
+      "name": "gusto_get_people_batch",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a people batch (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_get_tax_payment",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a tax payment for a company (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_get_token_info",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Get info about the current access token."
+    },
+    {
+      "name": "gusto_list_ach_transactions",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all ACH transactions for a company (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_list_events",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all events (needs system access: your own Gusto app)."
+    },
+    {
+      "name": "gusto_list_information_requests",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all information requests for a company (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_list_notifications",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Get notifications for company."
+    },
+    {
+      "name": "gusto_list_recovery_cases",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all recovery cases for a company (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_list_reverse_wire_transactions",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all reverse wire transactions for a company (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_list_tax_payments",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all tax payments for a company (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_redebit_recovery_case",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Initiate a redebit for a recovery case (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_update_company_industry",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a company industry selection (Gusto Embedded apps only)."
+    },
+    {
+      "name": "gusto_update_company_payment_configs",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a company's payment configs (Gusto Embedded apps only)."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Employee added",
+      "description": "A new employee is added to your Gusto company."
+    },
+    {
+      "label": "Employee updated",
+      "description": "An employee's details, job or status change."
+    },
+    {
+      "label": "Contractor added",
+      "description": "A new contractor is added to your Gusto company."
+    },
+    {
+      "label": "Contractor updated",
+      "description": "A contractor's details or status change."
+    },
+    {
+      "label": "Payroll processed",
+      "description": "A payroll has been run and appears among your processed payrolls."
+    },
+    {
+      "label": "Time off requested",
+      "description": "Someone asks for time off."
+    },
+    {
+      "label": "Department added",
+      "description": "A new department is created."
+    },
+    {
+      "label": "Location added",
+      "description": "A new company location is added."
+    }
+  ],
+  "fields": [
+    {
+      "label": "Client ID",
+      "required": true
+    },
+    {
+      "label": "Secret",
+      "required": true
+    },
+    {
+      "label": "Environment",
+      "required": false
+    }
+  ],
+  "docsUrl": "https://docs.gusto.com/app-integrations/docs/oauth2",
+  "prompts": [
+    {
+      "prompt": "When is our next payroll due, and what is the deadline to change it?",
+      "tools": [
+        "get_upcoming_payroll"
+      ],
+      "answer": "Your next payroll is due Friday, December 12, and changes must be in by Wednesday at 4pm Pacific. It covers 14 employees with an estimated gross of $48,200."
+    },
+    {
+      "prompt": "Add 38 regular hours and a 200 dollar bonus for Ada on the next payroll",
+      "tools": [
+        "get_upcoming_payroll",
+        "employee_profile",
+        "update_payroll"
+      ],
+      "answer": "Done. Ada's next payroll now includes 38 regular hours and a 200 dollar bonus. Her gross for this run is estimated at $2,438, and nothing else on the payroll changed."
+    },
+    {
+      "prompt": "What did payroll cost us last quarter, gross and net, with employer taxes?",
+      "tools": [
+        "payroll_summary"
+      ],
+      "answer": "Last quarter payroll cost $141,600 gross and $108,300 net, plus $11,400 in employer taxes. Total employer cost was $153,000 across 14 employees and 3 runs a month."
+    },
+    {
+      "prompt": "How many people work here, split by department, and who is still onboarding?",
+      "tools": [
+        "roster_summary"
+      ]
+    },
+    {
+      "prompt": "Who has time off booked next week, and which hours were logged on time sheets this week?",
+      "tools": [
+        "list_time_off_requests",
+        "list_time_sheets"
+      ]
+    },
+    {
+      "prompt": "Show me everything on file for Grace: job, pay, addresses and benefits",
+      "tools": [
+        "employee_profile"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Gusto?",
+      "a": "Yes. Awwtomation hosts a Gusto MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Gusto to Claude?",
+      "a": "Connect Gusto in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Gusto with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Gusto. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Gusto?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What do I need to connect Gusto?",
+      "a": "A Gusto login with primary or full-access admin rights. You sign in on Gusto's own page and pick the company, so your password is never shared. If Awwtomation's form asks for a Client ID and Secret, it is waiting on Awwtomation's Gusto sign-in being switched on: you can use your own application from dev.gusto.com in the meantime, but a new one is a Demo app with test data only, and Gusto approves production apps for its software partners, not for a customer's own systems."
+    },
+    {
+      "q": "Can it connect several companies?",
+      "a": "One connection is one company, because each Gusto sign-in is tied to the single company you pick on Gusto's page. To work with another company, connect it in another Awwtomation workspace. A call naming a different company is refused."
+    },
+    {
+      "q": "Can the AI see Social Security numbers and bank details?",
+      "a": "They come back masked to the last four digits in every answer, along with EINs and I-9 document numbers, and this cannot be turned off. Pay rates, addresses and dates of birth are visible to the AI if Gusto gives them to the connection, so connect it only to AI clients you trust with payroll data."
+    }
+  ]
+}

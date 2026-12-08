@@ -1,0 +1,1927 @@
+{
+  "slug": "sanity",
+  "name": "Sanity",
+  "logo": "/connections/sanity.svg",
+  "category": "content",
+  "categoryLabel": "Content & AI media",
+  "color": "#7b34ce",
+  "seoTitle": "Sanity MCP Server: Connect Sanity to Claude & ChatGPT",
+  "description": "Hosted Sanity MCP server for Claude, ChatGPT and Cursor. Documents and GROQ queries, drafts and publishing, content releases, assets, datasets. Free plan.",
+  "h1": "Sanity MCP server",
+  "tagline": "Documents and GROQ queries, drafts and publishing, content releases, assets, datasets, webhooks, scheduling, comments and team access.",
+  "heroSub": "Read your content model, find documents with GROQ or plain filters, write changes as drafts the way Sanity Studio does, add images from a link, and publish now or as part of a release, in the project you connect.",
+  "answer": "Yes, Sanity works with MCP. Connect Sanity to Awwtomation with the API key or token Sanity issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 250 Sanity tools, read-only until you allow writes.",
+  "intro": [
+    "Sanity's whole HTTP API for your agent, pinned to the project you connect, with tools that write drafts instead of changing the live site, plus releases, assets, datasets and webhooks.",
+    "Teams use it to research, create and publish content without switching tabs: the assistant reads Sanity, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "In sanity.io/manage, open your project, go to Settings, then API, then Tokens, and click Add new token. Name it, pick a role (Editor for content, Developer on paid plans for datasets and webhooks), save it and copy the token, which Sanity shows once. Paste it into Awwtomation, then pick the project to connect and the Awwtomation workspace it goes into.",
+  "boundaryStep": "Everyday writing tools leave changes as drafts until you ask to publish. Publishing, deleting documents, changing datasets and creating webhooks happen the moment the AI calls them, with your token's Sanity role as the ceiling. Tick Sanity on the Awwtomation consent screen only for clients that should change content, and keep the rest read-only.",
+  "stats": {
+    "tools": 250,
+    "read": 119,
+    "write": 131,
+    "groups": 17,
+    "triggers": 8
+  },
+  "groups": [
+    "Applications",
+    "Access",
+    "Roles",
+    "Projects",
+    "Media library",
+    "Composites",
+    "Documents",
+    "Functions",
+    "Webhooks",
+    "Comments",
+    "AI",
+    "Scheduling"
+  ],
+  "tools": [
+    {
+      "name": "sanity_access_list_users",
+      "group": "Access",
+      "access": "read",
+      "curated": true,
+      "summary": "List all users of a resource and their assigned roles."
+    },
+    {
+      "name": "sanity_create_cors_origin",
+      "group": "Projects",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a CORS entry."
+    },
+    {
+      "name": "sanity_create_dataset",
+      "group": "Projects",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a dataset."
+    },
+    {
+      "name": "sanity_get_project",
+      "group": "Projects",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve a project."
+    },
+    {
+      "name": "sanity_list_cors_origins",
+      "group": "Projects",
+      "access": "read",
+      "curated": true,
+      "summary": "List all CORS entries."
+    },
+    {
+      "name": "sanity_list_datasets",
+      "group": "Projects",
+      "access": "read",
+      "curated": true,
+      "summary": "List all datasets available to the project."
+    },
+    {
+      "name": "sanity_list_my_project_permissions",
+      "group": "Projects",
+      "access": "read",
+      "curated": true,
+      "summary": "List your permissions for the project."
+    },
+    {
+      "name": "sanity_add_document_to_release",
+      "group": "Composites",
+      "access": "write",
+      "curated": true,
+      "summary": "Puts a document into a release as its own version; the draft and live site stay as they are until the release publishes."
+    },
+    {
+      "name": "sanity_attach_image_from_url",
+      "group": "Composites",
+      "access": "write",
+      "curated": true,
+      "summary": "Uploads an image from a public URL and sets it on a document's image field, as a draft change."
+    },
+    {
+      "name": "sanity_create_document",
+      "group": "Composites",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a new document as a draft, the way Sanity Studio does; nothing goes live unless publish is true."
+    },
+    {
+      "name": "sanity_create_release",
+      "group": "Composites",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a content release: a set of changes that goes live together."
+    },
+    {
+      "name": "sanity_delete_document",
+      "group": "Composites",
+      "access": "write",
+      "curated": true,
+      "summary": "Deletes a document and its draft, including from the live site."
+    },
+    {
+      "name": "sanity_discard_draft",
+      "group": "Composites",
+      "access": "write",
+      "curated": true,
+      "summary": "Throws away a document's unpublished draft; the published version stays as it is."
+    },
+    {
+      "name": "sanity_get_content_model",
+      "group": "Composites",
+      "access": "read",
+      "curated": true,
+      "summary": "Call this first."
+    },
+    {
+      "name": "sanity_list_documents",
+      "group": "Composites",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists documents of one type, newest change first, with no GROQ to write."
+    },
+    {
+      "name": "sanity_list_releases",
+      "group": "Composites",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists content releases, newest first, with state, title, type, intended publish time and how many documents each holds."
+    },
+    {
+      "name": "sanity_publish_documents",
+      "group": "Composites",
+      "access": "write",
+      "curated": true,
+      "summary": "Publishes drafts so they go live, in one all-or-nothing transaction."
+    },
+    {
+      "name": "sanity_publish_release",
+      "group": "Composites",
+      "access": "write",
+      "curated": true,
+      "summary": "Publishes everything in a release, now or at a set time."
+    },
+    {
+      "name": "sanity_read_document",
+      "group": "Composites",
+      "access": "read",
+      "curated": true,
+      "summary": "Reads one document's published and draft versions side by side, always the latest write."
+    },
+    {
+      "name": "sanity_unpublish_document",
+      "group": "Composites",
+      "access": "write",
+      "curated": true,
+      "summary": "Takes a document off the live site and keeps its content as a draft."
+    },
+    {
+      "name": "sanity_update_document",
+      "group": "Composites",
+      "access": "write",
+      "curated": true,
+      "summary": "Changes named fields and leaves the rest alone."
+    },
+    {
+      "name": "sanity_export_documents",
+      "group": "Documents",
+      "access": "read",
+      "curated": true,
+      "summary": "Export documents in a dataset."
+    },
+    {
+      "name": "sanity_get_document_revision",
+      "group": "Documents",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a document revision."
+    },
+    {
+      "name": "sanity_get_documents",
+      "group": "Documents",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one or more documents."
+    },
+    {
+      "name": "sanity_list_transactions",
+      "group": "Documents",
+      "access": "read",
+      "curated": true,
+      "summary": "Get all transactions."
+    },
+    {
+      "name": "sanity_listen_document_changes",
+      "group": "Documents",
+      "access": "read",
+      "curated": true,
+      "summary": "Stream document mutation events."
+    },
+    {
+      "name": "sanity_mutate_documents",
+      "group": "Documents",
+      "access": "write",
+      "curated": true,
+      "summary": "Mutate documents."
+    },
+    {
+      "name": "sanity_perform_actions",
+      "group": "Documents",
+      "access": "write",
+      "curated": true,
+      "summary": "Dispatch one or more actions."
+    },
+    {
+      "name": "sanity_query_documents",
+      "group": "Documents",
+      "access": "read",
+      "curated": true,
+      "summary": "Query using POST method."
+    },
+    {
+      "name": "sanity_query_documents_cdn",
+      "group": "Documents",
+      "access": "read",
+      "curated": true,
+      "summary": "Same as query_documents, answered from Sanity's API CDN: fast, and cached answers are not rate limited."
+    },
+    {
+      "name": "sanity_create_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a webhook."
+    },
+    {
+      "name": "sanity_delete_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete a webhook."
+    },
+    {
+      "name": "sanity_list_webhooks",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": true,
+      "summary": "List all webhooks."
+    },
+    {
+      "name": "sanity_update_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": true,
+      "summary": "Update a webhook."
+    },
+    {
+      "name": "sanity_create_comment",
+      "group": "Comments",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a comment."
+    },
+    {
+      "name": "sanity_query_comments",
+      "group": "Comments",
+      "access": "read",
+      "curated": true,
+      "summary": "Query comments with a request body."
+    },
+    {
+      "name": "sanity_agent_transform",
+      "group": "AI",
+      "access": "write",
+      "curated": true,
+      "summary": "Transform a document."
+    },
+    {
+      "name": "sanity_create_schedule",
+      "group": "Scheduling",
+      "access": "write",
+      "curated": true,
+      "summary": "Create schedule."
+    },
+    {
+      "name": "sanity_list_schedules",
+      "group": "Scheduling",
+      "access": "read",
+      "curated": true,
+      "summary": "List schedules."
+    },
+    {
+      "name": "sanity_copy_dataset",
+      "group": "Datasets",
+      "access": "write",
+      "curated": true,
+      "summary": "Copy."
+    },
+    {
+      "name": "sanity_upload_file_from_url",
+      "group": "Assets",
+      "access": "write",
+      "curated": true,
+      "summary": "Upload a file asset from a URL."
+    },
+    {
+      "name": "sanity_upload_image_from_url",
+      "group": "Assets",
+      "access": "write",
+      "curated": true,
+      "summary": "Upload an image asset from a URL."
+    },
+    {
+      "name": "sanity_get_job",
+      "group": "Jobs",
+      "access": "read",
+      "curated": true,
+      "summary": "Job status."
+    },
+    {
+      "name": "sanity_list_activity",
+      "group": "Activity",
+      "access": "read",
+      "curated": true,
+      "summary": "Get activity log events."
+    },
+    {
+      "name": "sanity_purge_query_cache",
+      "group": "CDN",
+      "access": "write",
+      "curated": true,
+      "summary": "Purge cached query responses for one dataset."
+    },
+    {
+      "name": "sanity_check_application_embeddable",
+      "group": "Applications",
+      "access": "read",
+      "curated": false,
+      "summary": "Check whether an application can be embedded."
+    },
+    {
+      "name": "sanity_check_studio_host_availability",
+      "group": "Applications",
+      "access": "read",
+      "curated": false,
+      "summary": "Get appHost availability."
+    },
+    {
+      "name": "sanity_create_application",
+      "group": "Applications",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an application."
+    },
+    {
+      "name": "sanity_create_project_user_application",
+      "group": "Applications",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an user application for a project."
+    },
+    {
+      "name": "sanity_create_user_application",
+      "group": "Applications",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an user application."
+    },
+    {
+      "name": "sanity_create_user_application_data",
+      "group": "Applications",
+      "access": "write",
+      "curated": false,
+      "summary": "Create user application data."
+    },
+    {
+      "name": "sanity_delete_all_project_user_applications",
+      "group": "Applications",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete all user applications."
+    },
+    {
+      "name": "sanity_delete_application",
+      "group": "Applications",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an application."
+    },
+    {
+      "name": "sanity_delete_installation_config",
+      "group": "Applications",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an installation configuration."
+    },
+    {
+      "name": "sanity_delete_project_user_application",
+      "group": "Applications",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an user application for a project."
+    },
+    {
+      "name": "sanity_delete_user_application",
+      "group": "Applications",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an user application."
+    },
+    {
+      "name": "sanity_delete_user_application_data",
+      "group": "Applications",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete user application data."
+    },
+    {
+      "name": "sanity_deploy_application",
+      "group": "Applications",
+      "access": "write",
+      "curated": false,
+      "summary": "Deploy an application."
+    },
+    {
+      "name": "sanity_deploy_installation_config",
+      "group": "Applications",
+      "access": "write",
+      "curated": false,
+      "summary": "Deploy installation configuration."
+    },
+    {
+      "name": "sanity_deploy_project_user_application",
+      "group": "Applications",
+      "access": "write",
+      "curated": false,
+      "summary": "Deploy an user application for a project."
+    },
+    {
+      "name": "sanity_deploy_user_application",
+      "group": "Applications",
+      "access": "write",
+      "curated": false,
+      "summary": "Deploy an user application."
+    },
+    {
+      "name": "sanity_get_application",
+      "group": "Applications",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an application by ID."
+    },
+    {
+      "name": "sanity_get_application_access",
+      "group": "Applications",
+      "access": "read",
+      "curated": false,
+      "summary": "Get resource access for an application."
+    },
+    {
+      "name": "sanity_get_application_interfaces",
+      "group": "Applications",
+      "access": "read",
+      "curated": false,
+      "summary": "Get interfaces by type for an application."
+    },
+    {
+      "name": "sanity_get_application_workspaces",
+      "group": "Applications",
+      "access": "read",
+      "curated": false,
+      "summary": "Get workspaces for an application."
+    },
+    {
+      "name": "sanity_get_installation",
+      "group": "Applications",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an installation by ID."
+    },
+    {
+      "name": "sanity_get_installation_access",
+      "group": "Applications",
+      "access": "read",
+      "curated": false,
+      "summary": "Get resource access for an installation."
+    },
+    {
+      "name": "sanity_get_installation_interfaces",
+      "group": "Applications",
+      "access": "read",
+      "curated": false,
+      "summary": "Get interfaces by type for an installation."
+    },
+    {
+      "name": "sanity_get_organization_application",
+      "group": "Applications",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an application in an organization by ID or slug."
+    },
+    {
+      "name": "sanity_get_project_user_application",
+      "group": "Applications",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an user application for a project."
+    },
+    {
+      "name": "sanity_get_studio_auto_update_version",
+      "group": "Applications",
+      "access": "read",
+      "curated": false,
+      "summary": "Get studio auto-updating version status."
+    },
+    {
+      "name": "sanity_get_user_application",
+      "group": "Applications",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an user application."
+    },
+    {
+      "name": "sanity_get_user_application_workspaces",
+      "group": "Applications",
+      "access": "read",
+      "curated": false,
+      "summary": "Get workspaces for an user application."
+    },
+    {
+      "name": "sanity_install_application",
+      "group": "Applications",
+      "access": "write",
+      "curated": false,
+      "summary": "Install a singleton application."
+    },
+    {
+      "name": "sanity_install_default_applications",
+      "group": "Applications",
+      "access": "write",
+      "curated": false,
+      "summary": "Install the default singletons for an organization."
+    },
+    {
+      "name": "sanity_list_application_deployments",
+      "group": "Applications",
+      "access": "read",
+      "curated": false,
+      "summary": "List deployments for an application."
+    },
+    {
+      "name": "sanity_list_applications",
+      "group": "Applications",
+      "access": "read",
+      "curated": false,
+      "summary": "List applications for an organization."
+    },
+    {
+      "name": "sanity_list_installation_catalog",
+      "group": "Applications",
+      "access": "read",
+      "curated": false,
+      "summary": "List the singleton catalog for an organization."
+    },
+    {
+      "name": "sanity_list_installation_configs",
+      "group": "Applications",
+      "access": "read",
+      "curated": false,
+      "summary": "List configs for an installation."
+    },
+    {
+      "name": "sanity_list_installations",
+      "group": "Applications",
+      "access": "read",
+      "curated": false,
+      "summary": "List installations for an organization."
+    },
+    {
+      "name": "sanity_list_project_user_application_deployments",
+      "group": "Applications",
+      "access": "read",
+      "curated": false,
+      "summary": "Get user application deployments for a project."
+    },
+    {
+      "name": "sanity_list_project_user_applications",
+      "group": "Applications",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all user applications for a project."
+    },
+    {
+      "name": "sanity_list_studio_workspaces",
+      "group": "Applications",
+      "access": "read",
+      "curated": false,
+      "summary": "Get workspaces for studio applications."
+    },
+    {
+      "name": "sanity_list_user_application_deployments",
+      "group": "Applications",
+      "access": "read",
+      "curated": false,
+      "summary": "Get user application deployments."
+    },
+    {
+      "name": "sanity_list_user_applications",
+      "group": "Applications",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all user applications."
+    },
+    {
+      "name": "sanity_reconcile_ai_applications",
+      "group": "Applications",
+      "access": "write",
+      "curated": false,
+      "summary": "Reconcile an organization's AI singletons with its AI features status."
+    },
+    {
+      "name": "sanity_register_project_user_application_config",
+      "group": "Applications",
+      "access": "write",
+      "curated": false,
+      "summary": "Register an user application config for a project."
+    },
+    {
+      "name": "sanity_register_user_application_config",
+      "group": "Applications",
+      "access": "write",
+      "curated": false,
+      "summary": "Register an user application config."
+    },
+    {
+      "name": "sanity_resolve_application_by_host",
+      "group": "Applications",
+      "access": "read",
+      "curated": false,
+      "summary": "Get application by host."
+    },
+    {
+      "name": "sanity_resolve_project_by_host",
+      "group": "Applications",
+      "access": "read",
+      "curated": false,
+      "summary": "Get project by application."
+    },
+    {
+      "name": "sanity_uninstall_application",
+      "group": "Applications",
+      "access": "write",
+      "curated": false,
+      "summary": "Uninstall a singleton application."
+    },
+    {
+      "name": "sanity_update_application",
+      "group": "Applications",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an application."
+    },
+    {
+      "name": "sanity_update_project_user_application",
+      "group": "Applications",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an user application for a project."
+    },
+    {
+      "name": "sanity_update_user_application",
+      "group": "Applications",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an user application."
+    },
+    {
+      "name": "sanity_access_accept_invite",
+      "group": "Access",
+      "access": "write",
+      "curated": false,
+      "summary": "Accept invite."
+    },
+    {
+      "name": "sanity_access_accept_request",
+      "group": "Access",
+      "access": "write",
+      "curated": false,
+      "summary": "Accept request."
+    },
+    {
+      "name": "sanity_access_add_user_role",
+      "group": "Access",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a role to an user."
+    },
+    {
+      "name": "sanity_access_apply_default_role",
+      "group": "Access",
+      "access": "write",
+      "curated": false,
+      "summary": "Apply organization default role to all users."
+    },
+    {
+      "name": "sanity_access_check_invite_eligibility",
+      "group": "Access",
+      "access": "read",
+      "curated": false,
+      "summary": "Check invite eligibility."
+    },
+    {
+      "name": "sanity_access_check_my_permissions",
+      "group": "Access",
+      "access": "read",
+      "curated": false,
+      "summary": "Check if current user has specified permissions."
+    },
+    {
+      "name": "sanity_access_create_invite",
+      "group": "Access",
+      "access": "write",
+      "curated": false,
+      "summary": "Create invite."
+    },
+    {
+      "name": "sanity_access_create_permission",
+      "group": "Access",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a permission."
+    },
+    {
+      "name": "sanity_access_create_request",
+      "group": "Access",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new Request."
+    },
+    {
+      "name": "sanity_access_create_role",
+      "group": "Access",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a role."
+    },
+    {
+      "name": "sanity_access_decline_request",
+      "group": "Access",
+      "access": "write",
+      "curated": false,
+      "summary": "Decline request."
+    },
+    {
+      "name": "sanity_access_delete_permission",
+      "group": "Access",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a permission."
+    },
+    {
+      "name": "sanity_access_delete_robot",
+      "group": "Access",
+      "access": "write",
+      "curated": false,
+      "summary": "Revoke robot token and delete robot."
+    },
+    {
+      "name": "sanity_access_delete_role",
+      "group": "Access",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a role."
+    },
+    {
+      "name": "sanity_access_get_invite",
+      "group": "Access",
+      "access": "read",
+      "curated": false,
+      "summary": "Get invite."
+    },
+    {
+      "name": "sanity_access_get_permission",
+      "group": "Access",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a permission."
+    },
+    {
+      "name": "sanity_access_get_request_state",
+      "group": "Access",
+      "access": "read",
+      "curated": false,
+      "summary": "Get access request state."
+    },
+    {
+      "name": "sanity_access_get_robot",
+      "group": "Access",
+      "access": "read",
+      "curated": false,
+      "summary": "Get robot metadata."
+    },
+    {
+      "name": "sanity_access_get_role",
+      "group": "Access",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a role."
+    },
+    {
+      "name": "sanity_access_get_user",
+      "group": "Access",
+      "access": "read",
+      "curated": false,
+      "summary": "Get user and roles."
+    },
+    {
+      "name": "sanity_access_leave_resource",
+      "group": "Access",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove own user from a resource."
+    },
+    {
+      "name": "sanity_access_list_invites",
+      "group": "Access",
+      "access": "read",
+      "curated": false,
+      "summary": "Get invites."
+    },
+    {
+      "name": "sanity_access_list_my_invites",
+      "group": "Access",
+      "access": "read",
+      "curated": false,
+      "summary": "Get current user's invites filtered by status/resource."
+    },
+    {
+      "name": "sanity_access_list_my_permissions",
+      "group": "Access",
+      "access": "read",
+      "curated": false,
+      "summary": "Get current user permissions."
+    },
+    {
+      "name": "sanity_access_list_my_requests",
+      "group": "Access",
+      "access": "read",
+      "curated": false,
+      "summary": "List all request for current user."
+    },
+    {
+      "name": "sanity_access_list_permissions",
+      "group": "Access",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Permissions."
+    },
+    {
+      "name": "sanity_access_list_requests",
+      "group": "Access",
+      "access": "read",
+      "curated": false,
+      "summary": "List all requests for given project/organization."
+    },
+    {
+      "name": "sanity_access_list_robots",
+      "group": "Access",
+      "access": "read",
+      "curated": false,
+      "summary": "Get robots with access to this resource."
+    },
+    {
+      "name": "sanity_access_list_roles",
+      "group": "Access",
+      "access": "read",
+      "curated": false,
+      "summary": "List roles assignable to an user on this resource."
+    },
+    {
+      "name": "sanity_access_remove_user",
+      "group": "Access",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove an user from a resource."
+    },
+    {
+      "name": "sanity_access_remove_user_role",
+      "group": "Access",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a role from an user in a resource."
+    },
+    {
+      "name": "sanity_access_replace_user_roles",
+      "group": "Access",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace the role set for an user."
+    },
+    {
+      "name": "sanity_access_revoke_invite",
+      "group": "Access",
+      "access": "write",
+      "curated": false,
+      "summary": "Revoke invite."
+    },
+    {
+      "name": "sanity_access_set_robot_expiry",
+      "group": "Access",
+      "access": "write",
+      "curated": false,
+      "summary": "Update robot token."
+    },
+    {
+      "name": "sanity_access_update_permission",
+      "group": "Access",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a permission."
+    },
+    {
+      "name": "sanity_access_update_role",
+      "group": "Access",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a role."
+    },
+    {
+      "name": "sanity_create_attribute_definition",
+      "group": "Access",
+      "access": "write",
+      "curated": false,
+      "summary": "Create Attribute Definition."
+    },
+    {
+      "name": "sanity_delete_attribute_definition",
+      "group": "Access",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete Attribute Definition."
+    },
+    {
+      "name": "sanity_delete_user_attributes",
+      "group": "Access",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete User Attributes."
+    },
+    {
+      "name": "sanity_get_my_attributes",
+      "group": "Access",
+      "access": "read",
+      "curated": false,
+      "summary": "Get My Attributes."
+    },
+    {
+      "name": "sanity_get_user_attributes",
+      "group": "Access",
+      "access": "read",
+      "curated": false,
+      "summary": "Get User Attributes."
+    },
+    {
+      "name": "sanity_list_attribute_definitions",
+      "group": "Access",
+      "access": "read",
+      "curated": false,
+      "summary": "List Attribute Definitions."
+    },
+    {
+      "name": "sanity_update_user_attributes",
+      "group": "Access",
+      "access": "write",
+      "curated": false,
+      "summary": "Update User Attributes."
+    },
+    {
+      "name": "sanity_add_organization_member_role",
+      "group": "Roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Give an organization member a role."
+    },
+    {
+      "name": "sanity_add_project_member_role",
+      "group": "Roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a role to an user."
+    },
+    {
+      "name": "sanity_create_organization_grant",
+      "group": "Roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an organization grant."
+    },
+    {
+      "name": "sanity_create_permission_resource",
+      "group": "Roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a permission resource."
+    },
+    {
+      "name": "sanity_create_project_grant",
+      "group": "Roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a grant."
+    },
+    {
+      "name": "sanity_create_project_role",
+      "group": "Roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a role."
+    },
+    {
+      "name": "sanity_delete_organization_grant",
+      "group": "Roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove an organization grant."
+    },
+    {
+      "name": "sanity_delete_permission_resource",
+      "group": "Roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a permission resource."
+    },
+    {
+      "name": "sanity_delete_project_grant",
+      "group": "Roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a grant."
+    },
+    {
+      "name": "sanity_delete_project_role",
+      "group": "Roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a role."
+    },
+    {
+      "name": "sanity_delete_project_role_mappings",
+      "group": "Roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete project role mappings."
+    },
+    {
+      "name": "sanity_get_dataset_acl",
+      "group": "Roles",
+      "access": "read",
+      "curated": false,
+      "summary": "Get dataset ACL."
+    },
+    {
+      "name": "sanity_get_dataset_grants",
+      "group": "Roles",
+      "access": "read",
+      "curated": false,
+      "summary": "Get dataset grants."
+    },
+    {
+      "name": "sanity_get_organization_member_roles",
+      "group": "Roles",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the roles of a single organization member."
+    },
+    {
+      "name": "sanity_get_permission_resource",
+      "group": "Roles",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a permission resource."
+    },
+    {
+      "name": "sanity_get_project_member_roles",
+      "group": "Roles",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an user's roles."
+    },
+    {
+      "name": "sanity_get_project_role",
+      "group": "Roles",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a role."
+    },
+    {
+      "name": "sanity_list_my_organization_grants",
+      "group": "Roles",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all grants for current user."
+    },
+    {
+      "name": "sanity_list_my_project_grants",
+      "group": "Roles",
+      "access": "read",
+      "curated": false,
+      "summary": "List grants for the current user."
+    },
+    {
+      "name": "sanity_list_organization_members",
+      "group": "Roles",
+      "access": "read",
+      "curated": false,
+      "summary": "List organization members."
+    },
+    {
+      "name": "sanity_list_permission_resource_schemas",
+      "group": "Roles",
+      "access": "read",
+      "curated": false,
+      "summary": "List permission resource schemas."
+    },
+    {
+      "name": "sanity_list_permission_resources",
+      "group": "Roles",
+      "access": "read",
+      "curated": false,
+      "summary": "List permission resources."
+    },
+    {
+      "name": "sanity_list_project_member_grants",
+      "group": "Roles",
+      "access": "read",
+      "curated": false,
+      "summary": "List grants for a project member."
+    },
+    {
+      "name": "sanity_list_project_members",
+      "group": "Roles",
+      "access": "read",
+      "curated": false,
+      "summary": "List users with roles."
+    },
+    {
+      "name": "sanity_list_project_roles",
+      "group": "Roles",
+      "access": "read",
+      "curated": false,
+      "summary": "List all roles."
+    },
+    {
+      "name": "sanity_remove_organization_member_role",
+      "group": "Roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a role from an organization member."
+    },
+    {
+      "name": "sanity_remove_project_member_role",
+      "group": "Roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a role from an user."
+    },
+    {
+      "name": "sanity_set_project_role_mappings",
+      "group": "Roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Create/update project role mappings."
+    },
+    {
+      "name": "sanity_update_permission_resource",
+      "group": "Roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a permission resource."
+    },
+    {
+      "name": "sanity_update_project_role",
+      "group": "Roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a role."
+    },
+    {
+      "name": "sanity_assign_dataset_tag",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Assign a tag to a dataset."
+    },
+    {
+      "name": "sanity_create_project",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a project."
+    },
+    {
+      "name": "sanity_create_project_tag",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new tag for the project."
+    },
+    {
+      "name": "sanity_delete_cors_origin",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a CORS entry."
+    },
+    {
+      "name": "sanity_delete_dataset",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a dataset."
+    },
+    {
+      "name": "sanity_delete_project",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a project."
+    },
+    {
+      "name": "sanity_delete_project_tag",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a tag by identifier."
+    },
+    {
+      "name": "sanity_delete_project_token",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a token for the project."
+    },
+    {
+      "name": "sanity_get_dataset_embeddings_settings",
+      "group": "Projects",
+      "access": "read",
+      "curated": false,
+      "summary": "Get embeddings index settings for a dataset."
+    },
+    {
+      "name": "sanity_get_project_tag",
+      "group": "Projects",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a tag."
+    },
+    {
+      "name": "sanity_get_project_user",
+      "group": "Projects",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve an user."
+    },
+    {
+      "name": "sanity_list_dataset_tags",
+      "group": "Projects",
+      "access": "read",
+      "curated": false,
+      "summary": "List tags for a dataset."
+    },
+    {
+      "name": "sanity_list_project_features",
+      "group": "Projects",
+      "access": "read",
+      "curated": false,
+      "summary": "List active features for the project."
+    },
+    {
+      "name": "sanity_list_project_tags",
+      "group": "Projects",
+      "access": "read",
+      "curated": false,
+      "summary": "List tags for the project."
+    },
+    {
+      "name": "sanity_list_project_tokens",
+      "group": "Projects",
+      "access": "read",
+      "curated": false,
+      "summary": "List tokens for the project."
+    },
+    {
+      "name": "sanity_list_projects",
+      "group": "Projects",
+      "access": "read",
+      "curated": false,
+      "summary": "List all projects."
+    },
+    {
+      "name": "sanity_remove_dataset_tag",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a tag from a dataset."
+    },
+    {
+      "name": "sanity_update_dataset",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a dataset."
+    },
+    {
+      "name": "sanity_update_dataset_embeddings_settings",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Update embeddings index settings for a dataset."
+    },
+    {
+      "name": "sanity_update_project",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a project."
+    },
+    {
+      "name": "sanity_update_project_tag",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a tag by identifier."
+    },
+    {
+      "name": "sanity_media_create_signing_key",
+      "group": "Media library",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new signing key."
+    },
+    {
+      "name": "sanity_media_delete_signing_key",
+      "group": "Media library",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a signing key."
+    },
+    {
+      "name": "sanity_media_delete_subtitle",
+      "group": "Media library",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a subtitle."
+    },
+    {
+      "name": "sanity_media_generate_subtitles",
+      "group": "Media library",
+      "access": "write",
+      "curated": false,
+      "summary": "Generate subtitles using AI."
+    },
+    {
+      "name": "sanity_media_get_signing_key",
+      "group": "Media library",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a specific signing key."
+    },
+    {
+      "name": "sanity_media_get_video_playback_info",
+      "group": "Media library",
+      "access": "read",
+      "curated": false,
+      "summary": "Get video playback information."
+    },
+    {
+      "name": "sanity_media_get_video_playback_url",
+      "group": "Media library",
+      "access": "read",
+      "curated": false,
+      "summary": "Redirect to video playback URL."
+    },
+    {
+      "name": "sanity_media_get_video_rendition_url",
+      "group": "Media library",
+      "access": "read",
+      "curated": false,
+      "summary": "Redirect to video rendition URL."
+    },
+    {
+      "name": "sanity_media_list_asset_references",
+      "group": "Media library",
+      "access": "read",
+      "curated": false,
+      "summary": "List references to an asset."
+    },
+    {
+      "name": "sanity_media_list_signing_keys",
+      "group": "Media library",
+      "access": "read",
+      "curated": false,
+      "summary": "List all signing keys."
+    },
+    {
+      "name": "sanity_media_mutate",
+      "group": "Media library",
+      "access": "write",
+      "curated": false,
+      "summary": "Mutate media in the Media Library."
+    },
+    {
+      "name": "sanity_media_query",
+      "group": "Media library",
+      "access": "read",
+      "curated": false,
+      "summary": "Query media in the Media Library with a request body."
+    },
+    {
+      "name": "sanity_media_query_get",
+      "group": "Media library",
+      "access": "read",
+      "curated": false,
+      "summary": "Query media in the Media Library."
+    },
+    {
+      "name": "sanity_media_search",
+      "group": "Media library",
+      "access": "read",
+      "curated": false,
+      "summary": "Search for assets and references."
+    },
+    {
+      "name": "sanity_media_upload",
+      "group": "Media library",
+      "access": "write",
+      "curated": false,
+      "summary": "Upload an asset to the media library."
+    },
+    {
+      "name": "sanity_media_upload_from_url",
+      "group": "Media library",
+      "access": "write",
+      "curated": false,
+      "summary": "Upload an asset to the media library from a URL."
+    },
+    {
+      "name": "sanity_media_upload_subtitles",
+      "group": "Media library",
+      "access": "write",
+      "curated": false,
+      "summary": "Upload a subtitle file."
+    },
+    {
+      "name": "sanity_list_document_transactions",
+      "group": "Documents",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the transactions for a list of documents."
+    },
+    {
+      "name": "sanity_listen_live_events",
+      "group": "Documents",
+      "access": "read",
+      "curated": false,
+      "summary": "Stream sync tag invalidation events."
+    },
+    {
+      "name": "sanity_query_documents_cdn_get",
+      "group": "Documents",
+      "access": "read",
+      "curated": false,
+      "summary": "Same as query_documents_get, answered from Sanity's API CDN."
+    },
+    {
+      "name": "sanity_query_documents_get",
+      "group": "Documents",
+      "access": "read",
+      "curated": false,
+      "summary": "Query using GET method."
+    },
+    {
+      "name": "sanity_delete_function_env_var",
+      "group": "Functions",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an environment variable."
+    },
+    {
+      "name": "sanity_delete_function_logs",
+      "group": "Functions",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete logs for a function."
+    },
+    {
+      "name": "sanity_get_function",
+      "group": "Functions",
+      "access": "read",
+      "curated": false,
+      "summary": "Read a function."
+    },
+    {
+      "name": "sanity_get_function_logs",
+      "group": "Functions",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve function logs."
+    },
+    {
+      "name": "sanity_get_webhook",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a webhook by ID."
+    },
+    {
+      "name": "sanity_get_webhook_attempt",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a webhook attempt by ID."
+    },
+    {
+      "name": "sanity_invoke_function",
+      "group": "Functions",
+      "access": "write",
+      "curated": false,
+      "summary": "Invoke a function."
+    },
+    {
+      "name": "sanity_list_function_env_vars",
+      "group": "Functions",
+      "access": "read",
+      "curated": false,
+      "summary": "List environment variable keys."
+    },
+    {
+      "name": "sanity_list_functions",
+      "group": "Functions",
+      "access": "read",
+      "curated": false,
+      "summary": "List functions."
+    },
+    {
+      "name": "sanity_list_webhook_attempts",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "List webhook attempts."
+    },
+    {
+      "name": "sanity_list_webhook_message_attempts",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "List attempts for a webhook message."
+    },
+    {
+      "name": "sanity_list_webhook_messages",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "List webhook messages."
+    },
+    {
+      "name": "sanity_stream_function_logs",
+      "group": "Functions",
+      "access": "read",
+      "curated": false,
+      "summary": "Stream function logs."
+    },
+    {
+      "name": "sanity_update_function_env_var",
+      "group": "Functions",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an environment variable."
+    },
+    {
+      "name": "sanity_add_comment_reaction",
+      "group": "Comments",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a reaction to a comment."
+    },
+    {
+      "name": "sanity_delete_comment",
+      "group": "Comments",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a comment and all its replies."
+    },
+    {
+      "name": "sanity_listen_comments",
+      "group": "Comments",
+      "access": "read",
+      "curated": false,
+      "summary": "Listen for comment changes."
+    },
+    {
+      "name": "sanity_query_comments_get",
+      "group": "Comments",
+      "access": "read",
+      "curated": false,
+      "summary": "Query comments."
+    },
+    {
+      "name": "sanity_remove_comment_reaction",
+      "group": "Comments",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a reaction from a comment."
+    },
+    {
+      "name": "sanity_update_comment",
+      "group": "Comments",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a comment."
+    },
+    {
+      "name": "sanity_agent_generate",
+      "group": "AI",
+      "access": "write",
+      "curated": false,
+      "summary": "Send an instruction to Generate."
+    },
+    {
+      "name": "sanity_agent_patch",
+      "group": "AI",
+      "access": "write",
+      "curated": false,
+      "summary": "Make a schema-aware patch to a document."
+    },
+    {
+      "name": "sanity_agent_prompt",
+      "group": "AI",
+      "access": "write",
+      "curated": false,
+      "summary": "Prompt the LLM for a response."
+    },
+    {
+      "name": "sanity_agent_translate",
+      "group": "AI",
+      "access": "write",
+      "curated": false,
+      "summary": "Translate a document."
+    },
+    {
+      "name": "sanity_content_agent_chat",
+      "group": "AI",
+      "access": "write",
+      "curated": false,
+      "summary": "Send a chat message."
+    },
+    {
+      "name": "sanity_content_agent_prompt",
+      "group": "AI",
+      "access": "write",
+      "curated": false,
+      "summary": "Send an one-shot prompt."
+    },
+    {
+      "name": "sanity_get_schedule",
+      "group": "Scheduling",
+      "access": "read",
+      "curated": false,
+      "summary": "Get schedule by ID."
+    },
+    {
+      "name": "sanity_run_schedule",
+      "group": "Scheduling",
+      "access": "write",
+      "curated": false,
+      "summary": "Run schedule."
+    },
+    {
+      "name": "sanity_scheduling_publish_documents",
+      "group": "Scheduling",
+      "access": "write",
+      "curated": false,
+      "summary": "Publish documents."
+    },
+    {
+      "name": "sanity_scheduling_unpublish_documents",
+      "group": "Scheduling",
+      "access": "write",
+      "curated": false,
+      "summary": "Unpublish documents."
+    },
+    {
+      "name": "sanity_update_schedule",
+      "group": "Scheduling",
+      "access": "write",
+      "curated": false,
+      "summary": "Update schedule."
+    },
+    {
+      "name": "sanity_get_dataset_backup",
+      "group": "Datasets",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a backup."
+    },
+    {
+      "name": "sanity_link_media_library_asset",
+      "group": "Assets",
+      "access": "write",
+      "curated": false,
+      "summary": "Link a Media Library asset to a dataset."
+    },
+    {
+      "name": "sanity_list_dataset_backups",
+      "group": "Datasets",
+      "access": "read",
+      "curated": false,
+      "summary": "List backups."
+    },
+    {
+      "name": "sanity_list_dataset_copy_jobs",
+      "group": "Datasets",
+      "access": "read",
+      "curated": false,
+      "summary": "List copy jobs."
+    },
+    {
+      "name": "sanity_set_dataset_backups",
+      "group": "Datasets",
+      "access": "write",
+      "curated": false,
+      "summary": "Enable or disable backups."
+    },
+    {
+      "name": "sanity_upload_file",
+      "group": "Assets",
+      "access": "write",
+      "curated": false,
+      "summary": "Upload a file asset."
+    },
+    {
+      "name": "sanity_upload_image",
+      "group": "Assets",
+      "access": "write",
+      "curated": false,
+      "summary": "Upload an image asset."
+    },
+    {
+      "name": "sanity_export_activity_csv",
+      "group": "Activity",
+      "access": "read",
+      "curated": false,
+      "summary": "Export activity log events as CSV."
+    },
+    {
+      "name": "sanity_listen_job",
+      "group": "Jobs",
+      "access": "read",
+      "curated": false,
+      "summary": "Listen for job updates."
+    },
+    {
+      "name": "sanity_purge_asset_cache",
+      "group": "CDN",
+      "access": "write",
+      "curated": false,
+      "summary": "Purge one dataset image or file."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Document created",
+      "description": "A document is created and published in the dataset."
+    },
+    {
+      "label": "Document updated",
+      "description": "A published document changes."
+    },
+    {
+      "label": "Document deleted",
+      "description": "A document is deleted or unpublished."
+    },
+    {
+      "label": "Dataset added or changed",
+      "description": "A dataset is created, deleted or has its settings changed."
+    },
+    {
+      "label": "Webhook added or changed",
+      "description": "A webhook is created, deleted or edited."
+    },
+    {
+      "label": "Scheduled publish added or changed",
+      "description": "A scheduled publish is created, changed, run or cancelled."
+    },
+    {
+      "label": "CORS origin added or removed",
+      "description": "An allowed website address is added to the project or removed."
+    },
+    {
+      "label": "API token added or removed",
+      "description": "An API token is added to the project or removed."
+    }
+  ],
+  "fields": [
+    {
+      "label": "API token",
+      "required": true
+    },
+    {
+      "label": "Project ID",
+      "required": false
+    },
+    {
+      "label": "Default dataset",
+      "required": false
+    }
+  ],
+  "docsUrl": "https://www.sanity.io/docs/content-lake/http-auth",
+  "prompts": [
+    {
+      "prompt": "Show me the document types in our dataset, then list the blog posts with unpublished changes",
+      "tools": [
+        "get_content_model",
+        "list_documents"
+      ],
+      "answer": "Your dataset has 7 document types, including post, author, page and product. 5 blog posts have unpublished changes, the newest being Launch week recap, edited yesterday by Dana."
+    },
+    {
+      "prompt": "Fix the typo in the Pricing page title and publish it",
+      "tools": [
+        "list_documents",
+        "update_document"
+      ],
+      "answer": "Done. The typo in the Pricing page title is fixed and the page is published. The live title now reads Simple pricing for every team."
+    },
+    {
+      "prompt": "Add this image from our CDN as the main image of the launch post, and leave it as a draft",
+      "tools": [
+        "list_documents",
+        "attach_image_from_url"
+      ],
+      "answer": "Done. The CDN image is added as the main image of the launch post, and the post stays a draft."
+    },
+    {
+      "prompt": "Gather the three launch posts into a release and schedule it for Friday at 9am UTC",
+      "tools": [
+        "create_release",
+        "add_document_to_release",
+        "publish_release"
+      ]
+    },
+    {
+      "prompt": "Which articles written in the last month mention our new pricing, as the live site shows them?",
+      "tools": [
+        "query_documents",
+        "query_documents_cdn"
+      ]
+    },
+    {
+      "prompt": "Who changed the About page last week, and what did it say before?",
+      "tools": [
+        "list_transactions",
+        "get_document_revision"
+      ]
+    },
+    {
+      "prompt": "Set up a webhook that tells our build service whenever a post is published",
+      "tools": [
+        "list_webhooks",
+        "create_webhook"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Sanity?",
+      "a": "Yes. Awwtomation hosts a Sanity MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Sanity to Claude?",
+      "a": "Connect Sanity in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Sanity with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Sanity. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Sanity?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What does the Sanity MCP server need to connect?",
+      "a": "One API token. In sanity.io/manage, open your project, go to Settings, then API, then Tokens, add a token and copy it right away, because Sanity shows it once. You need the Developer or Administrator role in the project to make one. There is no app to register. Awwtomation checks the token, stores it encrypted and sends it from the server, so your AI client never sees it."
+    },
+    {
+      "q": "Which role should the token have?",
+      "a": "Editor reads and writes content, and Viewer only reads. On paid plans, Developer also manages datasets, webhooks and CORS origins. The token's role is the ceiling: when it does not allow something, the tool says so and names what to change. You can also keep the connection read-only in Awwtomation whatever role the token has."
+    },
+    {
+      "q": "Will the AI change my live site by accident?",
+      "a": "The everyday tools work like Sanity Studio: creating and updating leave a draft, and nothing goes live until something publishes it. Only the low-level mutate tool writes exactly what it is given, and its description tells the AI to use it only when asked. Publishing and deleting are still real actions, so keep the connection read-only for clients that should only look."
+    }
+  ]
+}

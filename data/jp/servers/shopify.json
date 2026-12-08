@@ -1,0 +1,78 @@
+{
+  "slug": "shopify",
+  "jaPath": "/jp/shopify-mcp/",
+  "seoTitle": "Shopify MCPサーバー：ClaudeやChatGPTに接続する方法",
+  "description": "Shopifyの注文・返金・在庫・商品・顧客データをClaudeやChatGPTで扱えるMCPサーバーです。未発送注文の確認や在庫数の更新を会話で頼めます。接続は読み取り専用で始まります。",
+  "h1": "Shopify MCPサーバー",
+  "tagline": "注文と返金、ロケーション別の在庫数、商品とコレクション、顧客情報まで、ストアのデータにAIが届きます。",
+  "heroSub": "注文や返金、取引の明細を取り出し、倉庫ごとの在庫数を設定し、商品やコレクションを編集できます。新規注文やキャンセル、顧客情報の更新といったストアの動きも、発生した時点で拾えます。",
+  "answer": "Shopify MCPサーバーは、Shopifyストアの注文や在庫、商品をClaudeやChatGPTから扱えるようにする仕組みです。AwwtomationでShopifyをOAuthで接続し、AIクライアントにhttps://app.awwtomation.com/mcpを追加すると、234のShopifyツールが使えます。最初は読み取り専用で、返金や在庫の変更は許可した場合だけ実行されます。",
+  "intro": [
+    "注文の照会から在庫の更新まで、234ツール（読み取り130、書き込み104）を25のAPIモジュールに分けて収録しています。厳選した35個が最初から読み込まれ、それ以外は検索で呼び出せます。注文の作成や支払い、返金、チェックアウトの開始など24種類のイベントも監視できます。",
+    "EC運営の担当者なら、前日の売上確認、未発送注文の洗い出し、商品登録といった日々の作業を、管理画面を開かずに済ませられます。Meta AdsやKlaviyoの接続と組み合わせれば、広告費やメール施策と売上を1つの回答で比べられます。"
+  ],
+  "connectStep": "ShopifyのDev Dashboardでアプリを作り、Awwtomationに表示される2つのURLをそのアプリのURL設定に登録します。そのうえでStore domain、Client ID、Client secretを入力し、ストア側で承認します。トークンの更新はサーバー側で行われ、ストアごとに別の接続になります。",
+  "boundaryStep": "返金、注文のキャンセル、在庫数のリセットは、AIが呼び出した時点で実行されます。Awwtomationの同意画面でShopifyを選ぶのはストアの管理を任せるAIクライアントだけにし、レポートを見るだけのチームメンバーは読み取り専用にしておきましょう。厳選セット以外のツールも検索で使えます。",
+  "groups": {
+    "Metafields": "メタフィールド",
+    "Collections": "コレクション",
+    "Fulfillment": "フルフィルメント",
+    "Content": "コンテンツ",
+    "Orders": "注文",
+    "Customers": "顧客",
+    "Discounts": "ディスカウント",
+    "Inventory": "在庫",
+    "Draft orders": "下書き注文",
+    "Gift cards": "ギフトカード",
+    "Store": "ストア",
+    "Themes": "テーマ"
+  },
+  "prompts": [
+    {
+      "prompt": "先週の注文件数と、まだ発送できていない注文を教えてください。",
+      "tools": ["count_orders", "get_orders", "get_fulfillment_orders"],
+      "answer": "先週の注文は142件で、未発送が9件あります。最も古いのは火曜日の#4471で、9件のうち6件は在庫待ち、3件は配送ラベルの発行待ちです。"
+    },
+    {
+      "prompt": "メリノウールTシャツの全バリエーションで、東京倉庫の在庫を40にそろえてください。",
+      "tools": ["get_products", "get_product_variants", "get_locations", "set_inventory_level"],
+      "answer": "東京倉庫で、メリノウールTシャツの全6バリエーション（S〜XXL）の在庫を40に設定しました。ほかのロケーションは変更していません。"
+    },
+    {
+      "prompt": "新商品のキャンバストートを登録して、ギフト用のコレクションに入れてください。",
+      "tools": ["create_product", "get_custom_collections", "create_collect"],
+      "answer": "キャンバストートを$34の下書き商品として作成し、Giftsコレクションに追加しました。コレクションの商品数は12点になりました。"
+    },
+    {
+      "prompt": "中村さんの顧客アカウントを探して、3月以降の購入額を返金込みで集計してください。",
+      "tools": ["search_customers", "get_customer_orders", "get_order_refunds"],
+      "answer": "中村さんのアカウントを特定し、3月以降の注文と返金を集計しました。返金を差し引いた購入額の合計と、注文ごとの内訳を表にしています。"
+    }
+  ],
+  "faq": [
+    {
+      "q": "ShopifyのMCPサーバーはありますか？",
+      "a": "あります。AwwtomationがShopify MCPサーバーをホストしているため、インストールやサーバーの運用は必要ありません。AIクライアントにAwwtomationを一度追加し、サインインすれば使えます。"
+    },
+    {
+      "q": "ShopifyをClaudeに接続する方法は？",
+      "a": "まずAwwtomationでShopifyを接続します。次にClaudeの「カスタマイズ」>「コネクタ」でカスタムコネクタを追加してhttps://app.awwtomation.com/mcpを入力し、OAuthで許可します。Claude Codeなら「claude mcp add --transport http awwtomation https://app.awwtomation.com/mcp」を1回実行するだけです。"
+    },
+    {
+      "q": "ChatGPTでShopifyを使えますか？",
+      "a": "使えます。Web版ChatGPTの「プラグイン」で「カスタム MCP サーバーを追加」を選び、URLを入力して認証をOAuthにします。開発者モードは不要です。読み書きの両方ができるのはBusiness・Enterprise・Eduで、Proは読み取りと取得に限られます。CursorやWindsurf、Codexなど他のMCPクライアントでも使えます。"
+    },
+    {
+      "q": "AIがShopifyのデータを変更することはありますか？",
+      "a": "許可した場合だけです。Freeプランは読み取り専用です。有料プランでも新しい接続は読み取り専用で始まり、オーナーか管理者が書き込み操作をオンにするまで変更はできません。チームメンバーごと・接続ごとに「アクセスなし」「読み取り」「読み取りと書き込み」も設定できます。"
+    },
+    {
+      "q": "ShopifyのAPIキーやアクセストークンを貼り付けますか？",
+      "a": "いいえ。Dev Dashboardでアプリを作り、Awwtomationが示す2つのURLをURL設定に入れてから、Store domain、Client ID、Client secretを入力してストアで承認します。アクセストークンの発行と更新はサーバー側で行われるので、AIクライアント側で手作業のローテーションは発生しません。"
+    },
+    {
+      "q": "複数のストアを1つのアプリでまとめて接続できますか？",
+      "a": "同じShopify Plus組織に属するストアなら、1つのカスタムアプリで複数をカバーできます。それ以外はストアごとにアプリが必要です。どちらの場合も、Shopifyは各ストアのドメインで承認を求めるため、ストアごとに別の接続になります。接続したストアはすべて、同じAwwtomationのURLから扱えます。"
+    }
+  ]
+}

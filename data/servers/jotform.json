@@ -1,0 +1,477 @@
+{
+  "slug": "jotform",
+  "name": "Jotform",
+  "logo": "/connections/jotform.svg",
+  "category": "ops",
+  "categoryLabel": "Operations",
+  "color": "#ff6100",
+  "seoTitle": "Jotform MCP Server: Connect Jotform to Claude & ChatGPT",
+  "description": "Hosted Jotform MCP server for Claude and ChatGPT. Forms, fields, submissions, reports, folders, and uploaded files across one Jotform account. Free plan.",
+  "h1": "Jotform MCP server",
+  "tagline": "Forms, fields, submissions, reports, folders, and uploaded files across one Jotform account.",
+  "heroSub": "Pull submissions across every form, add or edit fields, switch a form on or off, generate shareable reports, and see new entries the moment they land.",
+  "answer": "Yes, Jotform works with MCP. Connect Jotform to Awwtomation with the API key or token Jotform issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 44 Jotform tools, read-only until you allow writes.",
+  "intro": [
+    "Every read and write call below, from submission lookups to form properties and webhooks, plus the events Awwtomation can watch for you.",
+    "Teams use it to keep projects, people and schedules moving without switching tabs: the assistant reads Jotform, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "In Jotform, open Account → API → Create New Key and paste the value into API key. Set Data region to us, eu, or hipaa to match where your account lives. The key scopes the connection to that one account.",
+  "boundaryStep": "Writes run immediately, so permanently deleting a submission, dropping a question or disabling a live form happens as soon as the AI calls it. Tick Jotform on the Awwtomation consent screen only for clients that need it. The rest of the catalog stays searchable.",
+  "stats": {
+    "tools": 44,
+    "read": 22,
+    "write": 22,
+    "groups": 10,
+    "triggers": 13
+  },
+  "groups": [
+    "Submissions",
+    "Account",
+    "Forms",
+    "Questions",
+    "Folders",
+    "Reports",
+    "Properties",
+    "Webhooks",
+    "Files",
+    "System"
+  ],
+  "tools": [
+    {
+      "name": "jotform_create_form_submission",
+      "group": "Submissions",
+      "access": "write",
+      "curated": true,
+      "summary": "Add a submission (a new form entry) programmatically."
+    },
+    {
+      "name": "jotform_delete_submission",
+      "group": "Submissions",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete a submission permanently."
+    },
+    {
+      "name": "jotform_edit_submission",
+      "group": "Submissions",
+      "access": "write",
+      "curated": true,
+      "summary": "Edit an existing submission's answers."
+    },
+    {
+      "name": "jotform_get_form_submissions",
+      "group": "Submissions",
+      "access": "read",
+      "curated": true,
+      "summary": "List submissions for ONE form, each submission's id, created date, status, and the answers keyed by question id."
+    },
+    {
+      "name": "jotform_get_submission",
+      "group": "Submissions",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a single submission, its answers keyed by question id (each with the question text, type, and answer), plus created date, IP, and status."
+    },
+    {
+      "name": "jotform_list_submissions",
+      "group": "Submissions",
+      "access": "read",
+      "curated": true,
+      "summary": "List submissions across ALL of the account's forms, answers, form id, created date, IP, and status."
+    },
+    {
+      "name": "jotform_create_form_question",
+      "group": "Questions",
+      "access": "write",
+      "curated": true,
+      "summary": "Add a new question (field) to a form."
+    },
+    {
+      "name": "jotform_delete_form_question",
+      "group": "Questions",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete a question (field) from a form."
+    },
+    {
+      "name": "jotform_get_form",
+      "group": "Forms",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a single form's details, title, status, created/updated dates, submission count, last submission, and URLs."
+    },
+    {
+      "name": "jotform_get_form_questions",
+      "group": "Questions",
+      "access": "read",
+      "curated": true,
+      "summary": "List every question (field) on a form, keyed by question id (qid), with each field's type, label text, order, name, validation, and options."
+    },
+    {
+      "name": "jotform_get_user",
+      "group": "Account",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the connected Jotform account profile, username, name, email, account type/plan, time zone, language, website, avatar, and account usage limits."
+    },
+    {
+      "name": "jotform_list_forms",
+      "group": "Forms",
+      "access": "read",
+      "curated": true,
+      "summary": "List the account's forms with their id, title, status, created/updated dates, submission count, and URLs."
+    },
+    {
+      "name": "jotform_update_form_question",
+      "group": "Questions",
+      "access": "write",
+      "curated": true,
+      "summary": "Update one question's properties (label text, required flag, order, options, validation, etc.)."
+    },
+    {
+      "name": "jotform_get_folder",
+      "group": "Folders",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a single folder, its name, color, sub-folders, and the forms inside it."
+    },
+    {
+      "name": "jotform_get_form_reports",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "List the reports created for one form, with each report's id, title, type, and URL."
+    },
+    {
+      "name": "jotform_list_folders",
+      "group": "Folders",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the account's folder tree, each folder's id, name, color, parent, and the forms it contains (plus ownership for shared folders)."
+    },
+    {
+      "name": "jotform_list_reports",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "List every report across the account's forms, each report's id, title, type (csv/excel/grid/table/calendar/rss), form id, and shareable URL."
+    },
+    {
+      "name": "jotform_get_form_properties",
+      "group": "Properties",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a form's settings/properties, title, theme/styling, status, thank-you redirect, expiration, language, submit-time limits, and more."
+    },
+    {
+      "name": "jotform_set_form_properties",
+      "group": "Properties",
+      "access": "write",
+      "curated": true,
+      "summary": "Update a form's properties (title, status ENABLED/DISABLED, thank-you behavior, styling, expiration, etc.)."
+    },
+    {
+      "name": "jotform_create_form_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": true,
+      "summary": "Register a webhook on a form."
+    },
+    {
+      "name": "jotform_delete_form_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete a webhook from a form by its index."
+    },
+    {
+      "name": "jotform_get_form_webhooks",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": true,
+      "summary": "List a form's webhooks."
+    },
+    {
+      "name": "jotform_get_form_files",
+      "group": "Files",
+      "access": "read",
+      "curated": true,
+      "summary": "List files uploaded through a form's file-upload fields, with each file's name, URL, and the submission it belongs to."
+    },
+    {
+      "name": "jotform_create_form_submissions",
+      "group": "Submissions",
+      "access": "write",
+      "curated": false,
+      "summary": "Add multiple submissions to a form at once."
+    },
+    {
+      "name": "jotform_clone_form",
+      "group": "Forms",
+      "access": "write",
+      "curated": false,
+      "summary": "Clone an existing form into a new copy on the same account."
+    },
+    {
+      "name": "jotform_create_form",
+      "group": "Forms",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new form from questions + properties (+ optional emails)."
+    },
+    {
+      "name": "jotform_create_form_questions",
+      "group": "Questions",
+      "access": "write",
+      "curated": false,
+      "summary": "Add multiple questions to a form at once."
+    },
+    {
+      "name": "jotform_create_forms",
+      "group": "Forms",
+      "access": "write",
+      "curated": false,
+      "summary": "Create multiple forms in one call."
+    },
+    {
+      "name": "jotform_delete_form",
+      "group": "Forms",
+      "access": "write",
+      "curated": false,
+      "summary": "Move a form to the trash (it can be restored from the Jotform UI)."
+    },
+    {
+      "name": "jotform_get_form_question",
+      "group": "Questions",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one question's full properties, type, text, order, required flag, validation, sub-labels, and options."
+    },
+    {
+      "name": "jotform_get_history",
+      "group": "Account",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the account activity log, form creations/edits/deletions and account logins."
+    },
+    {
+      "name": "jotform_get_settings",
+      "group": "Account",
+      "access": "read",
+      "curated": false,
+      "summary": "Get account settings, time zone, language, and other profile preferences."
+    },
+    {
+      "name": "jotform_get_subusers",
+      "group": "Account",
+      "access": "read",
+      "curated": false,
+      "summary": "List the account's sub-users and the forms/folders each can access (available on plans that support sub-users)."
+    },
+    {
+      "name": "jotform_get_usage",
+      "group": "Account",
+      "access": "read",
+      "curated": false,
+      "summary": "Get this month's account usage and remaining limits, submissions received, SSL submissions, API requests, upload (file) space used, and payment submissions."
+    },
+    {
+      "name": "jotform_update_settings",
+      "group": "Account",
+      "access": "write",
+      "curated": false,
+      "summary": "Update account settings (e.g. time zone, language, name, company, website)."
+    },
+    {
+      "name": "jotform_create_folder",
+      "group": "Folders",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new folder to organize forms."
+    },
+    {
+      "name": "jotform_create_report",
+      "group": "Reports",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a shareable report of a form's submissions (CSV, Excel, an HTML grid/table, a calendar, or an RSS feed)."
+    },
+    {
+      "name": "jotform_delete_folder",
+      "group": "Folders",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a folder."
+    },
+    {
+      "name": "jotform_delete_report",
+      "group": "Reports",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a report."
+    },
+    {
+      "name": "jotform_get_report",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one report's details, title, type, fields, status, and URL."
+    },
+    {
+      "name": "jotform_update_folder",
+      "group": "Folders",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a folder, rename it, recolor it, re-parent it, or set which forms it contains."
+    },
+    {
+      "name": "jotform_get_form_property",
+      "group": "Properties",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one specific form property by key (e.g. title, activeRedirect, thankurl)."
+    },
+    {
+      "name": "jotform_set_multiple_form_properties",
+      "group": "Properties",
+      "access": "write",
+      "curated": false,
+      "summary": "Update several form properties at once."
+    },
+    {
+      "name": "jotform_get_plan",
+      "group": "System",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the limits and pricing of a Jotform plan tier (a public lookup, handy for comparing the connected account's plan against others)."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Form submitted",
+      "description": "Someone submits one of your forms, with all answers and uploaded files."
+    },
+    {
+      "label": "Submission received on any form",
+      "description": "A new submission lands on any form in the account."
+    },
+    {
+      "label": "Submission edited",
+      "description": "An existing submission's answers or status are changed."
+    },
+    {
+      "label": "Form created",
+      "description": "A new form is created in the account."
+    },
+    {
+      "label": "Form updated",
+      "description": "A form's questions or settings are edited."
+    },
+    {
+      "label": "Form deleted",
+      "description": "A form is deleted or purged from the account."
+    },
+    {
+      "label": "Account sign-in",
+      "description": "Someone signs in to the Jotform account."
+    },
+    {
+      "label": "Form enabled or disabled",
+      "description": "A form is published, unpublished, or moved to the trash."
+    },
+    {
+      "label": "File uploaded",
+      "description": "Someone attaches a file through a form's upload field."
+    },
+    {
+      "label": "Report created",
+      "description": "A new submission report is generated for a form."
+    },
+    {
+      "label": "Folder created",
+      "description": "A new folder is added to organize forms."
+    },
+    {
+      "label": "Sub-user added",
+      "description": "A new sub-user is given access to forms in the account."
+    }
+  ],
+  "fields": [
+    {
+      "label": "API key",
+      "required": true
+    },
+    {
+      "label": "Data region (us, eu, or hipaa)",
+      "required": false
+    }
+  ],
+  "docsUrl": "https://api.jotform.com/docs/",
+  "prompts": [
+    {
+      "prompt": "Summarize this week's submissions on the client intake form",
+      "tools": [
+        "list_forms",
+        "get_form_questions",
+        "get_form_submissions"
+      ],
+      "answer": "The client intake form had 23 submissions this week. 14 want web design, 6 want branding and 3 want both. The average budget is about $8,500. Most arrived Monday and Tuesday."
+    },
+    {
+      "prompt": "Make the phone number field required on all three intake forms",
+      "tools": [
+        "list_forms",
+        "get_form_questions",
+        "update_form_question"
+      ],
+      "answer": "Done. The phone number field is now required on all 3 intake forms. New submissions will need one, and existing ones are untouched."
+    },
+    {
+      "prompt": "Clone last year's event signup form and add a dietary needs question",
+      "tools": [
+        "list_forms",
+        "clone_form",
+        "create_form_question"
+      ],
+      "answer": "Done. Last year's event signup form is cloned as Event Signup 2026, with a new dietary needs question added as a short text field after the guest count."
+    },
+    {
+      "prompt": "Which of our live forms have submissions this month but no report yet",
+      "tools": [
+        "list_forms",
+        "get_form_submissions",
+        "list_reports"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Jotform?",
+      "a": "Yes. Awwtomation hosts a Jotform MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Jotform to Claude?",
+      "a": "Connect Jotform in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Jotform with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Jotform. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Jotform?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Where do I get the Jotform API key, and what does the connection cover?",
+      "a": "In your Jotform account, go to Account → API → Create New Key, then paste the value into the API key field on the connect form. There is no OAuth popup and no re-authentication step. The key acts as your one Jotform account, so the agent reaches that account's forms, questions, submissions, form properties, reports, folders, webhooks, uploaded files, and account info, nothing outside it."
+    },
+    {
+      "q": "Does this work with EU or HIPAA Jotform accounts?",
+      "a": "Yes. The connect form has an optional Data region field that accepts us, eu, or hipaa. Set it to match where your account is hosted so calls go to the right Jotform API. Standard accounts can leave it blank."
+    },
+    {
+      "q": "Why do submission answers come back keyed by numbers instead of field names?",
+      "a": "Jotform identifies every field by a question id (qid), and submission answers are keyed by that qid rather than by label. get_submission returns the question text and type alongside each answer, so single-submission lookups read fine on their own. For list-level pulls with get_form_submissions or list_submissions, have the agent run get_form_questions first so it can map each qid to its label before summarizing."
+    }
+  ]
+}

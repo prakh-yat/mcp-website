@@ -1,0 +1,2996 @@
+{
+  "slug": "shopee",
+  "name": "Shopee",
+  "logo": "/connections/shopee.svg",
+  "category": "ecom",
+  "categoryLabel": "Ecommerce",
+  "color": "#ee4d2d",
+  "seoTitle": "Shopee MCP Server: Connect Shopee to Claude & ChatGPT",
+  "description": "Shopee MCP server for Claude and ChatGPT. Listings, stock, orders, shipping labels, returns, payouts, discounts and ads for your Shopee shop. Free plan.",
+  "h1": "Shopee MCP server",
+  "tagline": "Listings, stock, orders, shipping labels, returns, payouts, discounts and ads for your Shopee shop",
+  "heroSub": "List products, change prices and stock, ship orders and print labels, follow returns, read what each order paid out and run your discounts, all from your AI client.",
+  "answer": "Yes, Shopee works with MCP. Connect Shopee to Awwtomation with a browser sign-in (OAuth), then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 464 Shopee tools, read-only until you allow writes.",
+  "intro": [
+    "Every API in Shopee's published Open Platform reference, including global products, affiliate marketing, video, livestream and Brand Portal, plus tools that do several steps at once, such as adding up sales or preparing a listing.",
+    "Teams use it to run the store without switching tabs: the assistant reads Shopee, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "Create an app in the Shopee Open Platform Console and let Shopee approve it, which takes a few days the first time. Set its Live Redirect URL Domain, enter the Live Partner ID and Live Key, then sign in on Shopee's page and pick your shop. Every call is signed for you.",
+  "boundaryStep": "Writes reach buyers and money as soon as the AI calls them: a new listing goes on sale, a price changes, shipping starts the carrier, a cancellation cannot be undone. Start read-only and allow writes only for clients that should run the shop. A read-only connection stays on listings, orders, payouts and reports.",
+  "stats": {
+    "tools": 464,
+    "read": 279,
+    "write": 185,
+    "groups": 32,
+    "triggers": 14
+  },
+  "groups": [
+    "Product",
+    "Logistics",
+    "Ams",
+    "Global product",
+    "Ads",
+    "Livestream",
+    "Order",
+    "First mile",
+    "Payment",
+    "Returns",
+    "Video",
+    "Add on deal"
+  ],
+  "tools": [
+    {
+      "name": "shopee_add_item",
+      "group": "Product",
+      "access": "write",
+      "curated": true,
+      "summary": "Add a new item."
+    },
+    {
+      "name": "shopee_get_attribute_tree",
+      "group": "Product",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the attribute tree for categories."
+    },
+    {
+      "name": "shopee_get_comment",
+      "group": "Product",
+      "access": "read",
+      "curated": true,
+      "summary": "Use this api to get comment by shop_id, item_id, or comment_id, get up to 1000 comments."
+    },
+    {
+      "name": "shopee_get_item_base_info",
+      "group": "Product",
+      "access": "read",
+      "curated": true,
+      "summary": "Use this api to get basic info of item by item_id list."
+    },
+    {
+      "name": "shopee_get_item_extra_info",
+      "group": "Product",
+      "access": "read",
+      "curated": true,
+      "summary": "Use this api to get extra info of item by item_id list."
+    },
+    {
+      "name": "shopee_get_item_list",
+      "group": "Product",
+      "access": "read",
+      "curated": true,
+      "summary": "Use this call to get a list of items."
+    },
+    {
+      "name": "shopee_get_model_list",
+      "group": "Product",
+      "access": "read",
+      "curated": true,
+      "summary": "Get model list of an item."
+    },
+    {
+      "name": "shopee_list_items_detailed",
+      "group": "Product",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists the shop's listings with their names, prices, stock and status, in one call."
+    },
+    {
+      "name": "shopee_prepare_listing",
+      "group": "Product",
+      "access": "read",
+      "curated": true,
+      "summary": "Everything needed before shopee_add_item: the category for a product name, that category's attributes (mandatory ones marked), its first brands, the shop's enabled shipping channels and the shop's limits."
+    },
+    {
+      "name": "shopee_recommend_category",
+      "group": "Product",
+      "access": "read",
+      "curated": true,
+      "summary": "Recommend category by item name."
+    },
+    {
+      "name": "shopee_reply_comment",
+      "group": "Product",
+      "access": "write",
+      "curated": true,
+      "summary": "Use this api to reply comments from buyers in batch."
+    },
+    {
+      "name": "shopee_search_item",
+      "group": "Product",
+      "access": "read",
+      "curated": true,
+      "summary": "Use this call to search item."
+    },
+    {
+      "name": "shopee_unlist_item",
+      "group": "Product",
+      "access": "write",
+      "curated": true,
+      "summary": "Unlist item."
+    },
+    {
+      "name": "shopee_update_item",
+      "group": "Product",
+      "access": "write",
+      "curated": true,
+      "summary": "Update item."
+    },
+    {
+      "name": "shopee_update_price",
+      "group": "Product",
+      "access": "write",
+      "curated": true,
+      "summary": "Update price."
+    },
+    {
+      "name": "shopee_update_stock",
+      "group": "Product",
+      "access": "write",
+      "curated": true,
+      "summary": "Use this API to update one item_id for each call, but still can support updating multiple model_ids stock of the same item_id (If you need batch modification, please call multiple times)This API will update only \"seller_stock\".Whenever there is a promotion ongoing or upcoming, the total stock must be larger than or equal to real-time “reserved_stock” promotion stock."
+    },
+    {
+      "name": "shopee_create_shipping_document",
+      "group": "Logistics",
+      "access": "write",
+      "curated": true,
+      "summary": "Use this api to create shipping document task for each order or package and this API is only available after retrieving the tracking number."
+    },
+    {
+      "name": "shopee_download_shipping_document",
+      "group": "Logistics",
+      "access": "read",
+      "curated": true,
+      "summary": "Use this api to download shipping_document."
+    },
+    {
+      "name": "shopee_get_channel_list",
+      "group": "Logistics",
+      "access": "read",
+      "curated": true,
+      "summary": "Use this api to get all supported logistic channels."
+    },
+    {
+      "name": "shopee_get_order_fulfillment",
+      "group": "Logistics",
+      "access": "read",
+      "curated": true,
+      "summary": "One order and where its shipping stands: details, what shopee_ship_order needs (pickup or drop-off choices), the tracking number and what the seller receives."
+    },
+    {
+      "name": "shopee_get_shipping_document_result",
+      "group": "Logistics",
+      "access": "read",
+      "curated": true,
+      "summary": "Use this api to retrieve the status of the shipping document task."
+    },
+    {
+      "name": "shopee_get_shipping_parameter",
+      "group": "Logistics",
+      "access": "read",
+      "curated": true,
+      "summary": "Use this api to check if the package support pickup, dropoff, or non-integrated method."
+    },
+    {
+      "name": "shopee_get_tracking_number",
+      "group": "Logistics",
+      "access": "read",
+      "curated": true,
+      "summary": "After arranging shipment (v2.logistics.ship_order) for the integrated channel, use this api to get the tracking_number, which is a required parameter for creating shipping labels."
+    },
+    {
+      "name": "shopee_ship_order",
+      "group": "Logistics",
+      "access": "write",
+      "curated": true,
+      "summary": "Use this api to initiate logistics including arrange pickup, dropoff or shipment for non-integrated logistic channels."
+    },
+    {
+      "name": "shopee_get_ads_total_balance",
+      "group": "Ads",
+      "access": "read",
+      "curated": true,
+      "summary": "Use this API to return the seller's Real-time total balance of their ads credit including the paid credits and free credits."
+    },
+    {
+      "name": "shopee_cancel_order",
+      "group": "Order",
+      "access": "write",
+      "curated": true,
+      "summary": "Use this api to cancel an order."
+    },
+    {
+      "name": "shopee_get_order_detail",
+      "group": "Order",
+      "access": "read",
+      "curated": true,
+      "summary": "Use this api to get order detail."
+    },
+    {
+      "name": "shopee_get_order_list",
+      "group": "Order",
+      "access": "read",
+      "curated": true,
+      "summary": "Use this api to search orders."
+    },
+    {
+      "name": "shopee_handle_buyer_cancellation",
+      "group": "Order",
+      "access": "write",
+      "curated": true,
+      "summary": "Use this api to handle buyer's cancellation application."
+    },
+    {
+      "name": "shopee_list_orders_detailed",
+      "group": "Order",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists orders with their items, buyer, totals and shipping, for a range of up to 90 days."
+    },
+    {
+      "name": "shopee_summarize_sales",
+      "group": "Order",
+      "access": "read",
+      "curated": true,
+      "summary": "Adds up orders over a range of up to 90 days: order and unit counts, what buyers paid per currency, orders per status, and the top items."
+    },
+    {
+      "name": "shopee_get_escrow_detail",
+      "group": "Payment",
+      "access": "read",
+      "curated": true,
+      "summary": "Use this API to fetch the accounting detail of order."
+    },
+    {
+      "name": "shopee_get_wallet_transaction_list",
+      "group": "Payment",
+      "access": "read",
+      "curated": true,
+      "summary": "Use this API to get the transaction records of wallet."
+    },
+    {
+      "name": "shopee_get_return_detail",
+      "group": "Returns",
+      "access": "read",
+      "curated": true,
+      "summary": "Use this api to get detail information of a return by return sn."
+    },
+    {
+      "name": "shopee_get_return_list",
+      "group": "Returns",
+      "access": "read",
+      "curated": true,
+      "summary": "Use this api to get detail information of many return by shop id."
+    },
+    {
+      "name": "shopee_get_discount_list",
+      "group": "Discount",
+      "access": "read",
+      "curated": true,
+      "summary": "Use this api to get shop discount activity list."
+    },
+    {
+      "name": "shopee_get_shop_info",
+      "group": "Shop",
+      "access": "read",
+      "curated": true,
+      "summary": "Use this call to get information of shop."
+    },
+    {
+      "name": "shopee_get_shop_overview",
+      "group": "Shop",
+      "access": "read",
+      "curated": true,
+      "summary": "Start here for \"how is my shop doing\"."
+    },
+    {
+      "name": "shopee_get_shop_performance",
+      "group": "Account health",
+      "access": "read",
+      "curated": true,
+      "summary": "The data metrics of shop performance."
+    },
+    {
+      "name": "shopee_get_voucher_list",
+      "group": "Voucher",
+      "access": "read",
+      "curated": true,
+      "summary": "Get Voucher List."
+    },
+    {
+      "name": "shopee_upload_image",
+      "group": "Media space",
+      "access": "write",
+      "curated": true,
+      "summary": "Use this API to upload multiple image files (less than 9 images)."
+    },
+    {
+      "name": "shopee_add_kit_item",
+      "group": "Product",
+      "access": "write",
+      "curated": false,
+      "summary": "Create the kit item by selecting multiple items and setting main component and quantity per kit."
+    },
+    {
+      "name": "shopee_add_model",
+      "group": "Product",
+      "access": "write",
+      "curated": false,
+      "summary": "Add model."
+    },
+    {
+      "name": "shopee_batch_add_item",
+      "group": "Product",
+      "access": "write",
+      "curated": false,
+      "summary": "Create asynchronous task to batch add item."
+    },
+    {
+      "name": "shopee_batch_publish_item_to_outlet_shop",
+      "group": "Product",
+      "access": "write",
+      "curated": false,
+      "summary": "Create asynchronous task to batch publish outlet item."
+    },
+    {
+      "name": "shopee_batch_update_outlet_price",
+      "group": "Product",
+      "access": "write",
+      "curated": false,
+      "summary": "Create asynchronous task to batch update outlet item's price."
+    },
+    {
+      "name": "shopee_batch_update_outlet_stock",
+      "group": "Product",
+      "access": "write",
+      "curated": false,
+      "summary": "Create asynchronous task to batch update outlet stock."
+    },
+    {
+      "name": "shopee_boost_item",
+      "group": "Product",
+      "access": "write",
+      "curated": false,
+      "summary": "Boost item."
+    },
+    {
+      "name": "shopee_delete_item",
+      "group": "Product",
+      "access": "write",
+      "curated": false,
+      "summary": "Use this call to delete a product item."
+    },
+    {
+      "name": "shopee_delete_model",
+      "group": "Product",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete item model."
+    },
+    {
+      "name": "shopee_generate_kit_image",
+      "group": "Product",
+      "access": "write",
+      "curated": false,
+      "summary": "This API generates a single consolidated image by combining the cover images of all selected items."
+    },
+    {
+      "name": "shopee_get_aitem_by_pitem_id",
+      "group": "Product",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the list of A Items under SIP Affiliate Shop corresponding to P Items under SIP Primary Shop."
+    },
+    {
+      "name": "shopee_get_all_vehicle_list",
+      "group": "Product",
+      "access": "read",
+      "curated": false,
+      "summary": "Use this Open API to get all vehicle list."
+    },
+    {
+      "name": "shopee_get_batch_task_result",
+      "group": "Product",
+      "access": "read",
+      "curated": false,
+      "summary": "Query batch task result."
+    },
+    {
+      "name": "shopee_get_boosted_list",
+      "group": "Product",
+      "access": "read",
+      "curated": false,
+      "summary": "Get boosted item list."
+    },
+    {
+      "name": "shopee_get_brand_list",
+      "group": "Product",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the brand data of a leaf category."
+    },
+    {
+      "name": "shopee_get_category",
+      "group": "Product",
+      "access": "read",
+      "curated": false,
+      "summary": "Get category tree data."
+    },
+    {
+      "name": "shopee_get_direct_item_list",
+      "group": "Product",
+      "access": "read",
+      "curated": false,
+      "summary": "get direct item by main item."
+    },
+    {
+      "name": "shopee_get_direct_shop_recommended_price",
+      "group": "Product",
+      "access": "read",
+      "curated": false,
+      "summary": "get recommend price for direct shop."
+    },
+    {
+      "name": "shopee_get_item_content_diagnosis_result",
+      "group": "Product",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the content quality details (including content quality level, content issues, and system suggestions) for specific product list."
+    },
+    {
+      "name": "shopee_get_item_limit",
+      "group": "Product",
+      "access": "read",
+      "curated": false,
+      "summary": "Get item upload control."
+    },
+    {
+      "name": "shopee_get_item_list_by_content_diagnosis",
+      "group": "Product",
+      "access": "read",
+      "curated": false,
+      "summary": "Query the list of products and their content quality details by content quality level or content issues."
+    },
+    {
+      "name": "shopee_get_item_promotion",
+      "group": "Product",
+      "access": "read",
+      "curated": false,
+      "summary": "Get item promotion info."
+    },
+    {
+      "name": "shopee_get_item_violation_info",
+      "group": "Product",
+      "access": "read",
+      "curated": false,
+      "summary": "get item violation info."
+    },
+    {
+      "name": "shopee_get_kit_item_info",
+      "group": "Product",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the kit basic information and kit components."
+    },
+    {
+      "name": "shopee_get_kit_item_limit",
+      "group": "Product",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the limit of Kit item."
+    },
+    {
+      "name": "shopee_get_main_item_list",
+      "group": "Product",
+      "access": "read",
+      "curated": false,
+      "summary": "get main item by direct item."
+    },
+    {
+      "name": "shopee_get_mart_item_by_outlet_item_id",
+      "group": "Product",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the mapping information between a Mart item and its corresponding outlet item by outlet item ID."
+    },
+    {
+      "name": "shopee_get_mart_item_mapping_by_id",
+      "group": "Product",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the mapping information between a Mart item and its corresponding outlet item by item ID."
+    },
+    {
+      "name": "shopee_get_product_certification_rule",
+      "group": "Product",
+      "access": "read",
+      "curated": false,
+      "summary": "Get product certification rule."
+    },
+    {
+      "name": "shopee_get_recommend_attribute",
+      "group": "Product",
+      "access": "read",
+      "curated": false,
+      "summary": "Get recommend attributes."
+    },
+    {
+      "name": "shopee_get_size_chart_detail",
+      "group": "Product",
+      "access": "read",
+      "curated": false,
+      "summary": "Get new size chart detail."
+    },
+    {
+      "name": "shopee_get_size_chart_list",
+      "group": "Product",
+      "access": "read",
+      "curated": false,
+      "summary": "Get new size chart list."
+    },
+    {
+      "name": "shopee_get_ssp_detail",
+      "group": "Product",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the details of an SSP or CSSP."
+    },
+    {
+      "name": "shopee_get_ssp_recommendation",
+      "group": "Product",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the SSP enrollment recommendations of the authorized shop, separating items that can be enrolled automatically from items that may be enrolled after further action."
+    },
+    {
+      "name": "shopee_get_variation_tree",
+      "group": "Product",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the standardized tier variation defined by Shopee, which is currently a three-layer tree structure."
+    },
+    {
+      "name": "shopee_get_vehicle_list_by_compatibility_detail",
+      "group": "Product",
+      "access": "read",
+      "curated": false,
+      "summary": "Use this Open API to get vehicle list by brand, model, year, and version."
+    },
+    {
+      "name": "shopee_get_weight_recommendation",
+      "group": "Product",
+      "access": "read",
+      "curated": false,
+      "summary": "Get recommended weight."
+    },
+    {
+      "name": "shopee_init_tier_variation",
+      "group": "Product",
+      "access": "write",
+      "curated": false,
+      "summary": "This API allows you to update the tier structure of a product."
+    },
+    {
+      "name": "shopee_link_item_to_ssp",
+      "group": "Product",
+      "access": "write",
+      "curated": false,
+      "summary": "Link one or more models of an item to their country-specific SSPs."
+    },
+    {
+      "name": "shopee_publish_item_to_outlet_shop",
+      "group": "Product",
+      "access": "write",
+      "curated": false,
+      "summary": "This API supports publishing an existing item from the mart shop to an outlet shop."
+    },
+    {
+      "name": "shopee_register_brand",
+      "group": "Product",
+      "access": "write",
+      "curated": false,
+      "summary": "Use this call to register a brand."
+    },
+    {
+      "name": "shopee_search_attribute_value_list",
+      "group": "Product",
+      "access": "read",
+      "curated": false,
+      "summary": "this api is for searching attribute value list for attribute with support_search_value flag."
+    },
+    {
+      "name": "shopee_search_ssp_list",
+      "group": "Product",
+      "access": "read",
+      "curated": false,
+      "summary": "Search SSPs by title or by image."
+    },
+    {
+      "name": "shopee_search_unpackaged_model_list",
+      "group": "Product",
+      "access": "read",
+      "curated": false,
+      "summary": "Use this API to retrieve Unpackaged SKU ID information for items that toggle on logistics channel 30029."
+    },
+    {
+      "name": "shopee_unlink_item_from_ssp",
+      "group": "Product",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove the SSP links of one or more models of an item."
+    },
+    {
+      "name": "shopee_update_kit_item",
+      "group": "Product",
+      "access": "write",
+      "curated": false,
+      "summary": "Update the kit basic information and kit components, only support adding kit variations and updating existing kit variation’s image, price, and model_sku, don’t support deleting existing kit variations and updating the items, main component and quantity per kit of existing kit variations."
+    },
+    {
+      "name": "shopee_update_model",
+      "group": "Product",
+      "access": "write",
+      "curated": false,
+      "summary": "Update seller sku/ pre order/ model status for model."
+    },
+    {
+      "name": "shopee_update_sip_item_price",
+      "group": "Product",
+      "access": "write",
+      "curated": false,
+      "summary": "Update sip item price."
+    },
+    {
+      "name": "shopee_update_tier_variation",
+      "group": "Product",
+      "access": "write",
+      "curated": false,
+      "summary": "This api can only be used without changing the tier structure, you can add options, delete options, and update the option image by this api."
+    },
+    {
+      "name": "shopee_batch_ship_order",
+      "group": "Logistics",
+      "access": "write",
+      "curated": false,
+      "summary": "Use this api to batch initiate logistics including arrange pickup, dropoff or shipment for non-integrated logistic channels."
+    },
+    {
+      "name": "shopee_batch_update_tpf_warehouse_tracking_status",
+      "group": "Logistics",
+      "access": "write",
+      "curated": false,
+      "summary": "For CB orders that fulfilled by 3PF, support 3PF Warehouse Vendors to update the tpf_tracking_status when 3PF warehouse receive the order and complete the outbound of the package."
+    },
+    {
+      "name": "shopee_check_polygon_update_status",
+      "group": "Logistics",
+      "access": "read",
+      "curated": false,
+      "summary": "Only available for Brazil sellers."
+    },
+    {
+      "name": "shopee_create_booking_shipping_document",
+      "group": "Logistics",
+      "access": "write",
+      "curated": false,
+      "summary": "Use this api to create shipping document task for each booking and this API is only available after retrieving the tracking number."
+    },
+    {
+      "name": "shopee_create_shipping_document_job",
+      "group": "Logistics",
+      "access": "write",
+      "curated": false,
+      "summary": "This API creates a shipping document job for selected documents."
+    },
+    {
+      "name": "shopee_delete_address",
+      "group": "Logistics",
+      "access": "write",
+      "curated": false,
+      "summary": "Use this api to delete address."
+    },
+    {
+      "name": "shopee_delete_special_operating_hour",
+      "group": "Logistics",
+      "access": "write",
+      "curated": false,
+      "summary": "This API is used to delete a specific special operating hour for a seller."
+    },
+    {
+      "name": "shopee_download_booking_shipping_document",
+      "group": "Logistics",
+      "access": "read",
+      "curated": false,
+      "summary": "Use this api to download shipping_document."
+    },
+    {
+      "name": "shopee_download_shipping_document_job",
+      "group": "Logistics",
+      "access": "read",
+      "curated": false,
+      "summary": "This API allows users to download the shipping document associated with a specific job ID."
+    },
+    {
+      "name": "shopee_download_shipping_document_job_filelink",
+      "group": "Logistics",
+      "access": "read",
+      "curated": false,
+      "summary": "This API allows users to download the shipping document associated with a specific job ID."
+    },
+    {
+      "name": "shopee_download_to_label",
+      "group": "Logistics",
+      "access": "read",
+      "curated": false,
+      "summary": "Use the API to download the TO label that should be attached to the carton before drop-off at the warehouse."
+    },
+    {
+      "name": "shopee_download_to_label_filelink",
+      "group": "Logistics",
+      "access": "read",
+      "curated": false,
+      "summary": "Use the API to download the TO label that should be attached to the carton before drop-off at the warehouse."
+    },
+    {
+      "name": "shopee_get_address_list",
+      "group": "Logistics",
+      "access": "read",
+      "curated": false,
+      "summary": "For integrated logistics channel, use this call to get pickup address for pickup mode order."
+    },
+    {
+      "name": "shopee_get_booking_shipping_document_data_info",
+      "group": "Logistics",
+      "access": "read",
+      "curated": false,
+      "summary": "Use this api to fetch the logistics information of a booking these info can be used for airwaybill printing."
+    },
+    {
+      "name": "shopee_get_booking_shipping_document_parameter",
+      "group": "Logistics",
+      "access": "read",
+      "curated": false,
+      "summary": "Use this api to get the selectable shipping_document_type and suggested shipping_document_type."
+    },
+    {
+      "name": "shopee_get_booking_shipping_document_result",
+      "group": "Logistics",
+      "access": "read",
+      "curated": false,
+      "summary": "Use this api to retrieve the status of the shipping document task."
+    },
+    {
+      "name": "shopee_get_booking_shipping_parameter",
+      "group": "Logistics",
+      "access": "read",
+      "curated": false,
+      "summary": "Use this api to get the parameter \"info_needed\" from the response to check if the booking has pickup or dropoff."
+    },
+    {
+      "name": "shopee_get_booking_tracking_info",
+      "group": "Logistics",
+      "access": "read",
+      "curated": false,
+      "summary": "Use this api to get the logistics tracking information of a booking."
+    },
+    {
+      "name": "shopee_get_booking_tracking_number",
+      "group": "Logistics",
+      "access": "read",
+      "curated": false,
+      "summary": "After arranging shipment (v2.logistics.ship_booking) for the integrated channel, use this api to get the tracking_number, which is a required parameter for creating shipping labels."
+    },
+    {
+      "name": "shopee_get_mart_packaging_info",
+      "group": "Logistics",
+      "access": "read",
+      "curated": false,
+      "summary": "[Only for ID mart seller] The API allows sellers to retrieve their current packaging fee settings."
+    },
+    {
+      "name": "shopee_get_mass_shipping_parameter",
+      "group": "Logistics",
+      "access": "read",
+      "curated": false,
+      "summary": "Use this api to check if package support pickup, dropoff, non-integrated."
+    },
+    {
+      "name": "shopee_get_mass_tracking_number",
+      "group": "Logistics",
+      "access": "read",
+      "curated": false,
+      "summary": "After arranging shipment (v2.logistics.mass_ship_order) for the integrated channel, use this api to get the tracking_number, which is a required parameter for creating shipping labels."
+    },
+    {
+      "name": "shopee_get_operating_hour_restrictions",
+      "group": "Logistics",
+      "access": "read",
+      "curated": false,
+      "summary": "This API is designed to retrieve all restrictions related to inputting operating hours for the v2.logistics.update_operating_hours function."
+    },
+    {
+      "name": "shopee_get_operating_hours",
+      "group": "Logistics",
+      "access": "read",
+      "curated": false,
+      "summary": "This API is utilized to retrieve the existing operating hours of sellers including Pickup Operating Hours, Special Hours, Instant Operating Hours, and Shop Collection Operating Hours."
+    },
+    {
+      "name": "shopee_get_pause_status",
+      "group": "Logistics",
+      "access": "read",
+      "curated": false,
+      "summary": "This API returns the pause status of logistics channels under the shop."
+    },
+    {
+      "name": "shopee_get_shipping_document_data_info",
+      "group": "Logistics",
+      "access": "read",
+      "curated": false,
+      "summary": "Use this api to fetch the logistics information of an order, these info can be used for self-design AWB printing."
+    },
+    {
+      "name": "shopee_get_shipping_document_job_status",
+      "group": "Logistics",
+      "access": "read",
+      "curated": false,
+      "summary": "This API retrieves the status of a shipping document job using the job ID provided."
+    },
+    {
+      "name": "shopee_get_shipping_document_parameter",
+      "group": "Logistics",
+      "access": "read",
+      "curated": false,
+      "summary": "Use this api to get the selectable shipping_document_type and suggested shipping_document_type."
+    },
+    {
+      "name": "shopee_get_tracking_info",
+      "group": "Logistics",
+      "access": "read",
+      "curated": false,
+      "summary": "Use this api to get the logistics tracking information of an order."
+    },
+    {
+      "name": "shopee_mass_ship_order",
+      "group": "Logistics",
+      "access": "write",
+      "curated": false,
+      "summary": "Use this api to initiate logistics including arrange pickup, dropoff or shipment for non-integrated logistic channels."
+    },
+    {
+      "name": "shopee_set_address_config",
+      "group": "Logistics",
+      "access": "write",
+      "curated": false,
+      "summary": "Use this API to set address config of your shop."
+    },
+    {
+      "name": "shopee_set_mart_packaging_info",
+      "group": "Logistics",
+      "access": "write",
+      "curated": false,
+      "summary": "[Only for ID mart seller] This API allows sellers to set up their packaging fee info."
+    },
+    {
+      "name": "shopee_set_pause_status",
+      "group": "Logistics",
+      "access": "write",
+      "curated": false,
+      "summary": "Use this API to set the pause status of logistics channels under the shop."
+    },
+    {
+      "name": "shopee_ship_booking",
+      "group": "Logistics",
+      "access": "write",
+      "curated": false,
+      "summary": "Use this api to initiate logistics including arrange pickup, dropoff."
+    },
+    {
+      "name": "shopee_update_address",
+      "group": "Logistics",
+      "access": "write",
+      "curated": false,
+      "summary": "Use this API to update the address of a shop."
+    },
+    {
+      "name": "shopee_update_channel",
+      "group": "Logistics",
+      "access": "write",
+      "curated": false,
+      "summary": "Use this api to update shop level logistics channel's configuration."
+    },
+    {
+      "name": "shopee_update_operating_hours",
+      "group": "Logistics",
+      "access": "write",
+      "curated": false,
+      "summary": "This API is designed to allow sellers to update their operating hours."
+    },
+    {
+      "name": "shopee_update_self_collection_order_logistics",
+      "group": "Logistics",
+      "access": "write",
+      "curated": false,
+      "summary": "Use this api to update the order status for buyer to collect the orders directly from your pharmacy."
+    },
+    {
+      "name": "shopee_update_shipping_order",
+      "group": "Logistics",
+      "access": "write",
+      "curated": false,
+      "summary": "For pickup method only, use this api to update pickup address and pickup time for packages meet: 1) package's fulfillment status is LOGISTICS_PICKUP_RETRY; or 2) package's fulfillment status is 'LOGISTICS_REQUEST_CREATED' and meets the Instant Order Reschedule Pickup conditions."
+    },
+    {
+      "name": "shopee_update_tracking_status",
+      "group": "Logistics",
+      "access": "write",
+      "curated": false,
+      "summary": "Only available for Brazil sellers."
+    },
+    {
+      "name": "shopee_upload_serviceable_polygon",
+      "group": "Logistics",
+      "access": "write",
+      "curated": false,
+      "summary": "Only available for Brazil sellers."
+    },
+    {
+      "name": "shopee_add_ams_all_products_to_open_campaign",
+      "group": "Ams",
+      "access": "write",
+      "curated": false,
+      "summary": "Add all eligible products into the Open Campaign."
+    },
+    {
+      "name": "shopee_batch_ams_add_products_to_open_campaign",
+      "group": "Ams",
+      "access": "write",
+      "curated": false,
+      "summary": "Batch add products to the Open Campaign for a given list of product IDs."
+    },
+    {
+      "name": "shopee_batch_ams_edit_products_open_campaign_setting",
+      "group": "Ams",
+      "access": "write",
+      "curated": false,
+      "summary": "Batch update open campaign settings for a given list of product IDs."
+    },
+    {
+      "name": "shopee_batch_ams_get_products_suggested_rate",
+      "group": "Ams",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch suggested rates for a given list of product IDs."
+    },
+    {
+      "name": "shopee_batch_ams_remove_products_open_campaign_setting",
+      "group": "Ams",
+      "access": "write",
+      "curated": false,
+      "summary": "Batch update products from Open Campaign for a given list of product IDs."
+    },
+    {
+      "name": "shopee_create_ams_new_targeted_campaign",
+      "group": "Ams",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new campaign with custom product & affiliate selections, and basic info filling."
+    },
+    {
+      "name": "shopee_edit_ams_affiliate_list_of_targeted_campaign",
+      "group": "Ams",
+      "access": "write",
+      "curated": false,
+      "summary": "Modify the selected affiliate list in an existing target campaign."
+    },
+    {
+      "name": "shopee_edit_ams_all_products_open_campaign_setting",
+      "group": "Ams",
+      "access": "write",
+      "curated": false,
+      "summary": "Update for all products in the Open Campaign."
+    },
+    {
+      "name": "shopee_edit_ams_product_list_of_targeted_campaign",
+      "group": "Ams",
+      "access": "write",
+      "curated": false,
+      "summary": "Modify the selected product list in an existing target campaign."
+    },
+    {
+      "name": "shopee_get_ams_affiliate_performance",
+      "group": "Ams",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve affiliate performance of the shop."
+    },
+    {
+      "name": "shopee_get_ams_auto_add_new_product_toggle_status",
+      "group": "Ams",
+      "access": "read",
+      "curated": false,
+      "summary": "Check if auto-add new product is currently enabled."
+    },
+    {
+      "name": "shopee_get_ams_campaign_key_metrics_performance",
+      "group": "Ams",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve key metrics for Open and Targeted campaigns."
+    },
+    {
+      "name": "shopee_get_ams_content_performance",
+      "group": "Ams",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve content performance of the shop."
+    },
+    {
+      "name": "shopee_get_ams_conversion_report",
+      "group": "Ams",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve the shop's conversion report with details about each order, item, affiliate, campaign.You can filter results using one or multiple time ranges, and the final result will be the intersection of these ranges."
+    },
+    {
+      "name": "shopee_get_ams_managed_affiliate_list",
+      "group": "Ams",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns affiliates that are saved to managed affiliate list."
+    },
+    {
+      "name": "shopee_get_ams_open_campaign_added_product",
+      "group": "Ams",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve all products currently in the Open Campaign, including campaign status, commission rate, and promotion period."
+    },
+    {
+      "name": "shopee_get_ams_open_campaign_batch_task_result",
+      "group": "Ams",
+      "access": "read",
+      "curated": false,
+      "summary": "Get open campaign batch task result."
+    },
+    {
+      "name": "shopee_get_ams_open_campaign_not_added_product",
+      "group": "Ams",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve eligible products not yet added to the Open Campaign."
+    },
+    {
+      "name": "shopee_get_ams_open_campaign_performance",
+      "group": "Ams",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve all products in the Open Campaign along with performance data."
+    },
+    {
+      "name": "shopee_get_ams_optimization_suggestion_product",
+      "group": "Ams",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve products with suggestions to improve performance."
+    },
+    {
+      "name": "shopee_get_ams_performance_data_update_time",
+      "group": "Ams",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve the latest date of AMS dashboard data metrics update."
+    },
+    {
+      "name": "shopee_get_ams_product_performance",
+      "group": "Ams",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve product performance of the shop."
+    },
+    {
+      "name": "shopee_get_ams_recommended_affiliate_list",
+      "group": "Ams",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns top 200 recommended affiliates that can be added to a campaign."
+    },
+    {
+      "name": "shopee_get_ams_shop_performance",
+      "group": "Ams",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve overall key metrics for all channels or specific channels."
+    },
+    {
+      "name": "shopee_get_ams_shop_suggested_rate",
+      "group": "Ams",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve suggested rates for all eligible products."
+    },
+    {
+      "name": "shopee_get_ams_targeted_campaign_addable_product_list",
+      "group": "Ams",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of products that can be added to a targeted campaign."
+    },
+    {
+      "name": "shopee_get_ams_targeted_campaign_list",
+      "group": "Ams",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve all current targeted campaigns created by the seller."
+    },
+    {
+      "name": "shopee_get_ams_targeted_campaign_performance",
+      "group": "Ams",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a list of Targeted Campaigns and their performance data."
+    },
+    {
+      "name": "shopee_get_ams_targeted_campaign_settings",
+      "group": "Ams",
+      "access": "read",
+      "curated": false,
+      "summary": "For each campaign, return: campaign basic info (name, status, promotion period, message), selected product list (with product name & ID), selected affiliate list (with affiliate names)."
+    },
+    {
+      "name": "shopee_get_ams_validation_list",
+      "group": "Ams",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve the seller's AMS validation bill."
+    },
+    {
+      "name": "shopee_get_ams_validation_report",
+      "group": "Ams",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve detailed information for a specific validation bill."
+    },
+    {
+      "name": "shopee_query_ams_affiliate_list",
+      "group": "Ams",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve affiliate information by affiliate id."
+    },
+    {
+      "name": "shopee_remove_ams_all_products_open_campaign_setting",
+      "group": "Ams",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove the entire product list of Open Campaign."
+    },
+    {
+      "name": "shopee_terminate_ams_targeted_campaign",
+      "group": "Ams",
+      "access": "write",
+      "curated": false,
+      "summary": "Change target campaign status to \"terminated\" to stop all affiliate promotion activity."
+    },
+    {
+      "name": "shopee_update_ams_auto_add_new_product_setting",
+      "group": "Ams",
+      "access": "write",
+      "curated": false,
+      "summary": "Change auto-add toggle and default commission rate setting."
+    },
+    {
+      "name": "shopee_update_ams_basic_info_of_targeted_campaign",
+      "group": "Ams",
+      "access": "write",
+      "curated": false,
+      "summary": "Edit campaign name, promotion period, message, and budget (if the shop is whitelisted) of target campaign."
+    },
+    {
+      "name": "shopee_add_global_item",
+      "group": "Global product",
+      "access": "write",
+      "curated": false,
+      "summary": "Add global item."
+    },
+    {
+      "name": "shopee_add_global_model",
+      "group": "Global product",
+      "access": "write",
+      "curated": false,
+      "summary": "Add global model."
+    },
+    {
+      "name": "shopee_check_global_product_size_chart_support",
+      "group": "Global product",
+      "access": "read",
+      "curated": false,
+      "summary": "Get category support size chart."
+    },
+    {
+      "name": "shopee_create_global_product_publish_task",
+      "group": "Global product",
+      "access": "write",
+      "curated": false,
+      "summary": "Create publish task for global item."
+    },
+    {
+      "name": "shopee_delete_global_item",
+      "group": "Global product",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete global item."
+    },
+    {
+      "name": "shopee_delete_global_model",
+      "group": "Global product",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete global model."
+    },
+    {
+      "name": "shopee_get_global_item_id",
+      "group": "Global product",
+      "access": "read",
+      "curated": false,
+      "summary": "Get get_global_item_id by item_id."
+    },
+    {
+      "name": "shopee_get_global_item_info",
+      "group": "Global product",
+      "access": "read",
+      "curated": false,
+      "summary": "Get global item info.Only for China mainland sellers and Korean sellers."
+    },
+    {
+      "name": "shopee_get_global_item_limit",
+      "group": "Global product",
+      "access": "read",
+      "curated": false,
+      "summary": "Get global item upload control."
+    },
+    {
+      "name": "shopee_get_global_item_list",
+      "group": "Global product",
+      "access": "read",
+      "curated": false,
+      "summary": "Get global item id list."
+    },
+    {
+      "name": "shopee_get_global_model_list",
+      "group": "Global product",
+      "access": "read",
+      "curated": false,
+      "summary": "Get global model list."
+    },
+    {
+      "name": "shopee_get_global_product_attribute_tree",
+      "group": "Global product",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the mtsku attribute trees for categories."
+    },
+    {
+      "name": "shopee_get_global_product_brand_list",
+      "group": "Global product",
+      "access": "read",
+      "curated": false,
+      "summary": "Use this call to get a list of brand."
+    },
+    {
+      "name": "shopee_get_global_product_category",
+      "group": "Global product",
+      "access": "read",
+      "curated": false,
+      "summary": "Get global category."
+    },
+    {
+      "name": "shopee_get_global_product_local_adjustment_rate",
+      "group": "Global product",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves the adjustment rate that converts CB stock price into local-warehouse price for a specific shop."
+    },
+    {
+      "name": "shopee_get_global_product_publish_task_result",
+      "group": "Global product",
+      "access": "read",
+      "curated": false,
+      "summary": "Get publish task result for global item."
+    },
+    {
+      "name": "shopee_get_global_product_publishable_shop",
+      "group": "Global product",
+      "access": "read",
+      "curated": false,
+      "summary": "Get publishable shop list for global item."
+    },
+    {
+      "name": "shopee_get_global_product_published_list",
+      "group": "Global product",
+      "access": "read",
+      "curated": false,
+      "summary": "Get published item list of global item."
+    },
+    {
+      "name": "shopee_get_global_product_recommend_attribute",
+      "group": "Global product",
+      "access": "read",
+      "curated": false,
+      "summary": "Get recommend attributes."
+    },
+    {
+      "name": "shopee_get_global_product_shop_publishable_status",
+      "group": "Global product",
+      "access": "read",
+      "curated": false,
+      "summary": "Get publishable shop list for global item in pages."
+    },
+    {
+      "name": "shopee_get_global_product_size_chart_detail",
+      "group": "Global product",
+      "access": "read",
+      "curated": false,
+      "summary": "Get new size chart detail."
+    },
+    {
+      "name": "shopee_get_global_product_size_chart_list",
+      "group": "Global product",
+      "access": "read",
+      "curated": false,
+      "summary": "Get size chart list."
+    },
+    {
+      "name": "shopee_get_global_product_variations",
+      "group": "Global product",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the standardized tier variation defined by Shopee, which is currently a three-layer tree structure."
+    },
+    {
+      "name": "shopee_init_global_product_tier_variation",
+      "group": "Global product",
+      "access": "write",
+      "curated": false,
+      "summary": "Only for China mainland sellers and Korean sellers."
+    },
+    {
+      "name": "shopee_recommend_global_product_category",
+      "group": "Global product",
+      "access": "read",
+      "curated": false,
+      "summary": "Recommend category by item name."
+    },
+    {
+      "name": "shopee_search_global_attribute_value_list",
+      "group": "Global product",
+      "access": "read",
+      "curated": false,
+      "summary": "this api is for searching attribute value list for attribute with support_search_value flag."
+    },
+    {
+      "name": "shopee_set_global_product_sync_field",
+      "group": "Global product",
+      "access": "write",
+      "curated": false,
+      "summary": "Set auto sync field."
+    },
+    {
+      "name": "shopee_update_global_item",
+      "group": "Global product",
+      "access": "write",
+      "curated": false,
+      "summary": "Update global item."
+    },
+    {
+      "name": "shopee_update_global_model",
+      "group": "Global product",
+      "access": "write",
+      "curated": false,
+      "summary": "Update global model."
+    },
+    {
+      "name": "shopee_update_global_product_local_adjustment_rate",
+      "group": "Global product",
+      "access": "write",
+      "curated": false,
+      "summary": "A multiplier that automatically converts your CB stock price into the local-warehouse price."
+    },
+    {
+      "name": "shopee_update_global_product_price",
+      "group": "Global product",
+      "access": "write",
+      "curated": false,
+      "summary": "Update global price."
+    },
+    {
+      "name": "shopee_update_global_product_size_chart",
+      "group": "Global product",
+      "access": "write",
+      "curated": false,
+      "summary": "Update size chart for global item."
+    },
+    {
+      "name": "shopee_update_global_product_stock",
+      "group": "Global product",
+      "access": "write",
+      "curated": false,
+      "summary": "Update global stock."
+    },
+    {
+      "name": "shopee_update_global_product_tier_variation",
+      "group": "Global product",
+      "access": "write",
+      "curated": false,
+      "summary": "Update global product tier variation."
+    },
+    {
+      "name": "shopee_add_livestream_item_list",
+      "group": "Livestream",
+      "access": "write",
+      "curated": false,
+      "summary": "Add items to item bag."
+    },
+    {
+      "name": "shopee_apply_livestream_item_set",
+      "group": "Livestream",
+      "access": "write",
+      "curated": false,
+      "summary": "Add product set to item bag."
+    },
+    {
+      "name": "shopee_ban_livestream_user_comment",
+      "group": "Livestream",
+      "access": "write",
+      "curated": false,
+      "summary": "Ban the user from posting comments."
+    },
+    {
+      "name": "shopee_check_ads_create_gms_product_campaign_eligibility",
+      "group": "Ads",
+      "access": "read",
+      "curated": false,
+      "summary": "Check the seller's eligibility in creating a GMS campaign."
+    },
+    {
+      "name": "shopee_create_ads_gms_product_campaign",
+      "group": "Ads",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a GMS campaign."
+    },
+    {
+      "name": "shopee_create_auto_product_ads",
+      "group": "Ads",
+      "access": "write",
+      "curated": false,
+      "summary": "Use this API to create Auto Product Ads."
+    },
+    {
+      "name": "shopee_create_livestream_session",
+      "group": "Livestream",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new live stream, include basic information, like cover, title, description, type (test live or normal live)."
+    },
+    {
+      "name": "shopee_create_manual_product_ads",
+      "group": "Ads",
+      "access": "write",
+      "curated": false,
+      "summary": "Use this API to create Manual Selection Product Ads."
+    },
+    {
+      "name": "shopee_delete_livestream_item_list",
+      "group": "Livestream",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete items from item bag."
+    },
+    {
+      "name": "shopee_delete_livestream_show_item",
+      "group": "Livestream",
+      "access": "write",
+      "curated": false,
+      "summary": "Unshow showing item."
+    },
+    {
+      "name": "shopee_edit_ads_gms_item_product_campaign",
+      "group": "Ads",
+      "access": "write",
+      "curated": false,
+      "summary": "Add/remove items to/from the GMS Campaign."
+    },
+    {
+      "name": "shopee_edit_ads_gms_product_campaign",
+      "group": "Ads",
+      "access": "write",
+      "curated": false,
+      "summary": "Edit a GMS campaign."
+    },
+    {
+      "name": "shopee_edit_ads_manual_product_ad_keywords",
+      "group": "Ads",
+      "access": "write",
+      "curated": false,
+      "summary": "Use this API to edit Manual Selection Product Ad Keywords."
+    },
+    {
+      "name": "shopee_edit_auto_product_ads",
+      "group": "Ads",
+      "access": "write",
+      "curated": false,
+      "summary": "Use this API to edit Auto Product Ads."
+    },
+    {
+      "name": "shopee_edit_manual_product_ads",
+      "group": "Ads",
+      "access": "write",
+      "curated": false,
+      "summary": "Use this API to edit Manual Selection Product Ads."
+    },
+    {
+      "name": "shopee_end_livestream_session",
+      "group": "Livestream",
+      "access": "write",
+      "curated": false,
+      "summary": "End Live."
+    },
+    {
+      "name": "shopee_get_ads_create_product_ad_budget_suggestion",
+      "group": "Ads",
+      "access": "read",
+      "curated": false,
+      "summary": "Call this API to get budget suggestion for product ads creation."
+    },
+    {
+      "name": "shopee_get_ads_facil_shop_rate",
+      "group": "Ads",
+      "access": "read",
+      "curated": false,
+      "summary": "Get shop rate for Ads Facil Program."
+    },
+    {
+      "name": "shopee_get_ads_gms_campaign_performance",
+      "group": "Ads",
+      "access": "read",
+      "curated": false,
+      "summary": "Get GMS Campaign performance."
+    },
+    {
+      "name": "shopee_get_ads_gms_item_performance",
+      "group": "Ads",
+      "access": "read",
+      "curated": false,
+      "summary": "Get GMS Item performance 1."
+    },
+    {
+      "name": "shopee_get_ads_product_campaign_daily_performance",
+      "group": "Ads",
+      "access": "read",
+      "curated": false,
+      "summary": "Use this API to get Product level ads multiple-days daily performance."
+    },
+    {
+      "name": "shopee_get_ads_product_campaign_hourly_performance",
+      "group": "Ads",
+      "access": "read",
+      "curated": false,
+      "summary": "Use this API to get Product level ads single-day hourly performance."
+    },
+    {
+      "name": "shopee_get_ads_product_level_campaign_id_list",
+      "group": "Ads",
+      "access": "read",
+      "curated": false,
+      "summary": "Call this API to fetch all the product campaign ids displayed on advertiser platform under a specific Shop."
+    },
+    {
+      "name": "shopee_get_ads_product_level_campaign_setting_info",
+      "group": "Ads",
+      "access": "read",
+      "curated": false,
+      "summary": "Call this API to fetch all the campaign setting info under this Shop."
+    },
+    {
+      "name": "shopee_get_ads_product_recommended_roi_target",
+      "group": "Ads",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Product Recommended ROI Target."
+    },
+    {
+      "name": "shopee_get_ads_recommended_item_list",
+      "group": "Ads",
+      "access": "read",
+      "curated": false,
+      "summary": "Use this API to get the list of recommended SKU (Shop level) with the corresponding tag, i.e top search/best selling/best ROI tag."
+    },
+    {
+      "name": "shopee_get_ads_recommended_keyword_list",
+      "group": "Ads",
+      "access": "read",
+      "curated": false,
+      "summary": "Use this API to get the list of Recommended keywords by item and optionally a search keyword."
+    },
+    {
+      "name": "shopee_get_ads_shop_toggle_info",
+      "group": "Ads",
+      "access": "read",
+      "curated": false,
+      "summary": "Use this API to get Shop level info - i.e. seller's toggle status is on/off."
+    },
+    {
+      "name": "shopee_get_all_cpc_ads_daily_performance",
+      "group": "Ads",
+      "access": "read",
+      "curated": false,
+      "summary": "Use this API to get Shop level CPC ads multiple-days daily performance."
+    },
+    {
+      "name": "shopee_get_all_cpc_ads_hourly_performance",
+      "group": "Ads",
+      "access": "read",
+      "curated": false,
+      "summary": "Use this API to get Shop level CPC ads single-date hourly performance."
+    },
+    {
+      "name": "shopee_get_livestream_item_count",
+      "group": "Livestream",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the number of items in the shopping bag, including the current number of items in the shopping bag, the upper limit of the number, etc."
+    },
+    {
+      "name": "shopee_get_livestream_item_list",
+      "group": "Livestream",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the detail information of item in item bag, including item id, item serial number, etc.(For TW, ID, TH, PH, MY, SG, VN)."
+    },
+    {
+      "name": "shopee_get_livestream_item_set_item_list",
+      "group": "Livestream",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the item list of the product set, including item name, id, etc."
+    },
+    {
+      "name": "shopee_get_livestream_item_set_list",
+      "group": "Livestream",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the product set of the live stream, including the product set name, id, and item number."
+    },
+    {
+      "name": "shopee_get_livestream_latest_comment_list",
+      "group": "Livestream",
+      "access": "read",
+      "curated": false,
+      "summary": "Get live stream room comments in the last 10 seconds, including user id, user name, comment id, comment content, and comment time."
+    },
+    {
+      "name": "shopee_get_livestream_like_item_list",
+      "group": "Livestream",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the item list of My Likes tab.(For TW, ID, TH, PH, MY, SG, VN)."
+    },
+    {
+      "name": "shopee_get_livestream_recent_item_list",
+      "group": "Livestream",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the item list of the Recently tab."
+    },
+    {
+      "name": "shopee_get_livestream_session_detail",
+      "group": "Livestream",
+      "access": "read",
+      "curated": false,
+      "summary": "Get basic information about the live streaming room, including cover, title, description, type (test live or normal live), create time, update time, stream url, etc."
+    },
+    {
+      "name": "shopee_get_livestream_session_item_metric",
+      "group": "Livestream",
+      "access": "read",
+      "curated": false,
+      "summary": "Get real-time indicator data of live stream products, including product clicks, add-to-cart, etc."
+    },
+    {
+      "name": "shopee_get_livestream_session_metric",
+      "group": "Livestream",
+      "access": "read",
+      "curated": false,
+      "summary": "Get real-time indicator data of the live stream room, including the number of likes, comments, shares, views, etc.(For TW, ID, TH, PH, MY, SG, VN)."
+    },
+    {
+      "name": "shopee_get_livestream_show_item",
+      "group": "Livestream",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the showing item."
+    },
+    {
+      "name": "shopee_list_ads_gms_user_deleted_item",
+      "group": "Ads",
+      "access": "read",
+      "curated": false,
+      "summary": "List GMS items that have been removed from the Campaign by seller."
+    },
+    {
+      "name": "shopee_post_livestream_comment",
+      "group": "Livestream",
+      "access": "write",
+      "curated": false,
+      "summary": "Post comment in the live stream as streamer."
+    },
+    {
+      "name": "shopee_start_livestream_session",
+      "group": "Livestream",
+      "access": "write",
+      "curated": false,
+      "summary": "Start Live."
+    },
+    {
+      "name": "shopee_unban_livestream_user_comment",
+      "group": "Livestream",
+      "access": "write",
+      "curated": false,
+      "summary": "Unban an user from posting comments."
+    },
+    {
+      "name": "shopee_update_livestream_item_list",
+      "group": "Livestream",
+      "access": "write",
+      "curated": false,
+      "summary": "Update the order of items in item bag."
+    },
+    {
+      "name": "shopee_update_livestream_session",
+      "group": "Livestream",
+      "access": "write",
+      "curated": false,
+      "summary": "Update live stream information, including cover, title, description, and type (test live or normal live)."
+    },
+    {
+      "name": "shopee_update_livestream_show_item",
+      "group": "Livestream",
+      "access": "write",
+      "curated": false,
+      "summary": "Set the showing item."
+    },
+    {
+      "name": "shopee_upload_livestream_image",
+      "group": "Livestream",
+      "access": "write",
+      "curated": false,
+      "summary": "Upload an image as the live stream cover.(For TW, ID, TH, PH, MY, SG, VN)."
+    },
+    {
+      "name": "shopee_download_fbs_invoices",
+      "group": "Order",
+      "access": "read",
+      "curated": false,
+      "summary": "This API allows you to download FBS invoices."
+    },
+    {
+      "name": "shopee_download_invoice_doc",
+      "group": "Order",
+      "access": "read",
+      "curated": false,
+      "summary": "This endpoint only for PH and BR local seller."
+    },
+    {
+      "name": "shopee_generate_fbs_invoices",
+      "group": "Order",
+      "access": "read",
+      "curated": false,
+      "summary": "This API creates a task to download a specific tax document (e.g., sales invoice, remessa invoice) for the seller's account, available only after the document is issued by the system as part of the Fulfilled by Shopee (FBS) process."
+    },
+    {
+      "name": "shopee_get_booking_detail",
+      "group": "Order",
+      "access": "read",
+      "curated": false,
+      "summary": "Use this api to get booking detail."
+    },
+    {
+      "name": "shopee_get_booking_list",
+      "group": "Order",
+      "access": "read",
+      "curated": false,
+      "summary": "Use this api to search bookings."
+    },
+    {
+      "name": "shopee_get_buyer_invoice_info",
+      "group": "Order",
+      "access": "read",
+      "curated": false,
+      "summary": "API to obtain buyer submitted invoice info for VN, TH and PH local sellers only."
+    },
+    {
+      "name": "shopee_get_estimate_cancel_value",
+      "group": "Order",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns the estimated refund value for a partial order cancellation given the specified items to cancel."
+    },
+    {
+      "name": "shopee_get_fbs_invoices_result",
+      "group": "Order",
+      "access": "read",
+      "curated": false,
+      "summary": "This API allows you to consult the status of a previously requested batch download for FBS tax documents."
+    },
+    {
+      "name": "shopee_get_package_detail",
+      "group": "Order",
+      "access": "read",
+      "curated": false,
+      "summary": "Use this api to get package detail."
+    },
+    {
+      "name": "shopee_get_pending_buyer_invoice_order_list",
+      "group": "Order",
+      "access": "read",
+      "curated": false,
+      "summary": "This endpoint only for PH and BR local sellers only."
+    },
+    {
+      "name": "shopee_get_shipment_list",
+      "group": "Order",
+      "access": "read",
+      "curated": false,
+      "summary": "Use this api to get order list which order_status is READY_TO_SHIP or RETRY_SHIP to start process the whole shipping progress."
+    },
+    {
+      "name": "shopee_get_warehouse_filter_config",
+      "group": "Order",
+      "access": "read",
+      "curated": false,
+      "summary": "For multi-warehouse shops, return all warehouses with packages that have not been SHIPPED including product_location_id and address_id."
+    },
+    {
+      "name": "shopee_handle_prescription_check",
+      "group": "Order",
+      "access": "write",
+      "curated": false,
+      "summary": "Use this API to approve or reject a prescription."
+    },
+    {
+      "name": "shopee_search_package_list",
+      "group": "Order",
+      "access": "read",
+      "curated": false,
+      "summary": "Use this API to search the list of packages that have not been SHIPPED to proceed arranging shipment, and it supports various filters and sort fields."
+    },
+    {
+      "name": "shopee_set_note",
+      "group": "Order",
+      "access": "write",
+      "curated": false,
+      "summary": "Use this api to set note for an order."
+    },
+    {
+      "name": "shopee_split_order",
+      "group": "Order",
+      "access": "write",
+      "curated": false,
+      "summary": "Use this api to split an order into multiple packages."
+    },
+    {
+      "name": "shopee_unsplit_order",
+      "group": "Order",
+      "access": "write",
+      "curated": false,
+      "summary": "Use this ai to undo split of order."
+    },
+    {
+      "name": "shopee_upload_invoice_doc",
+      "group": "Order",
+      "access": "write",
+      "curated": false,
+      "summary": "This endpoint is for PH and BR local seller."
+    },
+    {
+      "name": "shopee_bind_courier_delivery_first_mile_tracking_number",
+      "group": "First mile",
+      "access": "write",
+      "curated": false,
+      "summary": "Use this api to bind first mile tracking number for courier delivery method."
+    },
+    {
+      "name": "shopee_bind_first_mile_tracking_number",
+      "group": "First mile",
+      "access": "write",
+      "curated": false,
+      "summary": "Use this api to bind first mile tracking number."
+    },
+    {
+      "name": "shopee_cancel_courier_delivery_first_mile_tracking_number",
+      "group": "First mile",
+      "access": "write",
+      "curated": false,
+      "summary": "Use this api to cancel first mile tracking number for courier delivery method."
+    },
+    {
+      "name": "shopee_generate_and_bind_first_mile_tracking_number",
+      "group": "First mile",
+      "access": "write",
+      "curated": false,
+      "summary": "Use this api to generate first mile tracking number for courier delivery method."
+    },
+    {
+      "name": "shopee_generate_first_mile_tracking_number",
+      "group": "First mile",
+      "access": "write",
+      "curated": false,
+      "summary": "Use this api to generate first mile tracking number."
+    },
+    {
+      "name": "shopee_generate_income_report",
+      "group": "Payment",
+      "access": "read",
+      "curated": false,
+      "summary": "Trigger income report generation."
+    },
+    {
+      "name": "shopee_generate_income_statement",
+      "group": "Payment",
+      "access": "read",
+      "curated": false,
+      "summary": "Trigger income statement generation."
+    },
+    {
+      "name": "shopee_get_billing_transaction_info",
+      "group": "Payment",
+      "access": "read",
+      "curated": false,
+      "summary": "This API is applicable for Cross Border (CB) sellers only to get the detailed payout transaction data, both released and to-be released transaction can be found in here."
+    },
+    {
+      "name": "shopee_get_escrow_detail_batch",
+      "group": "Payment",
+      "access": "read",
+      "curated": false,
+      "summary": "Use this API to fetch the details of order income by batch."
+    },
+    {
+      "name": "shopee_get_escrow_list",
+      "group": "Payment",
+      "access": "read",
+      "curated": false,
+      "summary": "Use this API to fetch the accounting list of order."
+    },
+    {
+      "name": "shopee_get_first_mile_channel_list",
+      "group": "First mile",
+      "access": "read",
+      "curated": false,
+      "summary": "Use this api to get first mile channel list."
+    },
+    {
+      "name": "shopee_get_first_mile_courier_delivery_channel_list",
+      "group": "First mile",
+      "access": "read",
+      "curated": false,
+      "summary": "Use this api to get courier information for courier delivery method."
+    },
+    {
+      "name": "shopee_get_first_mile_courier_delivery_detail",
+      "group": "First mile",
+      "access": "read",
+      "curated": false,
+      "summary": "Use this api to get first mile detail for courier delivery method."
+    },
+    {
+      "name": "shopee_get_first_mile_courier_delivery_tracking_number_list",
+      "group": "First mile",
+      "access": "read",
+      "curated": false,
+      "summary": "Use this api to get tracking number for courier delivery method."
+    },
+    {
+      "name": "shopee_get_first_mile_courier_delivery_waybill",
+      "group": "First mile",
+      "access": "read",
+      "curated": false,
+      "summary": "Use this api to get first mile waybill file for courier delivery method."
+    },
+    {
+      "name": "shopee_get_first_mile_detail",
+      "group": "First mile",
+      "access": "read",
+      "curated": false,
+      "summary": "Use this api to get first mile detail."
+    },
+    {
+      "name": "shopee_get_first_mile_tracking_number_list",
+      "group": "First mile",
+      "access": "read",
+      "curated": false,
+      "summary": "Use this api to get first mile tracking number list."
+    },
+    {
+      "name": "shopee_get_first_mile_transit_warehouse_list",
+      "group": "First mile",
+      "access": "read",
+      "curated": false,
+      "summary": "Use this api to get transit warehouse list which is used for first mile tracking number generation for courier delivery method."
+    },
+    {
+      "name": "shopee_get_first_mile_unbind_order_list",
+      "group": "First mile",
+      "access": "read",
+      "curated": false,
+      "summary": "Use this api to get unbind order list."
+    },
+    {
+      "name": "shopee_get_first_mile_waybill",
+      "group": "First mile",
+      "access": "read",
+      "curated": false,
+      "summary": "Use this api to get first mile waybill file."
+    },
+    {
+      "name": "shopee_get_first_mile_waybill_filelink",
+      "group": "First mile",
+      "access": "read",
+      "curated": false,
+      "summary": "Use this api to get first mile waybill file link."
+    },
+    {
+      "name": "shopee_get_income_detail",
+      "group": "Payment",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves detailed order-level income information across various income statuses for a specified time period."
+    },
+    {
+      "name": "shopee_get_income_overview",
+      "group": "Payment",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a consolidated snapshot of the seller’s income amounts categorized by income status for a specified shop."
+    },
+    {
+      "name": "shopee_get_income_report",
+      "group": "Payment",
+      "access": "read",
+      "curated": false,
+      "summary": "To query income report status and provide file link if the income report is ready to be downloaded."
+    },
+    {
+      "name": "shopee_get_income_statement",
+      "group": "Payment",
+      "access": "read",
+      "curated": false,
+      "summary": "To query income statement status and provide file link if the income statement is ready to be downloaded."
+    },
+    {
+      "name": "shopee_get_item_installment_status",
+      "group": "Payment",
+      "access": "read",
+      "curated": false,
+      "summary": "Get item installment tenures.Only for TH、TW."
+    },
+    {
+      "name": "shopee_get_payment_method_list",
+      "group": "Payment",
+      "access": "read",
+      "curated": false,
+      "summary": "Obtain payment method (no authentication required)."
+    },
+    {
+      "name": "shopee_get_payout_detail",
+      "group": "Payment",
+      "access": "read",
+      "curated": false,
+      "summary": "This API is applicable for Cross Border (CB) sellers only to get the shop's payout data, such as the payout amount, currency, FX rate, the payout's associated order income and adjustment records etc."
+    },
+    {
+      "name": "shopee_get_payout_info",
+      "group": "Payment",
+      "access": "read",
+      "curated": false,
+      "summary": "This is a new API which applicable for Cross Border (CB) sellers only to get the shop's payout data, will be used for the original API v2.get_payout_details replacement, we provide data such as the payout amount, currency, FX rate, the payout's associated order income and adjustment records etc."
+    },
+    {
+      "name": "shopee_get_shop_installment_status",
+      "group": "Payment",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the installment state of shop."
+    },
+    {
+      "name": "shopee_set_item_installment_status",
+      "group": "Payment",
+      "access": "write",
+      "curated": false,
+      "summary": "Set item installment.Only for TH、TW."
+    },
+    {
+      "name": "shopee_set_shop_installment_status",
+      "group": "Payment",
+      "access": "write",
+      "curated": false,
+      "summary": "Sets the staging capability of shop level."
+    },
+    {
+      "name": "shopee_unbind_first_mile_tracking_number",
+      "group": "First mile",
+      "access": "write",
+      "curated": false,
+      "summary": "Use this api to unbind first mile."
+    },
+    {
+      "name": "shopee_unbind_first_mile_tracking_number_all",
+      "group": "First mile",
+      "access": "write",
+      "curated": false,
+      "summary": "Use this api to unbind orders from first mile tracking number or binding ID."
+    },
+    {
+      "name": "shopee_accept_return_offer",
+      "group": "Returns",
+      "access": "write",
+      "curated": false,
+      "summary": "Shopee v2.returns.accept_offer."
+    },
+    {
+      "name": "shopee_cancel_return_dispute",
+      "group": "Returns",
+      "access": "write",
+      "curated": false,
+      "summary": "Sellers can only cancel compensation disputes, not normal disputes."
+    },
+    {
+      "name": "shopee_confirm_return",
+      "group": "Returns",
+      "access": "write",
+      "curated": false,
+      "summary": "Confirm refund."
+    },
+    {
+      "name": "shopee_convert_return_image",
+      "group": "Returns",
+      "access": "write",
+      "curated": false,
+      "summary": "Convert a specific format and pictures within 10M into url."
+    },
+    {
+      "name": "shopee_delete_video",
+      "group": "Video",
+      "access": "write",
+      "curated": false,
+      "summary": "Use this API to delete video."
+    },
+    {
+      "name": "shopee_dispute_return",
+      "group": "Returns",
+      "access": "write",
+      "curated": false,
+      "summary": "Dispute return."
+    },
+    {
+      "name": "shopee_edit_video_info",
+      "group": "Video",
+      "access": "write",
+      "curated": false,
+      "summary": "You need to call v2.media.init_video_upload, v2.media.upload_video_part, and v2.media.complete_video_upload to upload the video, and call the v2.media.get_video_upload_result to get the video_upload_id of uploaded video first, then call this API to set video post information."
+    },
+    {
+      "name": "shopee_get_return_available_solutions",
+      "group": "Returns",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the available solutions offered to buyers."
+    },
+    {
+      "name": "shopee_get_return_dispute_reason",
+      "group": "Returns",
+      "access": "read",
+      "curated": false,
+      "summary": "To get the dispute return reason."
+    },
+    {
+      "name": "shopee_get_return_reverse_tracking_info",
+      "group": "Returns",
+      "access": "read",
+      "curated": false,
+      "summary": "Get reverse and post-return logistics information of return request."
+    },
+    {
+      "name": "shopee_get_return_shipping_carrier",
+      "group": "Returns",
+      "access": "read",
+      "curated": false,
+      "summary": "Use this API to get the list of shipping carriers and request parameters needed before calling v2.returns.upload_shipping_proof."
+    },
+    {
+      "name": "shopee_get_video_cover_list",
+      "group": "Video",
+      "access": "read",
+      "curated": false,
+      "summary": "You need to call v2.media.init_video_upload, v2.media.upload_video_part, and v2.media.complete_video_upload to upload the video, and call the v2.media.get_video_upload_result to get the video_upload_id of uploaded video."
+    },
+    {
+      "name": "shopee_get_video_detail",
+      "group": "Video",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the detail information of video."
+    },
+    {
+      "name": "shopee_get_video_detail_audience_distribution",
+      "group": "Video",
+      "access": "read",
+      "curated": false,
+      "summary": "Get detailed audience distribution data for individual post Shopee Video."
+    },
+    {
+      "name": "shopee_get_video_detail_metric_trend",
+      "group": "Video",
+      "access": "read",
+      "curated": false,
+      "summary": "Get detailed metric trend data for individual post Shopee Video."
+    },
+    {
+      "name": "shopee_get_video_detail_performance",
+      "group": "Video",
+      "access": "read",
+      "curated": false,
+      "summary": "Get detailed performance data for individual post Shopee Video."
+    },
+    {
+      "name": "shopee_get_video_detail_product_performance",
+      "group": "Video",
+      "access": "read",
+      "curated": false,
+      "summary": "Get performance data for products linked with individual post Shopee Video."
+    },
+    {
+      "name": "shopee_get_video_list",
+      "group": "Video",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the list of video in draft status or video already post to Shopee Video."
+    },
+    {
+      "name": "shopee_get_video_metric_trend",
+      "group": "Video",
+      "access": "read",
+      "curated": false,
+      "summary": "Query video data indicator trends."
+    },
+    {
+      "name": "shopee_get_video_overview_performance",
+      "group": "Video",
+      "access": "read",
+      "curated": false,
+      "summary": "Get overall performance data for all post Shopee Video."
+    },
+    {
+      "name": "shopee_get_video_performance_list",
+      "group": "Video",
+      "access": "read",
+      "curated": false,
+      "summary": "Get specific performance data for individual post Shopee Video."
+    },
+    {
+      "name": "shopee_get_video_product_performance_list",
+      "group": "Video",
+      "access": "read",
+      "curated": false,
+      "summary": "Get specific performance data for products linked with Shopee Video."
+    },
+    {
+      "name": "shopee_get_video_user_demographics",
+      "group": "Video",
+      "access": "read",
+      "curated": false,
+      "summary": "Get user demographics data to better understand the types of viewers that watch your Shopee Video."
+    },
+    {
+      "name": "shopee_offer_return",
+      "group": "Returns",
+      "access": "write",
+      "curated": false,
+      "summary": "Shopee v2.returns.offer."
+    },
+    {
+      "name": "shopee_post_video",
+      "group": "Video",
+      "access": "write",
+      "curated": false,
+      "summary": "You need to call v2.media.init_video_upload, v2.media.upload_video_part, and v2.media.complete_video_upload to upload the video, then call the v2.video.edit_video_info API to set video post information, finally call this API to post the video to Shopee Video."
+    },
+    {
+      "name": "shopee_query_return_proof",
+      "group": "Returns",
+      "access": "read",
+      "curated": false,
+      "summary": "Support sellers to query the evidence uploaded through the upload evidence API."
+    },
+    {
+      "name": "shopee_upload_return_proof",
+      "group": "Returns",
+      "access": "write",
+      "curated": false,
+      "summary": "Support sellers to upload evidence, including text and pictures and videos converted into URLs."
+    },
+    {
+      "name": "shopee_upload_return_shipping_proof",
+      "group": "Returns",
+      "access": "write",
+      "curated": false,
+      "summary": "Use this API to upload shipping proof."
+    },
+    {
+      "name": "shopee_add_add_on_deal",
+      "group": "Add on deal",
+      "access": "write",
+      "curated": false,
+      "summary": "Add Add-on Deal."
+    },
+    {
+      "name": "shopee_add_add_on_deal_main_item",
+      "group": "Add on deal",
+      "access": "write",
+      "curated": false,
+      "summary": "Add Add-on Deal Main Item."
+    },
+    {
+      "name": "shopee_add_add_on_deal_sub_item",
+      "group": "Add on deal",
+      "access": "write",
+      "curated": false,
+      "summary": "Add Add-on Deal Sub Item."
+    },
+    {
+      "name": "shopee_delete_add_on_deal",
+      "group": "Add on deal",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete Add-on Deal."
+    },
+    {
+      "name": "shopee_delete_add_on_deal_main_item",
+      "group": "Add on deal",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete Add-on Deal Main Item."
+    },
+    {
+      "name": "shopee_delete_add_on_deal_sub_item",
+      "group": "Add on deal",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete Add-on Deal Sub Item."
+    },
+    {
+      "name": "shopee_end_add_on_deal",
+      "group": "Add on deal",
+      "access": "write",
+      "curated": false,
+      "summary": "End Add-on Deal."
+    },
+    {
+      "name": "shopee_get_add_on_deal",
+      "group": "Add on deal",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Add-on Deal."
+    },
+    {
+      "name": "shopee_get_add_on_deal_list",
+      "group": "Add on deal",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Add-on Deal List."
+    },
+    {
+      "name": "shopee_get_add_on_deal_main_item",
+      "group": "Add on deal",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Add-on Deal Main Item."
+    },
+    {
+      "name": "shopee_get_add_on_deal_sub_item",
+      "group": "Add on deal",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Add-on Deal Sub Item."
+    },
+    {
+      "name": "shopee_update_add_on_deal",
+      "group": "Add on deal",
+      "access": "write",
+      "curated": false,
+      "summary": "Update Add-on Deal."
+    },
+    {
+      "name": "shopee_update_add_on_deal_main_item",
+      "group": "Add on deal",
+      "access": "write",
+      "curated": false,
+      "summary": "Update Add-on Deal Main Item."
+    },
+    {
+      "name": "shopee_update_add_on_deal_sub_item",
+      "group": "Add on deal",
+      "access": "write",
+      "curated": false,
+      "summary": "Update Add-on Deal Sub Item."
+    },
+    {
+      "name": "shopee_add_discount",
+      "group": "Discount",
+      "access": "write",
+      "curated": false,
+      "summary": "Use this api to add shop discount activity."
+    },
+    {
+      "name": "shopee_add_discount_item",
+      "group": "Discount",
+      "access": "write",
+      "curated": false,
+      "summary": "Use this api to add shop discount item."
+    },
+    {
+      "name": "shopee_delete_discount",
+      "group": "Discount",
+      "access": "write",
+      "curated": false,
+      "summary": "Use this api to delete one discount activity."
+    },
+    {
+      "name": "shopee_delete_discount_item",
+      "group": "Discount",
+      "access": "write",
+      "curated": false,
+      "summary": "Use this api to delete items of the discount activity."
+    },
+    {
+      "name": "shopee_delete_sip_discount",
+      "group": "Discount",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete SIP Overseas Discounts for SIP affiliate region."
+    },
+    {
+      "name": "shopee_end_discount",
+      "group": "Discount",
+      "access": "write",
+      "curated": false,
+      "summary": "Use this api to end shop discount activity."
+    },
+    {
+      "name": "shopee_get_discount",
+      "group": "Discount",
+      "access": "read",
+      "curated": false,
+      "summary": "Use this api to get one shop discount activity detail."
+    },
+    {
+      "name": "shopee_get_sip_discounts",
+      "group": "Discount",
+      "access": "read",
+      "curated": false,
+      "summary": "Get SIP Overseas Discounts."
+    },
+    {
+      "name": "shopee_set_sip_discount",
+      "group": "Discount",
+      "access": "write",
+      "curated": false,
+      "summary": "Set SIP Overseas Discount for SIP affiliate region."
+    },
+    {
+      "name": "shopee_update_discount",
+      "group": "Discount",
+      "access": "write",
+      "curated": false,
+      "summary": "Use this api to update one discount information."
+    },
+    {
+      "name": "shopee_update_discount_item",
+      "group": "Discount",
+      "access": "write",
+      "curated": false,
+      "summary": "Use this api to update items of the discount promotion."
+    },
+    {
+      "name": "shopee_add_shop_flash_sale_items",
+      "group": "Shop flash sale",
+      "access": "write",
+      "curated": false,
+      "summary": "add shop flash sale item."
+    },
+    {
+      "name": "shopee_create_shop_flash_sale",
+      "group": "Shop flash sale",
+      "access": "write",
+      "curated": false,
+      "summary": "creat shop flash sale."
+    },
+    {
+      "name": "shopee_delete_shop_flash_sale",
+      "group": "Shop flash sale",
+      "access": "write",
+      "curated": false,
+      "summary": "delete shop flash sale."
+    },
+    {
+      "name": "shopee_delete_shop_flash_sale_items",
+      "group": "Shop flash sale",
+      "access": "write",
+      "curated": false,
+      "summary": "delete shop flash sale items."
+    },
+    {
+      "name": "shopee_get_principal_affiliate_performance",
+      "group": "Principal",
+      "access": "read",
+      "curated": false,
+      "summary": "Queries affiliate performance data for the specified principal within the selected time range."
+    },
+    {
+      "name": "shopee_get_principal_clip_video_performance",
+      "group": "Principal",
+      "access": "read",
+      "curated": false,
+      "summary": "Queries video clip performance data for the specified videos within the selected time range."
+    },
+    {
+      "name": "shopee_get_principal_content_affiliate_performance",
+      "group": "Principal",
+      "access": "read",
+      "curated": false,
+      "summary": "Queries affiliate performance data for the specified content items within the selected time range."
+    },
+    {
+      "name": "shopee_get_principal_livestream_performance",
+      "group": "Principal",
+      "access": "read",
+      "curated": false,
+      "summary": "Queries livestream performance data for the specified principal within the selected time range."
+    },
+    {
+      "name": "shopee_get_principal_sales_performance_detail",
+      "group": "Principal",
+      "access": "read",
+      "curated": false,
+      "summary": "Queries the business performance data aggregated at principal level for the specified regions within the selected time range."
+    },
+    {
+      "name": "shopee_get_principal_session_livestream_performance",
+      "group": "Principal",
+      "access": "read",
+      "curated": false,
+      "summary": "Queries livestream session performance data for the specified sessions within the selected time range."
+    },
+    {
+      "name": "shopee_get_principal_shop_affiliate_performance",
+      "group": "Principal",
+      "access": "read",
+      "curated": false,
+      "summary": "Queries affiliate performance data for the specified shops within the selected time range."
+    },
+    {
+      "name": "shopee_get_principal_shop_livestream_performance",
+      "group": "Principal",
+      "access": "read",
+      "curated": false,
+      "summary": "Queries livestream performance data for the specified shops within the selected time range."
+    },
+    {
+      "name": "shopee_get_principal_shop_sales_performance_detail",
+      "group": "Principal",
+      "access": "read",
+      "curated": false,
+      "summary": "Queries the business performance data of stores under the specified entity within the selected time range."
+    },
+    {
+      "name": "shopee_get_principal_shop_video_performance",
+      "group": "Principal",
+      "access": "read",
+      "curated": false,
+      "summary": "Queries video performance data for the specified shops within the selected time range."
+    },
+    {
+      "name": "shopee_get_principal_video_performance",
+      "group": "Principal",
+      "access": "read",
+      "curated": false,
+      "summary": "Queries video performance data for the specified principal within the selected time range."
+    },
+    {
+      "name": "shopee_get_shop_flash_sale",
+      "group": "Shop flash sale",
+      "access": "read",
+      "curated": false,
+      "summary": "get shop flash sale detail."
+    },
+    {
+      "name": "shopee_get_shop_flash_sale_item_criteria",
+      "group": "Shop flash sale",
+      "access": "read",
+      "curated": false,
+      "summary": "get shop flash sale item criteria."
+    },
+    {
+      "name": "shopee_get_shop_flash_sale_items",
+      "group": "Shop flash sale",
+      "access": "read",
+      "curated": false,
+      "summary": "get shop flash sale items and item detail."
+    },
+    {
+      "name": "shopee_get_shop_flash_sale_list",
+      "group": "Shop flash sale",
+      "access": "read",
+      "curated": false,
+      "summary": "get shop flash sale list."
+    },
+    {
+      "name": "shopee_get_shop_flash_sale_time_slot_id",
+      "group": "Shop flash sale",
+      "access": "read",
+      "curated": false,
+      "summary": "get time slot id."
+    },
+    {
+      "name": "shopee_update_shop_flash_sale",
+      "group": "Shop flash sale",
+      "access": "write",
+      "curated": false,
+      "summary": "edit shop flash sale(enable, disable)."
+    },
+    {
+      "name": "shopee_update_shop_flash_sale_items",
+      "group": "Shop flash sale",
+      "access": "write",
+      "curated": false,
+      "summary": "edit shop flash sale item, you can only edit the models in disbaled or enabled status."
+    },
+    {
+      "name": "shopee_add_bundle_deal",
+      "group": "Bundle deal",
+      "access": "write",
+      "curated": false,
+      "summary": "create bundle deal."
+    },
+    {
+      "name": "shopee_add_bundle_deal_item",
+      "group": "Bundle deal",
+      "access": "write",
+      "curated": false,
+      "summary": "add product to bundle deal."
+    },
+    {
+      "name": "shopee_delete_bundle_deal",
+      "group": "Bundle deal",
+      "access": "write",
+      "curated": false,
+      "summary": "delete bundle deal."
+    },
+    {
+      "name": "shopee_delete_bundle_deal_item",
+      "group": "Bundle deal",
+      "access": "write",
+      "curated": false,
+      "summary": "delete product in bundle deal."
+    },
+    {
+      "name": "shopee_end_bundle_deal",
+      "group": "Bundle deal",
+      "access": "write",
+      "curated": false,
+      "summary": "end bundle deal."
+    },
+    {
+      "name": "shopee_get_authorised_reseller_brand",
+      "group": "Shop",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the authorised reseller brand list for the shop."
+    },
+    {
+      "name": "shopee_get_br_shop_onboarding_info",
+      "group": "Shop",
+      "access": "read",
+      "curated": false,
+      "summary": "[For BR Shop Only] Use this API to get shop KYC registration and qualification information."
+    },
+    {
+      "name": "shopee_get_bundle_deal",
+      "group": "Bundle deal",
+      "access": "read",
+      "curated": false,
+      "summary": "get bundle deal detail."
+    },
+    {
+      "name": "shopee_get_bundle_deal_item",
+      "group": "Bundle deal",
+      "access": "read",
+      "curated": false,
+      "summary": "get bundle deal item."
+    },
+    {
+      "name": "shopee_get_bundle_deal_list",
+      "group": "Bundle deal",
+      "access": "read",
+      "curated": false,
+      "summary": "get bundle deal list."
+    },
+    {
+      "name": "shopee_get_profile",
+      "group": "Shop",
+      "access": "read",
+      "curated": false,
+      "summary": "This API support to get information of shop."
+    },
+    {
+      "name": "shopee_get_shop_holiday_mode",
+      "group": "Shop",
+      "access": "read",
+      "curated": false,
+      "summary": "Use this API to check whether a shop has enabled holiday mode and its ongoing and upcoming holiday mode period."
+    },
+    {
+      "name": "shopee_get_shop_notification",
+      "group": "Shop",
+      "access": "read",
+      "curated": false,
+      "summary": "get Seller Center notification, the permission is controlled by App type."
+    },
+    {
+      "name": "shopee_get_warehouse_detail",
+      "group": "Shop",
+      "access": "read",
+      "curated": false,
+      "summary": "For given shop id and region, return warehouse info including warehouse id, address id and location id, return all warehouse with once call."
+    },
+    {
+      "name": "shopee_set_shop_holiday_mode",
+      "group": "Shop",
+      "access": "write",
+      "curated": false,
+      "summary": "Use this API to set holiday periods in advance for automatic on/off of holiday mode and there are two holiday modes allowing sellers to choose whether to accept new orders during holiday."
+    },
+    {
+      "name": "shopee_update_bundle_deal",
+      "group": "Bundle deal",
+      "access": "write",
+      "curated": false,
+      "summary": "update bundle deal."
+    },
+    {
+      "name": "shopee_update_bundle_deal_item",
+      "group": "Bundle deal",
+      "access": "write",
+      "curated": false,
+      "summary": "update product in bundle deal."
+    },
+    {
+      "name": "shopee_update_profile",
+      "group": "Shop",
+      "access": "write",
+      "curated": false,
+      "summary": "This API support to let sellers to update the shop name, shop logo, and shop description."
+    },
+    {
+      "name": "shopee_add_shop_category",
+      "group": "Shop category",
+      "access": "write",
+      "curated": false,
+      "summary": "Use this call to add a new shop collecion."
+    },
+    {
+      "name": "shopee_add_shop_category_item_list",
+      "group": "Shop category",
+      "access": "write",
+      "curated": false,
+      "summary": "Use this call to add items list to certain shop_category."
+    },
+    {
+      "name": "shopee_delete_shop_category",
+      "group": "Shop category",
+      "access": "write",
+      "curated": false,
+      "summary": "Use this call to delete an existing shop collecion."
+    },
+    {
+      "name": "shopee_delete_shop_category_item_list",
+      "group": "Shop category",
+      "access": "write",
+      "curated": false,
+      "summary": "Use this api to delete items from shop category."
+    },
+    {
+      "name": "shopee_get_shop_category_item_list",
+      "group": "Shop category",
+      "access": "read",
+      "curated": false,
+      "summary": "Use this call to get items list of certain shop_category."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Order received",
+      "description": "A buyer places a new order in your shop."
+    },
+    {
+      "label": "Order updated",
+      "description": "Anything changes on an order, such as its status or shipping."
+    },
+    {
+      "label": "Listing updated",
+      "description": "A listing in your shop changes."
+    },
+    {
+      "label": "Listing added",
+      "description": "A new listing appears in your shop."
+    },
+    {
+      "label": "Return requested",
+      "description": "A buyer asks to return an order."
+    },
+    {
+      "label": "Return updated",
+      "description": "A return changes status, such as moving to a dispute."
+    },
+    {
+      "label": "Wallet transaction",
+      "description": "Money moves in your seller wallet."
+    },
+    {
+      "label": "Buyer comment received",
+      "description": "A buyer leaves a new comment on one of your listings."
+    },
+    {
+      "label": "Shopee notification",
+      "description": "Shopee sends your shop a new notification."
+    },
+    {
+      "label": "Penalty point added",
+      "description": "Shopee adds a penalty point to your shop."
+    },
+    {
+      "label": "Listing issue found",
+      "description": "Shopee flags a listing with an issue."
+    },
+    {
+      "label": "Order running late",
+      "description": "An order is flagged as late to ship."
+    }
+  ],
+  "fields": [
+    {
+      "label": "Live Partner ID",
+      "required": true
+    },
+    {
+      "label": "Live Key",
+      "required": true
+    },
+    {
+      "label": "Environment",
+      "required": false
+    },
+    {
+      "label": "Sign in as",
+      "required": false
+    }
+  ],
+  "docsUrl": "https://open.shopee.com/developer-guide/20",
+  "prompts": [
+    {
+      "prompt": "How did my shop do this week, and which items sold the most?",
+      "tools": [
+        "get_shop_overview",
+        "summarize_sales",
+        "get_item_extra_info"
+      ],
+      "answer": "This week you had 186 orders and S$7,420 in sales, up 12% on last week. Top sellers were the bamboo desk organizer with 54 sold, the USB-C hub with 41, and the ceramic mug set with 33."
+    },
+    {
+      "prompt": "Which orders are waiting to ship, and what does each one need?",
+      "tools": [
+        "list_orders_detailed",
+        "get_order_fulfillment",
+        "get_shipping_parameter"
+      ],
+      "answer": "Nine orders are waiting to ship. Six just need pickup arranged by Thursday, two need a drop-off branch chosen, and #SP2210488 is missing a package weight. The oldest was placed three days ago."
+    },
+    {
+      "prompt": "Ship these orders and give me the labels",
+      "tools": [
+        "ship_order",
+        "get_tracking_number",
+        "create_shipping_document",
+        "download_shipping_document"
+      ],
+      "answer": "Done. Six orders were shipped and their labels are ready to download, each with a tracking number. The first is SPXSG0418822 for order #SP2210431. Four go by pickup tomorrow and two by drop-off."
+    },
+    {
+      "prompt": "List this running shoe: find the category and tell me what it needs",
+      "tools": [
+        "prepare_listing",
+        "upload_image",
+        "add_item"
+      ]
+    },
+    {
+      "prompt": "Drop the price by 10% on my slow sellers and top up their stock",
+      "tools": [
+        "list_items_detailed",
+        "update_price",
+        "update_stock"
+      ]
+    },
+    {
+      "prompt": "Show open returns and what I received on last month's orders",
+      "tools": [
+        "get_return_list",
+        "get_return_detail",
+        "get_escrow_detail"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Shopee?",
+      "a": "Yes. Awwtomation hosts a Shopee MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Shopee to Claude?",
+      "a": "Connect Shopee in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Shopee with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Shopee. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Shopee?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What do I need to connect?",
+      "a": "A Shopee developer account and an app. Sign up at open.shopee.com, choose Shopee Seller as your account type, and create a Seller In House System app. Shopee reviews your profile, then your app's Go Live, and you then get a Live Partner ID and Live Key. You enter those here and approve the app on Shopee's page. Awwtomation never sees your Shopee password."
+    },
+    {
+      "q": "How long does Shopee's approval take?",
+      "a": "Shopee says it processes seller profiles in 3 working days, or 7 in Indonesia, and reviews an app 24 hours after you submit its Go Live. Software companies serving other sellers apply as a Third-party Partner Platform, which Shopee says takes 10 working days, or 14 in Indonesia, and needs a live product and a trial login."
+    },
+    {
+      "q": "Can every seller get access?",
+      "a": "Shopee sets the rules by market. Singapore, Indonesia and Thailand, for example, take Mall or Managed sellers, and Singapore and Indonesia also take sellers with at least 30 orders in the last 30 days. Check Shopee's eligibility table in its developer account guide before you apply."
+    }
+  ]
+}

@@ -1,0 +1,680 @@
+{
+  "slug": "seek",
+  "name": "Seek",
+  "logo": "/connections/seek.svg",
+  "category": "ops",
+  "categoryLabel": "Operations",
+  "color": "#0d3880",
+  "seoTitle": "Seek MCP Server: Connect Seek to Claude & ChatGPT",
+  "description": "Hosted Seek MCP server for Claude and ChatGPT. Job ads, applications, candidates, screening questions and webhooks for a hirer on the SEEK API. Free plan.",
+  "h1": "Seek MCP server",
+  "tagline": "Job ads, applications, candidates, screening questions and webhooks for a hirer on the SEEK API.",
+  "heroSub": "Check live ads, draft and post new ones after you have seen the price, and go through the applications that came in overnight, using the SEEK API access your business already has.",
+  "answer": "Yes, Seek works with MCP. Connect Seek to Awwtomation with the API key or token Seek issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 76 Seek tools, read-only until you allow writes.",
+  "intro": [
+    "Every query and mutation in SEEK's published schema, with the everyday job ad and application tools loaded by default and the rest, from sourced candidates to webhook replays, one search away. SEEK approves API access itself, so this is for businesses that hold their own SEEK API credentials.",
+    "Teams use it to keep projects, people and schedules moving without switching tabs: the assistant reads Seek, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "Once SEEK has approved your business, open Client credentials in SEEK's Developer Dashboard, make a set of live credentials and copy the Client ID and Client secret into Awwtomation. Then pick the hirer this connection acts for.",
+  "boundaryStep": "Posting, changing and closing job ads and everything else that edits SEEK are writes and wait until an owner or admin allows write actions; new connections start read-only. Job ads are real and usually charged to the hirer, so the AI is told to show the price and ask first. Each connection acts for one hirer and refuses another.",
+  "stats": {
+    "tools": 76,
+    "read": 42,
+    "write": 34,
+    "groups": 10,
+    "triggers": 5
+  },
+  "groups": [
+    "Job ads",
+    "Candidates",
+    "Positions",
+    "Reference",
+    "Webhooks",
+    "Applications",
+    "Hirers",
+    "Questionnaires",
+    "Events",
+    "Signals"
+  ],
+  "tools": [
+    {
+      "name": "seek_close_job_ad",
+      "group": "Job ads",
+      "access": "write",
+      "curated": true,
+      "summary": "Asynchronously closes a live job ad."
+    },
+    {
+      "name": "seek_list_ad_brandings",
+      "group": "Job ads",
+      "access": "read",
+      "curated": true,
+      "summary": "A page of advertisement brandings associated with the specified `hirerId`."
+    },
+    {
+      "name": "seek_list_ad_products",
+      "group": "Job ads",
+      "access": "read",
+      "curated": true,
+      "summary": "The list of advertisement products available to the hirer when posting or updating a job."
+    },
+    {
+      "name": "seek_post_job_ad",
+      "group": "Job ads",
+      "access": "write",
+      "curated": true,
+      "summary": "Post a job ad on SEEK from plain fields."
+    },
+    {
+      "name": "seek_post_job_ad_for_opening",
+      "group": "Job ads",
+      "access": "write",
+      "curated": true,
+      "summary": "Asynchronously posts a job ad for an existing position opening."
+    },
+    {
+      "name": "seek_post_position",
+      "group": "Job ads",
+      "access": "write",
+      "curated": true,
+      "summary": "Asynchronously posts a job ad for a new position opening."
+    },
+    {
+      "name": "seek_prepare_job_ad",
+      "group": "Job ads",
+      "access": "read",
+      "curated": true,
+      "summary": "Get everything a job ad needs in one call: the location id from plain words, suggested job categories, pay types, the hirer's brandings, and the live ad products with prices."
+    },
+    {
+      "name": "seek_preview_job_ad",
+      "group": "Job ads",
+      "access": "read",
+      "curated": true,
+      "summary": "A preview of a prospective job ad as it would appear on a SEEK job board."
+    },
+    {
+      "name": "seek_update_job_ad",
+      "group": "Job ads",
+      "access": "write",
+      "curated": true,
+      "summary": "Asynchronously updates a live job ad."
+    },
+    {
+      "name": "seek_get_candidate",
+      "group": "Candidates",
+      "access": "read",
+      "curated": true,
+      "summary": "The candidate for the given `id`."
+    },
+    {
+      "name": "seek_create_position_opening",
+      "group": "Positions",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a new position opening."
+    },
+    {
+      "name": "seek_create_webhook_subscription",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a new webhook subscription."
+    },
+    {
+      "name": "seek_delete_webhook_subscription",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": true,
+      "summary": "Deletes an existing webhook subscription."
+    },
+    {
+      "name": "seek_get_position_opening",
+      "group": "Positions",
+      "access": "read",
+      "curated": true,
+      "summary": "A position opening with the given `id`."
+    },
+    {
+      "name": "seek_get_position_profile",
+      "group": "Positions",
+      "access": "read",
+      "curated": true,
+      "summary": "A position profile with the given `id`."
+    },
+    {
+      "name": "seek_list_currencies",
+      "group": "Reference",
+      "access": "read",
+      "curated": true,
+      "summary": "A list of currencies."
+    },
+    {
+      "name": "seek_list_job_categories",
+      "group": "Reference",
+      "access": "read",
+      "curated": true,
+      "summary": "A list of top-level job categories for the provided scheme."
+    },
+    {
+      "name": "seek_list_pay_types",
+      "group": "Reference",
+      "access": "read",
+      "curated": true,
+      "summary": "A list of pay types that specify the method and interval of a payment."
+    },
+    {
+      "name": "seek_list_position_openings",
+      "group": "Positions",
+      "access": "read",
+      "curated": true,
+      "summary": "A page of position openings for the given `hirerId`."
+    },
+    {
+      "name": "seek_list_webhook_subscriptions",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": true,
+      "summary": "A page of webhook subscriptions matching the specified criteria."
+    },
+    {
+      "name": "seek_suggest_job_categories",
+      "group": "Reference",
+      "access": "read",
+      "curated": true,
+      "summary": "An array of suggested job categories for the provided partial `PositionProfile` in decreasing order of relevance."
+    },
+    {
+      "name": "seek_suggest_locations",
+      "group": "Reference",
+      "access": "read",
+      "curated": true,
+      "summary": "An array of suggested locations for the text provided in decreasing order of relevance."
+    },
+    {
+      "name": "seek_update_position_opening_status",
+      "group": "Positions",
+      "access": "write",
+      "curated": true,
+      "summary": "Updates the status of a position opening."
+    },
+    {
+      "name": "seek_create_questionnaire",
+      "group": "Questionnaires",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a new questionnaire."
+    },
+    {
+      "name": "seek_get_attachment",
+      "group": "Applications",
+      "access": "read",
+      "curated": true,
+      "summary": "Download a candidate's resume, cover letter or selection criteria."
+    },
+    {
+      "name": "seek_get_candidate_profile",
+      "group": "Applications",
+      "access": "read",
+      "curated": true,
+      "summary": "The `CandidateProfile` for the given `id`."
+    },
+    {
+      "name": "seek_get_hirer",
+      "group": "Hirers",
+      "access": "read",
+      "curated": true,
+      "summary": "The hiring organization for the given `id`."
+    },
+    {
+      "name": "seek_get_questionnaire",
+      "group": "Questionnaires",
+      "access": "read",
+      "curated": true,
+      "summary": "An application questionnaire with the given `id`."
+    },
+    {
+      "name": "seek_get_self",
+      "group": "Hirers",
+      "access": "read",
+      "curated": true,
+      "summary": "The organizations the query's access token can act on behalf of."
+    },
+    {
+      "name": "seek_list_new_applications",
+      "group": "Applications",
+      "access": "read",
+      "curated": true,
+      "summary": "List candidate applications for this connection's hirer, newest pages by cursor, with name, email, phone and the job applied for."
+    },
+    {
+      "name": "seek_suggest_library_questions",
+      "group": "Questionnaires",
+      "access": "read",
+      "curated": true,
+      "summary": "An array of suggested application questions for the provided partial `PositionProfile` in decreasing order of relevance."
+    },
+    {
+      "name": "seek_get_event",
+      "group": "Events",
+      "access": "read",
+      "curated": true,
+      "summary": "The event for the given `id`."
+    },
+    {
+      "name": "seek_list_events",
+      "group": "Events",
+      "access": "read",
+      "curated": true,
+      "summary": "A page of events matching the specified criteria."
+    },
+    {
+      "name": "seek_get_ad_branding",
+      "group": "Job ads",
+      "access": "read",
+      "curated": false,
+      "summary": "The advertisement branding for the given `id`."
+    },
+    {
+      "name": "seek_get_draft_position_profile",
+      "group": "Job ads",
+      "access": "read",
+      "curated": false,
+      "summary": "The draft position profile for the given `id`."
+    },
+    {
+      "name": "seek_get_position_not_posted_reason",
+      "group": "Job ads",
+      "access": "read",
+      "curated": false,
+      "summary": "The reason why a specific position was not posted on SEEK, identified by its reason ID."
+    },
+    {
+      "name": "seek_list_position_not_posted_reasons",
+      "group": "Job ads",
+      "access": "read",
+      "curated": false,
+      "summary": "All reasons why a position was not posted on SEEK, identified by the partner's position ID."
+    },
+    {
+      "name": "seek_post_position_from_draft",
+      "group": "Job ads",
+      "access": "write",
+      "curated": false,
+      "summary": "Asynchronously posts a job ad from an existing draft."
+    },
+    {
+      "name": "seek_preview_job_ad_from_draft",
+      "group": "Job ads",
+      "access": "read",
+      "curated": false,
+      "summary": "A preview of a job ad from an existing draft as it would appear on a SEEK job board."
+    },
+    {
+      "name": "seek_sync_positions",
+      "group": "Job ads",
+      "access": "write",
+      "curated": false,
+      "summary": "Syncs a position."
+    },
+    {
+      "name": "seek_update_job_ad_from_draft",
+      "group": "Job ads",
+      "access": "write",
+      "curated": false,
+      "summary": "Asynchronously updates an existing position profile from an existing draft."
+    },
+    {
+      "name": "seek_create_process_history_item",
+      "group": "Candidates",
+      "access": "write",
+      "curated": false,
+      "summary": "Adds a process history item to an uploaded candidate's profile."
+    },
+    {
+      "name": "seek_delete_process_history_item",
+      "group": "Candidates",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a candidate process history item from SEEK's systems."
+    },
+    {
+      "name": "seek_delete_uploaded_candidate",
+      "group": "Candidates",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes an uploaded candidate and their profile from SEEK's systems."
+    },
+    {
+      "name": "seek_get_process_history_item",
+      "group": "Candidates",
+      "access": "read",
+      "curated": false,
+      "summary": "The `CandidateProcessHistoryItem` for the given `id`."
+    },
+    {
+      "name": "seek_update_process_history_item",
+      "group": "Candidates",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a candidate process history item."
+    },
+    {
+      "name": "seek_update_uploaded_candidate_actions",
+      "group": "Candidates",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the actions associated with an uploaded candidate profile."
+    },
+    {
+      "name": "seek_update_uploaded_candidate_dates",
+      "group": "Candidates",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the dates associated with an uploaded candidate profile."
+    },
+    {
+      "name": "seek_update_uploaded_candidate_person",
+      "group": "Candidates",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the personal details of an uploaded candidate."
+    },
+    {
+      "name": "seek_update_uploaded_candidate_preferences",
+      "group": "Candidates",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the position preferences associated with an uploaded candidate profile."
+    },
+    {
+      "name": "seek_upload_candidate",
+      "group": "Candidates",
+      "access": "write",
+      "curated": false,
+      "summary": "Uploads a candidate and their profile into SEEK's systems."
+    },
+    {
+      "name": "seek_verify_candidate",
+      "group": "Candidates",
+      "access": "write",
+      "curated": false,
+      "summary": "Verifies a candidate's identity via SEEK Pass."
+    },
+    {
+      "name": "seek_create_unposted_position_profile",
+      "group": "Positions",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new unposted position profile for an opening."
+    },
+    {
+      "name": "seek_delete_position_opening",
+      "group": "Positions",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes an empty position opening."
+    },
+    {
+      "name": "seek_delete_unposted_position_profile",
+      "group": "Positions",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes an unposted position profile."
+    },
+    {
+      "name": "seek_get_api_version",
+      "group": "Reference",
+      "access": "read",
+      "curated": false,
+      "summary": "The API version."
+    },
+    {
+      "name": "seek_get_job_category",
+      "group": "Reference",
+      "access": "read",
+      "curated": false,
+      "summary": "The job category for the given `id`."
+    },
+    {
+      "name": "seek_get_location",
+      "group": "Reference",
+      "access": "read",
+      "curated": false,
+      "summary": "A location node with the given location `id`."
+    },
+    {
+      "name": "seek_get_webhook_request",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "The webhook request for the given `requestId`."
+    },
+    {
+      "name": "seek_get_webhook_subscription",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "The webhook subscription for the given `id`."
+    },
+    {
+      "name": "seek_get_webhook_subscription_replay",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "The webhook subscription replay for the given `id`."
+    },
+    {
+      "name": "seek_infer_location",
+      "group": "Reference",
+      "access": "read",
+      "curated": false,
+      "summary": "A location inferred from the provided address details."
+    },
+    {
+      "name": "seek_list_nearest_locations",
+      "group": "Reference",
+      "access": "read",
+      "curated": false,
+      "summary": "An array of locations relevant to the provided geoLocation ordered by distance."
+    },
+    {
+      "name": "seek_list_webhook_requests_for_subscription",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "A page of webhook requests matching the specified criteria generated by a selected subscription."
+    },
+    {
+      "name": "seek_replay_webhook_subscription",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Replays a webhook subscription."
+    },
+    {
+      "name": "seek_update_position_opening_contacts",
+      "group": "Positions",
+      "access": "write",
+      "curated": false,
+      "summary": "Replaces an existing position opening's person contacts."
+    },
+    {
+      "name": "seek_update_unposted_position_profile",
+      "group": "Positions",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an existing unposted position profile."
+    },
+    {
+      "name": "seek_update_webhook_delivery",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an existing webhook subscription's delivery configuration."
+    },
+    {
+      "name": "seek_update_webhook_signing",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an existing webhook subscription's signing configuration."
+    },
+    {
+      "name": "seek_get_apply_with_seek_button",
+      "group": "Applications",
+      "access": "read",
+      "curated": false,
+      "summary": "The properties to use to render the Apply with SEEK button on a given page load."
+    },
+    {
+      "name": "seek_list_hirers",
+      "group": "Hirers",
+      "access": "read",
+      "curated": false,
+      "summary": "A page of hirers that have an active relationship with the requesting partner."
+    },
+    {
+      "name": "seek_search_library_questions",
+      "group": "Questionnaires",
+      "access": "read",
+      "curated": false,
+      "summary": "Searches SEEK's library of application screening questions."
+    },
+    {
+      "name": "seek_set_disabled_features",
+      "group": "Hirers",
+      "access": "write",
+      "curated": false,
+      "summary": "Sets the disabled features for a hiring organization."
+    },
+    {
+      "name": "seek_list_webhook_attempts_for_event",
+      "group": "Events",
+      "access": "read",
+      "curated": false,
+      "summary": "A page of webhook attempts matching the specified criteria generated by a selected event."
+    },
+    {
+      "name": "seek_send_signal",
+      "group": "Signals",
+      "access": "write",
+      "curated": false,
+      "summary": "Submits a signal representing the progression of a candidate or position through a recruitment process."
+    },
+    {
+      "name": "seek_send_signals",
+      "group": "Signals",
+      "access": "write",
+      "curated": false,
+      "summary": "Submits a batch of signals representing the progression of candidates and positions through a recruitment process."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "New application",
+      "description": "A candidate applies for one of this hirer's job ads."
+    },
+    {
+      "label": "Job ad live",
+      "description": "A job ad goes live on SEEK."
+    },
+    {
+      "label": "Job ad failed to post",
+      "description": "SEEK could not post a job ad."
+    },
+    {
+      "label": "Job ad changed",
+      "description": "A live job ad is updated."
+    },
+    {
+      "label": "Job ad closed",
+      "description": "A job ad closes or expires."
+    }
+  ],
+  "fields": [
+    {
+      "label": "Client ID",
+      "required": true
+    },
+    {
+      "label": "Client secret",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://developer.seek.com/auth",
+  "prompts": [
+    {
+      "prompt": "Which of our job ads are open on Seek right now?",
+      "tools": [
+        "list_position_openings"
+      ],
+      "answer": "You have 7 job ads open on Seek right now. 3 are in Sales, 2 in Support, and 1 each in Marketing and Finance. The Senior Account Executive ad has been live the longest, 21 days."
+    },
+    {
+      "prompt": "Who applied for our jobs this week, and for which role?",
+      "tools": [
+        "list_new_applications"
+      ],
+      "answer": "22 people applied this week. Support Specialist got 9, Senior Account Executive 6, Marketing Coordinator 5 and Finance Analyst 2. The newest applicant arrived 40 minutes ago."
+    },
+    {
+      "prompt": "Show me this candidate's full application and download their resume",
+      "tools": [
+        "get_candidate_profile",
+        "get_attachment"
+      ],
+      "answer": "Here is the full application for this candidate, with a 6 year work history and a cover letter. I downloaded their resume, a 2 page PDF."
+    },
+    {
+      "prompt": "What would it cost to advertise a line cook job in Richmond, Victoria?",
+      "tools": [
+        "prepare_job_ad"
+      ]
+    },
+    {
+      "prompt": "Post this line cook job with the ad option I just picked",
+      "tools": [
+        "prepare_job_ad",
+        "post_job_ad"
+      ]
+    },
+    {
+      "prompt": "Close the job ad for the barista role, we have filled it",
+      "tools": [
+        "list_position_openings",
+        "close_job_ad"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Seek?",
+      "a": "Yes. Awwtomation hosts a Seek MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Seek to Claude?",
+      "a": "Connect Seek in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Seek with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Seek. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Seek?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Can any employer connect Seek?",
+      "a": "Only a business SEEK has approved for its API. SEEK has no self-service key: you send its integration request form, and it assesses each request individually and says it will try to confirm the outcome within 10 business days. The form lists SEEK Customer as a type of applicant, as well as recruitment software providers. If you only post ads on SEEK's own site, or through a recruitment system that handles this for you, you will not have these credentials."
+    },
+    {
+      "q": "What does Awwtomation need to connect Seek?",
+      "a": "The Client ID and Client secret from Client credentials in SEEK's Developer Dashboard. SEEK shows the secret only when you create the set. Awwtomation stores it encrypted, exchanges it for short-lived tokens on the server, and never sends it to your AI client."
+    },
+    {
+      "q": "What is the hirer picker for?",
+      "a": "One set of SEEK credentials can reach every hirer linked to your business. Awwtomation pins each connection to one hirer. Its id is filled in for you, and a request about a different hirer is refused. To work across several hirers, connect each one in its own workspace."
+    }
+  ]
+}

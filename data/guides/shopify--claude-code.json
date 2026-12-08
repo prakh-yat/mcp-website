@@ -1,0 +1,124 @@
+{
+  "server": "shopify",
+  "serverName": "Shopify",
+  "logo": "/connections/shopify.webp",
+  "color": "#7ca038",
+  "client": "claude-code",
+  "clientName": "Claude Code",
+  "seoTitle": "Shopify MCP for Claude Code: Setup and Prompts | Awwtomation",
+  "description": "Connect Shopify to Claude Code with one hosted MCP URL: read-only access, the full Shopify tool catalogue and tested prompts. Start free.",
+  "h1": "Use Shopify in Claude Code with MCP",
+  "keyword": "shopify mcp claude code",
+  "answer": "Connect Shopify in Awwtomation, add https://app.awwtomation.com/mcp to Claude Code as a remote MCP server with OAuth, approve the consent screen, then ask a read-only question. No local install; Shopify credentials stay on Awwtomation's server.",
+  "connectStep": "Create an app in the Shopify Dev Dashboard, paste Awwtomation's callback URL into its URL settings, then enter the store domain, Client ID and Client Secret and approve. Each store is its own connection.",
+  "steps": [
+    {
+      "title": "Add the server",
+      "text": "Run one command in your terminal.",
+      "code": {
+        "label": "Terminal",
+        "value": "claude mcp add --transport http awwtomation https://app.awwtomation.com/mcp"
+      }
+    },
+    {
+      "title": "Authenticate",
+      "text": "Start Claude Code, type /mcp, pick awwtomation and complete the browser sign-in."
+    },
+    {
+      "title": "Tick connectors",
+      "text": "On the consent screen tick only the connectors this project should use."
+    },
+    {
+      "title": "Run a first check",
+      "text": "Ask the first-check prompt below and confirm the tool calls Claude Code shows."
+    }
+  ],
+  "prompts": [
+    {
+      "role": "first_check",
+      "text": "How many orders came in last week, and which are still unfulfilled?",
+      "tools": [
+        "shopify_count_orders",
+        "shopify_get_orders",
+        "shopify_get_fulfillment_orders"
+      ]
+    },
+    {
+      "role": "prompt",
+      "text": "Which variants are below 10 units at any location?",
+      "tools": [
+        "shopify_get_inventory_levels",
+        "shopify_get_products",
+        "shopify_get_locations"
+      ]
+    },
+    {
+      "role": "prompt",
+      "text": "Top 10 products by revenue last month against the month before.",
+      "tools": [
+        "shopify_get_orders",
+        "shopify_get_products"
+      ]
+    },
+    {
+      "role": "prompt",
+      "text": "Find customers who spent over $500 lifetime but have not ordered in 120 days.",
+      "tools": [
+        "shopify_get_customers",
+        "shopify_get_customer_orders"
+      ]
+    },
+    {
+      "role": "prompt",
+      "text": "Total refunds by product this quarter.",
+      "tools": [
+        "shopify_get_orders",
+        "shopify_get_order_refunds"
+      ]
+    }
+  ],
+  "nativePrompt": {
+    "text": "Compare the product handles used in our theme files with live Shopify products and list any that no longer exist.",
+    "why": "Claude Code works inside your repository, so it can check live Shopify data against the code itself.",
+    "tools": [
+      "shopify_get_products"
+    ]
+  },
+  "writeExample": {
+    "text": "Set the Sydney warehouse stock to 40 for every variant of the merino tee.",
+    "tools": [
+      "shopify_get_products",
+      "shopify_get_product_variants",
+      "shopify_get_locations",
+      "shopify_set_inventory_level"
+    ]
+  },
+  "multiAccount": "Each Shopify store needs its own connection.",
+  "troubleshooting": [
+    "Shopify tools are missing: the Awwtomation consent screen was approved without Shopify ticked. Sign in again from Claude Code and tick Shopify.",
+    "Answers come from the wrong Shopify account: the connection was authorized against another one. Ask Claude Code to run list_connections to see which Shopify account it reached.",
+    "Claude Code says it has no tool for the job: the tool sits outside the curated default set. Ask Claude Code to use shopify_search_tools to find it."
+  ],
+  "faq": [
+    {
+      "q": "Is there an official Shopify connector for Claude Code?",
+      "a": "Shopify's own AI options exist. Awwtomation adds several Shopify accounts behind one URL, read-only teammates, and Shopify next to every other tool you connect."
+    },
+    {
+      "q": "Can Claude Code change my Shopify data?",
+      "a": "Only if you allow it. Connections start read-only; write tools are switched on per client on the consent screen."
+    },
+    {
+      "q": "Can I connect more than one Shopify account?",
+      "a": "Each Shopify store needs its own connection. Every connection appears under one Awwtomation URL, so the assistant can compare accounts in one answer."
+    },
+    {
+      "q": "What does it cost?",
+      "a": "The Free plan covers read-only tools and two connections. Paid plans add workspaces, connections and write actions."
+    },
+    {
+      "q": "Which Claude Code plan do I need?",
+      "a": "Claude Code needs a Claude Pro, Max, Ultra, Team or Enterprise plan, or a Console account. The free Claude plan does not include it. Awwtomation works the same on all of them."
+    }
+  ]
+}

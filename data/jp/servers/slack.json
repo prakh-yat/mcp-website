@@ -1,0 +1,82 @@
+{
+  "slug": "slack",
+  "jaPath": "/jp/slack-mcp/",
+  "seoTitle": "Slack MCPサーバー：ClaudeやChatGPTからSlackを操作",
+  "description": "SlackのチャンネルやスレッドをClaudeやChatGPTから扱えるMCPサーバーです。チャンネル履歴の要約、メッセージの投稿、チャンネルの作成やメンバーの招待を会話で頼めます。読み取り専用で始まります。",
+  "h1": "Slack MCPサーバー",
+  "tagline": "メッセージの投稿と編集、チャンネル履歴とスレッドの読み取り、チャンネル、ファイル、ユーザー、リアクションの管理をAIで行えます。",
+  "heroSub": "チャンネル履歴やスレッドの返信を読み、メッセージを投稿・予約し、DMを開き、チャンネルを作って人を招待できます。その背景にあるファイルやプロフィール、リアクションもあわせて取り出せます。",
+  "answer": "Slack MCPサーバーは、SlackのメッセージやチャンネルをClaudeやChatGPTから読み書きできるようにするものです。AwwtomationにSlackアプリのBot User OAuth Tokenを登録し、AIクライアントにhttps://app.awwtomation.com/mcpを追加すると、229のSlackツールが使えます。投稿などの書き込みは、許可するまで動きません。",
+  "intro": [
+    "メッセージ、チャンネル、ファイル、ユーザー、管理の各APIを229ツール（読み取り86、書き込み143）にまとめ、37のモジュールに分けています。厳選した39個が最初から読み込まれ、残りは名前で検索できます。新着メッセージ、スレッドへの返信、チャンネルの作成など21種類のイベントも監視できます。",
+    "チームのやり取りが集まるSlackを、AIの調べものの起点にできます。障害対応チャンネルの要約、未回答の問い合わせの拾い上げ、プロジェクト用チャンネルの準備を、チャットから頼めます。"
+  ],
+  "connectStep": "api.slack.com/appsで「Create New App」→「From a manifest」を選んでアプリを作り（マニフェストに必要なスコープが定義済みです）、「Install to Workspace」でインストールしてから、Bot User OAuth Tokenを貼り付けます。検索、リマインダー、admin.*を使う場合は、任意のUser OAuth Tokenも追加します。",
+  "boundaryStep": "メッセージの投稿、編集、削除、チャンネルのアーカイブは、AIが呼び出した時点で実行されます。Awwtomationの同意画面でSlackを選ぶのは、ワークスペースで発言してよいAIクライアントだけにしてください。読み取り専用のチームメンバーは、履歴、ファイル、メンバーの参照に限られます。",
+  "groups": {
+    "Conversations": "チャンネルと会話",
+    "Admin conversations": "管理：チャンネル",
+    "Admin users": "管理：ユーザー",
+    "Files": "ファイル",
+    "Users": "ユーザー",
+    "Admin apps": "管理：アプリ",
+    "Admin teams": "管理：ワークスペース",
+    "Chat": "メッセージ",
+    "Canvases": "Canvas",
+    "Team": "チーム情報",
+    "Usergroups": "ユーザーグループ",
+    "Calls": "通話"
+  },
+  "prompts": [
+    {
+      "prompt": "#incidentsで過去24時間に起きたことをまとめて、主要なスレッドのリンクを付けてください。",
+      "tools": ["conversations_history", "conversations_replies", "chat_get_permalink"],
+      "answer": "02:14 UTCのデータベースのフェイルオーバーで、11分間エラーが増えていました。原因は止まったレプリカで対応済みですが、アラートの多さについてのフォローアップが残っています。各スレッドのリンクを添えています。"
+    },
+    {
+      "prompt": "今日の#supportで、まだ誰も答えていない質問すべてに:eyes:を付けてください。",
+      "tools": ["conversations_history", "conversations_replies", "reactions_add"],
+      "answer": "未回答の質問6件に:eyes:を付けました。9:40のSSOログインの不具合や1:15の請求書エクスポートの質問が含まれ、回答済みのものには触れていません。"
+    },
+    {
+      "prompt": "Acme社の移行プロジェクト用に非公開チャンネルを作って、platformグループを招待してください。",
+      "tools": ["conversations_create", "usergroups_list", "conversations_invite"],
+      "answer": "非公開チャンネル#acme-migrationを作成し、platformグループの8人を招待しました。すぐに投稿できる状態です。"
+    },
+    {
+      "prompt": "kato@example.co.jpが参加しているチャンネルと、いまオンラインかどうかを教えてください。",
+      "tools": ["users_lookup_by_email", "users_conversations", "users_get_presence"],
+      "answer": "メールアドレスからユーザーを特定し、参加しているチャンネルの一覧と現在の在席状況をまとめました。"
+    }
+  ],
+  "faq": [
+    {
+      "q": "SlackのMCPサーバーはありますか？",
+      "a": "あります。AwwtomationがSlack MCPサーバーをホストしているため、インストールやサーバーの運用は必要ありません。AIクライアントにAwwtomationを一度追加し、サインインすれば使えます。"
+    },
+    {
+      "q": "SlackをClaudeに接続する方法は？",
+      "a": "まずAwwtomationでSlackを接続します。次にClaudeの「カスタマイズ」>「コネクタ」でカスタムコネクタを追加してhttps://app.awwtomation.com/mcpを入力し、OAuthで許可します。Claude Codeなら「claude mcp add --transport http awwtomation https://app.awwtomation.com/mcp」を1回実行するだけです。"
+    },
+    {
+      "q": "ChatGPTでSlackを使えますか？",
+      "a": "使えます。Web版ChatGPTの「プラグイン」で「カスタム MCP サーバーを追加」を選び、URLを入力して認証をOAuthにします。開発者モードは不要です。読み書きの両方ができるのはBusiness・Enterprise・Eduで、Proは読み取りと取得に限られます。CursorやWindsurf、Codexなど他のMCPクライアントでも使えます。"
+    },
+    {
+      "q": "AIが勝手にSlackへ投稿することはありますか？",
+      "a": "書き込みを許可しない限りありません。Freeプランは読み取り専用です。有料プランでも新しい接続は読み取り専用で始まり、オーナーか管理者が書き込み操作をオンにするまで投稿や変更はできません。チームメンバーごと・接続ごとに「アクセスなし」「読み取り」「読み取りと書き込み」も設定できます。"
+    },
+    {
+      "q": "Slackの接続には何を貼り付けますか？",
+      "a": "必須なのは、自分で作ったSlackアプリのBot User OAuth Token 1つです。api.slack.com/appsで「Create New App」→「From a manifest」を選び、Awwtomationが用意するマニフェストを貼り付けて「Install to Workspace」を実行し、トークンをコピーするのが近道です。OAuthのポップアップを保守する必要はなく、トークンに有効期限もありません。"
+    },
+    {
+      "q": "任意のUser OAuth Tokenを入れると何が増えますか？",
+      "a": "ボットではなくあなた自身として動き、検索、リマインダー、おやすみモードの変更、admin.*（Enterprise Grid）の操作が使えるようになります。空欄のままでも、メッセージ、チャンネルとDM、ユーザーとユーザーグループ、リアクション、ピン留め、ブックマーク、ファイル、通話、Canvas、ビューはボットのトークンで動きます。"
+    },
+    {
+      "q": "ボットがチャンネルに参加していないと読めませんか？",
+      "a": "はい。ボットのトークンが見られるのは、ボットが参加している会話だけです。インストール直後にほとんど何も見えないのはこのためです。公開チャンネルならconversations_joinでボットを参加させれば、chat:write.publicなしで履歴を読み、投稿できます。非公開チャンネルは、誰かがアプリを招待する必要があります。いま届く範囲はconversations_listで確認できます。"
+    }
+  ]
+}

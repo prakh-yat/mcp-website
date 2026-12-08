@@ -1,0 +1,271 @@
+{
+  "slug": "humanitix",
+  "name": "Humanitix",
+  "logo": "/connections/humanitix.webp",
+  "category": "ops",
+  "categoryLabel": "Operations",
+  "color": "#c2866d",
+  "seoTitle": "Humanitix MCP Server: Connect Humanitix to Claude & ChatGPT",
+  "description": "Hosted Humanitix MCP server for Claude and ChatGPT. Events, orders, tickets, tags and door check-in for the Humanitix host account you connect. Free plan.",
+  "h1": "Humanitix MCP server",
+  "tagline": "Events, orders, tickets, tags and door check-in for the Humanitix host account you connect.",
+  "heroSub": "See how an event is selling, find anyone by name, email or order code, follow check-in as the doors open, and check a ticket in or out from chat, on the Humanitix account you already use.",
+  "answer": "Yes, Humanitix works with MCP. Connect Humanitix to Awwtomation with the API key or token Humanitix issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 18 Humanitix tools, read-only until you allow writes.",
+  "intro": [
+    "Every operation in the Humanitix Public API, plus tools for what it leaves to you: finding an event or a person, adding up sales, and setting check-ins against tickets sold. Humanitix's API reads events, orders, tickets and tags, and its only changes are checking tickets in and out.",
+    "Teams use it to keep projects, people and schedules moving without switching tabs: the assistant reads Humanitix, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "In Humanitix open Account, then Advanced, then Public API key, copy the key, generating one if there is none yet, and paste it into Awwtomation. No app or approval is needed. One key belongs to one host account, so there is nothing else to choose.",
+  "boundaryStep": "Checking a ticket in or out is a write and waits until an owner or admin allows write actions; new connections start read-only. Humanitix keys have no permission settings of their own, so read-only in Awwtomation is what keeps a key from changing anything. Orders and tickets hold personal data, so lists leave out phone numbers and checkout answers unless one record is asked for.",
+  "stats": {
+    "tools": 18,
+    "read": 16,
+    "write": 2,
+    "groups": 5,
+    "triggers": 6
+  },
+  "groups": [
+    "Tickets",
+    "Events",
+    "Orders",
+    "Global",
+    "Tags"
+  ],
+  "tools": [
+    {
+      "name": "humanitix_attendee_list",
+      "group": "Tickets",
+      "access": "read",
+      "curated": true,
+      "summary": "One page of an event's attendees, for a door list or a headcount: name, ticket type, seat and whether they are checked in."
+    },
+    {
+      "name": "humanitix_check_in_ticket",
+      "group": "Tickets",
+      "access": "write",
+      "curated": true,
+      "summary": "Mark one ticket as checked in at the door, the same as scanning it."
+    },
+    {
+      "name": "humanitix_check_out_ticket",
+      "group": "Tickets",
+      "access": "write",
+      "curated": true,
+      "summary": "Undo a check-in, or record someone leaving: marks one checked-in ticket as checked out."
+    },
+    {
+      "name": "humanitix_event_check_in_report",
+      "group": "Tickets",
+      "access": "read",
+      "curated": true,
+      "summary": "How check-in is going for one date of an event: checked in, valid tickets, not checked in, percent, and checked in per ticket type."
+    },
+    {
+      "name": "humanitix_find_attendee",
+      "group": "Tickets",
+      "access": "read",
+      "curated": true,
+      "summary": "Find a person in one event by name, email address, phone number, the short order code a buyer sees (such as 7QVD6HEL), or a ticket or order id."
+    },
+    {
+      "name": "humanitix_get_ticket",
+      "group": "Tickets",
+      "access": "read",
+      "curated": true,
+      "summary": "One ticket in full: attendee, price breakdown, seat, checkout answers and check-in history."
+    },
+    {
+      "name": "humanitix_list_tickets",
+      "group": "Tickets",
+      "access": "read",
+      "curated": true,
+      "summary": "List an event's tickets, one per attendee, with name, ticket type, price, status, seat and whether it is checked in."
+    },
+    {
+      "name": "humanitix_find_event",
+      "group": "Events",
+      "access": "read",
+      "curated": true,
+      "summary": "Find an event on this account by words from its name, venue, city or link, and get its eventId and the eventDateId of each date."
+    },
+    {
+      "name": "humanitix_get_check_in_count",
+      "group": "Events",
+      "access": "read",
+      "curated": true,
+      "summary": "How many tickets are checked in for one date of an event, in total and per ticket type."
+    },
+    {
+      "name": "humanitix_get_event",
+      "group": "Events",
+      "access": "read",
+      "curated": true,
+      "summary": "One event in full: dates (each with its eventDateId), ticket types and prices, capacity, venue, checkout questions and accessibility details."
+    },
+    {
+      "name": "humanitix_list_events",
+      "group": "Events",
+      "access": "read",
+      "curated": true,
+      "summary": "List the events on this Humanitix account, newest first as Humanitix returns them."
+    },
+    {
+      "name": "humanitix_event_sales_report",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "How an event is selling: order counts by financial status, money totals per currency (gross, net, refunds, discounts, taxes, fees, donations), and tickets sold, cancelled and checked in per ticket type."
+    },
+    {
+      "name": "humanitix_get_order",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "One order in full, including the buyer's contact details and checkout answers."
+    },
+    {
+      "name": "humanitix_list_orders",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "List an event's completed orders, with the buyer's name and email, money totals and financial status."
+    },
+    {
+      "name": "humanitix_get_tag",
+      "group": "Tags",
+      "access": "read",
+      "curated": true,
+      "summary": "One tag by tagId, from humanitix_list_tags or the tagIds on an event."
+    },
+    {
+      "name": "humanitix_list_tags",
+      "group": "Tags",
+      "access": "read",
+      "curated": true,
+      "summary": "List the tags on this account, used to group events."
+    },
+    {
+      "name": "humanitix_list_global_event_dates",
+      "group": "Global",
+      "access": "read",
+      "curated": false,
+      "summary": "List individual event dates from every host on Humanitix, one row per date, with whether each ticket type is on sale (publicOfferStatus)."
+    },
+    {
+      "name": "humanitix_list_global_events",
+      "group": "Global",
+      "access": "read",
+      "curated": false,
+      "summary": "List public events from every host on Humanitix, not just this account."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "New or changed events",
+      "description": "An event is added or changed since the last check."
+    },
+    {
+      "label": "New or changed orders",
+      "description": "An order on one of your events is placed or changed since the last check."
+    },
+    {
+      "label": "New or changed tickets",
+      "description": "A ticket on one of your events is sold, cancelled or changed since the last check."
+    },
+    {
+      "label": "Event added",
+      "description": "A new event appears on your account."
+    },
+    {
+      "label": "Tag added",
+      "description": "A new tag is added to your account."
+    },
+    {
+      "label": "Check-ins reach a number",
+      "description": "Checked-in tickets for an event date pass a number you choose."
+    }
+  ],
+  "fields": [
+    {
+      "label": "API key",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://api.humanitix.com/v1/documentation",
+  "prompts": [
+    {
+      "prompt": "How are tickets selling for the Summer Gala, by ticket type, and how much have we made so far?",
+      "tools": [
+        "find_event",
+        "event_sales_report"
+      ],
+      "answer": "Summer Gala has sold 214 of 300 tickets and earned $19,860. General sells 168 at $75, VIP sells 38 at $150, and Student sells 8 at $35. Sales picked up 20% this week."
+    },
+    {
+      "prompt": "Did grace@example.com buy a ticket to the Summer Gala, and has she arrived yet?",
+      "tools": [
+        "find_event",
+        "find_attendee"
+      ],
+      "answer": "Yes. Grace bought a General ticket for the Summer Gala on November 12 and has not checked in yet. Her ticket order is #HX-2041."
+    },
+    {
+      "prompt": "How many people have checked in tonight, and how many are we still waiting for?",
+      "tools": [
+        "event_check_in_report"
+      ],
+      "answer": "128 people have checked in tonight, with 52 still to arrive out of 180 ticketed. Check-ins are slowing, with only 6 in the last 15 minutes."
+    },
+    {
+      "prompt": "Find order 7QVD6HEL and check in the tickets on it",
+      "tools": [
+        "find_attendee",
+        "check_in_ticket"
+      ]
+    },
+    {
+      "prompt": "Give me a door list for Saturday's session with everyone's dietary answers",
+      "tools": [
+        "get_event",
+        "attendee_list"
+      ]
+    },
+    {
+      "prompt": "Which of my upcoming events have orders since Monday?",
+      "tools": [
+        "list_events",
+        "list_orders"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Humanitix?",
+      "a": "Yes. Awwtomation hosts a Humanitix MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Humanitix to Claude?",
+      "a": "Connect Humanitix in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Humanitix with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Humanitix. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Humanitix?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What does Awwtomation need to connect Humanitix?",
+      "a": "One API key. In Humanitix open Account, then Advanced, then Public API key, and copy the key shown there, or generate one if there is none yet. Paste it into Awwtomation, which checks it against Humanitix and stores it encrypted. The key never reaches your AI client. Generating a new key stops the old one working, so update anything else that uses it."
+    },
+    {
+      "q": "Can the AI create or change events, orders or tickets?",
+      "a": "No. Humanitix's Public API reads events, orders, tickets and tags, and the only changes it allows are checking a ticket in and checking it out. Those two wait until an owner or admin allows write actions in Awwtomation. Creating events or refunding orders stays in the Humanitix console."
+    },
+    {
+      "q": "What happens to attendee and buyer details?",
+      "a": "They go to the AI client you connect when it asks, so only connect one you trust with them. To keep answers small, lists carry names, ticket details and the buyer's email, and leave out phone numbers, tax ids, order notes and checkout answers. Those appear when the AI opens one order or ticket, or asks for answers in an attendee list."
+    }
+  ]
+}

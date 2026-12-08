@@ -1,0 +1,658 @@
+{
+  "slug": "shippo",
+  "name": "Shippo",
+  "logo": "/connections/shippo.webp",
+  "category": "ecom",
+  "categoryLabel": "Ecommerce",
+  "color": "#7b34ce",
+  "seoTitle": "Shippo MCP Server: Connect Shippo to Claude & ChatGPT",
+  "description": "Hosted Shippo MCP server for Claude and ChatGPT. Rate shopping across carriers, label buying and refunds, tracking, customs forms and manifests. Free plan.",
+  "h1": "Shippo MCP server",
+  "tagline": "Rate shopping across carriers, label buying and refunds, tracking, customs forms and manifests.",
+  "heroSub": "Rate a parcel across every connected carrier, buy the cheapest label, register the tracking number, and refund the ones that never shipped, from the Shippo account you connect.",
+  "answer": "Yes, Shippo works with MCP. Connect Shippo to Awwtomation with the API key or token Shippo issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 70 Shippo tools, read-only until you allow writes.",
+  "intro": [
+    "Every address, parcel, rate, label, refund, customs form, manifest and batch call the agent can make, plus the webhooks it can watch.",
+    "Teams use it to run the store without switching tabs: the assistant reads Shippo, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "Paste your API Token, copied from the Shippo dashboard under API → API Keys. There is no OAuth popup, redirect URL or token refresh. The token is scoped to one Shippo account, so the server is locked to that account.",
+  "boundaryStep": "Buying a label, purchasing a batch or refunding postage runs the moment the AI calls it. Tick Shippo on the Awwtomation consent screen only for clients that should spend on postage. A read-only teammate reads shipments, tracking and orders, but cannot rate a parcel, which counts as a write.",
+  "stats": {
+    "tools": 70,
+    "read": 38,
+    "write": 32,
+    "groups": 20,
+    "triggers": 15
+  },
+  "groups": [
+    "Carrier accounts",
+    "Batches",
+    "User parcel templates",
+    "Webhooks",
+    "Addresses",
+    "Checkout rates",
+    "Service groups",
+    "Shippo accounts",
+    "Customs declarations",
+    "Customs items",
+    "Manifests",
+    "Orders"
+  ],
+  "tools": [
+    {
+      "name": "shippo_list_carrier_accounts",
+      "group": "Carrier accounts",
+      "access": "read",
+      "curated": true,
+      "summary": "List the carrier accounts connected to this Shippo account."
+    },
+    {
+      "name": "shippo_create_batch",
+      "group": "Batches",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a batch to buy many labels at once."
+    },
+    {
+      "name": "shippo_create_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": true,
+      "summary": "Register a webhook endpoint."
+    },
+    {
+      "name": "shippo_get_batch",
+      "group": "Batches",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve a batch by object_id, including its status and paginated batch_shipments."
+    },
+    {
+      "name": "shippo_list_webhooks",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": true,
+      "summary": "List all webhook endpoints registered on the account."
+    },
+    {
+      "name": "shippo_purchase_batch",
+      "group": "Batches",
+      "access": "write",
+      "curated": true,
+      "summary": "Purchase all VALID labels in a batch."
+    },
+    {
+      "name": "shippo_create_address",
+      "group": "Addresses",
+      "access": "write",
+      "curated": true,
+      "summary": "Create an address object."
+    },
+    {
+      "name": "shippo_get_address",
+      "group": "Addresses",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve a single address by its object_id."
+    },
+    {
+      "name": "shippo_list_addresses",
+      "group": "Addresses",
+      "access": "read",
+      "curated": true,
+      "summary": "List all shipping addresses on the account, most recent first."
+    },
+    {
+      "name": "shippo_validate_address",
+      "group": "Addresses",
+      "access": "read",
+      "curated": true,
+      "summary": "Validate a previously created address against carrier/USPS data."
+    },
+    {
+      "name": "shippo_create_customs_declaration",
+      "group": "Customs declarations",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a customs declaration for an international shipment, then attach its object_id (or inline) as `customs_declaration` on the shipment."
+    },
+    {
+      "name": "shippo_create_customs_item",
+      "group": "Customs items",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a customs item (one line of an international shipment's contents)."
+    },
+    {
+      "name": "shippo_create_manifest",
+      "group": "Manifests",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a manifest (end-of-day / SCAN form) that closes out labels for a carrier account on a given ship date."
+    },
+    {
+      "name": "shippo_create_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Create an order in Shippo (e.g. to mirror an external store order)."
+    },
+    {
+      "name": "shippo_create_parcel",
+      "group": "Parcels",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a parcel (package dimensions + weight) used to generate rates."
+    },
+    {
+      "name": "shippo_create_refund",
+      "group": "Refunds",
+      "access": "write",
+      "curated": true,
+      "summary": "Request a refund (void) of a purchased label."
+    },
+    {
+      "name": "shippo_create_shipment",
+      "group": "Shipments",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a shipment and generate rates."
+    },
+    {
+      "name": "shippo_create_transaction",
+      "group": "Transactions",
+      "access": "write",
+      "curated": true,
+      "summary": "Purchase a shipping label."
+    },
+    {
+      "name": "shippo_get_order",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve a single order by object_id."
+    },
+    {
+      "name": "shippo_get_rate",
+      "group": "Rates",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve a single rate by object_id."
+    },
+    {
+      "name": "shippo_get_shipment",
+      "group": "Shipments",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve a single shipment by object_id, including its rates[]."
+    },
+    {
+      "name": "shippo_get_transaction",
+      "group": "Transactions",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve a single transaction (label) by object_id."
+    },
+    {
+      "name": "shippo_list_orders",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "List orders (imported or created in Shippo), most recent first."
+    },
+    {
+      "name": "shippo_list_parcels",
+      "group": "Parcels",
+      "access": "read",
+      "curated": true,
+      "summary": "List all parcel objects (package dimensions + weight), most recent first."
+    },
+    {
+      "name": "shippo_list_shipment_rates",
+      "group": "Rates",
+      "access": "read",
+      "curated": true,
+      "summary": "List all rates generated for a shipment."
+    },
+    {
+      "name": "shippo_list_shipments",
+      "group": "Shipments",
+      "access": "read",
+      "curated": true,
+      "summary": "List all shipment objects, most recent first."
+    },
+    {
+      "name": "shippo_list_transactions",
+      "group": "Transactions",
+      "access": "read",
+      "curated": true,
+      "summary": "List all transactions (purchased shipping labels), most recent first."
+    },
+    {
+      "name": "shippo_get_tracking_status",
+      "group": "Tracking",
+      "access": "read",
+      "curated": true,
+      "summary": "Get live tracking status for a tracking number."
+    },
+    {
+      "name": "shippo_register_tracking_number",
+      "group": "Tracking",
+      "access": "write",
+      "curated": true,
+      "summary": "Register a tracking number so Shippo sends `track_updated` webhooks as its status changes."
+    },
+    {
+      "name": "shippo_create_pickup",
+      "group": "Pickups",
+      "access": "write",
+      "curated": true,
+      "summary": "Schedule a carrier pickup for already-purchased labels."
+    },
+    {
+      "name": "shippo_create_carrier_account",
+      "group": "Carrier accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Connect your OWN carrier account (bring-your-own credentials)."
+    },
+    {
+      "name": "shippo_get_carrier_account",
+      "group": "Carrier accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a single carrier account by object_id."
+    },
+    {
+      "name": "shippo_get_carrier_account_registration_status",
+      "group": "Carrier accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the registration status for a Shippo-managed carrier account signup."
+    },
+    {
+      "name": "shippo_initiate_carrier_oauth",
+      "group": "Carrier accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Begin the OAuth carrier-connect flow (UPS, FedEx, etc.)."
+    },
+    {
+      "name": "shippo_register_carrier_account",
+      "group": "Carrier accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Register a NEW Shippo-managed carrier account."
+    },
+    {
+      "name": "shippo_update_carrier_account",
+      "group": "Carrier accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a carrier account (e.g. enable/disable it or change credential parameters)."
+    },
+    {
+      "name": "shippo_add_shipments_to_batch",
+      "group": "Batches",
+      "access": "write",
+      "curated": false,
+      "summary": "Add shipments to an existing batch."
+    },
+    {
+      "name": "shippo_create_user_parcel_template",
+      "group": "User parcel templates",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a saved (reusable) parcel template."
+    },
+    {
+      "name": "shippo_delete_user_parcel_template",
+      "group": "User parcel templates",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a saved parcel template by object_id."
+    },
+    {
+      "name": "shippo_delete_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a webhook by object_id."
+    },
+    {
+      "name": "shippo_get_user_parcel_template",
+      "group": "User parcel templates",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve one of the account's saved parcel templates by object_id."
+    },
+    {
+      "name": "shippo_get_webhook",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a single webhook by object_id."
+    },
+    {
+      "name": "shippo_list_user_parcel_templates",
+      "group": "User parcel templates",
+      "access": "read",
+      "curated": false,
+      "summary": "List the account's own saved parcel templates (custom reusable package sizes)."
+    },
+    {
+      "name": "shippo_remove_shipments_from_batch",
+      "group": "Batches",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove shipments from a batch."
+    },
+    {
+      "name": "shippo_update_user_parcel_template",
+      "group": "User parcel templates",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a saved parcel template's name or dimensions."
+    },
+    {
+      "name": "shippo_update_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a webhook's event, url, or active/test flags."
+    },
+    {
+      "name": "shippo_create_live_rate",
+      "group": "Checkout rates",
+      "access": "write",
+      "curated": false,
+      "summary": "Get real-time shipping rates for a checkout (Rates at Checkout)."
+    },
+    {
+      "name": "shippo_create_service_group",
+      "group": "Service groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a service group for Rates at Checkout."
+    },
+    {
+      "name": "shippo_create_shippo_account",
+      "group": "Shippo accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "PLATFORM/PARTNER feature: provision a managed Shippo sub-account under your platform."
+    },
+    {
+      "name": "shippo_delete_default_parcel_template",
+      "group": "Checkout rates",
+      "access": "write",
+      "curated": false,
+      "summary": "Clear the default parcel template used for Rates at Checkout."
+    },
+    {
+      "name": "shippo_delete_service_group",
+      "group": "Service groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a service group by object_id."
+    },
+    {
+      "name": "shippo_get_default_parcel_template",
+      "group": "Checkout rates",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the default parcel template used for Rates at Checkout when no parcel is supplied."
+    },
+    {
+      "name": "shippo_get_shippo_account",
+      "group": "Shippo accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "PLATFORM/PARTNER feature: retrieve a managed Shippo sub-account by object_id."
+    },
+    {
+      "name": "shippo_list_service_groups",
+      "group": "Service groups",
+      "access": "read",
+      "curated": false,
+      "summary": "List service groups (checkout shipping options that map service levels to a customer-facing method, e.g. flat-rate or free shipping)."
+    },
+    {
+      "name": "shippo_list_shippo_accounts",
+      "group": "Shippo accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "PLATFORM/PARTNER feature: list the managed Shippo sub-accounts under your platform account."
+    },
+    {
+      "name": "shippo_update_default_parcel_template",
+      "group": "Checkout rates",
+      "access": "write",
+      "curated": false,
+      "summary": "Set the default parcel template used for Rates at Checkout."
+    },
+    {
+      "name": "shippo_update_service_group",
+      "group": "Service groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a service group."
+    },
+    {
+      "name": "shippo_update_shippo_account",
+      "group": "Shippo accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "PLATFORM/PARTNER feature: update a managed Shippo sub-account."
+    },
+    {
+      "name": "shippo_get_customs_declaration",
+      "group": "Customs declarations",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a single customs declaration by object_id."
+    },
+    {
+      "name": "shippo_get_customs_item",
+      "group": "Customs items",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a single customs item by object_id."
+    },
+    {
+      "name": "shippo_get_manifest",
+      "group": "Manifests",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a single manifest by object_id."
+    },
+    {
+      "name": "shippo_get_parcel",
+      "group": "Parcels",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a single parcel by its object_id."
+    },
+    {
+      "name": "shippo_get_refund",
+      "group": "Refunds",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a single refund by object_id."
+    },
+    {
+      "name": "shippo_list_customs_declarations",
+      "group": "Customs declarations",
+      "access": "read",
+      "curated": false,
+      "summary": "List all customs declarations, most recent first."
+    },
+    {
+      "name": "shippo_list_customs_items",
+      "group": "Customs items",
+      "access": "read",
+      "curated": false,
+      "summary": "List all customs items (line items describing international contents), most recent first."
+    },
+    {
+      "name": "shippo_list_manifests",
+      "group": "Manifests",
+      "access": "read",
+      "curated": false,
+      "summary": "List all manifests (carrier end-of-day / SCAN forms), most recent first."
+    },
+    {
+      "name": "shippo_list_refunds",
+      "group": "Refunds",
+      "access": "read",
+      "curated": false,
+      "summary": "List all refunds, most recent first."
+    },
+    {
+      "name": "shippo_list_shipment_rates_by_currency",
+      "group": "Rates",
+      "access": "read",
+      "curated": false,
+      "summary": "List a shipment's rates converted to a specific ISO-4217 currency (e.g. EUR, GBP)."
+    },
+    {
+      "name": "shippo_get_carrier_parcel_template",
+      "group": "Parcel templates",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a single carrier parcel template by its token."
+    },
+    {
+      "name": "shippo_list_carrier_parcel_templates",
+      "group": "Parcel templates",
+      "access": "read",
+      "curated": false,
+      "summary": "List Shippo's built-in carrier parcel templates (standard carrier box/envelope sizes)."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Tracking status changed",
+      "description": "A parcel moves to a new tracking status with its carrier."
+    },
+    {
+      "label": "Parcel delivered",
+      "description": "A shipment is marked delivered by the carrier."
+    },
+    {
+      "label": "Delivery problem",
+      "description": "A parcel is returned or hits a delivery failure with the carrier."
+    },
+    {
+      "label": "Shipping label purchased",
+      "description": "A label is bought and its tracking number is issued."
+    },
+    {
+      "label": "Label status changed",
+      "description": "A purchased label changes state, including failing to generate."
+    },
+    {
+      "label": "Label batch created",
+      "description": "A batch of shipments is created and finishes processing."
+    },
+    {
+      "label": "Label batch purchased",
+      "description": "All labels in a batch are bought."
+    },
+    {
+      "label": "Shipment created",
+      "description": "A new shipment is created and rated, before any label is bought."
+    },
+    {
+      "label": "Order imported",
+      "description": "A new order arrives from a connected store or is created in Shippo."
+    },
+    {
+      "label": "Label refunded",
+      "description": "A refund is requested or completed on an unused shipping label."
+    },
+    {
+      "label": "Manifest created",
+      "description": "An end-of-day manifest or SCAN form is generated for a carrier."
+    },
+    {
+      "label": "Carrier account connected",
+      "description": "A new carrier account is added to the Shippo account."
+    }
+  ],
+  "fields": [
+    {
+      "label": "API Token",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://docs.goshippo.com/docs/guides_general/authentication/",
+  "prompts": [
+    {
+      "prompt": "Break down what we spent on labels last month by carrier account",
+      "tools": [
+        "list_transactions",
+        "list_carrier_accounts"
+      ],
+      "answer": "Last month's label spend was $4,286 across 612 labels. The USPS account took $2,540, UPS $1,310 and DHL Express $436. UPS had the highest average cost at $9.85 per label."
+    },
+    {
+      "prompt": "Batch up today's unshipped orders and buy all the valid labels",
+      "tools": [
+        "list_orders",
+        "create_batch",
+        "add_shipments_to_batch",
+        "purchase_batch"
+      ],
+      "answer": "Done. Eighteen unshipped orders were found and 16 had valid addresses, so those 16 labels were bought in one batch for $142.30 in total. Two orders were skipped for incomplete addresses: #3318 and #3325."
+    },
+    {
+      "prompt": "Rate a 5 lb box from our warehouse to Berlin and buy the cheapest label",
+      "tools": [
+        "create_parcel",
+        "create_shipment",
+        "list_shipment_rates",
+        "create_transaction"
+      ],
+      "answer": "Bought. The cheapest rate to Berlin for the 5 lb box was DHL Paket International at $31.40, delivering in 5 to 7 days. The label is purchased and the tracking number is 003404 2290 1187."
+    },
+    {
+      "prompt": "Which labels we bought last month are still in transit, and where are they",
+      "tools": [
+        "list_transactions",
+        "get_transaction",
+        "get_tracking_status"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Shippo?",
+      "a": "Yes. Awwtomation hosts a Shippo MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Shippo to Claude?",
+      "a": "Connect Shippo in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Shippo with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Shippo. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Shippo?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What does the API Token give the agent access to?",
+      "a": "The connect form asks for one field, API Token, and Shippo scopes that token to a single account, so the server is locked to it. Within that account the coverage is the full API: addresses, parcels, shipments and rate shopping, buying and refunding labels, tracking, customs, orders, manifests, pickups, batches, carrier accounts and webhooks. Authentication happens server-side over HTTPS, with the token sent as an Authorization: ShippoToken header. To hand the agent less than that, use Awwtomation rather than the token: tick Shippo on the consent screen only for clients that need it, and keep teammates on read-only where that fits."
+    },
+    {
+      "q": "Can I try this without buying real postage?",
+      "a": "Yes. Paste a test token, the one that starts with shippo_test_, instead of your live token, and the connection behaves the same way without real labels being purchased. It is the cleanest way to watch an agent run create_shipment, list_shipment_rates and create_transaction end to end before you point it at live money. Swap in the live token from the same API Keys screen when you are satisfied."
+    },
+    {
+      "q": "Why does the agent have to create a shipment before it can buy a label?",
+      "a": "This is the part of the Shippo API that trips people up. Rates do not exist on their own: create_shipment generates them, get_shipment returns them in its rates[] array, and list_shipment_rates enumerates them. Buying a label with create_transaction means passing one of those rate objects, so a from address, a to address and a parcel have to exist first, which is why create_parcel and create_address usually run ahead of it."
+    }
+  ]
+}

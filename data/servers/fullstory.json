@@ -1,0 +1,753 @@
+{
+  "slug": "fullstory",
+  "name": "FullStory",
+  "logo": "/connections/fullstory.svg",
+  "category": "analytics",
+  "categoryLabel": "Analytics & SEO",
+  "color": "#7b34ce",
+  "seoTitle": "FullStory MCP Server: Connect FullStory to Claude & ChatGPT",
+  "description": "FullStory MCP server for Claude and ChatGPT. Users, sessions, AI session summaries, metrics, funnels and exports in the FullStory organization you connect.",
+  "h1": "FullStory MCP server",
+  "tagline": "Users, sessions, AI session summaries, metrics, funnels and exports in the FullStory organization you connect.",
+  "heroSub": "Ask what a customer did before they gave up, see where a funnel leaks, summarize a session without watching it, or send your own events to FullStory, all from your AI.",
+  "answer": "Yes, FullStory works with MCP. Connect FullStory to Awwtomation with the API key or token FullStory issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 86 FullStory tools, read-only until you allow writes.",
+  "intro": [
+    "Every endpoint in FullStory's Server API, plus FullStory's own tools for metrics, funnels, journeys and session review, on one connection. Your AI can find a person from an email, read their sessions, and pull a segment into a file in one step.",
+    "Teams use it to answer questions about traffic and performance without switching tabs: the assistant reads FullStory, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "In FullStory open Settings, then Integrations, then API Keys, click Create key and choose Admin so every tool works. Paste the key into Awwtomation. It is one value: your organization and data center come from the key.",
+  "boundaryStep": "Reading users, sessions, metrics and settings is open from the start. Sending events, changing users, building drafts and changing privacy rules are writes and wait until an owner or admin allows write actions; new connections start read-only. Deleting a user also needs an explicit confirmation in the call. Tick FullStory on the Awwtomation consent screen only for clients that need it.",
+  "stats": {
+    "tools": 86,
+    "read": 57,
+    "write": 29,
+    "groups": 16,
+    "triggers": 3
+  },
+  "groups": [
+    "Users",
+    "Settings",
+    "Sessions",
+    "Webhooks",
+    "Extraction rules",
+    "Segments",
+    "Events",
+    "Privacy rules",
+    "Analytics",
+    "Operations",
+    "Legacy",
+    "User activity"
+  ],
+  "tools": [
+    {
+      "name": "fullstory_check_import",
+      "group": "Users",
+      "access": "read",
+      "curated": true,
+      "summary": "See whether a batch import has finished, with counts and failures."
+    },
+    {
+      "name": "fullstory_create_user",
+      "group": "Users",
+      "access": "write",
+      "curated": true,
+      "summary": "Create an user or update the one with the same uid."
+    },
+    {
+      "name": "fullstory_delete_user",
+      "group": "Users",
+      "access": "write",
+      "curated": true,
+      "summary": "PERMANENTLY delete one user and their data, by FullStory's id."
+    },
+    {
+      "name": "fullstory_delete_user_by_uid",
+      "group": "Users",
+      "access": "write",
+      "curated": true,
+      "summary": "PERMANENTLY delete one user and their data, by your own uid."
+    },
+    {
+      "name": "fullstory_find_user",
+      "group": "Users",
+      "access": "read",
+      "curated": true,
+      "summary": "Find an user from an email, uid or FullStory id, with their latest sessions."
+    },
+    {
+      "name": "fullstory_get_user",
+      "group": "Users",
+      "access": "read",
+      "curated": true,
+      "summary": "One user by FullStory's own id."
+    },
+    {
+      "name": "fullstory_get_user_by_uid",
+      "group": "Users",
+      "access": "read",
+      "curated": true,
+      "summary": "One identified user by your own uid: name, email, custom vars, session count, first and last seen."
+    },
+    {
+      "name": "fullstory_import_users",
+      "group": "Users",
+      "access": "write",
+      "curated": true,
+      "summary": "Create or update many users, wait, and report what worked and what failed."
+    },
+    {
+      "name": "fullstory_list_users",
+      "group": "Users",
+      "access": "read",
+      "curated": true,
+      "summary": "Find users by uid, email, display_name or is_identified."
+    },
+    {
+      "name": "fullstory_update_user",
+      "group": "Users",
+      "access": "write",
+      "curated": true,
+      "summary": "Change an user's uid, display_name, email or properties, by FullStory's id."
+    },
+    {
+      "name": "fullstory_get_privacy_settings",
+      "group": "Settings",
+      "access": "read",
+      "curated": true,
+      "summary": "The current privacy settings: elements excluded, masked or unmasked, and which network bodies are recorded."
+    },
+    {
+      "name": "fullstory_get_recording_features",
+      "group": "Settings",
+      "access": "read",
+      "curated": true,
+      "summary": "Whether recording is on, and whether console, network and resource capture are on."
+    },
+    {
+      "name": "fullstory_generate_session_context",
+      "group": "Sessions",
+      "access": "read",
+      "curated": true,
+      "summary": "A session's pages and events, trimmed for an AI to read."
+    },
+    {
+      "name": "fullstory_generate_session_summary",
+      "group": "Sessions",
+      "access": "read",
+      "curated": true,
+      "summary": "FullStory's AI summary of one session with your own instructions for this call."
+    },
+    {
+      "name": "fullstory_get_session_events",
+      "group": "Sessions",
+      "access": "read",
+      "curated": true,
+      "summary": "Every event captured in one session, raw and large (at most 500 are shown)."
+    },
+    {
+      "name": "fullstory_get_session_summary",
+      "group": "Sessions",
+      "access": "read",
+      "curated": true,
+      "summary": "FullStory's AI summary of one session."
+    },
+    {
+      "name": "fullstory_list_sessions",
+      "group": "Sessions",
+      "access": "read",
+      "curated": true,
+      "summary": "A user's most recent sessions, each with its id, app_url (the replay link) and created_time."
+    },
+    {
+      "name": "fullstory_list_summary_profiles",
+      "group": "Sessions",
+      "access": "read",
+      "curated": true,
+      "summary": "The saved session summary profiles (prompts and settings)."
+    },
+    {
+      "name": "fullstory_create_webhook_endpoint",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": true,
+      "summary": "Send FullStory events to a URL of yours."
+    },
+    {
+      "name": "fullstory_list_webhook_endpoints",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": true,
+      "summary": "The webhook endpoints set up in FullStory, with their URL and events."
+    },
+    {
+      "name": "fullstory_list_webhook_event_types",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": true,
+      "summary": "The event types this plan can send, and whether each needs a subcategory."
+    },
+    {
+      "name": "fullstory_check_export",
+      "group": "Segments",
+      "access": "read",
+      "curated": true,
+      "summary": "See whether an export has finished, and get its link and first rows."
+    },
+    {
+      "name": "fullstory_export_segment",
+      "group": "Segments",
+      "access": "read",
+      "curated": true,
+      "summary": "Export a segment's people or events: start, wait, get the link and first rows."
+    },
+    {
+      "name": "fullstory_find_segment",
+      "group": "Segments",
+      "access": "read",
+      "curated": true,
+      "summary": "Find saved segments by part of their name."
+    },
+    {
+      "name": "fullstory_get_segment",
+      "group": "Segments",
+      "access": "read",
+      "curated": true,
+      "summary": "One segment by id."
+    },
+    {
+      "name": "fullstory_list_segments",
+      "group": "Segments",
+      "access": "read",
+      "curated": true,
+      "summary": "Saved segments, with id, name, creator, created and url."
+    },
+    {
+      "name": "fullstory_create_event",
+      "group": "Events",
+      "access": "write",
+      "curated": true,
+      "summary": "Record one event that happened outside the browser, such as a refund or a CRM change."
+    },
+    {
+      "name": "fullstory_import_events",
+      "group": "Events",
+      "access": "write",
+      "curated": true,
+      "summary": "Record many events, wait, and report what worked and what failed."
+    },
+    {
+      "name": "fullstory_draft_analytics_object",
+      "group": "Analytics",
+      "access": "write",
+      "curated": true,
+      "summary": "Build or change a draft segment, metric, funnel or journey from a plain description."
+    },
+    {
+      "name": "fullstory_get_operation",
+      "group": "Operations",
+      "access": "read",
+      "curated": true,
+      "summary": "One background job's state, percent complete and results."
+    },
+    {
+      "name": "fullstory_list_analytics_tools",
+      "group": "Analytics",
+      "access": "read",
+      "curated": true,
+      "summary": "List the metric, funnel, journey and session review tools on FullStory's own MCP server."
+    },
+    {
+      "name": "fullstory_run_analytics_tool",
+      "group": "Analytics",
+      "access": "read",
+      "curated": true,
+      "summary": "Run a metric, funnel, journey, frustration or session review tool that only reads."
+    },
+    {
+      "name": "fullstory_create_annotation",
+      "group": "Annotations",
+      "access": "write",
+      "curated": true,
+      "summary": "Mark a moment on FullStory's charts, such as a release or a campaign launch."
+    },
+    {
+      "name": "fullstory_get_api_key_info",
+      "group": "Account",
+      "access": "read",
+      "curated": true,
+      "summary": "Check this connection's key: the organization id and role."
+    },
+    {
+      "name": "fullstory_get_quotas",
+      "group": "Organization",
+      "access": "read",
+      "curated": true,
+      "summary": "How much of this period's session and server event quota is used, with limits and period dates."
+    },
+    {
+      "name": "fullstory_create_user_async",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or update an user without waiting."
+    },
+    {
+      "name": "fullstory_get_user_async_status",
+      "group": "Users",
+      "access": "read",
+      "curated": false,
+      "summary": "The result of fullstory_create_user_async, by its request_id."
+    },
+    {
+      "name": "fullstory_get_user_import_status",
+      "group": "Users",
+      "access": "read",
+      "curated": false,
+      "summary": "A user import job's status (PROCESSING, COMPLETED or FAILED) and its counts."
+    },
+    {
+      "name": "fullstory_list_user_import_errors",
+      "group": "Users",
+      "access": "read",
+      "curated": false,
+      "summary": "The users an import job could not import, each with a message and code."
+    },
+    {
+      "name": "fullstory_list_user_import_results",
+      "group": "Users",
+      "access": "read",
+      "curated": false,
+      "summary": "The users a finished import job created or updated, with FullStory's id for each."
+    },
+    {
+      "name": "fullstory_start_user_import",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Start a batch import of users and return a job."
+    },
+    {
+      "name": "fullstory_get_domain_settings",
+      "group": "Settings",
+      "access": "read",
+      "curated": false,
+      "summary": "Which domains FullStory records, and whether it records only those."
+    },
+    {
+      "name": "fullstory_get_geo_settings",
+      "group": "Settings",
+      "access": "read",
+      "curated": false,
+      "summary": "Which countries and regions FullStory records."
+    },
+    {
+      "name": "fullstory_get_recording_block_rules",
+      "group": "Settings",
+      "access": "read",
+      "curated": false,
+      "summary": "The IP addresses, user agents and app ids FullStory will not record."
+    },
+    {
+      "name": "fullstory_get_targeting_settings",
+      "group": "Settings",
+      "access": "read",
+      "curated": false,
+      "summary": "The rules that decide which sessions FullStory records."
+    },
+    {
+      "name": "fullstory_list_domain_settings_history",
+      "group": "Settings",
+      "access": "read",
+      "curated": false,
+      "summary": "Past versions of the domain settings, for audits, newest first, with who changed them."
+    },
+    {
+      "name": "fullstory_list_geo_settings_history",
+      "group": "Settings",
+      "access": "read",
+      "curated": false,
+      "summary": "Past versions of the geo settings, for audits, newest first, with who changed them."
+    },
+    {
+      "name": "fullstory_list_privacy_settings_history",
+      "group": "Settings",
+      "access": "read",
+      "curated": false,
+      "summary": "Past versions of the privacy settings, for audits, newest first, with who changed them."
+    },
+    {
+      "name": "fullstory_list_recording_block_rules_history",
+      "group": "Settings",
+      "access": "read",
+      "curated": false,
+      "summary": "Past versions of the recording block rules, for audits, newest first, with who changed them."
+    },
+    {
+      "name": "fullstory_list_recording_features_history",
+      "group": "Settings",
+      "access": "read",
+      "curated": false,
+      "summary": "Past versions of the recording features, for audits, newest first, with who changed them."
+    },
+    {
+      "name": "fullstory_list_targeting_settings_history",
+      "group": "Settings",
+      "access": "read",
+      "curated": false,
+      "summary": "Past versions of the targeting rules, for audits, newest first, with who changed them."
+    },
+    {
+      "name": "fullstory_update_element_block_rules",
+      "group": "Settings",
+      "access": "write",
+      "curated": false,
+      "summary": "Add, change or remove privacy rules for page elements."
+    },
+    {
+      "name": "fullstory_create_summary_profile",
+      "group": "Sessions",
+      "access": "write",
+      "curated": false,
+      "summary": "Save a session summary profile."
+    },
+    {
+      "name": "fullstory_delete_summary_profile",
+      "group": "Sessions",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a saved session summary profile."
+    },
+    {
+      "name": "fullstory_get_summary_profile",
+      "group": "Sessions",
+      "access": "read",
+      "curated": false,
+      "summary": "One session summary profile, by its id from fullstory_list_summary_profiles."
+    },
+    {
+      "name": "fullstory_update_summary_profile",
+      "group": "Sessions",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a saved session summary profile."
+    },
+    {
+      "name": "fullstory_delete_webhook_endpoint",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a webhook endpoint."
+    },
+    {
+      "name": "fullstory_get_webhook_endpoint",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "One webhook endpoint, by its id from fullstory_list_webhook_endpoints."
+    },
+    {
+      "name": "fullstory_get_webhook_sample",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "A sample payload for one event type, so you can see what your endpoint will receive."
+    },
+    {
+      "name": "fullstory_list_webhook_event_subcategories",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "The subcategories of one event type, such as segment.trend.alert."
+    },
+    {
+      "name": "fullstory_update_webhook_endpoint",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a webhook endpoint's url, event_types or secret, or set disabled: true to pause it."
+    },
+    {
+      "name": "fullstory_archive_extraction_rule",
+      "group": "Extraction rules",
+      "access": "write",
+      "curated": false,
+      "summary": "Stop a rule capturing and free its slot."
+    },
+    {
+      "name": "fullstory_create_extraction_rule",
+      "group": "Extraction rules",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a rule that captures data right away."
+    },
+    {
+      "name": "fullstory_create_segment_export",
+      "group": "Segments",
+      "access": "read",
+      "curated": false,
+      "summary": "Schedule an export of a segment's people or events."
+    },
+    {
+      "name": "fullstory_get_export_results",
+      "group": "Segments",
+      "access": "read",
+      "curated": false,
+      "summary": "A temporary download link for a finished export."
+    },
+    {
+      "name": "fullstory_get_extraction_rule",
+      "group": "Extraction rules",
+      "access": "read",
+      "curated": false,
+      "summary": "One extraction rule, by its id from fullstory_list_extraction_rules."
+    },
+    {
+      "name": "fullstory_list_extraction_rules",
+      "group": "Extraction rules",
+      "access": "read",
+      "curated": false,
+      "summary": "Rules that turn page content, URLs or network calls into properties, with usage per scope."
+    },
+    {
+      "name": "fullstory_replace_extraction_rule",
+      "group": "Extraction rules",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace a whole extraction rule."
+    },
+    {
+      "name": "fullstory_unarchive_extraction_rule",
+      "group": "Extraction rules",
+      "access": "write",
+      "curated": false,
+      "summary": "Restart an archived rule."
+    },
+    {
+      "name": "fullstory_update_extraction_rule",
+      "group": "Extraction rules",
+      "access": "write",
+      "curated": false,
+      "summary": "Change part of an extraction rule: name, description, source or mappings."
+    },
+    {
+      "name": "fullstory_get_event_import_status",
+      "group": "Events",
+      "access": "read",
+      "curated": false,
+      "summary": "An event import job's status (PROCESSING, COMPLETED or FAILED) and its counts."
+    },
+    {
+      "name": "fullstory_list_event_import_errors",
+      "group": "Events",
+      "access": "read",
+      "curated": false,
+      "summary": "The events an import job refused, each with a message and code."
+    },
+    {
+      "name": "fullstory_list_event_import_results",
+      "group": "Events",
+      "access": "read",
+      "curated": false,
+      "summary": "The events a finished import job accepted."
+    },
+    {
+      "name": "fullstory_start_event_import",
+      "group": "Events",
+      "access": "write",
+      "curated": false,
+      "summary": "Start a batch import of events and return a job."
+    },
+    {
+      "name": "fullstory_create_element_block_rule",
+      "group": "Privacy rules",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a privacy rule for page elements."
+    },
+    {
+      "name": "fullstory_delete_element_block_rule",
+      "group": "Privacy rules",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a custom element privacy rule."
+    },
+    {
+      "name": "fullstory_get_element_block_rule",
+      "group": "Privacy rules",
+      "access": "read",
+      "curated": false,
+      "summary": "One element privacy rule, by its id from fullstory_list_element_block_rules."
+    },
+    {
+      "name": "fullstory_list_element_block_rules",
+      "group": "Privacy rules",
+      "access": "read",
+      "curated": false,
+      "summary": "Privacy rules for page elements, both custom and built in."
+    },
+    {
+      "name": "fullstory_update_element_block_rule",
+      "group": "Privacy rules",
+      "access": "write",
+      "curated": false,
+      "summary": "Change an element privacy rule."
+    },
+    {
+      "name": "fullstory_cancel_operation",
+      "group": "Operations",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel a running segment export."
+    },
+    {
+      "name": "fullstory_list_operations",
+      "group": "Operations",
+      "access": "read",
+      "curated": false,
+      "summary": "Background jobs (exports and user deletions), running and finished."
+    },
+    {
+      "name": "fullstory_delete_user_by_uid_v1",
+      "group": "Legacy",
+      "access": "write",
+      "curated": false,
+      "summary": "PERMANENTLY delete everything FullStory holds on an user, by your own uid: sessions, events, custom vars and page files."
+    },
+    {
+      "name": "fullstory_get_user_events",
+      "group": "User activity",
+      "access": "read",
+      "curated": false,
+      "summary": "The events FullStory recorded for one user, by your own uid."
+    },
+    {
+      "name": "fullstory_get_user_pages",
+      "group": "User activity",
+      "access": "read",
+      "curated": false,
+      "summary": "The pages one user visited, by your own uid, with raw event data for each page."
+    },
+    {
+      "name": "fullstory_list_sessions_legacy",
+      "group": "Legacy",
+      "access": "read",
+      "curated": false,
+      "summary": "The older form of fullstory_list_sessions, with user_id, session_id, created_time and fs_url."
+    },
+    {
+      "name": "fullstory_list_datasets",
+      "group": "Beta",
+      "access": "read",
+      "curated": false,
+      "summary": "The datasets this key can read."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Note added",
+      "description": "Someone in FullStory adds a note to a recorded session."
+    },
+    {
+      "label": "Segment created",
+      "description": "Someone in FullStory creates a new segment."
+    },
+    {
+      "label": "Mobile app crashed",
+      "description": "A native mobile app recorded by FullStory crashes."
+    }
+  ],
+  "fields": [
+    {
+      "label": "API key",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://developer.fullstory.com/server/authentication/",
+  "prompts": [
+    {
+      "prompt": "Find jen@example.com and tell me what happened in her latest session",
+      "tools": [
+        "find_user",
+        "get_session_summary"
+      ],
+      "answer": "Jen's latest session ran 6 minutes on Tuesday. She browsed pricing, added the Team plan to her cart, hit an error on the card form twice, then left. Two rage clicks were logged on Pay now."
+    },
+    {
+      "prompt": "Why did this person stop at checkout? Here is the replay link",
+      "tools": [
+        "generate_session_summary"
+      ],
+      "answer": "They reached checkout, entered shipping details, then stalled on the promo code field for 40 seconds. The code failed, and they left after a third attempt without paying."
+    },
+    {
+      "prompt": "What are the top frustrations on our pricing page this week?",
+      "tools": [
+        "list_analytics_tools",
+        "run_analytics_tool"
+      ],
+      "answer": "Top frustrations on pricing this week: 214 rage clicks on the annual toggle, 96 dead clicks on plan feature rows and 41 error clicks on Contact sales. Mobile Safari accounts for most of it."
+    },
+    {
+      "prompt": "Build a funnel from the cart to order confirmed and show me where people drop off",
+      "tools": [
+        "draft_analytics_object",
+        "run_analytics_tool"
+      ]
+    },
+    {
+      "prompt": "Export everyone in our Churned Customers segment from last month to a file",
+      "tools": [
+        "find_segment",
+        "export_segment"
+      ]
+    },
+    {
+      "prompt": "Add a chart marker for today's checkout redesign release",
+      "tools": [
+        "create_annotation"
+      ]
+    },
+    {
+      "prompt": "Record a Refund issued event on user 4417 from our billing system",
+      "tools": [
+        "create_event"
+      ]
+    },
+    {
+      "prompt": "We have a confirmed deletion request. Delete everything FullStory holds on user 4417",
+      "tools": [
+        "delete_user_by_uid"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for FullStory?",
+      "a": "Yes. Awwtomation hosts a FullStory MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect FullStory to Claude?",
+      "a": "Connect FullStory in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use FullStory with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick FullStory. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in FullStory?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What does the FullStory MCP server need to connect?",
+      "a": "One API key. Make it in FullStory under Settings, then Integrations, then API Keys, and paste it into Awwtomation. There is no app to review and nothing to deploy. FullStory shows a key only once, so copy it straight away. A key belongs to one organization."
+    },
+    {
+      "q": "Which permission level should the key have?",
+      "a": "Admin lets every tool work, and only an Admin can make one. Architect reads, exports and deletes user data, and needs an Enterprise plan. Standard sends data, lists sessions and reads recording settings. When a tool needs more, its answer names the level and says what your key has."
+    },
+    {
+      "q": "Can my AI see metrics and funnels?",
+      "a": "Yes, through FullStory's own AI tools, which Awwtomation reaches with the same key. They cover metrics, funnels, journeys, frustration signals and session review. An Admin must turn on StoryAI and the Model Context Protocol switch at Settings, Account Management, StoryAI Features. Awwtomation tells you when they connect if they are off."
+    }
+  ]
+}

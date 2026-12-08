@@ -1,0 +1,122 @@
+{
+  "server": "google-ads",
+  "serverName": "Google Ads",
+  "logo": "/connections/google-ads.webp",
+  "color": "#4385f5",
+  "client": "claude",
+  "clientName": "Claude",
+  "seoTitle": "Connect Google Ads to Claude (MCP): Setup, Tools & Prompts",
+  "description": "Connect Google Ads to Claude with one hosted MCP URL: read-only access, the full Google Ads tool catalogue and tested prompts. Start free.",
+  "h1": "Connect Google Ads to Claude",
+  "keyword": "google ads mcp claude",
+  "answer": "Connect Google Ads in Awwtomation, add https://app.awwtomation.com/mcp to Claude as a remote MCP server with OAuth, approve the consent screen, then ask a read-only question. No local install; Google Ads credentials stay on Awwtomation's server.",
+  "connectStep": "Bring your own Google Cloud OAuth Client ID and Client Secret plus a Google Ads Developer Token, authorize once with Google, then pick the accounts to connect (manager/MCC trees resolve automatically).",
+  "steps": [
+    {
+      "title": "Open Connectors",
+      "text": "In Claude (desktop app or claude.ai) go to Customize, then Connectors, click + and choose Add custom connector."
+    },
+    {
+      "title": "Paste the Awwtomation URL",
+      "text": "Paste the server URL exactly as shown and click Continue. Check the name Claude fills in. There is no token to create or paste.",
+      "code": {
+        "label": "Server URL",
+        "value": "https://app.awwtomation.com/mcp"
+      }
+    },
+    {
+      "title": "Pick automatic registration",
+      "text": "Leave the sign-in method on OAuth and pick Automatic registration (DCR) for the OAuth client. On some forms that option reads Register automatically. Then click Add. Awwtomation supports DCR, not CIMD."
+    },
+    {
+      "title": "Sign in and pick tools",
+      "text": "Claude opens the Awwtomation consent screen. Sign in and tick only the connectors this client should reach."
+    },
+    {
+      "title": "Ask a read-only question",
+      "text": "Start a chat, enable the connector from the tools menu and ask the first-check prompt below."
+    }
+  ],
+  "prompts": [
+    {
+      "role": "first_check",
+      "text": "List the accounts I can access and show last week's spend, clicks and conversions by campaign.",
+      "tools": [
+        "google_ads_list_accessible_customers",
+        "google_ads_search_stream"
+      ]
+    },
+    {
+      "role": "prompt",
+      "text": "Show search terms with over $50 spend and zero conversions in the last 30 days, grouped into negative-keyword themes.",
+      "tools": [
+        "google_ads_search"
+      ]
+    },
+    {
+      "role": "prompt",
+      "text": "List keywords with Quality Score below 5 with expected CTR, ad relevance and landing page experience.",
+      "tools": [
+        "google_ads_search"
+      ]
+    },
+    {
+      "role": "prompt",
+      "text": "Which converting keywords sit in campaigns limited by budget?",
+      "tools": [
+        "google_ads_search_fields",
+        "google_ads_search_stream"
+      ]
+    },
+    {
+      "role": "prompt",
+      "text": "Get keyword ideas and average monthly searches for \"hosted mcp server\".",
+      "tools": [
+        "google_ads_generate_keyword_ideas",
+        "google_ads_generate_keyword_historical_metrics"
+      ]
+    }
+  ],
+  "nativePrompt": {
+    "text": "Show search terms with over $50 spend and zero conversions in the last 30 days, grouped into negative-keyword themes. Turn the answer into a short brief I can paste into Slack.",
+    "why": "Claude is where a report becomes a brief for the team.",
+    "tools": [
+      "google_ads_search"
+    ]
+  },
+  "writeExample": {
+    "text": "Add the approved negative keywords to the Brand; Search campaign.",
+    "tools": [
+      "google_ads_search",
+      "google_ads_mutate_campaign_criteria"
+    ]
+  },
+  "multiAccount": "One Google Ads connection can cover several Google Ads accounts (MCC trees resolve); you pick them when you authorize.",
+  "troubleshooting": [
+    "Google Ads tools are missing: the Awwtomation consent screen was approved without Google Ads ticked. Sign in again from Claude and tick Google Ads.",
+    "Answers come from the wrong Google Ads account: the connection was authorized against another one. Ask Claude to run list_connections to see which Google Ads account it reached.",
+    "Claude says it has no tool for the job: the tool sits outside the curated default set. Ask Claude to use google_ads_search_tools to find it."
+  ],
+  "faq": [
+    {
+      "q": "Is there an official Google Ads connector for Claude?",
+      "a": "Google's official MCP server exist. Awwtomation adds several Google Ads accounts behind one URL, read-only teammates, and Google Ads next to every other tool you connect."
+    },
+    {
+      "q": "Can Claude change my Google Ads data?",
+      "a": "Only if you allow it. Connections start read-only; write tools are switched on per client on the consent screen."
+    },
+    {
+      "q": "Can I connect more than one Google Ads account?",
+      "a": "One Google Ads connection can cover several Google Ads accounts (MCC trees resolve); you pick them when you authorize. Every connection appears under one Awwtomation URL, so the assistant can compare accounts in one answer."
+    },
+    {
+      "q": "What does it cost?",
+      "a": "The Free plan covers read-only tools and two connections. Paid plans add workspaces, connections and write actions."
+    },
+    {
+      "q": "Which Claude plan do I need?",
+      "a": "Any Claude plan. Anthropic lists custom connectors on Free, Pro, Max, Ultra, Team and Enterprise. Free allows one, and Awwtomation only needs one. On Team and Enterprise, an Owner adds it under Organization settings, then Connectors, before members connect."
+    }
+  ]
+}

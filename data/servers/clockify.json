@@ -1,0 +1,1377 @@
+{
+  "slug": "clockify",
+  "name": "Clockify",
+  "logo": "/connections/clockify.svg",
+  "category": "ops",
+  "categoryLabel": "Operations",
+  "color": "#039ce1",
+  "seoTitle": "Clockify MCP Server: Connect Clockify to Claude & ChatGPT",
+  "description": "Hosted Clockify MCP server for Claude and ChatGPT. Timers, time entries, projects, clients, reports, invoices, expenses. Read-only to start, free plan.",
+  "h1": "Clockify MCP server",
+  "tagline": "Timers, time entries, projects, clients, reports, invoices, expenses, time off and approvals in the Clockify workspace you connect.",
+  "heroSub": "Start and stop timers from chat, log the hours you forgot, ask where the team's time went this week, and turn billable hours into a draft invoice, in the Clockify workspace you already use.",
+  "answer": "Yes, Clockify works with MCP. Connect Clockify to Awwtomation with the API key or token Clockify issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 172 Clockify tools, read-only until you allow writes.",
+  "intro": [
+    "Every documented operation in the Clockify API, with the everyday time-tracking tools loaded by default and the rest, from rates and scheduling to time off balances, shared reports and the audit log, one search away.",
+    "Teams use it to keep projects, people and schedules moving without switching tabs: the assistant reads Clockify, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "In Clockify open Profile settings, then Preferences, then the Advanced tab, click Manage API keys, then Generate new, and paste the key into Awwtomation. Every plan can do this, free included, with no app or approval. Awwtomation finds your data region, lists your workspaces and locks the connection to the one you choose.",
+  "boundaryStep": "Starting timers, logging and changing time, and everything else that edits Clockify are writes and wait until an owner or admin allows write actions; new connections start read-only. Clockify keys have no permission settings of their own, so read-only in Awwtomation is what keeps a key from changing anything.",
+  "stats": {
+    "tools": 172,
+    "read": 64,
+    "write": 108,
+    "groups": 18,
+    "triggers": 26
+  },
+  "groups": [
+    "Invoices",
+    "Time off",
+    "Time entries",
+    "Projects",
+    "Reports",
+    "Expenses",
+    "Scheduling",
+    "Users",
+    "Workspaces",
+    "Webhooks",
+    "Custom fields",
+    "Tasks"
+  ],
+  "tools": [
+    {
+      "name": "clockify_create_invoice_from_time",
+      "group": "Invoices",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a draft invoice for a client and fill it with the billable time of a date range."
+    },
+    {
+      "name": "clockify_create_time_off_request",
+      "group": "Time off",
+      "access": "write",
+      "curated": true,
+      "summary": "Ask for time off for the connected user."
+    },
+    {
+      "name": "clockify_get_invoice",
+      "group": "Invoices",
+      "access": "read",
+      "curated": true,
+      "summary": "Get an invoice by ID."
+    },
+    {
+      "name": "clockify_list_invoices",
+      "group": "Invoices",
+      "access": "read",
+      "curated": true,
+      "summary": "List the workspace's invoices, newest first."
+    },
+    {
+      "name": "clockify_list_time_off_requests",
+      "group": "Time off",
+      "access": "read",
+      "curated": true,
+      "summary": "List time off requests in the workspace with who, when and status."
+    },
+    {
+      "name": "clockify_create_time_entry",
+      "group": "Time entries",
+      "access": "write",
+      "curated": true,
+      "summary": "Log time for the connected user, or start a timer by leaving end out."
+    },
+    {
+      "name": "clockify_create_time_entry_for_user",
+      "group": "Time entries",
+      "access": "write",
+      "curated": true,
+      "summary": "Log time for another person (owners, admins, or managers with permission)."
+    },
+    {
+      "name": "clockify_delete_time_entry",
+      "group": "Time entries",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete one time entry."
+    },
+    {
+      "name": "clockify_get_running_timer",
+      "group": "Time entries",
+      "access": "read",
+      "curated": true,
+      "summary": "Is a timer running, and on what? For the connected user unless userId is given."
+    },
+    {
+      "name": "clockify_get_time_entry",
+      "group": "Time entries",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one time entry by id."
+    },
+    {
+      "name": "clockify_list_running_timers",
+      "group": "Time entries",
+      "access": "read",
+      "curated": true,
+      "summary": "List every timer running right now across the workspace (who is working on what)."
+    },
+    {
+      "name": "clockify_list_time_entries",
+      "group": "Time entries",
+      "access": "read",
+      "curated": true,
+      "summary": "List one person's time entries, newest first (defaults to the connected user)."
+    },
+    {
+      "name": "clockify_log_time",
+      "group": "Time entries",
+      "access": "write",
+      "curated": true,
+      "summary": "Log a finished block of time: start plus end or durationMinutes, with project, task and tags as names or ids."
+    },
+    {
+      "name": "clockify_start_timer",
+      "group": "Time entries",
+      "access": "write",
+      "curated": true,
+      "summary": "Start a timer now for the connected user."
+    },
+    {
+      "name": "clockify_stop_timer",
+      "group": "Time entries",
+      "access": "write",
+      "curated": true,
+      "summary": "Stop the running timer, now unless end is given."
+    },
+    {
+      "name": "clockify_update_time_entry",
+      "group": "Time entries",
+      "access": "write",
+      "curated": true,
+      "summary": "Replace a time entry."
+    },
+    {
+      "name": "clockify_create_project",
+      "group": "Projects",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a project."
+    },
+    {
+      "name": "clockify_get_detailed_report",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Every time entry in a date range across the workspace, with project, task, user, duration and amounts."
+    },
+    {
+      "name": "clockify_get_project",
+      "group": "Projects",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one project, its estimates and members."
+    },
+    {
+      "name": "clockify_get_summary_report",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Total time and money grouped the way you ask, for any people and projects: the fastest way to answer how many hours per project, client or person."
+    },
+    {
+      "name": "clockify_get_weekly_report",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Time per day across a week-style grid."
+    },
+    {
+      "name": "clockify_list_projects",
+      "group": "Projects",
+      "access": "read",
+      "curated": true,
+      "summary": "List projects in the workspace."
+    },
+    {
+      "name": "clockify_time_summary",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Hours in a date range grouped by project, client, task, tag, date or person, in hours (Clockify's reports answer in seconds), with totals and amounts in cents."
+    },
+    {
+      "name": "clockify_update_project",
+      "group": "Projects",
+      "access": "write",
+      "curated": true,
+      "summary": "Change a project's name, client, color, billable default, public access, note, or archive it."
+    },
+    {
+      "name": "clockify_create_expense",
+      "group": "Expenses",
+      "access": "write",
+      "curated": true,
+      "summary": "Record an expense."
+    },
+    {
+      "name": "clockify_list_expenses",
+      "group": "Expenses",
+      "access": "read",
+      "curated": true,
+      "summary": "Get all expenses on a workspace."
+    },
+    {
+      "name": "clockify_get_current_user",
+      "group": "Users",
+      "access": "read",
+      "curated": true,
+      "summary": "Who this API key belongs to: id, name, email, status and time zone settings."
+    },
+    {
+      "name": "clockify_get_workspace",
+      "group": "Workspaces",
+      "access": "read",
+      "curated": true,
+      "summary": "The connected workspace: name, plan, currencies, default rates and settings (including which fields a time entry must have: forceProjects, forceTasks, forceTags, forceDescription)."
+    },
+    {
+      "name": "clockify_list_users",
+      "group": "Users",
+      "access": "read",
+      "curated": true,
+      "summary": "List the workspace's members."
+    },
+    {
+      "name": "clockify_create_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": true,
+      "summary": "Have Clockify POST to your URL when something happens."
+    },
+    {
+      "name": "clockify_list_webhooks",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": true,
+      "summary": "List the workspace's webhooks."
+    },
+    {
+      "name": "clockify_create_task",
+      "group": "Tasks",
+      "access": "write",
+      "curated": true,
+      "summary": "Add a task to a project."
+    },
+    {
+      "name": "clockify_list_custom_fields",
+      "group": "Custom fields",
+      "access": "read",
+      "curated": true,
+      "summary": "List the custom fields of the workspace."
+    },
+    {
+      "name": "clockify_list_tasks",
+      "group": "Tasks",
+      "access": "read",
+      "curated": true,
+      "summary": "List a project's tasks."
+    },
+    {
+      "name": "clockify_list_approval_requests",
+      "group": "Approvals",
+      "access": "read",
+      "curated": true,
+      "summary": "List timesheet and expense approval requests."
+    },
+    {
+      "name": "clockify_update_approval_request",
+      "group": "Approvals",
+      "access": "write",
+      "curated": true,
+      "summary": "Approve, reject or withdraw an approval request: state is APPROVED, REJECTED, WITHDRAWN_SUBMISSION, WITHDRAWN_APPROVAL or PENDING."
+    },
+    {
+      "name": "clockify_create_client",
+      "group": "Clients",
+      "access": "write",
+      "curated": true,
+      "summary": "Add a new client."
+    },
+    {
+      "name": "clockify_create_tag",
+      "group": "Tags",
+      "access": "write",
+      "curated": true,
+      "summary": "Add a new tag."
+    },
+    {
+      "name": "clockify_list_clients",
+      "group": "Clients",
+      "access": "read",
+      "curated": true,
+      "summary": "List clients in the workspace."
+    },
+    {
+      "name": "clockify_list_tags",
+      "group": "Tags",
+      "access": "read",
+      "curated": true,
+      "summary": "List tags in the workspace."
+    },
+    {
+      "name": "clockify_add_invoice_item",
+      "group": "Invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Add one line to an invoice."
+    },
+    {
+      "name": "clockify_add_invoice_payment",
+      "group": "Invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Add payment to an invoice."
+    },
+    {
+      "name": "clockify_create_balance_assignment",
+      "group": "Time off",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new balance assignment for an user in policy."
+    },
+    {
+      "name": "clockify_create_invoice",
+      "group": "Invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a draft invoice for a client."
+    },
+    {
+      "name": "clockify_create_time_off_policy",
+      "group": "Time off",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a time off policy."
+    },
+    {
+      "name": "clockify_create_time_off_request_for_user",
+      "group": "Time off",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a time off request for an user."
+    },
+    {
+      "name": "clockify_delete_balance_assignment",
+      "group": "Time off",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a specific balance assignment."
+    },
+    {
+      "name": "clockify_delete_invoice",
+      "group": "Invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an invoice."
+    },
+    {
+      "name": "clockify_delete_invoice_item",
+      "group": "Invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete item from an invoice."
+    },
+    {
+      "name": "clockify_delete_invoice_payment",
+      "group": "Invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete payment from an invoice."
+    },
+    {
+      "name": "clockify_delete_time_off_policy",
+      "group": "Time off",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a policy."
+    },
+    {
+      "name": "clockify_delete_time_off_request",
+      "group": "Time off",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a time off request."
+    },
+    {
+      "name": "clockify_duplicate_invoice",
+      "group": "Invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Duplicate an invoice."
+    },
+    {
+      "name": "clockify_export_invoice",
+      "group": "Invoices",
+      "access": "read",
+      "curated": false,
+      "summary": "Download an invoice as a PDF, returned as base64."
+    },
+    {
+      "name": "clockify_filter_invoices",
+      "group": "Invoices",
+      "access": "read",
+      "curated": false,
+      "summary": "Filter out invoices."
+    },
+    {
+      "name": "clockify_get_invoice_settings",
+      "group": "Invoices",
+      "access": "read",
+      "curated": false,
+      "summary": "Get invoice settings."
+    },
+    {
+      "name": "clockify_get_time_off_policy",
+      "group": "Time off",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a time off policy."
+    },
+    {
+      "name": "clockify_import_invoice_items",
+      "group": "Invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Add the billable time (and optionally expenses) of a date range to an invoice as line items."
+    },
+    {
+      "name": "clockify_list_balance_assignments",
+      "group": "Time off",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all balance assignments of an user in policy."
+    },
+    {
+      "name": "clockify_list_invoice_payments",
+      "group": "Invoices",
+      "access": "read",
+      "curated": false,
+      "summary": "Get payments for an invoice."
+    },
+    {
+      "name": "clockify_list_policy_balances",
+      "group": "Time off",
+      "access": "read",
+      "curated": false,
+      "summary": "Get balances for a policy."
+    },
+    {
+      "name": "clockify_list_time_off_policies",
+      "group": "Time off",
+      "access": "read",
+      "curated": false,
+      "summary": "Get policies on a workspace."
+    },
+    {
+      "name": "clockify_list_user_balances",
+      "group": "Time off",
+      "access": "read",
+      "curated": false,
+      "summary": "How much time off one person has left under each policy (defaults to the connected user)."
+    },
+    {
+      "name": "clockify_update_balance_assignment",
+      "group": "Time off",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a specific balance assignment."
+    },
+    {
+      "name": "clockify_update_invoice",
+      "group": "Invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an invoice."
+    },
+    {
+      "name": "clockify_update_invoice_settings",
+      "group": "Invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Change invoice settings."
+    },
+    {
+      "name": "clockify_update_invoice_status",
+      "group": "Invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Move an invoice to UNSENT, SENT, PAID, PARTIALLY_PAID, VOID or OVERDUE."
+    },
+    {
+      "name": "clockify_update_policy_balance",
+      "group": "Time off",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a balance."
+    },
+    {
+      "name": "clockify_update_time_off_policy",
+      "group": "Time off",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a policy."
+    },
+    {
+      "name": "clockify_update_time_off_policy_status",
+      "group": "Time off",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a policy status."
+    },
+    {
+      "name": "clockify_update_time_off_request_status",
+      "group": "Time off",
+      "access": "write",
+      "curated": false,
+      "summary": "Approve or reject a time off request: status is APPROVED or REJECTED."
+    },
+    {
+      "name": "clockify_bulk_delete_time_entries",
+      "group": "Time entries",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete several of one person's time entries."
+    },
+    {
+      "name": "clockify_bulk_update_time_entries",
+      "group": "Time entries",
+      "access": "write",
+      "curated": false,
+      "summary": "Edit many of one person's time entries at once."
+    },
+    {
+      "name": "clockify_duplicate_time_entry",
+      "group": "Time entries",
+      "access": "write",
+      "curated": false,
+      "summary": "Make a copy of a time entry, with the same times and fields."
+    },
+    {
+      "name": "clockify_get_time_entries_batch",
+      "group": "Time entries",
+      "access": "read",
+      "curated": false,
+      "summary": "Get several time entries by id in one call."
+    },
+    {
+      "name": "clockify_set_time_entries_invoiced",
+      "group": "Time entries",
+      "access": "write",
+      "curated": false,
+      "summary": "Mark time entries as invoiced or not invoiced."
+    },
+    {
+      "name": "clockify_stop_running_time_entry",
+      "group": "Time entries",
+      "access": "write",
+      "curated": false,
+      "summary": "Stop the running timer of a person (defaults to the connected user)."
+    },
+    {
+      "name": "clockify_assign_project_users",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Add people or user groups to a project, or take them off with remove=true."
+    },
+    {
+      "name": "clockify_create_project_from_template",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Create project from a template."
+    },
+    {
+      "name": "clockify_create_shared_report",
+      "group": "Reports",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a shared report."
+    },
+    {
+      "name": "clockify_delete_project",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a project."
+    },
+    {
+      "name": "clockify_delete_shared_report",
+      "group": "Reports",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a shared report."
+    },
+    {
+      "name": "clockify_get_attendance_report",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Work, break, overtime and capacity per person per day in a date range."
+    },
+    {
+      "name": "clockify_get_audit_log_report",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Who changed what in the workspace, from the audit log."
+    },
+    {
+      "name": "clockify_get_expense_report",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Every expense in a date range with totals per category."
+    },
+    {
+      "name": "clockify_list_shared_reports",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all my shared reports."
+    },
+    {
+      "name": "clockify_run_shared_report",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Run a saved shared report by id."
+    },
+    {
+      "name": "clockify_set_project_template",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a project template."
+    },
+    {
+      "name": "clockify_set_project_user_billable_rate",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a project user's billable rate."
+    },
+    {
+      "name": "clockify_set_project_user_cost_rate",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Update project user's cost rate."
+    },
+    {
+      "name": "clockify_update_project_estimate",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Update project estimate."
+    },
+    {
+      "name": "clockify_update_project_memberships",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Set per-person rates on a project: this replaces the memberships listed."
+    },
+    {
+      "name": "clockify_update_shared_report",
+      "group": "Reports",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a shared report."
+    },
+    {
+      "name": "clockify_copy_assignment",
+      "group": "Scheduling",
+      "access": "write",
+      "curated": false,
+      "summary": "Copy a scheduled assignment."
+    },
+    {
+      "name": "clockify_create_assignment",
+      "group": "Scheduling",
+      "access": "write",
+      "curated": false,
+      "summary": "Schedule a person on a project: userId, projectId, start, end and hoursPerDay."
+    },
+    {
+      "name": "clockify_create_expense_category",
+      "group": "Expenses",
+      "access": "write",
+      "curated": false,
+      "summary": "Add an expense category."
+    },
+    {
+      "name": "clockify_delete_assignment",
+      "group": "Scheduling",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete assignment."
+    },
+    {
+      "name": "clockify_delete_expense",
+      "group": "Expenses",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an expense."
+    },
+    {
+      "name": "clockify_delete_expense_category",
+      "group": "Expenses",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an expense category."
+    },
+    {
+      "name": "clockify_download_expense_receipt",
+      "group": "Expenses",
+      "access": "read",
+      "curated": false,
+      "summary": "Download an expense's receipt file, returned as base64."
+    },
+    {
+      "name": "clockify_get_expense",
+      "group": "Expenses",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an expense by ID."
+    },
+    {
+      "name": "clockify_get_project_schedule_totals",
+      "group": "Scheduling",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all scheduled assignments on project."
+    },
+    {
+      "name": "clockify_get_user_capacity_totals",
+      "group": "Scheduling",
+      "access": "read",
+      "curated": false,
+      "summary": "Get total capacity of an user."
+    },
+    {
+      "name": "clockify_list_assignments",
+      "group": "Scheduling",
+      "access": "read",
+      "curated": false,
+      "summary": "List scheduled assignments in a date range (start and end are required; dates work)."
+    },
+    {
+      "name": "clockify_list_expense_categories",
+      "group": "Expenses",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all expense categories."
+    },
+    {
+      "name": "clockify_list_project_schedule_totals",
+      "group": "Scheduling",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all scheduled assignments per project."
+    },
+    {
+      "name": "clockify_list_user_capacity_totals",
+      "group": "Scheduling",
+      "access": "read",
+      "curated": false,
+      "summary": "Get total of users' capacity on workspace."
+    },
+    {
+      "name": "clockify_publish_assignments",
+      "group": "Scheduling",
+      "access": "write",
+      "curated": false,
+      "summary": "Publish assignments."
+    },
+    {
+      "name": "clockify_set_expense_category_archived",
+      "group": "Expenses",
+      "access": "write",
+      "curated": false,
+      "summary": "Archive an expense category."
+    },
+    {
+      "name": "clockify_update_assignment",
+      "group": "Scheduling",
+      "access": "write",
+      "curated": false,
+      "summary": "Update assignment."
+    },
+    {
+      "name": "clockify_update_assignment_recurrence",
+      "group": "Scheduling",
+      "access": "write",
+      "curated": false,
+      "summary": "Change the recurring period."
+    },
+    {
+      "name": "clockify_update_expense",
+      "group": "Expenses",
+      "access": "write",
+      "curated": false,
+      "summary": "Change an expense."
+    },
+    {
+      "name": "clockify_update_expense_category",
+      "group": "Expenses",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an expense category."
+    },
+    {
+      "name": "clockify_add_limited_users",
+      "group": "Workspaces",
+      "access": "write",
+      "curated": false,
+      "summary": "Add limited users."
+    },
+    {
+      "name": "clockify_add_user_role",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Give manager role to an user."
+    },
+    {
+      "name": "clockify_create_workspace",
+      "group": "Workspaces",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a separate Clockify workspace."
+    },
+    {
+      "name": "clockify_filter_users",
+      "group": "Users",
+      "access": "read",
+      "curated": false,
+      "summary": "Search the workspace's members with more filters than clockify_list_users: roles, account statuses, user groups, project."
+    },
+    {
+      "name": "clockify_get_member_profile",
+      "group": "Users",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a member's profile."
+    },
+    {
+      "name": "clockify_invite_user",
+      "group": "Workspaces",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a person to the workspace by email."
+    },
+    {
+      "name": "clockify_list_user_managers",
+      "group": "Users",
+      "access": "read",
+      "curated": false,
+      "summary": "Find user's team manager."
+    },
+    {
+      "name": "clockify_list_workspaces",
+      "group": "Workspaces",
+      "access": "read",
+      "curated": false,
+      "summary": "The connected workspace (this connection is pinned to one Clockify workspace; other workspaces of the same login are not shown)."
+    },
+    {
+      "name": "clockify_remove_user_role",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove user's manager role."
+    },
+    {
+      "name": "clockify_set_user_billable_rate",
+      "group": "Workspaces",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an user's hourly rate."
+    },
+    {
+      "name": "clockify_set_user_cost_rate",
+      "group": "Workspaces",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an user's cost rate."
+    },
+    {
+      "name": "clockify_set_user_custom_field_value",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an user's custom field."
+    },
+    {
+      "name": "clockify_set_workspace_billable_rate",
+      "group": "Workspaces",
+      "access": "write",
+      "curated": false,
+      "summary": "Update workspace billable rate."
+    },
+    {
+      "name": "clockify_set_workspace_cost_rate",
+      "group": "Workspaces",
+      "access": "write",
+      "curated": false,
+      "summary": "Update workspace cost rate."
+    },
+    {
+      "name": "clockify_update_member_profile",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a member's profile."
+    },
+    {
+      "name": "clockify_update_user_status",
+      "group": "Workspaces",
+      "access": "write",
+      "curated": false,
+      "summary": "Activate or deactivate a member of the workspace."
+    },
+    {
+      "name": "clockify_upload_image",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Upload a picture and get back its URL, used as a profile picture with clockify_update_member_profile."
+    },
+    {
+      "name": "clockify_delete_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a webhook."
+    },
+    {
+      "name": "clockify_get_webhook",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one webhook."
+    },
+    {
+      "name": "clockify_list_addon_webhooks",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all webhooks for addon on a workspace."
+    },
+    {
+      "name": "clockify_list_webhook_event_statuses",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Get webhook event statuses for a webhook."
+    },
+    {
+      "name": "clockify_list_webhook_logs",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Get logs for a webhook."
+    },
+    {
+      "name": "clockify_rotate_webhook_token",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Issue a new signing token for a webhook and cancel the old one."
+    },
+    {
+      "name": "clockify_update_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a webhook's name, url, event or trigger."
+    },
+    {
+      "name": "clockify_create_custom_field",
+      "group": "Custom fields",
+      "access": "write",
+      "curated": false,
+      "summary": "Create custom fields on a workspace."
+    },
+    {
+      "name": "clockify_delete_custom_field",
+      "group": "Custom fields",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a custom field."
+    },
+    {
+      "name": "clockify_delete_task",
+      "group": "Tasks",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a task from a project."
+    },
+    {
+      "name": "clockify_get_task",
+      "group": "Tasks",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a task by id."
+    },
+    {
+      "name": "clockify_list_project_custom_fields",
+      "group": "Custom fields",
+      "access": "read",
+      "curated": false,
+      "summary": "Get custom fields on a project."
+    },
+    {
+      "name": "clockify_remove_project_custom_field",
+      "group": "Custom fields",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove custom field from a project."
+    },
+    {
+      "name": "clockify_set_task_billable_rate",
+      "group": "Tasks",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a task's billable rate."
+    },
+    {
+      "name": "clockify_set_task_cost_rate",
+      "group": "Tasks",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a task's cost rate."
+    },
+    {
+      "name": "clockify_update_custom_field",
+      "group": "Custom fields",
+      "access": "write",
+      "curated": false,
+      "summary": "Update custom field on workspace."
+    },
+    {
+      "name": "clockify_update_project_custom_field",
+      "group": "Custom fields",
+      "access": "write",
+      "curated": false,
+      "summary": "Update custom field on a project."
+    },
+    {
+      "name": "clockify_update_task",
+      "group": "Tasks",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace a task."
+    },
+    {
+      "name": "clockify_add_user_to_group",
+      "group": "User groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Add users to a group."
+    },
+    {
+      "name": "clockify_create_user_group",
+      "group": "User groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a new group."
+    },
+    {
+      "name": "clockify_delete_user_group",
+      "group": "User groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a group."
+    },
+    {
+      "name": "clockify_list_user_groups",
+      "group": "User groups",
+      "access": "read",
+      "curated": false,
+      "summary": "List the workspace's user groups."
+    },
+    {
+      "name": "clockify_remove_user_from_group",
+      "group": "User groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove an user from a group."
+    },
+    {
+      "name": "clockify_resubmit_approval_entries",
+      "group": "Approvals",
+      "access": "write",
+      "curated": false,
+      "summary": "Submit non pending/approved entries/expenses for approval to an existing approval request."
+    },
+    {
+      "name": "clockify_resubmit_approval_entries_for_user",
+      "group": "Approvals",
+      "access": "write",
+      "curated": false,
+      "summary": "Re-submit rejected/withdrawn entries/expenses for an approval of an user."
+    },
+    {
+      "name": "clockify_submit_approval_request",
+      "group": "Approvals",
+      "access": "write",
+      "curated": false,
+      "summary": "Submit approval request with type."
+    },
+    {
+      "name": "clockify_submit_approval_request_for_user",
+      "group": "Approvals",
+      "access": "write",
+      "curated": false,
+      "summary": "Submit approval request for user with type."
+    },
+    {
+      "name": "clockify_update_user_group",
+      "group": "User groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a group."
+    },
+    {
+      "name": "clockify_create_holiday",
+      "group": "Holidays",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a holiday."
+    },
+    {
+      "name": "clockify_delete_client",
+      "group": "Clients",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a client."
+    },
+    {
+      "name": "clockify_delete_holiday",
+      "group": "Holidays",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a holiday."
+    },
+    {
+      "name": "clockify_delete_tag",
+      "group": "Tags",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a tag."
+    },
+    {
+      "name": "clockify_get_client",
+      "group": "Clients",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a client by ID."
+    },
+    {
+      "name": "clockify_get_tag",
+      "group": "Tags",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a tag by ID."
+    },
+    {
+      "name": "clockify_list_holidays",
+      "group": "Holidays",
+      "access": "read",
+      "curated": false,
+      "summary": "List the workspace's holidays."
+    },
+    {
+      "name": "clockify_list_holidays_in_period",
+      "group": "Holidays",
+      "access": "read",
+      "curated": false,
+      "summary": "List holidays in a date range for one person (assigned-to defaults to the connected user; dates work)."
+    },
+    {
+      "name": "clockify_update_client",
+      "group": "Clients",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a client."
+    },
+    {
+      "name": "clockify_update_holiday",
+      "group": "Holidays",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a holiday."
+    },
+    {
+      "name": "clockify_update_tag",
+      "group": "Tags",
+      "access": "write",
+      "curated": false,
+      "summary": "Rename or archive a tag."
+    },
+    {
+      "name": "clockify_list_created_entities",
+      "group": "Entity changes",
+      "access": "read",
+      "curated": false,
+      "summary": "What was created in a date range, for keeping another system in sync."
+    },
+    {
+      "name": "clockify_list_deleted_entities",
+      "group": "Entity changes",
+      "access": "read",
+      "curated": false,
+      "summary": "What was deleted in a date range, for keeping another system in sync."
+    },
+    {
+      "name": "clockify_list_updated_entities",
+      "group": "Entity changes",
+      "access": "read",
+      "curated": false,
+      "summary": "What was updated in a date range, for keeping another system in sync."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Timer started",
+      "description": "Someone starts a timer in the workspace."
+    },
+    {
+      "label": "Timer stopped",
+      "description": "Someone stops a running timer."
+    },
+    {
+      "label": "Time entry added",
+      "description": "A time entry is added by hand."
+    },
+    {
+      "label": "Time entry changed",
+      "description": "A time entry is edited."
+    },
+    {
+      "label": "Time entry deleted",
+      "description": "A time entry is deleted."
+    },
+    {
+      "label": "Project created",
+      "description": "A new project is added to the workspace."
+    },
+    {
+      "label": "Project changed",
+      "description": "A project is edited."
+    },
+    {
+      "label": "Project deleted",
+      "description": "A project is deleted."
+    },
+    {
+      "label": "Task created",
+      "description": "A new task is added to a project."
+    },
+    {
+      "label": "Task changed",
+      "description": "A task is edited or marked done."
+    },
+    {
+      "label": "Client created",
+      "description": "A new client is added."
+    },
+    {
+      "label": "Client changed",
+      "description": "A client is edited."
+    }
+  ],
+  "fields": [
+    {
+      "label": "API key",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://docs.clockify.me/",
+  "prompts": [
+    {
+      "prompt": "How many hours did my team log this week, by project and by person?",
+      "tools": [
+        "time_summary"
+      ],
+      "answer": "Your team logged 212 hours this week. By project, Website Redesign had 94, Mobile App 71 and Support 47. By person, Dana logged 41 hours, Marcus 38, and Priya 36."
+    },
+    {
+      "prompt": "Start a timer on the Website project for the homepage copy",
+      "tools": [
+        "start_timer"
+      ],
+      "answer": "Done. A timer is running on the Website project for the homepage copy. It started a moment ago, and the description is set to homepage copy."
+    },
+    {
+      "prompt": "Am I tracking anything right now? If so, stop it",
+      "tools": [
+        "get_running_timer",
+        "stop_timer"
+      ],
+      "answer": "Yes, a timer was running on Mobile App for \"API review\" and had been going for 1 hour 26 minutes. It's now stopped, and that 1.4 hour entry is saved to your timesheet."
+    },
+    {
+      "prompt": "Log 90 minutes yesterday morning on the Acme project for the client call",
+      "tools": [
+        "log_time"
+      ]
+    },
+    {
+      "prompt": "Who has a timer running at the moment, and on what?",
+      "tools": [
+        "list_running_timers",
+        "list_users"
+      ]
+    },
+    {
+      "prompt": "Create a draft invoice for Acme from last month's billable hours",
+      "tools": [
+        "create_invoice_from_time"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Clockify?",
+      "a": "Yes. Awwtomation hosts a Clockify MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Clockify to Claude?",
+      "a": "Connect Clockify in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Clockify with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Clockify. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Clockify?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What does Awwtomation need to connect Clockify?",
+      "a": "One API key. In Clockify open Profile settings, then Preferences, then the Advanced tab, click Manage API keys, then Generate new, name it, click Generate and copy it, because Clockify shows it only once. Paste it into Awwtomation, which stores it encrypted and shows you your workspaces to choose from. The key never reaches your AI client."
+    },
+    {
+      "q": "Does it work on Clockify's free plan?",
+      "a": "Yes, with one limit that is Clockify's own: the free plan allows 30 API requests an hour per workspace, against 20 a second on paid plans. So Awwtomation keeps connecting cheap, remembers who you are instead of asking each time, and offers tools such as time_summary that answer a whole question in one request. Reports on the free plan cover at most 31 days."
+    },
+    {
+      "q": "My workspace is in the EU, UK or Australia. Do I need to set anything?",
+      "a": "No. Clockify runs separate data regions and a key only works in its own, so Awwtomation tries each region's address when you connect and remembers the one that accepts your key. Regular calls and reports then go to that region. Clockify documents its audit log on one global address only, so that one report may not reach a regional workspace."
+    }
+  ]
+}

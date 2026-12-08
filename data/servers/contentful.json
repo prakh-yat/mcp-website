@@ -1,0 +1,2976 @@
+{
+  "slug": "contentful",
+  "name": "Contentful",
+  "logo": "/connections/contentful.svg",
+  "category": "content",
+  "categoryLabel": "Content & AI media",
+  "color": "#1773eb",
+  "seoTitle": "Contentful MCP Server: Connect to Claude & ChatGPT",
+  "description": "Hosted Contentful MCP server for Claude, ChatGPT and Cursor. Entries, content types, assets, locales, environments, releases, scheduling. Starts read-only.",
+  "h1": "Contentful MCP server",
+  "tagline": "Entries, content types, assets, locales, environments, releases, scheduling, webhooks, and live content through the Delivery, Preview and GraphQL APIs.",
+  "heroSub": "Read the content model, draft and edit entries in any locale, add assets from a link, publish or schedule them, and query what the live site shows with GraphQL, across the environments of each space you connect.",
+  "answer": "Yes, Contentful works with MCP. Connect Contentful to Awwtomation with the API key or token Contentful issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 438 Contentful tools, read-only until you allow writes.",
+  "intro": [
+    "Every Content Management API call your agent can make, pinned to the space you connect, plus the Delivery, Preview and GraphQL APIs, and edit tools that change only the fields you name.",
+    "Teams use it to research, create and publish content without switching tabs: the assistant reads Contentful, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "In Contentful, open Settings, then CMA tokens, and select Create personal access token. Name it, pick an expiry, click Generate and copy the token (it starts with CFPAT- and is shown once). Paste it into Awwtomation, then pick the spaces to connect and the Awwtomation workspace each one goes into.",
+  "boundaryStep": "Publishing, unpublishing, deleting entries and assets, changing content types and creating webhooks happen the moment the AI calls them, with your own Contentful role as the ceiling. Tick Contentful on the Awwtomation consent screen only for clients that should change content, and keep the rest read-only.",
+  "stats": {
+    "tools": 438,
+    "read": 214,
+    "write": 224,
+    "groups": 39,
+    "triggers": 27
+  },
+  "groups": [
+    "Studio",
+    "App framework",
+    "Users and teams",
+    "Releases",
+    "Taxonomy",
+    "Environment templates",
+    "Assets",
+    "Entries",
+    "Workflows",
+    "Delivery API",
+    "Webhooks",
+    "Content semantics"
+  ],
+  "tools": [
+    {
+      "name": "contentful_archive_entry",
+      "group": "Entries",
+      "access": "write",
+      "curated": true,
+      "summary": "Archive an entry (it must be unpublished first)."
+    },
+    {
+      "name": "contentful_create_asset",
+      "group": "Assets",
+      "access": "write",
+      "curated": true,
+      "summary": "Create an asset in the environment."
+    },
+    {
+      "name": "contentful_create_entry",
+      "group": "Entries",
+      "access": "write",
+      "curated": true,
+      "summary": "Create an entry in the environment."
+    },
+    {
+      "name": "contentful_delete_entry",
+      "group": "Entries",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete an entry."
+    },
+    {
+      "name": "contentful_get_asset",
+      "group": "Assets",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one asset by id."
+    },
+    {
+      "name": "contentful_get_entry",
+      "group": "Entries",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one entry by id."
+    },
+    {
+      "name": "contentful_get_entry_references",
+      "group": "Entries",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one entry by id."
+    },
+    {
+      "name": "contentful_list_assets",
+      "group": "Assets",
+      "access": "read",
+      "curated": true,
+      "summary": "List assets in the environment."
+    },
+    {
+      "name": "contentful_list_entries",
+      "group": "Entries",
+      "access": "read",
+      "curated": true,
+      "summary": "List entries in the environment."
+    },
+    {
+      "name": "contentful_patch_entry",
+      "group": "Entries",
+      "access": "write",
+      "curated": true,
+      "summary": "Change part of an entry with a JSON Patch (RFC 6902) array."
+    },
+    {
+      "name": "contentful_process_asset",
+      "group": "Assets",
+      "access": "write",
+      "curated": true,
+      "summary": "Process asset."
+    },
+    {
+      "name": "contentful_publish_asset",
+      "group": "Assets",
+      "access": "write",
+      "curated": true,
+      "summary": "Publish an asset, making its current version live."
+    },
+    {
+      "name": "contentful_publish_entry",
+      "group": "Entries",
+      "access": "write",
+      "curated": true,
+      "summary": "Publish an entry, making its current version live."
+    },
+    {
+      "name": "contentful_unpublish_entry",
+      "group": "Entries",
+      "access": "write",
+      "curated": true,
+      "summary": "Unpublish an entry: it stays as a draft but leaves the Delivery API."
+    },
+    {
+      "name": "contentful_create_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a webhook in the space."
+    },
+    {
+      "name": "contentful_delivery_list_entries",
+      "group": "Delivery API",
+      "access": "read",
+      "curated": true,
+      "summary": "Content Delivery API: entries, with linked entries and assets resolved when include > 0."
+    },
+    {
+      "name": "contentful_list_webhooks",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": true,
+      "summary": "List webhooks in the space."
+    },
+    {
+      "name": "contentful_create_or_update_content_type",
+      "group": "Content types",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a content type with an id you choose, or replace the content type that has it."
+    },
+    {
+      "name": "contentful_get_content_type",
+      "group": "Content types",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one content type by id."
+    },
+    {
+      "name": "contentful_list_content_types",
+      "group": "Content types",
+      "access": "read",
+      "curated": true,
+      "summary": "List content types in the environment."
+    },
+    {
+      "name": "contentful_publish_content_type",
+      "group": "Content types",
+      "access": "write",
+      "curated": true,
+      "summary": "Publish a content type, making its current version live."
+    },
+    {
+      "name": "contentful_create_environment",
+      "group": "Environments",
+      "access": "write",
+      "curated": true,
+      "summary": "Create an environment in the space."
+    },
+    {
+      "name": "contentful_list_environments",
+      "group": "Environments",
+      "access": "read",
+      "curated": true,
+      "summary": "List environments in the space."
+    },
+    {
+      "name": "contentful_get_space",
+      "group": "Spaces",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one space by id."
+    },
+    {
+      "name": "contentful_bulk_publish",
+      "group": "Bulk actions",
+      "access": "write",
+      "curated": true,
+      "summary": "Bulk publish."
+    },
+    {
+      "name": "contentful_create_scheduled_action",
+      "group": "Scheduled actions",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a scheduled action in the space."
+    },
+    {
+      "name": "contentful_list_locales",
+      "group": "Locales",
+      "access": "read",
+      "curated": true,
+      "summary": "List locales in the environment."
+    },
+    {
+      "name": "contentful_list_scheduled_actions",
+      "group": "Scheduled actions",
+      "access": "read",
+      "curated": true,
+      "summary": "List scheduled actions in the space."
+    },
+    {
+      "name": "contentful_create_asset_from_url",
+      "group": "Composites",
+      "access": "write",
+      "curated": true,
+      "summary": "Add a file that is online (https URL) as an asset: creates it, has Contentful fetch and process the file, waits until it is ready (up to about 20 seconds), and publishes it when publish is true."
+    },
+    {
+      "name": "contentful_create_entry_with_fields",
+      "group": "Composites",
+      "access": "write",
+      "curated": true,
+      "summary": "Create an entry from plain field values: they go into the default locale (or `locale`), link fields take ids, rich text takes text."
+    },
+    {
+      "name": "contentful_get_content_model",
+      "group": "Composites",
+      "access": "read",
+      "curated": true,
+      "summary": "Start here before writing content: every content type of the environment with its fields (id, name, type, required, localized, link targets, validation rules) and the environment's locales with the default one."
+    },
+    {
+      "name": "contentful_list_tags",
+      "group": "Tags",
+      "access": "read",
+      "curated": true,
+      "summary": "List tags in the environment."
+    },
+    {
+      "name": "contentful_update_entry_fields",
+      "group": "Composites",
+      "access": "write",
+      "curated": true,
+      "summary": "Change some fields of an entry and keep the rest: reads the entry, merges your values (plain values go into the default locale or `locale`; null clears that locale's value), writes it back with its current version, and publishes when publish is true."
+    },
+    {
+      "name": "contentful_graphql_query",
+      "group": "Graphql",
+      "access": "read",
+      "curated": true,
+      "summary": "Query content with the GraphQL Content API (read-only, graphql.contentful.com)."
+    },
+    {
+      "name": "contentful_archive_experience_fragment_variant",
+      "group": "Studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Archive an experience fragment variant (it must be unpublished first)."
+    },
+    {
+      "name": "contentful_archive_experience_variant",
+      "group": "Studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Archive an experience variant (it must be unpublished first)."
+    },
+    {
+      "name": "contentful_create_component",
+      "group": "Studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a component in the environment."
+    },
+    {
+      "name": "contentful_create_component_type",
+      "group": "Studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a component type in the environment."
+    },
+    {
+      "name": "contentful_create_data_assembly",
+      "group": "Studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a data assembly in the environment."
+    },
+    {
+      "name": "contentful_create_experience",
+      "group": "Studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an experience in the environment."
+    },
+    {
+      "name": "contentful_create_experience_fragment",
+      "group": "Studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an experience fragment in the environment."
+    },
+    {
+      "name": "contentful_create_experience_fragment_variant",
+      "group": "Studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an experience fragment variant in the environment."
+    },
+    {
+      "name": "contentful_create_experience_template",
+      "group": "Studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an experience template in the environment."
+    },
+    {
+      "name": "contentful_create_experience_variant",
+      "group": "Studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an experience variant in the environment."
+    },
+    {
+      "name": "contentful_create_fragment",
+      "group": "Studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a fragment in the environment."
+    },
+    {
+      "name": "contentful_create_or_update_component",
+      "group": "Studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a component with an id you choose, or replace the component that has it."
+    },
+    {
+      "name": "contentful_create_or_update_component_type",
+      "group": "Studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a component type with an id you choose, or replace the component type that has it."
+    },
+    {
+      "name": "contentful_create_or_update_design_token",
+      "group": "Studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a design token with an id you choose, or replace the design token that has it."
+    },
+    {
+      "name": "contentful_create_or_update_experience",
+      "group": "Studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an experience with an id you choose, or replace the experience that has it."
+    },
+    {
+      "name": "contentful_create_or_update_experience_fragment",
+      "group": "Studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an experience fragment with an id you choose, or replace the experience fragment that has it."
+    },
+    {
+      "name": "contentful_create_or_update_experience_fragment_variant",
+      "group": "Studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an experience fragment variant with an id you choose, or replace the experience fragment variant that has it."
+    },
+    {
+      "name": "contentful_create_or_update_experience_template",
+      "group": "Studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an experience template with an id you choose, or replace the experience template that has it."
+    },
+    {
+      "name": "contentful_create_or_update_experience_variant",
+      "group": "Studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an experience variant with an id you choose, or replace the experience variant that has it."
+    },
+    {
+      "name": "contentful_create_or_update_fragment",
+      "group": "Studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a fragment with an id you choose, or replace the fragment that has it."
+    },
+    {
+      "name": "contentful_create_or_update_template",
+      "group": "Studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a template with an id you choose, or replace the template that has it."
+    },
+    {
+      "name": "contentful_create_template",
+      "group": "Studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a template in the environment."
+    },
+    {
+      "name": "contentful_delete_component",
+      "group": "Studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a component."
+    },
+    {
+      "name": "contentful_delete_component_type",
+      "group": "Studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a component type."
+    },
+    {
+      "name": "contentful_delete_data_assembly",
+      "group": "Studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a data assembly."
+    },
+    {
+      "name": "contentful_delete_design_token",
+      "group": "Studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a design token."
+    },
+    {
+      "name": "contentful_delete_experience",
+      "group": "Studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an experience."
+    },
+    {
+      "name": "contentful_delete_experience_fragment",
+      "group": "Studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an experience fragment."
+    },
+    {
+      "name": "contentful_delete_experience_fragment_variant",
+      "group": "Studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an experience fragment variant."
+    },
+    {
+      "name": "contentful_delete_experience_template",
+      "group": "Studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an experience template."
+    },
+    {
+      "name": "contentful_delete_experience_variant",
+      "group": "Studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an experience variant."
+    },
+    {
+      "name": "contentful_delete_fragment",
+      "group": "Studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a fragment."
+    },
+    {
+      "name": "contentful_delete_template",
+      "group": "Studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a template."
+    },
+    {
+      "name": "contentful_get_component",
+      "group": "Studio",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one component by id."
+    },
+    {
+      "name": "contentful_get_component_type",
+      "group": "Studio",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one component type by id."
+    },
+    {
+      "name": "contentful_get_data_assembly",
+      "group": "Studio",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one data assembly by id."
+    },
+    {
+      "name": "contentful_get_design_token",
+      "group": "Studio",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one design token by id."
+    },
+    {
+      "name": "contentful_get_experience",
+      "group": "Studio",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one experience by id."
+    },
+    {
+      "name": "contentful_get_experience_fragment",
+      "group": "Studio",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one experience fragment by id."
+    },
+    {
+      "name": "contentful_get_experience_fragment_variant",
+      "group": "Studio",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one experience fragment variant by id."
+    },
+    {
+      "name": "contentful_get_experience_template",
+      "group": "Studio",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one experience template by id."
+    },
+    {
+      "name": "contentful_get_experience_variant",
+      "group": "Studio",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one experience variant by id."
+    },
+    {
+      "name": "contentful_get_fragment",
+      "group": "Studio",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one fragment by id."
+    },
+    {
+      "name": "contentful_get_published_data_assembly",
+      "group": "Studio",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one data assembly by id."
+    },
+    {
+      "name": "contentful_get_template",
+      "group": "Studio",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one template by id."
+    },
+    {
+      "name": "contentful_list_component_types",
+      "group": "Studio",
+      "access": "read",
+      "curated": false,
+      "summary": "List component types in the environment."
+    },
+    {
+      "name": "contentful_list_components",
+      "group": "Studio",
+      "access": "read",
+      "curated": false,
+      "summary": "List components in the environment."
+    },
+    {
+      "name": "contentful_list_data_assemblies",
+      "group": "Studio",
+      "access": "read",
+      "curated": false,
+      "summary": "List data assemblies in the environment."
+    },
+    {
+      "name": "contentful_list_design_tokens",
+      "group": "Studio",
+      "access": "read",
+      "curated": false,
+      "summary": "List design tokens in the environment."
+    },
+    {
+      "name": "contentful_list_experience_fragment_variants",
+      "group": "Studio",
+      "access": "read",
+      "curated": false,
+      "summary": "List experience fragment variants in the environment."
+    },
+    {
+      "name": "contentful_list_experience_fragments",
+      "group": "Studio",
+      "access": "read",
+      "curated": false,
+      "summary": "List experience fragments in the environment."
+    },
+    {
+      "name": "contentful_list_experience_templates",
+      "group": "Studio",
+      "access": "read",
+      "curated": false,
+      "summary": "List experience templates in the environment."
+    },
+    {
+      "name": "contentful_list_experience_variants",
+      "group": "Studio",
+      "access": "read",
+      "curated": false,
+      "summary": "List experience variants in the environment."
+    },
+    {
+      "name": "contentful_list_experiences",
+      "group": "Studio",
+      "access": "read",
+      "curated": false,
+      "summary": "List experiences in the environment."
+    },
+    {
+      "name": "contentful_list_fragments",
+      "group": "Studio",
+      "access": "read",
+      "curated": false,
+      "summary": "List fragments in the environment."
+    },
+    {
+      "name": "contentful_list_published_data_assemblies",
+      "group": "Studio",
+      "access": "read",
+      "curated": false,
+      "summary": "List the PUBLISHED data assemblies in the environment (the version the Delivery API serves)."
+    },
+    {
+      "name": "contentful_list_templates",
+      "group": "Studio",
+      "access": "read",
+      "curated": false,
+      "summary": "List templates in the environment."
+    },
+    {
+      "name": "contentful_publish_component",
+      "group": "Studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Publish a component, making its current version live."
+    },
+    {
+      "name": "contentful_publish_component_type",
+      "group": "Studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Publish a component type, making its current version live."
+    },
+    {
+      "name": "contentful_publish_data_assembly",
+      "group": "Studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Publish a data assembly, making its current version live."
+    },
+    {
+      "name": "contentful_publish_experience",
+      "group": "Studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Publish an experience, making its current version live."
+    },
+    {
+      "name": "contentful_publish_experience_fragment",
+      "group": "Studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Publish an experience fragment, making its current version live."
+    },
+    {
+      "name": "contentful_publish_experience_fragment_variant",
+      "group": "Studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Publish an experience fragment variant, making its current version live."
+    },
+    {
+      "name": "contentful_publish_experience_template",
+      "group": "Studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Publish an experience template, making its current version live."
+    },
+    {
+      "name": "contentful_publish_experience_variant",
+      "group": "Studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Publish an experience variant, making its current version live."
+    },
+    {
+      "name": "contentful_publish_fragment",
+      "group": "Studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Publish a fragment, making its current version live."
+    },
+    {
+      "name": "contentful_publish_template",
+      "group": "Studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Publish a template, making its current version live."
+    },
+    {
+      "name": "contentful_unarchive_experience_fragment_variant",
+      "group": "Studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Unarchive an experience fragment variant, back to draft."
+    },
+    {
+      "name": "contentful_unarchive_experience_variant",
+      "group": "Studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Unarchive an experience variant, back to draft."
+    },
+    {
+      "name": "contentful_unpublish_component",
+      "group": "Studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Unpublish a component: it stays as a draft but leaves the Delivery API."
+    },
+    {
+      "name": "contentful_unpublish_component_type",
+      "group": "Studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Unpublish a component type: it stays as a draft but leaves the Delivery API."
+    },
+    {
+      "name": "contentful_unpublish_data_assembly",
+      "group": "Studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Unpublish a data assembly: it stays as a draft but leaves the Delivery API."
+    },
+    {
+      "name": "contentful_unpublish_experience",
+      "group": "Studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Unpublish an experience: it stays as a draft but leaves the Delivery API."
+    },
+    {
+      "name": "contentful_unpublish_experience_fragment",
+      "group": "Studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Unpublish an experience fragment: it stays as a draft but leaves the Delivery API."
+    },
+    {
+      "name": "contentful_unpublish_experience_fragment_variant",
+      "group": "Studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Unpublish an experience fragment variant: it stays as a draft but leaves the Delivery API."
+    },
+    {
+      "name": "contentful_unpublish_experience_template",
+      "group": "Studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Unpublish an experience template: it stays as a draft but leaves the Delivery API."
+    },
+    {
+      "name": "contentful_unpublish_experience_variant",
+      "group": "Studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Unpublish an experience variant: it stays as a draft but leaves the Delivery API."
+    },
+    {
+      "name": "contentful_unpublish_fragment",
+      "group": "Studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Unpublish a fragment: it stays as a draft but leaves the Delivery API."
+    },
+    {
+      "name": "contentful_unpublish_template",
+      "group": "Studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Unpublish a template: it stays as a draft but leaves the Delivery API."
+    },
+    {
+      "name": "contentful_update_data_assembly",
+      "group": "Studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace a data assembly with the body you send (a full replace, not a patch)."
+    },
+    {
+      "name": "contentful_call_app_action",
+      "group": "App framework",
+      "access": "write",
+      "curated": false,
+      "summary": "Call app action."
+    },
+    {
+      "name": "contentful_create_app_action",
+      "group": "App framework",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an app action in the organization."
+    },
+    {
+      "name": "contentful_create_app_bundle",
+      "group": "App framework",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an app bundle in the organization."
+    },
+    {
+      "name": "contentful_create_app_definition",
+      "group": "App framework",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an app definition in the organization."
+    },
+    {
+      "name": "contentful_create_app_key",
+      "group": "App framework",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an app key in the organization."
+    },
+    {
+      "name": "contentful_create_app_signed_request",
+      "group": "App framework",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an app signed request in the environment."
+    },
+    {
+      "name": "contentful_create_app_upload",
+      "group": "App framework",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an app upload in the organization."
+    },
+    {
+      "name": "contentful_delete_app_action",
+      "group": "App framework",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an app action."
+    },
+    {
+      "name": "contentful_delete_app_bundle",
+      "group": "App framework",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an app bundle."
+    },
+    {
+      "name": "contentful_delete_app_definition",
+      "group": "App framework",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an app definition."
+    },
+    {
+      "name": "contentful_delete_app_details",
+      "group": "App framework",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an app details."
+    },
+    {
+      "name": "contentful_delete_app_event_subscription",
+      "group": "App framework",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an app event subscription."
+    },
+    {
+      "name": "contentful_delete_app_key",
+      "group": "App framework",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an app key."
+    },
+    {
+      "name": "contentful_delete_app_signing_secret",
+      "group": "App framework",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an app signing secret."
+    },
+    {
+      "name": "contentful_delete_app_upload",
+      "group": "App framework",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an app upload."
+    },
+    {
+      "name": "contentful_get_app_action",
+      "group": "App framework",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one app action by id."
+    },
+    {
+      "name": "contentful_get_app_action_call",
+      "group": "App framework",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one app action call by id."
+    },
+    {
+      "name": "contentful_get_app_action_call_details",
+      "group": "App framework",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one app action call by id."
+    },
+    {
+      "name": "contentful_get_app_action_call_response",
+      "group": "App framework",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one app action call by id."
+    },
+    {
+      "name": "contentful_get_app_bundle",
+      "group": "App framework",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one app bundle by id."
+    },
+    {
+      "name": "contentful_get_app_definition",
+      "group": "App framework",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one app definition by id."
+    },
+    {
+      "name": "contentful_get_app_details",
+      "group": "App framework",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the app details."
+    },
+    {
+      "name": "contentful_get_app_event_subscription",
+      "group": "App framework",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one app event subscription by id."
+    },
+    {
+      "name": "contentful_get_app_function",
+      "group": "App framework",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one app function by id."
+    },
+    {
+      "name": "contentful_get_app_installation",
+      "group": "App framework",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one app installation by id."
+    },
+    {
+      "name": "contentful_get_app_key",
+      "group": "App framework",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one app key by id."
+    },
+    {
+      "name": "contentful_get_app_signing_secret",
+      "group": "App framework",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one app signing secret by id."
+    },
+    {
+      "name": "contentful_get_app_upload",
+      "group": "App framework",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one app upload by id."
+    },
+    {
+      "name": "contentful_get_function_log",
+      "group": "App framework",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one function log by id."
+    },
+    {
+      "name": "contentful_install_app",
+      "group": "App framework",
+      "access": "write",
+      "curated": false,
+      "summary": "Install app."
+    },
+    {
+      "name": "contentful_list_app_actions",
+      "group": "App framework",
+      "access": "read",
+      "curated": false,
+      "summary": "List app actions in the organization."
+    },
+    {
+      "name": "contentful_list_app_bundles",
+      "group": "App framework",
+      "access": "read",
+      "curated": false,
+      "summary": "List app bundles in the organization."
+    },
+    {
+      "name": "contentful_list_app_definitions",
+      "group": "App framework",
+      "access": "read",
+      "curated": false,
+      "summary": "List app definitions in the organization."
+    },
+    {
+      "name": "contentful_list_app_functions",
+      "group": "App framework",
+      "access": "read",
+      "curated": false,
+      "summary": "List app functions in the organization."
+    },
+    {
+      "name": "contentful_list_app_installations",
+      "group": "App framework",
+      "access": "read",
+      "curated": false,
+      "summary": "List app installations in the environment."
+    },
+    {
+      "name": "contentful_list_app_installations_for_organization",
+      "group": "App framework",
+      "access": "read",
+      "curated": false,
+      "summary": "List app installations in the organization."
+    },
+    {
+      "name": "contentful_list_app_keys",
+      "group": "App framework",
+      "access": "read",
+      "curated": false,
+      "summary": "List app keys in the organization."
+    },
+    {
+      "name": "contentful_list_environment_app_actions",
+      "group": "App framework",
+      "access": "read",
+      "curated": false,
+      "summary": "List app actions in the environment."
+    },
+    {
+      "name": "contentful_list_environment_app_functions",
+      "group": "App framework",
+      "access": "read",
+      "curated": false,
+      "summary": "List app functions in the environment."
+    },
+    {
+      "name": "contentful_list_function_logs",
+      "group": "App framework",
+      "access": "read",
+      "curated": false,
+      "summary": "List function logs in the environment."
+    },
+    {
+      "name": "contentful_set_app_details",
+      "group": "App framework",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or replace the app details."
+    },
+    {
+      "name": "contentful_set_app_event_subscription",
+      "group": "App framework",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or replace the app event subscription."
+    },
+    {
+      "name": "contentful_set_app_signing_secret",
+      "group": "App framework",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or replace the app signing secret."
+    },
+    {
+      "name": "contentful_uninstall_app",
+      "group": "App framework",
+      "access": "write",
+      "curated": false,
+      "summary": "Uninstall app."
+    },
+    {
+      "name": "contentful_update_app_action",
+      "group": "App framework",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace an app action with the body you send (a full replace, not a patch)."
+    },
+    {
+      "name": "contentful_update_app_definition",
+      "group": "App framework",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace an app definition with the body you send (a full replace, not a patch)."
+    },
+    {
+      "name": "contentful_create_or_update_space_membership",
+      "group": "Users and teams",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a space membership with an id you choose, or replace the space membership that has it."
+    },
+    {
+      "name": "contentful_create_organization_invitation",
+      "group": "Users and teams",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an organization invitation in the organization."
+    },
+    {
+      "name": "contentful_create_space_membership",
+      "group": "Users and teams",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a space membership in the space."
+    },
+    {
+      "name": "contentful_create_team",
+      "group": "Users and teams",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a team in the organization."
+    },
+    {
+      "name": "contentful_create_team_membership",
+      "group": "Users and teams",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a team membership in the organization."
+    },
+    {
+      "name": "contentful_create_team_space_membership",
+      "group": "Users and teams",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a team space membership in the space."
+    },
+    {
+      "name": "contentful_delete_organization_membership",
+      "group": "Users and teams",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an organization membership."
+    },
+    {
+      "name": "contentful_delete_space_membership",
+      "group": "Users and teams",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a space membership."
+    },
+    {
+      "name": "contentful_delete_team",
+      "group": "Users and teams",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a team."
+    },
+    {
+      "name": "contentful_delete_team_membership",
+      "group": "Users and teams",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a team membership."
+    },
+    {
+      "name": "contentful_delete_team_space_membership",
+      "group": "Users and teams",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a team space membership."
+    },
+    {
+      "name": "contentful_get_current_user",
+      "group": "Users and teams",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one user by id."
+    },
+    {
+      "name": "contentful_get_organization_invitation",
+      "group": "Users and teams",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one organization invitation by id."
+    },
+    {
+      "name": "contentful_get_organization_membership",
+      "group": "Users and teams",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one organization membership by id."
+    },
+    {
+      "name": "contentful_get_organization_space_membership",
+      "group": "Users and teams",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one space membership by id."
+    },
+    {
+      "name": "contentful_get_organization_team_space_membership",
+      "group": "Users and teams",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one team space membership by id."
+    },
+    {
+      "name": "contentful_get_organization_user",
+      "group": "Users and teams",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one user by id."
+    },
+    {
+      "name": "contentful_get_space_member",
+      "group": "Users and teams",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one space member by id."
+    },
+    {
+      "name": "contentful_get_space_membership",
+      "group": "Users and teams",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one space membership by id."
+    },
+    {
+      "name": "contentful_get_space_user",
+      "group": "Users and teams",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one user by id."
+    },
+    {
+      "name": "contentful_get_team",
+      "group": "Users and teams",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one team by id."
+    },
+    {
+      "name": "contentful_get_team_membership",
+      "group": "Users and teams",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one team membership by id."
+    },
+    {
+      "name": "contentful_get_team_space_membership",
+      "group": "Users and teams",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one team space membership by id."
+    },
+    {
+      "name": "contentful_list_organization_memberships",
+      "group": "Users and teams",
+      "access": "read",
+      "curated": false,
+      "summary": "List organization memberships in the organization."
+    },
+    {
+      "name": "contentful_list_organization_space_memberships",
+      "group": "Users and teams",
+      "access": "read",
+      "curated": false,
+      "summary": "List space memberships in the organization."
+    },
+    {
+      "name": "contentful_list_organization_team_memberships",
+      "group": "Users and teams",
+      "access": "read",
+      "curated": false,
+      "summary": "List team memberships in the organization."
+    },
+    {
+      "name": "contentful_list_organization_team_space_memberships",
+      "group": "Users and teams",
+      "access": "read",
+      "curated": false,
+      "summary": "List team space memberships in the organization."
+    },
+    {
+      "name": "contentful_list_organization_users",
+      "group": "Users and teams",
+      "access": "read",
+      "curated": false,
+      "summary": "List users in the organization."
+    },
+    {
+      "name": "contentful_list_space_members",
+      "group": "Users and teams",
+      "access": "read",
+      "curated": false,
+      "summary": "List space members in the space."
+    },
+    {
+      "name": "contentful_list_space_memberships",
+      "group": "Users and teams",
+      "access": "read",
+      "curated": false,
+      "summary": "List space memberships in the space."
+    },
+    {
+      "name": "contentful_list_space_teams",
+      "group": "Users and teams",
+      "access": "read",
+      "curated": false,
+      "summary": "List teams in the space."
+    },
+    {
+      "name": "contentful_list_space_users",
+      "group": "Users and teams",
+      "access": "read",
+      "curated": false,
+      "summary": "List users in the space."
+    },
+    {
+      "name": "contentful_list_team_memberships",
+      "group": "Users and teams",
+      "access": "read",
+      "curated": false,
+      "summary": "List team memberships in the organization."
+    },
+    {
+      "name": "contentful_list_team_space_memberships",
+      "group": "Users and teams",
+      "access": "read",
+      "curated": false,
+      "summary": "List team space memberships in the space."
+    },
+    {
+      "name": "contentful_list_teams",
+      "group": "Users and teams",
+      "access": "read",
+      "curated": false,
+      "summary": "List teams in the organization."
+    },
+    {
+      "name": "contentful_update_organization_membership",
+      "group": "Users and teams",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace an organization membership with the body you send (a full replace, not a patch)."
+    },
+    {
+      "name": "contentful_update_team",
+      "group": "Users and teams",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace a team with the body you send (a full replace, not a patch)."
+    },
+    {
+      "name": "contentful_update_team_membership",
+      "group": "Users and teams",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace a team membership with the body you send (a full replace, not a patch)."
+    },
+    {
+      "name": "contentful_update_team_space_membership",
+      "group": "Users and teams",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace a team space membership with the body you send (a full replace, not a patch)."
+    },
+    {
+      "name": "contentful_archive_release",
+      "group": "Releases",
+      "access": "write",
+      "curated": false,
+      "summary": "Archive a release (it must be unpublished first)."
+    },
+    {
+      "name": "contentful_create_or_update_release_asset",
+      "group": "Releases",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a release asset with an id you choose, or replace the release asset that has it."
+    },
+    {
+      "name": "contentful_create_or_update_release_entry",
+      "group": "Releases",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a release entry with an id you choose, or replace the release entry that has it."
+    },
+    {
+      "name": "contentful_create_release",
+      "group": "Releases",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a release in the environment."
+    },
+    {
+      "name": "contentful_create_release_asset",
+      "group": "Releases",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a release asset in the environment."
+    },
+    {
+      "name": "contentful_create_release_entry",
+      "group": "Releases",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a release entry in the environment."
+    },
+    {
+      "name": "contentful_delete_release",
+      "group": "Releases",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a release."
+    },
+    {
+      "name": "contentful_get_release",
+      "group": "Releases",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one release by id."
+    },
+    {
+      "name": "contentful_get_release_action",
+      "group": "Releases",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one release action by id."
+    },
+    {
+      "name": "contentful_get_release_asset",
+      "group": "Releases",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one release asset by id."
+    },
+    {
+      "name": "contentful_get_release_entry",
+      "group": "Releases",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one release entry by id."
+    },
+    {
+      "name": "contentful_list_release_actions",
+      "group": "Releases",
+      "access": "read",
+      "curated": false,
+      "summary": "List release actions in the environment."
+    },
+    {
+      "name": "contentful_list_release_assets",
+      "group": "Releases",
+      "access": "read",
+      "curated": false,
+      "summary": "List release assets in the environment."
+    },
+    {
+      "name": "contentful_list_release_entries",
+      "group": "Releases",
+      "access": "read",
+      "curated": false,
+      "summary": "List release entries in the environment."
+    },
+    {
+      "name": "contentful_list_releases",
+      "group": "Releases",
+      "access": "read",
+      "curated": false,
+      "summary": "List releases in the environment."
+    },
+    {
+      "name": "contentful_patch_release_entry",
+      "group": "Releases",
+      "access": "write",
+      "curated": false,
+      "summary": "Change part of a release entry with a JSON Patch (RFC 6902) array."
+    },
+    {
+      "name": "contentful_process_release_asset",
+      "group": "Releases",
+      "access": "write",
+      "curated": false,
+      "summary": "Process release asset."
+    },
+    {
+      "name": "contentful_publish_release",
+      "group": "Releases",
+      "access": "write",
+      "curated": false,
+      "summary": "Publish a release, making its current version live."
+    },
+    {
+      "name": "contentful_unarchive_release",
+      "group": "Releases",
+      "access": "write",
+      "curated": false,
+      "summary": "Unarchive a release, back to draft."
+    },
+    {
+      "name": "contentful_unpublish_release",
+      "group": "Releases",
+      "access": "write",
+      "curated": false,
+      "summary": "Unpublish a release: it stays as a draft but leaves the Delivery API."
+    },
+    {
+      "name": "contentful_update_release",
+      "group": "Releases",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace a release with the body you send (a full replace, not a patch)."
+    },
+    {
+      "name": "contentful_validate_release",
+      "group": "Releases",
+      "access": "read",
+      "curated": false,
+      "summary": "Validate release."
+    },
+    {
+      "name": "contentful_count_taxonomy_concept_schemes",
+      "group": "Taxonomy",
+      "access": "read",
+      "curated": false,
+      "summary": "Count taxonomy concept schemes in the organization."
+    },
+    {
+      "name": "contentful_count_taxonomy_concepts",
+      "group": "Taxonomy",
+      "access": "read",
+      "curated": false,
+      "summary": "Count taxonomy concepts in the organization."
+    },
+    {
+      "name": "contentful_create_or_update_taxonomy_concept",
+      "group": "Taxonomy",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a taxonomy concept with an id you choose, or replace the taxonomy concept that has it."
+    },
+    {
+      "name": "contentful_create_or_update_taxonomy_concept_scheme",
+      "group": "Taxonomy",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a taxonomy concept scheme with an id you choose, or replace the taxonomy concept scheme that has it."
+    },
+    {
+      "name": "contentful_create_taxonomy_concept",
+      "group": "Taxonomy",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a taxonomy concept in the organization."
+    },
+    {
+      "name": "contentful_create_taxonomy_concept_scheme",
+      "group": "Taxonomy",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a taxonomy concept scheme in the organization."
+    },
+    {
+      "name": "contentful_delete_taxonomy_concept",
+      "group": "Taxonomy",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a taxonomy concept."
+    },
+    {
+      "name": "contentful_delete_taxonomy_concept_scheme",
+      "group": "Taxonomy",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a taxonomy concept scheme."
+    },
+    {
+      "name": "contentful_get_taxonomy_concept",
+      "group": "Taxonomy",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one taxonomy concept by id."
+    },
+    {
+      "name": "contentful_get_taxonomy_concept_scheme",
+      "group": "Taxonomy",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one taxonomy concept scheme by id."
+    },
+    {
+      "name": "contentful_list_taxonomy_concept_ancestors",
+      "group": "Taxonomy",
+      "access": "read",
+      "curated": false,
+      "summary": "List taxonomy concepts in the organization."
+    },
+    {
+      "name": "contentful_list_taxonomy_concept_descendants",
+      "group": "Taxonomy",
+      "access": "read",
+      "curated": false,
+      "summary": "List taxonomy concepts in the organization."
+    },
+    {
+      "name": "contentful_list_taxonomy_concept_schemes",
+      "group": "Taxonomy",
+      "access": "read",
+      "curated": false,
+      "summary": "List taxonomy concept schemes in the organization."
+    },
+    {
+      "name": "contentful_list_taxonomy_concepts",
+      "group": "Taxonomy",
+      "access": "read",
+      "curated": false,
+      "summary": "List taxonomy concepts in the organization."
+    },
+    {
+      "name": "contentful_patch_taxonomy_concept",
+      "group": "Taxonomy",
+      "access": "write",
+      "curated": false,
+      "summary": "Change part of a taxonomy concept with a JSON Patch (RFC 6902) array."
+    },
+    {
+      "name": "contentful_patch_taxonomy_concept_scheme",
+      "group": "Taxonomy",
+      "access": "write",
+      "curated": false,
+      "summary": "Change part of a taxonomy concept scheme with a JSON Patch (RFC 6902) array."
+    },
+    {
+      "name": "contentful_create_environment_template",
+      "group": "Environment templates",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an environment template in the organization."
+    },
+    {
+      "name": "contentful_delete_environment_template",
+      "group": "Environment templates",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an environment template."
+    },
+    {
+      "name": "contentful_disconnect_environment_template",
+      "group": "Environment templates",
+      "access": "write",
+      "curated": false,
+      "summary": "Disconnect environment template."
+    },
+    {
+      "name": "contentful_get_environment_template",
+      "group": "Environment templates",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one environment template by id."
+    },
+    {
+      "name": "contentful_get_environment_template_installation",
+      "group": "Environment templates",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one environment template installation by id."
+    },
+    {
+      "name": "contentful_get_environment_template_version",
+      "group": "Environment templates",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one environment template by id."
+    },
+    {
+      "name": "contentful_install_environment_template",
+      "group": "Environment templates",
+      "access": "write",
+      "curated": false,
+      "summary": "Install environment template."
+    },
+    {
+      "name": "contentful_list_environment_template_installations",
+      "group": "Environment templates",
+      "access": "read",
+      "curated": false,
+      "summary": "List environment template installations in the organization."
+    },
+    {
+      "name": "contentful_list_environment_template_versions",
+      "group": "Environment templates",
+      "access": "read",
+      "curated": false,
+      "summary": "List environment templates in the organization."
+    },
+    {
+      "name": "contentful_list_environment_templates",
+      "group": "Environment templates",
+      "access": "read",
+      "curated": false,
+      "summary": "List environment templates in the organization."
+    },
+    {
+      "name": "contentful_update_environment_template",
+      "group": "Environment templates",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace an environment template with the body you send (a full replace, not a patch)."
+    },
+    {
+      "name": "contentful_update_environment_template_version",
+      "group": "Environment templates",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace an environment template with the body you send (a full replace, not a patch)."
+    },
+    {
+      "name": "contentful_validate_environment_template",
+      "group": "Environment templates",
+      "access": "write",
+      "curated": false,
+      "summary": "Validate environment template."
+    },
+    {
+      "name": "contentful_validate_environment_template_version",
+      "group": "Environment templates",
+      "access": "write",
+      "curated": false,
+      "summary": "Validate environment template version."
+    },
+    {
+      "name": "contentful_archive_asset",
+      "group": "Assets",
+      "access": "write",
+      "curated": false,
+      "summary": "Archive an asset (it must be unpublished first)."
+    },
+    {
+      "name": "contentful_complete_workflow",
+      "group": "Workflows",
+      "access": "write",
+      "curated": false,
+      "summary": "Complete workflow."
+    },
+    {
+      "name": "contentful_create_asset_key",
+      "group": "Assets",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an asset key in the environment."
+    },
+    {
+      "name": "contentful_create_or_update_asset",
+      "group": "Assets",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an asset with an id you choose, or replace the asset that has it."
+    },
+    {
+      "name": "contentful_create_or_update_entry",
+      "group": "Entries",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an entry with an id you choose, or replace the entry that has it."
+    },
+    {
+      "name": "contentful_create_workflow",
+      "group": "Workflows",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a workflow in the environment."
+    },
+    {
+      "name": "contentful_create_workflow_definition",
+      "group": "Workflows",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a workflow definition in the environment."
+    },
+    {
+      "name": "contentful_delete_asset",
+      "group": "Assets",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an asset."
+    },
+    {
+      "name": "contentful_delete_workflow",
+      "group": "Workflows",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a workflow."
+    },
+    {
+      "name": "contentful_delete_workflow_definition",
+      "group": "Workflows",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a workflow definition."
+    },
+    {
+      "name": "contentful_get_workflow",
+      "group": "Workflows",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one workflow by id."
+    },
+    {
+      "name": "contentful_get_workflow_definition",
+      "group": "Workflows",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one workflow definition by id."
+    },
+    {
+      "name": "contentful_list_published_assets",
+      "group": "Assets",
+      "access": "read",
+      "curated": false,
+      "summary": "List the PUBLISHED assets in the environment (the version the Delivery API serves)."
+    },
+    {
+      "name": "contentful_list_published_entries",
+      "group": "Entries",
+      "access": "read",
+      "curated": false,
+      "summary": "List the PUBLISHED entries in the environment (the version the Delivery API serves)."
+    },
+    {
+      "name": "contentful_list_workflow_changelog",
+      "group": "Workflows",
+      "access": "read",
+      "curated": false,
+      "summary": "List workflow changelog in the environment."
+    },
+    {
+      "name": "contentful_list_workflow_definitions",
+      "group": "Workflows",
+      "access": "read",
+      "curated": false,
+      "summary": "List workflow definitions in the environment."
+    },
+    {
+      "name": "contentful_list_workflows",
+      "group": "Workflows",
+      "access": "read",
+      "curated": false,
+      "summary": "List workflows in the environment."
+    },
+    {
+      "name": "contentful_unarchive_asset",
+      "group": "Assets",
+      "access": "write",
+      "curated": false,
+      "summary": "Unarchive an asset, back to draft."
+    },
+    {
+      "name": "contentful_unarchive_entry",
+      "group": "Entries",
+      "access": "write",
+      "curated": false,
+      "summary": "Unarchive an entry, back to draft."
+    },
+    {
+      "name": "contentful_unpublish_asset",
+      "group": "Assets",
+      "access": "write",
+      "curated": false,
+      "summary": "Unpublish an asset: it stays as a draft but leaves the Delivery API."
+    },
+    {
+      "name": "contentful_update_workflow",
+      "group": "Workflows",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace a workflow with the body you send (a full replace, not a patch)."
+    },
+    {
+      "name": "contentful_update_workflow_definition",
+      "group": "Workflows",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace a workflow definition with the body you send (a full replace, not a patch)."
+    },
+    {
+      "name": "contentful_create_or_update_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a webhook with an id you choose, or replace the webhook that has it."
+    },
+    {
+      "name": "contentful_delete_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a webhook."
+    },
+    {
+      "name": "contentful_delete_webhook_signing_secret",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a webhook."
+    },
+    {
+      "name": "contentful_delivery_get_asset",
+      "group": "Delivery API",
+      "access": "read",
+      "curated": false,
+      "summary": "Content Delivery API: one asset."
+    },
+    {
+      "name": "contentful_delivery_get_content_type",
+      "group": "Delivery API",
+      "access": "read",
+      "curated": false,
+      "summary": "Content Delivery API: one content type."
+    },
+    {
+      "name": "contentful_delivery_get_entry",
+      "group": "Delivery API",
+      "access": "read",
+      "curated": false,
+      "summary": "Content Delivery API: one entry."
+    },
+    {
+      "name": "contentful_delivery_get_space",
+      "group": "Delivery API",
+      "access": "read",
+      "curated": false,
+      "summary": "Content Delivery API: the space's name and locales."
+    },
+    {
+      "name": "contentful_delivery_get_tag",
+      "group": "Delivery API",
+      "access": "read",
+      "curated": false,
+      "summary": "Content Delivery API: one public tag."
+    },
+    {
+      "name": "contentful_delivery_list_assets",
+      "group": "Delivery API",
+      "access": "read",
+      "curated": false,
+      "summary": "Content Delivery API: assets."
+    },
+    {
+      "name": "contentful_delivery_list_content_types",
+      "group": "Delivery API",
+      "access": "read",
+      "curated": false,
+      "summary": "Content Delivery API: content types."
+    },
+    {
+      "name": "contentful_delivery_list_locales",
+      "group": "Delivery API",
+      "access": "read",
+      "curated": false,
+      "summary": "Content Delivery API: locales."
+    },
+    {
+      "name": "contentful_delivery_list_tags",
+      "group": "Delivery API",
+      "access": "read",
+      "curated": false,
+      "summary": "Content Delivery API: public tags."
+    },
+    {
+      "name": "contentful_delivery_sync",
+      "group": "Delivery API",
+      "access": "read",
+      "curated": false,
+      "summary": "Content Delivery API: the Sync API."
+    },
+    {
+      "name": "contentful_get_webhook",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one webhook by id."
+    },
+    {
+      "name": "contentful_get_webhook_call",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one webhook by id."
+    },
+    {
+      "name": "contentful_get_webhook_health",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one webhook by id."
+    },
+    {
+      "name": "contentful_get_webhook_signing_secret",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one webhook by id."
+    },
+    {
+      "name": "contentful_list_webhook_calls",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "List webhooks in the space."
+    },
+    {
+      "name": "contentful_set_webhook_signing_secret",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or replace the webhook."
+    },
+    {
+      "name": "contentful_create_content_type",
+      "group": "Content types",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a content type in the environment."
+    },
+    {
+      "name": "contentful_create_semantic_search_index",
+      "group": "Content semantics",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a semantic search index in the organization."
+    },
+    {
+      "name": "contentful_delete_content_type",
+      "group": "Content types",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a content type."
+    },
+    {
+      "name": "contentful_delete_semantic_search_index",
+      "group": "Content semantics",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a semantic search index."
+    },
+    {
+      "name": "contentful_find_semantic_duplicates",
+      "group": "Content semantics",
+      "access": "read",
+      "curated": false,
+      "summary": "Find semantic duplicates."
+    },
+    {
+      "name": "contentful_get_editor_interface",
+      "group": "Content types",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one editor interface by id."
+    },
+    {
+      "name": "contentful_get_semantic_recommendations",
+      "group": "Content semantics",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one semantic recommendation by id."
+    },
+    {
+      "name": "contentful_get_semantic_reference_suggestions",
+      "group": "Content semantics",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one semantic reference suggestion by id."
+    },
+    {
+      "name": "contentful_get_semantic_search_index",
+      "group": "Content semantics",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one semantic search index by id."
+    },
+    {
+      "name": "contentful_get_semantic_settings",
+      "group": "Content semantics",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the semantic settings."
+    },
+    {
+      "name": "contentful_list_editor_interfaces",
+      "group": "Content types",
+      "access": "read",
+      "curated": false,
+      "summary": "List editor interfaces in the environment."
+    },
+    {
+      "name": "contentful_list_environment_semantic_search_indices",
+      "group": "Content semantics",
+      "access": "read",
+      "curated": false,
+      "summary": "List semantic search indices in the environment."
+    },
+    {
+      "name": "contentful_list_semantic_search_indices",
+      "group": "Content semantics",
+      "access": "read",
+      "curated": false,
+      "summary": "List semantic search indices in the organization."
+    },
+    {
+      "name": "contentful_preview_get_asset",
+      "group": "Preview API",
+      "access": "read",
+      "curated": false,
+      "summary": "Content Preview API: one asset."
+    },
+    {
+      "name": "contentful_preview_get_content_type",
+      "group": "Preview API",
+      "access": "read",
+      "curated": false,
+      "summary": "Content Preview API: one content type."
+    },
+    {
+      "name": "contentful_preview_get_entry",
+      "group": "Preview API",
+      "access": "read",
+      "curated": false,
+      "summary": "Content Preview API: one entry."
+    },
+    {
+      "name": "contentful_preview_get_space",
+      "group": "Preview API",
+      "access": "read",
+      "curated": false,
+      "summary": "Content Preview API: the space's name and locales."
+    },
+    {
+      "name": "contentful_preview_get_tag",
+      "group": "Preview API",
+      "access": "read",
+      "curated": false,
+      "summary": "Content Preview API: one public tag."
+    },
+    {
+      "name": "contentful_preview_list_assets",
+      "group": "Preview API",
+      "access": "read",
+      "curated": false,
+      "summary": "Content Preview API: assets."
+    },
+    {
+      "name": "contentful_preview_list_content_types",
+      "group": "Preview API",
+      "access": "read",
+      "curated": false,
+      "summary": "Content Preview API: content types."
+    },
+    {
+      "name": "contentful_preview_list_entries",
+      "group": "Preview API",
+      "access": "read",
+      "curated": false,
+      "summary": "Content Preview API: entries, with linked entries and assets resolved when include > 0."
+    },
+    {
+      "name": "contentful_preview_list_locales",
+      "group": "Preview API",
+      "access": "read",
+      "curated": false,
+      "summary": "Content Preview API: locales."
+    },
+    {
+      "name": "contentful_preview_list_tags",
+      "group": "Preview API",
+      "access": "read",
+      "curated": false,
+      "summary": "Content Preview API: public tags."
+    },
+    {
+      "name": "contentful_semantic_search",
+      "group": "Content semantics",
+      "access": "read",
+      "curated": false,
+      "summary": "Semantic search."
+    },
+    {
+      "name": "contentful_unpublish_content_type",
+      "group": "Content types",
+      "access": "write",
+      "curated": false,
+      "summary": "Unpublish a content type: it stays as a draft but leaves the Delivery API."
+    },
+    {
+      "name": "contentful_update_editor_interface",
+      "group": "Content types",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace an editor interface with the body you send (a full replace, not a patch)."
+    },
+    {
+      "name": "contentful_create_ai_action",
+      "group": "AI actions",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a AI action in the space."
+    },
+    {
+      "name": "contentful_create_or_update_environment",
+      "group": "Environments",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an environment with an id you choose, or replace the environment that has it."
+    },
+    {
+      "name": "contentful_create_or_update_environment_alias",
+      "group": "Environments",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an environment alias with an id you choose, or replace the environment alias that has it."
+    },
+    {
+      "name": "contentful_create_or_update_resource_provider",
+      "group": "External references",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a resource provider with an id you choose, or replace the resource provider that has it."
+    },
+    {
+      "name": "contentful_create_or_update_resource_type",
+      "group": "External references",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a resource type with an id you choose, or replace the resource type that has it."
+    },
+    {
+      "name": "contentful_delete_ai_action",
+      "group": "AI actions",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a AI action."
+    },
+    {
+      "name": "contentful_delete_environment",
+      "group": "Environments",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an environment."
+    },
+    {
+      "name": "contentful_delete_environment_alias",
+      "group": "Environments",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an environment alias."
+    },
+    {
+      "name": "contentful_delete_resource_provider",
+      "group": "External references",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a resource provider."
+    },
+    {
+      "name": "contentful_delete_resource_type",
+      "group": "External references",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a resource type."
+    },
+    {
+      "name": "contentful_get_ai_action",
+      "group": "AI actions",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one AI action by id."
+    },
+    {
+      "name": "contentful_get_ai_action_invocation",
+      "group": "AI actions",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one AI action invocation by id."
+    },
+    {
+      "name": "contentful_get_environment",
+      "group": "Environments",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one environment by id."
+    },
+    {
+      "name": "contentful_get_environment_alias",
+      "group": "Environments",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one environment alias by id."
+    },
+    {
+      "name": "contentful_get_resource_provider",
+      "group": "External references",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one resource provider by id."
+    },
+    {
+      "name": "contentful_get_resource_type",
+      "group": "External references",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one resource type by id."
+    },
+    {
+      "name": "contentful_invoke_ai_action",
+      "group": "AI actions",
+      "access": "write",
+      "curated": false,
+      "summary": "Invoke ai action."
+    },
+    {
+      "name": "contentful_list_ai_actions",
+      "group": "AI actions",
+      "access": "read",
+      "curated": false,
+      "summary": "List AI actions in the space."
+    },
+    {
+      "name": "contentful_list_environment_aliases",
+      "group": "Environments",
+      "access": "read",
+      "curated": false,
+      "summary": "List environment aliases in the space."
+    },
+    {
+      "name": "contentful_list_environment_resource_types",
+      "group": "External references",
+      "access": "read",
+      "curated": false,
+      "summary": "List resource types in the environment."
+    },
+    {
+      "name": "contentful_list_external_resources",
+      "group": "External references",
+      "access": "read",
+      "curated": false,
+      "summary": "List external resources in the environment."
+    },
+    {
+      "name": "contentful_list_resource_types",
+      "group": "External references",
+      "access": "read",
+      "curated": false,
+      "summary": "List resource types in the organization."
+    },
+    {
+      "name": "contentful_publish_ai_action",
+      "group": "AI actions",
+      "access": "write",
+      "curated": false,
+      "summary": "Publish a AI action, making its current version live."
+    },
+    {
+      "name": "contentful_unpublish_ai_action",
+      "group": "AI actions",
+      "access": "write",
+      "curated": false,
+      "summary": "Unpublish a AI action: it stays as a draft but leaves the Delivery API."
+    },
+    {
+      "name": "contentful_update_ai_action",
+      "group": "AI actions",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace a AI action with the body you send (a full replace, not a patch)."
+    },
+    {
+      "name": "contentful_create_automation_definition",
+      "group": "Automations",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an automation definition in the environment."
+    },
+    {
+      "name": "contentful_delete_automation_definition",
+      "group": "Automations",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an automation definition."
+    },
+    {
+      "name": "contentful_get_automation_definition",
+      "group": "Automations",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one automation definition by id."
+    },
+    {
+      "name": "contentful_get_automation_execution",
+      "group": "Automations",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one automation execution by id."
+    },
+    {
+      "name": "contentful_list_automation_definition_executions",
+      "group": "Automations",
+      "access": "read",
+      "curated": false,
+      "summary": "List automation executions in the environment."
+    },
+    {
+      "name": "contentful_list_automation_definitions",
+      "group": "Automations",
+      "access": "read",
+      "curated": false,
+      "summary": "List automation definitions in the environment."
+    },
+    {
+      "name": "contentful_list_automation_executions",
+      "group": "Automations",
+      "access": "read",
+      "curated": false,
+      "summary": "List automation executions in the environment."
+    },
+    {
+      "name": "contentful_update_automation_definition",
+      "group": "Automations",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace an automation definition with the body you send (a full replace, not a patch)."
+    },
+    {
+      "name": "contentful_create_delivery_api_key",
+      "group": "API keys",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a delivery API key in the space."
+    },
+    {
+      "name": "contentful_create_entry_comment",
+      "group": "Comments",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a comment in the environment."
+    },
+    {
+      "name": "contentful_create_or_update_delivery_api_key",
+      "group": "API keys",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a delivery API key with an id you choose, or replace the delivery API key that has it."
+    },
+    {
+      "name": "contentful_create_space",
+      "group": "Spaces",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a space."
+    },
+    {
+      "name": "contentful_create_workflow_comment",
+      "group": "Comments",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a comment in the environment."
+    },
+    {
+      "name": "contentful_delete_delivery_api_key",
+      "group": "API keys",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a delivery API key."
+    },
+    {
+      "name": "contentful_delete_entry_comment",
+      "group": "Comments",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a comment."
+    },
+    {
+      "name": "contentful_delete_space",
+      "group": "Spaces",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a space."
+    },
+    {
+      "name": "contentful_get_delivery_api_key",
+      "group": "API keys",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one delivery API key by id."
+    },
+    {
+      "name": "contentful_get_entry_comment",
+      "group": "Comments",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one comment by id."
+    },
+    {
+      "name": "contentful_get_preview_api_key",
+      "group": "API keys",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one preview API key by id."
+    },
+    {
+      "name": "contentful_list_delivery_api_keys",
+      "group": "API keys",
+      "access": "read",
+      "curated": false,
+      "summary": "List delivery API keys in the space."
+    },
+    {
+      "name": "contentful_list_entry_comments",
+      "group": "Comments",
+      "access": "read",
+      "curated": false,
+      "summary": "List comments in the environment."
+    },
+    {
+      "name": "contentful_list_organization_spaces",
+      "group": "Spaces",
+      "access": "read",
+      "curated": false,
+      "summary": "List spaces in the organization."
+    },
+    {
+      "name": "contentful_list_preview_api_keys",
+      "group": "API keys",
+      "access": "read",
+      "curated": false,
+      "summary": "List preview API keys in the space."
+    },
+    {
+      "name": "contentful_list_spaces",
+      "group": "Spaces",
+      "access": "read",
+      "curated": false,
+      "summary": "List spaces."
+    },
+    {
+      "name": "contentful_list_workflow_comments",
+      "group": "Comments",
+      "access": "read",
+      "curated": false,
+      "summary": "List comments in the environment."
+    },
+    {
+      "name": "contentful_unarchive_space",
+      "group": "Spaces",
+      "access": "write",
+      "curated": false,
+      "summary": "Unarchive a space, back to draft."
+    },
+    {
+      "name": "contentful_update_entry_comment",
+      "group": "Comments",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace a comment with the body you send (a full replace, not a patch)."
+    },
+    {
+      "name": "contentful_update_space",
+      "group": "Spaces",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace a space with the body you send (a full replace, not a patch)."
+    },
+    {
+      "name": "contentful_bulk_unpublish",
+      "group": "Bulk actions",
+      "access": "write",
+      "curated": false,
+      "summary": "Bulk unpublish."
+    },
+    {
+      "name": "contentful_bulk_validate",
+      "group": "Bulk actions",
+      "access": "read",
+      "curated": false,
+      "summary": "Bulk validate."
+    },
+    {
+      "name": "contentful_create_bulk_action_v2",
+      "group": "Bulk actions",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a bulk action in the environment."
+    },
+    {
+      "name": "contentful_create_or_update_role",
+      "group": "Roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a role with an id you choose, or replace the role that has it."
+    },
+    {
+      "name": "contentful_create_role",
+      "group": "Roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a role in the space."
+    },
+    {
+      "name": "contentful_delete_role",
+      "group": "Roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a role."
+    },
+    {
+      "name": "contentful_get_ai_agent",
+      "group": "AI agents",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one AI agent by id."
+    },
+    {
+      "name": "contentful_get_ai_agent_run",
+      "group": "AI agents",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one AI agent run by id."
+    },
+    {
+      "name": "contentful_get_bulk_action",
+      "group": "Bulk actions",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one bulk action by id."
+    },
+    {
+      "name": "contentful_get_bulk_action_v2",
+      "group": "Bulk actions",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one bulk action by id."
+    },
+    {
+      "name": "contentful_get_role",
+      "group": "Roles",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one role by id."
+    },
+    {
+      "name": "contentful_list_ai_agent_runs",
+      "group": "AI agents",
+      "access": "read",
+      "curated": false,
+      "summary": "List AI agent runs in the environment."
+    },
+    {
+      "name": "contentful_list_ai_agents",
+      "group": "AI agents",
+      "access": "read",
+      "curated": false,
+      "summary": "List AI agents in the environment."
+    },
+    {
+      "name": "contentful_list_organization_roles",
+      "group": "Roles",
+      "access": "read",
+      "curated": false,
+      "summary": "List roles in the organization."
+    },
+    {
+      "name": "contentful_list_roles",
+      "group": "Roles",
+      "access": "read",
+      "curated": false,
+      "summary": "List roles in the space."
+    },
+    {
+      "name": "contentful_resume_ai_agent_run",
+      "group": "AI agents",
+      "access": "write",
+      "curated": false,
+      "summary": "Resume ai agent run."
+    },
+    {
+      "name": "contentful_run_ai_agent",
+      "group": "AI agents",
+      "access": "write",
+      "curated": false,
+      "summary": "Run ai agent."
+    },
+    {
+      "name": "contentful_create_entry_task",
+      "group": "Tasks",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a task in the environment."
+    },
+    {
+      "name": "contentful_create_locale",
+      "group": "Locales",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a locale in the environment."
+    },
+    {
+      "name": "contentful_create_oauth_application",
+      "group": "OAuth applications",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a OAuth application of the signed-in user."
+    },
+    {
+      "name": "contentful_create_or_update_ui_extension",
+      "group": "UI extensions",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a UI extension with an id you choose, or replace the UI extension that has it."
+    },
+    {
+      "name": "contentful_create_personal_access_token",
+      "group": "Access tokens",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an access token of the signed-in user."
+    },
+    {
+      "name": "contentful_create_ui_extension",
+      "group": "UI extensions",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a UI extension in the environment."
+    },
+    {
+      "name": "contentful_delete_entry_task",
+      "group": "Tasks",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a task."
+    },
+    {
+      "name": "contentful_delete_locale",
+      "group": "Locales",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a locale."
+    },
+    {
+      "name": "contentful_delete_oauth_application",
+      "group": "OAuth applications",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a OAuth application."
+    },
+    {
+      "name": "contentful_delete_scheduled_action",
+      "group": "Scheduled actions",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a scheduled action."
+    },
+    {
+      "name": "contentful_delete_ui_extension",
+      "group": "UI extensions",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a UI extension."
+    },
+    {
+      "name": "contentful_get_entry_task",
+      "group": "Tasks",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one task by id."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Entry created",
+      "description": "A new entry is created in the space, as a draft."
+    },
+    {
+      "label": "Entry saved",
+      "description": "An entry's fields are changed and saved."
+    },
+    {
+      "label": "Entry published",
+      "description": "An entry is published and goes live on the Delivery API."
+    },
+    {
+      "label": "Entry unpublished",
+      "description": "A published entry is taken offline and goes back to draft."
+    },
+    {
+      "label": "Entry archived",
+      "description": "An entry is archived."
+    },
+    {
+      "label": "Entry unarchived",
+      "description": "An archived entry is brought back as a draft."
+    },
+    {
+      "label": "Entry deleted",
+      "description": "An entry is deleted for good."
+    },
+    {
+      "label": "Asset created",
+      "description": "A new image, video or file asset is added."
+    },
+    {
+      "label": "Asset saved",
+      "description": "An asset's title, description or file is changed."
+    },
+    {
+      "label": "Asset published",
+      "description": "An asset is published and its file is served publicly."
+    },
+    {
+      "label": "Asset unpublished",
+      "description": "A published asset is taken offline."
+    },
+    {
+      "label": "Asset archived",
+      "description": "An asset is archived."
+    }
+  ],
+  "fields": [
+    {
+      "label": "Personal access token",
+      "required": true
+    },
+    {
+      "label": "Environment",
+      "required": false
+    }
+  ],
+  "docsUrl": "https://www.contentful.com/developers/docs/references/authentication/",
+  "prompts": [
+    {
+      "prompt": "Show me our content model, then list the blog post drafts changed this week",
+      "tools": [
+        "get_content_model",
+        "list_entries"
+      ],
+      "answer": "The content model has 5 types: Blog Post, Author, Page, Product and Banner. 6 blog post drafts changed this week, including \"Winter Launch Plans\" and \"How We Price Plans\", both edited yesterday by Priya."
+    },
+    {
+      "prompt": "Fix the typo in the Pricing page title and publish it",
+      "tools": [
+        "list_entries",
+        "update_entry_fields"
+      ],
+      "answer": "Done. The Pricing page title was fixed, \"Simple, tranparent pricing\" is now \"Simple, transparent pricing\", and the entry is published. The live site will show it within a minute or two."
+    },
+    {
+      "prompt": "Add this image from our CDN as an asset and make it the hero image of the launch post",
+      "tools": [
+        "create_asset_from_url",
+        "list_entries",
+        "update_entry_fields"
+      ],
+      "answer": "Done. The image is added as an asset from your CDN link and set as the hero image on the launch post. The entry is saved as a draft, with the title and alt text filled in."
+    },
+    {
+      "prompt": "Schedule the Black Friday landing page to go live on Friday at 9am London time",
+      "tools": [
+        "list_entries",
+        "create_scheduled_action",
+        "list_scheduled_actions"
+      ]
+    },
+    {
+      "prompt": "Which published articles mention our new pricing, as the live site shows them?",
+      "tools": [
+        "graphql_query",
+        "delivery_list_entries"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Contentful?",
+      "a": "Yes. Awwtomation hosts a Contentful MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Contentful to Claude?",
+      "a": "Connect Contentful in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Contentful with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Contentful. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Contentful?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What does the Contentful MCP server need to connect?",
+      "a": "One personal access token, also called a CMA token. In Contentful, open Settings, then CMA tokens, select Create personal access token, give it a name and an expiry, and copy it right away because Contentful shows it once. It starts with CFPAT-. There is no OAuth app to register. Awwtomation checks the token, stores it encrypted and sends it from the server, so your AI client never sees it. If the token expires, paste a new one."
+    },
+    {
+      "q": "Can I connect more than one Contentful space?",
+      "a": "Yes, one per Awwtomation workspace. After you paste the token, Awwtomation lists every space your Contentful user can open and you pick which to connect and the workspace each one goes into. Each connection is pinned to its space, so the AI never passes a space id and cannot reach a space mapped to another workspace. Tools use the master environment unless you set another one, and the AI can work in any other environment of the same space, such as a sandbox."
+    },
+    {
+      "q": "Does it work with Contentful's EU data residency?",
+      "a": "Yes. Awwtomation asks Contentful's US and EU hosts which one knows the token and remembers the answer, so EU customers paste their token the same way and every call goes to api.eu.contentful.com and the matching EU upload, delivery, preview and GraphQL hosts."
+    }
+  ]
+}

@@ -1,0 +1,219 @@
+{
+  "slug": "fish-audio",
+  "name": "Fish Audio",
+  "logo": "/connections/fish-audio.webp",
+  "category": "content",
+  "categoryLabel": "Content & AI media",
+  "color": "#7b34ce",
+  "seoTitle": "Fish Audio MCP Server: Connect to Claude & ChatGPT",
+  "description": "Hosted Fish Audio MCP server for Claude, ChatGPT and Cursor. Text-to-speech with timestamps, voice clones, prompt-designed voices, transcripts. Free plan.",
+  "h1": "Fish Audio MCP server",
+  "tagline": "Text-to-speech with timestamps, voice clones, prompt-designed voices, transcripts, and your credit balance.",
+  "heroSub": "Synthesize speech with timestamps, clone a voice from your own audio samples or design one from a text prompt, transcribe recordings, and check credit before a big batch runs.",
+  "answer": "Yes, Fish Audio works with MCP. Connect Fish Audio to Awwtomation with the API key or token Fish Audio issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 11 Fish Audio tools, read-only until you allow writes.",
+  "intro": [
+    "Every speech, transcription, voice model, and account call this connector exposes, plus the library and credit changes it can watch for.",
+    "Teams use it to research, create and publish content without switching tabs: the assistant reads Fish Audio, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "Paste your API key from the Fish Audio dashboard (fish.audio → Go to App → API Keys). No OAuth app, client secret, or redirect URL. TTS model is optional. It's locked to the one account that owns the key.",
+  "boundaryStep": "Synthesis, cloning and model edits run as soon as the AI calls them, and a voice delete is permanent. Tick Fish Audio on the Awwtomation consent screen only for clients that need it. On the Free plan, or as a read-only teammate, it stays to browsing voice models, plans and credit.",
+  "stats": {
+    "tools": 11,
+    "read": 4,
+    "write": 7,
+    "groups": 5,
+    "triggers": 7
+  },
+  "groups": [
+    "Models",
+    "Account",
+    "Tts",
+    "Asr",
+    "Voice design"
+  ],
+  "tools": [
+    {
+      "name": "fishaudio_create_model",
+      "group": "Models",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a custom voice (voice clone) from your own audio samples."
+    },
+    {
+      "name": "fishaudio_delete_model",
+      "group": "Models",
+      "access": "write",
+      "curated": true,
+      "summary": "Permanently delete one of your voice models by id."
+    },
+    {
+      "name": "fishaudio_get_model",
+      "group": "Models",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one voice model by its id."
+    },
+    {
+      "name": "fishaudio_list_models",
+      "group": "Models",
+      "access": "read",
+      "curated": true,
+      "summary": "List & search voice models, your own custom models plus Fish Audio's public voice library."
+    },
+    {
+      "name": "fishaudio_update_model",
+      "group": "Models",
+      "access": "write",
+      "curated": true,
+      "summary": "Update the metadata of one of your voice models."
+    },
+    {
+      "name": "fishaudio_get_api_credit",
+      "group": "Account",
+      "access": "read",
+      "curated": true,
+      "summary": "Get your API credit balance (the pay-as-you-go credit that the paid TTS/ASR models consume)."
+    },
+    {
+      "name": "fishaudio_get_user_package",
+      "group": "Account",
+      "access": "read",
+      "curated": true,
+      "summary": "Get your current subscription package / plan."
+    },
+    {
+      "name": "fishaudio_text_to_speech",
+      "group": "Tts",
+      "access": "write",
+      "curated": true,
+      "summary": "Synthesize speech from text."
+    },
+    {
+      "name": "fishaudio_text_to_speech_with_timestamps",
+      "group": "Tts",
+      "access": "write",
+      "curated": true,
+      "summary": "RECOMMENDED way to synthesize speech through this connector."
+    },
+    {
+      "name": "fishaudio_speech_to_text",
+      "group": "Asr",
+      "access": "write",
+      "curated": true,
+      "summary": "Transcribe audio to text with per-segment timestamps (Fish Audio ASR)."
+    },
+    {
+      "name": "fishaudio_voice_design",
+      "group": "Voice design",
+      "access": "write",
+      "curated": true,
+      "summary": "Design brand-new voices from a TEXT prompt, no audio upload needed, and fully supported through this connector."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Voice added",
+      "description": "A new voice model appears in your library."
+    },
+    {
+      "label": "Voice clone ready",
+      "description": "A voice finishes training and is ready to use."
+    },
+    {
+      "label": "Voice clone failed",
+      "description": "A voice model ends up in a failed state instead of ready."
+    },
+    {
+      "label": "Voice removed",
+      "description": "A voice model disappears from your library."
+    },
+    {
+      "label": "Credit running low",
+      "description": "Your pay-as-you-go credit balance drops below a level you choose."
+    },
+    {
+      "label": "Credit ran out",
+      "description": "Your credit balance hits zero, so new speech jobs will fail."
+    },
+    {
+      "label": "Plan allowance running low",
+      "description": "The remaining allowance on your plan drops below a level you choose."
+    }
+  ],
+  "fields": [
+    {
+      "label": "API key",
+      "required": true
+    },
+    {
+      "label": "TTS model (optional)",
+      "required": false
+    }
+  ],
+  "docsUrl": "https://docs.fish.audio/api-reference/introduction",
+  "prompts": [
+    {
+      "prompt": "Show my credit balance and plan before tonight's overnight narration batch",
+      "tools": [
+        "get_api_credit",
+        "get_user_package"
+      ],
+      "answer": "You have 18,400 credits left on the Pro plan, which renews on the 3rd. Tonight's batch of roughly 60,000 characters should use about 6,000 credits, so you are comfortably covered."
+    },
+    {
+      "prompt": "Retag my podcast voice models with the new show name and delete the failed clone",
+      "tools": [
+        "list_models",
+        "update_model",
+        "delete_model"
+      ],
+      "answer": "Done. 4 podcast voice models are now tagged Night Signal, and the failed clone Narrator v2 is deleted. Your library now holds 11 models, all trained and ready to use."
+    },
+    {
+      "prompt": "Design a calm documentary narrator from a text prompt and voice the episode intro",
+      "tools": [
+        "voice_design",
+        "text_to_speech_with_timestamps"
+      ],
+      "answer": "Created a calm, low documentary narrator voice from your prompt and voiced the 40-second episode intro with word timestamps. The audio is ready, and the voice is saved as Documentary Calm."
+    },
+    {
+      "prompt": "Transcribe this interview, then read the summary back in my host's cloned voice",
+      "tools": [
+        "speech_to_text",
+        "list_models",
+        "text_to_speech_with_timestamps"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Fish Audio?",
+      "a": "Yes. Awwtomation hosts a Fish Audio MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Fish Audio to Claude?",
+      "a": "Connect Fish Audio in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Fish Audio with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Fish Audio. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Fish Audio?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Do I need an OAuth app or client secret to connect Fish Audio?",
+      "a": "No. The connect form asks for two values: API key (required) and TTS model (optional), there is no OAuth app, client secret, or redirect URL to register. Copy the key from the Fish Audio dashboard: fish.audio → Go to App → API Keys. The connection is locked to the one Fish Audio account that owns that key."
+    },
+    {
+      "q": "What can the agent do with my voice models?",
+      "a": "It can list and search with fishaudio_list_models, which covers both your own custom models and Fish Audio's public voice library, pull a single model with fishaudio_get_model, and change a model's metadata with fishaudio_update_model. It can also build a custom clone from your own audio samples with fishaudio_create_model, and remove a model by id with fishaudio_delete_model. That delete is permanent and runs as soon as the AI calls it, so tick Fish Audio on the consent screen only for clients that should manage models; read-only access, on the Free plan or for a teammate, rules it out."
+    },
+    {
+      "q": "Can it create a voice without uploading audio samples?",
+      "a": "Yes. fishaudio_voice_design builds a brand-new voice from a text prompt alone, with no audio upload, and it is fully supported through this connector. If you want a clone of a specific real voice instead, fishaudio_create_model is the path that takes your own audio samples. Cloning is not instant, a model finishes training before you can use it, and Awwtomation can watch for \"Voice clone ready\" and \"Voice clone failed\" so the agent is not guessing at status."
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "slug": "notion",
+  "jaPath": "/jp/notion-mcp/",
+  "seoTitle": "Notion MCPサーバー：データベースとページをClaudeで操作",
+  "description": "NotionのデータベースやページをClaudeやChatGPTから扱えるMCPサーバーです。条件を付けたデータベースの検索、ページの作成と更新、ブロックの追記、コメントの確認を会話で頼めます。",
+  "h1": "Notion MCPサーバー",
+  "tagline": "インテグレーションを共有したページ、データベースの行、ブロックの内容、コメントにAIが届きます。",
+  "heroSub": "フィルタを付けてデータベースを検索し、実際のプロパティ値でページを作成・更新し、ブロックの追記や編集、コメントの投稿まで行えます。対象は、インテグレーションを共有したページとその配下です。",
+  "answer": "Notion MCPサーバーは、NotionのページやデータベースをClaudeやChatGPTから検索・更新できるようにするものです。AwwtomationにNotionのInternal Integration Secretを登録し、AIクライアントにhttps://app.awwtomation.com/mcpを追加すると、30のNotionツールが使えます。最初は読み取り専用です。",
+  "intro": [
+    "ページ、データベース、ブロック、コメント、ユーザー、ファイルアップロードの操作を30ツール（読み取り17、書き込み13）にまとめ、厳選した22個が最初から読み込まれます。ページの作成や更新、データベースへの行の追加、ステータスの変更など11種類の変化も監視できます。",
+    "プロジェクト管理や社内Wikiに使っているチームなら、止まっているタスクの洗い出し、コンテンツカレンダーのステータス一括変更、議事録ページの作成をチャットで頼めます。SlackやGitHubの接続と組み合わせて、進捗をNotionに書き戻すこともできます。"
+  ],
+  "connectStep": "notion.so/my-integrationsでワークスペース用のインテグレーションを作り、Internal Integration Secretを貼り付けます。入力欄はこの1つだけです。接続の対象はそのワークスペースだけで、ページを共有するまでは何も見えません。",
+  "boundaryStep": "調べものだけのチームメンバーは読み取り専用で十分です。書き込みを許可すると、ページのゴミ箱への移動、ブロックの削除、データベースのスキーマ変更も、AIが呼び出した時点で反映されます。Awwtomationの同意画面でNotionを選ぶのは、編集を任せるAIクライアントだけにしてください。",
+  "groups": {
+    "Blocks": "ブロック",
+    "Data sources": "データソース",
+    "Comments": "コメント",
+    "Databases": "データベース",
+    "File uploads": "ファイルアップロード",
+    "Pages": "ページ",
+    "Users": "ユーザー",
+    "Search": "検索"
+  },
+  "prompts": [
+    {
+      "prompt": "RoadmapデータベースでステータスがBlockedのままの行を一覧にしてください。",
+      "tools": ["search", "retrieve_database", "query_database"],
+      "answer": "Blockedの行は6件で、デザイン待ちが3件、取引先待ちが2件、法務待ちが1件です。最も古いのはBilling migrationで、2月3日から止まっており、担当は木村さんです。"
+    },
+    {
+      "prompt": "Content CalendarのQ2の行を、DraftからIn Reviewにまとめて変えてください。",
+      "tools": ["search", "query_database", "update_page"],
+      "answer": "Q2の8行をDraftからIn Reviewに変更しました。Q3の行と、すでにレビュー中の行はそのままです。"
+    },
+    {
+      "prompt": "Engineeringの下に議事録ページを作り、今日のアジェンダを箇条書きで入れてください。",
+      "tools": ["search", "create_page", "append_block_children"],
+      "answer": "Engineeringの下に議事録ページを作成し、スプリントの状況、障害の振り返り、採用の進捗、ロードマップの確認、未解決の質問の5項目を箇条書きで入れました。"
+    },
+    {
+      "prompt": "ローンチ資料に残っている未解決のコメントを、誰が何を聞いているかを含めてまとめてください。",
+      "tools": ["search", "list_comments", "retrieve_user"],
+      "answer": "ローンチ資料のページにある未解決のコメントを読み、コメントした人と質問の内容を一覧にしました。回答が必要なものから順に並べています。"
+    }
+  ],
+  "faq": [
+    {
+      "q": "NotionのMCPサーバーはありますか？",
+      "a": "あります。AwwtomationがNotion MCPサーバーをホストしているため、インストールやサーバーの運用は必要ありません。AIクライアントにAwwtomationを一度追加し、サインインすれば使えます。"
+    },
+    {
+      "q": "NotionをClaudeに接続する方法は？",
+      "a": "まずAwwtomationでNotionを接続します。次にClaudeの「カスタマイズ」>「コネクタ」でカスタムコネクタを追加してhttps://app.awwtomation.com/mcpを入力し、OAuthで許可します。Claude Codeなら「claude mcp add --transport http awwtomation https://app.awwtomation.com/mcp」を1回実行するだけです。"
+    },
+    {
+      "q": "ChatGPTでNotionを使えますか？",
+      "a": "使えます。Web版ChatGPTの「プラグイン」で「カスタム MCP サーバーを追加」を選び、URLを入力して認証をOAuthにします。開発者モードは不要です。読み書きの両方ができるのはBusiness・Enterprise・Eduで、Proは読み取りと取得に限られます。CursorやWindsurf、Codexなど他のMCPクライアントでも使えます。"
+    },
+    {
+      "q": "AIがNotionのページを変更することはありますか？",
+      "a": "許可した場合だけです。Freeプランは読み取り専用です。有料プランでも新しい接続は読み取り専用で始まり、オーナーか管理者が書き込み操作をオンにするまで変更はできません。チームメンバーごと・接続ごとに「アクセスなし」「読み取り」「読み取りと書き込み」も設定できます。"
+    },
+    {
+      "q": "Secretを貼り付けたのに、AIがページを見つけられません。何が足りませんか？",
+      "a": "Notionのインテグレーションは、作った直後はどのページにもアクセスできません。使わせたいトップレベルのページやデータベースを開き、右上の「•••」メニューから「Connections」を選んでインテグレーションを追加してください。アクセス権は配下のページにも引き継がれます。追加するまでは、認証情報が正しくてもsearchやquery_databaseは空の結果を返します。"
+    },
+    {
+      "q": "Internal Integration Secretはどこで発行しますか？",
+      "a": "Notionの「Settings」→「Connections」→「Develop or manage integrations」を開くか、notion.so/my-integrationsに直接アクセスします。新しいインテグレーションを作ってワークスペースを選び、Internal Integration Secretをコピーしてください。接続フォームで求められるのはこの値だけで、OAuthのポップアップや後からのトークン更新はありません。"
+    },
+    {
+      "q": "AIはワークスペースのどこまで見られますか？",
+      "a": "Secretは1つのワークスペースに対して発行され、その中でもインテグレーションを追加したページとデータベース、その配下だけが見えます。検索はページ本文ではなくタイトルに一致するため、名前でページを探してからブロックを読むのが確実です。コメントの投稿者や担当者のプロパティは、ユーザー用のツールで誰なのかを確認します。"
+    }
+  ]
+}

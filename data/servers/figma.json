@@ -1,0 +1,587 @@
+{
+  "slug": "figma",
+  "name": "Figma",
+  "logo": "/connections/figma.svg",
+  "category": "content",
+  "categoryLabel": "Content & AI media",
+  "color": "#ff3737",
+  "seoTitle": "Figma MCP Server: Connect Figma to Claude & ChatGPT",
+  "description": "Figma MCP server for Claude and ChatGPT. Read files and frames, export assets, pull design tokens and copy, answer comments. Read-only to start, free plan.",
+  "h1": "Figma MCP server",
+  "tagline": "Read files and frames, export assets, pull design tokens and copy, answer comments, browse team libraries and folders, and watch files for changes.",
+  "heroSub": "Ask what a frame looks like, export it as PNG or SVG, turn a design system into tokens, proofread every text layer, answer comments and attach Dev Mode links, all from your AI client.",
+  "answer": "Yes, Figma works with MCP. Connect Figma to Awwtomation with the API key or token Figma issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 62 Figma tools, read-only until you allow writes.",
+  "intro": [
+    "Every Figma REST API call a token can make, from files, nodes and image exports to comments, components, styles, variables, folders, webhooks and organization logs, with link-aware tools that read only what a question needs.",
+    "Teams use it to research, create and publish content without switching tabs: the assistant reads Figma, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "In Figma open Settings, then the Security tab, and click Generate new token under Personal access tokens. Set Expiration to 90 days, give each permission its highest option, generate the token and add it in Awwtomation. An optional team link lets the AI list your team's files.",
+  "boundaryStep": "Posting and deleting comments, adding dev resources, creating webhooks and changing variables happen the moment the AI calls them. New connections start read-only until an owner or admin allows writes, and every call reaches only what your Figma user can open.",
+  "stats": {
+    "tools": 62,
+    "read": 47,
+    "write": 15,
+    "groups": 20,
+    "triggers": 6
+  },
+  "groups": [
+    "Files",
+    "Composite",
+    "Library analytics",
+    "Webhooks",
+    "Folders",
+    "Dev resources",
+    "Comment reactions",
+    "Comments",
+    "Component sets",
+    "Components",
+    "Styles",
+    "Teams"
+  ],
+  "tools": [
+    {
+      "name": "figma_export_images",
+      "group": "Files",
+      "access": "read",
+      "curated": true,
+      "summary": "Renders images from a file."
+    },
+    {
+      "name": "figma_get_file",
+      "group": "Files",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns the document identified by file_key as a JSON object."
+    },
+    {
+      "name": "figma_get_file_meta",
+      "group": "Files",
+      "access": "read",
+      "curated": true,
+      "summary": "Get file metadata\n\nWorks with a personal access token, a plan access token or an OAuth sign-in."
+    },
+    {
+      "name": "figma_get_file_nodes",
+      "group": "Files",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns the nodes referenced to by ids as a JSON object."
+    },
+    {
+      "name": "figma_get_image_fills",
+      "group": "Files",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns download links for all images present in image fills in a document."
+    },
+    {
+      "name": "figma_list_file_versions",
+      "group": "Files",
+      "access": "read",
+      "curated": true,
+      "summary": "This endpoint fetches the version history of a file, allowing you to see the progression of a file over time."
+    },
+    {
+      "name": "figma_create_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a new webhook which will call the specified endpoint when the event triggers."
+    },
+    {
+      "name": "figma_delete_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": true,
+      "summary": "Deletes the specified webhook."
+    },
+    {
+      "name": "figma_extract_design_tokens",
+      "group": "Composite",
+      "access": "read",
+      "curated": true,
+      "summary": "A Figma file's design tokens with their actual values: published color styles as hex (and gradients), text styles with font family, weight, size, line height and letter spacing, effect styles (shadows, blurs) and grid styles, plus the file's variables and their values per mode when the file is on a Figma Enterprise plan."
+    },
+    {
+      "name": "figma_extract_text",
+      "group": "Composite",
+      "access": "read",
+      "curated": true,
+      "summary": "Every text layer in a Figma file, page or frame, with its node id, layer name and path, for copy review, proofreading or translation."
+    },
+    {
+      "name": "figma_get_file_outline",
+      "group": "Composite",
+      "access": "read",
+      "curated": true,
+      "summary": "The map of a Figma file: its name, editor type, last change, and every page with its top-level frames, sections and components (node ids and links), from one file read at depth 2."
+    },
+    {
+      "name": "figma_inspect_node",
+      "group": "Composite",
+      "access": "read",
+      "curated": true,
+      "summary": "Read one frame, component or layer the way a developer or reviewer needs it: a compact layer tree with sizes, auto layout (direction, gap, padding, alignment), fill and stroke colors as hex, corner radius, effects, text with font family, weight and size, the components used and their properties, plus a PNG render link (30 days)."
+    },
+    {
+      "name": "figma_list_team_files",
+      "group": "Composite",
+      "access": "read",
+      "curated": true,
+      "summary": "A Figma team's folders and the files in each (file keys, names, last change, links), in one call."
+    },
+    {
+      "name": "figma_list_webhooks",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns a list of webhooks corresponding to the context or plan provided, if they exist."
+    },
+    {
+      "name": "figma_parse_link",
+      "group": "Composite",
+      "access": "read",
+      "curated": true,
+      "summary": "Read any Figma link into its parts without calling Figma: the file key (the branch key for a branch link), the node id in API form (12:345), the editor (design, figjam, slides, prototype, make, site), or a team or folder id from a file browser link."
+    },
+    {
+      "name": "figma_list_folder_files",
+      "group": "Folders",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a list of the files directly within the specified folder."
+    },
+    {
+      "name": "figma_list_subfolders",
+      "group": "Folders",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a list of the direct subfolders within the specified folder."
+    },
+    {
+      "name": "figma_list_team_folders",
+      "group": "Folders",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a list of the top-level folders (previously called \"projects\") within the specified team."
+    },
+    {
+      "name": "figma_create_dev_resources",
+      "group": "Dev resources",
+      "access": "write",
+      "curated": true,
+      "summary": "Bulk create dev resources across multiple files."
+    },
+    {
+      "name": "figma_list_dev_resources",
+      "group": "Dev resources",
+      "access": "read",
+      "curated": true,
+      "summary": "Get dev resources in a file\n\nWorks with a personal access token, a plan access token or an OAuth sign-in."
+    },
+    {
+      "name": "figma_add_comment_reaction",
+      "group": "Comment reactions",
+      "access": "write",
+      "curated": true,
+      "summary": "Posts a new comment reaction on a file comment."
+    },
+    {
+      "name": "figma_create_comment",
+      "group": "Comments",
+      "access": "write",
+      "curated": true,
+      "summary": "Posts a new comment on the file."
+    },
+    {
+      "name": "figma_delete_comment",
+      "group": "Comments",
+      "access": "write",
+      "curated": true,
+      "summary": "Deletes a specific comment."
+    },
+    {
+      "name": "figma_get_component",
+      "group": "Components",
+      "access": "read",
+      "curated": true,
+      "summary": "Get metadata on a component by key."
+    },
+    {
+      "name": "figma_get_local_variables",
+      "group": "Variables",
+      "access": "read",
+      "curated": true,
+      "summary": "This API is available to full members of Enterprise orgs."
+    },
+    {
+      "name": "figma_get_published_variables",
+      "group": "Variables",
+      "access": "read",
+      "curated": true,
+      "summary": "This API is available to full members of Enterprise orgs."
+    },
+    {
+      "name": "figma_get_style",
+      "group": "Styles",
+      "access": "read",
+      "curated": true,
+      "summary": "Get metadata on a style by key."
+    },
+    {
+      "name": "figma_list_comments",
+      "group": "Comments",
+      "access": "read",
+      "curated": true,
+      "summary": "Gets a list of comments left on the file."
+    },
+    {
+      "name": "figma_list_file_component_sets",
+      "group": "Component sets",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a list of published component sets within a file library."
+    },
+    {
+      "name": "figma_list_file_components",
+      "group": "Components",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a list of published components within a file library."
+    },
+    {
+      "name": "figma_list_file_styles",
+      "group": "Styles",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a list of published styles within a file library."
+    },
+    {
+      "name": "figma_list_team_components",
+      "group": "Components",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a paginated list of published components within a team library."
+    },
+    {
+      "name": "figma_list_team_styles",
+      "group": "Styles",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a paginated list of published styles within a team library."
+    },
+    {
+      "name": "figma_get_current_user",
+      "group": "Users",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns the user information for the currently authenticated user."
+    },
+    {
+      "name": "figma_duplicate_file",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Duplicates a main file or branch into the specified folder as a new standalone file."
+    },
+    {
+      "name": "figma_get_library_component_actions",
+      "group": "Library analytics",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of library analytics component actions data broken down by the requested dimension."
+    },
+    {
+      "name": "figma_get_library_component_usages",
+      "group": "Library analytics",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of library analytics component usage data broken down by the requested dimension."
+    },
+    {
+      "name": "figma_get_library_style_actions",
+      "group": "Library analytics",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of library analytics style actions data broken down by the requested dimension."
+    },
+    {
+      "name": "figma_get_library_style_usages",
+      "group": "Library analytics",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of library analytics style usage data broken down by the requested dimension."
+    },
+    {
+      "name": "figma_get_library_variable_actions",
+      "group": "Library analytics",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of library analytics variable actions data broken down by the requested dimension."
+    },
+    {
+      "name": "figma_get_library_variable_usages",
+      "group": "Library analytics",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of library analytics variable usage data broken down by the requested dimension."
+    },
+    {
+      "name": "figma_get_webhook",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a webhook by ID."
+    },
+    {
+      "name": "figma_list_webhook_requests",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all webhook requests sent within the last week."
+    },
+    {
+      "name": "figma_update_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a webhook by ID."
+    },
+    {
+      "name": "figma_create_team_folder",
+      "group": "Folders",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a top-level folder in a team."
+    },
+    {
+      "name": "figma_get_folder_meta",
+      "group": "Folders",
+      "access": "read",
+      "curated": false,
+      "summary": "Get metadata for a folder (name, thumbnail, file count, timestamps) without enumerating its files."
+    },
+    {
+      "name": "figma_delete_dev_resource",
+      "group": "Dev resources",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a dev resource from a file\n\nWorks with a personal access token, a plan access token or an OAuth sign-in."
+    },
+    {
+      "name": "figma_update_dev_resources",
+      "group": "Dev resources",
+      "access": "write",
+      "curated": false,
+      "summary": "Bulk update dev resources across multiple files."
+    },
+    {
+      "name": "figma_create_team",
+      "group": "Teams",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a team in the Enterprise plan associated with a private OAuth app."
+    },
+    {
+      "name": "figma_delete_comment_reaction",
+      "group": "Comment reactions",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a specific comment reaction."
+    },
+    {
+      "name": "figma_get_component_set",
+      "group": "Component sets",
+      "access": "read",
+      "curated": false,
+      "summary": "Get metadata on a published component set by key."
+    },
+    {
+      "name": "figma_get_team",
+      "group": "Teams",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns metadata for a team the caller can access."
+    },
+    {
+      "name": "figma_invite_team_members",
+      "group": "Teams",
+      "access": "write",
+      "curated": false,
+      "summary": "Invites users to a team with the requested role."
+    },
+    {
+      "name": "figma_list_comment_reactions",
+      "group": "Comment reactions",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets a paginated list of reactions left on the comment."
+    },
+    {
+      "name": "figma_list_team_component_sets",
+      "group": "Component sets",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a paginated list of published component sets within a team library."
+    },
+    {
+      "name": "figma_update_variables",
+      "group": "Variables",
+      "access": "write",
+      "curated": false,
+      "summary": "This API is available to full members of Enterprise orgs with Editor seats."
+    },
+    {
+      "name": "figma_get_discovery_text_events",
+      "group": "Discovery",
+      "access": "read",
+      "curated": false,
+      "summary": "Links to JSON files of the text events in the organization's files (text on layers, cursor chat, comments and reactions, component documentation, Dev Mode annotations and links, AI prompts), one file per hour, for up to 24 hours from start_date."
+    },
+    {
+      "name": "figma_get_oembed",
+      "group": "O embed",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns oEmbed data for a Figma file or published Make site URL, following the oEmbed specification."
+    },
+    {
+      "name": "figma_get_payments",
+      "group": "Payments",
+      "access": "read",
+      "curated": false,
+      "summary": "There are two methods to query for an user's payment information on a plugin, widget, or Community file."
+    },
+    {
+      "name": "figma_list_activity_logs",
+      "group": "Activity logs",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of activity log events Enterprise plan, organization admins only."
+    },
+    {
+      "name": "figma_list_ai_usage",
+      "group": "AI usage",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns per-user, per-day AI credit usage for the plan associated with the calling token."
+    },
+    {
+      "name": "figma_list_developer_logs",
+      "group": "Developer logs",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of developer log entries for REST API and MCP server requests made within the organization."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "File edited",
+      "description": "A Figma file was edited (Figma sends it once editing has paused for up to 30 minutes)."
+    },
+    {
+      "label": "Version saved",
+      "description": "Someone saves a named version in a file's version history."
+    },
+    {
+      "label": "File deleted",
+      "description": "A Figma file is deleted."
+    },
+    {
+      "label": "Comment added",
+      "description": "Someone comments on a Figma file, or replies to a comment."
+    },
+    {
+      "label": "Library published",
+      "description": "A library file publishes components, styles or variables."
+    },
+    {
+      "label": "Dev Mode status changed",
+      "description": "A layer is marked ready for dev, completed, or has its Dev Mode status cleared."
+    }
+  ],
+  "fields": [
+    {
+      "label": "Personal access token",
+      "required": true
+    },
+    {
+      "label": "Team link (optional)",
+      "required": false
+    }
+  ],
+  "docsUrl": "https://developers.figma.com/docs/rest-api/personal-access-tokens/",
+  "prompts": [
+    {
+      "prompt": "Give me a map of this Figma file and export the hero frame as a PNG",
+      "tools": [
+        "get_file_outline",
+        "export_images"
+      ],
+      "answer": "The Brand Site file has 3 pages and 24 frames. The hero frame, Home / Hero at 1440 by 900, is exported as a PNG at 2x, ready to download."
+    },
+    {
+      "prompt": "Describe this frame for a developer: layout, spacing, colors, fonts and the components it uses",
+      "tools": [
+        "inspect_node"
+      ],
+      "answer": "The frame is a 12-column grid with 80px side margins and 24px gutters. Headline is Inter Bold 56, body Inter Regular 18. Primary color is #1F4BFF on white. It uses Button/Primary, Nav/Desktop and Card/Feature components."
+    },
+    {
+      "prompt": "Pull the color and text styles from our design system file as tokens",
+      "tools": [
+        "extract_design_tokens"
+      ],
+      "answer": "Pulled 18 tokens: 11 colors, including brand-blue #1F4BFF and ink #111827, plus 7 text styles from Display 56 down to Caption 12. Fonts are Inter throughout, and everything is ready to paste into a tokens file."
+    },
+    {
+      "prompt": "Proofread every text layer on the pricing page and list the typos with their layer names",
+      "tools": [
+        "extract_text"
+      ]
+    },
+    {
+      "prompt": "Summarize the open comments on the checkout file and reply to the ones you can answer",
+      "tools": [
+        "list_comments",
+        "create_comment"
+      ]
+    },
+    {
+      "prompt": "Which files in our team changed this week?",
+      "tools": [
+        "list_team_files"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Figma?",
+      "a": "Yes. Awwtomation hosts a Figma MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Figma to Claude?",
+      "a": "Connect Figma in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Figma with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Figma. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Figma?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What do I need to connect Figma?",
+      "a": "A Figma personal access token. In Figma click your account menu, choose Settings, open the Security tab and click Generate new token under Personal access tokens. Set Expiration to 90 days (the longest Figma allows), set each permission to Read-only or Write, click Generate token and add it in Awwtomation. It works on every Figma plan, the free Starter plan included."
+    },
+    {
+      "q": "Why does the token expire, and what happens then?",
+      "a": "Figma stopped issuing tokens that never expire in 2025, so a personal access token lasts at most 90 days. When it expires, Figma's tools answer that the token is no longer accepted; generate a new one in Figma and reconnect. Organization and Enterprise admins can use a plan access token from figma.com/developers/tokens instead, which lasts up to a year and also reaches activity logs, developer logs and AI usage."
+    },
+    {
+      "q": "Can it read large Figma files?",
+      "a": "Yes. A real design file can be tens of megabytes of JSON, so the tools read only what a question needs: get_file_outline maps the pages and frames, inspect_node reads one frame with its layout, colors, fonts and components, and get_file trims an answer that would not fit and says which node ids to ask for next. Paste a link to a file or to a frame and the tools work out the ids, including the 12-345 node ids in links."
+    }
+  ]
+}

@@ -1,0 +1,2960 @@
+{
+  "slug": "cloudflare",
+  "name": "Cloudflare",
+  "logo": "/connections/cloudflare.webp",
+  "category": "ops",
+  "categoryLabel": "Operations",
+  "color": "#e3720c",
+  "seoTitle": "Cloudflare MCP Server: Connect to Claude & ChatGPT",
+  "description": "Hosted Cloudflare MCP server for Claude, ChatGPT and Cursor. DNS records, WAF rulesets, cache purges, zone and SSL settings. Read-only to start, free plan.",
+  "h1": "Cloudflare MCP server",
+  "tagline": "DNS records, WAF rulesets, cache purges, zone and SSL settings, Workers and R2 across every zone you run.",
+  "heroSub": "Edit DNS records, purge cache, tune WAF rulesets and SSL settings, list Workers and R2 buckets, and run GraphQL analytics queries, from your AI client, across the accounts you connect.",
+  "answer": "Yes, Cloudflare works with MCP. Connect Cloudflare to Awwtomation with the API key or token Cloudflare issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 600 Cloudflare tools, read-only until you allow writes.",
+  "intro": [
+    "Every API v4 operation this server exposes, DNS, zones, cache, rulesets, Workers, R2, KV, email routing, plus the webhook triggers an agent can watch.",
+    "Teams use it to keep projects, people and schedules moving without switching tabs: the assistant reads Cloudflare, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "In the Cloudflare dashboard: My Profile → API Tokens → Create Token (template such as Edit zone DNS or Read all resources), then paste it into API token. You then pick which accounts to connect; account_id auto-fills.",
+  "boundaryStep": "When a client signs in, leave Cloudflare unticked on the Awwtomation consent screen unless it needs it. Deleting a DNS record, purging cache or dropping an R2 bucket runs the instant the AI calls it. Keep reporting teammates on read-only; the rest stays searchable.",
+  "stats": {
+    "tools": 600,
+    "read": 1337,
+    "write": 1527,
+    "groups": 41,
+    "triggers": 25
+  },
+  "groups": [
+    "Rulesets",
+    "Email",
+    "R2",
+    "Workers",
+    "Firewall",
+    "Settings",
+    "Access",
+    "Addressing",
+    "AI",
+    "AI gateway",
+    "AI search",
+    "API gateway"
+  ],
+  "tools": [
+    {
+      "name": "cloudflare_delete_workers_scripts",
+      "group": "Workers",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete Worker."
+    },
+    {
+      "name": "cloudflare_get_workers_scripts",
+      "group": "Workers",
+      "access": "read",
+      "curated": true,
+      "summary": "Download Worker."
+    },
+    {
+      "name": "cloudflare_list_workers_scripts",
+      "group": "Workers",
+      "access": "read",
+      "curated": true,
+      "summary": "List Workers."
+    },
+    {
+      "name": "cloudflare_create_email_routing_rules",
+      "group": "Email",
+      "access": "write",
+      "curated": true,
+      "summary": "Create routing rule."
+    },
+    {
+      "name": "cloudflare_list_email_routing_addresses",
+      "group": "Email",
+      "access": "read",
+      "curated": true,
+      "summary": "List destination addresses."
+    },
+    {
+      "name": "cloudflare_list_email_routing_rules",
+      "group": "Email",
+      "access": "read",
+      "curated": true,
+      "summary": "List routing rules."
+    },
+    {
+      "name": "cloudflare_create_zone_rulesets_rules",
+      "group": "Rulesets",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a zone ruleset rule."
+    },
+    {
+      "name": "cloudflare_delete_zone_rulesets_rules",
+      "group": "Rulesets",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete a zone ruleset rule."
+    },
+    {
+      "name": "cloudflare_edit_zone_rulesets_rules",
+      "group": "Rulesets",
+      "access": "write",
+      "curated": true,
+      "summary": "Update a zone ruleset rule."
+    },
+    {
+      "name": "cloudflare_list_zone_rulesets",
+      "group": "Rulesets",
+      "access": "read",
+      "curated": true,
+      "summary": "List zone rulesets."
+    },
+    {
+      "name": "cloudflare_list_zone_rulesets_phases_entrypoint",
+      "group": "Rulesets",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a zone entry point ruleset."
+    },
+    {
+      "name": "cloudflare_update_zone_rulesets_phases_entrypoint",
+      "group": "Rulesets",
+      "access": "write",
+      "curated": true,
+      "summary": "Update a zone entry point ruleset."
+    },
+    {
+      "name": "cloudflare_create_r2_buckets",
+      "group": "R2",
+      "access": "write",
+      "curated": true,
+      "summary": "Create Bucket."
+    },
+    {
+      "name": "cloudflare_delete_r2_buckets",
+      "group": "R2",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete Bucket."
+    },
+    {
+      "name": "cloudflare_edit_zone_settings",
+      "group": "Settings",
+      "access": "write",
+      "curated": true,
+      "summary": "Edit zone setting."
+    },
+    {
+      "name": "cloudflare_get_settings",
+      "group": "Settings",
+      "access": "read",
+      "curated": true,
+      "summary": "Get zone setting."
+    },
+    {
+      "name": "cloudflare_list_r2_buckets",
+      "group": "R2",
+      "access": "read",
+      "curated": true,
+      "summary": "List Buckets."
+    },
+    {
+      "name": "cloudflare_list_r2_buckets_objects",
+      "group": "R2",
+      "access": "read",
+      "curated": true,
+      "summary": "List Objects."
+    },
+    {
+      "name": "cloudflare_create_zone_firewall_access_rules_rules",
+      "group": "Firewall",
+      "access": "write",
+      "curated": true,
+      "summary": "Create an IP Access rule."
+    },
+    {
+      "name": "cloudflare_list_zone_firewall_access_rules_rules",
+      "group": "Firewall",
+      "access": "read",
+      "curated": true,
+      "summary": "List IP Access rules."
+    },
+    {
+      "name": "cloudflare_create_dns_records",
+      "group": "Everything else",
+      "access": "write",
+      "curated": true,
+      "summary": "Create DNS Record."
+    },
+    {
+      "name": "cloudflare_create_dns_records_batch",
+      "group": "Everything else",
+      "access": "write",
+      "curated": true,
+      "summary": "Batch DNS Records."
+    },
+    {
+      "name": "cloudflare_create_members",
+      "group": "Everything else",
+      "access": "write",
+      "curated": true,
+      "summary": "Add Member."
+    },
+    {
+      "name": "cloudflare_create_pagerules",
+      "group": "Everything else",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a Page Rule."
+    },
+    {
+      "name": "cloudflare_create_purge_cache",
+      "group": "Everything else",
+      "access": "write",
+      "curated": true,
+      "summary": "Purge Cached Content."
+    },
+    {
+      "name": "cloudflare_create_storage_kv_namespaces",
+      "group": "Everything else",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a Namespace."
+    },
+    {
+      "name": "cloudflare_create_zones",
+      "group": "Everything else",
+      "access": "write",
+      "curated": true,
+      "summary": "Create Zone"
+    },
+    {
+      "name": "cloudflare_delete_dns_records",
+      "group": "Everything else",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete DNS Record"
+    },
+    {
+      "name": "cloudflare_delete_pagerules",
+      "group": "Everything else",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete a Page Rule."
+    },
+    {
+      "name": "cloudflare_edit_dns_records",
+      "group": "Everything else",
+      "access": "write",
+      "curated": true,
+      "summary": "Update DNS Record."
+    },
+    {
+      "name": "cloudflare_edit_ssl_universal_settings",
+      "group": "Everything else",
+      "access": "write",
+      "curated": true,
+      "summary": "Edit Universal SSL Settings."
+    },
+    {
+      "name": "cloudflare_edit_zone",
+      "group": "Everything else",
+      "access": "write",
+      "curated": true,
+      "summary": "Edit Zone."
+    },
+    {
+      "name": "cloudflare_get_account",
+      "group": "Everything else",
+      "access": "read",
+      "curated": true,
+      "summary": "Account Details."
+    },
+    {
+      "name": "cloudflare_get_dns_records",
+      "group": "Everything else",
+      "access": "read",
+      "curated": true,
+      "summary": "DNS Record Details"
+    },
+    {
+      "name": "cloudflare_get_storage_kv_namespaces_values",
+      "group": "Everything else",
+      "access": "read",
+      "curated": true,
+      "summary": "Read key-value pair."
+    },
+    {
+      "name": "cloudflare_get_zone",
+      "group": "Everything else",
+      "access": "read",
+      "curated": true,
+      "summary": "Zone Details"
+    },
+    {
+      "name": "cloudflare_graphql_query",
+      "group": "Everything else",
+      "access": "read",
+      "curated": true,
+      "summary": "Run a Cloudflare GraphQL Analytics query."
+    },
+    {
+      "name": "cloudflare_list_accounts",
+      "group": "Everything else",
+      "access": "read",
+      "curated": true,
+      "summary": "List Accounts."
+    },
+    {
+      "name": "cloudflare_list_dns_records",
+      "group": "Everything else",
+      "access": "read",
+      "curated": true,
+      "summary": "List DNS Records."
+    },
+    {
+      "name": "cloudflare_list_dns_records_export",
+      "group": "Everything else",
+      "access": "read",
+      "curated": true,
+      "summary": "Export DNS Records."
+    },
+    {
+      "name": "cloudflare_list_members",
+      "group": "Everything else",
+      "access": "read",
+      "curated": true,
+      "summary": "List Members."
+    },
+    {
+      "name": "cloudflare_list_pagerules",
+      "group": "Everything else",
+      "access": "read",
+      "curated": true,
+      "summary": "List Page Rules."
+    },
+    {
+      "name": "cloudflare_list_storage_kv_namespaces",
+      "group": "Everything else",
+      "access": "read",
+      "curated": true,
+      "summary": "List Namespaces."
+    },
+    {
+      "name": "cloudflare_list_storage_kv_namespaces_keys",
+      "group": "Everything else",
+      "access": "read",
+      "curated": true,
+      "summary": "List a Namespace's Keys."
+    },
+    {
+      "name": "cloudflare_list_zones",
+      "group": "Everything else",
+      "access": "read",
+      "curated": true,
+      "summary": "List Zones."
+    },
+    {
+      "name": "cloudflare_update_dns_records",
+      "group": "Everything else",
+      "access": "write",
+      "curated": true,
+      "summary": "Overwrite DNS Record."
+    },
+    {
+      "name": "cloudflare_create_abuse_reports",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Submit an abuse report."
+    },
+    {
+      "name": "cloudflare_create_account_magic_cloud_providers_discover",
+      "group": "Magic",
+      "access": "write",
+      "curated": false,
+      "summary": "Run Discovery."
+    },
+    {
+      "name": "cloudflare_create_cloudforce_one_events",
+      "group": "Cloudforce one",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an event"
+    },
+    {
+      "name": "cloudflare_create_access_ai_controls_mcp_portals",
+      "group": "Access",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new MCP Portal."
+    },
+    {
+      "name": "cloudflare_create_radar_datasets_download",
+      "group": "Radar",
+      "access": "write",
+      "curated": false,
+      "summary": "Get dataset download URL."
+    },
+    {
+      "name": "cloudflare_create_account_ai_run",
+      "group": "AI",
+      "access": "write",
+      "curated": false,
+      "summary": "Execute AI model."
+    },
+    {
+      "name": "cloudflare_create_observability_telemetry_live_tail_heartbeat",
+      "group": "Workers",
+      "access": "write",
+      "curated": false,
+      "summary": "Live tail heartbeat."
+    },
+    {
+      "name": "cloudflare_create_account_dlp_document_fingerprints",
+      "group": "Dlp",
+      "access": "write",
+      "curated": false,
+      "summary": "Update the attributes of a single document fingerprint.."
+    },
+    {
+      "name": "cloudflare_create_devices_deployment_groups",
+      "group": "Devices",
+      "access": "write",
+      "curated": false,
+      "summary": "Create deployment group."
+    },
+    {
+      "name": "cloudflare_create_realtime_kit_apps",
+      "group": "Realtime",
+      "access": "write",
+      "curated": false,
+      "summary": "Create App."
+    },
+    {
+      "name": "cloudflare_create_ai_gateway_billing_spending_limit",
+      "group": "AI gateway",
+      "access": "write",
+      "curated": false,
+      "summary": "Set spending limit."
+    },
+    {
+      "name": "cloudflare_create_gateway",
+      "group": "Gateway",
+      "access": "write",
+      "curated": false,
+      "summary": "Create Zero Trust account."
+    },
+    {
+      "name": "cloudflare_create_load_balancers",
+      "group": "Load balancers",
+      "access": "write",
+      "curated": false,
+      "summary": "Create Load Balancer."
+    },
+    {
+      "name": "cloudflare_create_account_email_security_investigate_move",
+      "group": "Email security",
+      "access": "write",
+      "curated": false,
+      "summary": "Move a message."
+    },
+    {
+      "name": "cloudflare_create_ai_search_instances",
+      "group": "AI search",
+      "access": "write",
+      "curated": false,
+      "summary": "Create new instance.."
+    },
+    {
+      "name": "cloudflare_create_account_stream",
+      "group": "Stream",
+      "access": "write",
+      "curated": false,
+      "summary": "Edit video details."
+    },
+    {
+      "name": "cloudflare_create_email_routing_addresses",
+      "group": "Email",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a destination address."
+    },
+    {
+      "name": "cloudflare_create_addressing_address_maps",
+      "group": "Addressing",
+      "access": "write",
+      "curated": false,
+      "summary": "Create Address Map."
+    },
+    {
+      "name": "cloudflare_create_brand_protection_brands",
+      "group": "Brand protection",
+      "access": "write",
+      "curated": false,
+      "summary": "Create new brands."
+    },
+    {
+      "name": "cloudflare_create_intel_indicator_feeds",
+      "group": "Intel",
+      "access": "write",
+      "curated": false,
+      "summary": "Create new indicator feed."
+    },
+    {
+      "name": "cloudflare_create_api_gateway_expression_template_fallthrough",
+      "group": "API gateway",
+      "access": "write",
+      "curated": false,
+      "summary": "Generate fallthrough WAF expression template from a set of API hosts."
+    },
+    {
+      "name": "cloudflare_create_dex_commands",
+      "group": "Dex",
+      "access": "write",
+      "curated": false,
+      "summary": "Create account commands."
+    },
+    {
+      "name": "cloudflare_create_secondary_dns_acls",
+      "group": "Secondary DNS",
+      "access": "write",
+      "curated": false,
+      "summary": "Create ACL."
+    },
+    {
+      "name": "cloudflare_create_settings_zaraz_publish",
+      "group": "Settings",
+      "access": "write",
+      "curated": false,
+      "summary": "Publish Zaraz preview configuration."
+    },
+    {
+      "name": "cloudflare_create_builds_tokens",
+      "group": "Builds",
+      "access": "write",
+      "curated": false,
+      "summary": "Create build token."
+    },
+    {
+      "name": "cloudflare_create_browser_rendering_content",
+      "group": "Browser rendering",
+      "access": "write",
+      "curated": false,
+      "summary": "Get HTML content.."
+    },
+    {
+      "name": "cloudflare_create_logpush_edge_jobs",
+      "group": "Logpush",
+      "access": "write",
+      "curated": false,
+      "summary": "Create Instant Logs job."
+    },
+    {
+      "name": "cloudflare_create_r2_buckets_domains_custom",
+      "group": "R2",
+      "access": "write",
+      "curated": false,
+      "summary": "Attach Custom Domain To Bucket."
+    },
+    {
+      "name": "cloudflare_create_rulesets",
+      "group": "Rulesets",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an account ruleset."
+    },
+    {
+      "name": "cloudflare_create_alerting_v3_destinations_pagerduty_connect",
+      "group": "Alerting",
+      "access": "write",
+      "curated": false,
+      "summary": "Create PagerDuty integration token."
+    },
+    {
+      "name": "cloudflare_create_security_center_insights_scans",
+      "group": "Security center",
+      "access": "write",
+      "curated": false,
+      "summary": "Start On-Demand Account Scan."
+    },
+    {
+      "name": "cloudflare_create_waiting_rooms",
+      "group": "Waiting rooms",
+      "access": "write",
+      "curated": false,
+      "summary": "Create waiting room."
+    },
+    {
+      "name": "cloudflare_create_cache_cache_reserve_clear",
+      "group": "Cache",
+      "access": "write",
+      "curated": false,
+      "summary": "Start Cache Reserve Clear."
+    },
+    {
+      "name": "cloudflare_create_firewall_access_rules_rules",
+      "group": "Firewall",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an IP Access rule."
+    },
+    {
+      "name": "cloudflare_create_vuln_scanner_credential_sets",
+      "group": "Vuln scanner",
+      "access": "write",
+      "curated": false,
+      "summary": "Create Credential Set."
+    },
+    {
+      "name": "cloudflare_create_queues",
+      "group": "Queues",
+      "access": "write",
+      "curated": false,
+      "summary": "Create Queue."
+    },
+    {
+      "name": "cloudflare_create_logs_control_cmb_config",
+      "group": "Logs",
+      "access": "write",
+      "curated": false,
+      "summary": "Update CMB config."
+    },
+    {
+      "name": "cloudflare_create_pages_projects",
+      "group": "Pages",
+      "access": "write",
+      "curated": false,
+      "summary": "Create project."
+    },
+    {
+      "name": "cloudflare_create_artifacts_namespaces_repos",
+      "group": "Artifacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a repository."
+    },
+    {
+      "name": "cloudflare_create_iam_resource_groups",
+      "group": "IAM",
+      "access": "write",
+      "curated": false,
+      "summary": "Create Resource Group."
+    },
+    {
+      "name": "cloudflare_create_organizations",
+      "group": "Organizations",
+      "access": "write",
+      "curated": false,
+      "summary": "Create organization."
+    },
+    {
+      "name": "cloudflare_create_abuse_reports_mitigations_appeal",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Request review on mitigations."
+    },
+    {
+      "name": "cloudflare_create_advanced_tcp_protection_configs_allowlist",
+      "group": "Magic",
+      "access": "write",
+      "curated": false,
+      "summary": "Create allowlist prefix.."
+    },
+    {
+      "name": "cloudflare_create_cloudforce_one_events_categories",
+      "group": "Cloudforce one",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a category"
+    },
+    {
+      "name": "cloudflare_create_access_ai_controls_mcp_servers",
+      "group": "Access",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new MCP Server."
+    },
+    {
+      "name": "cloudflare_get_radar_agent_readiness_summary",
+      "group": "Radar",
+      "access": "read",
+      "curated": false,
+      "summary": "Get agent readiness summary."
+    },
+    {
+      "name": "cloudflare_create_ai_finetunes",
+      "group": "AI",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new Finetune."
+    },
+    {
+      "name": "cloudflare_create_scripts_script_name_assets_upload_session",
+      "group": "Workers",
+      "access": "write",
+      "curated": false,
+      "summary": "Create Assets Upload Session."
+    },
+    {
+      "name": "cloudflare_create_dlp_custom_prompt_topics",
+      "group": "Dlp",
+      "access": "write",
+      "curated": false,
+      "summary": "Create custom prompt topic."
+    },
+    {
+      "name": "cloudflare_create_devices_ip_profiles",
+      "group": "Devices",
+      "access": "write",
+      "curated": false,
+      "summary": "Create IP profile."
+    },
+    {
+      "name": "cloudflare_create_realtime_kit_livestreams",
+      "group": "Realtime",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an independent livestream."
+    },
+    {
+      "name": "cloudflare_create_ai_gateway_billing_topup",
+      "group": "AI gateway",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a top-up."
+    },
+    {
+      "name": "cloudflare_create_gateway_audit_ssh_settings_rotate_seed",
+      "group": "Gateway",
+      "access": "write",
+      "curated": false,
+      "summary": "Rotate Zero Trust SSH account seed."
+    },
+    {
+      "name": "cloudflare_create_load_balancers_monitor_groups",
+      "group": "Load balancers",
+      "access": "write",
+      "curated": false,
+      "summary": "Create Monitor Group."
+    },
+    {
+      "name": "cloudflare_create_email_security_investigate_move",
+      "group": "Email security",
+      "access": "write",
+      "curated": false,
+      "summary": "Move multiple messages."
+    },
+    {
+      "name": "cloudflare_create_ai_search_instances_chat_completions",
+      "group": "AI search",
+      "access": "write",
+      "curated": false,
+      "summary": "Chat Completions."
+    },
+    {
+      "name": "cloudflare_create_account_stream_downloads",
+      "group": "Stream",
+      "access": "write",
+      "curated": false,
+      "summary": "Create download."
+    },
+    {
+      "name": "cloudflare_create_email_routing_dns",
+      "group": "Email",
+      "access": "write",
+      "curated": false,
+      "summary": "Enable Email Routing."
+    },
+    {
+      "name": "cloudflare_create_addressing_prefixes",
+      "group": "Addressing",
+      "access": "write",
+      "curated": false,
+      "summary": "Add Prefix."
+    },
+    {
+      "name": "cloudflare_create_brand_protection_brands_patterns",
+      "group": "Brand protection",
+      "access": "write",
+      "curated": false,
+      "summary": "Create new patterns for brands by ID."
+    },
+    {
+      "name": "cloudflare_create_intel_miscategorization",
+      "group": "Intel",
+      "access": "write",
+      "curated": false,
+      "summary": "Create Miscategorization."
+    },
+    {
+      "name": "cloudflare_create_api_gateway_labels_user",
+      "group": "API gateway",
+      "access": "write",
+      "curated": false,
+      "summary": "Create user labels"
+    },
+    {
+      "name": "cloudflare_create_dex_devices_dex_tests",
+      "group": "Dex",
+      "access": "write",
+      "curated": false,
+      "summary": "Create Device DEX test."
+    },
+    {
+      "name": "cloudflare_create_secondary_dns_force_axfr",
+      "group": "Secondary DNS",
+      "access": "write",
+      "curated": false,
+      "summary": "Force AXFR."
+    },
+    {
+      "name": "cloudflare_edit_settings_aegis",
+      "group": "Settings",
+      "access": "write",
+      "curated": false,
+      "summary": "Change aegis setting."
+    },
+    {
+      "name": "cloudflare_create_builds_triggers",
+      "group": "Builds",
+      "access": "write",
+      "curated": false,
+      "summary": "Create trigger."
+    },
+    {
+      "name": "cloudflare_create_browser_rendering_crawl",
+      "group": "Browser rendering",
+      "access": "write",
+      "curated": false,
+      "summary": "Crawl websites.."
+    },
+    {
+      "name": "cloudflare_create_logpush_jobs",
+      "group": "Logpush",
+      "access": "write",
+      "curated": false,
+      "summary": "Create Logpush job."
+    },
+    {
+      "name": "cloudflare_create_r2_temp_access_credentials",
+      "group": "R2",
+      "access": "write",
+      "curated": false,
+      "summary": "Create Temporary Access Credentials."
+    },
+    {
+      "name": "cloudflare_create_rulesets_rules",
+      "group": "Rulesets",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an account ruleset rule."
+    },
+    {
+      "name": "cloudflare_create_alerting_v3_destinations_webhooks",
+      "group": "Alerting",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a webhook."
+    },
+    {
+      "name": "cloudflare_create_zone_security_center_insights_scans",
+      "group": "Security center",
+      "access": "write",
+      "curated": false,
+      "summary": "Start On-Demand Zone Scan."
+    },
+    {
+      "name": "cloudflare_create_waiting_rooms_events",
+      "group": "Waiting rooms",
+      "access": "write",
+      "curated": false,
+      "summary": "Create event."
+    },
+    {
+      "name": "cloudflare_create_cache_origin_cloud_regions",
+      "group": "Cache",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an origin cloud region mapping."
+    },
+    {
+      "name": "cloudflare_create_firewall_lockdowns",
+      "group": "Firewall",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Zone Lockdown rule."
+    },
+    {
+      "name": "cloudflare_create_vuln_scanner_credential_sets_credentials",
+      "group": "Vuln scanner",
+      "access": "write",
+      "curated": false,
+      "summary": "Create Credential."
+    },
+    {
+      "name": "cloudflare_create_queues_consumers",
+      "group": "Queues",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Queue Consumer."
+    },
+    {
+      "name": "cloudflare_create_logs_control_retention_flag",
+      "group": "Logs",
+      "access": "write",
+      "curated": false,
+      "summary": "Update log retention flag."
+    },
+    {
+      "name": "cloudflare_create_pages_projects_deployments_retry",
+      "group": "Pages",
+      "access": "write",
+      "curated": false,
+      "summary": "Retry deployment."
+    },
+    {
+      "name": "cloudflare_create_artifacts_namespaces_repos_fork",
+      "group": "Artifacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Fork a repository."
+    },
+    {
+      "name": "cloudflare_create_iam_user_groups",
+      "group": "IAM",
+      "access": "write",
+      "curated": false,
+      "summary": "Create User Group."
+    },
+    {
+      "name": "cloudflare_create_organizations_members",
+      "group": "Organizations",
+      "access": "write",
+      "curated": false,
+      "summary": "Create organization member."
+    },
+    {
+      "name": "cloudflare_create_accounts",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an account."
+    },
+    {
+      "name": "cloudflare_create_advanced_tcp_protection_configs_prefixes_bulk",
+      "group": "Magic",
+      "access": "write",
+      "curated": false,
+      "summary": "Create multiple prefixes.."
+    },
+    {
+      "name": "cloudflare_create_cloudforce_one_events_categories_create",
+      "group": "Cloudforce one",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new category"
+    },
+    {
+      "name": "cloudflare_create_access_ai_controls_mcp_servers_sync",
+      "group": "Access",
+      "access": "write",
+      "curated": false,
+      "summary": "Sync MCP Server Capabilities."
+    },
+    {
+      "name": "cloudflare_get_radar_ai_bots_summary",
+      "group": "Radar",
+      "access": "read",
+      "curated": false,
+      "summary": "Get AI bots HTTP requests distribution by dimension."
+    },
+    {
+      "name": "cloudflare_create_ai_run",
+      "group": "AI",
+      "access": "write",
+      "curated": false,
+      "summary": "Execute AI Model (Generic)."
+    },
+    {
+      "name": "cloudflare_create_workers_builds_deploy_hooks",
+      "group": "Workers",
+      "access": "write",
+      "curated": false,
+      "summary": "Trigger deploy hook."
+    },
+    {
+      "name": "cloudflare_create_dlp_data_classes",
+      "group": "Dlp",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new data class"
+    },
+    {
+      "name": "cloudflare_create_devices_networks",
+      "group": "Devices",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a device managed network."
+    },
+    {
+      "name": "cloudflare_create_realtime_kit_meetings",
+      "group": "Realtime",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a meeting."
+    },
+    {
+      "name": "cloudflare_create_ai_gateway_billing_topup_config",
+      "group": "AI gateway",
+      "access": "write",
+      "curated": false,
+      "summary": "Set auto top-up configuration."
+    },
+    {
+      "name": "cloudflare_create_gateway_certificates",
+      "group": "Gateway",
+      "access": "write",
+      "curated": false,
+      "summary": "Create Zero Trust certificate."
+    },
+    {
+      "name": "cloudflare_create_load_balancers_monitors",
+      "group": "Load balancers",
+      "access": "write",
+      "curated": false,
+      "summary": "Create Monitor."
+    },
+    {
+      "name": "cloudflare_create_email_security_investigate_preview",
+      "group": "Email security",
+      "access": "write",
+      "curated": false,
+      "summary": "Preview for non-detection messages."
+    },
+    {
+      "name": "cloudflare_create_ai_search_instances_jobs",
+      "group": "AI search",
+      "access": "write",
+      "curated": false,
+      "summary": "Create new job."
+    },
+    {
+      "name": "cloudflare_create_stream",
+      "group": "Stream",
+      "access": "write",
+      "curated": false,
+      "summary": "Initiate video uploads using TUS."
+    },
+    {
+      "name": "cloudflare_create_email_routing_suppression",
+      "group": "Email",
+      "access": "write",
+      "curated": false,
+      "summary": "Create account email suppression"
+    },
+    {
+      "name": "cloudflare_create_addressing_prefixes_bgp_prefixes",
+      "group": "Addressing",
+      "access": "write",
+      "curated": false,
+      "summary": "Create BGP Prefix."
+    },
+    {
+      "name": "cloudflare_create_brand_protection_queries",
+      "group": "Brand protection",
+      "access": "write",
+      "curated": false,
+      "summary": "Create new saved string queries."
+    },
+    {
+      "name": "cloudflare_create_intel_sinkholes",
+      "group": "Intel",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new sinkhole for your account."
+    },
+    {
+      "name": "cloudflare_create_api_gateway_operations",
+      "group": "API gateway",
+      "access": "write",
+      "curated": false,
+      "summary": "Add operations to a zone."
+    },
+    {
+      "name": "cloudflare_create_dex_rules",
+      "group": "Dex",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a DEX Rule."
+    },
+    {
+      "name": "cloudflare_create_secondary_dns_incoming",
+      "group": "Secondary DNS",
+      "access": "write",
+      "curated": false,
+      "summary": "Create Secondary Zone Configuration."
+    },
+    {
+      "name": "cloudflare_edit_settings_csam_scanner_third_party",
+      "group": "Settings",
+      "access": "write",
+      "curated": false,
+      "summary": "Update CSAM Scanner setting."
+    },
+    {
+      "name": "cloudflare_create_builds_triggers_builds",
+      "group": "Builds",
+      "access": "write",
+      "curated": false,
+      "summary": "Create manual build."
+    },
+    {
+      "name": "cloudflare_create_browser_rendering_devtools_browser",
+      "group": "Browser rendering",
+      "access": "write",
+      "curated": false,
+      "summary": "Get a browser session ID.."
+    },
+    {
+      "name": "cloudflare_create_logpush_ownership",
+      "group": "Logpush",
+      "access": "write",
+      "curated": false,
+      "summary": "Get ownership challenge."
+    },
+    {
+      "name": "cloudflare_delete_account_r2_buckets_objects",
+      "group": "R2",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete Object."
+    },
+    {
+      "name": "cloudflare_create_zone_rulesets",
+      "group": "Rulesets",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a zone ruleset."
+    },
+    {
+      "name": "cloudflare_create_alerting_v3_policies",
+      "group": "Alerting",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Notification policy."
+    },
+    {
+      "name": "cloudflare_delete_security_center_securitytxt",
+      "group": "Security center",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes security.txt."
+    },
+    {
+      "name": "cloudflare_create_waiting_rooms_preview",
+      "group": "Waiting rooms",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a custom waiting room page preview."
+    },
+    {
+      "name": "cloudflare_create_cache_tiered_cache_smart_topology_enable",
+      "group": "Cache",
+      "access": "write",
+      "curated": false,
+      "summary": "Create Smart Tiered Cache setting."
+    },
+    {
+      "name": "cloudflare_create_firewall_ua_rules",
+      "group": "Firewall",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a User Agent Blocking rule."
+    },
+    {
+      "name": "cloudflare_create_vuln_scanner_scans",
+      "group": "Vuln scanner",
+      "access": "write",
+      "curated": false,
+      "summary": "Create Scan."
+    },
+    {
+      "name": "cloudflare_create_queues_messages",
+      "group": "Queues",
+      "access": "write",
+      "curated": false,
+      "summary": "Push Message."
+    },
+    {
+      "name": "cloudflare_create_logs_explorer_datasets",
+      "group": "Logs",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an account dataset."
+    },
+    {
+      "name": "cloudflare_create_pages_projects_deployments_rollback",
+      "group": "Pages",
+      "access": "write",
+      "curated": false,
+      "summary": "Rollback deployment."
+    },
+    {
+      "name": "cloudflare_create_artifacts_namespaces_repos_import",
+      "group": "Artifacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Import a repository."
+    },
+    {
+      "name": "cloudflare_create_iam_user_groups_members",
+      "group": "IAM",
+      "access": "write",
+      "curated": false,
+      "summary": "Add User Group Members."
+    },
+    {
+      "name": "cloudflare_create_organizations_members_batch_create",
+      "group": "Organizations",
+      "access": "write",
+      "curated": false,
+      "summary": "Batch create organization members."
+    },
+    {
+      "name": "cloudflare_create_accounts_custom_pages_assets",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a custom asset."
+    },
+    {
+      "name": "cloudflare_create_configs_dns_protection_rules",
+      "group": "Magic",
+      "access": "write",
+      "curated": false,
+      "summary": "Create DNS Protection rule.."
+    },
+    {
+      "name": "cloudflare_create_cloudforce_one_events_create",
+      "group": "Cloudforce one",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new event."
+    },
+    {
+      "name": "cloudflare_create_access_apps",
+      "group": "Access",
+      "access": "write",
+      "curated": false,
+      "summary": "Add an Access application."
+    },
+    {
+      "name": "cloudflare_get_radar_ai_bots_timeseries_groups",
+      "group": "Radar",
+      "access": "read",
+      "curated": false,
+      "summary": "Get time series distribution of AI bots HTTP requests by dimension.."
+    },
+    {
+      "name": "cloudflare_create_ai_run_cf_ai4bharat_indictrans2_en_indic_1_b",
+      "group": "AI",
+      "access": "write",
+      "curated": false,
+      "summary": "Execute @cf/ai4bharat/indictrans2-en-indic-1B model.."
+    },
+    {
+      "name": "cloudflare_create_workers_dispatch_namespaces",
+      "group": "Workers",
+      "access": "write",
+      "curated": false,
+      "summary": "Create dispatch namespace."
+    },
+    {
+      "name": "cloudflare_create_dlp_data_tag_categories",
+      "group": "Dlp",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new data tag category."
+    },
+    {
+      "name": "cloudflare_create_devices_physical_devices_revoke",
+      "group": "Devices",
+      "access": "write",
+      "curated": false,
+      "summary": "Revoke device registrations."
+    },
+    {
+      "name": "cloudflare_create_realtime_kit_meetings_active_livestream_stop",
+      "group": "Realtime",
+      "access": "write",
+      "curated": false,
+      "summary": "Stop livestreaming a meeting."
+    },
+    {
+      "name": "cloudflare_create_ai_gateway_billing_topup_status",
+      "group": "AI gateway",
+      "access": "write",
+      "curated": false,
+      "summary": "Check top-up status."
+    },
+    {
+      "name": "cloudflare_create_gateway_certificates_activate",
+      "group": "Gateway",
+      "access": "write",
+      "curated": false,
+      "summary": "Activate a Zero Trust certificate."
+    },
+    {
+      "name": "cloudflare_create_load_balancers_monitors_preview",
+      "group": "Load balancers",
+      "access": "write",
+      "curated": false,
+      "summary": "Preview Monitor."
+    },
+    {
+      "name": "cloudflare_create_email_security_investigate_reclassify",
+      "group": "Email security",
+      "access": "write",
+      "curated": false,
+      "summary": "Change email classification."
+    },
+    {
+      "name": "cloudflare_create_ai_search_instances_search",
+      "group": "AI search",
+      "access": "write",
+      "curated": false,
+      "summary": "Search."
+    },
+    {
+      "name": "cloudflare_create_stream_audio_copy",
+      "group": "Stream",
+      "access": "write",
+      "curated": false,
+      "summary": "Add audio tracks to a video."
+    },
+    {
+      "name": "cloudflare_create_email_sending_send",
+      "group": "Email",
+      "access": "write",
+      "curated": false,
+      "summary": "Send an email"
+    },
+    {
+      "name": "cloudflare_create_addressing_prefixes_bindings",
+      "group": "Addressing",
+      "access": "write",
+      "curated": false,
+      "summary": "Create Service Binding."
+    },
+    {
+      "name": "cloudflare_create_brand_protection_queries_bulk",
+      "group": "Brand protection",
+      "access": "write",
+      "curated": false,
+      "summary": "Create new saved string queries in bulk."
+    },
+    {
+      "name": "cloudflare_create_intel_sinkholes_ingresses",
+      "group": "Intel",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an ingress rule."
+    },
+    {
+      "name": "cloudflare_create_api_gateway_operations_item",
+      "group": "API gateway",
+      "access": "write",
+      "curated": false,
+      "summary": "Add one operation to a zone."
+    },
+    {
+      "name": "cloudflare_delete_dex_devices_dex_tests",
+      "group": "Dex",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete Device DEX test."
+    },
+    {
+      "name": "cloudflare_create_secondary_dns_outgoing",
+      "group": "Secondary DNS",
+      "access": "write",
+      "curated": false,
+      "summary": "Create Primary Zone Configuration."
+    },
+    {
+      "name": "cloudflare_edit_settings_fonts",
+      "group": "Settings",
+      "access": "write",
+      "curated": false,
+      "summary": "Change Cloudflare Fonts setting."
+    },
+    {
+      "name": "cloudflare_create_builds_triggers_purge_build_cache",
+      "group": "Builds",
+      "access": "write",
+      "curated": false,
+      "summary": "Purge build cache."
+    },
+    {
+      "name": "cloudflare_create_browser_rendering_json",
+      "group": "Browser rendering",
+      "access": "write",
+      "curated": false,
+      "summary": "Get json.."
+    },
+    {
+      "name": "cloudflare_create_logpush_ownership_validate",
+      "group": "Logpush",
+      "access": "write",
+      "curated": false,
+      "summary": "Validate ownership challenge."
+    },
+    {
+      "name": "cloudflare_delete_r2_buckets_cors",
+      "group": "R2",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete Bucket CORS Policy."
+    },
+    {
+      "name": "cloudflare_delete_rulesets",
+      "group": "Rulesets",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an account ruleset."
+    },
+    {
+      "name": "cloudflare_create_alerting_v3_policies_email_unsubscribe",
+      "group": "Alerting",
+      "access": "write",
+      "curated": false,
+      "summary": "Unsubscribe email from a Notification policy."
+    },
+    {
+      "name": "cloudflare_edit_security_center_insights_classification",
+      "group": "Security center",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates Security Center Insight Classification."
+    },
+    {
+      "name": "cloudflare_create_waiting_rooms_rules",
+      "group": "Waiting rooms",
+      "access": "write",
+      "curated": false,
+      "summary": "Create Waiting Room Rule."
+    },
+    {
+      "name": "cloudflare_delete_cache_origin_cloud_regions",
+      "group": "Cache",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an origin cloud region mapping."
+    },
+    {
+      "name": "cloudflare_create_user_firewall_access_rules_rules",
+      "group": "Firewall",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an IP Access rule."
+    },
+    {
+      "name": "cloudflare_create_vuln_scanner_target_environments",
+      "group": "Vuln scanner",
+      "access": "write",
+      "curated": false,
+      "summary": "Create Target Environment."
+    },
+    {
+      "name": "cloudflare_create_queues_messages_ack",
+      "group": "Queues",
+      "access": "write",
+      "curated": false,
+      "summary": "Acknowledge + Retry Queue Messages."
+    },
+    {
+      "name": "cloudflare_create_zone_logs_explorer_datasets",
+      "group": "Logs",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a zone dataset."
+    },
+    {
+      "name": "cloudflare_create_pages_projects_domains",
+      "group": "Pages",
+      "access": "write",
+      "curated": false,
+      "summary": "Add domain."
+    },
+    {
+      "name": "cloudflare_create_artifacts_namespaces_tokens",
+      "group": "Artifacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a repository token."
+    },
+    {
+      "name": "cloudflare_delete_iam_resource_groups",
+      "group": "IAM",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove Resource Group."
+    },
+    {
+      "name": "cloudflare_delete_organizations",
+      "group": "Organizations",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete organization.."
+    },
+    {
+      "name": "cloudflare_create_accounts_custom_pages_preview_tokens",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a preview token."
+    },
+    {
+      "name": "cloudflare_create_configs_syn_protection_filters",
+      "group": "Magic",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a SYN Protection filter.."
+    },
+    {
+      "name": "cloudflare_create_cloudforce_one_events_create_bulk",
+      "group": "Cloudforce one",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates bulk events."
+    },
+    {
+      "name": "cloudflare_create_access_apps_ca",
+      "group": "Access",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a short-lived certificate CA."
+    },
+    {
+      "name": "cloudflare_get_radar_ai_inference_summary",
+      "group": "Radar",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Workers AI inference distribution by dimension."
+    },
+    {
+      "name": "cloudflare_create_ai_run_cf_aisingapore_gemma_sea_lion_v4_27b_it",
+      "group": "AI",
+      "access": "write",
+      "curated": false,
+      "summary": "Execute @cf/aisingapore/gemma-sea-lion-v4-27b-it model.."
+    },
+    {
+      "name": "cloudflare_create_workers_observability_destinations",
+      "group": "Workers",
+      "access": "write",
+      "curated": false,
+      "summary": "Create Destination."
+    },
+    {
+      "name": "cloudflare_create_dlp_data_tag_categories_data_tags",
+      "group": "Dlp",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new data tag."
+    },
+    {
+      "name": "cloudflare_create_devices_policy",
+      "group": "Devices",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a device settings profile."
+    },
+    {
+      "name": "cloudflare_create_realtime_kit_meetings_active_session_kick",
+      "group": "Realtime",
+      "access": "write",
+      "curated": false,
+      "summary": "Kick participants from an active session."
+    },
+    {
+      "name": "cloudflare_create_ai_gateway_custom_providers",
+      "group": "AI gateway",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new Account Provider."
+    },
+    {
+      "name": "cloudflare_create_gateway_certificates_deactivate",
+      "group": "Gateway",
+      "access": "write",
+      "curated": false,
+      "summary": "Deactivate a Zero Trust certificate."
+    },
+    {
+      "name": "cloudflare_create_load_balancers_pools",
+      "group": "Load balancers",
+      "access": "write",
+      "curated": false,
+      "summary": "Create Pool."
+    },
+    {
+      "name": "cloudflare_create_email_security_investigate_release",
+      "group": "Email security",
+      "access": "write",
+      "curated": false,
+      "summary": "Release messages from quarantine."
+    },
+    {
+      "name": "cloudflare_create_ai_search_namespaces",
+      "group": "AI search",
+      "access": "write",
+      "curated": false,
+      "summary": "Create namespace.."
+    },
+    {
+      "name": "cloudflare_create_stream_captions_generate",
+      "group": "Stream",
+      "access": "write",
+      "curated": false,
+      "summary": "Generate captions or subtitles for a provided language via AI."
+    },
+    {
+      "name": "cloudflare_create_email_sending_send_raw",
+      "group": "Email",
+      "access": "write",
+      "curated": false,
+      "summary": "Send a raw MIME email"
+    },
+    {
+      "name": "cloudflare_create_addressing_prefixes_delegations",
+      "group": "Addressing",
+      "access": "write",
+      "curated": false,
+      "summary": "Create Prefix Delegation."
+    },
+    {
+      "name": "cloudflare_create_brand_protection_scan_logo",
+      "group": "Brand protection",
+      "access": "write",
+      "curated": false,
+      "summary": "Create new logo queries from image files."
+    },
+    {
+      "name": "cloudflare_delete_intel_sinkholes",
+      "group": "Intel",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a sinkhole."
+    },
+    {
+      "name": "cloudflare_create_api_gateway_operations_labels",
+      "group": "API gateway",
+      "access": "write",
+      "curated": false,
+      "summary": "Bulk attach label(s) on operation(s) in endpoint management"
+    },
+    {
+      "name": "cloudflare_delete_dex_rules",
+      "group": "Dex",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a DEX Rule."
+    },
+    {
+      "name": "cloudflare_create_secondary_dns_outgoing_disable",
+      "group": "Secondary DNS",
+      "access": "write",
+      "curated": false,
+      "summary": "Disable Outgoing Zone Transfers."
+    },
+    {
+      "name": "cloudflare_edit_settings_origin_h2_max_streams",
+      "group": "Settings",
+      "access": "write",
+      "curated": false,
+      "summary": "Change Origin H2 Max Streams Setting."
+    },
+    {
+      "name": "cloudflare_create_builds_workers_deploy_hooks",
+      "group": "Builds",
+      "access": "write",
+      "curated": false,
+      "summary": "Create deploy hook."
+    },
+    {
+      "name": "cloudflare_create_browser_rendering_links",
+      "group": "Browser rendering",
+      "access": "write",
+      "curated": false,
+      "summary": "Get Links.."
+    },
+    {
+      "name": "cloudflare_create_logpush_validate_destination",
+      "group": "Logpush",
+      "access": "write",
+      "curated": false,
+      "summary": "Validate destination."
+    },
+    {
+      "name": "cloudflare_delete_r2_buckets_domains_custom",
+      "group": "R2",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove Custom Domain From Bucket."
+    },
+    {
+      "name": "cloudflare_delete_rulesets_rules",
+      "group": "Rulesets",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an account ruleset rule."
+    },
+    {
+      "name": "cloudflare_create_alerting_v3_policies_test",
+      "group": "Alerting",
+      "access": "write",
+      "curated": false,
+      "summary": "Test a Notification policy."
+    },
+    {
+      "name": "cloudflare_edit_zone_security_center_insights_classification",
+      "group": "Security center",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates Zone Security Center Insight Classification."
+    },
+    {
+      "name": "cloudflare_delete_waiting_rooms",
+      "group": "Waiting rooms",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete waiting room."
+    },
+    {
+      "name": "cloudflare_delete_cache_origin_cloud_regions_batch",
+      "group": "Cache",
+      "access": "write",
+      "curated": false,
+      "summary": "Batch delete origin cloud region mappings."
+    },
+    {
+      "name": "cloudflare_delete_firewall_access_rules_rules",
+      "group": "Firewall",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an IP Access rule."
+    },
+    {
+      "name": "cloudflare_delete_vuln_scanner_credential_sets",
+      "group": "Vuln scanner",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete Credential Set."
+    },
+    {
+      "name": "cloudflare_create_queues_messages_batch",
+      "group": "Queues",
+      "access": "write",
+      "curated": false,
+      "summary": "Push Message Batch."
+    },
+    {
+      "name": "cloudflare_delete_logs_control_cmb_config",
+      "group": "Logs",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete CMB config."
+    },
+    {
+      "name": "cloudflare_create_pages_projects_purge_build_cache",
+      "group": "Pages",
+      "access": "write",
+      "curated": false,
+      "summary": "Purge build cache."
+    },
+    {
+      "name": "cloudflare_delete_artifacts_namespaces_repos",
+      "group": "Artifacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a repository."
+    },
+    {
+      "name": "cloudflare_delete_iam_user_groups",
+      "group": "IAM",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove User Group."
+    },
+    {
+      "name": "cloudflare_delete_organizations_members",
+      "group": "Organizations",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete organization member."
+    },
+    {
+      "name": "cloudflare_create_accounts_move",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Batch move accounts."
+    },
+    {
+      "name": "cloudflare_create_configs_syn_protection_rules",
+      "group": "Magic",
+      "access": "write",
+      "curated": false,
+      "summary": "Create SYN Protection rule.."
+    },
+    {
+      "name": "cloudflare_create_cloudforce_one_events_dataset",
+      "group": "Cloudforce one",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an existing dataset"
+    },
+    {
+      "name": "cloudflare_create_access_apps_policies",
+      "group": "Access",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an Access application policy."
+    },
+    {
+      "name": "cloudflare_get_radar_ai_inference_timeseries_groups",
+      "group": "Radar",
+      "access": "read",
+      "curated": false,
+      "summary": "Get time series distribution of Workers AI inference by dimension.."
+    },
+    {
+      "name": "cloudflare_create_ai_run_cf_baai_bge_base_en_v1_5",
+      "group": "AI",
+      "access": "write",
+      "curated": false,
+      "summary": "Execute @cf/baai/bge-base-en-v1.5 model.."
+    },
+    {
+      "name": "cloudflare_create_workers_observability_queries",
+      "group": "Workers",
+      "access": "write",
+      "curated": false,
+      "summary": "Save query."
+    },
+    {
+      "name": "cloudflare_create_dlp_datasets",
+      "group": "Dlp",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new dataset."
+    },
+    {
+      "name": "cloudflare_create_devices_posture",
+      "group": "Devices",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a device posture rule."
+    },
+    {
+      "name": "cloudflare_create_realtime_kit_meetings_active_session_kick_all",
+      "group": "Realtime",
+      "access": "write",
+      "curated": false,
+      "summary": "Kick all participants."
+    },
+    {
+      "name": "cloudflare_create_ai_gateway_custom_providers_costs",
+      "group": "AI gateway",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new Account Provider Cost."
+    },
+    {
+      "name": "cloudflare_create_gateway_lists",
+      "group": "Gateway",
+      "access": "write",
+      "curated": false,
+      "summary": "Create Zero Trust list."
+    },
+    {
+      "name": "cloudflare_create_load_balancers_pools_preview",
+      "group": "Load balancers",
+      "access": "write",
+      "curated": false,
+      "summary": "Preview Pool."
+    },
+    {
+      "name": "cloudflare_create_email_security_settings_allow_policies",
+      "group": "Email security",
+      "access": "write",
+      "curated": false,
+      "summary": "Create email allow policy."
+    },
+    {
+      "name": "cloudflare_create_ai_search_namespaces_chat_completions",
+      "group": "AI search",
+      "access": "write",
+      "curated": false,
+      "summary": "Multi-Instance Chat Completions."
+    },
+    {
+      "name": "cloudflare_create_stream_clip",
+      "group": "Stream",
+      "access": "write",
+      "curated": false,
+      "summary": "Clip videos given a start and end time."
+    },
+    {
+      "name": "cloudflare_create_email_sending_subdomains",
+      "group": "Email",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a sending subdomain."
+    },
+    {
+      "name": "cloudflare_create_addressing_prefixes_validate",
+      "group": "Addressing",
+      "access": "write",
+      "curated": false,
+      "summary": "Validate Prefix."
+    },
+    {
+      "name": "cloudflare_create_brand_protection_scan_page",
+      "group": "Brand protection",
+      "access": "write",
+      "curated": false,
+      "summary": "Create new logo queries from URLs."
+    },
+    {
+      "name": "cloudflare_delete_intel_sinkholes_ingresses",
+      "group": "Intel",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an ingress rule."
+    },
+    {
+      "name": "cloudflare_create_zone_api_gateway_operations_labels",
+      "group": "API gateway",
+      "access": "write",
+      "curated": false,
+      "summary": "Attach label(s) on an operation in endpoint management"
+    },
+    {
+      "name": "cloudflare_edit_dex_rules",
+      "group": "Dex",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a DEX Rule."
+    },
+    {
+      "name": "cloudflare_create_secondary_dns_outgoing_enable",
+      "group": "Secondary DNS",
+      "access": "write",
+      "curated": false,
+      "summary": "Enable Outgoing Zone Transfers."
+    },
+    {
+      "name": "cloudflare_edit_settings_origin_max_http_version",
+      "group": "Settings",
+      "access": "write",
+      "curated": false,
+      "summary": "Change Origin Max HTTP Version Setting."
+    },
+    {
+      "name": "cloudflare_delete_builds_repos_connections",
+      "group": "Builds",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete repository connection."
+    },
+    {
+      "name": "cloudflare_create_browser_rendering_markdown",
+      "group": "Browser rendering",
+      "access": "write",
+      "curated": false,
+      "summary": "Get markdown.."
+    },
+    {
+      "name": "cloudflare_create_logpush_validate_destination_exists",
+      "group": "Logpush",
+      "access": "write",
+      "curated": false,
+      "summary": "Check destination exists."
+    },
+    {
+      "name": "cloudflare_delete_r2_buckets_objects",
+      "group": "R2",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete Objects."
+    },
+    {
+      "name": "cloudflare_delete_rulesets_versions",
+      "group": "Rulesets",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an account ruleset version."
+    },
+    {
+      "name": "cloudflare_create_alerting_v3_silences",
+      "group": "Alerting",
+      "access": "write",
+      "curated": false,
+      "summary": "Create Silences."
+    },
+    {
+      "name": "cloudflare_list_account_security_center_insights_audit_log",
+      "group": "Security center",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves Issue Audit Log."
+    },
+    {
+      "name": "cloudflare_delete_waiting_rooms_events",
+      "group": "Waiting rooms",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete event."
+    },
+    {
+      "name": "cloudflare_delete_cache_tiered_cache_smart_topology_enable",
+      "group": "Cache",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete Smart Tiered Cache setting."
+    },
+    {
+      "name": "cloudflare_delete_firewall_lockdowns",
+      "group": "Firewall",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a Zone Lockdown rule."
+    },
+    {
+      "name": "cloudflare_delete_vuln_scanner_credential_sets_credentials",
+      "group": "Vuln scanner",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete Credential."
+    },
+    {
+      "name": "cloudflare_create_queues_messages_preview",
+      "group": "Queues",
+      "access": "write",
+      "curated": false,
+      "summary": "Preview Queue Messages."
+    },
+    {
+      "name": "cloudflare_get_logs_explorer_datasets",
+      "group": "Logs",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an account dataset."
+    },
+    {
+      "name": "cloudflare_create_pages_projects_source",
+      "group": "Pages",
+      "access": "write",
+      "curated": false,
+      "summary": "Connect project source."
+    },
+    {
+      "name": "cloudflare_delete_artifacts_namespaces_tokens",
+      "group": "Artifacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Revoke a token."
+    },
+    {
+      "name": "cloudflare_delete_iam_user_groups_members",
+      "group": "IAM",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove User Group Member."
+    },
+    {
+      "name": "cloudflare_get_organizations",
+      "group": "Organizations",
+      "access": "read",
+      "curated": false,
+      "summary": "Get organization."
+    },
+    {
+      "name": "cloudflare_create_acm_custom_trust_store",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Upload Custom Origin Trust Store."
+    },
+    {
+      "name": "cloudflare_create_configs_tcp_flow_protection_filters",
+      "group": "Magic",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a TCP Flow Protection filter.."
+    },
+    {
+      "name": "cloudflare_create_cloudforce_one_events_dataset_copy",
+      "group": "Cloudforce one",
+      "access": "write",
+      "curated": false,
+      "summary": "Copies specified events from one dataset to another dataset"
+    },
+    {
+      "name": "cloudflare_create_access_apps_revoke_tokens",
+      "group": "Access",
+      "access": "write",
+      "curated": false,
+      "summary": "Revoke application tokens."
+    },
+    {
+      "name": "cloudflare_get_radar_as112_summary",
+      "group": "Radar",
+      "access": "read",
+      "curated": false,
+      "summary": "Get AS112 summary by dimension."
+    },
+    {
+      "name": "cloudflare_create_ai_run_cf_baai_bge_large_en_v1_5",
+      "group": "AI",
+      "access": "write",
+      "curated": false,
+      "summary": "Execute @cf/baai/bge-large-en-v1.5 model.."
+    },
+    {
+      "name": "cloudflare_create_workers_observability_shared_query",
+      "group": "Workers",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a sharable link to a query result."
+    },
+    {
+      "name": "cloudflare_create_dlp_datasets_upload",
+      "group": "Dlp",
+      "access": "write",
+      "curated": false,
+      "summary": "Prepare to upload a new version of a dataset."
+    },
+    {
+      "name": "cloudflare_create_devices_posture_integration",
+      "group": "Devices",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a device posture integration."
+    },
+    {
+      "name": "cloudflare_create_realtime_kit_meetings_active_session_mute",
+      "group": "Realtime",
+      "access": "write",
+      "curated": false,
+      "summary": "Mute participants of an active session."
+    },
+    {
+      "name": "cloudflare_create_ai_gateway_gateways",
+      "group": "AI gateway",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new Gateway."
+    },
+    {
+      "name": "cloudflare_create_gateway_locations",
+      "group": "Gateway",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Zero Trust Gateway location."
+    },
+    {
+      "name": "cloudflare_create_user_load_balancers_monitors",
+      "group": "Load balancers",
+      "access": "write",
+      "curated": false,
+      "summary": "Create Monitor."
+    },
+    {
+      "name": "cloudflare_create_email_security_settings_allow_policies_batch",
+      "group": "Email security",
+      "access": "write",
+      "curated": false,
+      "summary": "Batch allow policies operations."
+    },
+    {
+      "name": "cloudflare_create_ai_search_namespaces_instances",
+      "group": "AI search",
+      "access": "write",
+      "curated": false,
+      "summary": "Create new instance.."
+    },
+    {
+      "name": "cloudflare_create_stream_copy",
+      "group": "Stream",
+      "access": "write",
+      "curated": false,
+      "summary": "Upload videos from a URL."
+    },
+    {
+      "name": "cloudflare_create_email_sending_subdomains_dns",
+      "group": "Email",
+      "access": "write",
+      "curated": false,
+      "summary": "Fix sending subdomain DNS records."
+    },
+    {
+      "name": "cloudflare_create_addressing_regional_hostnames",
+      "group": "Addressing",
+      "access": "write",
+      "curated": false,
+      "summary": "Create Regional Hostname."
+    },
+    {
+      "name": "cloudflare_create_brand_protection_search",
+      "group": "Brand protection",
+      "access": "write",
+      "curated": false,
+      "summary": "Create new string queries."
+    },
+    {
+      "name": "cloudflare_get_intel_asn",
+      "group": "Intel",
+      "access": "read",
+      "curated": false,
+      "summary": "Get ASN Overview.."
+    },
+    {
+      "name": "cloudflare_delete_api_gateway_labels_user",
+      "group": "API gateway",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete user labels"
+    },
+    {
+      "name": "cloudflare_get_dex_commands_downloads",
+      "group": "Dex",
+      "access": "read",
+      "curated": false,
+      "summary": "Download command output file."
+    },
+    {
+      "name": "cloudflare_create_secondary_dns_outgoing_force_notify",
+      "group": "Secondary DNS",
+      "access": "write",
+      "curated": false,
+      "summary": "Force DNS NOTIFY."
+    },
+    {
+      "name": "cloudflare_edit_settings_rum",
+      "group": "Settings",
+      "access": "write",
+      "curated": false,
+      "summary": "Toggle RUM on/off for a zone."
+    },
+    {
+      "name": "cloudflare_delete_builds_tokens",
+      "group": "Builds",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete build token."
+    },
+    {
+      "name": "cloudflare_create_browser_rendering_pdf",
+      "group": "Browser rendering",
+      "access": "write",
+      "curated": false,
+      "summary": "Get PDF.."
+    },
+    {
+      "name": "cloudflare_create_logpush_validate_origin",
+      "group": "Logpush",
+      "access": "write",
+      "curated": false,
+      "summary": "Validate origin."
+    },
+    {
+      "name": "cloudflare_delete_r2_buckets_sippy",
+      "group": "R2",
+      "access": "write",
+      "curated": false,
+      "summary": "Disable Sippy."
+    },
+    {
+      "name": "cloudflare_delete_zone_rulesets",
+      "group": "Rulesets",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a zone ruleset."
+    },
+    {
+      "name": "cloudflare_delete_alerting_v3_destinations_pagerduty",
+      "group": "Alerting",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete PagerDuty Services."
+    },
+    {
+      "name": "cloudflare_list_security_center_insights",
+      "group": "Security center",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves Security Center Insights."
+    },
+    {
+      "name": "cloudflare_delete_waiting_rooms_rules",
+      "group": "Waiting rooms",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete Waiting Room Rule."
+    },
+    {
+      "name": "cloudflare_delete_cache_variants",
+      "group": "Cache",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete variants setting."
+    },
+    {
+      "name": "cloudflare_delete_firewall_ua_rules",
+      "group": "Firewall",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a User Agent Blocking rule."
+    },
+    {
+      "name": "cloudflare_delete_vuln_scanner_scans",
+      "group": "Vuln scanner",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete Scan."
+    },
+    {
+      "name": "cloudflare_create_queues_messages_preview_ack",
+      "group": "Queues",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete Previewed Queue Messages."
+    },
+    {
+      "name": "cloudflare_get_logs_rayids",
+      "group": "Logs",
+      "access": "read",
+      "curated": false,
+      "summary": "Get logs RayIDs."
+    },
+    {
+      "name": "cloudflare_delete_pages_projects",
+      "group": "Pages",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete project."
+    },
+    {
+      "name": "cloudflare_get_artifacts_namespaces",
+      "group": "Artifacts",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a namespace."
+    },
+    {
+      "name": "cloudflare_get_iam_permission_groups",
+      "group": "IAM",
+      "access": "read",
+      "curated": false,
+      "summary": "Permission Group Details."
+    },
+    {
+      "name": "cloudflare_get_organizations_members",
+      "group": "Organizations",
+      "access": "read",
+      "curated": false,
+      "summary": "Get organization member."
+    },
+    {
+      "name": "cloudflare_create_acm_total_tls",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Enable or Disable Total TLS."
+    },
+    {
+      "name": "cloudflare_create_configs_tcp_flow_protection_rules",
+      "group": "Magic",
+      "access": "write",
+      "curated": false,
+      "summary": "Create TCP Flow Protection rule.."
+    },
+    {
+      "name": "cloudflare_create_cloudforce_one_events_dataset_create",
+      "group": "Cloudforce one",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a dataset"
+    },
+    {
+      "name": "cloudflare_create_access_certificates",
+      "group": "Access",
+      "access": "write",
+      "curated": false,
+      "summary": "Add an mTLS certificate."
+    },
+    {
+      "name": "cloudflare_get_radar_as112_timeseries_groups",
+      "group": "Radar",
+      "access": "read",
+      "curated": false,
+      "summary": "Get AS112 time series grouped by dimension."
+    },
+    {
+      "name": "cloudflare_create_ai_run_cf_baai_bge_m3",
+      "group": "AI",
+      "access": "write",
+      "curated": false,
+      "summary": "Execute @cf/baai/bge-m3 model.."
+    },
+    {
+      "name": "cloudflare_create_workers_observability_telemetry_keys",
+      "group": "Workers",
+      "access": "write",
+      "curated": false,
+      "summary": "List keys."
+    },
+    {
+      "name": "cloudflare_create_dlp_datasets_versions",
+      "group": "Dlp",
+      "access": "write",
+      "curated": false,
+      "summary": "Sets the column information for a multi-column upload."
+    },
+    {
+      "name": "cloudflare_create_devices_registrations_revoke",
+      "group": "Devices",
+      "access": "write",
+      "curated": false,
+      "summary": "Revoke registrations."
+    },
+    {
+      "name": "cloudflare_create_realtime_kit_meetings_active_session_mute_all",
+      "group": "Realtime",
+      "access": "write",
+      "curated": false,
+      "summary": "Mute all participants."
+    },
+    {
+      "name": "cloudflare_create_ai_gateway_gateways_datasets",
+      "group": "AI gateway",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new Dataset."
+    },
+    {
+      "name": "cloudflare_create_gateway_pacfiles",
+      "group": "Gateway",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a PAC file."
+    },
+    {
+      "name": "cloudflare_create_user_load_balancers_monitors_preview",
+      "group": "Load balancers",
+      "access": "write",
+      "curated": false,
+      "summary": "Preview Monitor."
+    },
+    {
+      "name": "cloudflare_create_email_security_settings_block_senders",
+      "group": "Email security",
+      "access": "write",
+      "curated": false,
+      "summary": "Create blocked email sender."
+    },
+    {
+      "name": "cloudflare_create_ai_search_namespaces_instances_jobs",
+      "group": "AI search",
+      "access": "write",
+      "curated": false,
+      "summary": "Create new job."
+    },
+    {
+      "name": "cloudflare_create_stream_direct_upload",
+      "group": "Stream",
+      "access": "write",
+      "curated": false,
+      "summary": "Upload videos via direct upload URLs."
+    },
+    {
+      "name": "cloudflare_create_email_sending_subdomains_preview",
+      "group": "Email",
+      "access": "write",
+      "curated": false,
+      "summary": "Preview sending subdomain DNS."
+    },
+    {
+      "name": "cloudflare_delete_addressing_address_maps",
+      "group": "Addressing",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete Address Map."
+    },
+    {
+      "name": "cloudflare_create_brand_protection_submit",
+      "group": "Brand protection",
+      "access": "write",
+      "curated": false,
+      "summary": "Create new URL submissions."
+    },
+    {
+      "name": "cloudflare_get_intel_indicator_feeds",
+      "group": "Intel",
+      "access": "read",
+      "curated": false,
+      "summary": "Get indicator feed metadata."
+    },
+    {
+      "name": "cloudflare_delete_api_gateway_operations",
+      "group": "API gateway",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete multiple operations."
+    },
+    {
+      "name": "cloudflare_get_dex_devices_dex_tests",
+      "group": "Dex",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Device DEX test."
+    },
+    {
+      "name": "cloudflare_create_secondary_dns_peers",
+      "group": "Secondary DNS",
+      "access": "write",
+      "curated": false,
+      "summary": "Create Peer."
+    },
+    {
+      "name": "cloudflare_edit_settings_speed_brain",
+      "group": "Settings",
+      "access": "write",
+      "curated": false,
+      "summary": "Change Cloudflare Speed Brain setting."
+    },
+    {
+      "name": "cloudflare_delete_builds_triggers",
+      "group": "Builds",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete trigger."
+    },
+    {
+      "name": "cloudflare_create_browser_rendering_scrape",
+      "group": "Browser rendering",
+      "access": "write",
+      "curated": false,
+      "summary": "Scrape elements.."
+    },
+    {
+      "name": "cloudflare_create_zone_logpush_jobs",
+      "group": "Logpush",
+      "access": "write",
+      "curated": false,
+      "summary": "Create Logpush job."
+    },
+    {
+      "name": "cloudflare_edit_r2_buckets",
+      "group": "R2",
+      "access": "write",
+      "curated": false,
+      "summary": "Patch Bucket."
+    },
+    {
+      "name": "cloudflare_delete_zone_rulesets_versions",
+      "group": "Rulesets",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a zone ruleset version."
+    },
+    {
+      "name": "cloudflare_delete_alerting_v3_destinations_webhooks",
+      "group": "Alerting",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a webhook."
+    },
+    {
+      "name": "cloudflare_list_security_center_insights_audit_log",
+      "group": "Security center",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves Account Audit Log."
+    },
+    {
+      "name": "cloudflare_edit_waiting_rooms",
+      "group": "Waiting rooms",
+      "access": "write",
+      "curated": false,
+      "summary": "Patch waiting room."
+    },
+    {
+      "name": "cloudflare_edit_cache_cache_reserve",
+      "group": "Cache",
+      "access": "write",
+      "curated": false,
+      "summary": "Change Cache Reserve setting."
+    },
+    {
+      "name": "cloudflare_delete_user_firewall_access_rules_rules",
+      "group": "Firewall",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an IP Access rule."
+    },
+    {
+      "name": "cloudflare_delete_vuln_scanner_target_environments",
+      "group": "Vuln scanner",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete Target Environment."
+    },
+    {
+      "name": "cloudflare_create_queues_messages_pull",
+      "group": "Queues",
+      "access": "write",
+      "curated": false,
+      "summary": "Pull Queue Messages."
+    },
+    {
+      "name": "cloudflare_get_zone_logs_explorer_datasets",
+      "group": "Logs",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a zone dataset."
+    },
+    {
+      "name": "cloudflare_delete_pages_projects_deployments",
+      "group": "Pages",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete deployment."
+    },
+    {
+      "name": "cloudflare_get_artifacts_namespaces_repos",
+      "group": "Artifacts",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a repository."
+    },
+    {
+      "name": "cloudflare_get_iam_resource_groups",
+      "group": "IAM",
+      "access": "read",
+      "curated": false,
+      "summary": "Resource Group Details."
+    },
+    {
+      "name": "cloudflare_list_organizations",
+      "group": "Organizations",
+      "access": "read",
+      "curated": false,
+      "summary": "List account organizations."
+    },
+    {
+      "name": "cloudflare_create_autorag_rags_ai_search",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "AI Search"
+    },
+    {
+      "name": "cloudflare_create_magic_advanced_tcp_protection_configs_prefixes",
+      "group": "Magic",
+      "access": "write",
+      "curated": false,
+      "summary": "Create prefix.."
+    },
+    {
+      "name": "cloudflare_create_cloudforce_one_events_dataset_groups",
+      "group": "Cloudforce one",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a group"
+    },
+    {
+      "name": "cloudflare_create_access_custom_pages",
+      "group": "Access",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a custom page"
+    },
+    {
+      "name": "cloudflare_get_radar_as112_top_locations_dnssec",
+      "group": "Radar",
+      "access": "read",
+      "curated": false,
+      "summary": "Get top locations by AS112 DNS queries with DNSSEC support."
+    },
+    {
+      "name": "cloudflare_create_ai_run_cf_baai_bge_reranker_base",
+      "group": "AI",
+      "access": "write",
+      "curated": false,
+      "summary": "Execute @cf/baai/bge-reranker-base model.."
+    },
+    {
+      "name": "cloudflare_create_workers_observability_telemetry_live_tail",
+      "group": "Workers",
+      "access": "write",
+      "curated": false,
+      "summary": "Prepare live tail."
+    },
+    {
+      "name": "cloudflare_create_dlp_document_fingerprints",
+      "group": "Dlp",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new document fingerprint.."
+    },
+    {
+      "name": "cloudflare_create_devices_registrations_unrevoke",
+      "group": "Devices",
+      "access": "write",
+      "curated": false,
+      "summary": "Unrevoke registrations."
+    },
+    {
+      "name": "cloudflare_create_realtime_kit_meetings_active_session_poll",
+      "group": "Realtime",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a poll."
+    },
+    {
+      "name": "cloudflare_create_ai_gateway_gateways_evaluations",
+      "group": "AI gateway",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new Evaluation."
+    },
+    {
+      "name": "cloudflare_create_gateway_proxy_endpoints",
+      "group": "Gateway",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a proxy endpoint."
+    },
+    {
+      "name": "cloudflare_create_user_load_balancers_pools",
+      "group": "Load balancers",
+      "access": "write",
+      "curated": false,
+      "summary": "Create Pool."
+    },
+    {
+      "name": "cloudflare_create_email_security_settings_block_senders_batch",
+      "group": "Email security",
+      "access": "write",
+      "curated": false,
+      "summary": "Batch blocked senders operations."
+    },
+    {
+      "name": "cloudflare_create_ai_search_namespaces_instances_search",
+      "group": "AI search",
+      "access": "write",
+      "curated": false,
+      "summary": "Search."
+    },
+    {
+      "name": "cloudflare_create_stream_downloads",
+      "group": "Stream",
+      "access": "write",
+      "curated": false,
+      "summary": "Create downloads."
+    },
+    {
+      "name": "cloudflare_create_email_sending_suppression",
+      "group": "Email",
+      "access": "write",
+      "curated": false,
+      "summary": "Create account email suppression"
+    },
+    {
+      "name": "cloudflare_delete_addressing_address_maps_accounts",
+      "group": "Addressing",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove an account membership from an Address Map."
+    },
+    {
+      "name": "cloudflare_delete_brand_protection_brands",
+      "group": "Brand protection",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete brands by ID."
+    },
+    {
+      "name": "cloudflare_get_intel_sinkholes",
+      "group": "Intel",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a sinkhole."
+    },
+    {
+      "name": "cloudflare_delete_api_gateway_operations_labels",
+      "group": "API gateway",
+      "access": "write",
+      "curated": false,
+      "summary": "Bulk remove label(s) on operation(s) in endpoint management"
+    },
+    {
+      "name": "cloudflare_get_dex_http_tests",
+      "group": "Dex",
+      "access": "read",
+      "curated": false,
+      "summary": "Get details and aggregate metrics for an http test."
+    },
+    {
+      "name": "cloudflare_create_secondary_dns_tsigs",
+      "group": "Secondary DNS",
+      "access": "write",
+      "curated": false,
+      "summary": "Create TSIG."
+    },
+    {
+      "name": "cloudflare_edit_settings_ssl_automatic_mode",
+      "group": "Settings",
+      "access": "write",
+      "curated": false,
+      "summary": "Patch Automatic SSL/TLS Enrollment status for given zone."
+    },
+    {
+      "name": "cloudflare_delete_builds_triggers_environment_variables",
+      "group": "Builds",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete environment variable."
+    },
+    {
+      "name": "cloudflare_create_browser_rendering_screenshot",
+      "group": "Browser rendering",
+      "access": "write",
+      "curated": false,
+      "summary": "Get screenshot.."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "HTTP DDoS attack detected",
+      "description": "Cloudflare mitigates a layer 7 HTTP denial-of-service attack against a zone."
+    },
+    {
+      "label": "Network DDoS attack detected",
+      "description": "Cloudflare mitigates a layer 3 or 4 network denial-of-service attack."
+    },
+    {
+      "label": "Origin error rate spiked",
+      "description": "Your origin server starts returning errors above the alert threshold."
+    },
+    {
+      "label": "Edge error rate spiked",
+      "description": "Cloudflare's edge starts returning errors above the alert threshold."
+    },
+    {
+      "label": "Health check changed state",
+      "description": "A health check flips between healthy and unhealthy."
+    },
+    {
+      "label": "Load balancer origin unhealthy",
+      "description": "A load balancer origin or pool fails its health checks."
+    },
+    {
+      "label": "Load balancer pool turned on or off",
+      "description": "A load balancer pool is enabled or disabled."
+    },
+    {
+      "label": "Universal SSL certificate event",
+      "description": "A Universal SSL certificate is issued, renewed, or fails to renew."
+    },
+    {
+      "label": "Custom SSL certificate event",
+      "description": "An uploaded custom SSL certificate is deployed or nears expiry."
+    },
+    {
+      "label": "Usage or billing threshold reached",
+      "description": "Account usage crosses a billing threshold you have set."
+    },
+    {
+      "label": "Firewall traffic anomaly",
+      "description": "Firewall or WAF blocked traffic spikes well above normal."
+    },
+    {
+      "label": "Logpush job failing",
+      "description": "A Logpush job starts failing and risks being disabled."
+    }
+  ],
+  "fields": [
+    {
+      "label": "API token",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://developers.cloudflare.com/fundamentals/api/get-started/create-token/",
+  "prompts": [
+    {
+      "prompt": "Pull last week's cache hit ratio and blocked request counts for our zone",
+      "tools": [
+        "get_zone",
+        "graphql_query"
+      ],
+      "answer": "Last week your zone served 4.8M requests with a cache hit ratio of 87%, up from 82% the week before. 61,400 requests were blocked, mostly by managed rules. The top blocked country was one with 14,200."
+    },
+    {
+      "prompt": "Repoint every A record in the staging zone from the old origin IP to the new one",
+      "tools": [
+        "list_dns_records",
+        "edit_dns_records"
+      ],
+      "answer": "Done. 11 A records in the staging zone now point to the new origin IP. 2 records already used it, and everything else stayed as is. DNS changes should apply within a minute or so."
+    },
+    {
+      "prompt": "Create a page rule that forces HTTPS on the blog and purge the cache after",
+      "tools": [
+        "create_pagerules",
+        "create_purge_cache"
+      ],
+      "answer": "Done. A page rule now forces HTTPS on blog.example.com/*, and the cache has been purged for the zone. Visitors on http will be redirected to https straight away."
+    },
+    {
+      "prompt": "List every Worker across both connected accounts and download the ones named api-*",
+      "tools": [
+        "list_accounts",
+        "list_workers_scripts",
+        "get_workers_scripts"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Cloudflare?",
+      "a": "Yes. Awwtomation hosts a Cloudflare MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Cloudflare to Claude?",
+      "a": "Connect Cloudflare in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Cloudflare with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Cloudflare. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Cloudflare?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "How many Cloudflare operations can the server call?",
+      "a": "2,864 operations across 158 API modules, split 1,337 read and 1,527 write. That is full API v4 coverage: zones, DNS records, cache purge, zone settings and SSL/TLS, WAF and the rulesets engine, page rules, Workers, R2, KV and email routing. The largest modules are Magic (168), Cloudforce One (158), Access (153) and Radar (75)."
+    },
+    {
+      "q": "What permissions should the API token have?",
+      "a": "Whatever you want the agent to do, and nothing more. In My Profile → API Tokens → Create Token you can use a template like \"Edit zone DNS\" or \"Read all resources\", or build a custom token with exactly the permissions you want. The token is sent as Bearer auth, stored encrypted, and used server-side only, there are no OAuth popups and nothing to refresh."
+    }
+  ]
+}

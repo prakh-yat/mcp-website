@@ -1,0 +1,688 @@
+{
+  "slug": "hootsuite",
+  "name": "Hootsuite",
+  "logo": "/connections/hootsuite.svg",
+  "category": "content",
+  "categoryLabel": "Content & AI media",
+  "color": "#ff4c46",
+  "seoTitle": "Hootsuite MCP Server: Connect Hootsuite to Claude & ChatGPT",
+  "description": "Hosted Hootsuite MCP server for Claude and ChatGPT. Social media management for teams: schedule posts with images and video, approve what your team drafts.",
+  "h1": "Hootsuite MCP server",
+  "tagline": "Social media management for teams: schedule posts with images and video, approve what your team drafts, see what is going out, and manage social accounts, teams and members.",
+  "heroSub": "Schedule next week's post to your LinkedIn and X accounts by name, attach an image from a link, see everything going out this month, or approve what is waiting for you.",
+  "answer": "Yes, Hootsuite works with MCP. Connect Hootsuite to Awwtomation with a browser sign-in (OAuth), then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 77 Hootsuite tools, read-only until you allow writes.",
+  "intro": [
+    "Every endpoint in Hootsuite's published API is a tool: posts, approvals, media, social accounts, members, teams, user provisioning, analytics, Inbox and Amplify. Four more do the jobs that take several calls: scheduling by account name with files attached, uploading a file and waiting until it is ready, reading a long stretch of the calendar, and approving a post by its id.",
+    "Teams use it to research, create and publish content without switching tabs: the assistant reads Hootsuite, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "Open Hootsuite in Awwtomation, click Connect Hootsuite, sign in and approve. There is no developer app, callback URL or secret to set up. Analytics and Inbox ask for more, because Hootsuite only opens them to your own app: its Client ID and secret go under More options.",
+  "boundaryStep": "Reading changes nothing, and what the AI can see follows your permissions in Hootsuite. Scheduling, approving, deleting and every other change waits until an owner or admin allows write actions in Awwtomation, and new connections start read-only. Scheduled posts publish publicly at their time, so the AI is told to confirm with you first.",
+  "stats": {
+    "tools": 77,
+    "read": 51,
+    "write": 26,
+    "groups": 13,
+    "triggers": 5
+  },
+  "groups": [
+    "Inbox",
+    "SCIM",
+    "Messages",
+    "Organizations",
+    "Amplify",
+    "Teams",
+    "Analytics",
+    "Composites",
+    "Me",
+    "Comments",
+    "Members",
+    "Social profiles"
+  ],
+  "tools": [
+    {
+      "name": "hootsuite_approve_message",
+      "group": "Messages",
+      "access": "write",
+      "curated": true,
+      "summary": "Approve a post waiting for approval, which lets it publish publicly."
+    },
+    {
+      "name": "hootsuite_delete_message",
+      "group": "Messages",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete a scheduled or pending post so it does not go out."
+    },
+    {
+      "name": "hootsuite_get_member_social_profile_permissions",
+      "group": "Organizations",
+      "access": "read",
+      "curated": true,
+      "summary": "A member's permissions on one social account, such as whether they can publish or need approval."
+    },
+    {
+      "name": "hootsuite_get_message",
+      "group": "Messages",
+      "access": "read",
+      "curated": true,
+      "summary": "One post by id (from hootsuite_list_messages): state, text, send time, the social account, media, tags, the public postUrl once sent, and sequenceNumber, which approving or rejecting needs."
+    },
+    {
+      "name": "hootsuite_get_message_review_history",
+      "group": "Messages",
+      "access": "read",
+      "curated": true,
+      "summary": "Who approved, rejected, edited or sent a post, and when."
+    },
+    {
+      "name": "hootsuite_list_messages",
+      "group": "Messages",
+      "access": "read",
+      "curated": true,
+      "summary": "Posts in a time window, sorted by send time: scheduled, sent, failed, rejected and pending approval."
+    },
+    {
+      "name": "hootsuite_list_organization_members",
+      "group": "Organizations",
+      "access": "read",
+      "curated": true,
+      "summary": "The member ids in an organization."
+    },
+    {
+      "name": "hootsuite_list_organization_teams",
+      "group": "Organizations",
+      "access": "read",
+      "curated": true,
+      "summary": "The teams in an organization, with id and name."
+    },
+    {
+      "name": "hootsuite_reject_message",
+      "group": "Messages",
+      "access": "write",
+      "curated": true,
+      "summary": "Reject a post waiting for approval, with a reason its creator sees."
+    },
+    {
+      "name": "hootsuite_schedule_message",
+      "group": "Messages",
+      "access": "write",
+      "curated": true,
+      "summary": "Schedule a post to one or more social accounts, one message per account."
+    },
+    {
+      "name": "hootsuite_get_team",
+      "group": "Teams",
+      "access": "read",
+      "curated": true,
+      "summary": "One team by id: name, logo, who made it and when."
+    },
+    {
+      "name": "hootsuite_list_team_members",
+      "group": "Teams",
+      "access": "read",
+      "curated": true,
+      "summary": "The member ids in a team."
+    },
+    {
+      "name": "hootsuite_list_team_social_profiles",
+      "group": "Teams",
+      "access": "read",
+      "curated": true,
+      "summary": "The social accounts a team can use."
+    },
+    {
+      "name": "hootsuite_get_me",
+      "group": "Me",
+      "access": "read",
+      "curated": true,
+      "summary": "Who this connection signed in as: member id, name, email, company, time zone and language."
+    },
+    {
+      "name": "hootsuite_get_paid_ad_metrics",
+      "group": "Analytics",
+      "access": "read",
+      "curated": true,
+      "summary": "Daily metrics for campaigns, ad sets or ads, for up to 10 ad accounts."
+    },
+    {
+      "name": "hootsuite_get_post_analytics",
+      "group": "Analytics",
+      "access": "read",
+      "curated": true,
+      "summary": "Published posts with lifetime metrics, for up to 10 social accounts on one network."
+    },
+    {
+      "name": "hootsuite_get_profile_analytics",
+      "group": "Analytics",
+      "access": "read",
+      "curated": true,
+      "summary": "Daily metrics for up to 10 social accounts on one network."
+    },
+    {
+      "name": "hootsuite_list_my_ad_accounts",
+      "group": "Me",
+      "access": "read",
+      "curated": true,
+      "summary": "The ad accounts this member can use in one organization, with ad_account_id, network, currency and whether the API can use it."
+    },
+    {
+      "name": "hootsuite_list_my_organizations",
+      "group": "Me",
+      "access": "read",
+      "curated": true,
+      "summary": "The Hootsuite organizations this member belongs to, with id and name."
+    },
+    {
+      "name": "hootsuite_list_my_social_profiles",
+      "group": "Me",
+      "access": "read",
+      "curated": true,
+      "summary": "The social accounts this member can use, with id, network, name, owner, and whether the account needs reconnecting."
+    },
+    {
+      "name": "hootsuite_list_paid_ad_entities",
+      "group": "Analytics",
+      "access": "read",
+      "curated": true,
+      "summary": "Campaigns, ad sets or ads for up to 10 ad accounts."
+    },
+    {
+      "name": "hootsuite_list_posts",
+      "group": "Composites",
+      "access": "read",
+      "curated": true,
+      "summary": "Read posts over any range up to 24 weeks."
+    },
+    {
+      "name": "hootsuite_review_post",
+      "group": "Composites",
+      "access": "write",
+      "curated": true,
+      "summary": "Approve or reject a post waiting for approval, by its id."
+    },
+    {
+      "name": "hootsuite_schedule_post",
+      "group": "Composites",
+      "access": "write",
+      "curated": true,
+      "summary": "Schedule a post by account name, with images or video from links."
+    },
+    {
+      "name": "hootsuite_upload_media",
+      "group": "Composites",
+      "access": "write",
+      "curated": true,
+      "summary": "Put one image or video into Hootsuite and wait until it is ready."
+    },
+    {
+      "name": "hootsuite_approve_comment",
+      "group": "Comments",
+      "access": "write",
+      "curated": true,
+      "summary": "Approve a comment waiting for approval, which lets it publish publicly."
+    },
+    {
+      "name": "hootsuite_get_comment",
+      "group": "Comments",
+      "access": "read",
+      "curated": true,
+      "summary": "One comment that went through the approval process, by id."
+    },
+    {
+      "name": "hootsuite_get_member",
+      "group": "Members",
+      "access": "read",
+      "curated": true,
+      "summary": "One member by id."
+    },
+    {
+      "name": "hootsuite_get_social_profile",
+      "group": "Social profiles",
+      "access": "read",
+      "curated": true,
+      "summary": "One social account by socialProfileId."
+    },
+    {
+      "name": "hootsuite_list_social_profile_teams",
+      "group": "Social profiles",
+      "access": "read",
+      "curated": true,
+      "summary": "Which teams can use a social account: team ids, for hootsuite_get_team."
+    },
+    {
+      "name": "hootsuite_list_social_profiles",
+      "group": "Social profiles",
+      "access": "read",
+      "curated": true,
+      "summary": "The social accounts this token can reach, with id, type, socialNetworkUsername, owner, ownerId and isReauthRequired (1 means it needs reconnecting in Hootsuite)."
+    },
+    {
+      "name": "hootsuite_reject_comment",
+      "group": "Comments",
+      "access": "write",
+      "curated": true,
+      "summary": "Reject a comment waiting for approval, with a reason its creator sees."
+    },
+    {
+      "name": "hootsuite_create_media_upload_url",
+      "group": "Media",
+      "access": "write",
+      "curated": true,
+      "summary": "First step of a manual upload: gives an id and an uploadUrl to PUT the file to, with the exact size and type given here."
+    },
+    {
+      "name": "hootsuite_get_media_status",
+      "group": "Media",
+      "access": "read",
+      "curated": true,
+      "summary": "Whether an upload has finished processing."
+    },
+    {
+      "name": "hootsuite_inbox_get_agent_availability",
+      "group": "Inbox",
+      "access": "read",
+      "curated": false,
+      "summary": "Inbox 2.0: how many agents are available or away."
+    },
+    {
+      "name": "hootsuite_inbox_get_contacts_waiting",
+      "group": "Inbox",
+      "access": "read",
+      "curated": false,
+      "summary": "Inbox 2.0: how many contacts are waiting for a reply now."
+    },
+    {
+      "name": "hootsuite_inbox_get_conversation_response_time",
+      "group": "Inbox",
+      "access": "read",
+      "curated": false,
+      "summary": "Inbox 2.0: average seconds to reply, after the first reply."
+    },
+    {
+      "name": "hootsuite_inbox_get_first_response_time",
+      "group": "Inbox",
+      "access": "read",
+      "curated": false,
+      "summary": "Inbox 2.0: average seconds to the first reply."
+    },
+    {
+      "name": "hootsuite_inbox_get_handle_time",
+      "group": "Inbox",
+      "access": "read",
+      "curated": false,
+      "summary": "Inbox 2.0: average seconds an agent handles a conversation."
+    },
+    {
+      "name": "hootsuite_inbox_get_inbound_message_volume",
+      "group": "Inbox",
+      "access": "read",
+      "curated": false,
+      "summary": "Inbox 2.0: how many messages came in."
+    },
+    {
+      "name": "hootsuite_inbox_get_longest_wait_time",
+      "group": "Inbox",
+      "access": "read",
+      "curated": false,
+      "summary": "Inbox 2.0: the longest time in seconds a contact is waiting for a reply now."
+    },
+    {
+      "name": "hootsuite_inbox_get_outbound_message_volume",
+      "group": "Inbox",
+      "access": "read",
+      "curated": false,
+      "summary": "Inbox 2.0: how many messages went out."
+    },
+    {
+      "name": "hootsuite_inbox_get_proactive_message_status",
+      "group": "Inbox",
+      "access": "read",
+      "curated": false,
+      "summary": "Inbox 2.0: how many of a proactive message's sends succeeded, failed or are pending."
+    },
+    {
+      "name": "hootsuite_inbox_get_proactive_message_status_detail",
+      "group": "Inbox",
+      "access": "read",
+      "curated": false,
+      "summary": "Inbox 2.0: the details of a proactive message's sends in one status, including failure reasons."
+    },
+    {
+      "name": "hootsuite_inbox_get_resolved_with_one_reply",
+      "group": "Inbox",
+      "access": "read",
+      "curated": false,
+      "summary": "Inbox 2.0: how many messages were resolved with at least one reply."
+    },
+    {
+      "name": "hootsuite_inbox_list_locked_conversations",
+      "group": "Inbox",
+      "access": "read",
+      "curated": false,
+      "summary": "Inbox 2.0: conversations and the agent holding each one."
+    },
+    {
+      "name": "hootsuite_inbox_list_online_agents",
+      "group": "Inbox",
+      "access": "read",
+      "curated": false,
+      "summary": "Inbox 2.0: the agents online right now."
+    },
+    {
+      "name": "hootsuite_inbox_send_proactive_message",
+      "group": "Inbox",
+      "access": "write",
+      "curated": false,
+      "summary": "Inbox 2.0: send a WhatsApp message to a customer, which reaches them right away."
+    },
+    {
+      "name": "hootsuite_inbox_set_contact_attributes",
+      "group": "Inbox",
+      "access": "write",
+      "curated": false,
+      "summary": "Inbox 2.0: update the attributes shown on a contact, such as a CRM status."
+    },
+    {
+      "name": "hootsuite_inbox_update_bot_conversation",
+      "group": "Inbox",
+      "access": "write",
+      "curated": false,
+      "summary": "Inbox 2.0 virtual agent: reply in a conversation, apply topics, tags or notes, set contact attributes, or hand off or resolve it."
+    },
+    {
+      "name": "hootsuite_inbox_upload_bot_attachment",
+      "group": "Inbox",
+      "access": "write",
+      "curated": false,
+      "summary": "Inbox 2.0 virtual agent: upload a file to send in a conversation, then name it in hootsuite_inbox_update_bot_conversation."
+    },
+    {
+      "name": "hootsuite_scim_create_group",
+      "group": "SCIM",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a team the SCIM 2.0 way."
+    },
+    {
+      "name": "hootsuite_scim_create_user",
+      "group": "SCIM",
+      "access": "write",
+      "curated": false,
+      "summary": "Provision a Hootsuite user the SCIM 2.0 way, for identity systems."
+    },
+    {
+      "name": "hootsuite_scim_get_group",
+      "group": "SCIM",
+      "access": "read",
+      "curated": false,
+      "summary": "One team the SCIM 2.0 way."
+    },
+    {
+      "name": "hootsuite_scim_get_user",
+      "group": "SCIM",
+      "access": "read",
+      "curated": false,
+      "summary": "One user the SCIM 2.0 way."
+    },
+    {
+      "name": "hootsuite_scim_list_groups",
+      "group": "SCIM",
+      "access": "read",
+      "curated": false,
+      "summary": "List teams the SCIM 2.0 way."
+    },
+    {
+      "name": "hootsuite_scim_list_resource_types",
+      "group": "SCIM",
+      "access": "read",
+      "curated": false,
+      "summary": "What the SCIM 2.0 service supports."
+    },
+    {
+      "name": "hootsuite_scim_list_users",
+      "group": "SCIM",
+      "access": "read",
+      "curated": false,
+      "summary": "List users the SCIM 2.0 way."
+    },
+    {
+      "name": "hootsuite_scim_replace_group",
+      "group": "SCIM",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace a team the SCIM 2.0 way: members left out are removed."
+    },
+    {
+      "name": "hootsuite_scim_replace_user",
+      "group": "SCIM",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace an user the SCIM 2.0 way: fields left out are cleared."
+    },
+    {
+      "name": "hootsuite_scim_update_group",
+      "group": "SCIM",
+      "access": "write",
+      "curated": false,
+      "summary": "Change some of a team's attributes or members the SCIM 2.0 way."
+    },
+    {
+      "name": "hootsuite_scim_update_user",
+      "group": "SCIM",
+      "access": "write",
+      "curated": false,
+      "summary": "Change some of an user's attributes the SCIM 2.0 way."
+    },
+    {
+      "name": "hootsuite_get_organization_member_permissions",
+      "group": "Organizations",
+      "access": "read",
+      "curated": false,
+      "summary": "A member's permissions in an organization."
+    },
+    {
+      "name": "hootsuite_list_organization_member_social_profiles",
+      "group": "Organizations",
+      "access": "read",
+      "curated": false,
+      "summary": "The organization's social accounts a member can use."
+    },
+    {
+      "name": "hootsuite_list_organization_member_teams",
+      "group": "Organizations",
+      "access": "read",
+      "curated": false,
+      "summary": "The teams a member belongs to in an organization."
+    },
+    {
+      "name": "hootsuite_remove_organization_member",
+      "group": "Organizations",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a person from an organization, which ends their access to it."
+    },
+    {
+      "name": "hootsuite_add_team_member",
+      "group": "Teams",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a member to a team, which gives them access to the team's social accounts."
+    },
+    {
+      "name": "hootsuite_amplify_create_message",
+      "group": "Amplify",
+      "access": "write",
+      "curated": false,
+      "summary": "Hootsuite Amplify: create a post for employees to share."
+    },
+    {
+      "name": "hootsuite_amplify_create_topic",
+      "group": "Amplify",
+      "access": "write",
+      "curated": false,
+      "summary": "Hootsuite Amplify: create a topic in the member's organization."
+    },
+    {
+      "name": "hootsuite_amplify_decode_utm_member_ids",
+      "group": "Amplify",
+      "access": "read",
+      "curated": false,
+      "summary": "Hootsuite Amplify: turn the obfuscated member ids in tracked links back into member ids."
+    },
+    {
+      "name": "hootsuite_amplify_get_me",
+      "group": "Amplify",
+      "access": "read",
+      "curated": false,
+      "summary": "Hootsuite Amplify: the signed-in member."
+    },
+    {
+      "name": "hootsuite_amplify_list_my_organizations",
+      "group": "Amplify",
+      "access": "read",
+      "curated": false,
+      "summary": "Hootsuite Amplify: the member's organizations."
+    },
+    {
+      "name": "hootsuite_amplify_list_topics",
+      "group": "Amplify",
+      "access": "read",
+      "curated": false,
+      "summary": "Hootsuite Amplify: the topics available to the member."
+    },
+    {
+      "name": "hootsuite_create_team",
+      "group": "Teams",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a team in an organization."
+    },
+    {
+      "name": "hootsuite_get_team_member_permissions",
+      "group": "Teams",
+      "access": "read",
+      "curated": false,
+      "summary": "A member's permissions in a team."
+    },
+    {
+      "name": "hootsuite_create_member",
+      "group": "Members",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a member in an organization."
+    },
+    {
+      "name": "hootsuite_list_member_organizations",
+      "group": "Members",
+      "access": "read",
+      "curated": false,
+      "summary": "The organization ids a member belongs to."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Post scheduled",
+      "description": "A new post appears in the next four weeks of the Hootsuite schedule."
+    },
+    {
+      "label": "Post changed",
+      "description": "A scheduled post's text, time or state changes, including when it goes out, fails, or is approved or rejected."
+    },
+    {
+      "label": "Post removed",
+      "description": "A post is taken off the next four weeks of the schedule."
+    },
+    {
+      "label": "Social account added",
+      "description": "A new social account becomes available to this connection."
+    },
+    {
+      "label": "Social account changed",
+      "description": "A social account changes, including when it needs reconnecting in Hootsuite."
+    }
+  ],
+  "fields": [
+    {
+      "label": "How you connect",
+      "required": false
+    },
+    {
+      "label": "Client ID of your own Hootsuite app",
+      "required": false
+    },
+    {
+      "label": "Client secret",
+      "required": false
+    },
+    {
+      "label": "Member ID",
+      "required": false
+    },
+    {
+      "label": "Organization ID",
+      "required": false
+    }
+  ],
+  "docsUrl": "https://developer.hootsuite.com/docs/api-authentication",
+  "prompts": [
+    {
+      "prompt": "Schedule \"We are hiring in Berlin\" to our LinkedIn company page and X account for Tuesday at 9am Berlin time, with the image at this link",
+      "tools": [
+        "schedule_post"
+      ],
+      "answer": "Done. We are hiring in Berlin is scheduled for Tuesday at 9:00 Berlin time on your LinkedIn company page and X account, with the image attached."
+    },
+    {
+      "prompt": "What is going out on our social accounts in the next two months, by account?",
+      "tools": [
+        "list_posts"
+      ],
+      "answer": "Over the next two months you have 38 posts scheduled: 16 on LinkedIn, 12 on X and 10 on Instagram. The next one goes out tomorrow at 10:00."
+    },
+    {
+      "prompt": "Show me the posts waiting for my approval, then approve the one about the product launch",
+      "tools": [
+        "list_posts",
+        "review_post"
+      ],
+      "answer": "3 posts are waiting for approval. The product launch post, scheduled for Thursday on LinkedIn, is now approved. The other two, about a webinar and a hiring note, are still waiting."
+    },
+    {
+      "prompt": "Which of our social accounts need reconnecting, and which teams can use each one?",
+      "tools": [
+        "list_social_profiles",
+        "list_social_profile_teams"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Hootsuite?",
+      "a": "Yes. Awwtomation hosts a Hootsuite MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Hootsuite to Claude?",
+      "a": "Connect Hootsuite in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Hootsuite with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Hootsuite. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Hootsuite?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Do I need a Hootsuite developer account or app?",
+      "a": "Not to connect. Click Connect Hootsuite, sign in and approve. Awwtomation is already registered with Hootsuite, so there is no app, secret or callback URL. You only need your own app for Analytics or Inbox."
+    },
+    {
+      "q": "Why are Analytics and Inbox separate?",
+      "a": "Hootsuite decides this. Its Analytics API needs the Advanced Analytics add-on and an app with the analytics:read scope, which a normal sign-in cannot ask for. Its Inbox API answers only an Org App that Hootsuite has linked to your organization. Both connect under More options, with your own app's Client ID and secret and your Member ID or Organization ID."
+    },
+    {
+      "q": "Will it publish without asking me?",
+      "a": "New connections start read-only, so nothing can be scheduled until an owner or admin allows write actions in Awwtomation. After that, a scheduled post goes out publicly at its time, so the AI is told to confirm the text, accounts and time with you first. If your account needs approval, the post waits for it, as it does in Hootsuite."
+    }
+  ]
+}

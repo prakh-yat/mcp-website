@@ -1,0 +1,1350 @@
+{
+  "slug": "wistia",
+  "name": "Wistia",
+  "logo": "/connections/wistia.svg",
+  "category": "content",
+  "categoryLabel": "Content & AI media",
+  "color": "#2949e5",
+  "seoTitle": "Wistia MCP Server: Connect Wistia to Claude & ChatGPT",
+  "description": "Hosted Wistia MCP server for Claude, ChatGPT and Cursor. Find, organize and update your videos, add captions and translations. Starts read-only. Free plan.",
+  "h1": "Wistia MCP server",
+  "tagline": "Find, organize and update your videos, add captions and translations, run channels and webinars, and see how every video performs.",
+  "heroSub": "Ask which videos people watched most last month, retitle and tag a batch of uploads, add captions to a new video, import a file from a link into the right folder, and see who signed up for your next webinar, all from your AI client.",
+  "answer": "Yes, Wistia works with MCP. Connect Wistia to Awwtomation with the API key or token Wistia issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 168 Wistia tools, read-only until you allow writes.",
+  "intro": [
+    "Every Wistia API endpoint a customer can use is here, from media, folders and captions to channels, webinars, stats and analytics, with everyday tools loaded by default and the rest one search away.",
+    "Teams use it to research, create and publish content without switching tabs: the assistant reads Wistia, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "In Wistia, the account owner opens Account Settings, then the API tab, clicks New token, ticks Read, update & delete anything (or Read all data for read-only use) and copies the token into Awwtomation. Wistia shows a token only once, and nothing needs approval.",
+  "boundaryStep": "Renaming, moving, deleting, adding captions and anything else that changes Wistia waits until an owner or admin allows write actions; new connections start read-only. Tools that charge your Wistia account, such as ordering captions, dubbing or audio descriptions, say so before they run.",
+  "stats": {
+    "tools": 168,
+    "read": 89,
+    "write": 79,
+    "groups": 39,
+    "triggers": 14
+  },
+  "groups": [
+    "Customizations",
+    "Media",
+    "Captions",
+    "Account",
+    "Channel episodes",
+    "Analytics: media",
+    "Brands",
+    "Folders",
+    "Subfolders",
+    "Analytics: account",
+    "Analytics: webinar",
+    "Channels"
+  ],
+  "tools": [
+    {
+      "name": "wistia_get_media_customizations",
+      "group": "Customizations",
+      "access": "read",
+      "curated": true,
+      "summary": "Fetches explicitly defined customizations for the video."
+    },
+    {
+      "name": "wistia_update_media_customizations",
+      "group": "Customizations",
+      "access": "write",
+      "curated": true,
+      "summary": "Allows for partial updates on a video’s customizations."
+    },
+    {
+      "name": "wistia_copy_media",
+      "group": "Media",
+      "access": "write",
+      "curated": true,
+      "summary": "This endpoint copies a media and its assets to a destination folder (defaults to source media)."
+    },
+    {
+      "name": "wistia_delete_media",
+      "group": "Media",
+      "access": "write",
+      "curated": true,
+      "summary": "Deletes a media."
+    },
+    {
+      "name": "wistia_get_media",
+      "group": "Media",
+      "access": "read",
+      "curated": true,
+      "summary": "Fetches a single media by its hashed id."
+    },
+    {
+      "name": "wistia_get_media_report",
+      "group": "Media",
+      "access": "read",
+      "curated": true,
+      "summary": "Everything about how one video performs, in one call: its details (name, duration, folder, status), lifetime stats (loads, plays, play rate, hours watched, engagement, visitors), the engagement graph summary, and analytics for a date range (default the last 30 days)."
+    },
+    {
+      "name": "wistia_import_media_from_url",
+      "group": "Media",
+      "access": "write",
+      "curated": true,
+      "summary": "This endpoint imports a media file from a given URL."
+    },
+    {
+      "name": "wistia_list_all_media",
+      "group": "Media",
+      "access": "read",
+      "curated": true,
+      "summary": "Every media in the account (or one folder) as compact rows, walking the pages for you: hashed_id, name, type, duration in seconds, status, created and updated times, folder and tags."
+    },
+    {
+      "name": "wistia_list_media",
+      "group": "Media",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists the media belonging to the account."
+    },
+    {
+      "name": "wistia_move_media",
+      "group": "Media",
+      "access": "write",
+      "curated": true,
+      "summary": "Moves up to 100 media to a folder and optional subfolder."
+    },
+    {
+      "name": "wistia_update_media",
+      "group": "Media",
+      "access": "write",
+      "curated": true,
+      "summary": "Updates the attributes on a media."
+    },
+    {
+      "name": "wistia_create_captions",
+      "group": "Captions",
+      "access": "write",
+      "curated": true,
+      "summary": "Adds captions to a specified media by providing an SRT file or its contents directly."
+    },
+    {
+      "name": "wistia_get_captions",
+      "group": "Captions",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns a media's captions in the specified language."
+    },
+    {
+      "name": "wistia_list_media_captions",
+      "group": "Captions",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists captions belonging to a specific media."
+    },
+    {
+      "name": "wistia_get_account",
+      "group": "Account",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves a summary of the Wistia account including account name, description, URL and counts of records."
+    },
+    {
+      "name": "wistia_get_account_overview",
+      "group": "Account",
+      "access": "read",
+      "curated": true,
+      "summary": "A snapshot of the Wistia account in one call: name and counts (media, folders, channels), plan and usage limits, lifetime stats (loads, plays, hours watched, visitors) and the top videos by plays for a date range (default the last 30 days)."
+    },
+    {
+      "name": "wistia_list_channel_episodes_by_channel",
+      "group": "Channel episodes",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists Channel Episodes belonging to the channel passed in the path."
+    },
+    {
+      "name": "wistia_get_media_analytics",
+      "group": "Analytics: media",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve aggregate analytics for a video over a date range."
+    },
+    {
+      "name": "wistia_create_folder",
+      "group": "Folders",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a new folder (previously called project)."
+    },
+    {
+      "name": "wistia_get_folder",
+      "group": "Folders",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves a single folder (previously called project)."
+    },
+    {
+      "name": "wistia_list_folders",
+      "group": "Folders",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists folders (previously called projects) belonging to the account."
+    },
+    {
+      "name": "wistia_list_subfolders",
+      "group": "Subfolders",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists subfolders in a specific folder."
+    },
+    {
+      "name": "wistia_get_account_analytics",
+      "group": "Analytics: account",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve aggregate analytics for the entire account over a date range."
+    },
+    {
+      "name": "wistia_get_account_top_content",
+      "group": "Analytics: account",
+      "access": "read",
+      "curated": true,
+      "summary": "Rank the account's content by a chosen metric over a date range."
+    },
+    {
+      "name": "wistia_get_webinar",
+      "group": "Webinars",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns the webinar associated with the hashed id."
+    },
+    {
+      "name": "wistia_list_channels",
+      "group": "Channels",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists all Channels belonging to an account."
+    },
+    {
+      "name": "wistia_list_webinars",
+      "group": "Webinars",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists webinars belonging to the account."
+    },
+    {
+      "name": "wistia_get_media_engagement",
+      "group": "Stats: media",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve engagement data for a video."
+    },
+    {
+      "name": "wistia_get_media_stats",
+      "group": "Stats: media",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve stats for a video."
+    },
+    {
+      "name": "wistia_list_tags",
+      "group": "Tags",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists tags belonging to the account."
+    },
+    {
+      "name": "wistia_get_account_stats",
+      "group": "Stats: account",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve account-wide video stats."
+    },
+    {
+      "name": "wistia_get_background_job_status",
+      "group": "Background job status",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves the status of a background job."
+    },
+    {
+      "name": "wistia_list_viewing_events",
+      "group": "Stats: events",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve a list of events."
+    },
+    {
+      "name": "wistia_list_webinar_registrations",
+      "group": "Webinar registrations",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve a paginated list of registrations for a webinar."
+    },
+    {
+      "name": "wistia_wait_for_background_job",
+      "group": "Background job status",
+      "access": "read",
+      "curated": true,
+      "summary": "Wait for a Wistia background job (media import from a URL, bulk copy, move, archive or restore, bulk tagging, bulk actions or purchases, translations) to finish and return its final status and results."
+    },
+    {
+      "name": "wistia_bulk_tag_media",
+      "group": "Taggings",
+      "access": "write",
+      "curated": true,
+      "summary": "This method accepts a list of medias to tag."
+    },
+    {
+      "name": "wistia_search",
+      "group": "Search",
+      "access": "read",
+      "curated": true,
+      "summary": "Searches across folders, subfolders, medias, channels, channel episodes, and webinars."
+    },
+    {
+      "name": "wistia_create_media_customizations",
+      "group": "Customizations",
+      "access": "write",
+      "curated": false,
+      "summary": "Set customizations for a video."
+    },
+    {
+      "name": "wistia_delete_media_customizations",
+      "group": "Customizations",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes all explicit customizations for a video, making it act as if it has never been customized."
+    },
+    {
+      "name": "wistia_get_access_customizations",
+      "group": "Customizations",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetches the explicitly-set password-protection settings for the video, including the stored password."
+    },
+    {
+      "name": "wistia_get_accessibility_customizations",
+      "group": "Customizations",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetches the explicitly-set accessibility customizations (caption display and styling, transcript display, and audio description) for the video."
+    },
+    {
+      "name": "wistia_get_appearance_customizations",
+      "group": "Customizations",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetches the explicitly-set appearance customizations (player color, gradient, rounded corners, control contrast, and customer logo) for the video."
+    },
+    {
+      "name": "wistia_get_chapters_customizations",
+      "group": "Customizations",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetches the explicitly-set chapter customizations (the chapter list and its visibility) for the media."
+    },
+    {
+      "name": "wistia_get_engagement_customizations",
+      "group": "Customizations",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetches the explicitly-set engagement customizations (the end/pause Call To Action and timed annotation links) for the video."
+    },
+    {
+      "name": "wistia_get_lead_capture_customizations",
+      "group": "Customizations",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetches the explicitly-set lead-capture plugins (Turnstile, Wistia Form, and HubSpot/Marketo/Pardot form embeds) for the video."
+    },
+    {
+      "name": "wistia_get_playback_customizations",
+      "group": "Customizations",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetches the explicitly-set playback customizations (autoplay, mute, controls visibility, player control buttons, end behavior, looping, quality bounds, and embed/runtime flags) for the video."
+    },
+    {
+      "name": "wistia_get_related_media_customizations",
+      "group": "Customizations",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetches the explicitly-set related-media (\"discover more\") customizations (which videos to recommend, when to show them, label and button text) for the video."
+    },
+    {
+      "name": "wistia_get_sharing_customizations",
+      "group": "Customizations",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetches the explicitly-set sharing customizations (the social/embed/download share bar: enabled channels, tweet text, download type, and page URL/title) for the video."
+    },
+    {
+      "name": "wistia_get_thumbnail_customizations",
+      "group": "Customizations",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetches the explicitly-set thumbnail customizations (still image URL, alt text, fit strategy, and the looping video thumbnail / text-overlay plugins) for the video."
+    },
+    {
+      "name": "wistia_update_access_customizations",
+      "group": "Customizations",
+      "access": "write",
+      "curated": false,
+      "summary": "Applies a partial update to a video's password-protection settings."
+    },
+    {
+      "name": "wistia_update_accessibility_customizations",
+      "group": "Customizations",
+      "access": "write",
+      "curated": false,
+      "summary": "Applies a partial update to a video's accessibility customizations."
+    },
+    {
+      "name": "wistia_update_appearance_customizations",
+      "group": "Customizations",
+      "access": "write",
+      "curated": false,
+      "summary": "Applies a partial update to a video's appearance customizations."
+    },
+    {
+      "name": "wistia_update_chapters_customizations",
+      "group": "Customizations",
+      "access": "write",
+      "curated": false,
+      "summary": "Applies a partial update to a media's chapter customizations."
+    },
+    {
+      "name": "wistia_update_engagement_customizations",
+      "group": "Customizations",
+      "access": "write",
+      "curated": false,
+      "summary": "Applies a partial update to a video's engagement customizations."
+    },
+    {
+      "name": "wistia_update_lead_capture_customizations",
+      "group": "Customizations",
+      "access": "write",
+      "curated": false,
+      "summary": "Configures a single lead-capture provider for the video, mapping it to the appropriate underlying plugin."
+    },
+    {
+      "name": "wistia_update_playback_customizations",
+      "group": "Customizations",
+      "access": "write",
+      "curated": false,
+      "summary": "Applies a partial update to a video's playback customizations."
+    },
+    {
+      "name": "wistia_update_related_media_customizations",
+      "group": "Customizations",
+      "access": "write",
+      "curated": false,
+      "summary": "Applies a partial update to a video's related-media customizations."
+    },
+    {
+      "name": "wistia_update_sharing_customizations",
+      "group": "Customizations",
+      "access": "write",
+      "curated": false,
+      "summary": "Applies a partial update to a video's sharing customizations."
+    },
+    {
+      "name": "wistia_update_thumbnail_customizations",
+      "group": "Customizations",
+      "access": "write",
+      "curated": false,
+      "summary": "Applies a partial update to a video's thumbnail customizations."
+    },
+    {
+      "name": "wistia_archive_media",
+      "group": "Media",
+      "access": "write",
+      "curated": false,
+      "summary": "This method accepts a list of up to 100 medias to archive per request."
+    },
+    {
+      "name": "wistia_bulk_copy_media",
+      "group": "Media",
+      "access": "write",
+      "curated": false,
+      "summary": "This method accepts a list of medias to copy to a destination folder."
+    },
+    {
+      "name": "wistia_get_media_aggregated_stats",
+      "group": "Media",
+      "access": "read",
+      "curated": false,
+      "summary": "Aggregated tracking statistics for a video embedded on your site."
+    },
+    {
+      "name": "wistia_restore_archived_media",
+      "group": "Media",
+      "access": "write",
+      "curated": false,
+      "summary": "Restores archived medias to your account."
+    },
+    {
+      "name": "wistia_swap_media",
+      "group": "Media",
+      "access": "write",
+      "curated": false,
+      "summary": "Swap one media with another media."
+    },
+    {
+      "name": "wistia_translate_media",
+      "group": "Media",
+      "access": "write",
+      "curated": false,
+      "summary": "Translates the transcript for a media."
+    },
+    {
+      "name": "wistia_delete_captions",
+      "group": "Captions",
+      "access": "write",
+      "curated": false,
+      "summary": "Removes the captions file from a media for the specified language."
+    },
+    {
+      "name": "wistia_edit_captions_text",
+      "group": "Captions",
+      "access": "write",
+      "curated": false,
+      "summary": "Applies targeted find-and-replace corrections to a media's transcript for the specified language, preserving the timings of unchanged words."
+    },
+    {
+      "name": "wistia_find_caption_matches",
+      "group": "Captions",
+      "access": "read",
+      "curated": false,
+      "summary": "Finds exact text in caption tracks without modifying them."
+    },
+    {
+      "name": "wistia_list_captions",
+      "group": "Captions",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists captions belonging to the account."
+    },
+    {
+      "name": "wistia_purchase_captions",
+      "group": "Captions",
+      "access": "write",
+      "curated": false,
+      "summary": "This method is for purchasing English captions for a media."
+    },
+    {
+      "name": "wistia_update_captions",
+      "group": "Captions",
+      "access": "write",
+      "curated": false,
+      "summary": "This method is for replacing the captions on a video or audio media for the specified language."
+    },
+    {
+      "name": "wistia_create_channel_episode",
+      "group": "Channel episodes",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new channel episode in a channel."
+    },
+    {
+      "name": "wistia_delete_channel_episode",
+      "group": "Channel episodes",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes an existing channel episode in a channel."
+    },
+    {
+      "name": "wistia_get_account_usage",
+      "group": "Account",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves plan, usage, and limit information for the current account."
+    },
+    {
+      "name": "wistia_get_brand_kit_colors",
+      "group": "Account",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves the current account's brand colors for the Wistia desktop app's background picker."
+    },
+    {
+      "name": "wistia_get_brand_preload",
+      "group": "Account",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves Brandfetch-derived brand info for the current account's contact domain, plus a boolean indicating whether the account already has any brand kits configured."
+    },
+    {
+      "name": "wistia_get_channel_episode",
+      "group": "Channel episodes",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns the Channel Episode associated with a channel hashed id and channel episode hashed id."
+    },
+    {
+      "name": "wistia_get_credit_balance",
+      "group": "Account",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves the current account's available credit balance and expected next recurring credit grant time."
+    },
+    {
+      "name": "wistia_get_current_token",
+      "group": "Account",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a summary of the token used to make the API request."
+    },
+    {
+      "name": "wistia_list_channel_episodes",
+      "group": "Channel episodes",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists Channel Episodes belonging to an account."
+    },
+    {
+      "name": "wistia_publish_channel_episode",
+      "group": "Channel episodes",
+      "access": "write",
+      "curated": false,
+      "summary": "Publishes an existing channel episode in a channel."
+    },
+    {
+      "name": "wistia_unpublish_channel_episode",
+      "group": "Channel episodes",
+      "access": "write",
+      "curated": false,
+      "summary": "Un-publishes an existing channel episode in a channel."
+    },
+    {
+      "name": "wistia_update_brand_preload",
+      "group": "Account",
+      "access": "write",
+      "curated": false,
+      "summary": "Persists the account's default page logo (by Bakery hashed_id) and default player color."
+    },
+    {
+      "name": "wistia_update_channel_episode",
+      "group": "Channel episodes",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an existing channel episode in a channel."
+    },
+    {
+      "name": "wistia_get_media_analytics_timeseries",
+      "group": "Analytics: media",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve analytics timeseries data for a video over a date range with configurable granularity."
+    },
+    {
+      "name": "wistia_get_media_embed_locations",
+      "group": "Analytics: media",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve embed location analytics for a video."
+    },
+    {
+      "name": "wistia_get_media_embed_locations_timeseries",
+      "group": "Analytics: media",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve timeseries analytics for a video broken down by embed location."
+    },
+    {
+      "name": "wistia_get_media_form_conversions",
+      "group": "Analytics: media",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve form conversion data for a video."
+    },
+    {
+      "name": "wistia_get_media_languages",
+      "group": "Analytics: media",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve language analytics for a video."
+    },
+    {
+      "name": "wistia_get_media_traffic_breakdown",
+      "group": "Analytics: media",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve traffic breakdown analytics for a video, grouped by a specified dimension such as UTM campaign, UTM source, UTM medium, referrer domain, or viewer screen size."
+    },
+    {
+      "name": "wistia_apply_brand",
+      "group": "Brands",
+      "access": "write",
+      "curated": false,
+      "summary": "Applies a brand to a media, folder, or channel, so that resource is styled by the brand's colors, fonts, logos, and layout."
+    },
+    {
+      "name": "wistia_bulk_delete_subfolders",
+      "group": "Subfolders",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes multiple subfolders asynchronously."
+    },
+    {
+      "name": "wistia_copy_folder",
+      "group": "Folders",
+      "access": "write",
+      "curated": false,
+      "summary": "This copies a folder (previously called project) and all its media and subfolders asynchronously in a background job."
+    },
+    {
+      "name": "wistia_create_brand",
+      "group": "Brands",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a brand."
+    },
+    {
+      "name": "wistia_create_subfolder",
+      "group": "Subfolders",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new subfolder within a folder."
+    },
+    {
+      "name": "wistia_delete_brand",
+      "group": "Brands",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a brand."
+    },
+    {
+      "name": "wistia_delete_folder",
+      "group": "Folders",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a folder (previously called project) and the media inside it."
+    },
+    {
+      "name": "wistia_delete_subfolder",
+      "group": "Subfolders",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes one subfolder and moves its media to the folder's root level."
+    },
+    {
+      "name": "wistia_get_brand",
+      "group": "Brands",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns the brand with the given id."
+    },
+    {
+      "name": "wistia_get_subfolder",
+      "group": "Subfolders",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves detailed information about a specific subfolder, including all media contained within it."
+    },
+    {
+      "name": "wistia_list_brands",
+      "group": "Brands",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists the brands belonging to the account."
+    },
+    {
+      "name": "wistia_update_brand",
+      "group": "Brands",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a brand."
+    },
+    {
+      "name": "wistia_update_folder",
+      "group": "Folders",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a folder (previously called project)\n\nToken permission: Read, update & delete anything."
+    },
+    {
+      "name": "wistia_update_subfolder",
+      "group": "Subfolders",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a subfolder's name and/or description."
+    },
+    {
+      "name": "wistia_create_channel",
+      "group": "Channels",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a channel."
+    },
+    {
+      "name": "wistia_create_folder_sharing",
+      "group": "Folder sharings",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new sharing object for a folder by specifying the email of the person to share with and other optional parameters."
+    },
+    {
+      "name": "wistia_create_webinar",
+      "group": "Webinars",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new webinar."
+    },
+    {
+      "name": "wistia_delete_channel",
+      "group": "Channels",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a channel."
+    },
+    {
+      "name": "wistia_delete_extended_audio_description",
+      "group": "Extended audio descriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes an extended audio description by its hashed id."
+    },
+    {
+      "name": "wistia_delete_folder_sharing",
+      "group": "Folder sharings",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a sharing on a folder."
+    },
+    {
+      "name": "wistia_delete_webinar",
+      "group": "Webinars",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes an existing webinar."
+    },
+    {
+      "name": "wistia_find_media_by_embed_location",
+      "group": "Analytics: account",
+      "access": "read",
+      "curated": false,
+      "summary": "Find the media embedded at a given URL."
+    },
+    {
+      "name": "wistia_get_account_analytics_timeseries",
+      "group": "Analytics: account",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve analytics timeseries data for the entire account over a date range with configurable granularity."
+    },
+    {
+      "name": "wistia_get_account_embed_locations",
+      "group": "Analytics: account",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve embed location analytics for the entire account."
+    },
+    {
+      "name": "wistia_get_channel",
+      "group": "Channels",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns the Channel associated with the hashedId."
+    },
+    {
+      "name": "wistia_get_extended_audio_description",
+      "group": "Extended audio descriptions",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a single extended audio description by its hashed id, including download links."
+    },
+    {
+      "name": "wistia_get_extended_audio_description_order_status",
+      "group": "Extended audio descriptions",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns the current status of an extended audio description order."
+    },
+    {
+      "name": "wistia_get_folder_sharing",
+      "group": "Folder sharings",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves the details of a specific sharing object for a given folder."
+    },
+    {
+      "name": "wistia_get_webinar_analytics",
+      "group": "Analytics: webinar",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve aggregate analytics for a webinar."
+    },
+    {
+      "name": "wistia_get_webinar_audience",
+      "group": "Analytics: webinar",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve audience data for a webinar."
+    },
+    {
+      "name": "wistia_get_webinar_histograms",
+      "group": "Analytics: webinar",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve engagement histogram data for a webinar."
+    },
+    {
+      "name": "wistia_get_webinar_registration_timeseries",
+      "group": "Analytics: webinar",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve registration timeseries data for a webinar with configurable granularity."
+    },
+    {
+      "name": "wistia_get_webinar_traffic_breakdown",
+      "group": "Analytics: webinar",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve traffic breakdown analytics for a webinar, grouped by a specified dimension such as UTM campaign, UTM source, UTM medium, or referrer domain."
+    },
+    {
+      "name": "wistia_list_extended_audio_descriptions",
+      "group": "Extended audio descriptions",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists all extended audio descriptions belonging to the account."
+    },
+    {
+      "name": "wistia_list_folder_sharings",
+      "group": "Folder sharings",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists the sharings of contacts and contact groups on a folder."
+    },
+    {
+      "name": "wistia_order_extended_audio_description",
+      "group": "Extended audio descriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Orders an extended audio description for a media."
+    },
+    {
+      "name": "wistia_update_channel",
+      "group": "Channels",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a channel."
+    },
+    {
+      "name": "wistia_update_folder_sharing",
+      "group": "Folder sharings",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a sharing on a folder."
+    },
+    {
+      "name": "wistia_update_webinar",
+      "group": "Webinars",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an existing webinar."
+    },
+    {
+      "name": "wistia_create_allowed_domain",
+      "group": "Allowed domains",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates an allowed domain for the account."
+    },
+    {
+      "name": "wistia_create_localization",
+      "group": "Localizations",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new localization."
+    },
+    {
+      "name": "wistia_delete_allowed_domain",
+      "group": "Allowed domains",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes an allowed domain from the account."
+    },
+    {
+      "name": "wistia_delete_localization",
+      "group": "Localizations",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a localization."
+    },
+    {
+      "name": "wistia_delete_share_link",
+      "group": "Share links",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes the share link for a media, revoking the URL."
+    },
+    {
+      "name": "wistia_get_allowed_domain",
+      "group": "Allowed domains",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns the details of an allowed domain."
+    },
+    {
+      "name": "wistia_get_localization",
+      "group": "Localizations",
+      "access": "read",
+      "curated": false,
+      "summary": "Obtain detailed information about a localization."
+    },
+    {
+      "name": "wistia_get_share_link",
+      "group": "Share links",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetches the share link for a single media."
+    },
+    {
+      "name": "wistia_list_allowed_domains",
+      "group": "Allowed domains",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists allowed domains belonging to the account."
+    },
+    {
+      "name": "wistia_list_localizations",
+      "group": "Localizations",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists all the localizations for a media."
+    },
+    {
+      "name": "wistia_resolve_share_link",
+      "group": "Share links",
+      "access": "read",
+      "curated": false,
+      "summary": "Resolves a share link URL segment: the part after /s/ in a share link like https://example.wistia.com/s/summer-sale: to the share link and the media it points to, including the media's hashed ID."
+    },
+    {
+      "name": "wistia_update_share_link",
+      "group": "Share links",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the share link for a single media."
+    },
+    {
+      "name": "wistia_create_channel_collaborator",
+      "group": "Channel collaborators",
+      "access": "write",
+      "curated": false,
+      "summary": "Invites a collaborator to a channel by specifying their email address and role."
+    },
+    {
+      "name": "wistia_create_review_bundle",
+      "group": "Review bundles",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a review bundle from a set of existing media, producing a single link that can be shared for review."
+    },
+    {
+      "name": "wistia_create_tags",
+      "group": "Tags",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new tag."
+    },
+    {
+      "name": "wistia_create_webinar_collaborator",
+      "group": "Webinar collaborators",
+      "access": "write",
+      "curated": false,
+      "summary": "Invites a collaborator (producer) to a webinar by specifying their email address."
+    },
+    {
+      "name": "wistia_delete_channel_collaborator",
+      "group": "Channel collaborators",
+      "access": "write",
+      "curated": false,
+      "summary": "Removes a collaborator's access to a channel."
+    },
+    {
+      "name": "wistia_delete_review_bundle",
+      "group": "Review bundles",
+      "access": "write",
+      "curated": false,
+      "summary": "Permanently deletes a review bundle, identified by its hashed id."
+    },
+    {
+      "name": "wistia_delete_tag",
+      "group": "Tags",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a tag\n\nToken permission: Read, update & delete anything."
+    },
+    {
+      "name": "wistia_delete_webinar_collaborator",
+      "group": "Webinar collaborators",
+      "access": "write",
+      "curated": false,
+      "summary": "Removes a collaborator's producer access to a webinar."
+    },
+    {
+      "name": "wistia_get_media_stats_by_date",
+      "group": "Stats: media",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve stats for a media organized by day, between a start and end date paramater (inclusive)."
+    },
+    {
+      "name": "wistia_list_channel_collaborators",
+      "group": "Channel collaborators",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists the collaborators (contacts and contact groups) that have been granted access to a channel."
+    },
+    {
+      "name": "wistia_list_review_bundles",
+      "group": "Review bundles",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists review bundles belonging to an account."
+    },
+    {
+      "name": "wistia_list_webinar_collaborators",
+      "group": "Webinar collaborators",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists the collaborators (contacts and contact groups) that have been granted producer access to a webinar."
+    },
+    {
+      "name": "wistia_create_webinar_registration",
+      "group": "Webinar registrations",
+      "access": "write",
+      "curated": false,
+      "summary": "Register a person for a webinar by providing their email, first name, and last name."
+    },
+    {
+      "name": "wistia_get_account_stats_by_date",
+      "group": "Stats: account",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve account-wide stats organized by day, between a start and end date parameter (inclusive)."
+    },
+    {
+      "name": "wistia_get_viewing_event",
+      "group": "Stats: events",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve information for a single event."
+    },
+    {
+      "name": "wistia_get_visitor",
+      "group": "Stats: visitors",
+      "access": "read",
+      "curated": false,
+      "summary": "This endpoint provides detailed information about a specific visitor."
+    },
+    {
+      "name": "wistia_list_deleted_media",
+      "group": "Deleted media",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists media that has been soft-deleted and is still inside the account's restore window."
+    },
+    {
+      "name": "wistia_list_visitors",
+      "group": "Stats: visitors",
+      "access": "read",
+      "curated": false,
+      "summary": "This endpoint provides a list of visitors that have watched videos in your account."
+    },
+    {
+      "name": "wistia_restore_deleted_media",
+      "group": "Deleted media",
+      "access": "write",
+      "curated": false,
+      "summary": "Restores one or more soft-deleted media."
+    },
+    {
+      "name": "wistia_create_bulk_actions",
+      "group": "Bulk actions",
+      "access": "write",
+      "curated": false,
+      "summary": "Submits a batch of up to 1000 create, update, delete, and move actions to be processed asynchronously."
+    },
+    {
+      "name": "wistia_create_bulk_purchase",
+      "group": "Bulk purchases",
+      "access": "write",
+      "curated": false,
+      "summary": "Submits either an actions array of up to 1000 orders or one job that can resolve to up to 5000 media."
+    },
+    {
+      "name": "wistia_create_media_from_trims",
+      "group": "Trims",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new media that trims off parts of an existing media."
+    },
+    {
+      "name": "wistia_get_folder_stats",
+      "group": "Stats: projects",
+      "access": "read",
+      "curated": false,
+      "summary": "Stats for one folder: plays, visitors, hours watched and more."
+    },
+    {
+      "name": "wistia_invite_contacts",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Invites one or more people to the account by email."
+    },
+    {
+      "name": "wistia_list_speakers",
+      "group": "Speakers",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists reusable speaker profiles belonging to the account."
+    },
+    {
+      "name": "wistia_resolve_resource_urls",
+      "group": "Resource URLs",
+      "access": "read",
+      "curated": false,
+      "summary": "Resolves a resource's hashed ID and type to its canonical app URL(s): deep links an authorized user can open in the Wistia UI."
+    },
+    {
+      "name": "wistia_upload_media_from_url",
+      "group": "Upload or import media",
+      "access": "write",
+      "curated": false,
+      "summary": "Import a media file into Wistia from a URL (the Upload API)."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Video added",
+      "description": "A new video, audio file or other media is uploaded or imported."
+    },
+    {
+      "label": "Video ready",
+      "description": "A media finishes processing and can be played."
+    },
+    {
+      "label": "Video processing failed",
+      "description": "Processing of an uploaded or imported media fails."
+    },
+    {
+      "label": "Video updated",
+      "description": "A media's name, description, thumbnail or tags change."
+    },
+    {
+      "label": "Video deleted",
+      "description": "A media is deleted and moves to Recently Deleted."
+    },
+    {
+      "label": "Captions added",
+      "description": "A new caption or transcript track appears on a media."
+    },
+    {
+      "label": "Translation added",
+      "description": "A dubbed or translated version of a media you choose is created."
+    },
+    {
+      "label": "Someone watched a video",
+      "description": "A visitor plays one of your videos."
+    },
+    {
+      "label": "Webinar registration",
+      "description": "Someone registers for a webinar you choose."
+    },
+    {
+      "label": "Webinar created",
+      "description": "A new webinar is scheduled."
+    },
+    {
+      "label": "Folder created",
+      "description": "A new folder is added to the account."
+    },
+    {
+      "label": "Channel episode added",
+      "description": "A new episode is added to one of your channels."
+    }
+  ],
+  "fields": [
+    {
+      "label": "API token",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://docs.wistia.com/docs/making-api-requests",
+  "prompts": [
+    {
+      "prompt": "Which of my videos got the most plays in the last 30 days, and how much of each did people watch?",
+      "tools": [
+        "get_account_top_content",
+        "get_media_report"
+      ],
+      "answer": "Your top video over the last 30 days is Product Tour with 6,310 plays and an average 62% watched. Then Customer Story (4,980 plays, 71%) and Setup Basics (3,260 plays, 48%)."
+    },
+    {
+      "prompt": "Import the video at this link into my Product Demos folder and tell me when it is ready to play",
+      "tools": [
+        "list_folders",
+        "import_media_from_url",
+        "wait_for_background_job"
+      ],
+      "answer": "Done. The video from your link is imported into the Product Demos folder. The background job finished and it's ready to play in all available resolutions."
+    },
+    {
+      "prompt": "Tag every video in the Webinars folder with replay and move the ones older than a year to the Archive folder",
+      "tools": [
+        "list_all_media",
+        "bulk_tag_media",
+        "move_media"
+      ],
+      "answer": "Done. All 22 videos in the Webinars folder are tagged replay, and the 8 uploaded more than a year ago were moved to the Archive folder. The other 14 stay in Webinars."
+    },
+    {
+      "prompt": "Add these English captions to the onboarding video, then translate its transcript into Spanish",
+      "tools": [
+        "search",
+        "create_captions",
+        "translate_media"
+      ]
+    },
+    {
+      "prompt": "Who registered for next week's webinar, and how did the last one do?",
+      "tools": [
+        "list_webinars",
+        "list_webinar_registrations",
+        "get_webinar_analytics"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Wistia?",
+      "a": "Yes. Awwtomation hosts a Wistia MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Wistia to Claude?",
+      "a": "Connect Wistia in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Wistia with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Wistia. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Wistia?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What does the Wistia MCP server need to connect?",
+      "a": "An API token from your Wistia account. The account owner opens Account Settings, then the API tab (account.wistia.com/account/api), clicks New token, names it, ticks the permissions and copies it straight away, because Wistia shows a token only once. Read, update & delete anything lets the AI manage your library; Read all data is enough to read everything, stats included. Awwtomation checks the token against your account and stores it encrypted."
+    },
+    {
+      "q": "Can a manager connect, or only the account owner?",
+      "a": "Only the account owner can create API tokens in Wistia, so a manager asks the owner for one. Awwtomation also supports Sign in with Wistia, which owners and managers can approve on Wistia's own page; where it is not switched on yet, the API token is the way in."
+    },
+    {
+      "q": "Which parts of Wistia does it cover?",
+      "a": "The Data API (media, folders and subfolders, tags, captions and transcripts, translations and dubbing, trims, player customizations, brands, share links, review bundles, channels and episodes, webinars and registrations, allowed domains and bulk actions), the Stats API, the Analytics API and the Upload API's import from a link. Everyday tools load by default and the rest are one search away in your AI client."
+    }
+  ]
+}

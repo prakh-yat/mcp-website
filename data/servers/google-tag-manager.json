@@ -1,0 +1,925 @@
+{
+  "slug": "google-tag-manager",
+  "name": "Google Tag Manager",
+  "logo": "/connections/google-tag-manager.svg",
+  "category": "analytics",
+  "categoryLabel": "Analytics & SEO",
+  "color": "#5794f5",
+  "seoTitle": "Google Tag Manager MCP Server: Connect to Claude & ChatGPT",
+  "description": "Hosted Google Tag Manager MCP server for Claude, ChatGPT and Cursor. Tags, triggers, variables, workspaces and versions in your Tag Manager account: audit.",
+  "h1": "Google Tag Manager MCP server",
+  "tagline": "Tags, triggers, variables, workspaces and versions in your Tag Manager account: audit, build, preview, publish and roll back.",
+  "heroSub": "Audit a container for tags that never fire, add a GA4 event tag for a dataLayer event, see exactly what publishing would change, then publish or roll back a version, from the AI client you already use.",
+  "answer": "Yes, Google Tag Manager works with MCP. Connect Google Tag Manager to Awwtomation with a browser sign-in (OAuth), then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 108 Google Tag Manager tools, read-only until you allow writes.",
+  "intro": [
+    "Every Tag Manager API v2 operation the connection exposes, from tags and triggers to server-side clients, environments and user permissions, plus the changes Awwtomation can watch.",
+    "Teams use it to answer questions about traffic and performance without switching tabs: the assistant reads Google Tag Manager, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "Bring your own Google Cloud OAuth client with the Tag Manager API enabled: paste the OAuth Client ID and OAuth Client Secret, leave every Tag Manager permission ticked on Google's consent screen, then pick the Tag Manager account.",
+  "boundaryStep": "Connections start read-only. Once an owner allows writes, update_tag, delete_trigger and publish_workspace run as soon as the AI calls them, and a publish changes the live site. Tick Tag Manager on the Awwtomation consent screen only for clients that should edit.",
+  "stats": {
+    "tools": 108,
+    "read": 42,
+    "write": 66,
+    "groups": 18,
+    "triggers": 11
+  },
+  "groups": [
+    "Workspaces",
+    "Versions",
+    "Folders",
+    "Containers",
+    "Tags",
+    "Templates",
+    "Environments",
+    "Server clients",
+    "Server transformations",
+    "Triggers",
+    "Variables",
+    "Zones"
+  ],
+  "tools": [
+    {
+      "name": "gtm_create_version",
+      "group": "Workspaces",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a Container Version from the entities present in the workspace, deletes the workspace, and sets the base container version to the newly created version."
+    },
+    {
+      "name": "gtm_get_workspace_status",
+      "group": "Workspaces",
+      "access": "read",
+      "curated": true,
+      "summary": "Finds conflicting and modified entities in the workspace."
+    },
+    {
+      "name": "gtm_list_workspaces",
+      "group": "Workspaces",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists all Workspaces that belong to a GTM Container."
+    },
+    {
+      "name": "gtm_publish_workspace",
+      "group": "Workspaces",
+      "access": "write",
+      "curated": true,
+      "summary": "Publish the workspace's changes to the website: creates a version from the workspace and makes it LIVE, in one call."
+    },
+    {
+      "name": "gtm_quick_preview_workspace",
+      "group": "Workspaces",
+      "access": "write",
+      "curated": true,
+      "summary": "Quick previews a workspace by creating a fake container version from all entities in the provided workspace."
+    },
+    {
+      "name": "gtm_resolve_workspace_conflict",
+      "group": "Workspaces",
+      "access": "write",
+      "curated": true,
+      "summary": "Resolves a merge conflict for a workspace entity by updating it to the resolved entity passed in the request."
+    },
+    {
+      "name": "gtm_sync_workspace",
+      "group": "Workspaces",
+      "access": "write",
+      "curated": true,
+      "summary": "Syncs a workspace to the latest container version by updating all unmodified workspace entities and displaying conflicts for modified entities."
+    },
+    {
+      "name": "gtm_get_live_version",
+      "group": "Versions",
+      "access": "read",
+      "curated": true,
+      "summary": "Gets the live (i.e. published) container version"
+    },
+    {
+      "name": "gtm_get_version",
+      "group": "Versions",
+      "access": "read",
+      "curated": true,
+      "summary": "Gets a Container Version."
+    },
+    {
+      "name": "gtm_list_versions",
+      "group": "Versions",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists all Container Versions of a GTM Container."
+    },
+    {
+      "name": "gtm_publish_version",
+      "group": "Versions",
+      "access": "write",
+      "curated": true,
+      "summary": "Publishes a Container Version."
+    },
+    {
+      "name": "gtm_create_folder",
+      "group": "Folders",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a GTM Folder."
+    },
+    {
+      "name": "gtm_list_folders",
+      "group": "Folders",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists all GTM Folders of a Container."
+    },
+    {
+      "name": "gtm_move_to_folder",
+      "group": "Folders",
+      "access": "write",
+      "curated": true,
+      "summary": "Moves entities to a GTM Folder."
+    },
+    {
+      "name": "gtm_create_ga4_event_tag",
+      "group": "Tags",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a GA4 event tag in one call: the GA4 Event tag with its event parameters, sent to the container's Google tag measurement id (or the one given), firing on an existing trigger, on a dataLayer event (customEvent: an existing Custom Event trigger for it is reused, otherwise one is created) or on a new trigger."
+    },
+    {
+      "name": "gtm_create_tag",
+      "group": "Tags",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a GTM Tag."
+    },
+    {
+      "name": "gtm_delete_tag",
+      "group": "Tags",
+      "access": "write",
+      "curated": true,
+      "summary": "Deletes a GTM Tag."
+    },
+    {
+      "name": "gtm_get_container",
+      "group": "Containers",
+      "access": "read",
+      "curated": true,
+      "summary": "Gets a Container."
+    },
+    {
+      "name": "gtm_get_container_snippet",
+      "group": "Containers",
+      "access": "read",
+      "curated": true,
+      "summary": "Gets the tagging snippet for a Container."
+    },
+    {
+      "name": "gtm_get_tag",
+      "group": "Tags",
+      "access": "read",
+      "curated": true,
+      "summary": "Gets a GTM Tag."
+    },
+    {
+      "name": "gtm_import_template_from_gallery",
+      "group": "Templates",
+      "access": "write",
+      "curated": true,
+      "summary": "Imports a GTM Custom Template from Gallery."
+    },
+    {
+      "name": "gtm_list_containers",
+      "group": "Containers",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists all Containers that belongs to a GTM Account."
+    },
+    {
+      "name": "gtm_list_tags",
+      "group": "Tags",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists all GTM Tags of a Container."
+    },
+    {
+      "name": "gtm_list_templates",
+      "group": "Templates",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists all GTM Templates of a GTM container workspace."
+    },
+    {
+      "name": "gtm_revert_tag",
+      "group": "Tags",
+      "access": "write",
+      "curated": true,
+      "summary": "Reverts changes to a GTM Tag in a GTM Workspace."
+    },
+    {
+      "name": "gtm_update_tag",
+      "group": "Tags",
+      "access": "write",
+      "curated": true,
+      "summary": "Updates a GTM Tag."
+    },
+    {
+      "name": "gtm_create_trigger",
+      "group": "Triggers",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a GTM Trigger."
+    },
+    {
+      "name": "gtm_create_variable",
+      "group": "Variables",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a GTM Variable."
+    },
+    {
+      "name": "gtm_delete_trigger",
+      "group": "Triggers",
+      "access": "write",
+      "curated": true,
+      "summary": "Deletes a GTM Trigger."
+    },
+    {
+      "name": "gtm_delete_variable",
+      "group": "Variables",
+      "access": "write",
+      "curated": true,
+      "summary": "Deletes a GTM Variable."
+    },
+    {
+      "name": "gtm_get_trigger",
+      "group": "Triggers",
+      "access": "read",
+      "curated": true,
+      "summary": "Gets a GTM Trigger."
+    },
+    {
+      "name": "gtm_get_variable",
+      "group": "Variables",
+      "access": "read",
+      "curated": true,
+      "summary": "Gets a GTM Variable."
+    },
+    {
+      "name": "gtm_list_triggers",
+      "group": "Triggers",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists all GTM Triggers of a Container."
+    },
+    {
+      "name": "gtm_list_variables",
+      "group": "Variables",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists all GTM Variables of a Container."
+    },
+    {
+      "name": "gtm_revert_trigger",
+      "group": "Triggers",
+      "access": "write",
+      "curated": true,
+      "summary": "Reverts changes to a GTM Trigger in a GTM Workspace."
+    },
+    {
+      "name": "gtm_revert_variable",
+      "group": "Variables",
+      "access": "write",
+      "curated": true,
+      "summary": "Reverts changes to a GTM Variable in a GTM Workspace."
+    },
+    {
+      "name": "gtm_update_trigger",
+      "group": "Triggers",
+      "access": "write",
+      "curated": true,
+      "summary": "Updates a GTM Trigger."
+    },
+    {
+      "name": "gtm_update_variable",
+      "group": "Variables",
+      "access": "write",
+      "curated": true,
+      "summary": "Updates a GTM Variable."
+    },
+    {
+      "name": "gtm_audit_container",
+      "group": "Review",
+      "access": "read",
+      "curated": true,
+      "summary": "Audit a container in one call: paused tags, tags with no trigger (they never fire), triggers that no longer exist, triggers and variables nothing uses, duplicate Google tags and GA4 events, leftover Universal Analytics tags, every Custom HTML tag and Custom JavaScript variable with the hosts it loads from, and tags with no consent setting."
+    },
+    {
+      "name": "gtm_compare_versions",
+      "group": "Review",
+      "access": "read",
+      "curated": true,
+      "summary": "Compare two container versions: every tag, trigger, variable and other object added, removed or changed between them, with the changed settings by key."
+    },
+    {
+      "name": "gtm_diff_workspace",
+      "group": "Review",
+      "access": "read",
+      "curated": true,
+      "summary": "What publishing the workspace would change on the website: every tag, trigger and variable added, changed or deleted, with each changed setting by key compared with the live version, Custom HTML and JavaScript changes flagged (customCode), and any merge conflicts."
+    },
+    {
+      "name": "gtm_disable_built_in_variables",
+      "group": "Built in variables",
+      "access": "write",
+      "curated": true,
+      "summary": "Deletes one or more GTM Built-In Variables."
+    },
+    {
+      "name": "gtm_enable_built_in_variables",
+      "group": "Built in variables",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates one or more GTM Built-In Variables."
+    },
+    {
+      "name": "gtm_find_references",
+      "group": "Review",
+      "access": "read",
+      "curated": true,
+      "summary": "What uses a variable or a trigger, before renaming or deleting it: every tag, trigger and variable that refers to the variable as {{name}} (with where: parameter.html, filter[0].parameter.arg0, …), or that fires on, blocks on, groups or switches on the trigger."
+    },
+    {
+      "name": "gtm_list_built_in_variables",
+      "group": "Built in variables",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists all the enabled Built-In Variables of a GTM Container."
+    },
+    {
+      "name": "gtm_bulk_update_workspace",
+      "group": "Workspaces",
+      "access": "write",
+      "curated": false,
+      "summary": "Applies multiple entity changes to a workspace in one call."
+    },
+    {
+      "name": "gtm_create_workspace",
+      "group": "Workspaces",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a Workspace."
+    },
+    {
+      "name": "gtm_delete_workspace",
+      "group": "Workspaces",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a Workspace."
+    },
+    {
+      "name": "gtm_get_workspace",
+      "group": "Workspaces",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets a Workspace."
+    },
+    {
+      "name": "gtm_update_workspace",
+      "group": "Workspaces",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a Workspace."
+    },
+    {
+      "name": "gtm_delete_version",
+      "group": "Versions",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a Container Version."
+    },
+    {
+      "name": "gtm_get_latest_version_header",
+      "group": "Versions",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets the latest container version header"
+    },
+    {
+      "name": "gtm_set_latest_version",
+      "group": "Versions",
+      "access": "write",
+      "curated": false,
+      "summary": "Sets the latest version used for synchronization of workspaces when detecting conflicts and errors."
+    },
+    {
+      "name": "gtm_undelete_version",
+      "group": "Versions",
+      "access": "write",
+      "curated": false,
+      "summary": "Undeletes a Container Version."
+    },
+    {
+      "name": "gtm_update_version",
+      "group": "Versions",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a Container Version."
+    },
+    {
+      "name": "gtm_delete_folder",
+      "group": "Folders",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a GTM Folder."
+    },
+    {
+      "name": "gtm_get_folder",
+      "group": "Folders",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets a GTM Folder."
+    },
+    {
+      "name": "gtm_list_folder_contents",
+      "group": "Folders",
+      "access": "read",
+      "curated": false,
+      "summary": "List all entities in a GTM Folder."
+    },
+    {
+      "name": "gtm_revert_folder",
+      "group": "Folders",
+      "access": "write",
+      "curated": false,
+      "summary": "Reverts changes to a GTM Folder in a GTM Workspace."
+    },
+    {
+      "name": "gtm_update_folder",
+      "group": "Folders",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a GTM Folder."
+    },
+    {
+      "name": "gtm_create_container",
+      "group": "Containers",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a Container."
+    },
+    {
+      "name": "gtm_create_template",
+      "group": "Templates",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a GTM Custom Template."
+    },
+    {
+      "name": "gtm_delete_container",
+      "group": "Containers",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a Container."
+    },
+    {
+      "name": "gtm_delete_template",
+      "group": "Templates",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a GTM Template."
+    },
+    {
+      "name": "gtm_get_template",
+      "group": "Templates",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets a GTM Template."
+    },
+    {
+      "name": "gtm_lookup_container",
+      "group": "Containers",
+      "access": "read",
+      "curated": false,
+      "summary": "Looks up a Container by destination ID or tag ID."
+    },
+    {
+      "name": "gtm_revert_template",
+      "group": "Templates",
+      "access": "write",
+      "curated": false,
+      "summary": "Reverts changes to a GTM Template in a GTM Workspace."
+    },
+    {
+      "name": "gtm_update_container",
+      "group": "Containers",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a Container."
+    },
+    {
+      "name": "gtm_update_template",
+      "group": "Templates",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a GTM Template."
+    },
+    {
+      "name": "gtm_create_client",
+      "group": "Server clients",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a GTM Client."
+    },
+    {
+      "name": "gtm_create_environment",
+      "group": "Environments",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a GTM Environment."
+    },
+    {
+      "name": "gtm_create_transformation",
+      "group": "Server transformations",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a GTM Transformation."
+    },
+    {
+      "name": "gtm_create_zone",
+      "group": "Zones",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a GTM Zone."
+    },
+    {
+      "name": "gtm_delete_client",
+      "group": "Server clients",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a GTM Client."
+    },
+    {
+      "name": "gtm_delete_environment",
+      "group": "Environments",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a GTM Environment."
+    },
+    {
+      "name": "gtm_delete_transformation",
+      "group": "Server transformations",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a GTM Transformation."
+    },
+    {
+      "name": "gtm_delete_zone",
+      "group": "Zones",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a GTM Zone."
+    },
+    {
+      "name": "gtm_get_client",
+      "group": "Server clients",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets a GTM Client."
+    },
+    {
+      "name": "gtm_get_environment",
+      "group": "Environments",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets a GTM Environment."
+    },
+    {
+      "name": "gtm_get_transformation",
+      "group": "Server transformations",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets a GTM Transformation."
+    },
+    {
+      "name": "gtm_get_zone",
+      "group": "Zones",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets a GTM Zone."
+    },
+    {
+      "name": "gtm_list_clients",
+      "group": "Server clients",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists all GTM Clients of a GTM container workspace."
+    },
+    {
+      "name": "gtm_list_environments",
+      "group": "Environments",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists all GTM Environments of a GTM Container."
+    },
+    {
+      "name": "gtm_list_transformations",
+      "group": "Server transformations",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists all GTM Transformations of a GTM container workspace."
+    },
+    {
+      "name": "gtm_list_zones",
+      "group": "Zones",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists all GTM Zones of a GTM container workspace."
+    },
+    {
+      "name": "gtm_reauthorize_environment",
+      "group": "Environments",
+      "access": "write",
+      "curated": false,
+      "summary": "Re-generates the authorization code for a GTM Environment."
+    },
+    {
+      "name": "gtm_revert_client",
+      "group": "Server clients",
+      "access": "write",
+      "curated": false,
+      "summary": "Reverts changes to a GTM Client in a GTM Workspace."
+    },
+    {
+      "name": "gtm_revert_transformation",
+      "group": "Server transformations",
+      "access": "write",
+      "curated": false,
+      "summary": "Reverts changes to a GTM Transformation in a GTM Workspace."
+    },
+    {
+      "name": "gtm_revert_zone",
+      "group": "Zones",
+      "access": "write",
+      "curated": false,
+      "summary": "Reverts changes to a GTM Zone in a GTM Workspace."
+    },
+    {
+      "name": "gtm_update_client",
+      "group": "Server clients",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a GTM Client."
+    },
+    {
+      "name": "gtm_update_environment",
+      "group": "Environments",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a GTM Environment."
+    },
+    {
+      "name": "gtm_update_transformation",
+      "group": "Server transformations",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a GTM Transformation."
+    },
+    {
+      "name": "gtm_update_zone",
+      "group": "Zones",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a GTM Zone."
+    },
+    {
+      "name": "gtm_create_google_tag_config",
+      "group": "Google tag configs",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a Google tag config."
+    },
+    {
+      "name": "gtm_create_user_permission",
+      "group": "User permissions",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates an user's Account & Container access."
+    },
+    {
+      "name": "gtm_delete_google_tag_config",
+      "group": "Google tag configs",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a Google tag config."
+    },
+    {
+      "name": "gtm_delete_user_permission",
+      "group": "User permissions",
+      "access": "write",
+      "curated": false,
+      "summary": "Removes an user from the account, revoking access to it and all of its containers."
+    },
+    {
+      "name": "gtm_get_google_tag_config",
+      "group": "Google tag configs",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets a Google tag config."
+    },
+    {
+      "name": "gtm_get_user_permission",
+      "group": "User permissions",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets an user's Account & Container access."
+    },
+    {
+      "name": "gtm_list_google_tag_configs",
+      "group": "Google tag configs",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists all Google tag configs in a Container."
+    },
+    {
+      "name": "gtm_list_user_permissions",
+      "group": "User permissions",
+      "access": "read",
+      "curated": false,
+      "summary": "List all users that have access to the account along with Account and Container user access granted to each of them."
+    },
+    {
+      "name": "gtm_update_google_tag_config",
+      "group": "Google tag configs",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a Google tag config."
+    },
+    {
+      "name": "gtm_update_user_permission",
+      "group": "User permissions",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an user's Account & Container access."
+    },
+    {
+      "name": "gtm_revert_built_in_variable",
+      "group": "Built in variables",
+      "access": "write",
+      "curated": false,
+      "summary": "Reverts changes to a GTM Built-In Variables in a GTM Workspace."
+    },
+    {
+      "name": "gtm_get_account",
+      "group": "Account",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets a GTM Account."
+    },
+    {
+      "name": "gtm_list_accounts",
+      "group": "Account",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists all GTM Accounts that an user has access to."
+    },
+    {
+      "name": "gtm_update_account",
+      "group": "Account",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a GTM Account."
+    },
+    {
+      "name": "gtm_list_destinations",
+      "group": "Destinations",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists all Destinations linked to a GTM Container."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Version published",
+      "description": "A new container version goes live, a rollback included."
+    },
+    {
+      "label": "Version created",
+      "description": "A new container version is saved."
+    },
+    {
+      "label": "Draft changed",
+      "description": "Unpublished edits are made in the workspace you are watching."
+    },
+    {
+      "label": "Tag added",
+      "description": "A new tag is added to the workspace you are watching."
+    },
+    {
+      "label": "Tag removed",
+      "description": "A tag is deleted from the workspace you are watching."
+    },
+    {
+      "label": "Tag paused or resumed",
+      "description": "A tag in the workspace you are watching is paused or turned back on."
+    },
+    {
+      "label": "Trigger changed",
+      "description": "A trigger is added, edited or removed in the workspace you are watching."
+    },
+    {
+      "label": "Variable changed",
+      "description": "A variable is added, edited or removed in the workspace you are watching."
+    },
+    {
+      "label": "Workspace created",
+      "description": "A new workspace is created in a container."
+    },
+    {
+      "label": "Container added",
+      "description": "A new container is created in the Tag Manager account."
+    },
+    {
+      "label": "Container removed",
+      "description": "A container is deleted from the Tag Manager account."
+    }
+  ],
+  "fields": [
+    {
+      "label": "OAuth Client ID",
+      "required": true
+    },
+    {
+      "label": "OAuth Client Secret",
+      "required": true
+    },
+    {
+      "label": "Tag Manager API requests per 100 seconds",
+      "required": false
+    }
+  ],
+  "docsUrl": "https://developers.google.com/tag-platform/tag-manager/api/v2",
+  "prompts": [
+    {
+      "prompt": "Audit our main container and list tags that never fire or still send to Universal Analytics",
+      "tools": [
+        "list_containers",
+        "audit_container"
+      ],
+      "answer": "Your main container has 41 tags. 5 never fire, including an old Hotjar test, and 3 still send to Universal Analytics. I would remove the 5 dead tags and migrate those 3."
+    },
+    {
+      "prompt": "Add a GA4 event tag for the sign_up dataLayer event with the method parameter",
+      "tools": [
+        "create_ga4_event_tag",
+        "diff_workspace"
+      ],
+      "answer": "Done. A GA4 event tag now fires on the sign_up dataLayer event, passing the method parameter. The workspace diff shows 1 new tag and no other changes."
+    },
+    {
+      "prompt": "Show me what publishing the workspace would change, then publish it as Checkout fixes",
+      "tools": [
+        "get_workspace_status",
+        "diff_workspace",
+        "publish_workspace"
+      ],
+      "answer": "Publishing would add 1 tag, change 2 triggers and delete none. Done. The workspace is published as Checkout fixes and is now live as version 27."
+    },
+    {
+      "prompt": "What changed between the live version and the one before it? Roll back if the checkout tag broke",
+      "tools": [
+        "list_versions",
+        "compare_versions",
+        "publish_version"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Google Tag Manager?",
+      "a": "Yes. Awwtomation hosts a Google Tag Manager MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Google Tag Manager to Claude?",
+      "a": "Connect Google Tag Manager in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Google Tag Manager with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Google Tag Manager. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Google Tag Manager?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Why do some Tag Manager calls wait or get refused?",
+      "a": "Google allows only 25 Tag Manager API requests per 100 seconds and 10,000 a day per Google Cloud project, shared by everything that uses that project. Awwtomation spaces calls to stay inside it: a call that would go over waits a few seconds, or is refused with the time to retry and nothing sent. Bulk reads such as get_live_version return a whole container in one call. If Google raises your quota, enter the new number in the optional field."
+    },
+    {
+      "q": "Which permissions does Google's consent screen ask for?",
+      "a": "Six Tag Manager permissions, each with its own checkbox: edit containers, edit container versions, publish, delete containers, manage users and manage accounts. Leave them all ticked. A permission left off does not break the connection, but the tools that need it refuse with a message naming it, before anything is sent. Your own role in Tag Manager still applies on top: Read, Edit, Approve or Publish on each container, and Administrator for managing users."
+    },
+    {
+      "q": "Does an edit go straight to my website?",
+      "a": "No. Changes to tags, triggers and variables land in a workspace, which is a draft. Nothing reaches the site until it is published. diff_workspace shows every tag, trigger and variable that would change against the live version, with Custom HTML and JavaScript changes flagged, and quick_preview_workspace builds a preview. publish_workspace then creates the version and makes it live in one call. To roll back, publish_version publishes an earlier version."
+    }
+  ]
+}

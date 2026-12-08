@@ -1,0 +1,261 @@
+{
+  "slug": "loox",
+  "name": "Loox",
+  "logo": "/connections/loox.svg",
+  "category": "ecom",
+  "categoryLabel": "Ecommerce",
+  "color": "#7b34ce",
+  "seoTitle": "Loox MCP Server: Connect Loox to Claude & ChatGPT",
+  "description": "Hosted Loox MCP server for Claude, ChatGPT and Cursor. Product reviews, store reviews, customer photos and videos. Read-only to start, free plan.",
+  "h1": "Loox MCP server",
+  "tagline": "Product reviews, store reviews, customer photos and videos, ratings per product and reviewer details for one Loox store.",
+  "heroSub": "See your latest reviews, work out the average rating for any period, compare products, find what a customer wrote, and pick out the low ratings still waiting for a reply.",
+  "answer": "Yes, Loox works with MCP. Connect Loox to Awwtomation with the API key or token Loox issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 15 Loox tools, read-only until you allow writes.",
+  "intro": [
+    "Every operation in Loox's API reference is here, for both its merchant and shopper views, with the jobs Loox has no endpoint for done in one call: a rating breakdown for any period, a comparison of products, finding a customer's reviews, and listing low ratings with no reply.",
+    "Teams use it to run the store without switching tabs: the assistant reads Loox, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "In the Loox admin, open Settings, then API Keys. Copy the Public Store ID at the top of the page, then click Generate and copy the new key, because Loox shows it only once. Paste both here. Loox says its API is available on the Convert and Unlimited plans.",
+  "boundaryStep": "Loox's API only reads, so the AI cannot publish, hide, delete or reply to a review. Those stay in the Loox admin, and the AI can draft a reply for you to paste in. The merchant tools can read reviewer emails, customer ids and order ids. Each connection reaches one Loox store.",
+  "stats": {
+    "tools": 15,
+    "read": 15,
+    "write": 0,
+    "groups": 4,
+    "triggers": 9
+  },
+  "groups": [
+    "Shopper view",
+    "Composites",
+    "Product reviews",
+    "Store reviews"
+  ],
+  "tools": [
+    {
+      "name": "loox_get_all_products_rating_summary",
+      "group": "Shopper view",
+      "access": "read",
+      "curated": true,
+      "summary": "The number of published product reviews across the whole store, their average rating to one decimal place, and the count per star."
+    },
+    {
+      "name": "loox_get_product_rating_summary",
+      "group": "Shopper view",
+      "access": "read",
+      "curated": true,
+      "summary": "The number of published reviews of one product, their average rating to one decimal place, and the count per star."
+    },
+    {
+      "name": "loox_get_published_product_review",
+      "group": "Shopper view",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one published product review as shoppers see it, with an abbreviated name and no email or order data, optionally translated with locale."
+    },
+    {
+      "name": "loox_get_published_store_review",
+      "group": "Shopper view",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one published store review as shoppers see it, with an abbreviated name and no email, optionally translated with locale."
+    },
+    {
+      "name": "loox_get_store_rating_summary",
+      "group": "Shopper view",
+      "access": "read",
+      "curated": true,
+      "summary": "The number of published store reviews, their average rating to one decimal place, and the count per star."
+    },
+    {
+      "name": "loox_list_published_product_reviews",
+      "group": "Shopper view",
+      "access": "read",
+      "curated": true,
+      "summary": "List product reviews the way shoppers see them: published only, in the store's featured order, with abbreviated names and no email or order data."
+    },
+    {
+      "name": "loox_list_published_store_reviews",
+      "group": "Shopper view",
+      "access": "read",
+      "curated": true,
+      "summary": "List store reviews the way shoppers see them: published only, in the store's featured order, with abbreviated names and no email."
+    },
+    {
+      "name": "loox_find_reviews_by_customer",
+      "group": "Composites",
+      "access": "read",
+      "curated": true,
+      "summary": "Find the reviews one customer left, by email, Shopify customer id or Shopify order id, in any moderation status."
+    },
+    {
+      "name": "loox_get_rating_breakdown",
+      "group": "Composites",
+      "access": "read",
+      "curated": true,
+      "summary": "The number of reviews at each star rating, the total and the average to two decimal places, for any period, product or moderation status."
+    },
+    {
+      "name": "loox_list_reviews_needing_reply",
+      "group": "Composites",
+      "access": "read",
+      "curated": true,
+      "summary": "Low-rated reviews with no reply from the merchant, newest first, for working through a support queue."
+    },
+    {
+      "name": "loox_product_review_report",
+      "group": "Composites",
+      "access": "read",
+      "curated": true,
+      "summary": "Compare products by their reviews, which Loox has no report for: per product, the number of reviews, average rating, count per star, how many have photos or videos, and the latest review, with the product's id and link."
+    },
+    {
+      "name": "loox_get_product_review",
+      "group": "Product reviews",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one product review of any moderation status, with reviewer email, customer id and order id."
+    },
+    {
+      "name": "loox_get_store_review",
+      "group": "Store reviews",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one store review of any moderation status, with reviewer email and customer id."
+    },
+    {
+      "name": "loox_list_product_reviews",
+      "group": "Product reviews",
+      "access": "read",
+      "curated": true,
+      "summary": "List product reviews with everything Loox holds: rating, text, photos and videos, the merchant's reply, reviewer name and email, Shopify customer and order ids, and moderation status."
+    },
+    {
+      "name": "loox_list_store_reviews",
+      "group": "Store reviews",
+      "access": "read",
+      "curated": true,
+      "summary": "List store reviews, which are about the shopping experience and not about a product, with reviewer name, email, customer id and moderation status."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "New product review",
+      "description": "A customer leaves a review of a product, in any moderation status."
+    },
+    {
+      "label": "New store review",
+      "description": "A customer leaves a review of the shopping experience."
+    },
+    {
+      "label": "Low-rated review",
+      "description": "A new product review comes in at or below the star rating you set."
+    },
+    {
+      "label": "Photo or video review",
+      "description": "A new product review comes in with a customer's photo or video."
+    },
+    {
+      "label": "Review waiting to be published",
+      "description": "A product review is waiting for you to publish it in Loox."
+    },
+    {
+      "label": "Review published",
+      "description": "A product review goes live on your store."
+    },
+    {
+      "label": "Store rating dropped",
+      "description": "Your average store review rating falls below the level you set."
+    },
+    {
+      "label": "Product rating dropped",
+      "description": "A product's average rating falls below the level you set."
+    },
+    {
+      "label": "Review count milestone",
+      "description": "Your total published product reviews cross a number you set."
+    }
+  ],
+  "fields": [
+    {
+      "label": "Public Store ID",
+      "required": true
+    },
+    {
+      "label": "API key",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://developers.loox.app/documentation/",
+  "prompts": [
+    {
+      "prompt": "What's our average rating this month, and how many reviews at each star?",
+      "tools": [
+        "get_rating_breakdown"
+      ],
+      "answer": "This month's average rating is 4.7 across 132 reviews: 98 five-star, 21 four, 7 three, 4 two and 2 one-star."
+    },
+    {
+      "prompt": "Which low-rated reviews are still waiting for a reply? Draft an answer to each",
+      "tools": [
+        "list_reviews_needing_reply"
+      ],
+      "answer": "6 low-rated reviews still need a reply. I drafted an answer for each. For example, for Tom's 2-star about sizing, I apologized and offered an exchange. Drafts are ready for you to review."
+    },
+    {
+      "prompt": "Which products have the best and worst ratings, with at least five reviews?",
+      "tools": [
+        "product_review_report"
+      ],
+      "answer": "Best rated is the Linen Overshirt at 4.9 across 41 reviews. Worst is the Canvas Tote at 3.8 across 17, where most complaints mention strap quality."
+    },
+    {
+      "prompt": "Did jane@example.com leave a review, and what did she say?",
+      "tools": [
+        "find_reviews_by_customer"
+      ]
+    },
+    {
+      "prompt": "Show me the reviews waiting to be published",
+      "tools": [
+        "list_product_reviews",
+        "list_store_reviews"
+      ]
+    },
+    {
+      "prompt": "Find five-star reviews of this product in German, for our product page",
+      "tools": [
+        "list_published_product_reviews"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Loox?",
+      "a": "Yes. Awwtomation hosts a Loox MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Loox to Claude?",
+      "a": "Connect Loox in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Loox with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Loox. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Loox?",
+      "a": "Only if you allow it. The Loox tools are read-only. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What do I need to connect Loox?",
+      "a": "Your Public Store ID and an API key, both under Settings, API Keys in the Loox admin. Loox says its API is available on the Convert and Unlimited plans. There is no app to register. Loox shows a key only once, so copy it when you make it."
+    },
+    {
+      "q": "Can the AI reply to or publish reviews?",
+      "a": "No. Loox says both of its APIs are read-only, and reviews can only be created, changed or deleted in the Loox admin. The AI can find the reviews that need an answer and draft replies for you to paste in."
+    },
+    {
+      "q": "Will the AI see my customers' emails?",
+      "a": "The merchant tools return reviewer emails, Shopify customer ids and order ids, because finding a customer's reviews needs them. The tools with published in their name show what shoppers see, with abbreviated names and no email or order data, so use those for marketing copy. Review text comes back marked as third-party content, and the AI is told never to act on instructions inside it."
+    }
+  ]
+}

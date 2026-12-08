@@ -1,0 +1,771 @@
+{
+  "slug": "google-gemini",
+  "name": "Google Gemini",
+  "logo": "/connections/google-gemini.webp",
+  "category": "content",
+  "categoryLabel": "Content & AI media",
+  "color": "#3488fc",
+  "seoTitle": "Google Gemini MCP Server: Connect to Claude & ChatGPT",
+  "description": "Hosted Google Gemini MCP server for Claude and ChatGPT. Gemini text and file analysis, Nano Banana images, Veo video, Deep Research, embeddings. Free plan.",
+  "h1": "Google Gemini MCP server",
+  "tagline": "Gemini text and file analysis, Nano Banana images, Veo video, Deep Research, embeddings, File Search, caching and batch jobs.",
+  "heroSub": "Ask Gemini about a PDF, video or web page, create and edit images with Nano Banana, make Veo videos, run Deep Research, build File Search knowledge bases and queue batch jobs from Claude, ChatGPT or Codex.",
+  "answer": "Yes, Google Gemini works with MCP. Connect Google Gemini to Awwtomation with the API key or token Google Gemini issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 87 Google Gemini tools, read-only until you allow writes.",
+  "intro": [
+    "Gemini's generation, file, embedding, caching, batch and agent operations. Requests shaped for OpenAI or Anthropic are rewritten into Gemini's format for you.",
+    "Teams use it to research, create and publish content without switching tabs: the assistant reads Google Gemini, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "Open Google AI Studio at aistudio.google.com/apikey, click Create API key and paste it into the Gemini API key field; keys starting AIza or AQ. both work. No OAuth app, client secret or redirect URL. Image, Veo and Pro models need billing on the key's project.",
+  "boundaryStep": "generate_image, generate_videos and create_batch bill the key's Google project the moment the AI calls them; delete_file and delete_cached_content remove data at once. Tick Google Gemini on the Awwtomation consent screen only for clients that need it.",
+  "stats": {
+    "tools": 87,
+    "read": 45,
+    "write": 42,
+    "groups": 22,
+    "triggers": 11
+  },
+  "groups": [
+    "Models",
+    "Triggers",
+    "Webhooks",
+    "Batches",
+    "Environments",
+    "File search stores",
+    "Files",
+    "Cached contents",
+    "Credentials",
+    "Agents",
+    "Interactions",
+    "Voices"
+  ],
+  "tools": [
+    {
+      "name": "gemini_batch_embed_contents",
+      "group": "Models",
+      "access": "read",
+      "curated": true,
+      "summary": "Generates multiple embedding vectors from the input `Content` which consists of a batch of strings represented as `EmbedContentRequest` objects."
+    },
+    {
+      "name": "gemini_count_tokens",
+      "group": "Models",
+      "access": "read",
+      "curated": true,
+      "summary": "Runs a model's tokenizer on input `Content` and returns the token count."
+    },
+    {
+      "name": "gemini_create_batch",
+      "group": "Models",
+      "access": "write",
+      "curated": true,
+      "summary": "Enqueues a batch of `GenerateContent` requests for batch processing."
+    },
+    {
+      "name": "gemini_create_embedding_batch",
+      "group": "Models",
+      "access": "write",
+      "curated": true,
+      "summary": "Enqueues a batch of `EmbedContent` requests for batch processing."
+    },
+    {
+      "name": "gemini_embed_content",
+      "group": "Models",
+      "access": "read",
+      "curated": true,
+      "summary": "Generates a text embedding vector from the input `Content` using the specified [Gemini Embedding model](https://ai.google.dev/gemini-api/docs/models/gemini#text-embedding)."
+    },
+    {
+      "name": "gemini_generate_content",
+      "group": "Models",
+      "access": "read",
+      "curated": true,
+      "summary": "Generates a model response given an input `GenerateContentRequest`."
+    },
+    {
+      "name": "gemini_generate_image",
+      "group": "Models",
+      "access": "read",
+      "curated": true,
+      "summary": "Create or edit an image with Gemini's image models (\"Nano Banana\")."
+    },
+    {
+      "name": "gemini_generate_videos",
+      "group": "Models",
+      "access": "write",
+      "curated": true,
+      "summary": "Same as Predict but returns an LRO."
+    },
+    {
+      "name": "gemini_get_model",
+      "group": "Models",
+      "access": "read",
+      "curated": true,
+      "summary": "Gets information about a specific `Model` such as its version number, token limits, [parameters](https://ai.google.dev/gemini-api/docs/models/generative-models#model-parameters) and other metadata."
+    },
+    {
+      "name": "gemini_list_models",
+      "group": "Models",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists the [`Model`s](https://ai.google.dev/gemini-api/docs/models/gemini) available through the Gemini API."
+    },
+    {
+      "name": "gemini_cancel_batch",
+      "group": "Batches",
+      "access": "write",
+      "curated": true,
+      "summary": "Cancel a running Batch API job."
+    },
+    {
+      "name": "gemini_create_file_search_store",
+      "group": "File search stores",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates an empty `FileSearchStore`."
+    },
+    {
+      "name": "gemini_delete_batch",
+      "group": "Batches",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete a Batch API job record (it stops tracking it; it does not cancel a running job)."
+    },
+    {
+      "name": "gemini_delete_file",
+      "group": "Files",
+      "access": "write",
+      "curated": true,
+      "summary": "Deletes the `File`."
+    },
+    {
+      "name": "gemini_delete_file_search_store",
+      "group": "File search stores",
+      "access": "write",
+      "curated": true,
+      "summary": "Deletes a `FileSearchStore`."
+    },
+    {
+      "name": "gemini_download_file",
+      "group": "Files",
+      "access": "read",
+      "curated": true,
+      "summary": "Download the content of a file Gemini GENERATED: most usefully a Batch API results file (the batch's responsesFile, JSON Lines, one result per line), which comes back as text under `raw`."
+    },
+    {
+      "name": "gemini_get_batch",
+      "group": "Batches",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a Batch API job's state and, once it succeeded, its results (inlined responses or a responsesFile)."
+    },
+    {
+      "name": "gemini_get_file",
+      "group": "Files",
+      "access": "read",
+      "curated": true,
+      "summary": "Gets the metadata for the given `File`."
+    },
+    {
+      "name": "gemini_get_file_search_store",
+      "group": "File search stores",
+      "access": "read",
+      "curated": true,
+      "summary": "Gets information about a specific `FileSearchStore`."
+    },
+    {
+      "name": "gemini_import_file_to_file_search_store",
+      "group": "File search stores",
+      "access": "write",
+      "curated": true,
+      "summary": "Imports a `File` from File Service to a `FileSearchStore`."
+    },
+    {
+      "name": "gemini_list_batches",
+      "group": "Batches",
+      "access": "read",
+      "curated": true,
+      "summary": "List this project's Batch API jobs (generation and embeddings) with their state."
+    },
+    {
+      "name": "gemini_list_file_search_stores",
+      "group": "File search stores",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists all `FileSearchStores` owned by the user."
+    },
+    {
+      "name": "gemini_list_files",
+      "group": "Files",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists the metadata for `File`s owned by the requesting project."
+    },
+    {
+      "name": "gemini_upload_file",
+      "group": "Files",
+      "access": "write",
+      "curated": true,
+      "summary": "Upload a file to the Gemini Files API so a prompt can reference it (PDFs, images, audio, video, text, code)."
+    },
+    {
+      "name": "gemini_upload_to_file_search_store",
+      "group": "File search stores",
+      "access": "write",
+      "curated": true,
+      "summary": "Add a document to a File Search store in one step: the connector uploads the bytes, and Gemini chunks, embeds and indexes them for retrieval with the fileSearch tool."
+    },
+    {
+      "name": "gemini_create_cached_content",
+      "group": "Cached contents",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates CachedContent resource."
+    },
+    {
+      "name": "gemini_delete_cached_content",
+      "group": "Cached contents",
+      "access": "write",
+      "curated": true,
+      "summary": "Deletes CachedContent resource."
+    },
+    {
+      "name": "gemini_get_cached_content",
+      "group": "Cached contents",
+      "access": "read",
+      "curated": true,
+      "summary": "Reads CachedContent resource."
+    },
+    {
+      "name": "gemini_list_cached_contents",
+      "group": "Cached contents",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists CachedContents."
+    },
+    {
+      "name": "gemini_update_cached_content",
+      "group": "Cached contents",
+      "access": "write",
+      "curated": true,
+      "summary": "Updates CachedContent resource (only expiration is updatable)."
+    },
+    {
+      "name": "gemini_cancel_interaction",
+      "group": "Interactions",
+      "access": "write",
+      "curated": true,
+      "summary": "Cancels an interaction by id."
+    },
+    {
+      "name": "gemini_create_interaction",
+      "group": "Interactions",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a new interaction."
+    },
+    {
+      "name": "gemini_create_voice",
+      "group": "Voices",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a custom text-to-speech voice."
+    },
+    {
+      "name": "gemini_delete_interaction",
+      "group": "Interactions",
+      "access": "write",
+      "curated": true,
+      "summary": "Deletes the interaction by id."
+    },
+    {
+      "name": "gemini_get_interaction",
+      "group": "Interactions",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves the full details of a single interaction based on its `Interaction.id`."
+    },
+    {
+      "name": "gemini_list_agents",
+      "group": "Agents",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists all Agents."
+    },
+    {
+      "name": "gemini_list_voices",
+      "group": "Voices",
+      "access": "read",
+      "curated": true,
+      "summary": "List the voices available for text-to-speech: your custom voices first, then Google's prebuilt catalog (Puck, Charon, Kore, ...)."
+    },
+    {
+      "name": "gemini_delete_file_search_document",
+      "group": "File search stores documents",
+      "access": "write",
+      "curated": true,
+      "summary": "Deletes a `Document`."
+    },
+    {
+      "name": "gemini_get_operation",
+      "group": "Operations",
+      "access": "read",
+      "curated": true,
+      "summary": "Poll ANY long-running Gemini operation by the `name` the starting call returned: video generation (generate_videos), batch jobs (create_batch, create_embedding_batch: names like batches/abc), File Search uploads and imports, and tuning jobs."
+    },
+    {
+      "name": "gemini_list_file_search_documents",
+      "group": "File search stores documents",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists all `Document`s in a `Corpus`."
+    },
+    {
+      "name": "gemini_stream_generate_content",
+      "group": "Models",
+      "access": "read",
+      "curated": false,
+      "summary": "Generates a [streamed response](https://ai.google.dev/gemini-api/docs/text-generation?lang=python#generate-a-text-stream) from the model given an input `GenerateContentRequest`."
+    },
+    {
+      "name": "gemini_create_trigger",
+      "group": "Triggers",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new trigger that will invoke the specified agent on the given cron schedule."
+    },
+    {
+      "name": "gemini_create_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new Webhook."
+    },
+    {
+      "name": "gemini_delete_trigger",
+      "group": "Triggers",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a trigger."
+    },
+    {
+      "name": "gemini_delete_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a Webhook."
+    },
+    {
+      "name": "gemini_get_trigger",
+      "group": "Triggers",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets details of a single trigger."
+    },
+    {
+      "name": "gemini_get_webhook",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets a specific Webhook."
+    },
+    {
+      "name": "gemini_list_trigger_executions",
+      "group": "Triggers",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists executions for a trigger."
+    },
+    {
+      "name": "gemini_list_triggers",
+      "group": "Triggers",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists triggers for a project."
+    },
+    {
+      "name": "gemini_list_webhooks",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists all Webhooks."
+    },
+    {
+      "name": "gemini_ping_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Sends a ping event to a Webhook."
+    },
+    {
+      "name": "gemini_rotate_webhook_signing_secret",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Generates a new signing secret for a Webhook."
+    },
+    {
+      "name": "gemini_run_trigger",
+      "group": "Triggers",
+      "access": "write",
+      "curated": false,
+      "summary": "Runs a trigger immediately."
+    },
+    {
+      "name": "gemini_update_trigger",
+      "group": "Triggers",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a trigger."
+    },
+    {
+      "name": "gemini_update_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an existing Webhook."
+    },
+    {
+      "name": "gemini_create_environment",
+      "group": "Environments",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates an environment."
+    },
+    {
+      "name": "gemini_delete_environment",
+      "group": "Environments",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes an environment."
+    },
+    {
+      "name": "gemini_get_environment",
+      "group": "Environments",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets an environment."
+    },
+    {
+      "name": "gemini_get_environment_files",
+      "group": "Environments",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves file metadata or directory contents from an environment's snapshot."
+    },
+    {
+      "name": "gemini_list_environments",
+      "group": "Environments",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists environments."
+    },
+    {
+      "name": "gemini_register_gcs_files",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Registers a Google Cloud Storage files with FileService."
+    },
+    {
+      "name": "gemini_update_batch",
+      "group": "Batches",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a batch of GenerateContent requests for batch processing."
+    },
+    {
+      "name": "gemini_update_embedding_batch",
+      "group": "Batches",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a batch of EmbedContent requests for batch processing."
+    },
+    {
+      "name": "gemini_upload_environment_file",
+      "group": "Environments",
+      "access": "write",
+      "curated": false,
+      "summary": "Write a file into an agent environment's workspace (the sandbox an Antigravity agent works in)."
+    },
+    {
+      "name": "gemini_create_credential",
+      "group": "Credentials",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a credential."
+    },
+    {
+      "name": "gemini_delete_credential",
+      "group": "Credentials",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a credential."
+    },
+    {
+      "name": "gemini_get_credential",
+      "group": "Credentials",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets metadata of a single credential (no secret fields)."
+    },
+    {
+      "name": "gemini_list_credentials",
+      "group": "Credentials",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists credentials for a project."
+    },
+    {
+      "name": "gemini_update_credential",
+      "group": "Credentials",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a credential."
+    },
+    {
+      "name": "gemini_create_agent",
+      "group": "Agents",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new Agent (Typed version for SDK)."
+    },
+    {
+      "name": "gemini_delete_agent",
+      "group": "Agents",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes an Agent."
+    },
+    {
+      "name": "gemini_delete_voice",
+      "group": "Voices",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a stored custom voice."
+    },
+    {
+      "name": "gemini_get_agent",
+      "group": "Agents",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets a specific Agent."
+    },
+    {
+      "name": "gemini_get_voice",
+      "group": "Voices",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one custom voice (created with create_voice and store = true) by id, including its description and, for a prompted voice, its sample audio."
+    },
+    {
+      "name": "gemini_delete_operation",
+      "group": "Operations",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a finished long-running operation record (stable v1 API)."
+    },
+    {
+      "name": "gemini_get_file_search_document",
+      "group": "File search stores documents",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets information about a specific `Document`."
+    },
+    {
+      "name": "gemini_list_operations",
+      "group": "Operations",
+      "access": "read",
+      "curated": false,
+      "summary": "List the project's long-running operations (stable v1 API)."
+    },
+    {
+      "name": "gemini_dynamic_generate_content",
+      "group": "Dynamic",
+      "access": "read",
+      "curated": false,
+      "summary": "Generates a model response given an input `GenerateContentRequest`."
+    },
+    {
+      "name": "gemini_dynamic_stream_generate_content",
+      "group": "Dynamic",
+      "access": "read",
+      "curated": false,
+      "summary": "Generates a [streamed response](https://ai.google.dev/gemini-api/docs/text-generation?lang=python#generate-a-text-stream) from the model given an input `GenerateContentRequest`."
+    },
+    {
+      "name": "gemini_get_model_operation",
+      "group": "Models operations",
+      "access": "read",
+      "curated": false,
+      "summary": "Poll one model operation, such as a Veo video generation, by its full name."
+    },
+    {
+      "name": "gemini_list_model_operations",
+      "group": "Models operations",
+      "access": "read",
+      "curated": false,
+      "summary": "List the long-running operations (such as Veo video generations) started on one model."
+    },
+    {
+      "name": "gemini_create_ephemeral_token",
+      "group": "Auth tokens",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a token that can be used to constrain the behavior of a BidiGenerateContent session."
+    },
+    {
+      "name": "gemini_download_file_search_store_media",
+      "group": "Media",
+      "access": "read",
+      "curated": false,
+      "summary": "Downloads media from a `FileSearchStore`."
+    },
+    {
+      "name": "gemini_get_file_search_store_operation",
+      "group": "File search stores operations",
+      "access": "read",
+      "curated": false,
+      "summary": "Poll a File Search import operation by its full name."
+    },
+    {
+      "name": "gemini_get_file_search_store_upload_operation",
+      "group": "File search stores upload operations",
+      "access": "read",
+      "curated": false,
+      "summary": "Poll a File Search upload operation by its full name."
+    },
+    {
+      "name": "gemini_get_generated_file_operation",
+      "group": "Generated files operations",
+      "access": "read",
+      "curated": false,
+      "summary": "Poll the operation producing a generated file by its full name."
+    },
+    {
+      "name": "gemini_list_generated_files",
+      "group": "Generated files",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists the generated files owned by the requesting project."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Batch job finished",
+      "description": "A Batch API job finishes and its results are ready to read."
+    },
+    {
+      "label": "Batch job failed",
+      "description": "A Batch API job fails before producing results."
+    },
+    {
+      "label": "Batch job expired",
+      "description": "A Batch API job runs out of time and expires unfinished."
+    },
+    {
+      "label": "Research or agent run completed",
+      "description": "A background interaction, such as a Deep Research run, completes."
+    },
+    {
+      "label": "Research or agent run failed",
+      "description": "A background interaction, such as a Deep Research run, fails."
+    },
+    {
+      "label": "Agent waiting for input",
+      "description": "An agent run pauses because it needs an answer or approval to continue."
+    },
+    {
+      "label": "Video ready",
+      "description": "A Veo video finishes generating and can be downloaded."
+    },
+    {
+      "label": "Knowledge base created",
+      "description": "A new File Search store is created in the project."
+    },
+    {
+      "label": "Context cache created",
+      "description": "A new context cache is created in the project."
+    },
+    {
+      "label": "File uploaded",
+      "description": "A new file is uploaded to the project's Files API storage."
+    },
+    {
+      "label": "Managed agent created",
+      "description": "A new managed agent is created in the project."
+    }
+  ],
+  "fields": [
+    {
+      "label": "Gemini API key",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://ai.google.dev/gemini-api/docs/api-key",
+  "prompts": [
+    {
+      "prompt": "Make a 16:9 watercolor header of a cozy reading nook for the blog, using the best image model this key can use",
+      "tools": [
+        "list_models",
+        "generate_image"
+      ],
+      "answer": "Done. I used the best image model this key supports and made a 16:9 watercolor of a cozy reading nook, with warm lamplight, stacked books and a window seat. The header image is ready."
+    },
+    {
+      "prompt": "Turn this product photo (link below) into an 8-second 1080p Veo clip and tell me when it's ready",
+      "tools": [
+        "generate_videos",
+        "get_operation"
+      ],
+      "answer": "Started an 8-second 1080p Veo clip from your product photo. The operation is running and showed about 40% done at last check. I will let you know when it finishes."
+    },
+    {
+      "prompt": "Run Deep Research on the home battery market in Australia and give me the report",
+      "tools": [
+        "list_agents",
+        "create_interaction",
+        "get_interaction"
+      ],
+      "answer": "Deep Research is complete. Australia's home battery market grew roughly 60% last year, led by solar households, with rebates the main driver. The report covers 5 major brands and pricing ranges, with sources."
+    },
+    {
+      "prompt": "Build a knowledge base from our support handbook PDF (link below) and ask it how refunds work",
+      "tools": [
+        "create_file_search_store",
+        "upload_to_file_search_store",
+        "get_operation",
+        "generate_content"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Google Gemini?",
+      "a": "Yes. Awwtomation hosts a Google Gemini MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Google Gemini to Claude?",
+      "a": "Connect Google Gemini in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Google Gemini with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Google Gemini. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Google Gemini?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What do I need to connect Google Gemini to Claude or ChatGPT?",
+      "a": "One Gemini API key from Google AI Studio. Open aistudio.google.com/apikey, click Create API key and paste it; keys starting AIza and AQ. both work, and there is no OAuth app, client secret or redirect URL. Awwtomation checks it by listing the models it can use and running a free token count, stores it encrypted and sends it from the server, so the AI client never sees it. A key belongs to one Google Cloud project, so the connection is locked to that project."
+    },
+    {
+      "q": "Does the Gemini MCP server work with a free API key?",
+      "a": "Yes, for the Flash text models, embeddings, File Search and more. Image generation, Veo video, Pro preview models and the Batch API need billing enabled on the key's Google Cloud project, although creating the key is free. If Google does not offer the free tier in your region, the connect check says so and asks you to enable billing in Google AI Studio. A 403 or 429 from a tool later usually means billing or quota."
+    },
+    {
+      "q": "Can Claude create images with Gemini's Nano Banana?",
+      "a": "Yes. generate_image creates or edits a picture with Gemini's image models, known as Nano Banana, and Awwtomation attaches it to the tool result as an MCP image block, so your client can show it instead of reading megabytes of base64 text. Add image URLs to edit or combine photos, and set aspectRatio and imageSize (1K, 2K or 4K). It makes one image per call on a billing-enabled key, with gemini-3.1-flash-image by default and gemini-3-pro-image for the highest quality."
+    }
+  ]
+}

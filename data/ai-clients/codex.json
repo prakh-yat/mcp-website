@@ -1,0 +1,124 @@
+{
+  "slug": "codex",
+  "name": "Codex",
+  "logo": "/ai-clients/codex.svg",
+  "group": "editor",
+  "seoTitle": "Codex MCP Server Setup: Connect 320+ Business Tools",
+  "description": "Add Awwtomation MCP to Codex with two lines in config.toml and codex mcp login. One OAuth sign-in gives the CLI and IDE extension 320+ business tools.",
+  "h1": "Codex MCP server for Shopify, Stripe and the rest of your business tools",
+  "heroSub": "Add Awwtomation to ~/.codex/config.toml and run one login command. Codex can then read real orders, payments, issues and analytics next to the repository it is working in. No API keys and no server to run.",
+  "quickAnswer": "To add an MCP server to Codex, put a [mcp_servers.awwtomation] table with url = \"https://app.awwtomation.com/mcp\" in ~/.codex/config.toml, or run codex mcp add awwtomation --url https://app.awwtomation.com/mcp. Then run codex mcp login awwtomation and approve the consent screen.",
+  "surfaces": [
+    {
+      "name": "Codex CLI",
+      "where": "Terminal",
+      "status": "supported",
+      "auth": "OAuth in the browser, with codex mcp login"
+    },
+    {
+      "name": "Codex IDE extension",
+      "where": "Your editor",
+      "status": "supported",
+      "auth": "Shares the CLI's config.toml and sign-in"
+    },
+    {
+      "name": "ChatGPT desktop app",
+      "where": "Desktop",
+      "status": "supported",
+      "auth": "Shares the same config. Select Authenticate when asked"
+    },
+    {
+      "name": "ChatGPT on the web",
+      "where": "chatgpt.com",
+      "status": "not-available",
+      "auth": "Does not read Codex config files. Add Awwtomation as a ChatGPT plugin instead"
+    }
+  ],
+  "steps": [
+    {
+      "title": "Connect your tools in Awwtomation",
+      "text": "Sign in at app.awwtomation.com and connect the tools you want, for example Shopify, HubSpot or Stripe. Connections start read-only."
+    },
+    {
+      "title": "Register the server",
+      "text": "Add this table to ~/.codex/config.toml. To scope it to one trusted project, put it in .codex/config.toml in that project instead. Or let the CLI write it with codex mcp add awwtomation --url https://app.awwtomation.com/mcp.",
+      "code": {
+        "label": "~/.codex/config.toml",
+        "value": "[mcp_servers.awwtomation]\nurl = \"https://app.awwtomation.com/mcp\""
+      }
+    },
+    {
+      "title": "Sign in",
+      "text": "Run the login command. Codex opens the Awwtomation consent screen in your browser and stores the token itself.",
+      "code": {
+        "label": "Terminal",
+        "value": "codex mcp login awwtomation"
+      }
+    },
+    {
+      "title": "Approve the connectors",
+      "text": "On the consent screen, tick only the connectors Codex should reach, then authorize."
+    },
+    {
+      "title": "Confirm it is connected",
+      "text": "List the configured servers, or type /mcp inside Codex to see the active ones. Start with a read-only request.",
+      "code": {
+        "label": "Terminal",
+        "value": "codex mcp list"
+      }
+    }
+  ],
+  "highlights": [
+    {
+      "title": "One config, three surfaces",
+      "text": "OpenAI says the Codex CLI, the IDE extension and the ChatGPT desktop app share the same configuration, so you add Awwtomation once."
+    },
+    {
+      "title": "No headers or tokens",
+      "text": "Leave bearer_token_env_var and http_headers out of the entry. Codex signs in with OAuth and stores the token itself."
+    },
+    {
+      "title": "If login fails, name the registration type",
+      "text": "codex mcp login takes --oauth-client-registration with cimd or dcr. If auto does not complete, run it again with --oauth-client-registration dcr."
+    }
+  ],
+  "prompts": [
+    "Pull three recent Shopify orders so I can type the order model.",
+    "Show me a HubSpot contact with every property we use.",
+    "List the Stripe products and prices this checkout should offer.",
+    "Find the Linear issues assigned to me in this cycle.",
+    "Is the new-checkout PostHog feature flag on, and for what share of users?",
+    "Check the Postman collection still matches the endpoints this file calls."
+  ],
+  "faq": [
+    {
+      "q": "Does Codex support remote MCP servers?",
+      "a": "Yes. OpenAI's Codex docs list Streamable HTTP servers and OAuth as supported. You register a server under mcp_servers in ~/.codex/config.toml with its url, then run codex mcp login."
+    },
+    {
+      "q": "How do I add an MCP server to Codex?",
+      "a": "Add a [mcp_servers.awwtomation] table with url = \"https://app.awwtomation.com/mcp\" to ~/.codex/config.toml, or run codex mcp add awwtomation --url https://app.awwtomation.com/mcp. Then run codex mcp login awwtomation."
+    },
+    {
+      "q": "Do the Codex CLI and the IDE extension share MCP servers?",
+      "a": "Yes. OpenAI says the ChatGPT desktop app, the Codex CLI and the IDE extension share the same configuration, so Awwtomation added once is available in all three."
+    },
+    {
+      "q": "Do I need an API key or a bearer token?",
+      "a": "No. Awwtomation signs Codex in with OAuth, and Codex stores the token itself."
+    },
+    {
+      "q": "How do I check Awwtomation is connected in Codex?",
+      "a": "Run codex mcp list in a terminal, or type /mcp inside Codex to see the active servers. Then ask Codex to run list_connections."
+    },
+    {
+      "q": "Does it work with ChatGPT on the web?",
+      "a": "No. OpenAI says ChatGPT web does not read local Codex configuration files. To use Awwtomation there, add it as a custom MCP server from Plugins."
+    }
+  ],
+  "related": [
+    "claude-code",
+    "cursor",
+    "chatgpt"
+  ]
+}

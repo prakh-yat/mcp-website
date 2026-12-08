@@ -1,0 +1,2967 @@
+{
+  "slug": "stripe",
+  "name": "Stripe",
+  "logo": "/connections/stripe.webp",
+  "category": "pay",
+  "categoryLabel": "Payments & finance",
+  "color": "#635bff",
+  "seoTitle": "Stripe MCP Server: Connect Stripe to Claude & ChatGPT",
+  "description": "Hosted Stripe MCP server for Claude and ChatGPT. Payments, customers, subscriptions, invoices, refunds and payouts across one Stripe account. Free plan.",
+  "h1": "Stripe MCP server",
+  "tagline": "Payments, customers, subscriptions, invoices, refunds and payouts across one Stripe account.",
+  "heroSub": "Look up a payment, issue a refund, draft and finalize an invoice, update a subscription, or check what landed in your bank account, all against the one account your secret key belongs to.",
+  "answer": "Yes, Stripe works with MCP. Connect Stripe to Awwtomation with the API key or token Stripe issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 581 Stripe tools, read-only until you allow writes.",
+  "intro": [
+    "Every read and write this connection exposes, charges, customers, subscriptions, invoices, payouts, Treasury, Issuing, plus the webhooks you can watch.",
+    "Teams use it to reconcile money in and money out without switching tabs: the assistant reads Stripe, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "Copy a Secret API key from your Stripe dashboard and paste it into the connect form, that one password field is the whole setup. The connection is locked to the account that owns the key and can't reach another.",
+  "boundaryStep": "Awwtomation does not pause writes for review, so a refund, a payout to your bank or a canceled subscription goes through the moment the AI calls it. Tick Stripe on the Awwtomation consent screen only for clients that should move money, and keep other teammates on read-only.",
+  "stats": {
+    "tools": 581,
+    "read": 258,
+    "write": 323,
+    "groups": 41,
+    "triggers": 26
+  },
+  "groups": [
+    "Test helpers",
+    "Customers",
+    "Treasury",
+    "Issuing",
+    "Accounts",
+    "Terminal",
+    "Billing",
+    "Invoices",
+    "Charges",
+    "Tax",
+    "Payment intents",
+    "Radar"
+  ],
+  "tools": [
+    {
+      "name": "stripe_create_customers",
+      "group": "Customers",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a new customer object."
+    },
+    {
+      "name": "stripe_delete_customers",
+      "group": "Customers",
+      "access": "write",
+      "curated": true,
+      "summary": "Permanently deletes a customer."
+    },
+    {
+      "name": "stripe_get_customers",
+      "group": "Customers",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves a Customer object."
+    },
+    {
+      "name": "stripe_list_customers",
+      "group": "Customers",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns a list of your customers."
+    },
+    {
+      "name": "stripe_search_customers",
+      "group": "Customers",
+      "access": "read",
+      "curated": true,
+      "summary": "Search for customers you’ve previously created using Stripe’s Search Query Language."
+    },
+    {
+      "name": "stripe_update_customers",
+      "group": "Customers",
+      "access": "write",
+      "curated": true,
+      "summary": "Updates the specified customer by setting the values of the parameters passed."
+    },
+    {
+      "name": "stripe_create_invoices",
+      "group": "Invoices",
+      "access": "write",
+      "curated": true,
+      "summary": "This endpoint creates a draft invoice for a given customer."
+    },
+    {
+      "name": "stripe_finalize_invoices",
+      "group": "Invoices",
+      "access": "write",
+      "curated": true,
+      "summary": "Stripe automatically finalizes drafts before sending and attempting payment on invoices."
+    },
+    {
+      "name": "stripe_get_invoices",
+      "group": "Invoices",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves the invoice with the given ID."
+    },
+    {
+      "name": "stripe_list_invoices",
+      "group": "Invoices",
+      "access": "read",
+      "curated": true,
+      "summary": "You can list all invoices, or list the invoices for a specific customer."
+    },
+    {
+      "name": "stripe_pay_invoices",
+      "group": "Invoices",
+      "access": "write",
+      "curated": true,
+      "summary": "Stripe automatically creates and then attempts to collect payment on invoices for customers on subscriptions according to your subscriptions settings."
+    },
+    {
+      "name": "stripe_capture_charges",
+      "group": "Charges",
+      "access": "write",
+      "curated": true,
+      "summary": "Capture the payment of an existing, uncaptured charge that was created with the capture option set to false."
+    },
+    {
+      "name": "stripe_create_charges",
+      "group": "Charges",
+      "access": "write",
+      "curated": true,
+      "summary": "This method is no longer recommended, use the Payment Intents API to initiate a new payment instead."
+    },
+    {
+      "name": "stripe_get_charges",
+      "group": "Charges",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves the details of a charge that has previously been created."
+    },
+    {
+      "name": "stripe_list_charges",
+      "group": "Charges",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns a list of charges you’ve previously created."
+    },
+    {
+      "name": "stripe_cancel_payment_intents",
+      "group": "Payment intents",
+      "access": "write",
+      "curated": true,
+      "summary": "You can cancel a PaymentIntent object when it’s in one of these statuses: requires_payment_method, requires_capture, requires_confirmation, requires_action or, in rare cases, processing."
+    },
+    {
+      "name": "stripe_capture_payment_intents",
+      "group": "Payment intents",
+      "access": "write",
+      "curated": true,
+      "summary": "Capture the funds of an existing uncaptured PaymentIntent when its status is requires_capture."
+    },
+    {
+      "name": "stripe_confirm_payment_intents",
+      "group": "Payment intents",
+      "access": "write",
+      "curated": true,
+      "summary": "Confirm that your customer intends to pay with current or provided payment method."
+    },
+    {
+      "name": "stripe_create_payment_intents",
+      "group": "Payment intents",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a PaymentIntent object."
+    },
+    {
+      "name": "stripe_get_payment_intents",
+      "group": "Payment intents",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves the details of a PaymentIntent that has previously been created."
+    },
+    {
+      "name": "stripe_list_payment_intents",
+      "group": "Payment intents",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns a list of PaymentIntents."
+    },
+    {
+      "name": "stripe_create_products",
+      "group": "Products",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a new product object."
+    },
+    {
+      "name": "stripe_get_products",
+      "group": "Products",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves the details of an existing product."
+    },
+    {
+      "name": "stripe_list_products",
+      "group": "Products",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns a list of your products."
+    },
+    {
+      "name": "stripe_create_subscriptions",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a new subscription on an existing customer."
+    },
+    {
+      "name": "stripe_delete_subscriptions",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": true,
+      "summary": "Cancels a customer’s subscription immediately."
+    },
+    {
+      "name": "stripe_get_subscriptions",
+      "group": "Subscriptions",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves the subscription with the given ID."
+    },
+    {
+      "name": "stripe_list_subscriptions",
+      "group": "Subscriptions",
+      "access": "read",
+      "curated": true,
+      "summary": "By default, returns a list of subscriptions that have not been canceled."
+    },
+    {
+      "name": "stripe_update_subscriptions",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": true,
+      "summary": "Updates an existing subscription to match the specified parameters."
+    },
+    {
+      "name": "stripe_create_checkout_sessions",
+      "group": "Checkout",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a Checkout Session object."
+    },
+    {
+      "name": "stripe_create_payouts",
+      "group": "Payouts",
+      "access": "write",
+      "curated": true,
+      "summary": "To send funds to your own bank account, create a new payout object."
+    },
+    {
+      "name": "stripe_get_checkout_sessions",
+      "group": "Checkout",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves a Checkout Session object."
+    },
+    {
+      "name": "stripe_get_payment_methods",
+      "group": "Payment methods",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves a PaymentMethod object attached to the StripeAccount."
+    },
+    {
+      "name": "stripe_list_payment_methods",
+      "group": "Payment methods",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns a list of all PaymentMethods."
+    },
+    {
+      "name": "stripe_list_payouts",
+      "group": "Payouts",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns a list of existing payouts sent to third-party bank accounts or payouts that Stripe sent to you."
+    },
+    {
+      "name": "stripe_create_invoiceitems",
+      "group": "Invoiceitems",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates an item to be added to a draft invoice (up to 250 items per invoice)."
+    },
+    {
+      "name": "stripe_create_prices",
+      "group": "Prices",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a new Price for an existing Product."
+    },
+    {
+      "name": "stripe_create_refunds",
+      "group": "Refunds",
+      "access": "write",
+      "curated": true,
+      "summary": "When you create a new refund, you must specify a Charge or a PaymentIntent object on which to create it."
+    },
+    {
+      "name": "stripe_get_prices",
+      "group": "Prices",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves the price with the given ID."
+    },
+    {
+      "name": "stripe_list_prices",
+      "group": "Prices",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns a list of your active prices, excluding inline prices."
+    },
+    {
+      "name": "stripe_list_refunds",
+      "group": "Refunds",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns a list of all refunds you created."
+    },
+    {
+      "name": "stripe_list_balance",
+      "group": "Everything else",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves the current account balance, based on the authentication that was used to make the request."
+    },
+    {
+      "name": "stripe_list_balance_transactions",
+      "group": "Everything else",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns a list of transactions that have contributed to the Stripe account balance (e.g., charges, transfers, and so forth)."
+    },
+    {
+      "name": "stripe_list_events",
+      "group": "Everything else",
+      "access": "read",
+      "curated": true,
+      "summary": "List events, going back up to 30 days."
+    },
+    {
+      "name": "stripe_activate_test_helpers_issuing_personalization_designs",
+      "group": "Test helpers",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the status of the specified testmode personalization design object to active."
+    },
+    {
+      "name": "stripe_advance_test_helpers_test_clocks",
+      "group": "Test helpers",
+      "access": "write",
+      "curated": false,
+      "summary": "Starts advancing a test clock to a specified time in the future."
+    },
+    {
+      "name": "stripe_capture_test_helpers_issuing_authorizations",
+      "group": "Test helpers",
+      "access": "write",
+      "curated": false,
+      "summary": "Capture a test-mode authorization."
+    },
+    {
+      "name": "stripe_complete_test_helpers_issuing_settlements",
+      "group": "Test helpers",
+      "access": "write",
+      "curated": false,
+      "summary": "Allows the user to mark an Issuing settlement as complete."
+    },
+    {
+      "name": "stripe_create_issuing_transactions_create_force_capture",
+      "group": "Test helpers",
+      "access": "write",
+      "curated": false,
+      "summary": "Allows the user to capture an arbitrary amount, also known as a forced capture."
+    },
+    {
+      "name": "stripe_create_issuing_transactions_create_unlinked_refund",
+      "group": "Test helpers",
+      "access": "write",
+      "curated": false,
+      "summary": "Allows the user to refund an arbitrary amount, also known as an unlinked refund."
+    },
+    {
+      "name": "stripe_create_test_helpers_confirmation_tokens",
+      "group": "Test helpers",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a test mode Confirmation Token server side for your integration tests."
+    },
+    {
+      "name": "stripe_create_test_helpers_issuing_authorizations",
+      "group": "Test helpers",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a test-mode authorization."
+    },
+    {
+      "name": "stripe_create_test_helpers_issuing_settlements",
+      "group": "Test helpers",
+      "access": "write",
+      "curated": false,
+      "summary": "Allows the user to create an Issuing settlement."
+    },
+    {
+      "name": "stripe_create_test_helpers_test_clocks",
+      "group": "Test helpers",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new test clock that can be attached to new customers and quotes."
+    },
+    {
+      "name": "stripe_create_test_helpers_treasury_outbound_payments_post",
+      "group": "Test helpers",
+      "access": "write",
+      "curated": false,
+      "summary": "Transitions a test mode created OutboundPayment to the posted status."
+    },
+    {
+      "name": "stripe_create_test_helpers_treasury_outbound_transfers_post",
+      "group": "Test helpers",
+      "access": "write",
+      "curated": false,
+      "summary": "Transitions a test mode created OutboundTransfer to the posted status."
+    },
+    {
+      "name": "stripe_create_test_helpers_treasury_received_credits",
+      "group": "Test helpers",
+      "access": "write",
+      "curated": false,
+      "summary": "Use this endpoint to simulate a test mode ReceivedCredit initiated by a third party."
+    },
+    {
+      "name": "stripe_create_test_helpers_treasury_received_debits",
+      "group": "Test helpers",
+      "access": "write",
+      "curated": false,
+      "summary": "Use this endpoint to simulate a test mode ReceivedDebit initiated by a third party."
+    },
+    {
+      "name": "stripe_deactivate_test_helpers_issuing_personalization_designs",
+      "group": "Test helpers",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the status of the specified testmode personalization design object to inactive."
+    },
+    {
+      "name": "stripe_delete_test_helpers_test_clocks",
+      "group": "Test helpers",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a test clock."
+    },
+    {
+      "name": "stripe_deliver_test_helpers_issuing_cards_shipping",
+      "group": "Test helpers",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the shipping status of the specified Issuing Card object to delivered."
+    },
+    {
+      "name": "stripe_expire_test_helpers_issuing_authorizations",
+      "group": "Test helpers",
+      "access": "write",
+      "curated": false,
+      "summary": "Expire a test-mode Authorization."
+    },
+    {
+      "name": "stripe_expire_test_helpers_refunds",
+      "group": "Test helpers",
+      "access": "write",
+      "curated": false,
+      "summary": "Expire a refund with a status of requires_action."
+    },
+    {
+      "name": "stripe_fail_test_helpers_issuing_cards_shipping",
+      "group": "Test helpers",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the shipping status of the specified Issuing Card object to failure."
+    },
+    {
+      "name": "stripe_fail_test_helpers_treasury_inbound_transfers",
+      "group": "Test helpers",
+      "access": "write",
+      "curated": false,
+      "summary": "Transitions a test mode created InboundTransfer to the failed status."
+    },
+    {
+      "name": "stripe_fail_test_helpers_treasury_outbound_payments",
+      "group": "Test helpers",
+      "access": "write",
+      "curated": false,
+      "summary": "Transitions a test mode created OutboundPayment to the failed status."
+    },
+    {
+      "name": "stripe_fail_test_helpers_treasury_outbound_transfers",
+      "group": "Test helpers",
+      "access": "write",
+      "curated": false,
+      "summary": "Transitions a test mode created OutboundTransfer to the failed status."
+    },
+    {
+      "name": "stripe_finalize_amount_test_helpers_issuing_authorizations",
+      "group": "Test helpers",
+      "access": "write",
+      "curated": false,
+      "summary": "Finalize the amount on an Authorization prior to capture, when the initial authorization was for an estimated amount."
+    },
+    {
+      "name": "stripe_fund_cash_balance_test_helpers_customers",
+      "group": "Test helpers",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an incoming testmode bank transfer"
+    },
+    {
+      "name": "stripe_get_test_helpers_test_clocks",
+      "group": "Test helpers",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a test clock."
+    },
+    {
+      "name": "stripe_increment_test_helpers_issuing_authorizations",
+      "group": "Test helpers",
+      "access": "write",
+      "curated": false,
+      "summary": "Increment a test-mode Authorization."
+    },
+    {
+      "name": "stripe_list_test_helpers_test_clocks",
+      "group": "Test helpers",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of your test clocks."
+    },
+    {
+      "name": "stripe_present_payment_method_test_helpers_terminal_readers",
+      "group": "Test helpers",
+      "access": "write",
+      "curated": false,
+      "summary": "Presents a payment method on a simulated reader."
+    },
+    {
+      "name": "stripe_refund_test_helpers_issuing_transactions",
+      "group": "Test helpers",
+      "access": "write",
+      "curated": false,
+      "summary": "Refund a test-mode Transaction."
+    },
+    {
+      "name": "stripe_reject_test_helpers_issuing_personalization_designs",
+      "group": "Test helpers",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the status of the specified testmode personalization design object to rejected."
+    },
+    {
+      "name": "stripe_respond_issuing_authorizations_fraud_challenges",
+      "group": "Test helpers",
+      "access": "write",
+      "curated": false,
+      "summary": "Respond to a fraud challenge on a testmode Issuing authorization, simulating either a confirmation of fraud or a correction of legitimacy."
+    },
+    {
+      "name": "stripe_return_test_helpers_issuing_cards_shipping",
+      "group": "Test helpers",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the shipping status of the specified Issuing Card object to returned."
+    },
+    {
+      "name": "stripe_return_test_helpers_treasury_inbound_transfers",
+      "group": "Test helpers",
+      "access": "write",
+      "curated": false,
+      "summary": "Marks the test mode InboundTransfer object as returned and links the InboundTransfer to a ReceivedDebit."
+    },
+    {
+      "name": "stripe_return_test_helpers_treasury_outbound_payments",
+      "group": "Test helpers",
+      "access": "write",
+      "curated": false,
+      "summary": "Transitions a test mode created OutboundPayment to the returned status."
+    },
+    {
+      "name": "stripe_return_test_helpers_treasury_outbound_transfers",
+      "group": "Test helpers",
+      "access": "write",
+      "curated": false,
+      "summary": "Transitions a test mode created OutboundTransfer to the returned status."
+    },
+    {
+      "name": "stripe_reverse_test_helpers_issuing_authorizations",
+      "group": "Test helpers",
+      "access": "write",
+      "curated": false,
+      "summary": "Reverse a test-mode Authorization."
+    },
+    {
+      "name": "stripe_ship_test_helpers_issuing_cards_shipping",
+      "group": "Test helpers",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the shipping status of the specified Issuing Card object to shipped."
+    },
+    {
+      "name": "stripe_submit_test_helpers_issuing_cards_shipping",
+      "group": "Test helpers",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the shipping status of the specified Issuing Card object to submitted."
+    },
+    {
+      "name": "stripe_succeed_input_collection_test_helpers_terminal_readers",
+      "group": "Test helpers",
+      "access": "write",
+      "curated": false,
+      "summary": "Use this endpoint to trigger a successful input collection on a simulated reader."
+    },
+    {
+      "name": "stripe_succeed_test_helpers_treasury_inbound_transfers",
+      "group": "Test helpers",
+      "access": "write",
+      "curated": false,
+      "summary": "Transitions a test mode created InboundTransfer to the succeeded status."
+    },
+    {
+      "name": "stripe_timeout_input_collection_test_helpers_terminal_readers",
+      "group": "Test helpers",
+      "access": "write",
+      "curated": false,
+      "summary": "Use this endpoint to complete an input collection with a timeout error on a simulated reader."
+    },
+    {
+      "name": "stripe_update_test_helpers_treasury_outbound_payments",
+      "group": "Test helpers",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a test mode created OutboundPayment with tracking details."
+    },
+    {
+      "name": "stripe_update_test_helpers_treasury_outbound_transfers",
+      "group": "Test helpers",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a test mode created OutboundTransfer with tracking details."
+    },
+    {
+      "name": "stripe_create_customers_balance_transactions",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates an immutable transaction that updates the customer’s credit balance."
+    },
+    {
+      "name": "stripe_create_customers_bank_accounts",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "When you create a new credit card, you must specify a customer or recipient on which to create it."
+    },
+    {
+      "name": "stripe_create_customers_cards",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "When you create a new credit card, you must specify a customer or recipient on which to create it."
+    },
+    {
+      "name": "stripe_create_customers_cash_balance",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Changes the settings on a customer’s cash balance."
+    },
+    {
+      "name": "stripe_create_customers_funding_instructions",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Retrieve funding instructions for a customer cash balance."
+    },
+    {
+      "name": "stripe_create_customers_sources",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "When you create a new credit card, you must specify a customer or recipient on which to create it."
+    },
+    {
+      "name": "stripe_create_customers_subscriptions",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new subscription on an existing customer."
+    },
+    {
+      "name": "stripe_create_customers_tax_ids",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new tax_id object for a customer."
+    },
+    {
+      "name": "stripe_delete_customers_bank_accounts",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a specified source for a given customer."
+    },
+    {
+      "name": "stripe_delete_customers_cards",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a specified source for a given customer."
+    },
+    {
+      "name": "stripe_delete_customers_discount",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Removes the currently applied discount on a customer."
+    },
+    {
+      "name": "stripe_delete_customers_sources",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a specified source for a given customer."
+    },
+    {
+      "name": "stripe_delete_customers_subscriptions",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancels a customer’s subscription."
+    },
+    {
+      "name": "stripe_delete_customers_subscriptions_discount",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Removes the currently applied discount on a customer."
+    },
+    {
+      "name": "stripe_delete_customers_tax_ids",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes an existing tax_id object."
+    },
+    {
+      "name": "stripe_get_customers_balance_transactions",
+      "group": "Customers",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a specific customer balance transaction that updated the customer’s balances."
+    },
+    {
+      "name": "stripe_get_customers_cash_balance_transactions",
+      "group": "Customers",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a specific cash balance transaction, which updated the customer’s cash balance."
+    },
+    {
+      "name": "stripe_get_customers_payment_methods",
+      "group": "Customers",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a PaymentMethod object for a given Customer."
+    },
+    {
+      "name": "stripe_get_customers_sources",
+      "group": "Customers",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a specified source for a given customer."
+    },
+    {
+      "name": "stripe_get_customers_subscriptions",
+      "group": "Customers",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves the subscription with the given ID."
+    },
+    {
+      "name": "stripe_get_customers_tax_ids",
+      "group": "Customers",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves the tax_id object with the given identifier."
+    },
+    {
+      "name": "stripe_list_customers_balance_transactions",
+      "group": "Customers",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of transactions that updated the customer’s balances."
+    },
+    {
+      "name": "stripe_list_customers_cash_balance",
+      "group": "Customers",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a customer’s cash balance."
+    },
+    {
+      "name": "stripe_list_customers_cash_balance_transactions",
+      "group": "Customers",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of transactions that modified the customer’s cash balance."
+    },
+    {
+      "name": "stripe_list_customers_discount",
+      "group": "Customers",
+      "access": "read",
+      "curated": false,
+      "summary": "GET v1/customers/{customer}/discount"
+    },
+    {
+      "name": "stripe_list_customers_payment_methods",
+      "group": "Customers",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of PaymentMethods for a given Customer"
+    },
+    {
+      "name": "stripe_list_customers_sources",
+      "group": "Customers",
+      "access": "read",
+      "curated": false,
+      "summary": "List sources for a specified customer."
+    },
+    {
+      "name": "stripe_list_customers_subscriptions",
+      "group": "Customers",
+      "access": "read",
+      "curated": false,
+      "summary": "You can see a list of the customer’s active subscriptions."
+    },
+    {
+      "name": "stripe_list_customers_subscriptions_discount",
+      "group": "Customers",
+      "access": "read",
+      "curated": false,
+      "summary": "GET v1/customers/{customer}/subscriptions/{subscription_exposed_id}/discount"
+    },
+    {
+      "name": "stripe_list_customers_tax_ids",
+      "group": "Customers",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of tax IDs for a customer."
+    },
+    {
+      "name": "stripe_update_customers_balance_transactions",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Most credit balance transaction fields are immutable, but you may update its description and metadata."
+    },
+    {
+      "name": "stripe_update_customers_bank_accounts",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a specified source for a given customer."
+    },
+    {
+      "name": "stripe_update_customers_cards",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a specified source for a given customer."
+    },
+    {
+      "name": "stripe_update_customers_sources",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a specified source for a given customer."
+    },
+    {
+      "name": "stripe_update_customers_subscriptions",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an existing subscription on a customer to match the specified parameters."
+    },
+    {
+      "name": "stripe_verify_customers_bank_accounts",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Verify a specified bank account for a given customer."
+    },
+    {
+      "name": "stripe_verify_customers_sources",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Verify a specified bank account for a given customer."
+    },
+    {
+      "name": "stripe_cancel_treasury_inbound_transfers",
+      "group": "Treasury",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancels an InboundTransfer."
+    },
+    {
+      "name": "stripe_cancel_treasury_outbound_payments",
+      "group": "Treasury",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel an OutboundPayment."
+    },
+    {
+      "name": "stripe_cancel_treasury_outbound_transfers",
+      "group": "Treasury",
+      "access": "write",
+      "curated": false,
+      "summary": "An OutboundTransfer can be canceled if the funds have not yet been paid out."
+    },
+    {
+      "name": "stripe_close_treasury_financial_accounts",
+      "group": "Treasury",
+      "access": "write",
+      "curated": false,
+      "summary": "Closes a FinancialAccount."
+    },
+    {
+      "name": "stripe_create_treasury_credit_reversals",
+      "group": "Treasury",
+      "access": "write",
+      "curated": false,
+      "summary": "Reverses a ReceivedCredit and creates a CreditReversal object."
+    },
+    {
+      "name": "stripe_create_treasury_debit_reversals",
+      "group": "Treasury",
+      "access": "write",
+      "curated": false,
+      "summary": "Reverses a ReceivedDebit and creates a DebitReversal object."
+    },
+    {
+      "name": "stripe_create_treasury_financial_accounts",
+      "group": "Treasury",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new FinancialAccount."
+    },
+    {
+      "name": "stripe_create_treasury_financial_accounts_features",
+      "group": "Treasury",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the Features associated with a FinancialAccount."
+    },
+    {
+      "name": "stripe_create_treasury_inbound_transfers",
+      "group": "Treasury",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates an InboundTransfer."
+    },
+    {
+      "name": "stripe_create_treasury_outbound_payments",
+      "group": "Treasury",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates an OutboundPayment."
+    },
+    {
+      "name": "stripe_create_treasury_outbound_transfers",
+      "group": "Treasury",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates an OutboundTransfer."
+    },
+    {
+      "name": "stripe_get_treasury_credit_reversals",
+      "group": "Treasury",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves the details of an existing CreditReversal by passing the unique CreditReversal ID from either the CreditReversal creation request or CreditReversal list"
+    },
+    {
+      "name": "stripe_get_treasury_debit_reversals",
+      "group": "Treasury",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a DebitReversal object."
+    },
+    {
+      "name": "stripe_get_treasury_financial_accounts",
+      "group": "Treasury",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves the details of a FinancialAccount."
+    },
+    {
+      "name": "stripe_get_treasury_inbound_transfers",
+      "group": "Treasury",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves the details of an existing InboundTransfer."
+    },
+    {
+      "name": "stripe_get_treasury_outbound_payments",
+      "group": "Treasury",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves the details of an existing OutboundPayment by passing the unique OutboundPayment ID from either the OutboundPayment creation request or OutboundPayment list."
+    },
+    {
+      "name": "stripe_get_treasury_outbound_transfers",
+      "group": "Treasury",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves the details of an existing OutboundTransfer by passing the unique OutboundTransfer ID from either the OutboundTransfer creation request or OutboundTransfer list."
+    },
+    {
+      "name": "stripe_get_treasury_received_credits",
+      "group": "Treasury",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves the details of an existing ReceivedCredit by passing the unique ReceivedCredit ID from the ReceivedCredit list."
+    },
+    {
+      "name": "stripe_get_treasury_received_debits",
+      "group": "Treasury",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves the details of an existing ReceivedDebit by passing the unique ReceivedDebit ID from the ReceivedDebit list"
+    },
+    {
+      "name": "stripe_get_treasury_transaction_entries",
+      "group": "Treasury",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a TransactionEntry object."
+    },
+    {
+      "name": "stripe_get_treasury_transactions",
+      "group": "Treasury",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves the details of an existing Transaction."
+    },
+    {
+      "name": "stripe_list_treasury_credit_reversals",
+      "group": "Treasury",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of CreditReversals."
+    },
+    {
+      "name": "stripe_list_treasury_debit_reversals",
+      "group": "Treasury",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of DebitReversals."
+    },
+    {
+      "name": "stripe_list_treasury_financial_accounts",
+      "group": "Treasury",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of FinancialAccounts."
+    },
+    {
+      "name": "stripe_list_treasury_financial_accounts_features",
+      "group": "Treasury",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves Features information associated with the FinancialAccount."
+    },
+    {
+      "name": "stripe_list_treasury_inbound_transfers",
+      "group": "Treasury",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of InboundTransfers sent from the specified FinancialAccount."
+    },
+    {
+      "name": "stripe_list_treasury_outbound_payments",
+      "group": "Treasury",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of OutboundPayments sent from the specified FinancialAccount."
+    },
+    {
+      "name": "stripe_list_treasury_outbound_transfers",
+      "group": "Treasury",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of OutboundTransfers sent from the specified FinancialAccount."
+    },
+    {
+      "name": "stripe_list_treasury_received_credits",
+      "group": "Treasury",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of ReceivedCredits."
+    },
+    {
+      "name": "stripe_list_treasury_received_debits",
+      "group": "Treasury",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of ReceivedDebits."
+    },
+    {
+      "name": "stripe_list_treasury_transaction_entries",
+      "group": "Treasury",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a list of TransactionEntry objects."
+    },
+    {
+      "name": "stripe_list_treasury_transactions",
+      "group": "Treasury",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a list of Transaction objects."
+    },
+    {
+      "name": "stripe_update_treasury_financial_accounts",
+      "group": "Treasury",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the details of a FinancialAccount."
+    },
+    {
+      "name": "stripe_create_issuing_cardholders",
+      "group": "Issuing",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new Issuing Cardholder object that can be issued cards."
+    },
+    {
+      "name": "stripe_create_issuing_cards",
+      "group": "Issuing",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates an Issuing Card object."
+    },
+    {
+      "name": "stripe_create_issuing_disputes",
+      "group": "Issuing",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates an Issuing Dispute object."
+    },
+    {
+      "name": "stripe_create_issuing_personalization_designs",
+      "group": "Issuing",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a personalization design object."
+    },
+    {
+      "name": "stripe_get_issuing_authorizations",
+      "group": "Issuing",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves an Issuing Authorization object."
+    },
+    {
+      "name": "stripe_get_issuing_cardholders",
+      "group": "Issuing",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves an Issuing Cardholder object."
+    },
+    {
+      "name": "stripe_get_issuing_cards",
+      "group": "Issuing",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves an Issuing Card object."
+    },
+    {
+      "name": "stripe_get_issuing_disputes",
+      "group": "Issuing",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves an Issuing Dispute object."
+    },
+    {
+      "name": "stripe_get_issuing_personalization_designs",
+      "group": "Issuing",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a personalization design object."
+    },
+    {
+      "name": "stripe_get_issuing_physical_bundles",
+      "group": "Issuing",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a physical bundle object."
+    },
+    {
+      "name": "stripe_get_issuing_settlements",
+      "group": "Issuing",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves an Issuing Settlement object."
+    },
+    {
+      "name": "stripe_get_issuing_tokens",
+      "group": "Issuing",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves an Issuing Token object."
+    },
+    {
+      "name": "stripe_get_issuing_transactions",
+      "group": "Issuing",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves an Issuing Transaction object."
+    },
+    {
+      "name": "stripe_list_issuing_authorizations",
+      "group": "Issuing",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of Issuing Authorization objects."
+    },
+    {
+      "name": "stripe_list_issuing_cardholders",
+      "group": "Issuing",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of Issuing Cardholder objects."
+    },
+    {
+      "name": "stripe_list_issuing_cards",
+      "group": "Issuing",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of Issuing Card objects."
+    },
+    {
+      "name": "stripe_list_issuing_disputes",
+      "group": "Issuing",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of Issuing Dispute objects."
+    },
+    {
+      "name": "stripe_list_issuing_personalization_designs",
+      "group": "Issuing",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of personalization design objects."
+    },
+    {
+      "name": "stripe_list_issuing_physical_bundles",
+      "group": "Issuing",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of physical bundle objects."
+    },
+    {
+      "name": "stripe_list_issuing_tokens",
+      "group": "Issuing",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists all Issuing Token objects for a given card."
+    },
+    {
+      "name": "stripe_list_issuing_transactions",
+      "group": "Issuing",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of Issuing Transaction objects."
+    },
+    {
+      "name": "stripe_submit_issuing_disputes",
+      "group": "Issuing",
+      "access": "write",
+      "curated": false,
+      "summary": "Submits an Issuing Dispute to the card network."
+    },
+    {
+      "name": "stripe_update_issuing_authorizations",
+      "group": "Issuing",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the specified Issuing Authorization object by setting the values of the parameters passed."
+    },
+    {
+      "name": "stripe_update_issuing_cardholders",
+      "group": "Issuing",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the specified Issuing Cardholder object by setting the values of the parameters passed."
+    },
+    {
+      "name": "stripe_update_issuing_cards",
+      "group": "Issuing",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the specified Issuing Card object by setting the values of the parameters passed."
+    },
+    {
+      "name": "stripe_update_issuing_disputes",
+      "group": "Issuing",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the specified Issuing Dispute object by setting the values of the parameters passed."
+    },
+    {
+      "name": "stripe_update_issuing_personalization_designs",
+      "group": "Issuing",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a card personalization object."
+    },
+    {
+      "name": "stripe_update_issuing_settlements",
+      "group": "Issuing",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the specified Issuing Settlement object by setting the values of the parameters passed."
+    },
+    {
+      "name": "stripe_update_issuing_tokens",
+      "group": "Issuing",
+      "access": "write",
+      "curated": false,
+      "summary": "Attempts to update the specified Issuing Token object to the status specified."
+    },
+    {
+      "name": "stripe_update_issuing_transactions",
+      "group": "Issuing",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the specified Issuing Transaction object by setting the values of the parameters passed."
+    },
+    {
+      "name": "stripe_create_accounts",
+      "group": "Accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "With Connect, you can create Stripe accounts for your users."
+    },
+    {
+      "name": "stripe_create_accounts_bank_accounts",
+      "group": "Accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an external account for a given account."
+    },
+    {
+      "name": "stripe_create_accounts_external_accounts",
+      "group": "Accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an external account for a given account."
+    },
+    {
+      "name": "stripe_create_accounts_login_links",
+      "group": "Accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a login link for a connected account to access the Express Dashboard."
+    },
+    {
+      "name": "stripe_create_accounts_people",
+      "group": "Accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new person."
+    },
+    {
+      "name": "stripe_create_accounts_persons",
+      "group": "Accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new person."
+    },
+    {
+      "name": "stripe_delete_accounts",
+      "group": "Accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "With Connect, you can delete accounts you manage."
+    },
+    {
+      "name": "stripe_delete_accounts_bank_accounts",
+      "group": "Accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a specified external account for a given account."
+    },
+    {
+      "name": "stripe_delete_accounts_external_accounts",
+      "group": "Accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a specified external account for a given account."
+    },
+    {
+      "name": "stripe_delete_accounts_people",
+      "group": "Accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes an existing person’s relationship to the account’s legal entity."
+    },
+    {
+      "name": "stripe_delete_accounts_persons",
+      "group": "Accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes an existing person’s relationship to the account’s legal entity."
+    },
+    {
+      "name": "stripe_get_accounts",
+      "group": "Accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves the details of an account."
+    },
+    {
+      "name": "stripe_get_accounts_bank_accounts",
+      "group": "Accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a specified external account for a given account."
+    },
+    {
+      "name": "stripe_get_accounts_capabilities",
+      "group": "Accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves information about the specified Account Capability."
+    },
+    {
+      "name": "stripe_get_accounts_external_accounts",
+      "group": "Accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a specified external account for a given account."
+    },
+    {
+      "name": "stripe_get_accounts_people",
+      "group": "Accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves an existing person."
+    },
+    {
+      "name": "stripe_get_accounts_persons",
+      "group": "Accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves an existing person."
+    },
+    {
+      "name": "stripe_list_accounts",
+      "group": "Accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of accounts connected to your platform via Connect."
+    },
+    {
+      "name": "stripe_list_accounts_capabilities",
+      "group": "Accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of capabilities associated with the account."
+    },
+    {
+      "name": "stripe_list_accounts_external_accounts",
+      "group": "Accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "List external accounts for an account."
+    },
+    {
+      "name": "stripe_list_accounts_people",
+      "group": "Accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of people associated with the account’s legal entity."
+    },
+    {
+      "name": "stripe_list_accounts_persons",
+      "group": "Accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of people associated with the account’s legal entity."
+    },
+    {
+      "name": "stripe_reject_accounts",
+      "group": "Accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "With Connect, you can reject accounts that you have flagged as suspicious."
+    },
+    {
+      "name": "stripe_update_accounts",
+      "group": "Accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a connected account by setting the values of the parameters passed."
+    },
+    {
+      "name": "stripe_update_accounts_bank_accounts",
+      "group": "Accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the metadata, account holder name, account holder type of a bank account belonging to a connected account and optionally sets it as the default for its currency."
+    },
+    {
+      "name": "stripe_update_accounts_capabilities",
+      "group": "Accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an existing Account Capability."
+    },
+    {
+      "name": "stripe_update_accounts_external_accounts",
+      "group": "Accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the metadata, account holder name, account holder type of a bank account belonging to a connected account and optionally sets it as the default for its currency."
+    },
+    {
+      "name": "stripe_update_accounts_people",
+      "group": "Accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an existing person."
+    },
+    {
+      "name": "stripe_update_accounts_persons",
+      "group": "Accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an existing person."
+    },
+    {
+      "name": "stripe_cancel_action_terminal_readers",
+      "group": "Terminal",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancels the current reader action."
+    },
+    {
+      "name": "stripe_collect_inputs_terminal_readers",
+      "group": "Terminal",
+      "access": "write",
+      "curated": false,
+      "summary": "Initiates an input collection flow on a Reader to display input forms and collect information from your customers."
+    },
+    {
+      "name": "stripe_collect_payment_method_terminal_readers",
+      "group": "Terminal",
+      "access": "write",
+      "curated": false,
+      "summary": "Initiates a payment flow on a Reader and updates the PaymentIntent with card details before manual confirmation."
+    },
+    {
+      "name": "stripe_confirm_payment_intent_terminal_readers",
+      "group": "Terminal",
+      "access": "write",
+      "curated": false,
+      "summary": "Finalizes a payment on a Reader."
+    },
+    {
+      "name": "stripe_create_terminal_configurations",
+      "group": "Terminal",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new Configuration object."
+    },
+    {
+      "name": "stripe_create_terminal_connection_tokens",
+      "group": "Terminal",
+      "access": "write",
+      "curated": false,
+      "summary": "To connect to a reader the Stripe Terminal SDK needs to retrieve a short-lived connection token from Stripe, proxied through your server."
+    },
+    {
+      "name": "stripe_create_terminal_locations",
+      "group": "Terminal",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new Location object."
+    },
+    {
+      "name": "stripe_create_terminal_onboarding_links",
+      "group": "Terminal",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new OnboardingLink object that contains a redirect_url used for onboarding onto Tap to Pay on iPhone."
+    },
+    {
+      "name": "stripe_create_terminal_readers",
+      "group": "Terminal",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new Reader object."
+    },
+    {
+      "name": "stripe_create_terminal_refunds",
+      "group": "Terminal",
+      "access": "write",
+      "curated": false,
+      "summary": "Internal endpoint for terminal use to create a refund for a card_present or card charge."
+    },
+    {
+      "name": "stripe_delete_terminal_configurations",
+      "group": "Terminal",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a Configuration object."
+    },
+    {
+      "name": "stripe_delete_terminal_locations",
+      "group": "Terminal",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a Location object."
+    },
+    {
+      "name": "stripe_delete_terminal_readers",
+      "group": "Terminal",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a Reader object."
+    },
+    {
+      "name": "stripe_get_terminal_configurations",
+      "group": "Terminal",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a Configuration object."
+    },
+    {
+      "name": "stripe_get_terminal_locations",
+      "group": "Terminal",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a Location object."
+    },
+    {
+      "name": "stripe_get_terminal_readers",
+      "group": "Terminal",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a Reader object."
+    },
+    {
+      "name": "stripe_list_terminal_configurations",
+      "group": "Terminal",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of Configuration objects."
+    },
+    {
+      "name": "stripe_list_terminal_locations",
+      "group": "Terminal",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of Location objects."
+    },
+    {
+      "name": "stripe_list_terminal_readers",
+      "group": "Terminal",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of Reader objects."
+    },
+    {
+      "name": "stripe_process_payment_intent_terminal_readers",
+      "group": "Terminal",
+      "access": "write",
+      "curated": false,
+      "summary": "Initiates a payment flow on a Reader."
+    },
+    {
+      "name": "stripe_process_setup_intent_terminal_readers",
+      "group": "Terminal",
+      "access": "write",
+      "curated": false,
+      "summary": "Initiates a SetupIntent flow on a Reader."
+    },
+    {
+      "name": "stripe_refund_payment_terminal_readers",
+      "group": "Terminal",
+      "access": "write",
+      "curated": false,
+      "summary": "Initiates an in-person refund on a Reader."
+    },
+    {
+      "name": "stripe_set_reader_display_terminal_readers",
+      "group": "Terminal",
+      "access": "write",
+      "curated": false,
+      "summary": "Sets the reader display to show cart details."
+    },
+    {
+      "name": "stripe_update_terminal_configurations",
+      "group": "Terminal",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a new Configuration object."
+    },
+    {
+      "name": "stripe_update_terminal_locations",
+      "group": "Terminal",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a Location object by setting the values of the parameters passed."
+    },
+    {
+      "name": "stripe_update_terminal_readers",
+      "group": "Terminal",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a Reader object by setting the values of the parameters passed."
+    },
+    {
+      "name": "stripe_activate_billing_alerts",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Reactivates this alert, allowing it to trigger again."
+    },
+    {
+      "name": "stripe_archive_billing_alerts",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Archives this alert, removing it from the list view and APIs."
+    },
+    {
+      "name": "stripe_create_billing_alerts",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a billing alert"
+    },
+    {
+      "name": "stripe_create_billing_credit_grants",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a credit grant."
+    },
+    {
+      "name": "stripe_create_billing_meter_event_adjustments",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a billing meter event adjustment."
+    },
+    {
+      "name": "stripe_create_billing_meter_events",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a billing meter event."
+    },
+    {
+      "name": "stripe_create_billing_meters",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a billing meter."
+    },
+    {
+      "name": "stripe_deactivate_billing_alerts",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Deactivates this alert, preventing it from triggering."
+    },
+    {
+      "name": "stripe_deactivate_billing_meters",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "When a meter is deactivated, no more meter events will be accepted for this meter."
+    },
+    {
+      "name": "stripe_expire_billing_credit_grants",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Expires a credit grant."
+    },
+    {
+      "name": "stripe_get_billing_alerts",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a billing alert given an ID"
+    },
+    {
+      "name": "stripe_get_billing_credit_balance_transactions",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a credit balance transaction."
+    },
+    {
+      "name": "stripe_get_billing_credit_grants",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a credit grant."
+    },
+    {
+      "name": "stripe_get_billing_meters",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a billing meter given an ID."
+    },
+    {
+      "name": "stripe_list_billing_alerts",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists billing active and inactive alerts"
+    },
+    {
+      "name": "stripe_list_billing_credit_balance_summary",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves the credit balance summary for a customer."
+    },
+    {
+      "name": "stripe_list_billing_credit_balance_transactions",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a list of credit balance transactions."
+    },
+    {
+      "name": "stripe_list_billing_credit_grants",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a list of credit grants."
+    },
+    {
+      "name": "stripe_list_billing_meters",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a list of billing meters."
+    },
+    {
+      "name": "stripe_list_billing_meters_event_summaries",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a list of billing meter event summaries."
+    },
+    {
+      "name": "stripe_reactivate_billing_meters",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "When a meter is reactivated, events for this meter can be accepted and you can attach the meter to a price."
+    },
+    {
+      "name": "stripe_update_billing_credit_grants",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a credit grant."
+    },
+    {
+      "name": "stripe_update_billing_meters",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a billing meter."
+    },
+    {
+      "name": "stripe_void_billing_credit_grants",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Voids a credit grant."
+    },
+    {
+      "name": "stripe_add_lines_invoices",
+      "group": "Invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Adds multiple line items to an invoice."
+    },
+    {
+      "name": "stripe_attach_payment_invoices",
+      "group": "Invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Attaches a PaymentIntent or an Out of Band Payment to the invoice, adding it to the list of payments."
+    },
+    {
+      "name": "stripe_create_invoices_create_preview",
+      "group": "Invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "At any time, you can preview the upcoming invoice for a subscription or subscription schedule."
+    },
+    {
+      "name": "stripe_delete_invoices",
+      "group": "Invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Permanently deletes an one-off invoice draft."
+    },
+    {
+      "name": "stripe_list_invoices_lines",
+      "group": "Invoices",
+      "access": "read",
+      "curated": false,
+      "summary": "When retrieving an invoice, you’ll get a lines property containing the total count of line items and the first handful of those items."
+    },
+    {
+      "name": "stripe_mark_uncollectible_invoices",
+      "group": "Invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Marking an invoice as uncollectible is useful for keeping track of bad debts that can be written off for accounting purposes."
+    },
+    {
+      "name": "stripe_remove_lines_invoices",
+      "group": "Invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Removes multiple line items from an invoice."
+    },
+    {
+      "name": "stripe_search_invoices",
+      "group": "Invoices",
+      "access": "read",
+      "curated": false,
+      "summary": "Search for invoices you’ve previously created using Stripe’s Search Query Language."
+    },
+    {
+      "name": "stripe_send_invoices",
+      "group": "Invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Stripe will automatically send invoices to customers according to your subscriptions settings."
+    },
+    {
+      "name": "stripe_update_invoices",
+      "group": "Invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Draft invoices are fully editable."
+    },
+    {
+      "name": "stripe_update_invoices_lines",
+      "group": "Invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an invoice’s line item."
+    },
+    {
+      "name": "stripe_update_lines_invoices",
+      "group": "Invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates multiple line items on an invoice."
+    },
+    {
+      "name": "stripe_void_invoices",
+      "group": "Invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Mark a finalized invoice as void."
+    },
+    {
+      "name": "stripe_close_charges_dispute",
+      "group": "Charges",
+      "access": "write",
+      "curated": false,
+      "summary": "POST v1/charges/{charge}/dispute/close"
+    },
+    {
+      "name": "stripe_create_charges_dispute",
+      "group": "Charges",
+      "access": "write",
+      "curated": false,
+      "summary": "POST v1/charges/{charge}/dispute"
+    },
+    {
+      "name": "stripe_create_charges_refunds",
+      "group": "Charges",
+      "access": "write",
+      "curated": false,
+      "summary": "When you create a new refund, you must specify a Charge or a PaymentIntent object on which to create it."
+    },
+    {
+      "name": "stripe_create_tax_calculations",
+      "group": "Tax",
+      "access": "write",
+      "curated": false,
+      "summary": "Calculates tax based on the input and returns a Tax Calculation object."
+    },
+    {
+      "name": "stripe_create_tax_registrations",
+      "group": "Tax",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new Tax Registration object."
+    },
+    {
+      "name": "stripe_create_tax_settings",
+      "group": "Tax",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates Tax Settings parameters used in tax calculations."
+    },
+    {
+      "name": "stripe_create_tax_transactions_create_from_calculation",
+      "group": "Tax",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a Tax Transaction from a calculation, if that calculation hasn’t expired."
+    },
+    {
+      "name": "stripe_create_tax_transactions_create_reversal",
+      "group": "Tax",
+      "access": "write",
+      "curated": false,
+      "summary": "Partially or fully reverses a previously created Transaction."
+    },
+    {
+      "name": "stripe_get_charges_refunds",
+      "group": "Charges",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves the details of an existing refund."
+    },
+    {
+      "name": "stripe_get_tax_calculations",
+      "group": "Tax",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a Tax Calculation object, if the calculation hasn’t expired."
+    },
+    {
+      "name": "stripe_get_tax_registrations",
+      "group": "Tax",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Tax Registration object."
+    },
+    {
+      "name": "stripe_get_tax_transactions",
+      "group": "Tax",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a Tax Transaction object."
+    },
+    {
+      "name": "stripe_list_charges_dispute",
+      "group": "Charges",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a dispute for a specified charge."
+    },
+    {
+      "name": "stripe_list_charges_refunds",
+      "group": "Charges",
+      "access": "read",
+      "curated": false,
+      "summary": "You can see a list of the refunds belonging to a specific charge."
+    },
+    {
+      "name": "stripe_list_tax_associations_find",
+      "group": "Tax",
+      "access": "read",
+      "curated": false,
+      "summary": "Finds a tax association object by PaymentIntent id."
+    },
+    {
+      "name": "stripe_list_tax_calculations_line_items",
+      "group": "Tax",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves the line items of a tax calculation as a collection, if the calculation hasn’t expired."
+    },
+    {
+      "name": "stripe_list_tax_registrations",
+      "group": "Tax",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of Tax Registration objects."
+    },
+    {
+      "name": "stripe_list_tax_settings",
+      "group": "Tax",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves Tax Settings for a merchant."
+    },
+    {
+      "name": "stripe_list_tax_transactions_line_items",
+      "group": "Tax",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves the line items of a committed standalone transaction as a collection."
+    },
+    {
+      "name": "stripe_refund_charges",
+      "group": "Charges",
+      "access": "write",
+      "curated": false,
+      "summary": "When you create a new refund, you must specify either a Charge or a PaymentIntent object."
+    },
+    {
+      "name": "stripe_search_charges",
+      "group": "Charges",
+      "access": "read",
+      "curated": false,
+      "summary": "Search for charges you’ve previously created using Stripe’s Search Query Language."
+    },
+    {
+      "name": "stripe_update_charges",
+      "group": "Charges",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the specified charge by setting the values of the parameters passed."
+    },
+    {
+      "name": "stripe_update_charges_refunds",
+      "group": "Charges",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a specified refund."
+    },
+    {
+      "name": "stripe_update_tax_registrations",
+      "group": "Tax",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an existing Tax Registration object."
+    },
+    {
+      "name": "stripe_apply_customer_balance_payment_intents",
+      "group": "Payment intents",
+      "access": "write",
+      "curated": false,
+      "summary": "Manually reconcile the remaining amount for a customer_balance PaymentIntent."
+    },
+    {
+      "name": "stripe_create_radar_payment_evaluations",
+      "group": "Radar",
+      "access": "write",
+      "curated": false,
+      "summary": "Request a Radar API fraud risk score from Stripe for a payment before sending it for external processor authorization."
+    },
+    {
+      "name": "stripe_create_radar_value_list_items",
+      "group": "Radar",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new ValueListItem object, which is added to the specified parent value list."
+    },
+    {
+      "name": "stripe_create_radar_value_lists",
+      "group": "Radar",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new ValueList object, which can then be referenced in rules."
+    },
+    {
+      "name": "stripe_delete_radar_value_list_items",
+      "group": "Radar",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a ValueListItem object, removing it from its parent value list."
+    },
+    {
+      "name": "stripe_delete_radar_value_lists",
+      "group": "Radar",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a ValueList object, also deleting any items contained within the value list."
+    },
+    {
+      "name": "stripe_get_radar_early_fraud_warnings",
+      "group": "Radar",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves the details of an early fraud warning that has previously been created."
+    },
+    {
+      "name": "stripe_get_radar_value_list_items",
+      "group": "Radar",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a ValueListItem object."
+    },
+    {
+      "name": "stripe_get_radar_value_lists",
+      "group": "Radar",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a ValueList object."
+    },
+    {
+      "name": "stripe_increment_authorization_payment_intents",
+      "group": "Payment intents",
+      "access": "write",
+      "curated": false,
+      "summary": "Perform an incremental authorization on an eligible PaymentIntent."
+    },
+    {
+      "name": "stripe_list_payment_intents_amount_details_line_items",
+      "group": "Payment intents",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists all LineItems of a given PaymentIntent."
+    },
+    {
+      "name": "stripe_list_radar_early_fraud_warnings",
+      "group": "Radar",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of early fraud warnings."
+    },
+    {
+      "name": "stripe_list_radar_value_list_items",
+      "group": "Radar",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of ValueListItem objects."
+    },
+    {
+      "name": "stripe_list_radar_value_lists",
+      "group": "Radar",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of ValueList objects."
+    },
+    {
+      "name": "stripe_search_payment_intents",
+      "group": "Payment intents",
+      "access": "read",
+      "curated": false,
+      "summary": "Search for PaymentIntents you’ve previously created using Stripe’s Search Query Language."
+    },
+    {
+      "name": "stripe_update_payment_intents",
+      "group": "Payment intents",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates properties on a PaymentIntent object without confirming."
+    },
+    {
+      "name": "stripe_update_radar_value_lists",
+      "group": "Radar",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a ValueList object by setting the values of the parameters passed."
+    },
+    {
+      "name": "stripe_verify_microdeposits_payment_intents",
+      "group": "Payment intents",
+      "access": "write",
+      "curated": false,
+      "summary": "Verifies microdeposits on a PaymentIntent object."
+    },
+    {
+      "name": "stripe_create_financial_connections_sessions",
+      "group": "Financial connections",
+      "access": "write",
+      "curated": false,
+      "summary": "To launch the Financial Connections authorization flow, create a Session."
+    },
+    {
+      "name": "stripe_disconnect_financial_connections_accounts",
+      "group": "Financial connections",
+      "access": "write",
+      "curated": false,
+      "summary": "Disables your access to a Financial Connections Account."
+    },
+    {
+      "name": "stripe_get_financial_connections_accounts",
+      "group": "Financial connections",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves the details of an Financial Connections Account."
+    },
+    {
+      "name": "stripe_get_financial_connections_sessions",
+      "group": "Financial connections",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves the details of a Financial Connections Session"
+    },
+    {
+      "name": "stripe_get_financial_connections_transactions",
+      "group": "Financial connections",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves the details of a Financial Connections Transaction"
+    },
+    {
+      "name": "stripe_list_financial_connections_accounts",
+      "group": "Financial connections",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of Financial Connections Account objects."
+    },
+    {
+      "name": "stripe_list_financial_connections_accounts_owners",
+      "group": "Financial connections",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists all owners for a given Account"
+    },
+    {
+      "name": "stripe_list_financial_connections_transactions",
+      "group": "Financial connections",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of Financial Connections Transaction objects."
+    },
+    {
+      "name": "stripe_refresh_financial_connections_accounts",
+      "group": "Financial connections",
+      "access": "write",
+      "curated": false,
+      "summary": "Refreshes the data associated with a Financial Connections Account."
+    },
+    {
+      "name": "stripe_subscribe_financial_connections_accounts",
+      "group": "Financial connections",
+      "access": "write",
+      "curated": false,
+      "summary": "Subscribes to periodic refreshes of data associated with a Financial Connections Account."
+    },
+    {
+      "name": "stripe_unsubscribe_financial_connections_accounts",
+      "group": "Financial connections",
+      "access": "write",
+      "curated": false,
+      "summary": "Unsubscribes from periodic refreshes of data associated with a Financial Connections Account."
+    },
+    {
+      "name": "stripe_accept_quotes",
+      "group": "Quotes",
+      "access": "write",
+      "curated": false,
+      "summary": "Accepts the specified quote."
+    },
+    {
+      "name": "stripe_cancel_quotes",
+      "group": "Quotes",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancels the quote."
+    },
+    {
+      "name": "stripe_create_products_features",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a product_feature, which represents a feature attachment to a product"
+    },
+    {
+      "name": "stripe_create_quotes",
+      "group": "Quotes",
+      "access": "write",
+      "curated": false,
+      "summary": "A quote models prices and services for a customer."
+    },
+    {
+      "name": "stripe_delete_products",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a product."
+    },
+    {
+      "name": "stripe_delete_products_features",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes the feature attachment to a product"
+    },
+    {
+      "name": "stripe_finalize_quotes",
+      "group": "Quotes",
+      "access": "write",
+      "curated": false,
+      "summary": "Finalizes the quote."
+    },
+    {
+      "name": "stripe_get_products_features",
+      "group": "Products",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a product_feature, which represents a feature attachment to a product"
+    },
+    {
+      "name": "stripe_get_quotes",
+      "group": "Quotes",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves the quote with the given ID."
+    },
+    {
+      "name": "stripe_list_products_features",
+      "group": "Products",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a list of features for a product"
+    },
+    {
+      "name": "stripe_list_quotes",
+      "group": "Quotes",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of your quotes."
+    },
+    {
+      "name": "stripe_list_quotes_computed_upfront_line_items",
+      "group": "Quotes",
+      "access": "read",
+      "curated": false,
+      "summary": "When retrieving a quote, there is an includable computed.upfront.line_items property containing the first handful of those items."
+    },
+    {
+      "name": "stripe_list_quotes_line_items",
+      "group": "Quotes",
+      "access": "read",
+      "curated": false,
+      "summary": "When retrieving a quote, there is an includable line_items property containing the first handful of those items."
+    },
+    {
+      "name": "stripe_list_quotes_pdf",
+      "group": "Quotes",
+      "access": "read",
+      "curated": false,
+      "summary": "Download the PDF for a finalized quote."
+    },
+    {
+      "name": "stripe_search_products",
+      "group": "Products",
+      "access": "read",
+      "curated": false,
+      "summary": "Search for products you’ve previously created using Stripe’s Search Query Language."
+    },
+    {
+      "name": "stripe_update_products",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the specific product by setting the values of the parameters passed."
+    },
+    {
+      "name": "stripe_update_quotes",
+      "group": "Quotes",
+      "access": "write",
+      "curated": false,
+      "summary": "A quote models prices and services for a customer."
+    },
+    {
+      "name": "stripe_cancel_climate_orders",
+      "group": "Climate",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancels a Climate order."
+    },
+    {
+      "name": "stripe_create_climate_orders",
+      "group": "Climate",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a Climate order object for a given Climate product."
+    },
+    {
+      "name": "stripe_delete_subscriptions_discount",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Removes the currently applied discount on a subscription."
+    },
+    {
+      "name": "stripe_get_climate_orders",
+      "group": "Climate",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves the details of a Climate order object with the given ID."
+    },
+    {
+      "name": "stripe_get_climate_products",
+      "group": "Climate",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves the details of a Climate product with the given ID."
+    },
+    {
+      "name": "stripe_get_climate_suppliers",
+      "group": "Climate",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a Climate supplier object."
+    },
+    {
+      "name": "stripe_list_climate_orders",
+      "group": "Climate",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists all Climate order objects."
+    },
+    {
+      "name": "stripe_list_climate_products",
+      "group": "Climate",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists all available Climate product objects."
+    },
+    {
+      "name": "stripe_list_climate_suppliers",
+      "group": "Climate",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists all available Climate supplier objects."
+    },
+    {
+      "name": "stripe_migrate_subscriptions",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Upgrade the billing_mode of an existing subscription."
+    },
+    {
+      "name": "stripe_resume_subscriptions",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Initiates resumption of a paused subscription, optionally resetting the billing cycle anchor and creating prorations."
+    },
+    {
+      "name": "stripe_search_subscriptions",
+      "group": "Subscriptions",
+      "access": "read",
+      "curated": false,
+      "summary": "Search for subscriptions you’ve previously created using Stripe’s Search Query Language."
+    },
+    {
+      "name": "stripe_update_climate_orders",
+      "group": "Climate",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the specified order by setting the values of the parameters passed."
+    },
+    {
+      "name": "stripe_cancel_identity_verification_sessions",
+      "group": "Identity",
+      "access": "write",
+      "curated": false,
+      "summary": "A VerificationSession object can be canceled when it is in requires_input status."
+    },
+    {
+      "name": "stripe_create_credit_notes",
+      "group": "Credit notes",
+      "access": "write",
+      "curated": false,
+      "summary": "Issue a credit note to adjust the amount of a finalized invoice."
+    },
+    {
+      "name": "stripe_create_identity_verification_sessions",
+      "group": "Identity",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a VerificationSession object."
+    },
+    {
+      "name": "stripe_create_payment_records_report_payment",
+      "group": "Payment records",
+      "access": "write",
+      "curated": false,
+      "summary": "Report a new Payment Record."
+    },
+    {
+      "name": "stripe_create_transfers",
+      "group": "Transfers",
+      "access": "write",
+      "curated": false,
+      "summary": "To send funds from your Stripe account to a connected account, you create a new transfer object."
+    },
+    {
+      "name": "stripe_create_transfers_reversals",
+      "group": "Transfers",
+      "access": "write",
+      "curated": false,
+      "summary": "When you create a new reversal, you must specify a transfer to create it on."
+    },
+    {
+      "name": "stripe_get_credit_notes",
+      "group": "Credit notes",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves the credit note object with the given identifier."
+    },
+    {
+      "name": "stripe_get_identity_verification_reports",
+      "group": "Identity",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves an existing VerificationReport"
+    },
+    {
+      "name": "stripe_get_identity_verification_sessions",
+      "group": "Identity",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves the details of a VerificationSession that was previously created."
+    },
+    {
+      "name": "stripe_get_payment_records",
+      "group": "Payment records",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a Payment Record with the given ID"
+    },
+    {
+      "name": "stripe_get_transfers",
+      "group": "Transfers",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves the details of an existing transfer."
+    },
+    {
+      "name": "stripe_get_transfers_reversals",
+      "group": "Transfers",
+      "access": "read",
+      "curated": false,
+      "summary": "By default, you can see the 10 most recent reversals stored directly on the transfer object, but you can also retrieve details about a specific reversal stored on the transfer."
+    },
+    {
+      "name": "stripe_list_credit_notes",
+      "group": "Credit notes",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of credit notes."
+    },
+    {
+      "name": "stripe_list_credit_notes_lines",
+      "group": "Credit notes",
+      "access": "read",
+      "curated": false,
+      "summary": "When retrieving a credit note, you’ll get a lines property containing the first handful of those items."
+    },
+    {
+      "name": "stripe_list_credit_notes_preview",
+      "group": "Credit notes",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a preview of a credit note without creating it."
+    },
+    {
+      "name": "stripe_list_credit_notes_preview_lines",
+      "group": "Credit notes",
+      "access": "read",
+      "curated": false,
+      "summary": "When retrieving a credit note preview, you’ll get a lines property containing the first handful of those items."
+    },
+    {
+      "name": "stripe_list_identity_verification_reports",
+      "group": "Identity",
+      "access": "read",
+      "curated": false,
+      "summary": "List all verification reports."
+    },
+    {
+      "name": "stripe_list_identity_verification_sessions",
+      "group": "Identity",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of VerificationSessions"
+    },
+    {
+      "name": "stripe_list_transfers",
+      "group": "Transfers",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of existing transfers sent to connected accounts."
+    },
+    {
+      "name": "stripe_list_transfers_reversals",
+      "group": "Transfers",
+      "access": "read",
+      "curated": false,
+      "summary": "You can see a list of the reversals belonging to a specific transfer."
+    },
+    {
+      "name": "stripe_redact_identity_verification_sessions",
+      "group": "Identity",
+      "access": "write",
+      "curated": false,
+      "summary": "Redact a VerificationSession to remove all collected information from Stripe."
+    },
+    {
+      "name": "stripe_report_payment_attempt_canceled_payment_records",
+      "group": "Payment records",
+      "access": "write",
+      "curated": false,
+      "summary": "Report that the most recent payment attempt on the specified Payment Record was canceled."
+    },
+    {
+      "name": "stripe_report_payment_attempt_failed_payment_records",
+      "group": "Payment records",
+      "access": "write",
+      "curated": false,
+      "summary": "Report that the most recent payment attempt on the specified Payment Record failed or errored."
+    },
+    {
+      "name": "stripe_report_payment_attempt_guaranteed_payment_records",
+      "group": "Payment records",
+      "access": "write",
+      "curated": false,
+      "summary": "Report that the most recent payment attempt on the specified Payment Record was guaranteed."
+    },
+    {
+      "name": "stripe_report_payment_attempt_informational_payment_records",
+      "group": "Payment records",
+      "access": "write",
+      "curated": false,
+      "summary": "Report informational updates on the specified Payment Record."
+    },
+    {
+      "name": "stripe_report_payment_attempt_payment_records",
+      "group": "Payment records",
+      "access": "write",
+      "curated": false,
+      "summary": "Report a new payment attempt on the specified Payment Record."
+    },
+    {
+      "name": "stripe_report_refund_payment_records",
+      "group": "Payment records",
+      "access": "write",
+      "curated": false,
+      "summary": "Report that the most recent payment attempt on the specified Payment Record was refunded."
+    },
+    {
+      "name": "stripe_update_credit_notes",
+      "group": "Credit notes",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an existing credit note."
+    },
+    {
+      "name": "stripe_update_identity_verification_sessions",
+      "group": "Identity",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a VerificationSession object."
+    },
+    {
+      "name": "stripe_update_transfers",
+      "group": "Transfers",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the specified transfer by setting the values of the parameters passed."
+    },
+    {
+      "name": "stripe_update_transfers_reversals",
+      "group": "Transfers",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the specified reversal by setting the values of the parameters passed."
+    },
+    {
+      "name": "stripe_void_credit_notes",
+      "group": "Credit notes",
+      "access": "write",
+      "curated": false,
+      "summary": "Marks a credit note as void."
+    },
+    {
+      "name": "stripe_cancel_setup_intents",
+      "group": "Setup intents",
+      "access": "write",
+      "curated": false,
+      "summary": "You can cancel a SetupIntent object when it’s in one of these statuses: requires_payment_method, requires_confirmation, or requires_action."
+    },
+    {
+      "name": "stripe_confirm_setup_intents",
+      "group": "Setup intents",
+      "access": "write",
+      "curated": false,
+      "summary": "Confirm that your customer intends to set up the current or provided payment method."
+    },
+    {
+      "name": "stripe_create_application_fees_refunds",
+      "group": "Application fees",
+      "access": "write",
+      "curated": false,
+      "summary": "Refunds an application fee that has previously been collected but not yet refunded."
+    },
+    {
+      "name": "stripe_create_setup_intents",
+      "group": "Setup intents",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a SetupIntent object."
+    },
+    {
+      "name": "stripe_create_sources",
+      "group": "Sources",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new source object."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Payment succeeded",
+      "description": "A customer payment goes through."
+    },
+    {
+      "label": "Payment failed",
+      "description": "A customer payment attempt is declined or errors out."
+    },
+    {
+      "label": "Refund issued",
+      "description": "All or part of a charge is refunded to the customer."
+    },
+    {
+      "label": "Dispute opened",
+      "description": "A customer bank opens a chargeback against one of your charges."
+    },
+    {
+      "label": "Dispute closed",
+      "description": "A chargeback is decided, either won or lost."
+    },
+    {
+      "label": "Checkout completed",
+      "description": "A customer finishes a Stripe Checkout or payment link session."
+    },
+    {
+      "label": "Checkout abandoned",
+      "description": "A Checkout session expires before the customer pays."
+    },
+    {
+      "label": "Customer created",
+      "description": "A new customer record is added to your Stripe account."
+    },
+    {
+      "label": "Customer deleted",
+      "description": "A customer record is removed from your Stripe account."
+    },
+    {
+      "label": "Subscription started",
+      "description": "A customer starts a new subscription."
+    },
+    {
+      "label": "Subscription changed",
+      "description": "A subscription plan, quantity or status is updated."
+    },
+    {
+      "label": "Subscription cancelled",
+      "description": "A subscription ends and the customer stops being billed."
+    }
+  ],
+  "fields": [
+    {
+      "label": "Secret API key",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://docs.stripe.com/api",
+  "prompts": [
+    {
+      "prompt": "Show me every invoice still unpaid after 30 days and who owns them",
+      "tools": [
+        "list_invoices",
+        "get_invoices",
+        "get_customers"
+      ],
+      "answer": "Eight invoices are unpaid after 30 days, totaling $14,260. The oldest is #INV-2031 for Harbor Logistics at $3,400, 54 days overdue. Their account owner is Priya. Mark owns four others, Sam owns three."
+    },
+    {
+      "prompt": "Move everyone still on the old Pro price onto the new monthly price",
+      "tools": [
+        "list_prices",
+        "list_subscriptions",
+        "update_subscriptions"
+      ],
+      "answer": "Done. All 37 subscriptions on the old Pro price now bill at the new monthly price of $29, starting from their next renewal. Billing dates and payment methods were left as they were."
+    },
+    {
+      "prompt": "Create a Starter product at $49 a year and give me a checkout link",
+      "tools": [
+        "create_products",
+        "create_prices",
+        "create_checkout_sessions"
+      ],
+      "answer": "Done. A Starter product is created with a $49 per year price. Here is the checkout link: checkout.stripe.com/c/pay/cs_live_a1B2c3. It opens a hosted payment page ready for customers."
+    },
+    {
+      "prompt": "Which customers on active subscriptions had a payment fail this month?",
+      "tools": [
+        "list_payment_intents",
+        "search_customers",
+        "list_subscriptions"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Stripe?",
+      "a": "Yes. Awwtomation hosts a Stripe MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Stripe to Claude?",
+      "a": "Connect Stripe in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Stripe with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Stripe. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Stripe?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What does Awwtomation need to connect a Stripe account?",
+      "a": "One field: a Secret API key, entered as a password on the connect form. There is no OAuth screen and nothing to deploy, you copy the key out of Stripe and paste it in. The connection is then locked to the single Stripe account that owns that key, and it can never reach another account."
+    },
+    {
+      "q": "How many Stripe operations does the connection expose, and do they all load at once?",
+      "a": "581 operations across 76 API modules, 258 reads and 323 writes, plus 26 triggers Awwtomation can watch. Only 44 load into your AI client by default, so the tool list stays readable; the rest stay searchable and get pulled in when a request needs them. On Scale and Enterprise, a teammate's connection can have everything present up front."
+    },
+    {
+      "q": "Can the agent actually move money, or only read?",
+      "a": "It can move money. The write side covers refunds with create_refunds, payouts to your own bank account with create_payouts, capturing and canceling payment intents, and create_checkout_sessions for taking new payments. Those run as soon as the AI calls them, so tick Stripe on the consent screen only for clients that should move money, and keep reporting teammates on read-only."
+    }
+  ]
+}

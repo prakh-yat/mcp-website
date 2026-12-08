@@ -1,0 +1,509 @@
+{
+  "slug": "mailerlite",
+  "name": "MailerLite",
+  "logo": "/connections/mailer-lite.webp",
+  "category": "crm",
+  "categoryLabel": "CRM & messaging",
+  "color": "#08a559",
+  "seoTitle": "MailerLite MCP Server: Connect to Claude & ChatGPT",
+  "description": "Hosted MailerLite MCP server for Claude, ChatGPT and Cursor. Subscribers, groups and segments, campaign drafts and sends, automation activity. Free plan.",
+  "h1": "MailerLite MCP server",
+  "tagline": "Subscribers, groups and segments, campaign drafts and sends, automation activity, and signup forms.",
+  "heroSub": "Pull campaign and subscriber reports, bulk-import contacts, move people between groups, and draft, schedule or cancel a MailerLite send without opening the dashboard.",
+  "answer": "Yes, MailerLite works with MCP. Connect MailerLite to Awwtomation with the API key or token MailerLite issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 49 MailerLite tools, read-only until you allow writes.",
+  "intro": [
+    "Every subscriber, group, segment, campaign, automation, form, field and webhook operation your agent can call, plus the account events it can watch.",
+    "Teams use it to work the pipeline and the inbox without switching tabs: the assistant reads MailerLite, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "Paste your API token into the one field the connect form asks for. No OAuth popup, nothing to refresh. The token is scoped to a single MailerLite account, so the connection is locked to that account's data.",
+  "boundaryStep": "A campaign send, a group deletion or a GDPR forget happens the moment the AI calls it. Tick MailerLite on the Awwtomation consent screen only for clients that need it, and put reporting teammates on read-only. Rarer tools stay searchable.",
+  "stats": {
+    "tools": 49,
+    "read": 23,
+    "write": 26,
+    "groups": 10,
+    "triggers": 15
+  },
+  "groups": [
+    "Campaigns",
+    "Subscribers",
+    "Groups",
+    "Forms",
+    "Webhooks",
+    "Fields",
+    "Segments",
+    "Automations",
+    "Batch",
+    "Timezones"
+  ],
+  "tools": [
+    {
+      "name": "mailerlite_create_campaign",
+      "group": "Campaigns",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a draft campaign."
+    },
+    {
+      "name": "mailerlite_create_subscriber",
+      "group": "Subscribers",
+      "access": "write",
+      "curated": true,
+      "summary": "Create or update a subscriber (UPSERT by email)."
+    },
+    {
+      "name": "mailerlite_delete_subscriber",
+      "group": "Subscribers",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete a subscriber by numeric id."
+    },
+    {
+      "name": "mailerlite_get_campaign",
+      "group": "Campaigns",
+      "access": "read",
+      "curated": true,
+      "summary": "Fetch one campaign with its full configuration and (if sent) summary stats."
+    },
+    {
+      "name": "mailerlite_get_campaign_subscriber_activity",
+      "group": "Campaigns",
+      "access": "read",
+      "curated": true,
+      "summary": "Per-subscriber engagement report for a SENT campaign (opens, clicks, bounces, …)."
+    },
+    {
+      "name": "mailerlite_get_subscriber",
+      "group": "Subscribers",
+      "access": "read",
+      "curated": true,
+      "summary": "Fetch a single subscriber by numeric id OR by email address (either works in the path)."
+    },
+    {
+      "name": "mailerlite_get_subscriber_count",
+      "group": "Subscribers",
+      "access": "read",
+      "curated": true,
+      "summary": "Fetch the total subscriber count fast (per-status totals in the response meta) without paging through subscribers."
+    },
+    {
+      "name": "mailerlite_list_campaign_languages",
+      "group": "Campaigns",
+      "access": "read",
+      "curated": true,
+      "summary": "List the campaign languages."
+    },
+    {
+      "name": "mailerlite_list_campaigns",
+      "group": "Campaigns",
+      "access": "read",
+      "curated": true,
+      "summary": "List campaigns."
+    },
+    {
+      "name": "mailerlite_list_subscribers",
+      "group": "Subscribers",
+      "access": "read",
+      "curated": true,
+      "summary": "List subscribers."
+    },
+    {
+      "name": "mailerlite_schedule_campaign",
+      "group": "Campaigns",
+      "access": "write",
+      "curated": true,
+      "summary": "Schedule or send a campaign."
+    },
+    {
+      "name": "mailerlite_update_campaign",
+      "group": "Campaigns",
+      "access": "write",
+      "curated": true,
+      "summary": "Update a DRAFT campaign (cancel a scheduled one first to return it to draft)."
+    },
+    {
+      "name": "mailerlite_update_subscriber",
+      "group": "Subscribers",
+      "access": "write",
+      "curated": true,
+      "summary": "Update an existing subscriber by numeric id."
+    },
+    {
+      "name": "mailerlite_assign_subscriber_to_group",
+      "group": "Groups",
+      "access": "write",
+      "curated": true,
+      "summary": "Add an existing subscriber to a group."
+    },
+    {
+      "name": "mailerlite_create_group",
+      "group": "Groups",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a new subscriber group."
+    },
+    {
+      "name": "mailerlite_delete_group",
+      "group": "Groups",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete a group."
+    },
+    {
+      "name": "mailerlite_list_group_subscribers",
+      "group": "Groups",
+      "access": "read",
+      "curated": true,
+      "summary": "List the subscribers in a group."
+    },
+    {
+      "name": "mailerlite_list_groups",
+      "group": "Groups",
+      "access": "read",
+      "curated": true,
+      "summary": "List subscriber groups (the manual lists/tags you organise subscribers into)."
+    },
+    {
+      "name": "mailerlite_unassign_subscriber_from_group",
+      "group": "Groups",
+      "access": "write",
+      "curated": true,
+      "summary": "Remove a subscriber from a group (the subscriber is not deleted)."
+    },
+    {
+      "name": "mailerlite_update_group",
+      "group": "Groups",
+      "access": "write",
+      "curated": true,
+      "summary": "Rename a group."
+    },
+    {
+      "name": "mailerlite_create_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a webhook."
+    },
+    {
+      "name": "mailerlite_get_form_subscribers",
+      "group": "Forms",
+      "access": "read",
+      "curated": true,
+      "summary": "List subscribers who signed up through a form."
+    },
+    {
+      "name": "mailerlite_list_forms",
+      "group": "Forms",
+      "access": "read",
+      "curated": true,
+      "summary": "List forms of one type."
+    },
+    {
+      "name": "mailerlite_list_webhooks",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": true,
+      "summary": "List webhooks configured on the account."
+    },
+    {
+      "name": "mailerlite_create_field",
+      "group": "Fields",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a custom subscriber field."
+    },
+    {
+      "name": "mailerlite_list_fields",
+      "group": "Fields",
+      "access": "read",
+      "curated": true,
+      "summary": "List custom subscriber fields."
+    },
+    {
+      "name": "mailerlite_list_segment_subscribers",
+      "group": "Segments",
+      "access": "read",
+      "curated": true,
+      "summary": "List the subscribers currently matching a segment."
+    },
+    {
+      "name": "mailerlite_list_segments",
+      "group": "Segments",
+      "access": "read",
+      "curated": true,
+      "summary": "List segments (dynamic, rule-based subscriber groups)."
+    },
+    {
+      "name": "mailerlite_get_automation",
+      "group": "Automations",
+      "access": "read",
+      "curated": true,
+      "summary": "Fetch one automation including its steps, triggers, and aggregate stats."
+    },
+    {
+      "name": "mailerlite_get_automation_subscriber_activity",
+      "group": "Automations",
+      "access": "read",
+      "curated": true,
+      "summary": "List subscribers' activity in an automation."
+    },
+    {
+      "name": "mailerlite_list_automations",
+      "group": "Automations",
+      "access": "read",
+      "curated": true,
+      "summary": "List automation workflows."
+    },
+    {
+      "name": "mailerlite_list_timezones",
+      "group": "Timezones",
+      "access": "read",
+      "curated": true,
+      "summary": "List MailerLite timezones."
+    },
+    {
+      "name": "mailerlite_cancel_campaign",
+      "group": "Campaigns",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel a scheduled ('ready') campaign, returning it to draft so it can be edited."
+    },
+    {
+      "name": "mailerlite_delete_campaign",
+      "group": "Campaigns",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a campaign (returns 204 No Content on success)."
+    },
+    {
+      "name": "mailerlite_forget_subscriber",
+      "group": "Subscribers",
+      "access": "write",
+      "curated": false,
+      "summary": "GDPR 'forget': permanently erase all of a subscriber's personal data (irreversible)."
+    },
+    {
+      "name": "mailerlite_get_import_status",
+      "group": "Subscribers",
+      "access": "read",
+      "curated": false,
+      "summary": "Check the progress/result of a bulk subscriber import started with import_subscribers."
+    },
+    {
+      "name": "mailerlite_import_subscribers",
+      "group": "Subscribers",
+      "access": "write",
+      "curated": false,
+      "summary": "Bulk-import (upsert) many subscribers in one call; returns an import id you can poll with get_import_status."
+    },
+    {
+      "name": "mailerlite_get_group",
+      "group": "Groups",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch a single group by id."
+    },
+    {
+      "name": "mailerlite_delete_form",
+      "group": "Forms",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a form (returns 204 No Content)."
+    },
+    {
+      "name": "mailerlite_delete_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a webhook (returns 204 No Content)."
+    },
+    {
+      "name": "mailerlite_get_form",
+      "group": "Forms",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch a single form by its numeric id."
+    },
+    {
+      "name": "mailerlite_get_webhook",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch a single webhook by id."
+    },
+    {
+      "name": "mailerlite_update_form",
+      "group": "Forms",
+      "access": "write",
+      "curated": false,
+      "summary": "Rename a form (only `name` is updatable via API)."
+    },
+    {
+      "name": "mailerlite_update_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a webhook (all fields optional, send only what changes)."
+    },
+    {
+      "name": "mailerlite_delete_field",
+      "group": "Fields",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a custom field."
+    },
+    {
+      "name": "mailerlite_delete_segment",
+      "group": "Segments",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a segment."
+    },
+    {
+      "name": "mailerlite_update_field",
+      "group": "Fields",
+      "access": "write",
+      "curated": false,
+      "summary": "Rename a custom field."
+    },
+    {
+      "name": "mailerlite_update_segment",
+      "group": "Segments",
+      "access": "write",
+      "curated": false,
+      "summary": "Rename a segment."
+    },
+    {
+      "name": "mailerlite_create_batch",
+      "group": "Batch",
+      "access": "write",
+      "curated": false,
+      "summary": "Run up to 50 API calls in one request."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Subscriber added",
+      "description": "A new subscriber joins your account."
+    },
+    {
+      "label": "Subscriber updated",
+      "description": "A subscriber's details or custom fields change."
+    },
+    {
+      "label": "Subscriber unsubscribed",
+      "description": "Someone opts out of your emails."
+    },
+    {
+      "label": "Subscriber added to group",
+      "description": "A subscriber is added to one of your groups."
+    },
+    {
+      "label": "Subscriber removed from group",
+      "description": "A subscriber is taken out of one of your groups."
+    },
+    {
+      "label": "Email bounced",
+      "description": "An email to a subscriber bounces."
+    },
+    {
+      "label": "Spam complaint received",
+      "description": "A subscriber marks one of your emails as spam."
+    },
+    {
+      "label": "Automation started",
+      "description": "A subscriber enters one of your automations."
+    },
+    {
+      "label": "Automation completed",
+      "description": "A subscriber finishes an automation."
+    },
+    {
+      "label": "Campaign sent",
+      "description": "One of your campaigns finishes sending."
+    },
+    {
+      "label": "Campaign created",
+      "description": "A new campaign is drafted or scheduled."
+    },
+    {
+      "label": "Group created",
+      "description": "A new subscriber group is added."
+    }
+  ],
+  "fields": [
+    {
+      "label": "API token",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://developers.mailerlite.com/docs/#mailerlite-api",
+  "prompts": [
+    {
+      "prompt": "Which subscribers opened last week's newsletter but didn't click?",
+      "tools": [
+        "list_campaigns",
+        "get_campaign",
+        "get_campaign_subscriber_activity"
+      ],
+      "answer": "38 subscribers opened last week's newsletter without clicking. The biggest cluster joined in August, and Nadia, Tom and Priya opened it three times each. Want them added to a re-engagement group?"
+    },
+    {
+      "prompt": "Import these trade show leads and add them all to the Events group",
+      "tools": [
+        "import_subscribers",
+        "get_import_status",
+        "assign_subscriber_to_group"
+      ],
+      "answer": "Done. All 64 trade show leads were imported, with 3 skipped as duplicates, and every imported subscriber is now in the Events group. The import finished in under a minute."
+    },
+    {
+      "prompt": "Draft the September product update and schedule it for Tuesday 9am",
+      "tools": [
+        "list_groups",
+        "create_campaign",
+        "schedule_campaign"
+      ],
+      "answer": "The September product update is drafted for your Customers group (2,140 subscribers) and scheduled to send Tuesday at 9:00 AM. The subject line is 'What's new in September'."
+    },
+    {
+      "prompt": "How many people in our VIP segment are sitting in an unfinished automation?",
+      "tools": [
+        "list_segments",
+        "list_segment_subscribers",
+        "list_automations",
+        "get_automation_subscriber_activity"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for MailerLite?",
+      "a": "Yes. Awwtomation hosts a MailerLite MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect MailerLite to Claude?",
+      "a": "Connect MailerLite in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use MailerLite with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick MailerLite. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in MailerLite?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "How much of MailerLite does this cover?",
+      "a": "49 operations across 10 API modules: subscribers, groups, segments, custom fields, campaigns, automations, forms, webhooks, batch and timezones. 23 of those are reads and 26 are writes. 32 tools load into your AI client by default and the rest stay searchable, so a long tool list doesn't crowd out your other connections."
+    },
+    {
+      "q": "Do I need OAuth or an app install to connect?",
+      "a": "No. The connect form asks for a single value, API token, which you generate in MailerLite and paste once. There is no OAuth popup and no refresh cycle to babysit. The token is scoped to one MailerLite account, so the connection can only ever reach that account's subscribers, groups and campaigns."
+    },
+    {
+      "q": "Can the agent create a segment?",
+      "a": "No. Segments are rule-based and built in the MailerLite UI, so the agent can list them and read the subscribers currently matching each one, which is what reporting and audience pulls need. Groups are different: it can create, rename and delete groups, and assign or unassign a subscriber without deleting them."
+    }
+  ]
+}

@@ -1,0 +1,365 @@
+{
+  "slug": "placid",
+  "name": "Placid",
+  "logo": "/connections/placid.webp",
+  "category": "content",
+  "categoryLabel": "Content & AI media",
+  "color": "#6745d7",
+  "seoTitle": "Placid MCP Server: Connect Placid to Claude & ChatGPT",
+  "description": "Hosted Placid MCP server for Claude, ChatGPT and Cursor. Images, PDFs and videos from your Placid templates, plus template. Read-only to start, free plan.",
+  "h1": "Placid MCP server",
+  "tagline": "Images, PDFs and videos from your Placid templates, plus template, collection, font and media management, for one project.",
+  "heroSub": "Fill a template with a headline and a product photo and get the image link back, make a certificate PDF for each attendee, or turn a clip and a caption into a video.",
+  "answer": "Yes, Placid works with MCP. Connect Placid to Awwtomation with the API key or token Placid issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 34 Placid tools, read-only until you allow writes.",
+  "intro": [
+    "Every endpoint of Placid's REST API, plus tools that read a template's layers, fill them from plain values and wait for the finished file, so a wrong layer name is caught before a credit is spent.",
+    "Teams use it to research, create and publish content without switching tabs: the assistant reads Placid, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "Paste an API token from your Placid project: open placid.app/app/projects, choose the project, then API Tokens in the left menu. Awwtomation checks the token by reading the project's templates. A token reaches one project, so there is nothing else to choose.",
+  "boundaryStep": "Generating, uploading, changing and deleting are writes and wait until an owner or admin allows write actions; new connections start read-only. Every image, PDF and video spends credits from your Placid plan, so tick Placid on the Awwtomation consent screen only for clients that need it.",
+  "stats": {
+    "tools": 34,
+    "read": 11,
+    "write": 23,
+    "groups": 8,
+    "triggers": 3
+  },
+  "groups": [
+    "Images",
+    "Templates",
+    "Collections",
+    "Fonts",
+    "Pdfs",
+    "Videos",
+    "Editor sdk",
+    "Media"
+  ],
+  "tools": [
+    {
+      "name": "placid_build_image_url",
+      "group": "Images",
+      "access": "write",
+      "curated": true,
+      "summary": "Build a Placid image link that renders from the values in it when first opened, for page meta images, emails and the like."
+    },
+    {
+      "name": "placid_create_image",
+      "group": "Images",
+      "access": "write",
+      "curated": true,
+      "summary": "Start an image from a Placid template."
+    },
+    {
+      "name": "placid_delete_image",
+      "group": "Images",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete a generated Placid image."
+    },
+    {
+      "name": "placid_generate_image",
+      "group": "Images",
+      "access": "write",
+      "curated": true,
+      "summary": "Make an image from a Placid template and return its link: pass the template and plain values by layer name, and this checks the layers, starts the image and waits until it is ready (usually seconds)."
+    },
+    {
+      "name": "placid_generate_images",
+      "group": "Images",
+      "access": "write",
+      "curated": true,
+      "summary": "Make up to 10 images from one Placid template, one per row of values, and return each link in row order."
+    },
+    {
+      "name": "placid_get_image",
+      "group": "Images",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a Placid image by id: status (queued, finished or error), image_url once finished, and error_code, error_message and error_details if it failed."
+    },
+    {
+      "name": "placid_wait_for_render",
+      "group": "Images",
+      "access": "read",
+      "curated": true,
+      "summary": "Wait for a queued Placid image, PDF or video and return its link."
+    },
+    {
+      "name": "placid_create_template",
+      "group": "Templates",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a blank Placid template of a given size, or duplicate one with from_template."
+    },
+    {
+      "name": "placid_delete_template",
+      "group": "Templates",
+      "access": "write",
+      "curated": true,
+      "summary": "Permanently delete a Placid template and its design."
+    },
+    {
+      "name": "placid_get_template",
+      "group": "Templates",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one Placid template by uuid: title, thumbnail, tags and its dynamic layers (name and type)."
+    },
+    {
+      "name": "placid_get_template_layers",
+      "group": "Templates",
+      "access": "read",
+      "curated": true,
+      "summary": "List the dynamic layers of a Placid template with each layer's exact name, type, the kind of value it takes and every property it accepts, plus a ready-made example for placid_generate_image."
+    },
+    {
+      "name": "placid_list_templates",
+      "group": "Templates",
+      "access": "read",
+      "curated": true,
+      "summary": "List the templates in the connected Placid project, 20 per page, with each template's uuid, title, thumbnail, tags and dynamic layers."
+    },
+    {
+      "name": "placid_update_template",
+      "group": "Templates",
+      "access": "write",
+      "curated": true,
+      "summary": "Rename a Placid template, replace its tags or change its custom_data."
+    },
+    {
+      "name": "placid_create_collection",
+      "group": "Collections",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a Placid template collection, a named group of templates."
+    },
+    {
+      "name": "placid_create_pdf",
+      "group": "Pdfs",
+      "access": "write",
+      "curated": true,
+      "summary": "Start a PDF from one or more Placid templates, one template per page, merged in order."
+    },
+    {
+      "name": "placid_delete_collection",
+      "group": "Collections",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete a Placid template collection."
+    },
+    {
+      "name": "placid_delete_font",
+      "group": "Fonts",
+      "access": "write",
+      "curated": true,
+      "summary": "Permanently delete a custom font."
+    },
+    {
+      "name": "placid_delete_pdf",
+      "group": "Pdfs",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete a generated Placid PDF."
+    },
+    {
+      "name": "placid_generate_pdf",
+      "group": "Pdfs",
+      "access": "write",
+      "curated": true,
+      "summary": "Make a PDF from Placid templates and return its link: one template with plain values for one page, or pages for several, merged in order."
+    },
+    {
+      "name": "placid_get_collection",
+      "group": "Collections",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one Placid template collection by id, with its title, custom_data and the uuids of its templates."
+    },
+    {
+      "name": "placid_get_font",
+      "group": "Fonts",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one custom font in the connected Placid project by uuid, with its title and filename."
+    },
+    {
+      "name": "placid_get_pdf",
+      "group": "Pdfs",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a Placid PDF by id: status (queued, finished or error), pdf_url once finished, and error_code, error_message and error_details if it failed."
+    },
+    {
+      "name": "placid_list_collections",
+      "group": "Collections",
+      "access": "read",
+      "curated": true,
+      "summary": "List the template collections in the connected Placid project (groups of templates), each with id, title, custom_data and template_uuids."
+    },
+    {
+      "name": "placid_list_fonts",
+      "group": "Fonts",
+      "access": "read",
+      "curated": true,
+      "summary": "List the custom fonts in the connected Placid project, 20 per page, with uuid, title and filename."
+    },
+    {
+      "name": "placid_merge_pdfs",
+      "group": "Pdfs",
+      "access": "write",
+      "curated": true,
+      "summary": "Join 2 to 10 existing PDFs from public links into one PDF, for example a static cover and a generated page."
+    },
+    {
+      "name": "placid_update_collection",
+      "group": "Collections",
+      "access": "write",
+      "curated": true,
+      "summary": "Change a Placid template collection: rename it, change custom_data, or change which templates it holds."
+    },
+    {
+      "name": "placid_update_font",
+      "group": "Fonts",
+      "access": "write",
+      "curated": true,
+      "summary": "Rename a custom font in the connected Placid project."
+    },
+    {
+      "name": "placid_upload_font",
+      "group": "Fonts",
+      "access": "write",
+      "curated": true,
+      "summary": "Add a custom font (ttf, otf, woff or woff2) to the connected Placid project from a public link or base64."
+    },
+    {
+      "name": "placid_create_video",
+      "group": "Videos",
+      "access": "write",
+      "curated": true,
+      "summary": "Start a video from one or more Placid templates, one template per clip, merged in order, up to 180 seconds."
+    },
+    {
+      "name": "placid_delete_video",
+      "group": "Videos",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete a generated Placid video."
+    },
+    {
+      "name": "placid_generate_video",
+      "group": "Videos",
+      "access": "write",
+      "curated": true,
+      "summary": "Make a video from Placid templates and return its link: one template with plain values for one clip, or clips for several, merged in order, up to 180 seconds."
+    },
+    {
+      "name": "placid_get_video",
+      "group": "Videos",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a Placid video by id: status (queued, finished or error), video_url once finished, and error_code, error_message and error_details if it failed."
+    },
+    {
+      "name": "placid_upload_media",
+      "group": "Media",
+      "access": "write",
+      "curated": true,
+      "summary": "Temporarily store up to 5 files on Placid's storage and get URLs to put in picture layers."
+    },
+    {
+      "name": "placid_create_editor_access_token",
+      "group": "Editor sdk",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a signed token (JWT) for embedding the Placid Editor SDK in the person's own app, limited to the templates and collections in scopes."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Template added or removed",
+      "description": "A template is added to the connected Placid project, or removed from it."
+    },
+    {
+      "label": "Collection added or removed",
+      "description": "A template collection is added to the project, or removed from it."
+    },
+    {
+      "label": "Font added or removed",
+      "description": "A custom font is added to the project, or removed from it."
+    }
+  ],
+  "fields": [
+    {
+      "label": "API token",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://placid.app/docs/2.0/rest/authentication",
+  "prompts": [
+    {
+      "prompt": "Make a Summer sale banner from my story template with this product photo and give me the link",
+      "tools": [
+        "list_templates",
+        "get_template_layers",
+        "generate_image"
+      ],
+      "answer": "Your Summer sale banner is ready, generated from the story template with the product photo and a bold headline. Here is the link: a 1080 by 1920 PNG."
+    },
+    {
+      "prompt": "Make a certificate PDF for each of these three attendees and send me the links",
+      "tools": [
+        "get_template_layers",
+        "generate_pdf",
+        "wait_for_render"
+      ],
+      "answer": "Done. Three certificate PDFs were generated for Ana, Marco and Priya, and the links are ready. Each took a few seconds to render."
+    },
+    {
+      "prompt": "Turn this clip and caption into a video from my reel template and tell me when it is ready",
+      "tools": [
+        "get_template_layers",
+        "generate_video",
+        "wait_for_render"
+      ],
+      "answer": "Your video is ready. The reel template combined your clip with the caption overlay, and the render took about 40 seconds. It is a 9:16 MP4 of 12 seconds."
+    },
+    {
+      "prompt": "Put all my client A templates in one collection and duplicate the invoice template for client B",
+      "tools": [
+        "list_templates",
+        "create_collection",
+        "create_template"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Placid?",
+      "a": "Yes. Awwtomation hosts a Placid MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Placid to Claude?",
+      "a": "Connect Placid in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Placid with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Placid. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Placid?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What does the Placid MCP server need to connect?",
+      "a": "One Placid API token. Open your project at placid.app/app/projects, then API Tokens in the left menu, and paste the token. If that page is missing, add the API integration to the project first. No developer app or approval is needed. Each token belongs to one project, so to work in a second project add a second connection with that project's token."
+    },
+    {
+      "q": "How does the AI fill in my template?",
+      "a": "get_template_layers lists the dynamic layers of a template and what each takes: text, an image or video link, a colour or a barcode value. generate_image, generate_pdf and generate_video then take plain values by layer name, write them in the form Placid expects, start the file and wait for the link. A layer name that does not exist is refused before any credit is spent. Placid fills templates and does not design them, so only layers marked dynamic in its editor can change."
+    },
+    {
+      "q": "What does each file cost?",
+      "a": "Placid charges credits from your plan: one for an image, more above a 4000 px canvas, two for each PDF page, and ten for every ten seconds of video. Reading, managing templates and uploading media spend none. Placid also offers a test mode with free watermarked previews, which its API documents no field for. Its API does not report your balance, so check it in Placid."
+    }
+  ]
+}

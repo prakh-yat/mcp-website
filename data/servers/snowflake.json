@@ -1,0 +1,2993 @@
+{
+  "slug": "snowflake",
+  "name": "Snowflake",
+  "logo": "/connections/snowflake.svg",
+  "category": "analytics",
+  "categoryLabel": "Analytics & SEO",
+  "color": "#249fcc",
+  "seoTitle": "Snowflake MCP Server: Connect Snowflake to Claude & ChatGPT",
+  "description": "Hosted Snowflake MCP server for Claude, ChatGPT and Cursor. SQL, databases and tables, warehouses, tasks and pipelines, roles and grants. Starts read-only.",
+  "h1": "Snowflake MCP server",
+  "tagline": "SQL, databases and tables, warehouses, tasks and pipelines, roles and grants, stages, and Cortex AI for the Snowflake account you connect.",
+  "heroSub": "Ask questions of your data in plain words, explore databases and tables without spending credits, resume or suspend a warehouse, run tasks and procedures, check who has access, and put Cortex AI to work, all as the Snowflake role you choose.",
+  "answer": "Yes, Snowflake works with MCP. Connect Snowflake to Awwtomation with the API key or token Snowflake issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 422 Snowflake tools, read-only until you allow writes.",
+  "intro": [
+    "Every operation in Snowflake's SQL API and REST APIs that your credential can call, from tables, warehouses and pipelines to roles, policies, containers, Cortex Analyst, Search and Agents, plus query tools that return rows as named columns with real dates, with the everyday tools loaded by default and the rest one search away.",
+    "Teams use it to answer questions about traffic and performance without switching tabs: the assistant reads Snowflake, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "In Snowsight open the account menu, choose View account details and copy your account identifier. Then under Governance & security, Users & roles, open your user and generate a programmatic access token for the role the AI should use, with a longer expiry than the default. Paste both into Awwtomation, which checks them before saving. If Snowflake says a network policy is required, the setup guide has the short SQL for an admin, or connect with a private key instead.",
+  "boundaryStep": "SQL, warehouse changes, grants and dropped objects take effect in Snowflake the moment the AI calls them, and queries use your warehouses and credits. New connections start read-only until an owner or admin allows writes. On read-only Awwtomation checks each statement before it runs and refuses anything but one plain read, but it cannot see inside a custom function that calls out, so the strongest limit is a token restricted to a read-only role, which Snowflake itself enforces. Tokens are stored encrypted and never shown to the AI.",
+  "stats": {
+    "tools": 422,
+    "read": 155,
+    "write": 267,
+    "groups": 18,
+    "triggers": 6
+  },
+  "groups": [
+    "Tables",
+    "Users and roles",
+    "Cortex AI",
+    "Containers",
+    "Functions and procedures",
+    "Streams and tasks",
+    "Notebooks and apps",
+    "Security",
+    "Integrations",
+    "Loading",
+    "Databases",
+    "Warehouses"
+  ],
+  "tools": [
+    {
+      "name": "snowflake_create_table",
+      "group": "Tables",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a table from a column list."
+    },
+    {
+      "name": "snowflake_delete_table",
+      "group": "Tables",
+      "access": "write",
+      "curated": true,
+      "summary": "Drop a table."
+    },
+    {
+      "name": "snowflake_get_table",
+      "group": "Tables",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one table with its columns, types, constraints, comment, rows and bytes."
+    },
+    {
+      "name": "snowflake_list_dynamic_tables",
+      "group": "Tables",
+      "access": "read",
+      "curated": true,
+      "summary": "List dynamic tables in a schema with refresh state and target lag."
+    },
+    {
+      "name": "snowflake_list_tables",
+      "group": "Tables",
+      "access": "read",
+      "curated": true,
+      "summary": "List the tables in a schema with row counts, size and owner."
+    },
+    {
+      "name": "snowflake_refresh_dynamic_table",
+      "group": "Tables",
+      "access": "write",
+      "curated": true,
+      "summary": "Refresh a dynamic table now."
+    },
+    {
+      "name": "snowflake_list_role_grants",
+      "group": "Users and roles",
+      "access": "read",
+      "curated": true,
+      "summary": "What a role is allowed to do: its privileges on objects, and roles granted to it."
+    },
+    {
+      "name": "snowflake_list_roles",
+      "group": "Users and roles",
+      "access": "read",
+      "curated": true,
+      "summary": "List the account's roles, with who owns them and how many users and roles hold them."
+    },
+    {
+      "name": "snowflake_ask_cortex_analyst",
+      "group": "Cortex AI",
+      "access": "read",
+      "curated": true,
+      "summary": "Ask a question in plain language about data described by a semantic view or semantic model."
+    },
+    {
+      "name": "snowflake_cortex_complete",
+      "group": "Cortex AI",
+      "access": "read",
+      "curated": true,
+      "summary": "Run a prompt on an AI model hosted in Snowflake, so the data stays in the account."
+    },
+    {
+      "name": "snowflake_list_agents",
+      "group": "Cortex AI",
+      "access": "read",
+      "curated": true,
+      "summary": "List the Cortex Agents in a schema."
+    },
+    {
+      "name": "snowflake_list_cortex_search_services",
+      "group": "Cortex AI",
+      "access": "read",
+      "curated": true,
+      "summary": "List the Cortex Search services in a schema."
+    },
+    {
+      "name": "snowflake_query_cortex_search_service",
+      "group": "Cortex AI",
+      "access": "read",
+      "curated": true,
+      "summary": "Search a Cortex Search service: text search with meaning, over documents someone indexed."
+    },
+    {
+      "name": "snowflake_run_agent",
+      "group": "Cortex AI",
+      "access": "write",
+      "curated": true,
+      "summary": "Ask a Cortex Agent something and get its answer."
+    },
+    {
+      "name": "snowflake_call_procedure",
+      "group": "Functions and procedures",
+      "access": "write",
+      "curated": true,
+      "summary": "Call a stored procedure."
+    },
+    {
+      "name": "snowflake_execute_task",
+      "group": "Streams and tasks",
+      "access": "write",
+      "curated": true,
+      "summary": "Run a task once now, outside its schedule."
+    },
+    {
+      "name": "snowflake_get_task",
+      "group": "Streams and tasks",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one task: its schedule, the SQL it runs, its warehouse and state."
+    },
+    {
+      "name": "snowflake_list_procedures",
+      "group": "Functions and procedures",
+      "access": "read",
+      "curated": true,
+      "summary": "List stored procedures in a schema, with their argument types."
+    },
+    {
+      "name": "snowflake_list_tasks",
+      "group": "Streams and tasks",
+      "access": "read",
+      "curated": true,
+      "summary": "List scheduled tasks in a schema, with state and schedule."
+    },
+    {
+      "name": "snowflake_resume_task",
+      "group": "Streams and tasks",
+      "access": "write",
+      "curated": true,
+      "summary": "Turn a task's schedule on."
+    },
+    {
+      "name": "snowflake_suspend_task",
+      "group": "Streams and tasks",
+      "access": "write",
+      "curated": true,
+      "summary": "Turn a task's schedule off."
+    },
+    {
+      "name": "snowflake_list_stage_files",
+      "group": "Loading",
+      "access": "read",
+      "curated": true,
+      "summary": "List the files in a stage."
+    },
+    {
+      "name": "snowflake_list_stages",
+      "group": "Loading",
+      "access": "read",
+      "curated": true,
+      "summary": "List the stages (file storage for loading and unloading) in a schema."
+    },
+    {
+      "name": "snowflake_get_database",
+      "group": "Databases",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one database: owner, comment, retention time, kind and options."
+    },
+    {
+      "name": "snowflake_list_databases",
+      "group": "Databases",
+      "access": "read",
+      "curated": true,
+      "summary": "List the databases this role can see, with owner, comment and retention."
+    },
+    {
+      "name": "snowflake_get_warehouse",
+      "group": "Warehouses",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one warehouse: size, state, clusters, auto-suspend and owner."
+    },
+    {
+      "name": "snowflake_list_warehouses",
+      "group": "Warehouses",
+      "access": "read",
+      "curated": true,
+      "summary": "List the warehouses this role can see, with size, state (STARTED or SUSPENDED) and auto-suspend."
+    },
+    {
+      "name": "snowflake_resume_warehouse",
+      "group": "Warehouses",
+      "access": "write",
+      "curated": true,
+      "summary": "Start a suspended warehouse."
+    },
+    {
+      "name": "snowflake_suspend_warehouse",
+      "group": "Warehouses",
+      "access": "write",
+      "curated": true,
+      "summary": "Stop a warehouse so it stops using credits."
+    },
+    {
+      "name": "snowflake_get_schema",
+      "group": "Schemas",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one schema: owner, comment, managed access and retention time."
+    },
+    {
+      "name": "snowflake_list_schema_objects",
+      "group": "Schemas",
+      "access": "read",
+      "curated": true,
+      "summary": "List the tables and views of a schema in one answer, with rows, size and comments."
+    },
+    {
+      "name": "snowflake_list_schemas",
+      "group": "Schemas",
+      "access": "read",
+      "curated": true,
+      "summary": "List the schemas in a database."
+    },
+    {
+      "name": "snowflake_cancel_statement",
+      "group": "Sql",
+      "access": "write",
+      "curated": true,
+      "summary": "Stop a running statement by its handle."
+    },
+    {
+      "name": "snowflake_execute_sql",
+      "group": "Sql",
+      "access": "write",
+      "curated": true,
+      "summary": "Run SQL that changes things: INSERT, UPDATE, DELETE, MERGE, CREATE, ALTER, DROP, GRANT, COPY, CALL, and so on."
+    },
+    {
+      "name": "snowflake_get_context",
+      "group": "Sql",
+      "access": "read",
+      "curated": true,
+      "summary": "Start here when you do not know the account."
+    },
+    {
+      "name": "snowflake_get_query_results",
+      "group": "Sql",
+      "access": "read",
+      "curated": true,
+      "summary": "Read a statement by handle: whether it finished, and its rows from any row number."
+    },
+    {
+      "name": "snowflake_get_statement",
+      "group": "Sql",
+      "access": "read",
+      "curated": true,
+      "summary": "Check a statement by its handle, or read one partition of its results."
+    },
+    {
+      "name": "snowflake_run_query",
+      "group": "Sql",
+      "access": "read",
+      "curated": true,
+      "summary": "Run one SQL statement that only reads and get the rows back as objects, with dates and numbers decoded."
+    },
+    {
+      "name": "snowflake_get_view",
+      "group": "Views",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one view with its columns and the SQL it runs."
+    },
+    {
+      "name": "snowflake_list_views",
+      "group": "Views",
+      "access": "read",
+      "curated": true,
+      "summary": "List the views in a schema."
+    },
+    {
+      "name": "snowflake_clone_dynamic_table",
+      "group": "Tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Clone dynamic table."
+    },
+    {
+      "name": "snowflake_clone_iceberg_table",
+      "group": "Tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Clone a snowflake managed iceberg table."
+    },
+    {
+      "name": "snowflake_clone_sequence",
+      "group": "Tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new sequence by cloning from the specified resource."
+    },
+    {
+      "name": "snowflake_clone_table",
+      "group": "Tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Clone table."
+    },
+    {
+      "name": "snowflake_convert_iceberg_table_to_managed",
+      "group": "Tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Converts an Apache Iceberg™ table that uses an external Iceberg catalog into a table that uses Snowflake as the catalog."
+    },
+    {
+      "name": "snowflake_create_dynamic_table",
+      "group": "Tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a dynamic table."
+    },
+    {
+      "name": "snowflake_create_event_table",
+      "group": "Tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an event table."
+    },
+    {
+      "name": "snowflake_create_iceberg_table",
+      "group": "Tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a snowflake managed iceberg table (clone and undrop are separate subresources)."
+    },
+    {
+      "name": "snowflake_create_iceberg_table_as_select",
+      "group": "Tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a snowflake managed iceberg table as select."
+    },
+    {
+      "name": "snowflake_create_iceberg_table_from_aws_glue",
+      "group": "Tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an unmanaged iceberg table from AWS Glue catalog."
+    },
+    {
+      "name": "snowflake_create_iceberg_table_from_delta",
+      "group": "Tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an unmanaged iceberg table from Delta."
+    },
+    {
+      "name": "snowflake_create_iceberg_table_from_files",
+      "group": "Tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an unmanaged iceberg table from Iceberg files."
+    },
+    {
+      "name": "snowflake_create_iceberg_table_from_rest",
+      "group": "Tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an unmanaged iceberg table from Iceberg REST."
+    },
+    {
+      "name": "snowflake_create_iceberg_table_like",
+      "group": "Tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Create iceberg table like."
+    },
+    {
+      "name": "snowflake_create_or_alter_table",
+      "group": "Tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a (or alter an existing) table."
+    },
+    {
+      "name": "snowflake_create_sequence",
+      "group": "Tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a sequence."
+    },
+    {
+      "name": "snowflake_create_table_as_select",
+      "group": "Tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a table using the result of the specified select query."
+    },
+    {
+      "name": "snowflake_create_table_like",
+      "group": "Tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a table like this existing one."
+    },
+    {
+      "name": "snowflake_create_table_using_template",
+      "group": "Tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a table using the templates specified in staged files."
+    },
+    {
+      "name": "snowflake_delete_dynamic_table",
+      "group": "Tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a dynamic table."
+    },
+    {
+      "name": "snowflake_delete_event_table",
+      "group": "Tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an event table."
+    },
+    {
+      "name": "snowflake_delete_iceberg_table",
+      "group": "Tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Drop iceberg table."
+    },
+    {
+      "name": "snowflake_delete_sequence",
+      "group": "Tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a sequence."
+    },
+    {
+      "name": "snowflake_get_dynamic_table",
+      "group": "Tables",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch a dynamic table."
+    },
+    {
+      "name": "snowflake_get_dynamic_table_tags",
+      "group": "Tables",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the tag assignments for a dynamic table."
+    },
+    {
+      "name": "snowflake_get_event_table",
+      "group": "Tables",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch an event table."
+    },
+    {
+      "name": "snowflake_get_event_table_tags",
+      "group": "Tables",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the tag assignments for an event table."
+    },
+    {
+      "name": "snowflake_get_iceberg_table",
+      "group": "Tables",
+      "access": "read",
+      "curated": false,
+      "summary": "Describe iceberg table."
+    },
+    {
+      "name": "snowflake_get_iceberg_table_tags",
+      "group": "Tables",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the tag assignments for an Iceberg table."
+    },
+    {
+      "name": "snowflake_get_sequence",
+      "group": "Tables",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch a sequence."
+    },
+    {
+      "name": "snowflake_get_table_tags",
+      "group": "Tables",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the tag assignments for a table."
+    },
+    {
+      "name": "snowflake_list_event_tables",
+      "group": "Tables",
+      "access": "read",
+      "curated": false,
+      "summary": "List event tables."
+    },
+    {
+      "name": "snowflake_list_iceberg_tables",
+      "group": "Tables",
+      "access": "read",
+      "curated": false,
+      "summary": "List iceberg tables."
+    },
+    {
+      "name": "snowflake_list_sequences",
+      "group": "Tables",
+      "access": "read",
+      "curated": false,
+      "summary": "List sequences."
+    },
+    {
+      "name": "snowflake_refresh_iceberg_table",
+      "group": "Tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Refreshes the metadata for an Apache Iceberg table that uses an external Iceberg catalog."
+    },
+    {
+      "name": "snowflake_rename_event_table",
+      "group": "Tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Rename the event table."
+    },
+    {
+      "name": "snowflake_rename_sequence",
+      "group": "Tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Rename a sequence with a new identifier."
+    },
+    {
+      "name": "snowflake_resume_dynamic_table",
+      "group": "Tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Resume refreshes on the dynamic table."
+    },
+    {
+      "name": "snowflake_resume_dynamic_table_recluster",
+      "group": "Tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Resume recluster of a dynamic table."
+    },
+    {
+      "name": "snowflake_resume_iceberg_table_recluster",
+      "group": "Tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Resume recluster of an iceberg table."
+    },
+    {
+      "name": "snowflake_resume_table_recluster",
+      "group": "Tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Resume recluster of a table."
+    },
+    {
+      "name": "snowflake_set_dynamic_table_tags",
+      "group": "Tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Set tags on a dynamic table."
+    },
+    {
+      "name": "snowflake_set_event_table_tags",
+      "group": "Tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Set tags on an event table."
+    },
+    {
+      "name": "snowflake_set_iceberg_table_tags",
+      "group": "Tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Set tags on an Iceberg table."
+    },
+    {
+      "name": "snowflake_set_table_tags",
+      "group": "Tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Set tags on a table."
+    },
+    {
+      "name": "snowflake_suspend_dynamic_table",
+      "group": "Tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Suspend refreshes on the dynamic table."
+    },
+    {
+      "name": "snowflake_suspend_dynamic_table_recluster",
+      "group": "Tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Suspend recluster of a dynamic table."
+    },
+    {
+      "name": "snowflake_suspend_iceberg_table_recluster",
+      "group": "Tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Suspend recluster of an iceberg table."
+    },
+    {
+      "name": "snowflake_suspend_table_recluster",
+      "group": "Tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Suspend recluster of a table."
+    },
+    {
+      "name": "snowflake_swap_dynamic_table",
+      "group": "Tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Swap with another dynamic table."
+    },
+    {
+      "name": "snowflake_swap_table",
+      "group": "Tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Swap with another table."
+    },
+    {
+      "name": "snowflake_undrop_dynamic_table",
+      "group": "Tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Undrop a dynamic table."
+    },
+    {
+      "name": "snowflake_undrop_iceberg_table",
+      "group": "Tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Undrop iceberg table."
+    },
+    {
+      "name": "snowflake_undrop_table",
+      "group": "Tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Undrop a table."
+    },
+    {
+      "name": "snowflake_unset_dynamic_table_tags",
+      "group": "Tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Unset tags from a dynamic table."
+    },
+    {
+      "name": "snowflake_unset_event_table_tags",
+      "group": "Tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Unset tags from an event table."
+    },
+    {
+      "name": "snowflake_unset_iceberg_table_tags",
+      "group": "Tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Unset tags from an Iceberg table."
+    },
+    {
+      "name": "snowflake_unset_table_tags",
+      "group": "Tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Unset tags from a table."
+    },
+    {
+      "name": "snowflake_clone_database_role",
+      "group": "Users and roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new database role by cloning from the specified resource."
+    },
+    {
+      "name": "snowflake_create_database_role",
+      "group": "Users and roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a database role."
+    },
+    {
+      "name": "snowflake_create_or_alter_user",
+      "group": "Users and roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a (or alter an existing) user."
+    },
+    {
+      "name": "snowflake_create_role",
+      "group": "Users and roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a role."
+    },
+    {
+      "name": "snowflake_create_user",
+      "group": "Users and roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an user."
+    },
+    {
+      "name": "snowflake_delete_database_role",
+      "group": "Users and roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a database role."
+    },
+    {
+      "name": "snowflake_delete_role",
+      "group": "Users and roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a role."
+    },
+    {
+      "name": "snowflake_delete_user",
+      "group": "Users and roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an user."
+    },
+    {
+      "name": "snowflake_get_database_role_tags",
+      "group": "Users and roles",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the tag assignments for a database role."
+    },
+    {
+      "name": "snowflake_get_role_tags",
+      "group": "Users and roles",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the tag assignments for a role."
+    },
+    {
+      "name": "snowflake_get_user",
+      "group": "Users and roles",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch information about an user."
+    },
+    {
+      "name": "snowflake_get_user_tags",
+      "group": "Users and roles",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the tag assignments for an user."
+    },
+    {
+      "name": "snowflake_grant_database_role_future_privileges",
+      "group": "Users and roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Grant future privileges to the role."
+    },
+    {
+      "name": "snowflake_grant_database_role_privileges",
+      "group": "Users and roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Grant privileges to the role."
+    },
+    {
+      "name": "snowflake_grant_role_future_privileges",
+      "group": "Users and roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Grant future privileges to the role."
+    },
+    {
+      "name": "snowflake_grant_role_privileges",
+      "group": "Users and roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Grant privileges to the role."
+    },
+    {
+      "name": "snowflake_grant_user_role",
+      "group": "Users and roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Grant a role to the user."
+    },
+    {
+      "name": "snowflake_list_database_role_future_grants",
+      "group": "Users and roles",
+      "access": "read",
+      "curated": false,
+      "summary": "List all future grants to the role."
+    },
+    {
+      "name": "snowflake_list_database_role_grants",
+      "group": "Users and roles",
+      "access": "read",
+      "curated": false,
+      "summary": "List all grants to the role."
+    },
+    {
+      "name": "snowflake_list_database_roles",
+      "group": "Users and roles",
+      "access": "read",
+      "curated": false,
+      "summary": "List database roles."
+    },
+    {
+      "name": "snowflake_list_role_future_grants",
+      "group": "Users and roles",
+      "access": "read",
+      "curated": false,
+      "summary": "List all future grants to the role."
+    },
+    {
+      "name": "snowflake_list_role_grants_of",
+      "group": "Users and roles",
+      "access": "read",
+      "curated": false,
+      "summary": "List all grants of the role."
+    },
+    {
+      "name": "snowflake_list_role_grants_on",
+      "group": "Users and roles",
+      "access": "read",
+      "curated": false,
+      "summary": "List all grants on the role."
+    },
+    {
+      "name": "snowflake_list_user_grants",
+      "group": "Users and roles",
+      "access": "read",
+      "curated": false,
+      "summary": "List all grants to the user."
+    },
+    {
+      "name": "snowflake_list_users",
+      "group": "Users and roles",
+      "access": "read",
+      "curated": false,
+      "summary": "List the account's users."
+    },
+    {
+      "name": "snowflake_revoke_database_role_future_grants",
+      "group": "Users and roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Revoke future grants from the role."
+    },
+    {
+      "name": "snowflake_revoke_database_role_grants",
+      "group": "Users and roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Revoke grants from the role."
+    },
+    {
+      "name": "snowflake_revoke_role_future_grants",
+      "group": "Users and roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Revoke future grants from the role."
+    },
+    {
+      "name": "snowflake_revoke_role_grants",
+      "group": "Users and roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Revoke grants from the role."
+    },
+    {
+      "name": "snowflake_revoke_user_grants",
+      "group": "Users and roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Revoke grants from the user."
+    },
+    {
+      "name": "snowflake_scim_create_group",
+      "group": "Users and roles",
+      "access": "write",
+      "curated": false,
+      "summary": "SCIM: create a group."
+    },
+    {
+      "name": "snowflake_scim_create_user",
+      "group": "Users and roles",
+      "access": "write",
+      "curated": false,
+      "summary": "SCIM: create an user."
+    },
+    {
+      "name": "snowflake_scim_delete_group",
+      "group": "Users and roles",
+      "access": "write",
+      "curated": false,
+      "summary": "SCIM: delete a group."
+    },
+    {
+      "name": "snowflake_scim_delete_user",
+      "group": "Users and roles",
+      "access": "write",
+      "curated": false,
+      "summary": "SCIM: delete an user."
+    },
+    {
+      "name": "snowflake_scim_get_group",
+      "group": "Users and roles",
+      "access": "read",
+      "curated": false,
+      "summary": "SCIM: get one group by SCIM id."
+    },
+    {
+      "name": "snowflake_scim_get_user",
+      "group": "Users and roles",
+      "access": "read",
+      "curated": false,
+      "summary": "SCIM: get one user by SCIM id."
+    },
+    {
+      "name": "snowflake_scim_list_groups",
+      "group": "Users and roles",
+      "access": "read",
+      "curated": false,
+      "summary": "SCIM: list groups, which are roles in Snowflake."
+    },
+    {
+      "name": "snowflake_scim_list_users",
+      "group": "Users and roles",
+      "access": "read",
+      "curated": false,
+      "summary": "SCIM: list users."
+    },
+    {
+      "name": "snowflake_scim_patch_group",
+      "group": "Users and roles",
+      "access": "write",
+      "curated": false,
+      "summary": "SCIM: rename a group or change its members."
+    },
+    {
+      "name": "snowflake_scim_patch_user",
+      "group": "Users and roles",
+      "access": "write",
+      "curated": false,
+      "summary": "SCIM: change some of an user's attributes."
+    },
+    {
+      "name": "snowflake_scim_replace_user",
+      "group": "Users and roles",
+      "access": "write",
+      "curated": false,
+      "summary": "SCIM: replace an user."
+    },
+    {
+      "name": "snowflake_set_database_role_tags",
+      "group": "Users and roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Set tags on a database role."
+    },
+    {
+      "name": "snowflake_set_role_tags",
+      "group": "Users and roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Set tags on a role."
+    },
+    {
+      "name": "snowflake_set_user_tags",
+      "group": "Users and roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Set tags on an user."
+    },
+    {
+      "name": "snowflake_unset_database_role_tags",
+      "group": "Users and roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Unset tags from a database role."
+    },
+    {
+      "name": "snowflake_unset_role_tags",
+      "group": "Users and roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Unset tags from a role."
+    },
+    {
+      "name": "snowflake_unset_user_tags",
+      "group": "Users and roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Unset tags from an user."
+    },
+    {
+      "name": "snowflake_cancel_agent_run",
+      "group": "Cortex AI",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel a background agent run."
+    },
+    {
+      "name": "snowflake_cortex_analyst_fast_generation",
+      "group": "Cortex AI",
+      "access": "read",
+      "curated": false,
+      "summary": "Rapidly generate a semantic model given source material."
+    },
+    {
+      "name": "snowflake_cortex_analyst_filter_metric_suggestions",
+      "group": "Cortex AI",
+      "access": "read",
+      "curated": false,
+      "summary": "Generate filters, facts, and metrics suggestions for a semantic model."
+    },
+    {
+      "name": "snowflake_cortex_analyst_pre_selection",
+      "group": "Cortex AI",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve relevant table information from input data for semantic model generation."
+    },
+    {
+      "name": "snowflake_cortex_analyst_verified_query_suggestions",
+      "group": "Cortex AI",
+      "access": "read",
+      "curated": false,
+      "summary": "Generate VQ suggestions for a semantic model."
+    },
+    {
+      "name": "snowflake_cortex_anthropic_messages",
+      "group": "Cortex AI",
+      "access": "read",
+      "curated": false,
+      "summary": "Perform LLM text completion inference using Cortex Messages API format."
+    },
+    {
+      "name": "snowflake_cortex_embed",
+      "group": "Cortex AI",
+      "access": "read",
+      "curated": false,
+      "summary": "Turn text into embeddings with a model hosted in Snowflake."
+    },
+    {
+      "name": "snowflake_cortex_openai_chat_completions",
+      "group": "Cortex AI",
+      "access": "read",
+      "curated": false,
+      "summary": "Perform LLM text completion inference using Cortex Chat Completions API format."
+    },
+    {
+      "name": "snowflake_create_agent",
+      "group": "Cortex AI",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Cortex Agent in a schema."
+    },
+    {
+      "name": "snowflake_create_agent_thread",
+      "group": "Cortex AI",
+      "access": "write",
+      "curated": false,
+      "summary": "Start a conversation thread for Cortex Agents."
+    },
+    {
+      "name": "snowflake_create_cortex_search_service",
+      "group": "Cortex AI",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a cortex search service."
+    },
+    {
+      "name": "snowflake_delete_agent",
+      "group": "Cortex AI",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a Cortex Agent."
+    },
+    {
+      "name": "snowflake_delete_agent_thread",
+      "group": "Cortex AI",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a thread and all its messages."
+    },
+    {
+      "name": "snowflake_delete_cortex_search_service",
+      "group": "Cortex AI",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a cortex search service."
+    },
+    {
+      "name": "snowflake_get_agent",
+      "group": "Cortex AI",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a Cortex Agent's configuration."
+    },
+    {
+      "name": "snowflake_get_agent_run",
+      "group": "Cortex AI",
+      "access": "read",
+      "curated": false,
+      "summary": "Read the events of a background agent run, collapsed into one answer."
+    },
+    {
+      "name": "snowflake_get_agent_thread",
+      "group": "Cortex AI",
+      "access": "read",
+      "curated": false,
+      "summary": "Read a thread and its messages, newest first."
+    },
+    {
+      "name": "snowflake_get_cortex_analyst_optimization",
+      "group": "Cortex AI",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the status and state of a specified agentic optimization run."
+    },
+    {
+      "name": "snowflake_get_cortex_search_service",
+      "group": "Cortex AI",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch a cortex search service."
+    },
+    {
+      "name": "snowflake_list_agent_threads",
+      "group": "Cortex AI",
+      "access": "read",
+      "curated": false,
+      "summary": "List your Cortex Agent threads."
+    },
+    {
+      "name": "snowflake_list_cortex_analyst_optimizations",
+      "group": "Cortex AI",
+      "access": "read",
+      "curated": false,
+      "summary": "List all agentic optimization runs for a given base model."
+    },
+    {
+      "name": "snowflake_list_cortex_models",
+      "group": "Cortex AI",
+      "access": "read",
+      "curated": false,
+      "summary": "List the AI models this account may use with Cortex, which depends on its region and account settings."
+    },
+    {
+      "name": "snowflake_resume_cortex_search_service",
+      "group": "Cortex AI",
+      "access": "write",
+      "curated": false,
+      "summary": "Resume the cortex search service."
+    },
+    {
+      "name": "snowflake_run_agent_inline",
+      "group": "Cortex AI",
+      "access": "write",
+      "curated": false,
+      "summary": "Run a Cortex Agent described in the request, without an agent object."
+    },
+    {
+      "name": "snowflake_send_agent_feedback",
+      "group": "Cortex AI",
+      "access": "write",
+      "curated": false,
+      "summary": "Record feedback on a Cortex Agent's answer."
+    },
+    {
+      "name": "snowflake_send_cortex_analyst_feedback",
+      "group": "Cortex AI",
+      "access": "write",
+      "curated": false,
+      "summary": "Send an user feedback of Cortex Analyst response"
+    },
+    {
+      "name": "snowflake_send_cortex_search_feedback",
+      "group": "Cortex AI",
+      "access": "write",
+      "curated": false,
+      "summary": "Send user feedback for a Cortex Search result"
+    },
+    {
+      "name": "snowflake_suggest_cortex_search_service",
+      "group": "Cortex AI",
+      "access": "read",
+      "curated": false,
+      "summary": "Suggest from a Cortex Search Service."
+    },
+    {
+      "name": "snowflake_suspend_cortex_search_service",
+      "group": "Cortex AI",
+      "access": "write",
+      "curated": false,
+      "summary": "Suspend a cortex search service."
+    },
+    {
+      "name": "snowflake_update_agent",
+      "group": "Cortex AI",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a Cortex Agent's configuration."
+    },
+    {
+      "name": "snowflake_update_agent_thread",
+      "group": "Cortex AI",
+      "access": "write",
+      "curated": false,
+      "summary": "Rename a thread."
+    },
+    {
+      "name": "snowflake_create_compute_pool",
+      "group": "Containers",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a compute pool."
+    },
+    {
+      "name": "snowflake_create_image_repository",
+      "group": "Containers",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates an image repository in the specified database and schema."
+    },
+    {
+      "name": "snowflake_create_or_alter_compute_pool",
+      "group": "Containers",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a (or alter an existing) compute pool."
+    },
+    {
+      "name": "snowflake_create_or_alter_service",
+      "group": "Containers",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a (or alter an existing) service."
+    },
+    {
+      "name": "snowflake_create_service",
+      "group": "Containers",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a service."
+    },
+    {
+      "name": "snowflake_delete_compute_pool",
+      "group": "Containers",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a compute pool."
+    },
+    {
+      "name": "snowflake_delete_image_repository",
+      "group": "Containers",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes an image repository."
+    },
+    {
+      "name": "snowflake_delete_service",
+      "group": "Containers",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a service."
+    },
+    {
+      "name": "snowflake_execute_job_service",
+      "group": "Containers",
+      "access": "write",
+      "curated": false,
+      "summary": "Execute a job service."
+    },
+    {
+      "name": "snowflake_get_compute_pool",
+      "group": "Containers",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetches a compute pool."
+    },
+    {
+      "name": "snowflake_get_compute_pool_tags",
+      "group": "Containers",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the tag assignments for a compute pool."
+    },
+    {
+      "name": "snowflake_get_image_repository",
+      "group": "Containers",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetches an image repository."
+    },
+    {
+      "name": "snowflake_get_image_repository_tags",
+      "group": "Containers",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the tag assignments for an image repository."
+    },
+    {
+      "name": "snowflake_get_service",
+      "group": "Containers",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch a service."
+    },
+    {
+      "name": "snowflake_get_service_logs",
+      "group": "Containers",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch the logs for a given service."
+    },
+    {
+      "name": "snowflake_list_compute_pool_instance_families",
+      "group": "Containers",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists available compute pool instance families."
+    },
+    {
+      "name": "snowflake_list_compute_pools",
+      "group": "Containers",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists compute pools."
+    },
+    {
+      "name": "snowflake_list_image_repositories",
+      "group": "Containers",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists image repositories."
+    },
+    {
+      "name": "snowflake_list_repository_images",
+      "group": "Containers",
+      "access": "read",
+      "curated": false,
+      "summary": "List images in the image repository."
+    },
+    {
+      "name": "snowflake_list_service_containers",
+      "group": "Containers",
+      "access": "read",
+      "curated": false,
+      "summary": "List all the containers of the service"
+    },
+    {
+      "name": "snowflake_list_service_endpoints",
+      "group": "Containers",
+      "access": "read",
+      "curated": false,
+      "summary": "List the endpoints in a service."
+    },
+    {
+      "name": "snowflake_list_service_instances",
+      "group": "Containers",
+      "access": "read",
+      "curated": false,
+      "summary": "List all the instances of the service"
+    },
+    {
+      "name": "snowflake_list_service_role_grants_of",
+      "group": "Containers",
+      "access": "read",
+      "curated": false,
+      "summary": "List all the grants of the service role"
+    },
+    {
+      "name": "snowflake_list_service_role_grants_to",
+      "group": "Containers",
+      "access": "read",
+      "curated": false,
+      "summary": "List all the grants given to the service role"
+    },
+    {
+      "name": "snowflake_list_service_roles",
+      "group": "Containers",
+      "access": "read",
+      "curated": false,
+      "summary": "List all the service roles of the service"
+    },
+    {
+      "name": "snowflake_list_services",
+      "group": "Containers",
+      "access": "read",
+      "curated": false,
+      "summary": "List services."
+    },
+    {
+      "name": "snowflake_resume_compute_pool",
+      "group": "Containers",
+      "access": "write",
+      "curated": false,
+      "summary": "Resumes a suspended compute pool."
+    },
+    {
+      "name": "snowflake_resume_service",
+      "group": "Containers",
+      "access": "write",
+      "curated": false,
+      "summary": "Resume a service."
+    },
+    {
+      "name": "snowflake_set_compute_pool_tags",
+      "group": "Containers",
+      "access": "write",
+      "curated": false,
+      "summary": "Set tags on a compute pool."
+    },
+    {
+      "name": "snowflake_set_image_repository_tags",
+      "group": "Containers",
+      "access": "write",
+      "curated": false,
+      "summary": "Set tags on an image repository."
+    },
+    {
+      "name": "snowflake_stop_all_services_in_compute_pool",
+      "group": "Containers",
+      "access": "write",
+      "curated": false,
+      "summary": "Stops all services on the compute pool."
+    },
+    {
+      "name": "snowflake_suspend_compute_pool",
+      "group": "Containers",
+      "access": "write",
+      "curated": false,
+      "summary": "Suspends an active compute pool."
+    },
+    {
+      "name": "snowflake_suspend_service",
+      "group": "Containers",
+      "access": "write",
+      "curated": false,
+      "summary": "Suspend a service."
+    },
+    {
+      "name": "snowflake_unset_compute_pool_tags",
+      "group": "Containers",
+      "access": "write",
+      "curated": false,
+      "summary": "Unset tags from a compute pool."
+    },
+    {
+      "name": "snowflake_unset_image_repository_tags",
+      "group": "Containers",
+      "access": "write",
+      "curated": false,
+      "summary": "Unset tags from an image repository."
+    },
+    {
+      "name": "snowflake_clone_alert",
+      "group": "Streams and tasks",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new alert by cloning from the specified resource."
+    },
+    {
+      "name": "snowflake_clone_stream",
+      "group": "Streams and tasks",
+      "access": "write",
+      "curated": false,
+      "summary": "Clone a stream."
+    },
+    {
+      "name": "snowflake_create_alert",
+      "group": "Streams and tasks",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an alert."
+    },
+    {
+      "name": "snowflake_create_artifact_repository",
+      "group": "Functions and procedures",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an artifact repository."
+    },
+    {
+      "name": "snowflake_create_function",
+      "group": "Functions and procedures",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a service function."
+    },
+    {
+      "name": "snowflake_create_or_alter_artifact_repository",
+      "group": "Functions and procedures",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or update an artifact repository."
+    },
+    {
+      "name": "snowflake_create_or_alter_task",
+      "group": "Streams and tasks",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a (or alter an existing) task."
+    },
+    {
+      "name": "snowflake_create_procedure",
+      "group": "Functions and procedures",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a procedure."
+    },
+    {
+      "name": "snowflake_create_stream",
+      "group": "Streams and tasks",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a stream."
+    },
+    {
+      "name": "snowflake_create_task",
+      "group": "Streams and tasks",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a task."
+    },
+    {
+      "name": "snowflake_create_user_defined_function",
+      "group": "Functions and procedures",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a UDF."
+    },
+    {
+      "name": "snowflake_delete_alert",
+      "group": "Streams and tasks",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an alert."
+    },
+    {
+      "name": "snowflake_delete_artifact_repository",
+      "group": "Functions and procedures",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an artifact repository."
+    },
+    {
+      "name": "snowflake_delete_function",
+      "group": "Functions and procedures",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a service function."
+    },
+    {
+      "name": "snowflake_delete_procedure",
+      "group": "Functions and procedures",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a procedure."
+    },
+    {
+      "name": "snowflake_delete_stream",
+      "group": "Streams and tasks",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a stream."
+    },
+    {
+      "name": "snowflake_delete_task",
+      "group": "Streams and tasks",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a task."
+    },
+    {
+      "name": "snowflake_delete_user_defined_function",
+      "group": "Functions and procedures",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a UDF."
+    },
+    {
+      "name": "snowflake_execute_alert",
+      "group": "Streams and tasks",
+      "access": "write",
+      "curated": false,
+      "summary": "Execute an alert."
+    },
+    {
+      "name": "snowflake_execute_function",
+      "group": "Functions and procedures",
+      "access": "write",
+      "curated": false,
+      "summary": "Execute a service function."
+    },
+    {
+      "name": "snowflake_execute_user_defined_function",
+      "group": "Functions and procedures",
+      "access": "write",
+      "curated": false,
+      "summary": "Execute a UDF."
+    },
+    {
+      "name": "snowflake_get_alert",
+      "group": "Streams and tasks",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch an alert."
+    },
+    {
+      "name": "snowflake_get_alert_tags",
+      "group": "Streams and tasks",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the tag assignments for an alert."
+    },
+    {
+      "name": "snowflake_get_artifact_repository",
+      "group": "Functions and procedures",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch an artifact repository."
+    },
+    {
+      "name": "snowflake_get_function",
+      "group": "Functions and procedures",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch a service function."
+    },
+    {
+      "name": "snowflake_get_function_tags",
+      "group": "Functions and procedures",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the tag assignments for a service function."
+    },
+    {
+      "name": "snowflake_get_procedure",
+      "group": "Functions and procedures",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch a procedure."
+    },
+    {
+      "name": "snowflake_get_procedure_tags",
+      "group": "Functions and procedures",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the tag assignments for a procedure."
+    },
+    {
+      "name": "snowflake_get_stream",
+      "group": "Streams and tasks",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch a stream."
+    },
+    {
+      "name": "snowflake_get_stream_tags",
+      "group": "Streams and tasks",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the tag assignments for a stream."
+    },
+    {
+      "name": "snowflake_get_task_tags",
+      "group": "Streams and tasks",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the tag assignments for the task."
+    },
+    {
+      "name": "snowflake_get_user_defined_function",
+      "group": "Functions and procedures",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch a UDF."
+    },
+    {
+      "name": "snowflake_get_user_defined_function_tags",
+      "group": "Functions and procedures",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the tag assignments for an user-defined function."
+    },
+    {
+      "name": "snowflake_list_alerts",
+      "group": "Streams and tasks",
+      "access": "read",
+      "curated": false,
+      "summary": "List alerts."
+    },
+    {
+      "name": "snowflake_list_artifact_repositories",
+      "group": "Functions and procedures",
+      "access": "read",
+      "curated": false,
+      "summary": "List artifact repositories."
+    },
+    {
+      "name": "snowflake_list_functions",
+      "group": "Functions and procedures",
+      "access": "read",
+      "curated": false,
+      "summary": "List service functions in a schema."
+    },
+    {
+      "name": "snowflake_list_streams",
+      "group": "Streams and tasks",
+      "access": "read",
+      "curated": false,
+      "summary": "List streams (change tracking on tables) in a schema."
+    },
+    {
+      "name": "snowflake_list_task_complete_graphs",
+      "group": "Streams and tasks",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the graph runs that are completed for the task."
+    },
+    {
+      "name": "snowflake_list_task_current_graphs",
+      "group": "Streams and tasks",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the graph runs that are executing or scheduled for the task for the next 8 days."
+    },
+    {
+      "name": "snowflake_list_task_dependents",
+      "group": "Streams and tasks",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch the dependent tasks of a task."
+    },
+    {
+      "name": "snowflake_list_user_defined_functions",
+      "group": "Functions and procedures",
+      "access": "read",
+      "curated": false,
+      "summary": "List the SQL, Python, Java and other functions in a schema."
+    },
+    {
+      "name": "snowflake_rename_artifact_repository",
+      "group": "Functions and procedures",
+      "access": "write",
+      "curated": false,
+      "summary": "Changes the name of an artifact repository."
+    },
+    {
+      "name": "snowflake_rename_user_defined_function",
+      "group": "Functions and procedures",
+      "access": "write",
+      "curated": false,
+      "summary": "Rename a UDF."
+    },
+    {
+      "name": "snowflake_set_alert_tags",
+      "group": "Streams and tasks",
+      "access": "write",
+      "curated": false,
+      "summary": "Set tags on an alert."
+    },
+    {
+      "name": "snowflake_set_function_tags",
+      "group": "Functions and procedures",
+      "access": "write",
+      "curated": false,
+      "summary": "Set tags on a service function."
+    },
+    {
+      "name": "snowflake_set_procedure_tags",
+      "group": "Functions and procedures",
+      "access": "write",
+      "curated": false,
+      "summary": "Set tags on a procedure."
+    },
+    {
+      "name": "snowflake_set_stream_tags",
+      "group": "Streams and tasks",
+      "access": "write",
+      "curated": false,
+      "summary": "Set tags on a stream."
+    },
+    {
+      "name": "snowflake_set_task_tags",
+      "group": "Streams and tasks",
+      "access": "write",
+      "curated": false,
+      "summary": "Set tags on an existing task."
+    },
+    {
+      "name": "snowflake_set_user_defined_function_tags",
+      "group": "Functions and procedures",
+      "access": "write",
+      "curated": false,
+      "summary": "Set tags on an user-defined function."
+    },
+    {
+      "name": "snowflake_unset_alert_tags",
+      "group": "Streams and tasks",
+      "access": "write",
+      "curated": false,
+      "summary": "Unset tags from an alert."
+    },
+    {
+      "name": "snowflake_unset_function_tags",
+      "group": "Functions and procedures",
+      "access": "write",
+      "curated": false,
+      "summary": "Unset tags from a service function."
+    },
+    {
+      "name": "snowflake_unset_procedure_tags",
+      "group": "Functions and procedures",
+      "access": "write",
+      "curated": false,
+      "summary": "Unset tags from a procedure."
+    },
+    {
+      "name": "snowflake_unset_stream_tags",
+      "group": "Streams and tasks",
+      "access": "write",
+      "curated": false,
+      "summary": "Unset tags from a stream."
+    },
+    {
+      "name": "snowflake_unset_task_tags",
+      "group": "Streams and tasks",
+      "access": "write",
+      "curated": false,
+      "summary": "Unset tags from an existing task."
+    },
+    {
+      "name": "snowflake_unset_user_defined_function_tags",
+      "group": "Functions and procedures",
+      "access": "write",
+      "curated": false,
+      "summary": "Unset tags from an user-defined function."
+    },
+    {
+      "name": "snowflake_abort_streamlit",
+      "group": "Notebooks and apps",
+      "access": "write",
+      "curated": false,
+      "summary": "Abort live version."
+    },
+    {
+      "name": "snowflake_add_live_version_notebook",
+      "group": "Notebooks and apps",
+      "access": "write",
+      "curated": false,
+      "summary": "Adds a LIVE version to the notebook."
+    },
+    {
+      "name": "snowflake_add_live_version_streamlit",
+      "group": "Notebooks and apps",
+      "access": "write",
+      "curated": false,
+      "summary": "Add live version."
+    },
+    {
+      "name": "snowflake_add_version_from_git_streamlit",
+      "group": "Notebooks and apps",
+      "access": "write",
+      "curated": false,
+      "summary": "Add version from Git."
+    },
+    {
+      "name": "snowflake_add_version_streamlit",
+      "group": "Notebooks and apps",
+      "access": "write",
+      "curated": false,
+      "summary": "Add version from source."
+    },
+    {
+      "name": "snowflake_commit_notebook",
+      "group": "Notebooks and apps",
+      "access": "write",
+      "curated": false,
+      "summary": "Commits the LIVE version of the notebook."
+    },
+    {
+      "name": "snowflake_commit_streamlit",
+      "group": "Notebooks and apps",
+      "access": "write",
+      "curated": false,
+      "summary": "Commit live version."
+    },
+    {
+      "name": "snowflake_create_notebook",
+      "group": "Notebooks and apps",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a notebook."
+    },
+    {
+      "name": "snowflake_create_streamlit",
+      "group": "Notebooks and apps",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Streamlit."
+    },
+    {
+      "name": "snowflake_delete_notebook",
+      "group": "Notebooks and apps",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a notebook."
+    },
+    {
+      "name": "snowflake_delete_streamlit",
+      "group": "Notebooks and apps",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a Streamlit."
+    },
+    {
+      "name": "snowflake_execute_notebook",
+      "group": "Notebooks and apps",
+      "access": "write",
+      "curated": false,
+      "summary": "Run a notebook."
+    },
+    {
+      "name": "snowflake_get_notebook",
+      "group": "Notebooks and apps",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch a notebook."
+    },
+    {
+      "name": "snowflake_get_notebook_tags",
+      "group": "Notebooks and apps",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the tag assignments for a notebook."
+    },
+    {
+      "name": "snowflake_get_streamlit",
+      "group": "Notebooks and apps",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch a Streamlit."
+    },
+    {
+      "name": "snowflake_get_streamlit_tags",
+      "group": "Notebooks and apps",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the tag assignments for a Streamlit."
+    },
+    {
+      "name": "snowflake_list_notebooks",
+      "group": "Notebooks and apps",
+      "access": "read",
+      "curated": false,
+      "summary": "List the notebooks in a schema."
+    },
+    {
+      "name": "snowflake_list_streamlits",
+      "group": "Notebooks and apps",
+      "access": "read",
+      "curated": false,
+      "summary": "List Streamlits."
+    },
+    {
+      "name": "snowflake_pull_streamlit",
+      "group": "Notebooks and apps",
+      "access": "write",
+      "curated": false,
+      "summary": "Pull from Git."
+    },
+    {
+      "name": "snowflake_push_streamlit",
+      "group": "Notebooks and apps",
+      "access": "write",
+      "curated": false,
+      "summary": "Push to Git."
+    },
+    {
+      "name": "snowflake_rename_notebook",
+      "group": "Notebooks and apps",
+      "access": "write",
+      "curated": false,
+      "summary": "Changes the name of the notebook to new name."
+    },
+    {
+      "name": "snowflake_rename_streamlit",
+      "group": "Notebooks and apps",
+      "access": "write",
+      "curated": false,
+      "summary": "Rename a Streamlit."
+    },
+    {
+      "name": "snowflake_set_notebook_tags",
+      "group": "Notebooks and apps",
+      "access": "write",
+      "curated": false,
+      "summary": "Set tags on a notebook."
+    },
+    {
+      "name": "snowflake_set_streamlit_tags",
+      "group": "Notebooks and apps",
+      "access": "write",
+      "curated": false,
+      "summary": "Set tags on a Streamlit."
+    },
+    {
+      "name": "snowflake_undrop_streamlit",
+      "group": "Notebooks and apps",
+      "access": "write",
+      "curated": false,
+      "summary": "Undrop a Streamlit."
+    },
+    {
+      "name": "snowflake_unset_notebook_tags",
+      "group": "Notebooks and apps",
+      "access": "write",
+      "curated": false,
+      "summary": "Unset tags from a notebook."
+    },
+    {
+      "name": "snowflake_unset_streamlit_tags",
+      "group": "Notebooks and apps",
+      "access": "write",
+      "curated": false,
+      "summary": "Unset tags from a Streamlit."
+    },
+    {
+      "name": "snowflake_create_network_policy",
+      "group": "Security",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a network policy."
+    },
+    {
+      "name": "snowflake_create_network_rule",
+      "group": "Security",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a network rule."
+    },
+    {
+      "name": "snowflake_create_password_policy",
+      "group": "Security",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a password policy."
+    },
+    {
+      "name": "snowflake_create_secret",
+      "group": "Security",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a secret."
+    },
+    {
+      "name": "snowflake_delete_network_policy",
+      "group": "Security",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a network policy."
+    },
+    {
+      "name": "snowflake_delete_network_rule",
+      "group": "Security",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a network rule."
+    },
+    {
+      "name": "snowflake_delete_password_policy",
+      "group": "Security",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a password policy."
+    },
+    {
+      "name": "snowflake_delete_secret",
+      "group": "Security",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a secret."
+    },
+    {
+      "name": "snowflake_get_network_policy",
+      "group": "Security",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch a network policy."
+    },
+    {
+      "name": "snowflake_get_network_policy_tags",
+      "group": "Security",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the tag assignments for a network policy."
+    },
+    {
+      "name": "snowflake_get_network_rule",
+      "group": "Security",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch a network rule."
+    },
+    {
+      "name": "snowflake_get_password_policy",
+      "group": "Security",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch a password policy."
+    },
+    {
+      "name": "snowflake_get_password_policy_tags",
+      "group": "Security",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the tag assignments for a password policy."
+    },
+    {
+      "name": "snowflake_get_secret",
+      "group": "Security",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch a secret."
+    },
+    {
+      "name": "snowflake_list_network_policies",
+      "group": "Security",
+      "access": "read",
+      "curated": false,
+      "summary": "List network policies."
+    },
+    {
+      "name": "snowflake_list_network_rules",
+      "group": "Security",
+      "access": "read",
+      "curated": false,
+      "summary": "List network rules."
+    },
+    {
+      "name": "snowflake_list_password_policies",
+      "group": "Security",
+      "access": "read",
+      "curated": false,
+      "summary": "List password policies."
+    },
+    {
+      "name": "snowflake_list_secrets",
+      "group": "Security",
+      "access": "read",
+      "curated": false,
+      "summary": "List secrets."
+    },
+    {
+      "name": "snowflake_rename_password_policy",
+      "group": "Security",
+      "access": "write",
+      "curated": false,
+      "summary": "Rename a password policy with a new identifier."
+    },
+    {
+      "name": "snowflake_set_network_policy_tags",
+      "group": "Security",
+      "access": "write",
+      "curated": false,
+      "summary": "Set tags on a network policy."
+    },
+    {
+      "name": "snowflake_set_password_policy_tags",
+      "group": "Security",
+      "access": "write",
+      "curated": false,
+      "summary": "Set tags on a password policy."
+    },
+    {
+      "name": "snowflake_unset_network_policy_tags",
+      "group": "Security",
+      "access": "write",
+      "curated": false,
+      "summary": "Unset tags from a network policy."
+    },
+    {
+      "name": "snowflake_unset_password_policy_tags",
+      "group": "Security",
+      "access": "write",
+      "curated": false,
+      "summary": "Unset tags from a password policy."
+    },
+    {
+      "name": "snowflake_create_api_integration",
+      "group": "Integrations",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an API integration."
+    },
+    {
+      "name": "snowflake_create_catalog_integration",
+      "group": "Integrations",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a catalog integration."
+    },
+    {
+      "name": "snowflake_create_external_volume",
+      "group": "Loading",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an external volume."
+    },
+    {
+      "name": "snowflake_create_notification_integration",
+      "group": "Integrations",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a notification integration."
+    },
+    {
+      "name": "snowflake_create_or_alter_api_integration",
+      "group": "Integrations",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an (or alter an existing) API integration."
+    },
+    {
+      "name": "snowflake_create_pipe",
+      "group": "Loading",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a pipe."
+    },
+    {
+      "name": "snowflake_create_stage",
+      "group": "Loading",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a stage."
+    },
+    {
+      "name": "snowflake_delete_api_integration",
+      "group": "Integrations",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an API integration."
+    },
+    {
+      "name": "snowflake_delete_catalog_integration",
+      "group": "Integrations",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a catalog integration."
+    },
+    {
+      "name": "snowflake_delete_external_volume",
+      "group": "Loading",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an external volume."
+    },
+    {
+      "name": "snowflake_delete_notification_integration",
+      "group": "Integrations",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a notification integration."
+    },
+    {
+      "name": "snowflake_delete_pipe",
+      "group": "Loading",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a pipe."
+    },
+    {
+      "name": "snowflake_delete_stage",
+      "group": "Loading",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a stage."
+    },
+    {
+      "name": "snowflake_get_api_integration",
+      "group": "Integrations",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch an API integration."
+    },
+    {
+      "name": "snowflake_get_api_integration_tags",
+      "group": "Integrations",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the tag assignments for an API integration."
+    },
+    {
+      "name": "snowflake_get_catalog_integration",
+      "group": "Integrations",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch a catalog integration."
+    },
+    {
+      "name": "snowflake_get_catalog_integration_tags",
+      "group": "Integrations",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the tag assignments for a catalog integration."
+    },
+    {
+      "name": "snowflake_get_external_volume",
+      "group": "Loading",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch an external volume."
+    },
+    {
+      "name": "snowflake_get_notification_integration",
+      "group": "Integrations",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch a notification integration."
+    },
+    {
+      "name": "snowflake_get_notification_integration_tags",
+      "group": "Integrations",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the tag assignments for a notification integration."
+    },
+    {
+      "name": "snowflake_get_pipe",
+      "group": "Loading",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch a pipe."
+    },
+    {
+      "name": "snowflake_get_pipe_insert_report",
+      "group": "Loading",
+      "access": "read",
+      "curated": false,
+      "summary": "What a Snowpipe loaded recently: events kept up to 10 minutes, the latest 10,000."
+    },
+    {
+      "name": "snowflake_get_pipe_load_history",
+      "group": "Loading",
+      "access": "read",
+      "curated": false,
+      "summary": "A Snowpipe's load history over a time range, from the last 14 days, at most 10,000 items."
+    },
+    {
+      "name": "snowflake_get_pipe_tags",
+      "group": "Loading",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the tag assignments for a pipe."
+    },
+    {
+      "name": "snowflake_get_stage",
+      "group": "Loading",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch a stage."
+    },
+    {
+      "name": "snowflake_get_stage_file_url",
+      "group": "Loading",
+      "access": "read",
+      "curated": false,
+      "summary": "Make a temporary link to download a file from a stage."
+    },
+    {
+      "name": "snowflake_insert_pipe_files",
+      "group": "Loading",
+      "access": "write",
+      "curated": false,
+      "summary": "Tell a Snowpipe which staged files to load."
+    },
+    {
+      "name": "snowflake_list_api_integrations",
+      "group": "Integrations",
+      "access": "read",
+      "curated": false,
+      "summary": "List API integrations."
+    },
+    {
+      "name": "snowflake_list_catalog_integrations",
+      "group": "Integrations",
+      "access": "read",
+      "curated": false,
+      "summary": "List catalog integrations."
+    },
+    {
+      "name": "snowflake_list_external_volumes",
+      "group": "Loading",
+      "access": "read",
+      "curated": false,
+      "summary": "List external volumes."
+    },
+    {
+      "name": "snowflake_list_notification_integrations",
+      "group": "Integrations",
+      "access": "read",
+      "curated": false,
+      "summary": "List notification integrations."
+    },
+    {
+      "name": "snowflake_list_pipes",
+      "group": "Loading",
+      "access": "read",
+      "curated": false,
+      "summary": "List Snowpipes in a schema."
+    },
+    {
+      "name": "snowflake_refresh_pipe",
+      "group": "Loading",
+      "access": "write",
+      "curated": false,
+      "summary": "Refresh the pipe."
+    },
+    {
+      "name": "snowflake_set_api_integration_tags",
+      "group": "Integrations",
+      "access": "write",
+      "curated": false,
+      "summary": "Set tags on an API integration."
+    },
+    {
+      "name": "snowflake_set_catalog_integration_tags",
+      "group": "Integrations",
+      "access": "write",
+      "curated": false,
+      "summary": "Set tags on a catalog integration."
+    },
+    {
+      "name": "snowflake_set_notification_integration_tags",
+      "group": "Integrations",
+      "access": "write",
+      "curated": false,
+      "summary": "Set tags on a notification integration."
+    },
+    {
+      "name": "snowflake_set_pipe_tags",
+      "group": "Loading",
+      "access": "write",
+      "curated": false,
+      "summary": "Set tags on a pipe."
+    },
+    {
+      "name": "snowflake_undrop_external_volume",
+      "group": "Loading",
+      "access": "write",
+      "curated": false,
+      "summary": "Undrop an external volume."
+    },
+    {
+      "name": "snowflake_unset_api_integration_tags",
+      "group": "Integrations",
+      "access": "write",
+      "curated": false,
+      "summary": "Unset tags from an API integration."
+    },
+    {
+      "name": "snowflake_unset_catalog_integration_tags",
+      "group": "Integrations",
+      "access": "write",
+      "curated": false,
+      "summary": "Unset tags from a catalog integration."
+    },
+    {
+      "name": "snowflake_unset_notification_integration_tags",
+      "group": "Integrations",
+      "access": "write",
+      "curated": false,
+      "summary": "Unset tags from a notification integration."
+    },
+    {
+      "name": "snowflake_unset_pipe_tags",
+      "group": "Loading",
+      "access": "write",
+      "curated": false,
+      "summary": "Unset tags from a pipe."
+    },
+    {
+      "name": "snowflake_clone_database",
+      "group": "Databases",
+      "access": "write",
+      "curated": false,
+      "summary": "Clone a database."
+    },
+    {
+      "name": "snowflake_create_database",
+      "group": "Databases",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a database."
+    },
+    {
+      "name": "snowflake_create_database_from_share",
+      "group": "Databases",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a database from a share."
+    },
+    {
+      "name": "snowflake_create_or_alter_database",
+      "group": "Databases",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new, or alters an existing, database."
+    },
+    {
+      "name": "snowflake_delete_database",
+      "group": "Databases",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a database."
+    },
+    {
+      "name": "snowflake_disable_database_failover",
+      "group": "Databases",
+      "access": "write",
+      "curated": false,
+      "summary": "Disable database failover."
+    },
+    {
+      "name": "snowflake_disable_database_replication",
+      "group": "Databases",
+      "access": "write",
+      "curated": false,
+      "summary": "Disable database replication."
+    },
+    {
+      "name": "snowflake_enable_database_failover",
+      "group": "Databases",
+      "access": "write",
+      "curated": false,
+      "summary": "Enable database failover."
+    },
+    {
+      "name": "snowflake_enable_database_replication",
+      "group": "Databases",
+      "access": "write",
+      "curated": false,
+      "summary": "Enable database replication."
+    },
+    {
+      "name": "snowflake_get_database_tags",
+      "group": "Databases",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the tag assignments for a database."
+    },
+    {
+      "name": "snowflake_promote_database_to_primary",
+      "group": "Databases",
+      "access": "write",
+      "curated": false,
+      "summary": "Set a primary database."
+    },
+    {
+      "name": "snowflake_refresh_database_replication",
+      "group": "Databases",
+      "access": "write",
+      "curated": false,
+      "summary": "Refresh database replications."
+    },
+    {
+      "name": "snowflake_set_database_tags",
+      "group": "Databases",
+      "access": "write",
+      "curated": false,
+      "summary": "Set tags on a database."
+    },
+    {
+      "name": "snowflake_undrop_database",
+      "group": "Databases",
+      "access": "write",
+      "curated": false,
+      "summary": "Undrop a database."
+    },
+    {
+      "name": "snowflake_unset_database_tags",
+      "group": "Databases",
+      "access": "write",
+      "curated": false,
+      "summary": "Unset tags from a database."
+    },
+    {
+      "name": "snowflake_abort_warehouse_queries",
+      "group": "Warehouses",
+      "access": "write",
+      "curated": false,
+      "summary": "Stop every statement running or queued on a warehouse, including other people's."
+    },
+    {
+      "name": "snowflake_create_or_alter_warehouse",
+      "group": "Warehouses",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a warehouse or change one to match this definition, such as its size or auto_suspend."
+    },
+    {
+      "name": "snowflake_create_warehouse",
+      "group": "Warehouses",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or replace warehouse."
+    },
+    {
+      "name": "snowflake_delete_warehouse",
+      "group": "Warehouses",
+      "access": "write",
+      "curated": false,
+      "summary": "Drop warehouse."
+    },
+    {
+      "name": "snowflake_disable_warehouse",
+      "group": "Warehouses",
+      "access": "write",
+      "curated": false,
+      "summary": "disable adaptive warehouse."
+    },
+    {
+      "name": "snowflake_enable_warehouse",
+      "group": "Warehouses",
+      "access": "write",
+      "curated": false,
+      "summary": "enable adaptive warehouse."
+    },
+    {
+      "name": "snowflake_get_warehouse_tags",
+      "group": "Warehouses",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the tag assignments for a warehouse."
+    },
+    {
+      "name": "snowflake_rename_warehouse",
+      "group": "Warehouses",
+      "access": "write",
+      "curated": false,
+      "summary": "Update and rename warehouse."
+    },
+    {
+      "name": "snowflake_set_warehouse_tags",
+      "group": "Warehouses",
+      "access": "write",
+      "curated": false,
+      "summary": "Set tags on a warehouse."
+    },
+    {
+      "name": "snowflake_unset_warehouse_tags",
+      "group": "Warehouses",
+      "access": "write",
+      "curated": false,
+      "summary": "Unset tags from a warehouse."
+    },
+    {
+      "name": "snowflake_clone_schema",
+      "group": "Schemas",
+      "access": "write",
+      "curated": false,
+      "summary": "Clone a schema."
+    },
+    {
+      "name": "snowflake_create_or_alter_schema",
+      "group": "Schemas",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new, or alters an existing, schema."
+    },
+    {
+      "name": "snowflake_create_schema",
+      "group": "Schemas",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a schema."
+    },
+    {
+      "name": "snowflake_delete_schema",
+      "group": "Schemas",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a schema."
+    },
+    {
+      "name": "snowflake_get_schema_tags",
+      "group": "Schemas",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the tag assignments for a schema."
+    },
+    {
+      "name": "snowflake_set_schema_tags",
+      "group": "Schemas",
+      "access": "write",
+      "curated": false,
+      "summary": "Set tags on a schema."
+    },
+    {
+      "name": "snowflake_undrop_schema",
+      "group": "Schemas",
+      "access": "write",
+      "curated": false,
+      "summary": "Undrop a schema."
+    },
+    {
+      "name": "snowflake_unset_schema_tags",
+      "group": "Schemas",
+      "access": "write",
+      "curated": false,
+      "summary": "Unset tags from a schema."
+    },
+    {
+      "name": "snowflake_add_version_code_bundle",
+      "group": "Code bundles",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a version to a code bundle."
+    },
+    {
+      "name": "snowflake_cancel_code_bundle_execution",
+      "group": "Code bundles",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel a code bundle execution."
+    },
+    {
+      "name": "snowflake_create_code_bundle",
+      "group": "Code bundles",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a code bundle."
+    },
+    {
+      "name": "snowflake_delete_code_bundle",
+      "group": "Code bundles",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a code bundle."
+    },
+    {
+      "name": "snowflake_execute_code_bundle",
+      "group": "Code bundles",
+      "access": "write",
+      "curated": false,
+      "summary": "Execute a code bundle."
+    },
+    {
+      "name": "snowflake_get_code_bundle",
+      "group": "Code bundles",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch a code bundle."
+    },
+    {
+      "name": "snowflake_get_code_bundle_execution",
+      "group": "Code bundles",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the status of a code bundle execution."
+    },
+    {
+      "name": "snowflake_list_code_bundle_executions",
+      "group": "Code bundles",
+      "access": "read",
+      "curated": false,
+      "summary": "List code bundle executions."
+    },
+    {
+      "name": "snowflake_list_code_bundles",
+      "group": "Code bundles",
+      "access": "read",
+      "curated": false,
+      "summary": "List code bundles."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Database added or changed",
+      "description": "A database is created, changed or dropped."
+    },
+    {
+      "label": "Warehouse added or changed",
+      "description": "A warehouse is created, resized, started, suspended or dropped."
+    },
+    {
+      "label": "Role added or changed",
+      "description": "A role is created, changed or dropped."
+    },
+    {
+      "label": "User added or changed",
+      "description": "A user is created, changed or dropped. Needs a role that can see users."
+    },
+    {
+      "label": "Network policy added or changed",
+      "description": "A network policy is created or dropped. Needs a role that can see them."
+    },
+    {
+      "label": "Compute pool added or changed",
+      "description": "A compute pool is created, changed or dropped."
+    }
+  ],
+  "fields": [
+    {
+      "label": "Account identifier",
+      "required": true
+    },
+    {
+      "label": "Access token",
+      "required": true
+    },
+    {
+      "label": "Warehouse",
+      "required": false
+    },
+    {
+      "label": "Role",
+      "required": false
+    },
+    {
+      "label": "Default database",
+      "required": false
+    },
+    {
+      "label": "Default schema",
+      "required": false
+    },
+    {
+      "label": "Username (only for a private key)",
+      "required": false
+    },
+    {
+      "label": "Private key passphrase",
+      "required": false
+    }
+  ],
+  "docsUrl": "https://docs.snowflake.com/en/user-guide/programmatic-access-tokens",
+  "prompts": [
+    {
+      "prompt": "Which databases and warehouses can I use, and what role am I connected as?",
+      "tools": [
+        "get_context"
+      ],
+      "answer": "You're connected as ANALYST_ROLE. You can use 3 databases: SALES, MARKETING and FINANCE_ARCHIVE. Available warehouses are COMPUTE_WH (running, X-Small) and REPORTING_WH (suspended, Small)."
+    },
+    {
+      "prompt": "What tables are in SALES.PUBLIC, and what columns does the biggest one have?",
+      "tools": [
+        "list_schema_objects",
+        "get_table"
+      ],
+      "answer": "SALES.PUBLIC has 9 tables. The largest is ORDERS with about 4.2M rows. Its columns are ORDER_ID, CUSTOMER_ID, ORDER_DATE, STATUS, CURRENCY, TOTAL_AMOUNT and REGION, plus a few audit timestamps."
+    },
+    {
+      "prompt": "What was revenue by month this year, from the orders table?",
+      "tools": [
+        "get_table",
+        "run_query"
+      ],
+      "answer": "Revenue this year ran from $1.1M in January to $1.9M in November, totaling $17.3M across 11 months. The strongest month was October at $2.0M. February dipped to $0.98M."
+    },
+    {
+      "prompt": "Which warehouses used the most credits in the last 30 days, and which of them never suspend?",
+      "tools": [
+        "run_query",
+        "list_warehouses"
+      ]
+    },
+    {
+      "prompt": "Which of my scheduled tasks are suspended, and run the nightly load now",
+      "tools": [
+        "list_tasks",
+        "execute_task"
+      ]
+    },
+    {
+      "prompt": "Who has access to this role, and what can it do?",
+      "tools": [
+        "list_role_grants",
+        "list_role_grants_of"
+      ]
+    },
+    {
+      "prompt": "Using our revenue semantic view, ask Cortex Analyst for sales by region and run the SQL it writes",
+      "tools": [
+        "ask_cortex_analyst",
+        "run_query"
+      ]
+    },
+    {
+      "prompt": "Add a notes column to the orders table and give the analyst role read access to it",
+      "tools": [
+        "execute_sql"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Snowflake?",
+      "a": "Yes. Awwtomation hosts a Snowflake MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Snowflake to Claude?",
+      "a": "Connect Snowflake in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Snowflake with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Snowflake. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Snowflake?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What does Awwtomation need to connect Snowflake?",
+      "a": "Your account identifier and a programmatic access token. The identifier is under View account details in Snowsight's account menu, and a Snowflake link works too. You make the token under Governance & security, Users & roles, by opening your user and choosing Generate new token. Snowflake shows it once. No Snowflake admin is needed to make one for yourself, and no extra Snowflake plan."
+    },
+    {
+      "q": "Snowflake says a network policy is required. What do I do?",
+      "a": "By default Snowflake only accepts a person's token if that user is covered by a network policy. An admin can run the short SQL in the Awwtomation setup guide, which creates an authentication policy that drops the requirement for your user, or add Awwtomation's address to a network policy. If your account already has a network policy, Awwtomation shows the address Snowflake refused so it can be added. Connecting with a private key avoids the requirement altogether."
+    },
+    {
+      "q": "Does using this cost Snowflake credits?",
+      "a": "SQL runs on one of your warehouses, which uses credits while it runs, and Cortex AI calls use credits by tokens. Listing databases, describing tables and reading a result that already finished use no warehouse time. Awwtomation adds nothing to your bill. If your user has no default warehouse, Awwtomation uses the smallest one your role can see and tells you which, and each query has a timeout so a runaway statement stops."
+    }
+  ]
+}

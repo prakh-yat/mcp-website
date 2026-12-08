@@ -1,0 +1,1677 @@
+{
+  "slug": "magento",
+  "name": "Magento",
+  "logo": "/connections/magento.svg",
+  "category": "ecom",
+  "categoryLabel": "Ecommerce",
+  "color": "#f26322",
+  "seoTitle": "Magento MCP Server: Connect Magento to Claude & ChatGPT",
+  "description": "Magento MCP server for Claude and ChatGPT. Orders, invoices, shipments and credit memos, catalog products, MSI stock levels. Read-only to start, free plan.",
+  "h1": "Magento MCP server",
+  "tagline": "Orders, invoices, shipments and credit memos, catalog products, MSI stock levels, customers and coupons.",
+  "heroSub": "Invoice and ship orders, issue offline refunds, adjust per-warehouse stock by SKU, update products and prices, and read customer, tax and CMS records across one connected storefront.",
+  "answer": "Yes, Magento works with MCP. Connect Magento to Awwtomation with the API key or token Magento issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 215 Magento tools, read-only until you allow writes.",
+  "intro": [
+    "Every REST operation Awwtomation exposes for your store, from catalog and MSI inventory to orders, customers, content and tax, plus the events it can watch.",
+    "Teams use it to run the store without switching tabs: the assistant reads Magento, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "In your store admin, create an Integration and copy its Access Token. Paste it as the Integration Access Token with your Store URL. No OAuth or client secret; on 2.4.4+ enable Bearer tokens first. Scoped to one store.",
+  "boundaryStep": "Refunds, order cancellations and product deletions run the moment the AI calls them. Tick Magento on the Awwtomation consent screen only for clients that should manage the store, and keep reporting teammates on read-only. Tools past the defaults stay searchable.",
+  "stats": {
+    "tools": 215,
+    "read": 92,
+    "write": 123,
+    "groups": 32,
+    "triggers": 18
+  },
+  "groups": [
+    "Msi",
+    "Orders",
+    "Tax",
+    "Categories",
+    "CMS",
+    "Customers",
+    "Coupons",
+    "Product attributes",
+    "Product prices",
+    "Shipments",
+    "Attribute sets",
+    "B2B company"
+  ],
+  "tools": [
+    {
+      "name": "magento_get_salable_quantity",
+      "group": "Msi",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the salable quantity for a SKU in a given stock."
+    },
+    {
+      "name": "magento_list_source_items",
+      "group": "Msi",
+      "access": "read",
+      "curated": true,
+      "summary": "List/search source items (per-source SKU quantities)."
+    },
+    {
+      "name": "magento_save_source_items",
+      "group": "Msi",
+      "access": "write",
+      "curated": true,
+      "summary": "Create/update source items (per-warehouse SKU quantities) in batch."
+    },
+    {
+      "name": "magento_add_order_comment",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Add a status-history comment to an order."
+    },
+    {
+      "name": "magento_cancel_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Cancel an order."
+    },
+    {
+      "name": "magento_create_order_invoice",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Create an invoice for an order."
+    },
+    {
+      "name": "magento_create_order_refund",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Refund an order (offline credit memo)."
+    },
+    {
+      "name": "magento_create_order_shipment",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a shipment for an order."
+    },
+    {
+      "name": "magento_get_order",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve a single order (items, addresses, payment, totals) by entity id."
+    },
+    {
+      "name": "magento_get_order_comments",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "List the status-history comments on an order."
+    },
+    {
+      "name": "magento_list_orders",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "List/search orders."
+    },
+    {
+      "name": "magento_search_tax_rates",
+      "group": "Tax",
+      "access": "read",
+      "curated": true,
+      "summary": "Search tax rates."
+    },
+    {
+      "name": "magento_search_tax_rules",
+      "group": "Tax",
+      "access": "read",
+      "curated": true,
+      "summary": "Search tax rules."
+    },
+    {
+      "name": "magento_create_category",
+      "group": "Categories",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a category."
+    },
+    {
+      "name": "magento_create_cms_page",
+      "group": "CMS",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a CMS page."
+    },
+    {
+      "name": "magento_create_customer",
+      "group": "Customers",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a customer account."
+    },
+    {
+      "name": "magento_get_category",
+      "group": "Categories",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a single category by id."
+    },
+    {
+      "name": "magento_get_category_tree",
+      "group": "Categories",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the category tree (nested)."
+    },
+    {
+      "name": "magento_get_customer",
+      "group": "Customers",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a single customer by id (with addresses)."
+    },
+    {
+      "name": "magento_list_categories",
+      "group": "Categories",
+      "access": "read",
+      "curated": true,
+      "summary": "List/search categories (flat)."
+    },
+    {
+      "name": "magento_search_cms_blocks",
+      "group": "CMS",
+      "access": "read",
+      "curated": true,
+      "summary": "Search CMS blocks."
+    },
+    {
+      "name": "magento_search_cms_pages",
+      "group": "CMS",
+      "access": "read",
+      "curated": true,
+      "summary": "Search CMS pages."
+    },
+    {
+      "name": "magento_search_customers",
+      "group": "Customers",
+      "access": "read",
+      "curated": true,
+      "summary": "Search customers."
+    },
+    {
+      "name": "magento_update_customer",
+      "group": "Customers",
+      "access": "write",
+      "curated": true,
+      "summary": "Update a customer by id."
+    },
+    {
+      "name": "magento_add_shipment_track",
+      "group": "Shipments",
+      "access": "write",
+      "curated": true,
+      "summary": "Add a tracking number to a shipment."
+    },
+    {
+      "name": "magento_create_coupon",
+      "group": "Coupons",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a coupon for a sales rule."
+    },
+    {
+      "name": "magento_get_shipment",
+      "group": "Shipments",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a single shipment by id (note the singular path)."
+    },
+    {
+      "name": "magento_list_product_attributes",
+      "group": "Product attributes",
+      "access": "read",
+      "curated": true,
+      "summary": "List/search product (EAV) attributes."
+    },
+    {
+      "name": "magento_list_shipments",
+      "group": "Shipments",
+      "access": "read",
+      "curated": true,
+      "summary": "List/search shipments."
+    },
+    {
+      "name": "magento_search_coupons",
+      "group": "Coupons",
+      "access": "read",
+      "curated": true,
+      "summary": "Search coupons."
+    },
+    {
+      "name": "magento_get_invoice",
+      "group": "Invoices",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a single invoice by id."
+    },
+    {
+      "name": "magento_list_invoices",
+      "group": "Invoices",
+      "access": "read",
+      "curated": true,
+      "summary": "List/search invoices."
+    },
+    {
+      "name": "magento_create_product",
+      "group": "Products",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a product."
+    },
+    {
+      "name": "magento_delete_product",
+      "group": "Products",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete a product by SKU."
+    },
+    {
+      "name": "magento_get_product",
+      "group": "Products",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve a single product by SKU."
+    },
+    {
+      "name": "magento_list_products",
+      "group": "Products",
+      "access": "read",
+      "curated": true,
+      "summary": "List/search products."
+    },
+    {
+      "name": "magento_search_customer_groups",
+      "group": "Customer groups",
+      "access": "read",
+      "curated": true,
+      "summary": "Search customer groups."
+    },
+    {
+      "name": "magento_update_product",
+      "group": "Products",
+      "access": "write",
+      "curated": true,
+      "summary": "Update a product by SKU."
+    },
+    {
+      "name": "magento_create_sales_rule",
+      "group": "Sales rules",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a cart price (sales) rule."
+    },
+    {
+      "name": "magento_get_credit_memo",
+      "group": "Credit memos",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a single credit memo by id (note the singular path)."
+    },
+    {
+      "name": "magento_get_sales_rule",
+      "group": "Sales rules",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a single sales rule by id."
+    },
+    {
+      "name": "magento_get_store_configs",
+      "group": "Store",
+      "access": "read",
+      "curated": true,
+      "summary": "Get store configuration (base URLs, locale, base currency, weight unit) per store view."
+    },
+    {
+      "name": "magento_get_store_views",
+      "group": "Store",
+      "access": "read",
+      "curated": true,
+      "summary": "List all store views."
+    },
+    {
+      "name": "magento_list_credit_memos",
+      "group": "Credit memos",
+      "access": "read",
+      "curated": true,
+      "summary": "List/search credit memos."
+    },
+    {
+      "name": "magento_list_modules",
+      "group": "Store",
+      "access": "read",
+      "curated": true,
+      "summary": "List installed modules, useful to detect the edition (Magento_GiftCardAccount etc."
+    },
+    {
+      "name": "magento_list_product_media",
+      "group": "Product media",
+      "access": "read",
+      "curated": true,
+      "summary": "List a product's media gallery entries."
+    },
+    {
+      "name": "magento_search_sales_rules",
+      "group": "Sales rules",
+      "access": "read",
+      "curated": true,
+      "summary": "Search cart price (sales) rules."
+    },
+    {
+      "name": "magento_get_stock_item",
+      "group": "Inventory",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the (default-source) stock item for a product, qty, is_in_stock, backorders, etc."
+    },
+    {
+      "name": "magento_update_stock_item",
+      "group": "Inventory",
+      "access": "write",
+      "curated": true,
+      "summary": "Update a product's (default-source) stock item, set qty / is_in_stock."
+    },
+    {
+      "name": "magento_are_products_salable",
+      "group": "Msi",
+      "access": "read",
+      "curated": false,
+      "summary": "Check whether each of several SKUs is salable in a stock."
+    },
+    {
+      "name": "magento_create_source",
+      "group": "Msi",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an inventory source (warehouse)."
+    },
+    {
+      "name": "magento_create_stock",
+      "group": "Msi",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an inventory stock."
+    },
+    {
+      "name": "magento_delete_source_items",
+      "group": "Msi",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete source items in batch."
+    },
+    {
+      "name": "magento_delete_stock",
+      "group": "Msi",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an inventory stock by id."
+    },
+    {
+      "name": "magento_delete_stock_source_links",
+      "group": "Msi",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete stock↔source links in batch."
+    },
+    {
+      "name": "magento_get_low_quantity_notification",
+      "group": "Msi",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the low-quantity notification threshold for a SKU."
+    },
+    {
+      "name": "magento_get_source",
+      "group": "Msi",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a single inventory source by code."
+    },
+    {
+      "name": "magento_get_stock",
+      "group": "Msi",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a single inventory stock by id."
+    },
+    {
+      "name": "magento_list_sources",
+      "group": "Msi",
+      "access": "read",
+      "curated": false,
+      "summary": "List/search inventory sources (warehouses)."
+    },
+    {
+      "name": "magento_list_stock_source_links",
+      "group": "Msi",
+      "access": "read",
+      "curated": false,
+      "summary": "List/search stock↔source links."
+    },
+    {
+      "name": "magento_list_stocks",
+      "group": "Msi",
+      "access": "read",
+      "curated": false,
+      "summary": "List/search inventory stocks (aggregations)."
+    },
+    {
+      "name": "magento_save_stock_source_links",
+      "group": "Msi",
+      "access": "write",
+      "curated": false,
+      "summary": "Create/update stock↔source links in batch."
+    },
+    {
+      "name": "magento_update_source",
+      "group": "Msi",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an inventory source by code."
+    },
+    {
+      "name": "magento_update_stock",
+      "group": "Msi",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an inventory stock by id."
+    },
+    {
+      "name": "magento_create_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Create/save an order from a full order entity (advanced)."
+    },
+    {
+      "name": "magento_create_tax_class",
+      "group": "Tax",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a tax class."
+    },
+    {
+      "name": "magento_create_tax_rate",
+      "group": "Tax",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a tax rate."
+    },
+    {
+      "name": "magento_create_tax_rule",
+      "group": "Tax",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a tax rule (links rates ↔ customer/product tax classes)."
+    },
+    {
+      "name": "magento_delete_tax_class",
+      "group": "Tax",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a tax class by id."
+    },
+    {
+      "name": "magento_delete_tax_rate",
+      "group": "Tax",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a tax rate by id."
+    },
+    {
+      "name": "magento_delete_tax_rule",
+      "group": "Tax",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a tax rule by id."
+    },
+    {
+      "name": "magento_get_order_item",
+      "group": "Orders",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a single order item by id."
+    },
+    {
+      "name": "magento_get_order_statuses",
+      "group": "Orders",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the status history of an order."
+    },
+    {
+      "name": "magento_get_tax_class",
+      "group": "Tax",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a single tax class by id."
+    },
+    {
+      "name": "magento_get_tax_rate",
+      "group": "Tax",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a single tax rate by id."
+    },
+    {
+      "name": "magento_get_tax_rule",
+      "group": "Tax",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a single tax rule by id."
+    },
+    {
+      "name": "magento_hold_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Place an order on hold."
+    },
+    {
+      "name": "magento_list_order_items",
+      "group": "Orders",
+      "access": "read",
+      "curated": false,
+      "summary": "List/search order line items."
+    },
+    {
+      "name": "magento_search_tax_classes",
+      "group": "Tax",
+      "access": "read",
+      "curated": false,
+      "summary": "Search tax classes."
+    },
+    {
+      "name": "magento_send_order_email",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "(Re)send the order confirmation email."
+    },
+    {
+      "name": "magento_unhold_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Release an order from hold."
+    },
+    {
+      "name": "magento_update_tax_class",
+      "group": "Tax",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a tax class by id."
+    },
+    {
+      "name": "magento_update_tax_rate",
+      "group": "Tax",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a tax rate."
+    },
+    {
+      "name": "magento_update_tax_rule",
+      "group": "Tax",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a tax rule."
+    },
+    {
+      "name": "magento_assign_product_to_category",
+      "group": "Categories",
+      "access": "write",
+      "curated": false,
+      "summary": "Assign a product to a category."
+    },
+    {
+      "name": "magento_create_cms_block",
+      "group": "CMS",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a CMS block."
+    },
+    {
+      "name": "magento_delete_category",
+      "group": "Categories",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a category by id."
+    },
+    {
+      "name": "magento_delete_cms_block",
+      "group": "CMS",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a CMS block by id."
+    },
+    {
+      "name": "magento_delete_cms_page",
+      "group": "CMS",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a CMS page by id."
+    },
+    {
+      "name": "magento_delete_customer",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a customer by id."
+    },
+    {
+      "name": "magento_delete_customer_address",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a customer address by id."
+    },
+    {
+      "name": "magento_get_category_products",
+      "group": "Categories",
+      "access": "read",
+      "curated": false,
+      "summary": "List the products assigned to a category (sku + position)."
+    },
+    {
+      "name": "magento_get_cms_block",
+      "group": "CMS",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a single CMS block by id."
+    },
+    {
+      "name": "magento_get_cms_page",
+      "group": "CMS",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a single CMS page by id."
+    },
+    {
+      "name": "magento_get_customer_address",
+      "group": "Customers",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a single customer address by id."
+    },
+    {
+      "name": "magento_get_my_customer",
+      "group": "Customers",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the customer the token authenticates as."
+    },
+    {
+      "name": "magento_initiate_password_reset",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Send a customer a password-reset email."
+    },
+    {
+      "name": "magento_is_email_available",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Check whether a customer email is available for registration."
+    },
+    {
+      "name": "magento_move_category",
+      "group": "Categories",
+      "access": "write",
+      "curated": false,
+      "summary": "Move a category to a new parent/position."
+    },
+    {
+      "name": "magento_remove_product_from_category",
+      "group": "Categories",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a product from a category."
+    },
+    {
+      "name": "magento_update_category",
+      "group": "Categories",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a category by id."
+    },
+    {
+      "name": "magento_update_cms_block",
+      "group": "CMS",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a CMS block by id."
+    },
+    {
+      "name": "magento_update_cms_page",
+      "group": "CMS",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a CMS page by id."
+    },
+    {
+      "name": "magento_add_attribute_option",
+      "group": "Product attributes",
+      "access": "write",
+      "curated": false,
+      "summary": "Add an option to a select/multiselect product attribute."
+    },
+    {
+      "name": "magento_add_shipment_comment",
+      "group": "Shipments",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a shipment."
+    },
+    {
+      "name": "magento_create_product_attribute",
+      "group": "Product attributes",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a product attribute."
+    },
+    {
+      "name": "magento_create_shipment",
+      "group": "Shipments",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a shipment from a full shipment entity (advanced)."
+    },
+    {
+      "name": "magento_delete_attribute_option",
+      "group": "Product attributes",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an option from a product attribute."
+    },
+    {
+      "name": "magento_delete_coupon",
+      "group": "Coupons",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a coupon by id."
+    },
+    {
+      "name": "magento_delete_coupons_by_codes",
+      "group": "Coupons",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete coupons by code."
+    },
+    {
+      "name": "magento_delete_coupons_by_ids",
+      "group": "Coupons",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete coupons by id."
+    },
+    {
+      "name": "magento_delete_product_attribute",
+      "group": "Product attributes",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a product attribute by code."
+    },
+    {
+      "name": "magento_delete_shipment_track",
+      "group": "Shipments",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a shipment tracking entry by id."
+    },
+    {
+      "name": "magento_delete_special_prices",
+      "group": "Product prices",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete special (sale) prices in batch."
+    },
+    {
+      "name": "magento_delete_tier_prices",
+      "group": "Product prices",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete tier prices in batch."
+    },
+    {
+      "name": "magento_generate_coupons",
+      "group": "Coupons",
+      "access": "write",
+      "curated": false,
+      "summary": "Bulk-generate coupon codes for a rule."
+    },
+    {
+      "name": "magento_get_base_prices",
+      "group": "Product prices",
+      "access": "write",
+      "curated": false,
+      "summary": "Get base prices for a set of SKUs."
+    },
+    {
+      "name": "magento_get_coupon",
+      "group": "Coupons",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a single coupon by id."
+    },
+    {
+      "name": "magento_get_product_attribute",
+      "group": "Product attributes",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a single product attribute by code."
+    },
+    {
+      "name": "magento_get_shipment_comments",
+      "group": "Shipments",
+      "access": "read",
+      "curated": false,
+      "summary": "List the comments on a shipment."
+    },
+    {
+      "name": "magento_get_shipment_label",
+      "group": "Shipments",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the shipping label for a shipment."
+    },
+    {
+      "name": "magento_get_special_prices",
+      "group": "Product prices",
+      "access": "write",
+      "curated": false,
+      "summary": "Get special (sale) prices for a set of SKUs."
+    },
+    {
+      "name": "magento_get_tier_prices",
+      "group": "Product prices",
+      "access": "write",
+      "curated": false,
+      "summary": "Get tier (quantity/customer-group) prices for a set of SKUs."
+    },
+    {
+      "name": "magento_list_attribute_options",
+      "group": "Product attributes",
+      "access": "read",
+      "curated": false,
+      "summary": "List the options of a select/multiselect product attribute."
+    },
+    {
+      "name": "magento_update_base_prices",
+      "group": "Product prices",
+      "access": "write",
+      "curated": false,
+      "summary": "Update base prices in batch."
+    },
+    {
+      "name": "magento_update_coupon",
+      "group": "Coupons",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a coupon by id."
+    },
+    {
+      "name": "magento_update_product_attribute",
+      "group": "Product attributes",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a product attribute by code."
+    },
+    {
+      "name": "magento_update_special_prices",
+      "group": "Product prices",
+      "access": "write",
+      "curated": false,
+      "summary": "Add/update special (sale) prices in batch."
+    },
+    {
+      "name": "magento_update_tier_prices",
+      "group": "Product prices",
+      "access": "write",
+      "curated": false,
+      "summary": "Add/update tier prices in batch."
+    },
+    {
+      "name": "magento_add_cart_item",
+      "group": "Carts",
+      "access": "write",
+      "curated": false,
+      "summary": "Add an item to an admin-managed cart."
+    },
+    {
+      "name": "magento_add_configurable_child",
+      "group": "Configurable products",
+      "access": "write",
+      "curated": false,
+      "summary": "Attach an existing simple product as a child of a configurable product."
+    },
+    {
+      "name": "magento_add_configurable_option",
+      "group": "Configurable products",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a configurable option (variation attribute) to a configurable product."
+    },
+    {
+      "name": "magento_add_invoice_comment",
+      "group": "Invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to an invoice."
+    },
+    {
+      "name": "magento_assign_attribute_to_set",
+      "group": "Attribute sets",
+      "access": "write",
+      "curated": false,
+      "summary": "Assign an attribute to a group within an attribute set."
+    },
+    {
+      "name": "magento_assign_customer_to_cart",
+      "group": "Carts",
+      "access": "write",
+      "curated": false,
+      "summary": "Assign a customer to an admin-managed cart."
+    },
+    {
+      "name": "magento_capture_invoice",
+      "group": "Invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Capture payment for an invoice."
+    },
+    {
+      "name": "magento_create_attribute_set",
+      "group": "Attribute sets",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a product attribute set (cloned from a skeleton set)."
+    },
+    {
+      "name": "magento_create_cart",
+      "group": "Carts",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an empty admin-managed cart (quote); returns the new cart id."
+    },
+    {
+      "name": "magento_create_company",
+      "group": "B2B company",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a B2B company."
+    },
+    {
+      "name": "magento_create_invoice",
+      "group": "Invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an invoice from a full invoice entity (advanced)."
+    },
+    {
+      "name": "magento_decrease_company_credit",
+      "group": "B2B company",
+      "access": "write",
+      "curated": false,
+      "summary": "Decrease a B2B company's credit balance."
+    },
+    {
+      "name": "magento_delete_attribute_set",
+      "group": "Attribute sets",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an attribute set by id."
+    },
+    {
+      "name": "magento_delete_company",
+      "group": "B2B company",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a B2B company by id."
+    },
+    {
+      "name": "magento_delete_configurable_option",
+      "group": "Configurable products",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a configurable option."
+    },
+    {
+      "name": "magento_get_attribute_set",
+      "group": "Attribute sets",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a single attribute set by id."
+    },
+    {
+      "name": "magento_get_cart",
+      "group": "Carts",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an admin-managed cart (quote) by id."
+    },
+    {
+      "name": "magento_get_cart_payment_methods",
+      "group": "Carts",
+      "access": "read",
+      "curated": false,
+      "summary": "List the available payment methods for an admin-managed cart."
+    },
+    {
+      "name": "magento_get_cart_totals",
+      "group": "Carts",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the totals of an admin-managed cart."
+    },
+    {
+      "name": "magento_get_company",
+      "group": "B2B company",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a B2B company by id."
+    },
+    {
+      "name": "magento_get_company_credit",
+      "group": "B2B company",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the credit balance/settings for a B2B company."
+    },
+    {
+      "name": "magento_get_configurable_children",
+      "group": "Configurable products",
+      "access": "read",
+      "curated": false,
+      "summary": "List the child (variation) products of a configurable product."
+    },
+    {
+      "name": "magento_get_configurable_options",
+      "group": "Configurable products",
+      "access": "read",
+      "curated": false,
+      "summary": "List all configurable options (the variation attributes) of a configurable product."
+    },
+    {
+      "name": "magento_get_invoice_comments",
+      "group": "Invoices",
+      "access": "read",
+      "curated": false,
+      "summary": "List the comments on an invoice."
+    },
+    {
+      "name": "magento_increase_company_credit",
+      "group": "B2B company",
+      "access": "write",
+      "curated": false,
+      "summary": "Increase a B2B company's credit balance."
+    },
+    {
+      "name": "magento_list_attribute_set_attributes",
+      "group": "Attribute sets",
+      "access": "read",
+      "curated": false,
+      "summary": "List the attributes assigned to an attribute set."
+    },
+    {
+      "name": "magento_list_attribute_set_groups",
+      "group": "Attribute sets",
+      "access": "read",
+      "curated": false,
+      "summary": "List/search attribute-set groups."
+    },
+    {
+      "name": "magento_list_attribute_sets",
+      "group": "Attribute sets",
+      "access": "read",
+      "curated": false,
+      "summary": "List/search product attribute sets."
+    },
+    {
+      "name": "magento_place_cart_order",
+      "group": "Carts",
+      "access": "write",
+      "curated": false,
+      "summary": "Place the order for an admin-managed cart."
+    },
+    {
+      "name": "magento_remove_configurable_child",
+      "group": "Configurable products",
+      "access": "write",
+      "curated": false,
+      "summary": "Detach a child product from a configurable product."
+    },
+    {
+      "name": "magento_update_company",
+      "group": "B2B company",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a B2B company by id."
+    },
+    {
+      "name": "magento_update_configurable_option",
+      "group": "Configurable products",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a configurable option."
+    },
+    {
+      "name": "magento_void_invoice",
+      "group": "Invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Void an invoice."
+    },
+    {
+      "name": "magento_add_my_cart_item",
+      "group": "Carts self",
+      "access": "write",
+      "curated": false,
+      "summary": "Add an item to the current customer's cart."
+    },
+    {
+      "name": "magento_apply_my_coupon",
+      "group": "Carts self",
+      "access": "write",
+      "curated": false,
+      "summary": "Apply a coupon to the current customer's cart."
+    },
+    {
+      "name": "magento_create_customer_group",
+      "group": "Customer groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a customer group."
+    },
+    {
+      "name": "magento_create_my_cart",
+      "group": "Carts self",
+      "access": "write",
+      "curated": false,
+      "summary": "Create/get the current customer's cart; returns the cart id."
+    },
+    {
+      "name": "magento_delete_customer_group",
+      "group": "Customer groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a customer group by id."
+    },
+    {
+      "name": "magento_get_customer_group",
+      "group": "Customer groups",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a single customer group by id."
+    },
+    {
+      "name": "magento_get_default_customer_group",
+      "group": "Customer groups",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the default customer group."
+    },
+    {
+      "name": "magento_get_my_cart",
+      "group": "Carts self",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the current customer's cart."
+    },
+    {
+      "name": "magento_get_my_cart_totals",
+      "group": "Carts self",
+      "access": "read",
+      "curated": false,
+      "summary": "Get totals for the current customer's cart."
+    },
+    {
+      "name": "magento_list_product_types",
+      "group": "Products",
+      "access": "read",
+      "curated": false,
+      "summary": "List the available product types (simple, configurable, bundle, …)."
+    },
+    {
+      "name": "magento_place_my_order",
+      "group": "Carts self",
+      "access": "write",
+      "curated": false,
+      "summary": "Place the order for the current customer's cart."
+    },
+    {
+      "name": "magento_update_customer_group",
+      "group": "Customer groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a customer group by id."
+    },
+    {
+      "name": "magento_add_credit_memo_comment",
+      "group": "Credit memos",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a credit memo."
+    },
+    {
+      "name": "magento_create_credit_memo",
+      "group": "Credit memos",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a credit memo from a full entity (advanced)."
+    },
+    {
+      "name": "magento_create_product_media",
+      "group": "Product media",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a media gallery entry (image) to a product."
+    },
+    {
+      "name": "magento_delete_product_media",
+      "group": "Product media",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a product media gallery entry."
+    },
+    {
+      "name": "magento_delete_sales_rule",
+      "group": "Sales rules",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a sales rule by id."
+    },
+    {
+      "name": "magento_get_credit_memo_comments",
+      "group": "Credit memos",
+      "access": "read",
+      "curated": false,
+      "summary": "List the comments on a credit memo."
+    },
+    {
+      "name": "magento_get_product_media",
+      "group": "Product media",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a single product media gallery entry."
+    },
+    {
+      "name": "magento_get_store_groups",
+      "group": "Store",
+      "access": "read",
+      "curated": false,
+      "summary": "List store groups."
+    },
+    {
+      "name": "magento_get_websites",
+      "group": "Store",
+      "access": "read",
+      "curated": false,
+      "summary": "List websites."
+    },
+    {
+      "name": "magento_update_product_media",
+      "group": "Product media",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a product media gallery entry."
+    },
+    {
+      "name": "magento_update_sales_rule",
+      "group": "Sales rules",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a sales rule by id."
+    },
+    {
+      "name": "magento_add_bundle_option",
+      "group": "Bundle products",
+      "access": "write",
+      "curated": false,
+      "summary": "Add an option to a bundle product."
+    },
+    {
+      "name": "magento_add_guest_cart_item",
+      "group": "Carts guest",
+      "access": "write",
+      "curated": false,
+      "summary": "Add an item to a guest cart."
+    },
+    {
+      "name": "magento_assign_product_links",
+      "group": "Product links",
+      "access": "write",
+      "curated": false,
+      "summary": "Assign linked products (related/upsell/crosssell) to a product."
+    },
+    {
+      "name": "magento_assign_shared_catalog_companies",
+      "group": "B2B shared catalog",
+      "access": "write",
+      "curated": false,
+      "summary": "Assign companies to a B2B shared catalog."
+    },
+    {
+      "name": "magento_assign_shared_catalog_products",
+      "group": "B2B shared catalog",
+      "access": "write",
+      "curated": false,
+      "summary": "Assign products to a B2B shared catalog."
+    },
+    {
+      "name": "magento_create_guest_cart",
+      "group": "Carts guest",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a guest cart; returns a masked cart id."
+    },
+    {
+      "name": "magento_create_shared_catalog",
+      "group": "B2B shared catalog",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a B2B shared catalog."
+    },
+    {
+      "name": "magento_delete_bundle_option",
+      "group": "Bundle products",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a bundle product option."
+    },
+    {
+      "name": "magento_delete_product_link",
+      "group": "Product links",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a product link."
+    },
+    {
+      "name": "magento_get_bundle_options",
+      "group": "Bundle products",
+      "access": "read",
+      "curated": false,
+      "summary": "List all options of a bundle product."
+    },
+    {
+      "name": "magento_get_guest_cart",
+      "group": "Carts guest",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a guest cart by its masked id."
+    },
+    {
+      "name": "magento_get_product_links",
+      "group": "Product links",
+      "access": "read",
+      "curated": false,
+      "summary": "List a product's linked products of a given type."
+    },
+    {
+      "name": "magento_get_shared_catalog",
+      "group": "B2B shared catalog",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a B2B shared catalog by id."
+    },
+    {
+      "name": "magento_list_product_link_types",
+      "group": "Product links",
+      "access": "read",
+      "curated": false,
+      "summary": "List the available product link types."
+    },
+    {
+      "name": "magento_place_guest_order",
+      "group": "Carts guest",
+      "access": "write",
+      "curated": false,
+      "summary": "Place the order for a guest cart."
+    },
+    {
+      "name": "magento_update_bundle_option",
+      "group": "Bundle products",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a bundle product option."
+    },
+    {
+      "name": "magento_apply_my_gift_card",
+      "group": "Gift card",
+      "access": "write",
+      "curated": false,
+      "summary": "Apply a gift card to the current customer's cart."
+    },
+    {
+      "name": "magento_apply_my_reward_points",
+      "group": "Reward",
+      "access": "write",
+      "curated": false,
+      "summary": "Apply the customer's reward points to their cart."
+    },
+    {
+      "name": "magento_get_countries",
+      "group": "Directory",
+      "access": "read",
+      "curated": false,
+      "summary": "List countries with their regions (for address/region ids)."
+    },
+    {
+      "name": "magento_get_country",
+      "group": "Directory",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a single country (with its regions) by ISO-2 code."
+    },
+    {
+      "name": "magento_get_currency",
+      "group": "Directory",
+      "access": "read",
+      "curated": false,
+      "summary": "Get base/allowed/default display currencies for the store."
+    },
+    {
+      "name": "magento_get_my_gift_cards",
+      "group": "Gift card",
+      "access": "read",
+      "curated": false,
+      "summary": "List gift cards applied to the current customer's cart."
+    },
+    {
+      "name": "magento_get_my_reward_points",
+      "group": "Reward",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the reward points applied to the current customer's cart."
+    },
+    {
+      "name": "magento_get_stock_status",
+      "group": "Inventory",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the stock status (qty, stock_status) for a product."
+    },
+    {
+      "name": "magento_remove_my_gift_card",
+      "group": "Gift card",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a gift card from the current customer's cart."
+    },
+    {
+      "name": "magento_remove_my_reward_points",
+      "group": "Reward",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove reward points from the current customer's cart."
+    },
+    {
+      "name": "magento_get_bulk_detailed_status",
+      "group": "Bulk",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the detailed (per-item) status of an async/bulk operation batch."
+    },
+    {
+      "name": "magento_get_bulk_status",
+      "group": "Bulk",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the summary status of an async/bulk operation batch."
+    },
+    {
+      "name": "magento_get_transaction",
+      "group": "Transactions",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a single payment transaction by id."
+    },
+    {
+      "name": "magento_list_transactions",
+      "group": "Transactions",
+      "access": "read",
+      "curated": false,
+      "summary": "List/search payment transactions."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Order placed",
+      "description": "A shopper completes checkout and a new order is created."
+    },
+    {
+      "label": "Order status changed",
+      "description": "An order moves to a different status, such as processing or complete."
+    },
+    {
+      "label": "Order cancelled",
+      "description": "An order is cancelled before it ships."
+    },
+    {
+      "label": "Invoice created",
+      "description": "An order is invoiced, capturing payment."
+    },
+    {
+      "label": "Order shipped",
+      "description": "A shipment is created against an order."
+    },
+    {
+      "label": "Refund issued",
+      "description": "A credit memo is raised to refund all or part of an order."
+    },
+    {
+      "label": "Customer registered",
+      "description": "A shopper creates a new store account."
+    },
+    {
+      "label": "Customer updated",
+      "description": "A customer's details, group or addresses change."
+    },
+    {
+      "label": "Product created",
+      "description": "A new product is added to the catalog."
+    },
+    {
+      "label": "Product updated",
+      "description": "A product's price, name or other attributes change."
+    },
+    {
+      "label": "Category created",
+      "description": "A new catalog category is added."
+    },
+    {
+      "label": "CMS page published or updated",
+      "description": "A content page is created or edited on the storefront."
+    }
+  ],
+  "fields": [
+    {
+      "label": "Store URL",
+      "required": true
+    },
+    {
+      "label": "Integration Access Token",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://developer.adobe.com/commerce/webapi/get-started/authentication/gs-authentication-token/",
+  "prompts": [
+    {
+      "prompt": "Show me every order placed last week that still has no shipment",
+      "tools": [
+        "list_orders",
+        "list_shipments",
+        "get_order"
+      ],
+      "answer": "11 orders from last week have no shipment. The oldest is #000010482, placed Monday for $240. 7 are paid and ready to ship, and 4 are still pending payment."
+    },
+    {
+      "prompt": "Set stock to 40 at our Sydney warehouse for these 12 clearance SKUs",
+      "tools": [
+        "list_source_items",
+        "save_source_items",
+        "get_salable_quantity"
+      ],
+      "answer": "Done. Stock is now 40 for all 12 clearance SKUs at the Sydney warehouse, and salable quantity shows the same."
+    },
+    {
+      "prompt": "Invoice order 10521, create the shipment, and add tracking 1Z9992X",
+      "tools": [
+        "create_order_invoice",
+        "create_order_shipment",
+        "add_shipment_track"
+      ],
+      "answer": "Done. Order 10521 is invoiced, and a shipment is created with tracking number 1Z9992X added. The customer will see tracking."
+    },
+    {
+      "prompt": "Which VIP-group customers ordered from the Sale category last month",
+      "tools": [
+        "search_customer_groups",
+        "search_customers",
+        "list_categories",
+        "list_orders"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Magento?",
+      "a": "Yes. Awwtomation hosts a Magento MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Magento to Claude?",
+      "a": "Connect Magento in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Magento with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Magento. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Magento?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What do I need to enter to connect my store?",
+      "a": "Two values: your Store URL and an Integration Access Token. In the store admin you create one Integration and copy its Access Token, so there is no OAuth app, redirect URL or client secret to register. Unlike the username/password admin token, this one never expires, so the connection does not need re-authenticating on a schedule."
+    },
+    {
+      "q": "Do I need to change anything in Magento 2.4.4 or later?",
+      "a": "Yes, one setting. On 2.4.4 and above you have to enable Bearer tokens before the Integration Access Token will authenticate against the REST API. It is a single one-time change in the store admin, and earlier versions need nothing extra."
+    },
+    {
+      "q": "Does this work with Adobe Commerce as well as Magento Open Source?",
+      "a": "Both, over the same REST API. Products and attributes, media and prices, categories, MSI inventory, orders, invoices, shipments, credit memos, customers, sales rules and coupons, CMS pages and blocks, tax and store config are covered either way. Adobe Commerce stores also get the B2B, gift card and reward endpoints, which only exist on that edition."
+    }
+  ]
+}

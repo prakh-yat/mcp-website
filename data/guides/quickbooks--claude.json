@@ -1,0 +1,117 @@
+{
+  "server": "quickbooks",
+  "serverName": "QuickBooks",
+  "logo": "/connections/quickbooks.webp",
+  "color": "#2c9f1c",
+  "client": "claude",
+  "clientName": "Claude",
+  "seoTitle": "Connect QuickBooks to Claude (MCP): Setup, Tools & Prompts",
+  "description": "Connect QuickBooks to Claude with one hosted MCP URL: read-only access, the full QuickBooks tool catalogue and tested prompts. Start free.",
+  "h1": "Connect QuickBooks to Claude",
+  "keyword": "claude quickbooks integration",
+  "answer": "Connect QuickBooks in Awwtomation, add https://app.awwtomation.com/mcp to Claude as a remote MCP server with OAuth, approve the consent screen, then ask a read-only question. No local install; QuickBooks credentials stay on Awwtomation's server.",
+  "connectStep": "Enter the Client ID and Client Secret from your own Intuit developer app (optional environment), authorize in the browser and pick the company. The connection is locked to that one company file.",
+  "steps": [
+    {
+      "title": "Open Connectors",
+      "text": "In Claude (desktop app or claude.ai) go to Customize, then Connectors, click + and choose Add custom connector."
+    },
+    {
+      "title": "Paste the Awwtomation URL",
+      "text": "Paste the server URL exactly as shown and click Continue. Check the name Claude fills in. There is no token to create or paste.",
+      "code": {
+        "label": "Server URL",
+        "value": "https://app.awwtomation.com/mcp"
+      }
+    },
+    {
+      "title": "Pick automatic registration",
+      "text": "Leave the sign-in method on OAuth and pick Automatic registration (DCR) for the OAuth client. On some forms that option reads Register automatically. Then click Add. Awwtomation supports DCR, not CIMD."
+    },
+    {
+      "title": "Sign in and pick tools",
+      "text": "Claude opens the Awwtomation consent screen. Sign in and tick only the connectors this client should reach."
+    },
+    {
+      "title": "Ask a read-only question",
+      "text": "Start a chat, enable the connector from the tools menu and ask the first-check prompt below."
+    }
+  ],
+  "prompts": [
+    {
+      "role": "first_check",
+      "text": "Show company info and this month's profit and loss.",
+      "tools": [
+        "quickbooks_get_companyinfo",
+        "quickbooks_run_report"
+      ]
+    },
+    {
+      "role": "prompt",
+      "text": "Show aged receivables and which invoices are more than 60 days past due.",
+      "tools": [
+        "quickbooks_run_report",
+        "quickbooks_query"
+      ]
+    },
+    {
+      "role": "prompt",
+      "text": "What changed on invoices and payments since Friday, and who still owes us?",
+      "tools": [
+        "quickbooks_cdc",
+        "quickbooks_query",
+        "quickbooks_run_report"
+      ]
+    },
+    {
+      "role": "prompt",
+      "text": "Run last quarter's cash flow report and explain the three biggest movements.",
+      "tools": [
+        "quickbooks_run_report"
+      ]
+    }
+  ],
+  "nativePrompt": {
+    "text": "Show aged receivables and which invoices are more than 60 days past due. Turn the answer into a short brief I can paste into Slack.",
+    "why": "Claude is where a report becomes a brief for the team.",
+    "tools": [
+      "quickbooks_run_report",
+      "quickbooks_query"
+    ]
+  },
+  "writeExample": {
+    "text": "Email invoice 1042 to the customer.",
+    "tools": [
+      "quickbooks_get_invoice",
+      "quickbooks_send_invoice"
+    ]
+  },
+  "multiAccount": "Each QuickBooks company file needs its own connection.",
+  "troubleshooting": [
+    "QuickBooks tools are missing: the Awwtomation consent screen was approved without QuickBooks ticked. Sign in again from Claude and tick QuickBooks.",
+    "Answers come from the wrong QuickBooks account: the connection was authorized against another one. Ask Claude to run list_connections to see which QuickBooks account it reached.",
+    "Claude says it has no tool for the job: the tool sits outside the curated default set. Ask Claude to use quickbooks_search_tools to find it."
+  ],
+  "faq": [
+    {
+      "q": "Is there an official QuickBooks connector for Claude?",
+      "a": "Intuit's own AI options exist. Awwtomation adds several QuickBooks accounts behind one URL, read-only teammates, and QuickBooks next to every other tool you connect."
+    },
+    {
+      "q": "Can Claude change my QuickBooks data?",
+      "a": "Only if you allow it. Connections start read-only; write tools are switched on per client on the consent screen."
+    },
+    {
+      "q": "Can I connect more than one QuickBooks account?",
+      "a": "Each QuickBooks company file needs its own connection. Every connection appears under one Awwtomation URL, so the assistant can compare accounts in one answer."
+    },
+    {
+      "q": "What does it cost?",
+      "a": "The Free plan covers read-only tools and two connections. Paid plans add workspaces, connections and write actions."
+    },
+    {
+      "q": "Which Claude plan do I need?",
+      "a": "Any Claude plan. Anthropic lists custom connectors on Free, Pro, Max, Ultra, Team and Enterprise. Free allows one, and Awwtomation only needs one. On Team and Enterprise, an Owner adds it under Organization settings, then Connectors, before members connect."
+    }
+  ]
+}

@@ -1,0 +1,2977 @@
+{
+  "slug": "salesforce",
+  "name": "Salesforce",
+  "logo": "/connections/salesforce.svg",
+  "category": "crm",
+  "categoryLabel": "CRM & messaging",
+  "color": "#009cd8",
+  "seoTitle": "Salesforce MCP Server: Connect to Claude & ChatGPT",
+  "description": "Hosted Salesforce MCP server for Claude and ChatGPT. Accounts, contacts, leads, opportunities, cases and custom objects, with SOQL, reports and dashboards.",
+  "h1": "Salesforce MCP server",
+  "tagline": "Accounts, contacts, leads, opportunities, cases and custom objects, with SOQL, reports and dashboards, flows, approvals, Chatter, files and Bulk API.",
+  "heroSub": "Pull up everything on an account before a call, list the deals closing this month, log the meeting, run your pipeline report and load a spreadsheet of leads, from the AI client you already use.",
+  "answer": "Yes, Salesforce works with MCP. Connect Salesforce to Awwtomation with a browser sign-in (OAuth), then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 600 Salesforce tools, read-only until you allow writes.",
+  "intro": [
+    "Every Salesforce REST API on the connection, from records, SOQL and composite calls to reports, flows, approvals, Bulk API, Tooling, UI API, Chatter and CRM Analytics, plus the record changes Awwtomation can watch.",
+    "Teams use it to work the pipeline and the inbox without switching tabs: the assistant reads Salesforce, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "In Salesforce Setup open External Client App Manager and create an app with OAuth on, Awwtomation's callback as the Callback URL and the api and refresh_token scopes. Copy its Consumer Key and Consumer Secret into Awwtomation, then click Sign in with Salesforce and allow access.",
+  "boundaryStep": "create_record, update_record, delete_record, bulk_load_records and run_flow take effect the moment the AI calls them. Connections start read-only; tick Salesforce on the Awwtomation consent screen only for clients that should write. The Salesforce user's profile and sharing rules still apply.",
+  "stats": {
+    "tools": 600,
+    "read": 829,
+    "write": 671,
+    "groups": 41,
+    "triggers": 18
+  },
+  "groups": [
+    "Records",
+    "Reports",
+    "Actions",
+    "Feed elements",
+    "Feeds",
+    "Bulk API 2 0",
+    "Commerce b2 b",
+    "CRM analytics",
+    "Enhanced CMS workspaces",
+    "Groups",
+    "Named credentials",
+    "Salesforce order management"
+  ],
+  "tools": [
+    {
+      "name": "salesforce_post_to_chatter",
+      "group": "Feed elements",
+      "access": "write",
+      "curated": true,
+      "summary": "Post feed elements and search all feed elements in an organization."
+    },
+    {
+      "name": "salesforce_get_record_feed",
+      "group": "Feeds",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns the feed elements for all the records the context user is following, or all the feed elements of the specified recordId."
+    },
+    {
+      "name": "salesforce_create_record",
+      "group": "Records",
+      "access": "write",
+      "curated": true,
+      "summary": "Create one record."
+    },
+    {
+      "name": "salesforce_delete_record",
+      "group": "Records",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete one record."
+    },
+    {
+      "name": "salesforce_describe_object",
+      "group": "Records",
+      "access": "read",
+      "curated": true,
+      "summary": "An object's fields in compact form: API name, label, type, whether it is required on create, can be set on create or update, picklist values, lookup target and relationship name, external ID and unique flags."
+    },
+    {
+      "name": "salesforce_get_deleted_records",
+      "group": "Records",
+      "access": "read",
+      "curated": true,
+      "summary": "List the records of one object deleted between two times (still in the Recycle Bin, at most 15 to 30 days ago), with each id and deletedDate, plus earliestDateAvailable."
+    },
+    {
+      "name": "salesforce_get_record",
+      "group": "Records",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one record by its id."
+    },
+    {
+      "name": "salesforce_get_record_blob",
+      "group": "Records",
+      "access": "read",
+      "curated": true,
+      "summary": "Download a file stored in a record's binary field: ContentVersion VersionData, Attachment Body, Document Body, a static resource."
+    },
+    {
+      "name": "salesforce_get_record_context",
+      "group": "Records",
+      "access": "read",
+      "curated": true,
+      "summary": "Everything around one record in one call: its fields plus, depending on the object, its contacts, opportunities, cases, opportunity products and contact roles, case comments, open tasks, upcoming events, recent activity history and attached files."
+    },
+    {
+      "name": "salesforce_get_related_records",
+      "group": "Records",
+      "access": "read",
+      "curated": true,
+      "summary": "Follow a relationship from a record: the child records of a child relationship (Account/{id}/Contacts, Opportunity/{id}/OpportunityLineItems) or the one parent record of a lookup."
+    },
+    {
+      "name": "salesforce_get_updated_records",
+      "group": "Records",
+      "access": "read",
+      "curated": true,
+      "summary": "List the ids of records of one object created or changed between two times (at most 30 days ago), plus latestDateCovered."
+    },
+    {
+      "name": "salesforce_list_objects",
+      "group": "Records",
+      "access": "read",
+      "curated": true,
+      "summary": "List every object (standard and custom) the signed-in user can see, with its API name, label, key prefix and whether it can be queried, created, updated or deleted."
+    },
+    {
+      "name": "salesforce_update_record",
+      "group": "Records",
+      "access": "write",
+      "curated": true,
+      "summary": "Update fields on one record."
+    },
+    {
+      "name": "salesforce_upsert_record_by_external_id",
+      "group": "Records",
+      "access": "write",
+      "curated": true,
+      "summary": "Create or update one record matched on an external ID field: updates the record whose externalIdField equals externalIdValue, or creates it when none matches."
+    },
+    {
+      "name": "salesforce_describe_report",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "A report's metadata without running it: its report type, columns (with their API names such as AMOUNT or Account.Name), filters, groupings and the fields available to add."
+    },
+    {
+      "name": "salesforce_list_reports",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "The reports the user viewed most recently, with their ids and names."
+    },
+    {
+      "name": "salesforce_run_report",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Run a report now and return its summary and grand totals (factMap) with the report's metadata; query.includeDetails=true adds the detail rows (up to 2,000)."
+    },
+    {
+      "name": "salesforce_run_report_table",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Run a report by name, id or URL and get it back as plain columns and rows (and for summary and matrix reports, each group's label with its subtotals, plus the grand totals)."
+    },
+    {
+      "name": "salesforce_list_custom_actions_of_type",
+      "group": "Actions",
+      "access": "read",
+      "curated": true,
+      "summary": "List the custom actions of one type: actionType flow lists the autolaunched flows that can be run, apex the invocable Apex methods, quickAction the quick actions, emailAlert the email alerts."
+    },
+    {
+      "name": "salesforce_run_flow",
+      "group": "Actions",
+      "access": "write",
+      "curated": true,
+      "summary": "Run an autolaunched flow by its API name."
+    },
+    {
+      "name": "salesforce_run_standard_action",
+      "group": "Actions",
+      "access": "write",
+      "curated": true,
+      "summary": "Run a standard invocable action."
+    },
+    {
+      "name": "salesforce_bulk_load_records",
+      "group": "Bulk API 2 0",
+      "access": "write",
+      "curated": true,
+      "summary": "Insert, update, upsert or delete up to 10,000 records of one object from a JSON list in one call, through Bulk API 2.0 (no 200-record limit)."
+    },
+    {
+      "name": "salesforce_bulk_query",
+      "group": "Bulk API 2 0",
+      "access": "read",
+      "curated": true,
+      "summary": "Run a SOQL query through Bulk API 2.0 for results too big for salesforce_run_soql_query (hundreds of thousands of rows, no 2,000-row pages)."
+    },
+    {
+      "name": "salesforce_get_bulk_query_results",
+      "group": "Bulk API 2 0",
+      "access": "read",
+      "curated": true,
+      "summary": "One page of a finished query job's rows as CSV text, plus the locator of the next page (null when there is none)."
+    },
+    {
+      "name": "salesforce_create_records",
+      "group": "Composite",
+      "access": "write",
+      "curated": true,
+      "summary": "Create up to 200 records in one call (any mix of objects)."
+    },
+    {
+      "name": "salesforce_delete_records",
+      "group": "Composite",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete up to 200 records in one call."
+    },
+    {
+      "name": "salesforce_get_org_limits",
+      "group": "Org",
+      "access": "read",
+      "curated": true,
+      "summary": "The org's limits with Max and Remaining for each: DailyApiRequests (the 24-hour API allowance this connector uses), DailyBulkV2QueryJobs, DataStorageMB, FileStorageMB, SingleEmail, MassEmail, hourly report and dashboard runs, and dozens more."
+    },
+    {
+      "name": "salesforce_get_records",
+      "group": "Composite",
+      "access": "read",
+      "curated": true,
+      "summary": "Get up to 200 records of one object by id in one call."
+    },
+    {
+      "name": "salesforce_run_composite_read",
+      "group": "Composite",
+      "access": "read",
+      "curated": true,
+      "summary": "Run up to 25 GET calls in one request (same body as salesforce_run_composite, every subrequest method GET), e.g. a record, its contacts and its open cases at once."
+    },
+    {
+      "name": "salesforce_update_records",
+      "group": "Composite",
+      "access": "write",
+      "curated": true,
+      "summary": "Update up to 200 records in one call."
+    },
+    {
+      "name": "salesforce_find_records",
+      "group": "Search",
+      "access": "read",
+      "curated": true,
+      "summary": "Find people, companies, deals and cases by a name, email address, phone number or any text, in one call."
+    },
+    {
+      "name": "salesforce_run_sosl_search",
+      "group": "Search",
+      "access": "read",
+      "curated": true,
+      "summary": "Run a SOSL search across objects at once."
+    },
+    {
+      "name": "salesforce_search_records",
+      "group": "Search",
+      "access": "read",
+      "curated": true,
+      "summary": "Search with plain parameters instead of SOSL: query.q is the text to find, query.sobject the object (repeatable), query.fields the fields to return, e.g. { \"q\": \"Acme\", \"sobject\": \"Account\", \"Account.fields\": \"Id,Name,Phone\", \"overallLimit\": 25 }."
+    },
+    {
+      "name": "salesforce_get_dashboard_results",
+      "group": "Dashboards",
+      "access": "read",
+      "curated": true,
+      "summary": "The latest results of every component (chart, table, metric) on a dashboard, from its last refresh."
+    },
+    {
+      "name": "salesforce_list_dashboards",
+      "group": "Dashboards",
+      "access": "read",
+      "curated": true,
+      "summary": "The dashboards the user viewed most recently."
+    },
+    {
+      "name": "salesforce_get_list_view_results",
+      "group": "Everything else",
+      "access": "read",
+      "curated": true,
+      "summary": "Run a list view and return its records (the columns the view shows), up to 2,000 per call."
+    },
+    {
+      "name": "salesforce_get_more_query_results",
+      "group": "Everything else",
+      "access": "read",
+      "curated": true,
+      "summary": "The next page of a SOQL query result."
+    },
+    {
+      "name": "salesforce_list_approval_processes",
+      "group": "Everything else",
+      "access": "read",
+      "curated": true,
+      "summary": "The approval processes, grouped by object, with their names and ids."
+    },
+    {
+      "name": "salesforce_list_object_list_views",
+      "group": "Everything else",
+      "access": "read",
+      "curated": true,
+      "summary": "List the list views of an object (for example the Lead views \"My Unread Leads\" and \"Today's Leads\") with each id, label and developer name."
+    },
+    {
+      "name": "salesforce_log_activity",
+      "group": "Everything else",
+      "access": "write",
+      "curated": true,
+      "summary": "Log a call, email, task or meeting against a record (a contact or lead as who; an account, opportunity, case or other record as what), the way Salesforce shows it on the record's activity timeline."
+    },
+    {
+      "name": "salesforce_query_records",
+      "group": "Everything else",
+      "access": "read",
+      "curated": true,
+      "summary": "Query one object's records with filters, sorting and paging without writing SOQL: give the object, the fields to return, and conditions like { \"field\": \"StageName\", \"op\": \"=\", \"value\": \"Closed Won\" }."
+    },
+    {
+      "name": "salesforce_run_soql_query",
+      "group": "Everything else",
+      "access": "read",
+      "curated": true,
+      "summary": "Run a SOQL query and get up to 2,000 records per page."
+    },
+    {
+      "name": "salesforce_submit_approval_request",
+      "group": "Everything else",
+      "access": "write",
+      "curated": true,
+      "summary": "Submit a record for approval, or approve or reject a pending request."
+    },
+    {
+      "name": "salesforce_accept_voice_root_email_address_update",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Accept the email address change for the AWS root user that's associated with the Voice account."
+    },
+    {
+      "name": "salesforce_archive_analytics_assets",
+      "group": "CRM analytics",
+      "access": "write",
+      "curated": false,
+      "summary": "Archives or restores one or more CRM Analytics assets by moving them to or from the Recycle Bin."
+    },
+    {
+      "name": "salesforce_add_cart_to_wishlist_webstore_cart",
+      "group": "Commerce b2 b",
+      "access": "write",
+      "curated": false,
+      "summary": "Copy the products from a cart to a wishlist."
+    },
+    {
+      "name": "salesforce_check_ui_duplicates",
+      "group": "UI API",
+      "access": "read",
+      "curated": false,
+      "summary": "Before updating or creating a record, you can check whether a duplicate record exists."
+    },
+    {
+      "name": "salesforce_comment_on_feed_element",
+      "group": "Feed elements",
+      "access": "write",
+      "curated": false,
+      "summary": "Access comments for a feed element, or add a comment to a feed element."
+    },
+    {
+      "name": "salesforce_create_chatter_feeds_favorite",
+      "group": "Feeds",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all the favorites for the context user."
+    },
+    {
+      "name": "salesforce_clone_cms_content",
+      "group": "Enhanced CMS workspaces",
+      "access": "write",
+      "curated": false,
+      "summary": "Clone a piece of managed content."
+    },
+    {
+      "name": "salesforce_adjust_item_preview_order_management_order_summary",
+      "group": "Salesforce order management",
+      "access": "write",
+      "curated": false,
+      "summary": "Retrieve the expected results of adjusting the price of one or more OrderItemSummaries from an OrderSummary, without actually executing the adjustment."
+    },
+    {
+      "name": "salesforce_add_chatter_group_member",
+      "group": "Groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Members of a specified group."
+    },
+    {
+      "name": "salesforce_create_chatter_user_activities_export_job",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Export Chatter-related activity, such as bookmarks, topic endorsements, and votes, for an user."
+    },
+    {
+      "name": "salesforce_abort_tooling_bulk_query_job",
+      "group": "Tooling API",
+      "access": "write",
+      "curated": false,
+      "summary": "Abort a Tooling API Bulk query job."
+    },
+    {
+      "name": "salesforce_create_named_credentials_auth_identity_providers",
+      "group": "Named credentials",
+      "access": "write",
+      "curated": false,
+      "summary": "Get a list of external auth identity providers in the org."
+    },
+    {
+      "name": "salesforce_create_file_asset",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an asset file."
+    },
+    {
+      "name": "salesforce_create_commerce_payments_authorization_captures",
+      "group": "Salesforce payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Capture an authorized payment."
+    },
+    {
+      "name": "salesforce_create_topic_endorsements",
+      "group": "Topics",
+      "access": "write",
+      "curated": false,
+      "summary": "Endorsements on knowledgeable people for the specified topic."
+    },
+    {
+      "name": "salesforce_create_chatter_comment_likes",
+      "group": "Comments",
+      "access": "write",
+      "curated": false,
+      "summary": "Get information about the likes for a comment."
+    },
+    {
+      "name": "salesforce_add_folder_shares",
+      "group": "Folders",
+      "access": "write",
+      "curated": false,
+      "summary": "Share a folder with users, groups or roles."
+    },
+    {
+      "name": "salesforce_clone_report",
+      "group": "Reports",
+      "access": "write",
+      "curated": false,
+      "summary": "Copy a report."
+    },
+    {
+      "name": "salesforce_describe_custom_action",
+      "group": "Actions",
+      "access": "read",
+      "curated": false,
+      "summary": "The inputs and outputs of one custom action (a flow's input variables, an invocable Apex method's parameters)."
+    },
+    {
+      "name": "salesforce_create_content_hub_repository_folder_items",
+      "group": "Files connect repository",
+      "access": "write",
+      "curated": false,
+      "summary": "Get information about the files and folders in a repository folder."
+    },
+    {
+      "name": "salesforce_abort_bulk_query_job",
+      "group": "Bulk API 2 0",
+      "access": "write",
+      "curated": false,
+      "summary": "Abort a running query job."
+    },
+    {
+      "name": "salesforce_batch_update_commerce_oci_availability_records",
+      "group": "Salesforce omnichannel inventory",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a batch of inventory records to Omnichannel Inventory."
+    },
+    {
+      "name": "salesforce_create_scheduling_available_territory_slots",
+      "group": "Salesforce scheduler",
+      "access": "write",
+      "curated": false,
+      "summary": "/connect/scheduling/waitlist/participants Move a participant to a specific position in a waitlist, to the top of on page 670 the waitlist, or to the bottom of the waitlist."
+    },
+    {
+      "name": "salesforce_get_record_counts",
+      "group": "Org",
+      "access": "read",
+      "curated": false,
+      "summary": "Approximately how many records each object holds (refreshed periodically, not live)."
+    },
+    {
+      "name": "salesforce_create_community_personalization_audiences",
+      "group": "Personalization",
+      "access": "write",
+      "curated": false,
+      "summary": "Get a list of assigned audiences that match the user context."
+    },
+    {
+      "name": "salesforce_create_record_with_id_field",
+      "group": "Records",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a record through the upsert endpoint with Id as the external ID field (POST, so a new record is always created)."
+    },
+    {
+      "name": "salesforce_describe_embedded_service_configuration",
+      "group": "Knowledge",
+      "access": "read",
+      "curated": false,
+      "summary": "The settings of an Embedded Service deployment (its developer name)."
+    },
+    {
+      "name": "salesforce_create_chatter_digests",
+      "group": "Chatter",
+      "access": "write",
+      "curated": false,
+      "summary": "Control when daily and weekly Chatter email digests are sent."
+    },
+    {
+      "name": "salesforce_add_bulk_v1_batch",
+      "group": "Bulk API 1 0",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a batch of up to 10,000 records to an open Bulk API 1.0 job: a JSON array of records for a JSON job, CSV text for a CSV job, or the SOQL text for a query job."
+    },
+    {
+      "name": "salesforce_create_commerce_delivery_route_routing_rules",
+      "group": "Commerce einstein webstore",
+      "access": "write",
+      "curated": false,
+      "summary": "Retrieve routing rules that determine which fulfillment locations should fulfill products for a given delivery address, returning ranked routes and the best location per SKU based on configured fulfillment routing criteria."
+    },
+    {
+      "name": "salesforce_create_loyalty_program_corporate_member_enrollments",
+      "group": "Loyalty management basic resources",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or run: Corporate Member Enrollments."
+    },
+    {
+      "name": "salesforce_create_user_profile_banner_photo",
+      "group": "User profiles",
+      "access": "write",
+      "curated": false,
+      "summary": "Get, create, or delete the banner photo for an user."
+    },
+    {
+      "name": "salesforce_get_cms_delivery_channel_contents_query",
+      "group": "CMS managed content",
+      "access": "read",
+      "curated": false,
+      "summary": "Get published managed content versions for a channel."
+    },
+    {
+      "name": "salesforce_create_record_tree",
+      "group": "Composite",
+      "access": "write",
+      "curated": false,
+      "summary": "Create up to 200 records in one call: root records of one object with their children nested (for example Accounts with their Contacts)."
+    },
+    {
+      "name": "salesforce_create_content_taxonomy_terms",
+      "group": "Content taxonomy",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a term within a content taxonomy."
+    },
+    {
+      "name": "salesforce_create_recommendation_definitions",
+      "group": "Custom recommendation definition",
+      "access": "write",
+      "curated": false,
+      "summary": "Get a list of custom recommendation definitions or create a custom recommendation definition."
+    },
+    {
+      "name": "salesforce_create_communities",
+      "group": "Experience cloud sites",
+      "access": "write",
+      "curated": false,
+      "summary": "Get a list of all Experience Cloud sites available to the context user."
+    },
+    {
+      "name": "salesforce_describe_approval_layout",
+      "group": "Layouts",
+      "access": "read",
+      "curated": false,
+      "summary": "The approval page layout of one approval process."
+    },
+    {
+      "name": "salesforce_create_notifications_app_settings_organization",
+      "group": "Notification settings",
+      "access": "write",
+      "curated": false,
+      "summary": "Get, set, and reset a notification app setting for the org."
+    },
+    {
+      "name": "salesforce_create_search_sobject_results",
+      "group": "Search",
+      "access": "read",
+      "curated": false,
+      "summary": "Search an object using keywords and return results."
+    },
+    {
+      "name": "salesforce_analyze_dashboard_filter_options",
+      "group": "Dashboards",
+      "access": "read",
+      "curated": false,
+      "summary": "Check which of a dashboard's components a filter option would apply to."
+    },
+    {
+      "name": "salesforce_calculate_price_commerce_pricing_salestransaction",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Create or run: Calculate the price of the Work Anywhere software bundle plus all it's bundle components for the pricing period of 1 month."
+    },
+    {
+      "name": "salesforce_create_analytics_assetfile_files",
+      "group": "CRM analytics",
+      "access": "write",
+      "curated": false,
+      "summary": "Returns a collection of asset files for an asset and creates an asset file."
+    },
+    {
+      "name": "salesforce_add_order_to_cart_webstore_order_summaries",
+      "group": "Commerce b2 b",
+      "access": "write",
+      "curated": false,
+      "summary": "Add an order summary to an active or a current cart."
+    },
+    {
+      "name": "salesforce_create_ui_favorite",
+      "group": "UI API",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a favorite."
+    },
+    {
+      "name": "salesforce_create_chatter_feed_element_chatter_likes_items",
+      "group": "Feed elements",
+      "access": "write",
+      "curated": false,
+      "summary": "Access a page of likes for a feed element."
+    },
+    {
+      "name": "salesforce_delete_chatter_feeds_favorite",
+      "group": "Feeds",
+      "access": "write",
+      "curated": false,
+      "summary": "Returns the feed for the specified favorite."
+    },
+    {
+      "name": "salesforce_create_cms_channel_search_indexes",
+      "group": "Enhanced CMS workspaces",
+      "access": "write",
+      "curated": false,
+      "summary": "Get the latest live and non-live search indexes or trigger incremental or full search indexing for a channel."
+    },
+    {
+      "name": "salesforce_adjust_item_submit_order_management_order_summary",
+      "group": "Salesforce order management",
+      "access": "write",
+      "curated": false,
+      "summary": "Adjust the price of one or more OrderItemSummaries from an OrderSummary, and create corresponding change orders."
+    },
+    {
+      "name": "salesforce_create_chatter_group",
+      "group": "Groups",
+      "access": "read",
+      "curated": false,
+      "summary": "A list of all the groups in the organization."
+    },
+    {
+      "name": "salesforce_create_chatter_user_activities_purge_job",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Start a job to purge Chatter-related activity, such as bookmarks, topic endorsements, and votes, for an user."
+    },
+    {
+      "name": "salesforce_create_tooling_bulk_query_job",
+      "group": "Tooling API",
+      "access": "read",
+      "curated": false,
+      "summary": "Start a Bulk API 2.0 query job on a Tooling API object (MetadataComponentDependency returns up to 100,000 rows this way)."
+    },
+    {
+      "name": "salesforce_create_named_credentials_credential",
+      "group": "Named credentials",
+      "access": "write",
+      "curated": false,
+      "summary": "Get, create, refresh, update, replace, or delete a credential."
+    },
+    {
+      "name": "salesforce_delete_file",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Get information about a specified file, including references to external files."
+    },
+    {
+      "name": "salesforce_create_commerce_payments_authorization_reversals",
+      "group": "Salesforce payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Reverse an authorized payment."
+    },
+    {
+      "name": "salesforce_create_topic_topic_opt_outs",
+      "group": "Topics",
+      "access": "write",
+      "curated": false,
+      "summary": "Topic opt outs."
+    },
+    {
+      "name": "salesforce_delete_chatter_comment",
+      "group": "Comments",
+      "access": "write",
+      "curated": false,
+      "summary": "Get information about, edit, or delete a comment."
+    },
+    {
+      "name": "salesforce_create_folder",
+      "group": "Folders",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a report or dashboard folder."
+    },
+    {
+      "name": "salesforce_create_report",
+      "group": "Reports",
+      "access": "write",
+      "curated": false,
+      "summary": "Create and save a report."
+    },
+    {
+      "name": "salesforce_describe_global_quick_action",
+      "group": "Actions",
+      "access": "read",
+      "curated": false,
+      "summary": "The full description of a global quick action: its layout, fields and default values."
+    },
+    {
+      "name": "salesforce_get_content_hub_item_repository",
+      "group": "Files connect repository",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Files Connect repository information for a repository file."
+    },
+    {
+      "name": "salesforce_create_bulk_ingest_job",
+      "group": "Bulk API 2 0",
+      "access": "write",
+      "curated": false,
+      "summary": "Start a Bulk API 2.0 job that inserts, updates, upserts or deletes up to 150 million records of one object."
+    },
+    {
+      "name": "salesforce_create_commerce_inventory_check_availability",
+      "group": "Salesforce omnichannel inventory",
+      "access": "write",
+      "curated": false,
+      "summary": "Get information about inventory availability for products in locations or location groups in your commerce inventory system."
+    },
+    {
+      "name": "salesforce_create_scheduling_estimated_wait_time",
+      "group": "Salesforce scheduler",
+      "access": "write",
+      "curated": false,
+      "summary": "Get the estimated wait time for a customer waiting for service that belongs to a specified work type group."
+    },
+    {
+      "name": "salesforce_get_sobjects_openapi_document",
+      "group": "Org",
+      "access": "read",
+      "curated": false,
+      "summary": "The generated OpenAPI 3.0 document (kept for 48 hours)."
+    },
+    {
+      "name": "salesforce_create_community_personalization_targets",
+      "group": "Personalization",
+      "access": "write",
+      "curated": false,
+      "summary": "Get a list of targets that match the user context, based on the assigned audiences that include the user."
+    },
+    {
+      "name": "salesforce_delete_event_series",
+      "group": "Records",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a recurring Lightning Experience event series from this occurrence onwards (events created with IsRecurrence2)."
+    },
+    {
+      "name": "salesforce_get_data_category",
+      "group": "Knowledge",
+      "access": "read",
+      "curated": false,
+      "summary": "One data category and its child categories."
+    },
+    {
+      "name": "salesforce_create_chatter_streams",
+      "group": "Chatter",
+      "access": "write",
+      "curated": false,
+      "summary": "Get or search a list of Chatter feed streams for the context user."
+    },
+    {
+      "name": "salesforce_create_bulk_v1_job",
+      "group": "Bulk API 1 0",
+      "access": "write",
+      "curated": false,
+      "summary": "Start a Bulk API 1.0 job (the older batch-based API; prefer Bulk API 2.0)."
+    },
+    {
+      "name": "salesforce_create_webstore_ai_activities_export_jobs",
+      "group": "Commerce einstein webstore",
+      "access": "write",
+      "curated": false,
+      "summary": "Enqueue a job to export Commerce Einstein activity for a store."
+    },
+    {
+      "name": "salesforce_create_loyalty_program_individual_member_enrollments",
+      "group": "Loyalty management basic resources",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or run: Individual Member Enrollments."
+    },
+    {
+      "name": "salesforce_create_user_profile_photo",
+      "group": "User profiles",
+      "access": "write",
+      "curated": false,
+      "summary": "The user profile photo."
+    },
+    {
+      "name": "salesforce_get_cms_delivery_channel_contents_search",
+      "group": "CMS managed content",
+      "access": "read",
+      "curated": false,
+      "summary": "Search managed content in a channel."
+    },
+    {
+      "name": "salesforce_get_records_by_body",
+      "group": "Composite",
+      "access": "read",
+      "curated": false,
+      "summary": "Get up to 2,000 records of one object by id, with the ids in the body: { \"ids\": [\"001...\", …], \"fields\": [\"Id\", \"Name\"] }."
+    },
+    {
+      "name": "salesforce_delete_content_taxonomy_term",
+      "group": "Content taxonomy",
+      "access": "write",
+      "curated": false,
+      "summary": "Get, update, or delete a term within a content taxonomy."
+    },
+    {
+      "name": "salesforce_delete_recommendation_definition",
+      "group": "Custom recommendation definition",
+      "access": "write",
+      "curated": false,
+      "summary": "Get information about, modify, or delete a custom recommendation definition."
+    },
+    {
+      "name": "salesforce_get_community",
+      "group": "Experience cloud sites",
+      "access": "read",
+      "curated": false,
+      "summary": "Get information about an Experience Cloud site."
+    },
+    {
+      "name": "salesforce_describe_approval_layouts",
+      "group": "Layouts",
+      "access": "read",
+      "curated": false,
+      "summary": "The approval page layouts of an object's approval processes."
+    },
+    {
+      "name": "salesforce_create_notifications_settings_organization",
+      "group": "Notification settings",
+      "access": "write",
+      "curated": false,
+      "summary": "Get, set, and reset a notification setting for the org."
+    },
+    {
+      "name": "salesforce_get_relevant_items",
+      "group": "Search",
+      "access": "read",
+      "curated": false,
+      "summary": "The user's most relevant records, grouped by object: recently used records and records of the objects in their search scope."
+    },
+    {
+      "name": "salesforce_clone_dashboard",
+      "group": "Dashboards",
+      "access": "write",
+      "curated": false,
+      "summary": "Copy a dashboard."
+    },
+    {
+      "name": "salesforce_cancel_asset_management_asset",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel a lifecycle-managed asset."
+    },
+    {
+      "name": "salesforce_create_analytics_collection_bulk_items",
+      "group": "CRM analytics",
+      "access": "write",
+      "curated": false,
+      "summary": "Add items in bulk to the collection."
+    },
+    {
+      "name": "salesforce_add_order_to_cart_webstore_order_summary",
+      "group": "Commerce b2 b",
+      "access": "write",
+      "curated": false,
+      "summary": "Use a webstore's order summary to add an order to a cart."
+    },
+    {
+      "name": "salesforce_create_ui_list_view",
+      "group": "UI API",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a list view associated with an object."
+    },
+    {
+      "name": "salesforce_create_chatter_feed_element_topics",
+      "group": "Feed elements",
+      "access": "write",
+      "curated": false,
+      "summary": "Get, delete, and post topics associated with a feed element."
+    },
+    {
+      "name": "salesforce_get_chatter_feeds_bookmark",
+      "group": "Feeds",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns the URL for the bookmarks feed for the context user."
+    },
+    {
+      "name": "salesforce_create_cms_channels",
+      "group": "Enhanced CMS workspaces",
+      "access": "write",
+      "curated": false,
+      "summary": "Get and create managed content channels."
+    },
+    {
+      "name": "salesforce_cancel_item_commerce_fulfillment_fulfillment_order",
+      "group": "Salesforce order management",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel FulfillmentOrderLineItems from a FulfillmentOrder."
+    },
+    {
+      "name": "salesforce_create_chatter_group_announcements",
+      "group": "Groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Information about the announcements posted to the specified group."
+    },
+    {
+      "name": "salesforce_create_chatter_user_following",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Returns a list of people, groups, records, topics, and files that the specified user is following."
+    },
+    {
+      "name": "salesforce_create_tooling_record",
+      "group": "Tooling API",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Tooling API record, e.g. a TraceFlag ({ \"TracedEntityId\": \"005...\", \"DebugLevelId\": \"7dl...\", \"LogType\": \"USER_DEBUG\", \"StartDate\": \"…\", \"ExpirationDate\": \"…\" }), a DebugLevel, a MetadataContainer or an ApexClassMember."
+    },
+    {
+      "name": "salesforce_create_named_credentials_credential_auth_url_o_auth",
+      "group": "Named credentials",
+      "access": "write",
+      "curated": false,
+      "summary": "Get the URL for the OAuth token flow for an external credential."
+    },
+    {
+      "name": "salesforce_delete_file_file_shares_link",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Get, create, and delete a file's share link."
+    },
+    {
+      "name": "salesforce_create_commerce_payments_authorizations",
+      "group": "Salesforce payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Authorize a payment."
+    },
+    {
+      "name": "salesforce_create_topics",
+      "group": "Topics",
+      "access": "read",
+      "curated": false,
+      "summary": "Get information about topics in the organization or create a topic."
+    },
+    {
+      "name": "salesforce_get_chatter_comment",
+      "group": "Comments",
+      "access": "read",
+      "curated": false,
+      "summary": "Get information about, edit, or delete a comment."
+    },
+    {
+      "name": "salesforce_create_folder_items",
+      "group": "Folders",
+      "access": "write",
+      "curated": false,
+      "summary": "Get information about the contents of a folder."
+    },
+    {
+      "name": "salesforce_delete_report",
+      "group": "Reports",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a report (it goes to the Recycle Bin)."
+    },
+    {
+      "name": "salesforce_describe_object_quick_action",
+      "group": "Actions",
+      "access": "read",
+      "curated": false,
+      "summary": "The full description of a quick action: its layout, fields and their default values."
+    },
+    {
+      "name": "salesforce_get_content_hub_repository",
+      "group": "Files connect repository",
+      "access": "read",
+      "curated": false,
+      "summary": "Get information about a Files Connect repository."
+    },
+    {
+      "name": "salesforce_create_bulk_query_job",
+      "group": "Bulk API 2 0",
+      "access": "read",
+      "curated": false,
+      "summary": "Start a Bulk API 2.0 query job for large SOQL results (millions of rows, no 2,000-row pages)."
+    },
+    {
+      "name": "salesforce_create_commerce_oci_availability_records_uploads",
+      "group": "Salesforce omnichannel inventory",
+      "access": "write",
+      "curated": false,
+      "summary": "/commerce/oci/availability-records/uploads POST - Upload an inventory availability data file to Omnichannel Inventory."
+    },
+    {
+      "name": "salesforce_create_scheduling_group_appointments",
+      "group": "Salesforce scheduler",
+      "access": "write",
+      "curated": false,
+      "summary": "Get a list of group appointments along with the remaining attendee limit."
+    },
+    {
+      "name": "salesforce_get_sobjects_openapi_status",
+      "group": "Org",
+      "access": "read",
+      "curated": false,
+      "summary": "The status of an OpenAPI document request (apiTaskStatus INPROGRESS, COMPLETE or FAILED)."
+    },
+    {
+      "name": "salesforce_delete_community_personalization_audience",
+      "group": "Personalization",
+      "access": "write",
+      "curated": false,
+      "summary": "Get, update, and delete an audience."
+    },
+    {
+      "name": "salesforce_delete_opportunity_line_item_schedules",
+      "group": "Records",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete every schedule of an opportunity product."
+    },
+    {
+      "name": "salesforce_get_knowledge_article",
+      "group": "Knowledge",
+      "access": "read",
+      "curated": false,
+      "summary": "One published Knowledge article with every field the user can read."
+    },
+    {
+      "name": "salesforce_delete_chatter_stream",
+      "group": "Chatter",
+      "access": "write",
+      "curated": false,
+      "summary": "Get information about, update, or delete a Chatter feed stream."
+    },
+    {
+      "name": "salesforce_get_bulk_v1_batch",
+      "group": "Bulk API 1 0",
+      "access": "read",
+      "curated": false,
+      "summary": "One batch's state (Queued, InProgress, Completed, Failed, NotProcessed) and record counts."
+    },
+    {
+      "name": "salesforce_create_webstore_ai_activities_purge_jobs",
+      "group": "Commerce einstein webstore",
+      "access": "write",
+      "curated": false,
+      "summary": "Enqueue a job to purge Commerce Einstein activity for a store."
+    },
+    {
+      "name": "salesforce_create_loyalty_program_member_voucher_redeem",
+      "group": "Loyalty management basic resources",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or run: Redeem Voucher."
+    },
+    {
+      "name": "salesforce_delete_topic_opt_out",
+      "group": "User profiles",
+      "access": "write",
+      "curated": false,
+      "summary": "Topic opt out."
+    },
+    {
+      "name": "salesforce_get_cms_delivery_channel_media_content",
+      "group": "CMS managed content",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the binary stream of a media node of published content in a channel."
+    },
+    {
+      "name": "salesforce_list_composite_resources",
+      "group": "Composite",
+      "access": "read",
+      "curated": false,
+      "summary": "The composite resources this org offers (batch, tree, sobjects, graph)."
+    },
+    {
+      "name": "salesforce_get_connect",
+      "group": "Content taxonomy",
+      "access": "read",
+      "curated": false,
+      "summary": "A directory of the org and Experience Cloud site resources available to the context user."
+    },
+    {
+      "name": "salesforce_delete_recommendation_definition_photo",
+      "group": "Custom recommendation definition",
+      "access": "write",
+      "curated": false,
+      "summary": "Get information about, upload, modify, or delete the photo for a custom recommendation definition."
+    },
+    {
+      "name": "salesforce_get_community_chatter_user_audit_actions_counts",
+      "group": "Experience cloud sites",
+      "access": "read",
+      "curated": false,
+      "summary": "Get audit statistics for an user in an Experience Cloud site."
+    },
+    {
+      "name": "salesforce_describe_compact_layouts",
+      "group": "Layouts",
+      "access": "read",
+      "curated": false,
+      "summary": "The compact layouts of an object (the key fields shown in record highlights and on mobile)."
+    },
+    {
+      "name": "salesforce_delete_notifications_app_settings_organization",
+      "group": "Notification settings",
+      "access": "write",
+      "curated": false,
+      "summary": "Get, set, and reset a notification app setting for the org."
+    },
+    {
+      "name": "salesforce_get_search_result_layouts",
+      "group": "Search",
+      "access": "read",
+      "curated": false,
+      "summary": "The columns the search results page shows for each object."
+    },
+    {
+      "name": "salesforce_delete_dashboard",
+      "group": "Dashboards",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a dashboard."
+    },
+    {
+      "name": "salesforce_cancel_metadata_deploy",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel a deployment that is still running."
+    },
+    {
+      "name": "salesforce_create_analytics_collection_items",
+      "group": "CRM analytics",
+      "access": "write",
+      "curated": false,
+      "summary": "Returns a list of Analytics collection items and creates or updates the collection item list."
+    },
+    {
+      "name": "salesforce_add_wishlist_to_cart_webstore_wishlist",
+      "group": "Commerce b2 b",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a wishlist to a cart."
+    },
+    {
+      "name": "salesforce_create_ui_record",
+      "group": "UI API",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or clone a record."
+    },
+    {
+      "name": "salesforce_create_chatter_feed_elements_publish_draft",
+      "group": "Feed elements",
+      "access": "write",
+      "curated": false,
+      "summary": "Publish a draft feed element."
+    },
+    {
+      "name": "salesforce_get_chatter_feeds_company",
+      "group": "Feeds",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a URL to the company feed and a page of feed elements."
+    },
+    {
+      "name": "salesforce_create_cms_contents",
+      "group": "Enhanced CMS workspaces",
+      "access": "write",
+      "curated": false,
+      "summary": "Create managed content."
+    },
+    {
+      "name": "salesforce_confirm_held_capacity_fulfillment_order_capacity",
+      "group": "Salesforce order management",
+      "access": "write",
+      "curated": false,
+      "summary": "Confirm held fulfillment order capacity at one or more locations."
+    },
+    {
+      "name": "salesforce_create_chatter_group_banner_photo",
+      "group": "Groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Get, create, or delete the banner photo for a group."
+    },
+    {
+      "name": "salesforce_create_chatter_user_messages",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Get private messages for the context user."
+    },
+    {
+      "name": "salesforce_delete_tooling_bulk_query_job",
+      "group": "Tooling API",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a Tooling API Bulk query job and its results."
+    },
+    {
+      "name": "salesforce_create_named_credentials_external_credentials",
+      "group": "Named credentials",
+      "access": "write",
+      "curated": false,
+      "summary": "Get external credentials that the user can authenticate to."
+    },
+    {
+      "name": "salesforce_delete_files_batch",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Information about a list of files, specified by file IDs."
+    },
+    {
+      "name": "salesforce_create_commerce_payments_payment_methods",
+      "group": "Salesforce payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Tokenize a payment method."
+    },
+    {
+      "name": "salesforce_create_topics_data_category_data_category_articles",
+      "group": "Topics",
+      "access": "write",
+      "curated": false,
+      "summary": "Assign topics to articles and unassign topics from articles in a data category."
+    },
+    {
+      "name": "salesforce_get_chatter_comment_edit_is_editable_by_me",
+      "group": "Comments",
+      "access": "read",
+      "curated": false,
+      "summary": "Determines whether the context user can edit a comment."
+    },
+    {
+      "name": "salesforce_delete_folder",
+      "group": "Folders",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an empty folder."
+    },
+    {
+      "name": "salesforce_delete_report_instance",
+      "group": "Reports",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete the stored results of an asynchronous report run."
+    },
+    {
+      "name": "salesforce_describe_standard_action",
+      "group": "Actions",
+      "access": "read",
+      "curated": false,
+      "summary": "The inputs and outputs of one standard action (their names, types and which are required)."
+    },
+    {
+      "name": "salesforce_get_content_hub_repository_file",
+      "group": "Files connect repository",
+      "access": "read",
+      "curated": false,
+      "summary": "Get information about or update a Files Connect repository file."
+    },
+    {
+      "name": "salesforce_delete_bulk_ingest_job",
+      "group": "Bulk API 2 0",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a finished or aborted ingest job and its stored data."
+    },
+    {
+      "name": "salesforce_create_commerce_oci_location_graph_uploads",
+      "group": "Salesforce omnichannel inventory",
+      "access": "write",
+      "curated": false,
+      "summary": "/commerce/oci/location-graph/uploads POST - Asynchronously publish information about your inventory locations and location groups to Omnichannel Inventory."
+    },
+    {
+      "name": "salesforce_create_scheduling_service_appointments",
+      "group": "Salesforce scheduler",
+      "access": "write",
+      "curated": false,
+      "summary": "Create and update service appointment records, assign resources, and generate leads, including group appointments with multiple participants."
+    },
+    {
+      "name": "salesforce_get_theme",
+      "group": "Org",
+      "access": "read",
+      "curated": false,
+      "summary": "The icons and colors the Salesforce theme uses for each object."
+    },
+    {
+      "name": "salesforce_delete_community_personalization_target",
+      "group": "Personalization",
+      "access": "write",
+      "curated": false,
+      "summary": "Get or delete a target."
+    },
+    {
+      "name": "salesforce_delete_record_by_external_id",
+      "group": "Records",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete the record whose external ID field has the given value."
+    },
+    {
+      "name": "salesforce_get_knowledge_settings",
+      "group": "Knowledge",
+      "access": "read",
+      "curated": false,
+      "summary": "The org's Salesforce Knowledge settings: whether Knowledge is on, the default language and the languages articles exist in."
+    },
+    {
+      "name": "salesforce_get_chatter",
+      "group": "Chatter",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a directory of Chatter feeds, groups, and users resources."
+    },
+    {
+      "name": "salesforce_get_bulk_v1_batch_request",
+      "group": "Bulk API 1 0",
+      "access": "read",
+      "curated": false,
+      "summary": "The data that was uploaded for a batch."
+    },
+    {
+      "name": "salesforce_get_webstore_ai_activities_export_job",
+      "group": "Commerce einstein webstore",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the status of a Commerce Einstein activity export job for a store."
+    },
+    {
+      "name": "salesforce_create_loyalty_program_transaction_history",
+      "group": "Loyalty management basic resources",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or run: Transaction History."
+    },
+    {
+      "name": "salesforce_delete_user_profile_banner_photo",
+      "group": "User profiles",
+      "access": "write",
+      "curated": false,
+      "summary": "Get, create, or delete the banner photo for an user."
+    },
+    {
+      "name": "salesforce_get_community_managed_content_delivery",
+      "group": "CMS managed content",
+      "access": "read",
+      "curated": false,
+      "summary": "Get published managed content versions for an Experience Cloud site."
+    },
+    {
+      "name": "salesforce_run_composite",
+      "group": "Composite",
+      "access": "write",
+      "curated": false,
+      "summary": "Run up to 25 REST calls in one request, in order, where a later call can use an earlier result."
+    },
+    {
+      "name": "salesforce_get_content_taxonomy_term",
+      "group": "Content taxonomy",
+      "access": "read",
+      "curated": false,
+      "summary": "Get, update, or delete a term within a content taxonomy."
+    },
+    {
+      "name": "salesforce_get_recommendation_definition",
+      "group": "Custom recommendation definition",
+      "access": "read",
+      "curated": false,
+      "summary": "Get information about, modify, or delete a custom recommendation definition."
+    },
+    {
+      "name": "salesforce_get_community_external_managed_accounts",
+      "group": "Experience cloud sites",
+      "access": "read",
+      "curated": false,
+      "summary": "Get externally managed accounts available to the context user across all Experience Cloud sites."
+    },
+    {
+      "name": "salesforce_describe_global_layouts",
+      "group": "Layouts",
+      "access": "read",
+      "curated": false,
+      "summary": "The global publisher layouts (the actions shown in the global action menu and Chatter publisher)."
+    },
+    {
+      "name": "salesforce_delete_notifications_settings_organization",
+      "group": "Notification settings",
+      "access": "write",
+      "curated": false,
+      "summary": "Get, set, and reset a notification setting for the org."
+    },
+    {
+      "name": "salesforce_get_search_scope_order",
+      "group": "Search",
+      "access": "read",
+      "curated": false,
+      "summary": "The objects in the user's default global search scope, most used first."
+    },
+    {
+      "name": "salesforce_describe_dashboard",
+      "group": "Dashboards",
+      "access": "read",
+      "curated": false,
+      "summary": "A dashboard's metadata: its components and the report behind each, its filters and their option ids, its layout and running user."
+    },
+    {
+      "name": "salesforce_change_asset_management_asset",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Amend or renew a lifecycle-managed asset."
+    },
+    {
+      "name": "salesforce_create_analytics_collections",
+      "group": "CRM analytics",
+      "access": "write",
+      "curated": false,
+      "summary": "Returns a list of collections or creates a collection."
+    },
+    {
+      "name": "salesforce_adjustment_aggregates_webstore_order_summaries",
+      "group": "Commerce b2 b",
+      "access": "write",
+      "curated": false,
+      "summary": "Submit a job to calculate adjustment aggregates for a list of order summary IDs."
+    },
+    {
+      "name": "salesforce_create_ui_records_content_document_content_versions",
+      "group": "UI API",
+      "access": "write",
+      "curated": false,
+      "summary": "Upload a new document or image version."
+    },
+    {
+      "name": "salesforce_create_community_chatter_feed_element_moderation",
+      "group": "Feed elements",
+      "access": "write",
+      "curated": false,
+      "summary": "Get information about a feed element's moderation capability, add a moderation flag to a feed element, or delete all moderation flags from a feed element."
+    },
+    {
+      "name": "salesforce_get_chatter_feeds_favorite",
+      "group": "Feeds",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all the favorites for the context user."
+    },
+    {
+      "name": "salesforce_create_cms_contents_variants",
+      "group": "Enhanced CMS workspaces",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a managed content variant."
+    },
+    {
+      "name": "salesforce_create_commerce_fulfillment_fulfillment_orders",
+      "group": "Salesforce order management",
+      "access": "write",
+      "curated": false,
+      "summary": "Create one or more FulfillmentOrders and FulfillmentOrderLineItems for an OrderDeliveryGroupSummary, which defines a delivery method and recipient for an OrderSummary."
+    },
+    {
+      "name": "salesforce_create_chatter_group_members_requests",
+      "group": "Groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Request membership in a private group or get the status of requests to a join a private group."
+    },
+    {
+      "name": "salesforce_delete_chatter_user_recommendation",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Get the static Chatter recommendation for the specified action and object type for the context user."
+    },
+    {
+      "name": "salesforce_delete_tooling_record",
+      "group": "Tooling API",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a Tooling API record (a TraceFlag, a debug log, a MetadataContainer)."
+    },
+    {
+      "name": "salesforce_create_named_credentials_identity_provider_credential",
+      "group": "Named credentials",
+      "access": "write",
+      "curated": false,
+      "summary": "Get, create, and update external auth identity provider credentials."
+    },
+    {
+      "name": "salesforce_get_file_asset",
+      "group": "Files",
+      "access": "read",
+      "curated": false,
+      "summary": "Get information about an asset file or change the visibility of an asset file for unauthenticated users."
+    },
+    {
+      "name": "salesforce_create_commerce_payments_payment_refunds",
+      "group": "Salesforce payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a refund for a payment."
+    },
+    {
+      "name": "salesforce_create_topics_data_category_group_data_category",
+      "group": "Topics",
+      "access": "write",
+      "curated": false,
+      "summary": "Get, create, and reassign topic and article assignment rules by data category."
+    },
+    {
+      "name": "salesforce_get_chatter_comment_status",
+      "group": "Comments",
+      "access": "read",
+      "curated": false,
+      "summary": "Access the status capability of a comment or set the status of a comment."
+    },
+    {
+      "name": "salesforce_delete_folder_by_folder",
+      "group": "Folders",
+      "access": "write",
+      "curated": false,
+      "summary": "Get information about the specified folder."
+    },
+    {
+      "name": "salesforce_describe_report_type",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Everything a report of one type can show: its field sections and every column with its API name, label and type."
+    },
+    {
+      "name": "salesforce_get_global_quick_action",
+      "group": "Actions",
+      "access": "read",
+      "curated": false,
+      "summary": "One global quick action: its type, target object and label."
+    },
+    {
+      "name": "salesforce_get_content_hub_repository_file_content",
+      "group": "Files connect repository",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the content of the repository file from the external system."
+    },
+    {
+      "name": "salesforce_delete_bulk_query_job",
+      "group": "Bulk API 2 0",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a finished or aborted query job and its stored results."
+    },
+    {
+      "name": "salesforce_fulfillments_commerce_oci_reservation",
+      "group": "Salesforce omnichannel inventory",
+      "access": "write",
+      "curated": false,
+      "summary": "Fulfill one or more inventory reservations."
+    },
+    {
+      "name": "salesforce_create_scheduling_waitlist_checkin",
+      "group": "Salesforce scheduler",
+      "access": "write",
+      "curated": false,
+      "summary": "Check in or register a participant to a waitlist who arrives at the service territory for a drop-in appointment."
+    },
+    {
+      "name": "salesforce_list_api_versions",
+      "group": "Org",
+      "access": "read",
+      "curated": false,
+      "summary": "Every REST API version this org serves, newest last, with its release name (Winter '27 is 68.0)."
+    },
+    {
+      "name": "salesforce_get_community_personalization_audience",
+      "group": "Personalization",
+      "access": "read",
+      "curated": false,
+      "summary": "Get, update, and delete an audience."
+    },
+    {
+      "name": "salesforce_delete_related_record",
+      "group": "Records",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete the one record a lookup relationship points to."
+    },
+    {
+      "name": "salesforce_get_suggested_article_titles",
+      "group": "Knowledge",
+      "access": "read",
+      "curated": false,
+      "summary": "Knowledge article titles that match what was typed."
+    },
+    {
+      "name": "salesforce_get_chatter_link_metadata",
+      "group": "Chatter",
+      "access": "read",
+      "curated": false,
+      "summary": "Get link metadata for URLs."
+    },
+    {
+      "name": "salesforce_get_bulk_v1_batch_result",
+      "group": "Bulk API 1 0",
+      "access": "read",
+      "curated": false,
+      "summary": "One result set of a Bulk API 1.0 query batch."
+    },
+    {
+      "name": "salesforce_get_webstore_ai_activities_export_job_file_content",
+      "group": "Commerce einstein webstore",
+      "access": "read",
+      "curated": false,
+      "summary": "Download an exported Commerce Einstein activity file for a store."
+    },
+    {
+      "name": "salesforce_create_realtime_loyalty_program",
+      "group": "Loyalty management basic resources",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or run: Transaction Journals Execution."
+    },
+    {
+      "name": "salesforce_delete_user_profile_photo",
+      "group": "User profiles",
+      "access": "write",
+      "curated": false,
+      "summary": "The user profile photo."
+    },
+    {
+      "name": "salesforce_get_managed_content_delivery_contents_search",
+      "group": "CMS managed content",
+      "access": "read",
+      "curated": false,
+      "summary": "Search managed content in an Experience Cloud site."
+    },
+    {
+      "name": "salesforce_run_composite_batch",
+      "group": "Composite",
+      "access": "write",
+      "curated": false,
+      "summary": "Run up to 25 independent REST calls in one request (no references between them)."
+    },
+    {
+      "name": "salesforce_get_content_taxonomy_terms_search",
+      "group": "Content taxonomy",
+      "access": "read",
+      "curated": false,
+      "summary": "Search content taxonomy terms for specified query text."
+    },
+    {
+      "name": "salesforce_get_recommendation_definition_photo",
+      "group": "Custom recommendation definition",
+      "access": "read",
+      "curated": false,
+      "summary": "Get information about, upload, modify, or delete the photo for a custom recommendation definition."
+    },
+    {
+      "name": "salesforce_get_community_preview_url_page",
+      "group": "Experience cloud sites",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a preview URL for an Experience Cloud site page."
+    },
+    {
+      "name": "salesforce_describe_layout_for_record_type",
+      "group": "Layouts",
+      "access": "read",
+      "curated": false,
+      "summary": "The page layout an object uses for one record type."
+    },
+    {
+      "name": "salesforce_get_notifications_app_settings_by_notification_type",
+      "group": "Notification settings",
+      "access": "read",
+      "curated": false,
+      "summary": "Get, set, and reset a notification app setting for the org."
+    },
+    {
+      "name": "salesforce_get_search_sobjects_answer",
+      "group": "Search",
+      "access": "read",
+      "curated": false,
+      "summary": "Search objects using a natural language query and return an answer."
+    },
+    {
+      "name": "salesforce_get_dashboard_status",
+      "group": "Dashboards",
+      "access": "read",
+      "curated": false,
+      "summary": "The refresh status of each component on a dashboard (IDLE when its data is ready, RUNNING while it refreshes)."
+    },
+    {
+      "name": "salesforce_compile_portability_request",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Compile everything Salesforce holds about a person into one downloadable file for a data portability request (Privacy Center policy)."
+    },
+    {
+      "name": "salesforce_create_eclair_geodata",
+      "group": "CRM analytics",
+      "access": "write",
+      "curated": false,
+      "summary": "Returns a collection of geodata definitions and creates a geodata definition."
+    },
+    {
+      "name": "salesforce_arrange_items_webstore_cart_delivery_groups",
+      "group": "Commerce b2 b",
+      "access": "write",
+      "curated": false,
+      "summary": "Arrange cart items into delivery groups."
+    },
+    {
+      "name": "salesforce_create_ui_records_content_documents_content_versions",
+      "group": "UI API",
+      "access": "write",
+      "curated": false,
+      "summary": "Upload a file such as a document or image."
+    },
+    {
+      "name": "salesforce_delete_chatter_feed_element_topics",
+      "group": "Feed elements",
+      "access": "write",
+      "curated": false,
+      "summary": "Get, delete, and post topics associated with a feed element."
+    },
+    {
+      "name": "salesforce_get_chatter_feeds_favorite_by_favorite",
+      "group": "Feeds",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns the feed for the specified favorite."
+    },
+    {
+      "name": "salesforce_create_cms_delivery_channel_contents_enhanced_search",
+      "group": "Enhanced CMS workspaces",
+      "access": "write",
+      "curated": false,
+      "summary": "Search for content in a channel or an Experience Cloud site."
+    },
+    {
+      "name": "salesforce_create_commerce_order_management_order_summaries",
+      "group": "Salesforce order management",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an OrderSummary based on an order."
+    },
+    {
+      "name": "salesforce_create_chatter_group_photo",
+      "group": "Groups",
+      "access": "write",
+      "curated": false,
+      "summary": "The photo for the specified group."
+    },
+    {
+      "name": "salesforce_delete_chatter_user_recommendation_by_object",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Get the Chatter, custom, and static recommendations for the specified action and object ID for the context user."
+    },
+    {
+      "name": "salesforce_describe_tooling_object",
+      "group": "Tooling API",
+      "access": "read",
+      "curated": false,
+      "summary": "The full describe of one Tooling API object: its fields and their types."
+    },
+    {
+      "name": "salesforce_create_named_credentials_named_credential_setup",
+      "group": "Named credentials",
+      "access": "write",
+      "curated": false,
+      "summary": "Get a list of named credentials in the org."
+    },
+    {
+      "name": "salesforce_get_file_asset_content",
+      "group": "Files",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the streamed content of an asset file."
+    },
+    {
+      "name": "salesforce_create_commerce_payments_post_auths",
+      "group": "Salesforce payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Confirms that the merchant is ready to capture payment of an existing pre-authorized transaction."
+    },
+    {
+      "name": "salesforce_delete_topic",
+      "group": "Topics",
+      "access": "write",
+      "curated": false,
+      "summary": "Information about the specified topic."
+    },
+    {
+      "name": "salesforce_get_chatter_comment_thread_context",
+      "group": "Comments",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a threaded comment in context of its parent comments and post."
+    },
+    {
+      "name": "salesforce_delete_folder_share",
+      "group": "Folders",
+      "access": "write",
+      "curated": false,
+      "summary": "Stop sharing a folder with one user, group or role."
+    },
+    {
+      "name": "salesforce_describe_report_type_classic",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "The older reportTypes form of salesforce_describe_report_type: the field sections and columns of one report type."
+    },
+    {
+      "name": "salesforce_get_object_quick_action",
+      "group": "Actions",
+      "access": "read",
+      "curated": false,
+      "summary": "One quick action on an object: its type, target object and fields."
+    },
+    {
+      "name": "salesforce_get_content_hub_repository_file_preview",
+      "group": "Files connect repository",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a repository file preview or a specific page in a preview."
+    },
+    {
+      "name": "salesforce_get_bulk_ingest_failed_results",
+      "group": "Bulk API 2 0",
+      "access": "read",
+      "curated": false,
+      "summary": "The records a finished ingest job could not save, as CSV text: sf__Id, sf__Error (why) and the uploaded columns."
+    },
+    {
+      "name": "salesforce_get_availability_oci_availability_records",
+      "group": "Salesforce omnichannel inventory",
+      "access": "write",
+      "curated": false,
+      "summary": "Retrieve inventory availability data for one or more products at one or more inventory locations or location groups."
+    },
+    {
+      "name": "salesforce_get_appointment_candidates",
+      "group": "Salesforce scheduler",
+      "access": "read",
+      "curated": false,
+      "summary": "The service resources (people) available for appointments of a work type group, with their free slots."
+    },
+    {
+      "name": "salesforce_list_app_menu_items",
+      "group": "Org",
+      "access": "read",
+      "curated": false,
+      "summary": "The apps in the user's app launcher (App Switcher), in order."
+    },
+    {
+      "name": "salesforce_get_community_personalization_audiences_batch",
+      "group": "Personalization",
+      "access": "read",
+      "curated": false,
+      "summary": "Get audience information for a comma-separated list of audience IDs."
+    },
+    {
+      "name": "salesforce_describe_sobject",
+      "group": "Records",
+      "access": "read",
+      "curated": false,
+      "summary": "Salesforce's full describe of one object: every field with its type, length, picklist values, whether it can be set on create or update, lookups (referenceTo) and relationship names, plus child relationships and record types."
+    },
+    {
+      "name": "salesforce_get_suggested_articles",
+      "group": "Knowledge",
+      "access": "read",
+      "curated": false,
+      "summary": "Knowledge articles that fit a case or work order being written (sObject Case or WorkOrder), matched on subject and description text."
+    },
+    {
+      "name": "salesforce_get_chatter_stream",
+      "group": "Chatter",
+      "access": "read",
+      "curated": false,
+      "summary": "Get information about, update, or delete a Chatter feed stream."
+    },
+    {
+      "name": "salesforce_get_bulk_v1_batch_results",
+      "group": "Bulk API 1 0",
+      "access": "read",
+      "curated": false,
+      "summary": "A batch's results: one row per record (id, success, created, error) for a data job, or the result ids of a query job."
+    },
+    {
+      "name": "salesforce_get_webstore_ai_activities_purge_job",
+      "group": "Commerce einstein webstore",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the status of a Commerce Einstein activity purge job for a store."
+    },
+    {
+      "name": "salesforce_get_loyalty_program_member_transaction_ledger_summary",
+      "group": "Loyalty management basic resources",
+      "access": "read",
+      "curated": false,
+      "summary": "Read: Transaction Ledger Summary."
+    },
+    {
+      "name": "salesforce_get_topic_opt_out",
+      "group": "User profiles",
+      "access": "read",
+      "curated": false,
+      "summary": "Topic opt out."
+    },
+    {
+      "name": "salesforce_list_cms_channel_searchable_content_types",
+      "group": "CMS managed content",
+      "access": "read",
+      "curated": false,
+      "summary": "Get or update the searchable status for managed content types in a channel."
+    },
+    {
+      "name": "salesforce_run_composite_batch_read",
+      "group": "Composite",
+      "access": "read",
+      "curated": false,
+      "summary": "Run up to 25 independent GET calls in one request."
+    },
+    {
+      "name": "salesforce_get_organization",
+      "group": "Content taxonomy",
+      "access": "read",
+      "curated": false,
+      "summary": "Information about the context user's org and settings."
+    },
+    {
+      "name": "salesforce_list_recommendation_definitions",
+      "group": "Custom recommendation definition",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a list of custom recommendation definitions or create a custom recommendation definition."
+    },
+    {
+      "name": "salesforce_list_communities",
+      "group": "Experience cloud sites",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a list of all Experience Cloud sites available to the context user."
+    },
+    {
+      "name": "salesforce_describe_layouts",
+      "group": "Layouts",
+      "access": "read",
+      "curated": false,
+      "summary": "The page layouts of an object, for every record type the user can see: sections, fields in order, related lists and buttons."
+    },
+    {
+      "name": "salesforce_get_notifications_app_settings_organization",
+      "group": "Notification settings",
+      "access": "read",
+      "curated": false,
+      "summary": "Get notification app settings for the org."
+    },
+    {
+      "name": "salesforce_get_search_suggestions",
+      "group": "Search",
+      "access": "read",
+      "curated": false,
+      "summary": "Auto-complete suggestions: records whose name matches the start of what was typed (and Knowledge articles)."
+    },
+    {
+      "name": "salesforce_refresh_dashboard",
+      "group": "Dashboards",
+      "access": "read",
+      "curated": false,
+      "summary": "Refresh a dashboard so its components show current data; poll salesforce_get_dashboard_status until every component is IDLE, then read the results."
+    },
+    {
+      "name": "salesforce_create_action_link_group_definitions",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an action link group definition."
+    },
+    {
+      "name": "salesforce_create_eclair_maps",
+      "group": "CRM analytics",
+      "access": "write",
+      "curated": false,
+      "summary": "Returns a list of maps or creates a map."
+    },
+    {
+      "name": "salesforce_authorize_webstore_order_summaries",
+      "group": "Commerce b2 b",
+      "access": "write",
+      "curated": false,
+      "summary": "Authorize guest users by verifying their personally identifiable information to access the requested order summary."
+    },
+    {
+      "name": "salesforce_delete_ui_favorite",
+      "group": "UI API",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a favorite."
+    },
+    {
+      "name": "salesforce_delete_community_chatter_feed_element_moderation",
+      "group": "Feed elements",
+      "access": "write",
+      "curated": false,
+      "summary": "Get information about a feed element's moderation capability, add a moderation flag to a feed element, or delete all moderation flags from a feed element."
+    },
+    {
+      "name": "salesforce_get_chatter_feeds_file",
+      "group": "Feeds",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns the URL to the feed elements that contain files that are posted by users or groups the context user is following."
+    },
+    {
+      "name": "salesforce_create_cms_digital_asset_management_providers",
+      "group": "Enhanced CMS workspaces",
+      "access": "write",
+      "curated": false,
+      "summary": "Get digital asset management (DAM) providers."
+    },
+    {
+      "name": "salesforce_create_commerce_order_summaries",
+      "group": "Salesforce order management",
+      "access": "write",
+      "curated": false,
+      "summary": "Create pending order summaries from order summary graphs."
+    },
+    {
+      "name": "salesforce_create_chatter_group_records",
+      "group": "Groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Get the list of records associated with a group."
+    },
+    {
+      "name": "salesforce_get_chatter_user",
+      "group": "Users",
+      "access": "read",
+      "curated": false,
+      "summary": "Information about the context or specified user's Chatter profile."
+    },
+    {
+      "name": "salesforce_execute_anonymous_apex",
+      "group": "Tooling API",
+      "access": "write",
+      "curated": false,
+      "summary": "Run a block of Apex code as the signed-in user and report whether it compiled and ran (with the line, column and message of any problem)."
+    },
+    {
+      "name": "salesforce_delete_named_credentials_auth_identity_provider",
+      "group": "Named credentials",
+      "access": "write",
+      "curated": false,
+      "summary": "Get, update, and delete an external auth identity provider."
+    },
+    {
+      "name": "salesforce_get_file_asset_rendition",
+      "group": "Files",
+      "access": "read",
+      "curated": false,
+      "summary": "Get up to 25 streamed renditions of an asset file."
+    },
+    {
+      "name": "salesforce_create_commerce_payments_sales",
+      "group": "Salesforce payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Make a payment sale."
+    },
+    {
+      "name": "salesforce_delete_topic_endorsement",
+      "group": "Topics",
+      "access": "write",
+      "curated": false,
+      "summary": "An endorsement."
+    },
+    {
+      "name": "salesforce_get_chatter_comment_up_down_vote",
+      "group": "Comments",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the upvotes and downvotes for a comment."
+    },
+    {
+      "name": "salesforce_get_folder",
+      "group": "Folders",
+      "access": "read",
+      "curated": false,
+      "summary": "One report or dashboard folder."
+    },
+    {
+      "name": "salesforce_get_report_fields",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "The fields that can be used to filter or group a report, and the fields a dashboard filter can map to."
+    },
+    {
+      "name": "salesforce_get_object_quick_action_defaults",
+      "group": "Actions",
+      "access": "read",
+      "curated": false,
+      "summary": "The default field values a quick action fills in."
+    },
+    {
+      "name": "salesforce_get_content_hub_repository_folder",
+      "group": "Files connect repository",
+      "access": "read",
+      "curated": false,
+      "summary": "Get information about a repository folder."
+    },
+    {
+      "name": "salesforce_get_bulk_ingest_job",
+      "group": "Bulk API 2 0",
+      "access": "read",
+      "curated": false,
+      "summary": "An ingest job's state (Open, UploadComplete, InProgress, JobComplete, Failed, Aborted), records processed and failed, and its error message if it failed."
+    },
+    {
+      "name": "salesforce_get_commerce_oci_availability_records_upload",
+      "group": "Salesforce omnichannel inventory",
+      "access": "read",
+      "curated": false,
+      "summary": "OCI Upload Inventory Availability Output \"Response body for POST\" in the Connect REST API, API 51.0 and later."
+    },
+    {
+      "name": "salesforce_get_appointment_slots",
+      "group": "Salesforce scheduler",
+      "access": "read",
+      "curated": false,
+      "summary": "Free appointment time slots for a work type group in a service territory."
+    },
+    {
+      "name": "salesforce_list_app_menu_types",
+      "group": "Org",
+      "access": "read",
+      "curated": false,
+      "summary": "The types of app menu items (AppSwitcher, Salesforce1)."
+    },
+    {
+      "name": "salesforce_get_community_personalization_target",
+      "group": "Personalization",
+      "access": "read",
+      "curated": false,
+      "summary": "Get or delete a target."
+    },
+    {
+      "name": "salesforce_get_object_info",
+      "group": "Records",
+      "access": "read",
+      "curated": false,
+      "summary": "Basic information about one object plus the records the user viewed most recently (recentItems)."
+    },
+    {
+      "name": "salesforce_get_suggested_articles_for_record",
+      "group": "Knowledge",
+      "access": "read",
+      "curated": false,
+      "summary": "Knowledge articles that fit an existing case or work order."
+    },
+    {
+      "name": "salesforce_list_chatter_emojis",
+      "group": "Chatter",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a list of emojis that are supported in the org."
+    },
+    {
+      "name": "salesforce_get_bulk_v1_job",
+      "group": "Bulk API 1 0",
+      "access": "read",
+      "curated": false,
+      "summary": "A Bulk API 1.0 job's state and batch counts."
+    },
+    {
+      "name": "salesforce_get_webstore_ai_configuration",
+      "group": "Commerce einstein webstore",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the Commerce Einstein configuration for a store."
+    },
+    {
+      "name": "salesforce_list_loyalty_member_memberbenefits",
+      "group": "Loyalty management basic resources",
+      "access": "read",
+      "curated": false,
+      "summary": "Read: Member Benefits."
+    },
+    {
+      "name": "salesforce_get_user_profile",
+      "group": "User profiles",
+      "access": "read",
+      "curated": false,
+      "summary": "Get details about an user's profile."
+    },
+    {
+      "name": "salesforce_list_cms_delivery_channels",
+      "group": "CMS managed content",
+      "access": "read",
+      "curated": false,
+      "summary": "Get managed content delivery channels for the context user."
+    },
+    {
+      "name": "salesforce_run_composite_graph",
+      "group": "Composite",
+      "access": "write",
+      "curated": false,
+      "summary": "Run several composite graphs (up to 500 calls in all) in one request, each graph succeeding or rolling back as a whole."
+    },
+    {
+      "name": "salesforce_list_content_taxonomy_terms",
+      "group": "Content taxonomy",
+      "access": "read",
+      "curated": false,
+      "summary": "Get terms and child terms for a content taxonomy."
+    },
+    {
+      "name": "salesforce_set_recommendation_definition_photo",
+      "group": "Custom recommendation definition",
+      "access": "write",
+      "curated": false,
+      "summary": "Get information about, upload, modify, or delete the photo for a custom recommendation definition."
+    },
+    {
+      "name": "salesforce_list_communities_templates",
+      "group": "Experience cloud sites",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the Experience Builder templates available to the context user."
+    },
+    {
+      "name": "salesforce_describe_named_layout",
+      "group": "Layouts",
+      "access": "read",
+      "curated": false,
+      "summary": "An alternate named layout of an object (for example UserAlt on User)."
+    },
+    {
+      "name": "salesforce_get_notifications_settings_by_notification_type",
+      "group": "Notification settings",
+      "access": "read",
+      "curated": false,
+      "summary": "Get, set, and reset a notification setting for the org."
+    },
+    {
+      "name": "salesforce_list_search_sobjects_result_groups",
+      "group": "Search",
+      "access": "read",
+      "curated": false,
+      "summary": "Search objects using keywords and return result groups."
+    },
+    {
+      "name": "salesforce_update_dashboard",
+      "group": "Dashboards",
+      "access": "write",
+      "curated": false,
+      "summary": "Save changes to a dashboard: its name, folder, filters, components or layout."
+    },
+    {
+      "name": "salesforce_create_actions_custom_run_decision_matrix",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or run: Decision Matrix Actions Invoke a decision matrix in a flow with the Decision Matrix Actions."
+    },
+    {
+      "name": "salesforce_create_wave_annotations",
+      "group": "CRM analytics",
+      "access": "write",
+      "curated": false,
+      "summary": "Returns a list of annotations and creates an annotation."
+    },
+    {
+      "name": "salesforce_calculate_taxes_webstore_taxes",
+      "group": "Commerce b2 b",
+      "access": "write",
+      "curated": false,
+      "summary": "Calculate taxes for a Commerce webstore."
+    },
+    {
+      "name": "salesforce_delete_ui_list_view",
+      "group": "UI API",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete list view metadata."
+    },
+    {
+      "name": "salesforce_delete_feed_element",
+      "group": "Feed elements",
+      "access": "write",
+      "curated": false,
+      "summary": "Access, edit, or delete a feed element."
+    },
+    {
+      "name": "salesforce_get_chatter_feeds_filter",
+      "group": "Feeds",
+      "access": "read",
+      "curated": false,
+      "summary": "A collection of feed directory objects that contain information about filter feeds available to the context user."
+    },
+    {
+      "name": "salesforce_create_cms_spaces",
+      "group": "Enhanced CMS workspaces",
+      "access": "write",
+      "curated": false,
+      "summary": "Get managed content spaces."
+    },
+    {
+      "name": "salesforce_create_commerce_returns_return_orders",
+      "group": "Salesforce order management",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a ReturnOrder and ReturnOrderLineItems for items belonging to an OrderSummary."
+    },
+    {
+      "name": "salesforce_delete_chatter_group",
+      "group": "Groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Get information about a Chatter group."
+    },
+    {
+      "name": "salesforce_get_chatter_user_conversation",
+      "group": "Users",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a private conversation for the context user."
+    },
+    {
+      "name": "salesforce_get_apex_compile_results",
+      "group": "Tooling API",
+      "access": "read",
+      "curated": false,
+      "summary": "The compile errors of Apex classes and triggers that do not compile (API 68.0 and later; needs Author Apex)."
+    },
+    {
+      "name": "salesforce_delete_named_credentials_credential",
+      "group": "Named credentials",
+      "access": "write",
+      "curated": false,
+      "summary": "Get, create, refresh, update, replace, or delete a credential."
+    },
+    {
+      "name": "salesforce_get_file_assets_batch",
+      "group": "Files",
+      "access": "read",
+      "curated": false,
+      "summary": "Get information about a comma-separated list of up to 100 asset files."
+    },
+    {
+      "name": "salesforce_create_payments_link_to_order",
+      "group": "Salesforce payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an order for a payment link."
+    },
+    {
+      "name": "salesforce_get_topic",
+      "group": "Topics",
+      "access": "read",
+      "curated": false,
+      "summary": "Information about the specified topic."
+    },
+    {
+      "name": "salesforce_get_chatter_comment_verified",
+      "group": "Comments",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the verified status of a comment."
+    },
+    {
+      "name": "salesforce_get_folder_by_folder",
+      "group": "Folders",
+      "access": "read",
+      "curated": false,
+      "summary": "Get information about the specified folder."
+    },
+    {
+      "name": "salesforce_get_report_instance",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "The results of an asynchronous report run (status New, Running, Success or Error; results kept 24 hours)."
+    },
+    {
+      "name": "salesforce_get_object_quick_action_defaults_for_record",
+      "group": "Actions",
+      "access": "read",
+      "curated": false,
+      "summary": "The default field values a quick action fills in when run on a specific record (contextId)."
+    },
+    {
+      "name": "salesforce_get_content_hub_repository_item_type",
+      "group": "Files connect repository",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns information about an item type associated with a repository."
+    },
+    {
+      "name": "salesforce_get_bulk_ingest_successful_results",
+      "group": "Bulk API 2 0",
+      "access": "read",
+      "curated": false,
+      "summary": "The records a finished ingest job saved, as CSV text: sf__Id (the record id), sf__Created (true for a new record) and the uploaded columns."
+    },
+    {
+      "name": "salesforce_get_commerce_oci_location_graph_upload",
+      "group": "Salesforce omnichannel inventory",
+      "access": "read",
+      "curated": false,
+      "summary": "/commerce/oci/location-graph/uploads \"Resource\" in the Connect REST API, API 51.0 and later."
+    },
+    {
+      "name": "salesforce_list_scheduler_resources",
+      "group": "Salesforce scheduler",
+      "access": "read",
+      "curated": false,
+      "summary": "The Salesforce Scheduler resources this org offers."
+    },
+    {
+      "name": "salesforce_list_mobile_app_menu_items",
+      "group": "Org",
+      "access": "read",
+      "curated": false,
+      "summary": "The items in the Salesforce mobile app's navigation menu."
+    },
+    {
+      "name": "salesforce_get_community_personalization_targets_batch",
+      "group": "Personalization",
+      "access": "read",
+      "curated": false,
+      "summary": "Get target information for a comma-separated list of target IDs."
+    },
+    {
+      "name": "salesforce_get_opportunity_line_item_schedules",
+      "group": "Records",
+      "access": "read",
+      "curated": false,
+      "summary": "The revenue and quantity schedules of an opportunity product."
+    },
+    {
+      "name": "salesforce_get_suggested_searches",
+      "group": "Knowledge",
+      "access": "read",
+      "curated": false,
+      "summary": "Searches other users made in Salesforce Knowledge that start with what was typed."
+    },
+    {
+      "name": "salesforce_list_chatter_extensions",
+      "group": "Chatter",
+      "access": "read",
+      "curated": false,
+      "summary": "Get extensions."
+    },
+    {
+      "name": "salesforce_list_bulk_v1_batches",
+      "group": "Bulk API 1 0",
+      "access": "read",
+      "curated": false,
+      "summary": "The batches of a Bulk API 1.0 job and their states."
+    },
+    {
+      "name": "salesforce_get_webstore_ai_status",
+      "group": "Commerce einstein webstore",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the status of a Commerce Einstein deployment for a store."
+    },
+    {
+      "name": "salesforce_list_loyalty_program_member_vouchers",
+      "group": "Loyalty management basic resources",
+      "access": "read",
+      "curated": false,
+      "summary": "Read: Member Vouchers."
+    },
+    {
+      "name": "salesforce_get_user_profile_banner_photo",
+      "group": "User profiles",
+      "access": "read",
+      "curated": false,
+      "summary": "Get, create, or delete the banner photo for an user."
+    },
+    {
+      "name": "salesforce_update_cms_channel_searchable_content_types",
+      "group": "CMS managed content",
+      "access": "write",
+      "curated": false,
+      "summary": "Get or update the searchable status for managed content types in a channel."
+    },
+    {
+      "name": "salesforce_upsert_records",
+      "group": "Composite",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or update up to 200 records of one object matched on an external ID field."
+    },
+    {
+      "name": "salesforce_update_content_taxonomy_term",
+      "group": "Content taxonomy",
+      "access": "write",
+      "curated": false,
+      "summary": "Get, update, or delete a term within a content taxonomy."
+    },
+    {
+      "name": "salesforce_update_recommendation_definition",
+      "group": "Custom recommendation definition",
+      "access": "write",
+      "curated": false,
+      "summary": "Get information about, modify, or delete a custom recommendation definition."
+    },
+    {
+      "name": "salesforce_publish_community",
+      "group": "Experience cloud sites",
+      "access": "write",
+      "curated": false,
+      "summary": "Publish an Experience Cloud site."
+    },
+    {
+      "name": "salesforce_get_compact_layouts",
+      "group": "Layouts",
+      "access": "read",
+      "curated": false,
+      "summary": "The primary compact layouts of several objects at once."
+    },
+    {
+      "name": "salesforce_get_notifications_settings_organization",
+      "group": "Notification settings",
+      "access": "read",
+      "curated": false,
+      "summary": "Get notification settings for the org."
+    },
+    {
+      "name": "salesforce_search_records_with_body",
+      "group": "Search",
+      "access": "read",
+      "curated": false,
+      "summary": "Search several objects with per-object fields, filters and limits in one call."
+    },
+    {
+      "name": "salesforce_create_actions_custom_run_expression_set",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or run: Expression Set Actions Invoke an active expression set."
+    },
+    {
+      "name": "salesforce_create_wave_auto_install_requests",
+      "group": "CRM analytics",
+      "access": "write",
+      "curated": false,
+      "summary": "Returns a collection of auto-install requests for Analytics embedded apps, creates an auto-install request, or deletes groups of auto-install requests by an Analytics folder ID or a template API name."
+    },
+    {
+      "name": "salesforce_calculate_webstore_cart",
+      "group": "Commerce b2 b",
+      "access": "write",
+      "curated": false,
+      "summary": "Perform a complete cart calculation based on the cart status."
+    },
+    {
+      "name": "salesforce_delete_ui_record",
+      "group": "UI API",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a record through UI API."
+    },
+    {
+      "name": "salesforce_get_chatter_feed_element",
+      "group": "Feed elements",
+      "access": "read",
+      "curated": false,
+      "summary": "Access a feed element's set of capabilities."
+    },
+    {
+      "name": "salesforce_get_chatter_feeds_filter_by_key_prefix",
+      "group": "Feeds",
+      "access": "read",
+      "curated": false,
+      "summary": "A feed object that contains information about a specific filter feed available to the context user."
+    },
+    {
+      "name": "salesforce_create_site_cms_delivery_contents_enhanced_search",
+      "group": "Enhanced CMS workspaces",
+      "access": "write",
+      "curated": false,
+      "summary": "Search for content in a channel or an Experience Cloud site."
+    },
+    {
+      "name": "salesforce_create_credit_memo_order_management_order_summary",
+      "group": "Salesforce order management",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a credit memo to represent the refund for one or more change orders associated with an OrderSummary."
+    },
+    {
+      "name": "salesforce_delete_chatter_group_banner_photo",
+      "group": "Groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Get, create, or delete the banner photo for a group."
+    },
+    {
+      "name": "salesforce_get_chatter_user_conversations_unread_count",
+      "group": "Users",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the number of private conversations that have unread messages for an user."
+    },
+    {
+      "name": "salesforce_get_apex_log_body",
+      "group": "Tooling API",
+      "access": "read",
+      "curated": false,
+      "summary": "The text of a debug log."
+    },
+    {
+      "name": "salesforce_delete_named_credentials_external_credential",
+      "group": "Named credentials",
+      "access": "write",
+      "curated": false,
+      "summary": "Get an external credential, including the named credentials and principals associated with it and the type and status of each principal."
+    },
+    {
+      "name": "salesforce_get_file_content",
+      "group": "Files",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns the content of the file, including references to external files."
+    },
+    {
+      "name": "salesforce_create_payments_merchant_account_methods_save_token",
+      "group": "Salesforce payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Store the setup intent and payment method details in the SavedPaymentMethod object."
+    },
+    {
+      "name": "salesforce_get_topic_endorsement",
+      "group": "Topics",
+      "access": "read",
+      "curated": false,
+      "summary": "An endorsement."
+    },
+    {
+      "name": "salesforce_get_chatter_comments_batch",
+      "group": "Comments",
+      "access": "read",
+      "curated": false,
+      "summary": "Get information about a comma-separated list of up to 100 comments."
+    },
+    {
+      "name": "salesforce_get_folder_share",
+      "group": "Folders",
+      "access": "read",
+      "curated": false,
+      "summary": "One share of a folder."
+    },
+    {
+      "name": "salesforce_list_filter_operators",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "The filter operators (equals, notEqual, lessThan, contains, startsWith, includes, ...) each field type supports in report and dashboard filters."
+    },
+    {
+      "name": "salesforce_get_platform_action_info",
+      "group": "Actions",
+      "access": "read",
+      "curated": false,
+      "summary": "Basic information about the PlatformAction object, which lists the actions (buttons, quick actions) the UI shows for a record."
+    },
+    {
+      "name": "salesforce_list_content_hub_repositories",
+      "group": "Files connect repository",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a list of Files Connect repositories."
+    },
+    {
+      "name": "salesforce_get_bulk_ingest_unprocessed_records",
+      "group": "Bulk API 2 0",
+      "access": "read",
+      "curated": false,
+      "summary": "The uploaded records an aborted or failed ingest job never processed, as CSV text."
+    },
+    {
+      "name": "salesforce_list_commerce_inventory_levels",
+      "group": "Salesforce omnichannel inventory",
+      "access": "read",
+      "curated": false,
+      "summary": "Get information about inventory levels for products in locations and location groups in your commerce inventory system."
+    },
+    {
+      "name": "salesforce_list_scheduling_engagement_channel_types",
+      "group": "Salesforce scheduler",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a list of the engagement channel types from your Salesforce org."
+    },
+    {
+      "name": "salesforce_list_recently_viewed",
+      "group": "Org",
+      "access": "read",
+      "curated": false,
+      "summary": "The records the user viewed or referenced most recently, newest first."
+    },
+    {
+      "name": "salesforce_list_community_personalization_audiences",
+      "group": "Personalization",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a list of assigned audiences that match the user context."
+    },
+    {
+      "name": "salesforce_get_record_by_external_id",
+      "group": "Records",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one record by the value of an external ID field (a field marked External ID, or Id)."
+    },
+    {
+      "name": "salesforce_list_data_category_groups",
+      "group": "Knowledge",
+      "access": "read",
+      "curated": false,
+      "summary": "The data category groups (used to classify Knowledge articles) visible to the user."
+    },
+    {
+      "name": "salesforce_list_chatter_streams",
+      "group": "Chatter",
+      "access": "read",
+      "curated": false,
+      "summary": "Get or search a list of Chatter feed streams for the context user."
+    },
+    {
+      "name": "salesforce_update_bulk_v1_job_state",
+      "group": "Bulk API 1 0",
+      "access": "write",
+      "curated": false,
+      "summary": "Close ({ \"state\": \"Closed\" }) or abort ({ \"state\": \"Aborted\" }) a Bulk API 1.0 job."
+    },
+    {
+      "name": "salesforce_list_webstore_ai_recommendations",
+      "group": "Commerce einstein webstore",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Commerce Einstein product recommendations."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Account created or updated",
+      "description": "A company account is added, or any field on one changes."
+    },
+    {
+      "label": "Account deleted",
+      "description": "An account is deleted and goes to the Recycle Bin."
+    },
+    {
+      "label": "Contact created or updated",
+      "description": "A contact is added, or any field on one changes."
+    },
+    {
+      "label": "Contact deleted",
+      "description": "A contact is deleted and goes to the Recycle Bin."
+    },
+    {
+      "label": "Lead created or updated",
+      "description": "A lead comes in by hand, a web form or an import, or an existing lead changes, its status included."
+    },
+    {
+      "label": "Lead deleted",
+      "description": "A lead is deleted and goes to the Recycle Bin."
+    },
+    {
+      "label": "Opportunity created or updated",
+      "description": "A deal is added, or one changes: its stage, amount, close date or any other field."
+    },
+    {
+      "label": "Opportunity deleted",
+      "description": "A deal is deleted and goes to the Recycle Bin."
+    },
+    {
+      "label": "Case created or updated",
+      "description": "A support case is opened, or one changes, including when it is closed."
+    },
+    {
+      "label": "Case deleted",
+      "description": "A case is deleted and goes to the Recycle Bin."
+    },
+    {
+      "label": "Task created or updated",
+      "description": "A task, call or email is logged or assigned, or one changes, including when it is completed."
+    },
+    {
+      "label": "Meeting created or updated",
+      "description": "A meeting is put on a calendar, or one is moved or edited."
+    }
+  ],
+  "fields": [
+    {
+      "label": "Salesforce login address",
+      "required": false
+    },
+    {
+      "label": "Consumer Key",
+      "required": true
+    },
+    {
+      "label": "Consumer Secret",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://help.salesforce.com/s/articleView?id=xcloud.create_a_local_external_client_app.htm&type=5",
+  "prompts": [
+    {
+      "prompt": "Pull up everything we have on Acme Corp before my 2pm call: open opportunities, recent cases and the last few activities",
+      "tools": [
+        "find_records",
+        "get_record_context"
+      ],
+      "answer": "Acme has 2 open opportunities: Platform renewal ($84,000, Negotiation) and Add-on seats ($21,500, Proposal). They also have 3 recent cases, one escalated yesterday, and your last activity was a call on Tuesday."
+    },
+    {
+      "prompt": "List every opportunity in Negotiation closing this month, with owner and amount, biggest first",
+      "tools": [
+        "describe_object",
+        "query_records"
+      ],
+      "answer": "6 opportunities in Negotiation close this month, totaling $312,400. Biggest first: Contoso ($98,000, Dana), Acme ($84,000, Marcus), Northwind ($62,500, Lena), then three under $40,000."
+    },
+    {
+      "prompt": "Run my Pipeline by Stage report and tell me which stage holds the most money",
+      "tools": [
+        "run_report_table"
+      ],
+      "answer": "Pipeline by Stage shows Proposal holds the most money at $1.42M, ahead of Negotiation ($1.1M) and Qualification ($860k). Closed Won this quarter is $640k."
+    },
+    {
+      "prompt": "Log today's call with Dana Lee at Northwind and book a follow-up meeting with her next Tuesday at 10am",
+      "tools": [
+        "find_records",
+        "log_activity"
+      ]
+    },
+    {
+      "prompt": "Add these leads from my spreadsheet to Salesforce and tell me which ones failed and why",
+      "tools": [
+        "describe_object",
+        "bulk_load_records"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Salesforce?",
+      "a": "Yes. Awwtomation hosts a Salesforce MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Salesforce to Claude?",
+      "a": "Connect Salesforce in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Salesforce with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Salesforce. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Salesforce?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What do I need from Salesforce to connect the Salesforce MCP server?",
+      "a": "A Salesforce org on an edition with API access (Enterprise, Unlimited, Performance or Developer, or Professional with the API add-on), a user with the API Enabled permission, and your own External Client App. In Setup open External Client App Manager, choose New External Client App, turn on Enable OAuth, paste https://app.awwtomation.com/api/providers/salesforce/callback as the Callback URL and add the Manage user data via APIs (api) and Perform requests at any time (refresh_token, offline_access) scopes. Copy the Consumer Key and Consumer Secret into Awwtomation and click Sign in with Salesforce. Salesforce does not review the app first, your password is never shared, and the secret is stored encrypted."
+    },
+    {
+      "q": "Does it work with sandboxes, Developer Edition orgs and My Domain logins?",
+      "a": "Yes. Leave the login address empty for a production or Developer Edition org, type sandbox for a sandbox, or paste your My Domain address, or any Salesforce page you have open, if your company signs in only through its own domain. After sign-in Awwtomation sends every call to the org's own My Domain host that Salesforce names, and a sandbox connection is labeled as one."
+    },
+    {
+      "q": "Which Salesforce org and data can the AI reach?",
+      "a": "One org per connection, working as the Salesforce user who signed in. Their profile, permission sets, field-level security and sharing rules decide which objects, fields and records the AI can see or change, exactly as in Salesforce, and custom objects and fields work like standard ones. To work across several orgs, or a sandbox and production, add one connection for each."
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "slug": "microsoft-clarity",
+  "name": "Microsoft Clarity",
+  "logo": "/connections/microsoft-clarity.webp",
+  "category": "analytics",
+  "categoryLabel": "Analytics & SEO",
+  "color": "#1755b6",
+  "seoTitle": "Microsoft Clarity MCP Server: Connect to Claude & ChatGPT",
+  "description": "Hosted Microsoft Clarity MCP server for Claude, ChatGPT and Cursor. Traffic, engagement time, scroll depth, rage and dead clicks, split by page. Free plan.",
+  "h1": "Microsoft Clarity MCP server",
+  "tagline": "Traffic, engagement time, scroll depth, rage and dead clicks, split by page, device, country or channel.",
+  "heroSub": "Pull the last few days of Clarity insights, sessions, engagement time, scroll depth, rage and dead clicks, split by device, OS, country, source or page, without opening the dashboard.",
+  "answer": "Yes, Microsoft Clarity works with MCP. Connect Microsoft Clarity to Awwtomation with the API key or token Microsoft Clarity issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 5 Microsoft Clarity tools, read-only until you allow writes.",
+  "intro": [
+    "Every insights query this connection can run, plus the threshold triggers Awwtomation can watch on your project.",
+    "Teams use it to answer questions about traffic and performance without switching tabs: the assistant reads Microsoft Clarity, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "A project admin generates a token in Clarity → Settings → Data Export → Generate new API token, then pastes it into the API token field. The token is scoped to a single project, so the connection is locked to it.",
+  "boundaryStep": "Every tool here reads, since Clarity's Data Export API has no write endpoints, so an agent cannot change anything and the insights set is small. What you choose is reach: tick Microsoft Clarity on the Awwtomation consent screen only for clients that should see the project.",
+  "stats": {
+    "tools": 5,
+    "read": 5,
+    "write": 0,
+    "groups": 1,
+    "triggers": 8
+  },
+  "groups": [
+    "Insights"
+  ],
+  "tools": [
+    {
+      "name": "clarity_get_live_insights",
+      "group": "Insights",
+      "access": "read",
+      "curated": true,
+      "summary": "Microsoft Clarity's single data endpoint, your project's dashboard insights for the last 1–3 days, optionally broken down by up to THREE dimensions."
+    },
+    {
+      "name": "clarity_insights_by_acquisition",
+      "group": "Insights",
+      "access": "read",
+      "curated": true,
+      "summary": "Clarity insights for the last 3 days broken down by Source, Medium, and Channel, all THREE in ONE quota-efficient request (how visitors found the site)."
+    },
+    {
+      "name": "clarity_insights_by_audience",
+      "group": "Insights",
+      "access": "read",
+      "curated": true,
+      "summary": "Clarity insights for the last 3 days broken down by Device, OS, and Country/Region, all THREE in ONE quota-efficient request (who your visitors are and where they come from)."
+    },
+    {
+      "name": "clarity_insights_by_page",
+      "group": "Insights",
+      "access": "read",
+      "curated": true,
+      "summary": "Clarity insights for the last 3 days broken down by page URL (\"Popular Pages\"), which pages drive traffic and engagement."
+    },
+    {
+      "name": "clarity_traffic_summary",
+      "group": "Insights",
+      "access": "read",
+      "curated": true,
+      "summary": "Project-wide Clarity totals for the last 3 days with NO breakdown, the fastest overview."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Sessions dropped",
+      "description": "Sessions over the last few days fall below your chosen level."
+    },
+    {
+      "label": "Rage clicks spiked",
+      "description": "Rage clicks rise above your chosen level, pointing at a broken control."
+    },
+    {
+      "label": "Dead clicks spiked",
+      "description": "Clicks that do nothing rise above your chosen level."
+    },
+    {
+      "label": "Script errors spiked",
+      "description": "JavaScript errors on the site rise above your chosen level."
+    },
+    {
+      "label": "Engagement time dropped",
+      "description": "Average time people spend engaged on the site falls below your chosen level."
+    },
+    {
+      "label": "Bot traffic spiked",
+      "description": "Bot sessions rise above your chosen share of total traffic."
+    },
+    {
+      "label": "Page traffic dropped",
+      "description": "Sessions on a top page fall below your chosen level."
+    },
+    {
+      "label": "Traffic from a channel dropped",
+      "description": "Sessions from a source, medium or channel fall below your chosen level."
+    }
+  ],
+  "fields": [
+    {
+      "label": "API token",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://learn.microsoft.com/en-us/clarity/setup-and-installation/clarity-data-export-api",
+  "prompts": [
+    {
+      "prompt": "Give me the traffic and engagement summary for the last few days, then break it out by device",
+      "tools": [
+        "traffic_summary",
+        "insights_by_audience"
+      ],
+      "answer": "The last 3 days had 4,820 sessions and 3,910 users, with average scroll depth of 54%. Mobile is 63% of traffic at 49% scroll depth, desktop 33% at 62%, and tablet 4%."
+    },
+    {
+      "prompt": "Which source, medium and channel drove the most sessions, and where did engagement dip?",
+      "tools": [
+        "insights_by_acquisition",
+        "traffic_summary"
+      ],
+      "answer": "Google organic drove the most sessions at 1,940, followed by direct at 1,120 and Facebook paid at 610. Engagement dipped in paid social, where scroll depth fell to 38% and rage clicks doubled."
+    },
+    {
+      "prompt": "Which pages have the worst scroll depth and the most dead clicks right now?",
+      "tools": [
+        "insights_by_page",
+        "get_live_insights"
+      ],
+      "answer": "Right now the pricing page has the worst scroll depth at 31%, and the checkout page the most dead clicks (142 today, mostly on the promo code field). The blog index also loses readers early."
+    },
+    {
+      "prompt": "Are rage clicks concentrated on mobile, one country, or a single landing page?",
+      "tools": [
+        "get_live_insights",
+        "insights_by_audience",
+        "insights_by_page"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Microsoft Clarity?",
+      "a": "Yes. Awwtomation hosts a Microsoft Clarity MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Microsoft Clarity to Claude?",
+      "a": "Connect Microsoft Clarity in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Microsoft Clarity with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Microsoft Clarity. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Microsoft Clarity?",
+      "a": "Only if you allow it. The Microsoft Clarity tools are read-only. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "How does the Microsoft Clarity connection authenticate?",
+      "a": "With a single API token that you copy from Clarity. A project admin goes to Settings → Data Export → Generate new API token and pastes the value into the API token field on the connect form. There is no OAuth popup and nothing to re-authorize later, and the token is scoped to one Clarity project, so the connection is locked to that project."
+    },
+    {
+      "q": "How far back can the agent read Clarity data?",
+      "a": "The Data Export endpoint returns the last 1–3 days, and every tool on this connection inherits that window. It is built for what is happening on the site now, a source that went quiet, a page whose engagement fell, a control that started collecting rage clicks, rather than month-over-month trend work. Asking for last quarter will not return anything, because the API does not serve it."
+    },
+    {
+      "q": "Can the AI change anything in my Clarity project?",
+      "a": "No. Every tool on this integration reads; the Data Export API this connection uses has no endpoints that create, edit, or delete anything in your project, so there is nothing for an agent to change."
+    }
+  ]
+}

@@ -1,0 +1,978 @@
+{
+  "slug": "brex",
+  "name": "Brex",
+  "logo": "/connections/brex.svg",
+  "category": "pay",
+  "categoryLabel": "Payments & finance",
+  "color": "#7b34ce",
+  "seoTitle": "Brex MCP Server: Connect Brex to Claude & ChatGPT",
+  "description": "Brex MCP server for Claude and ChatGPT. Cards, expenses, transactions, budgets, vendors and transfers for your Brex account. Read-only to start, free plan.",
+  "h1": "Brex MCP server",
+  "tagline": "Cards, expenses, transactions, budgets, vendors and transfers for your Brex account.",
+  "heroSub": "See where the money went by category, chase missing receipts, lock a lost card and line up a vendor payment for someone to confirm, all on the Brex account your token belongs to.",
+  "answer": "Yes, Brex works with MCP. Connect Brex to Awwtomation with the API key or token Brex issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 115 Brex tools, read-only until you allow writes.",
+  "intro": [
+    "Every card, expense, transaction, statement, budget, spend limit, vendor, transfer, person, trip, custom field and webhook operation the connection exposes, plus the Brex events it can watch.",
+    "Teams use it to reconcile money in and money out without switching tabs: the assistant reads Brex, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "In Brex, go to Settings, then Developer, and click Create Token. Name it, pick Read only or Write for each area the AI should reach, click Allow Access, and paste the token into Awwtomation. You need to be an account admin or card admin.",
+  "boundaryStep": "Transfers, new cards and spending limits take effect the moment the AI calls them, and Brex has no customer sandbox, so this is always real company money. Pick Read only when you make the token for reporting, or keep the connection on read-only in Awwtomation.",
+  "stats": {
+    "tools": 115,
+    "read": 61,
+    "write": 54,
+    "groups": 18,
+    "triggers": 13
+  },
+  "groups": [
+    "Budgets",
+    "Webhooks",
+    "Payments",
+    "Fields",
+    "Transactions",
+    "Expenses",
+    "Cards",
+    "Accounting",
+    "Users",
+    "Departments",
+    "Locations",
+    "Titles"
+  ],
+  "tools": [
+    {
+      "name": "brex_get_spend_limit",
+      "group": "Budgets",
+      "access": "read",
+      "curated": true,
+      "summary": "Get Spend Limit."
+    },
+    {
+      "name": "brex_list_budgets",
+      "group": "Budgets",
+      "access": "read",
+      "curated": true,
+      "summary": "List Budgets."
+    },
+    {
+      "name": "brex_list_spend_limits",
+      "group": "Budgets",
+      "access": "read",
+      "curated": true,
+      "summary": "List Spend Limits."
+    },
+    {
+      "name": "brex_create_transfer",
+      "group": "Payments",
+      "access": "write",
+      "curated": true,
+      "summary": "Create transfer."
+    },
+    {
+      "name": "brex_create_vendor",
+      "group": "Payments",
+      "access": "write",
+      "curated": true,
+      "summary": "Create vendor."
+    },
+    {
+      "name": "brex_get_transfer",
+      "group": "Payments",
+      "access": "read",
+      "curated": true,
+      "summary": "Get transfer."
+    },
+    {
+      "name": "brex_get_vendor",
+      "group": "Payments",
+      "access": "read",
+      "curated": true,
+      "summary": "Get vendor."
+    },
+    {
+      "name": "brex_list_linked_accounts",
+      "group": "Payments",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists linked accounts."
+    },
+    {
+      "name": "brex_list_transfers",
+      "group": "Payments",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists transfers."
+    },
+    {
+      "name": "brex_list_vendors",
+      "group": "Payments",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists vendors."
+    },
+    {
+      "name": "brex_prepare_transfer",
+      "group": "Payments",
+      "access": "read",
+      "curated": true,
+      "summary": "Get everything for a payment to a vendor, without sending anything: finds the vendor, its payment methods and the cash accounts to pay from, and writes the body for brex_create_transfer."
+    },
+    {
+      "name": "brex_find_transactions",
+      "group": "Transactions",
+      "access": "read",
+      "curated": true,
+      "summary": "Find settled transactions between two dates, on the company's cards or a cash account."
+    },
+    {
+      "name": "brex_list_card_accounts",
+      "group": "Transactions",
+      "access": "read",
+      "curated": true,
+      "summary": "List card accounts."
+    },
+    {
+      "name": "brex_list_card_statements",
+      "group": "Transactions",
+      "access": "read",
+      "curated": true,
+      "summary": "List primary card account statements."
+    },
+    {
+      "name": "brex_list_card_transactions",
+      "group": "Transactions",
+      "access": "read",
+      "curated": true,
+      "summary": "List transactions for all card accounts."
+    },
+    {
+      "name": "brex_list_cash_accounts",
+      "group": "Transactions",
+      "access": "read",
+      "curated": true,
+      "summary": "List cash accounts."
+    },
+    {
+      "name": "brex_list_cash_transactions",
+      "group": "Transactions",
+      "access": "read",
+      "curated": true,
+      "summary": "List transactions for the selected cash account."
+    },
+    {
+      "name": "brex_expenses_to_review",
+      "group": "Expenses",
+      "access": "read",
+      "curated": true,
+      "summary": "Find expenses still missing a receipt, memo or other documentation, counted by person, so someone can chase them."
+    },
+    {
+      "name": "brex_get_expense",
+      "group": "Expenses",
+      "access": "read",
+      "curated": true,
+      "summary": "Get an expense."
+    },
+    {
+      "name": "brex_list_expenses",
+      "group": "Expenses",
+      "access": "read",
+      "curated": true,
+      "summary": "List expenses."
+    },
+    {
+      "name": "brex_spend_summary",
+      "group": "Expenses",
+      "access": "read",
+      "curated": true,
+      "summary": "Add up spend for a period by category, merchant, department, person, budget or location."
+    },
+    {
+      "name": "brex_update_card_expense",
+      "group": "Expenses",
+      "access": "write",
+      "curated": true,
+      "summary": "Update an expense."
+    },
+    {
+      "name": "brex_upload_receipt",
+      "group": "Expenses",
+      "access": "write",
+      "curated": true,
+      "summary": "Attach a receipt in one call."
+    },
+    {
+      "name": "brex_create_card",
+      "group": "Cards",
+      "access": "write",
+      "curated": true,
+      "summary": "Create card."
+    },
+    {
+      "name": "brex_get_card",
+      "group": "Cards",
+      "access": "read",
+      "curated": true,
+      "summary": "Get card."
+    },
+    {
+      "name": "brex_list_cards",
+      "group": "Cards",
+      "access": "read",
+      "curated": true,
+      "summary": "List cards."
+    },
+    {
+      "name": "brex_lock_card",
+      "group": "Cards",
+      "access": "write",
+      "curated": true,
+      "summary": "Lock card."
+    },
+    {
+      "name": "brex_unlock_card",
+      "group": "Cards",
+      "access": "write",
+      "curated": true,
+      "summary": "Unlock card."
+    },
+    {
+      "name": "brex_get_current_user",
+      "group": "Users",
+      "access": "read",
+      "curated": true,
+      "summary": "Get current user."
+    },
+    {
+      "name": "brex_get_user",
+      "group": "Users",
+      "access": "read",
+      "curated": true,
+      "summary": "Get user."
+    },
+    {
+      "name": "brex_invite_user",
+      "group": "Users",
+      "access": "write",
+      "curated": true,
+      "summary": "Invite user."
+    },
+    {
+      "name": "brex_list_users",
+      "group": "Users",
+      "access": "read",
+      "curated": true,
+      "summary": "List users."
+    },
+    {
+      "name": "brex_list_departments",
+      "group": "Departments",
+      "access": "read",
+      "curated": true,
+      "summary": "List departments."
+    },
+    {
+      "name": "brex_list_locations",
+      "group": "Locations",
+      "access": "read",
+      "curated": true,
+      "summary": "List locations."
+    },
+    {
+      "name": "brex_list_trips",
+      "group": "Travel",
+      "access": "read",
+      "curated": true,
+      "summary": "List trips."
+    },
+    {
+      "name": "brex_call_official_tool",
+      "group": "Official server",
+      "access": "write",
+      "curated": true,
+      "summary": "Call any tool on Brex's own MCP server, including those that change something."
+    },
+    {
+      "name": "brex_list_official_tools",
+      "group": "Official server",
+      "access": "read",
+      "curated": true,
+      "summary": "List the tools on Brex's own MCP server, with what they do and their inputs."
+    },
+    {
+      "name": "brex_read_official_tool",
+      "group": "Official server",
+      "access": "read",
+      "curated": true,
+      "summary": "Call a read-only tool on Brex's own MCP server: bills, banking transactions, spend analytics, rewards."
+    },
+    {
+      "name": "brex_list_legal_entities",
+      "group": "Legal entities",
+      "access": "read",
+      "curated": true,
+      "summary": "List legal entities."
+    },
+    {
+      "name": "brex_account_overview",
+      "group": "Overview",
+      "access": "read",
+      "curated": true,
+      "summary": "Start here."
+    },
+    {
+      "name": "brex_get_company",
+      "group": "Companies",
+      "access": "read",
+      "curated": true,
+      "summary": "Get company."
+    },
+    {
+      "name": "brex_archive_budget",
+      "group": "Budgets",
+      "access": "write",
+      "curated": false,
+      "summary": "Archive a Budget."
+    },
+    {
+      "name": "brex_archive_spend_limit",
+      "group": "Budgets",
+      "access": "write",
+      "curated": false,
+      "summary": "Archive a Spend Limit."
+    },
+    {
+      "name": "brex_archive_spend_limit_v1",
+      "group": "Budgets",
+      "access": "write",
+      "curated": false,
+      "summary": "Archive a Spend Limit."
+    },
+    {
+      "name": "brex_create_budget",
+      "group": "Budgets",
+      "access": "write",
+      "curated": false,
+      "summary": "Create Budget."
+    },
+    {
+      "name": "brex_create_spend_limit",
+      "group": "Budgets",
+      "access": "write",
+      "curated": false,
+      "summary": "Create Spend Limit."
+    },
+    {
+      "name": "brex_create_spend_limit_v1",
+      "group": "Budgets",
+      "access": "write",
+      "curated": false,
+      "summary": "Create Spend Limit."
+    },
+    {
+      "name": "brex_get_budget",
+      "group": "Budgets",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Budget."
+    },
+    {
+      "name": "brex_get_budget_program",
+      "group": "Budgets",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Budget Program."
+    },
+    {
+      "name": "brex_get_spend_limit_v1",
+      "group": "Budgets",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Spend Limit."
+    },
+    {
+      "name": "brex_list_budget_programs",
+      "group": "Budgets",
+      "access": "read",
+      "curated": false,
+      "summary": "List Budget Programs."
+    },
+    {
+      "name": "brex_list_spend_limits_v1",
+      "group": "Budgets",
+      "access": "read",
+      "curated": false,
+      "summary": "List Spend Limits."
+    },
+    {
+      "name": "brex_update_budget",
+      "group": "Budgets",
+      "access": "write",
+      "curated": false,
+      "summary": "Update Budget."
+    },
+    {
+      "name": "brex_update_spend_limit",
+      "group": "Budgets",
+      "access": "write",
+      "curated": false,
+      "summary": "Update Spend Limit."
+    },
+    {
+      "name": "brex_update_spend_limit_v1",
+      "group": "Budgets",
+      "access": "write",
+      "curated": false,
+      "summary": "Update Spend Limit."
+    },
+    {
+      "name": "brex_add_webhook_group_members",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Add Webhook Group Members."
+    },
+    {
+      "name": "brex_create_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Register Webhook."
+    },
+    {
+      "name": "brex_create_webhook_group",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Create Webhook Group."
+    },
+    {
+      "name": "brex_delete_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Unregister Webhook."
+    },
+    {
+      "name": "brex_delete_webhook_group",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete Webhook Group."
+    },
+    {
+      "name": "brex_get_webhook",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Webhook."
+    },
+    {
+      "name": "brex_get_webhook_group",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Webhook Group."
+    },
+    {
+      "name": "brex_list_webhook_group_members",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "List Webhook Group Members."
+    },
+    {
+      "name": "brex_list_webhook_groups",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "List Webhook Groups."
+    },
+    {
+      "name": "brex_list_webhook_secrets",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "List Webhook Secrets."
+    },
+    {
+      "name": "brex_list_webhooks",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "List Webhooks."
+    },
+    {
+      "name": "brex_remove_webhook_group_members",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove Webhook Group Members."
+    },
+    {
+      "name": "brex_update_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Update Webhook."
+    },
+    {
+      "name": "brex_create_incoming_transfer",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Create incoming transfer."
+    },
+    {
+      "name": "brex_delete_vendor",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete vendor."
+    },
+    {
+      "name": "brex_update_vendor",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Update vendor."
+    },
+    {
+      "name": "brex_create_custom_field",
+      "group": "Fields",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a custom field (beta at Brex: an admin turns it on in Settings, Beta features, and it may change)."
+    },
+    {
+      "name": "brex_create_custom_field_values",
+      "group": "Fields",
+      "access": "write",
+      "curated": false,
+      "summary": "Create custom field values (beta at Brex: an admin turns it on in Settings, Beta features, and it may change)."
+    },
+    {
+      "name": "brex_delete_custom_field",
+      "group": "Fields",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a custom field (beta at Brex: an admin turns it on in Settings, Beta features, and it may change)."
+    },
+    {
+      "name": "brex_delete_custom_field_values",
+      "group": "Fields",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete custom field values (beta at Brex: an admin turns it on in Settings, Beta features, and it may change)."
+    },
+    {
+      "name": "brex_get_custom_field",
+      "group": "Fields",
+      "access": "read",
+      "curated": false,
+      "summary": "Get custom field (beta at Brex: an admin turns it on in Settings, Beta features, and it may change)."
+    },
+    {
+      "name": "brex_get_custom_field_value",
+      "group": "Fields",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a field value (beta at Brex: an admin turns it on in Settings, Beta features, and it may change)."
+    },
+    {
+      "name": "brex_list_custom_field_values",
+      "group": "Fields",
+      "access": "read",
+      "curated": false,
+      "summary": "List custom field values (beta at Brex: an admin turns it on in Settings, Beta features, and it may change)."
+    },
+    {
+      "name": "brex_list_custom_fields",
+      "group": "Fields",
+      "access": "read",
+      "curated": false,
+      "summary": "List custom fields (beta at Brex: an admin turns it on in Settings, Beta features, and it may change)."
+    },
+    {
+      "name": "brex_update_custom_field",
+      "group": "Fields",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a custom field (beta at Brex: an admin turns it on in Settings, Beta features, and it may change)."
+    },
+    {
+      "name": "brex_update_custom_field_values",
+      "group": "Fields",
+      "access": "write",
+      "curated": false,
+      "summary": "Update custom field values (beta at Brex: an admin turns it on in Settings, Beta features, and it may change)."
+    },
+    {
+      "name": "brex_get_cash_account",
+      "group": "Transactions",
+      "access": "read",
+      "curated": false,
+      "summary": "Get cash account by ID."
+    },
+    {
+      "name": "brex_get_primary_cash_account",
+      "group": "Transactions",
+      "access": "read",
+      "curated": false,
+      "summary": "Get primary cash account."
+    },
+    {
+      "name": "brex_list_cash_statements",
+      "group": "Transactions",
+      "access": "read",
+      "curated": false,
+      "summary": "List cash account statements."
+    },
+    {
+      "name": "brex_create_receipt_match",
+      "group": "Expenses",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new receipt match."
+    },
+    {
+      "name": "brex_create_receipt_upload",
+      "group": "Expenses",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new receipt upload."
+    },
+    {
+      "name": "brex_terminate_card",
+      "group": "Cards",
+      "access": "write",
+      "curated": false,
+      "summary": "Terminate card."
+    },
+    {
+      "name": "brex_update_card",
+      "group": "Cards",
+      "access": "write",
+      "curated": false,
+      "summary": "Update card."
+    },
+    {
+      "name": "brex_create_accounting_integration",
+      "group": "Accounting",
+      "access": "write",
+      "curated": false,
+      "summary": "Create accounting integration (alpha at Brex: open by invitation from developer-support@brex.com, and it may change)."
+    },
+    {
+      "name": "brex_create_user",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Create user."
+    },
+    {
+      "name": "brex_disconnect_accounting_integration",
+      "group": "Accounting",
+      "access": "write",
+      "curated": false,
+      "summary": "Disconnect accounting integration (alpha at Brex: open by invitation from developer-support@brex.com, and it may change)."
+    },
+    {
+      "name": "brex_get_accounting_record",
+      "group": "Accounting",
+      "access": "read",
+      "curated": false,
+      "summary": "Get accounting record by ID (alpha at Brex: open by invitation from developer-support@brex.com, and it may change)."
+    },
+    {
+      "name": "brex_list_accounting_records",
+      "group": "Accounting",
+      "access": "read",
+      "curated": false,
+      "summary": "Query accounting records (alpha at Brex: open by invitation from developer-support@brex.com, and it may change)."
+    },
+    {
+      "name": "brex_reactivate_accounting_integration",
+      "group": "Accounting",
+      "access": "write",
+      "curated": false,
+      "summary": "Reactivate accounting integration (alpha at Brex: open by invitation from developer-support@brex.com, and it may change)."
+    },
+    {
+      "name": "brex_report_accounting_export_results",
+      "group": "Accounting",
+      "access": "write",
+      "curated": false,
+      "summary": "Report accounting export results (alpha at Brex: open by invitation from developer-support@brex.com, and it may change)."
+    },
+    {
+      "name": "brex_update_user",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Update user."
+    },
+    {
+      "name": "brex_create_department",
+      "group": "Departments",
+      "access": "write",
+      "curated": false,
+      "summary": "Create department."
+    },
+    {
+      "name": "brex_create_location",
+      "group": "Locations",
+      "access": "write",
+      "curated": false,
+      "summary": "Create location."
+    },
+    {
+      "name": "brex_create_title",
+      "group": "Titles",
+      "access": "write",
+      "curated": false,
+      "summary": "Create title."
+    },
+    {
+      "name": "brex_delete_department",
+      "group": "Departments",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete department."
+    },
+    {
+      "name": "brex_delete_location",
+      "group": "Locations",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete location."
+    },
+    {
+      "name": "brex_delete_title",
+      "group": "Titles",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete title."
+    },
+    {
+      "name": "brex_get_department",
+      "group": "Departments",
+      "access": "read",
+      "curated": false,
+      "summary": "Get department."
+    },
+    {
+      "name": "brex_get_location",
+      "group": "Locations",
+      "access": "read",
+      "curated": false,
+      "summary": "Get location."
+    },
+    {
+      "name": "brex_get_title",
+      "group": "Titles",
+      "access": "read",
+      "curated": false,
+      "summary": "Get title."
+    },
+    {
+      "name": "brex_list_titles",
+      "group": "Titles",
+      "access": "read",
+      "curated": false,
+      "summary": "List titles."
+    },
+    {
+      "name": "brex_update_department",
+      "group": "Departments",
+      "access": "write",
+      "curated": false,
+      "summary": "Update department."
+    },
+    {
+      "name": "brex_update_location",
+      "group": "Locations",
+      "access": "write",
+      "curated": false,
+      "summary": "Update location."
+    },
+    {
+      "name": "brex_update_title",
+      "group": "Titles",
+      "access": "write",
+      "curated": false,
+      "summary": "Update title."
+    },
+    {
+      "name": "brex_get_trip",
+      "group": "Travel",
+      "access": "read",
+      "curated": false,
+      "summary": "Get trip."
+    },
+    {
+      "name": "brex_get_trip_booking",
+      "group": "Travel",
+      "access": "read",
+      "curated": false,
+      "summary": "Get booking."
+    },
+    {
+      "name": "brex_list_trip_bookings",
+      "group": "Travel",
+      "access": "read",
+      "curated": false,
+      "summary": "List trip bookings."
+    },
+    {
+      "name": "brex_get_cost_center",
+      "group": "Cost centers",
+      "access": "read",
+      "curated": false,
+      "summary": "Get cost center."
+    },
+    {
+      "name": "brex_get_legal_entity",
+      "group": "Legal entities",
+      "access": "read",
+      "curated": false,
+      "summary": "Get legal entity."
+    },
+    {
+      "name": "brex_list_cost_centers",
+      "group": "Cost centers",
+      "access": "read",
+      "curated": false,
+      "summary": "List cost centers."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Transfer processed",
+      "description": "A transfer is received successfully."
+    },
+    {
+      "label": "Transfer failed",
+      "description": "A transfer fails."
+    },
+    {
+      "label": "Expense payment updated",
+      "description": "The payment on an expense changes, such as a card purchase being cleared, declined or refunded."
+    },
+    {
+      "label": "Person updated",
+      "description": "A person's details or status change in Brex."
+    },
+    {
+      "label": "Accounting record ready to export",
+      "description": "An accounting record is ready to go to the accounting system."
+    },
+    {
+      "label": "Expense updated",
+      "description": "An expense is added or changes."
+    },
+    {
+      "label": "Card transaction settled",
+      "description": "A card transaction settles. Brex only shows settled transactions."
+    },
+    {
+      "label": "Trip updated",
+      "description": "A trip is booked or changes."
+    },
+    {
+      "label": "Transfer added",
+      "description": "A new transfer appears."
+    },
+    {
+      "label": "Vendor added",
+      "description": "A new vendor appears."
+    },
+    {
+      "label": "Card added",
+      "description": "A new card appears."
+    },
+    {
+      "label": "Person added",
+      "description": "A new person appears in the Brex account."
+    }
+  ],
+  "fields": [
+    {
+      "label": "Brex API token",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://developer.brex.com/guides/authentication",
+  "prompts": [
+    {
+      "prompt": "How much did we spend on cards last month, by category?",
+      "tools": [
+        "spend_summary",
+        "list_expenses"
+      ],
+      "answer": "You spent $84,600 on cards last month. Software was the biggest at $29,400, then Travel at $18,200 and Marketing at $14,900. Meals came to $7,350, with $14,750 across other categories."
+    },
+    {
+      "prompt": "Which October expenses are still missing a receipt or memo, and who do I need to chase?",
+      "tools": [
+        "expenses_to_review",
+        "get_expense",
+        "upload_receipt"
+      ],
+      "answer": "11 October expenses are missing a receipt or memo. Three belong to Dana, 4 to Marcus and 4 to Priya. The largest is a $1,240 flight from Marcus. Dana's receipt is now attached to her hotel charge."
+    },
+    {
+      "prompt": "Find every AWS charge between August and October over $500",
+      "tools": [
+        "find_transactions",
+        "list_card_transactions"
+      ],
+      "answer": "I found 14 AWS charges between August and October over $500. They total $18,630. The largest is $2,140 on September 3. The card used for 12 of them is the Engineering card."
+    },
+    {
+      "prompt": "Lock Sam's card, he just reported it lost",
+      "tools": [
+        "list_users",
+        "list_cards",
+        "lock_card"
+      ]
+    },
+    {
+      "prompt": "Get a $1,250 payment to Acme Supply ready, and show me before you send it",
+      "tools": [
+        "prepare_transfer",
+        "create_transfer",
+        "get_transfer"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Brex?",
+      "a": "Yes. Awwtomation hosts a Brex MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Brex to Claude?",
+      "a": "Connect Brex in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Brex with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Brex. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Brex?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What does Awwtomation need to connect Brex?",
+      "a": "One API token. In Brex, an account admin or card admin goes to Settings, then Developer, and clicks Create Token. The first time, your company accepts Brex's developer terms on that page. There is nothing to apply for, the token works straight away, and the connection is locked to the Brex account it belongs to."
+    },
+    {
+      "q": "Does the token expire?",
+      "a": "Only if it goes unused. Brex stops a token after 90 days without a call, or when its owner stops being an active user. You can revoke it any time on the same Developer page. If that happens, a tool says so and you make a new token and reconnect."
+    },
+    {
+      "q": "Why not use Brex's own MCP server?",
+      "a": "Brex's own server needs an admin to turn on a beta first and offers a chosen set of tools. Awwtomation connects to the Brex API instead, which reaches far more, including transfers, card transactions, statements and company structure. Once that beta is on, the same token also reaches Brex's own tools for bills, banking transactions and spend questions, through list_official_tools and read_official_tool."
+    }
+  ]
+}

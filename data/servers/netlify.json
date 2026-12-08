@@ -1,0 +1,1375 @@
+{
+  "slug": "netlify",
+  "name": "Netlify",
+  "logo": "/connections/netlify.svg",
+  "category": "ops",
+  "categoryLabel": "Operations",
+  "color": "#049f9d",
+  "seoTitle": "Netlify MCP Server: Connect Netlify to Claude & ChatGPT",
+  "description": "Hosted Netlify MCP server for Claude and ChatGPT. Sites, deploys and rollbacks, builds and build hooks, environment variables, forms, functions. Free plan.",
+  "h1": "Netlify MCP server",
+  "tagline": "Sites, deploys and rollbacks, builds and build hooks, environment variables, forms, functions, DNS and certificates for the Netlify team you connect.",
+  "heroSub": "Publish files as a preview or to the live site, put back the last good deploy, find out why a build failed, set an environment variable and read new form submissions, all on the team you connect.",
+  "answer": "Yes, Netlify works with MCP. Connect Netlify to Awwtomation with the API key or token Netlify issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 171 Netlify tools, read-only until you allow writes.",
+  "intro": [
+    "Every operation in Netlify's public API a team member's token can call, from sites, deploys and builds to forms, DNS, split tests, add-ons, databases and agent runs, with the everyday tools loaded by default and the rest one search away.",
+    "Teams use it to keep projects, people and schedules moving without switching tabs: the assistant reads Netlify, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "In Netlify open User settings, Applications, Personal access tokens and choose New access token. Name it, pick an expiry and copy it into Awwtomation. If your login belongs to several teams, you pick the team each connection is for, and Awwtomation locks the connection to it.",
+  "boundaryStep": "Production deploys, rollbacks, deleted sites and DNS changes take effect on Netlify the moment the AI calls them. New connections start read-only until an owner or admin allows writes, environment variable values stay hidden unless you ask for one on a connection that may write, and only clients you tick on the Awwtomation consent screen reach Netlify.",
+  "stats": {
+    "tools": 171,
+    "read": 76,
+    "write": 95,
+    "groups": 29,
+    "triggers": 14
+  },
+  "groups": [
+    "Database",
+    "Agent runners",
+    "Deploys",
+    "DNS",
+    "Environment variables",
+    "Sites",
+    "Add ons",
+    "Notification hooks",
+    "Assets",
+    "Form submissions",
+    "Split tests",
+    "Teams"
+  ],
+  "tools": [
+    {
+      "name": "netlify_cancel_deploy",
+      "group": "Deploys",
+      "access": "write",
+      "curated": true,
+      "summary": "Cancel a deploy that is still building or uploading."
+    },
+    {
+      "name": "netlify_deploy_files",
+      "group": "Deploys",
+      "access": "write",
+      "curated": true,
+      "summary": "Publish files to a Netlify site in one call: give each file's path and content (text, or base64 for images and other binary files)."
+    },
+    {
+      "name": "netlify_get_deploy",
+      "group": "Deploys",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a deploy."
+    },
+    {
+      "name": "netlify_list_site_deploys",
+      "group": "Deploys",
+      "access": "read",
+      "curated": true,
+      "summary": "List a site's deploys."
+    },
+    {
+      "name": "netlify_lock_deploy",
+      "group": "Deploys",
+      "access": "write",
+      "curated": true,
+      "summary": "Lock a deploy: it stays (or becomes) the published deploy, and later deploys still build but are not published until netlify_unlock_deploy (stops auto publishing)."
+    },
+    {
+      "name": "netlify_restore_deploy",
+      "group": "Deploys",
+      "access": "write",
+      "curated": true,
+      "summary": "Publish an earlier deploy of a site (roll back to that exact deploy)."
+    },
+    {
+      "name": "netlify_rollback_site",
+      "group": "Deploys",
+      "access": "write",
+      "curated": true,
+      "summary": "Roll the production site back to the deploy before the current one."
+    },
+    {
+      "name": "netlify_unlock_deploy",
+      "group": "Deploys",
+      "access": "write",
+      "curated": true,
+      "summary": "Unlock a locked deploy so new deploys publish automatically again."
+    },
+    {
+      "name": "netlify_wait_for_deploy",
+      "group": "Deploys",
+      "access": "read",
+      "curated": true,
+      "summary": "Wait until a deploy finishes (ready, error or rejected), checking every few seconds for up to timeout_seconds (default 40, max 50)."
+    },
+    {
+      "name": "netlify_create_dns_record",
+      "group": "DNS",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a DNS record."
+    },
+    {
+      "name": "netlify_delete_dns_record",
+      "group": "DNS",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete a DNS record."
+    },
+    {
+      "name": "netlify_list_dns_records",
+      "group": "DNS",
+      "access": "read",
+      "curated": true,
+      "summary": "List a DNS zone's records."
+    },
+    {
+      "name": "netlify_list_dns_zones",
+      "group": "DNS",
+      "access": "read",
+      "curated": true,
+      "summary": "List the connected team's DNS zones (domains whose DNS Netlify hosts)."
+    },
+    {
+      "name": "netlify_create_site",
+      "group": "Sites",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a site in the connected team."
+    },
+    {
+      "name": "netlify_delete_env_var",
+      "group": "Environment variables",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete an environment variable."
+    },
+    {
+      "name": "netlify_get_site",
+      "group": "Sites",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one site: name, urls, custom domain and aliases, the published deploy, build settings and the linked repository."
+    },
+    {
+      "name": "netlify_list_site_env_vars",
+      "group": "Environment variables",
+      "access": "read",
+      "curated": true,
+      "summary": "List a site's environment variables."
+    },
+    {
+      "name": "netlify_list_sites",
+      "group": "Sites",
+      "access": "read",
+      "curated": true,
+      "summary": "List the connected team's sites (Netlify now calls sites projects)."
+    },
+    {
+      "name": "netlify_reveal_secret",
+      "group": "Environment variables",
+      "access": "write",
+      "curated": true,
+      "summary": "Show a secret value that other Netlify tools hide: an environment variable's values (kind env_var, with key and usually site_id), a site database connection string (kind database, or database_branch with branch_id), or an AI Gateway token."
+    },
+    {
+      "name": "netlify_set_env_var",
+      "group": "Environment variables",
+      "access": "write",
+      "curated": true,
+      "summary": "Create or update ONE environment variable, the right Netlify call either way."
+    },
+    {
+      "name": "netlify_site_overview",
+      "group": "Sites",
+      "access": "read",
+      "curated": true,
+      "summary": "Everything about one site in one call: its name, URLs, custom domain, linked repository and build settings, the published deploy, the latest deploys (state, branch, time, error) and its forms with submission counts."
+    },
+    {
+      "name": "netlify_update_site",
+      "group": "Sites",
+      "access": "write",
+      "curated": true,
+      "summary": "Update a site."
+    },
+    {
+      "name": "netlify_create_notification_hook",
+      "group": "Notification hooks",
+      "access": "write",
+      "curated": true,
+      "summary": "Create an outgoing hook."
+    },
+    {
+      "name": "netlify_list_notification_hooks",
+      "group": "Notification hooks",
+      "access": "read",
+      "curated": true,
+      "summary": "List a site's outgoing hooks."
+    },
+    {
+      "name": "netlify_delete_submission",
+      "group": "Form submissions",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete a form submission."
+    },
+    {
+      "name": "netlify_list_form_submissions",
+      "group": "Form submissions",
+      "access": "read",
+      "curated": true,
+      "summary": "List a form's submissions."
+    },
+    {
+      "name": "netlify_list_site_submissions",
+      "group": "Form submissions",
+      "access": "read",
+      "curated": true,
+      "summary": "List a site's form submissions."
+    },
+    {
+      "name": "netlify_create_site_build_hook",
+      "group": "Build hooks",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a build hook."
+    },
+    {
+      "name": "netlify_list_site_build_hooks",
+      "group": "Build hooks",
+      "access": "read",
+      "curated": true,
+      "summary": "List a site's build hooks."
+    },
+    {
+      "name": "netlify_list_team_members",
+      "group": "Team members",
+      "access": "read",
+      "curated": true,
+      "summary": "List a team's members."
+    },
+    {
+      "name": "netlify_start_site_build",
+      "group": "Builds",
+      "access": "write",
+      "curated": true,
+      "summary": "Start a build of the site from its linked repository (the same as Trigger deploy in the Netlify UI)."
+    },
+    {
+      "name": "netlify_provision_site_tls_certificate",
+      "group": "TLS certificates",
+      "access": "write",
+      "curated": true,
+      "summary": "Provision or update a site's TLS certificate."
+    },
+    {
+      "name": "netlify_list_site_forms",
+      "group": "Forms",
+      "access": "read",
+      "curated": true,
+      "summary": "List a site's forms."
+    },
+    {
+      "name": "netlify_list_site_functions",
+      "group": "Functions",
+      "access": "read",
+      "curated": true,
+      "summary": "Search a site's functions."
+    },
+    {
+      "name": "netlify_purge_cache",
+      "group": "Cache",
+      "access": "write",
+      "curated": true,
+      "summary": "Purge Netlify's CDN cache for a site: everything, or only the responses tagged with cache_tags (Cache-Tag headers)."
+    },
+    {
+      "name": "netlify_clear_site_database_compute_settings",
+      "group": "Database",
+      "access": "write",
+      "curated": false,
+      "summary": "Reset database compute settings to defaults."
+    },
+    {
+      "name": "netlify_create_site_database",
+      "group": "Database",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a site database."
+    },
+    {
+      "name": "netlify_create_site_database_branch",
+      "group": "Database",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a database branch."
+    },
+    {
+      "name": "netlify_create_site_database_snapshot",
+      "group": "Database",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a database snapshot."
+    },
+    {
+      "name": "netlify_delete_site_database",
+      "group": "Database",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a site database."
+    },
+    {
+      "name": "netlify_delete_site_database_branch",
+      "group": "Database",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a database branch."
+    },
+    {
+      "name": "netlify_delete_site_database_snapshot",
+      "group": "Database",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a database snapshot."
+    },
+    {
+      "name": "netlify_get_site_database",
+      "group": "Database",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the site's Netlify Database."
+    },
+    {
+      "name": "netlify_get_site_database_branch",
+      "group": "Database",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one database branch."
+    },
+    {
+      "name": "netlify_get_site_database_compute_settings",
+      "group": "Database",
+      "access": "read",
+      "curated": false,
+      "summary": "Get database compute settings."
+    },
+    {
+      "name": "netlify_get_site_database_migration",
+      "group": "Database",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a database migration."
+    },
+    {
+      "name": "netlify_list_site_database_branches",
+      "group": "Database",
+      "access": "read",
+      "curated": false,
+      "summary": "List database branches."
+    },
+    {
+      "name": "netlify_list_site_database_migrations",
+      "group": "Database",
+      "access": "read",
+      "curated": false,
+      "summary": "List database migrations."
+    },
+    {
+      "name": "netlify_list_site_database_snapshots",
+      "group": "Database",
+      "access": "read",
+      "curated": false,
+      "summary": "List database snapshots."
+    },
+    {
+      "name": "netlify_reset_site_database_branch",
+      "group": "Database",
+      "access": "write",
+      "curated": false,
+      "summary": "Reset a database branch."
+    },
+    {
+      "name": "netlify_restore_site_database_snapshot",
+      "group": "Database",
+      "access": "write",
+      "curated": false,
+      "summary": "Restore a database snapshot."
+    },
+    {
+      "name": "netlify_run_site_database_migrations",
+      "group": "Database",
+      "access": "write",
+      "curated": false,
+      "summary": "Run database migrations for a deploy."
+    },
+    {
+      "name": "netlify_set_site_database_branch_compute_settings",
+      "group": "Database",
+      "access": "write",
+      "curated": false,
+      "summary": "Set a database branch's compute settings."
+    },
+    {
+      "name": "netlify_set_site_database_compute_settings",
+      "group": "Database",
+      "access": "write",
+      "curated": false,
+      "summary": "Set database compute settings."
+    },
+    {
+      "name": "netlify_answer_agent_run_session",
+      "group": "Agent runners",
+      "access": "write",
+      "curated": false,
+      "summary": "Answer an agent run session's pending interaction."
+    },
+    {
+      "name": "netlify_archive_agent_run",
+      "group": "Agent runners",
+      "access": "write",
+      "curated": false,
+      "summary": "Archive an agent run."
+    },
+    {
+      "name": "netlify_delete_agent_run",
+      "group": "Agent runners",
+      "access": "write",
+      "curated": false,
+      "summary": "Same as netlify_stop_agent_run (Netlify's alias): stops the run's active session."
+    },
+    {
+      "name": "netlify_delete_agent_run_session",
+      "group": "Agent runners",
+      "access": "write",
+      "curated": false,
+      "summary": "Same as netlify_stop_agent_run_session (Netlify's alias): stops the session."
+    },
+    {
+      "name": "netlify_get_agent_run",
+      "group": "Agent runners",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an agent run."
+    },
+    {
+      "name": "netlify_get_agent_run_diff",
+      "group": "Agent runners",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an agent run's diff."
+    },
+    {
+      "name": "netlify_get_agent_run_session",
+      "group": "Agent runners",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an agent run session."
+    },
+    {
+      "name": "netlify_list_agent_run_sessions",
+      "group": "Agent runners",
+      "access": "read",
+      "curated": false,
+      "summary": "List an agent run's sessions."
+    },
+    {
+      "name": "netlify_list_agent_runs",
+      "group": "Agent runners",
+      "access": "read",
+      "curated": false,
+      "summary": "List a site's agent runs."
+    },
+    {
+      "name": "netlify_start_agent_run",
+      "group": "Agent runners",
+      "access": "write",
+      "curated": false,
+      "summary": "Start an agent run."
+    },
+    {
+      "name": "netlify_start_agent_run_session",
+      "group": "Agent runners",
+      "access": "write",
+      "curated": false,
+      "summary": "Start a follow-up agent run session."
+    },
+    {
+      "name": "netlify_start_site_agent_run",
+      "group": "Agent runners",
+      "access": "write",
+      "curated": false,
+      "summary": "Start an agent run on a site."
+    },
+    {
+      "name": "netlify_stop_agent_run",
+      "group": "Agent runners",
+      "access": "write",
+      "curated": false,
+      "summary": "Stop an agent run."
+    },
+    {
+      "name": "netlify_stop_agent_run_session",
+      "group": "Agent runners",
+      "access": "write",
+      "curated": false,
+      "summary": "Stop an agent run session."
+    },
+    {
+      "name": "netlify_update_agent_run",
+      "group": "Agent runners",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an agent run."
+    },
+    {
+      "name": "netlify_update_agent_run_session",
+      "group": "Agent runners",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an agent run session."
+    },
+    {
+      "name": "netlify_create_site_deploy",
+      "group": "Deploys",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a deploy."
+    },
+    {
+      "name": "netlify_delete_deploy",
+      "group": "Deploys",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a deploy."
+    },
+    {
+      "name": "netlify_delete_site_deploy",
+      "group": "Deploys",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a site's deploy."
+    },
+    {
+      "name": "netlify_get_site_deploy",
+      "group": "Deploys",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a site's deploy."
+    },
+    {
+      "name": "netlify_list_site_deployed_branches",
+      "group": "Deploys",
+      "access": "read",
+      "curated": false,
+      "summary": "List a site's deployed branches."
+    },
+    {
+      "name": "netlify_update_site_deploy",
+      "group": "Deploys",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a deploy."
+    },
+    {
+      "name": "netlify_configure_site_dns",
+      "group": "DNS",
+      "access": "write",
+      "curated": false,
+      "summary": "Configure a site's DNS."
+    },
+    {
+      "name": "netlify_create_dns_zone",
+      "group": "DNS",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a DNS zone."
+    },
+    {
+      "name": "netlify_delete_dns_zone",
+      "group": "DNS",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a DNS zone."
+    },
+    {
+      "name": "netlify_get_dns_record",
+      "group": "DNS",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a DNS record."
+    },
+    {
+      "name": "netlify_get_dns_zone",
+      "group": "DNS",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a DNS zone."
+    },
+    {
+      "name": "netlify_get_site_dns",
+      "group": "DNS",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the DNS zones serving a site's custom domains, with their records and Netlify name servers."
+    },
+    {
+      "name": "netlify_transfer_dns_zone",
+      "group": "DNS",
+      "access": "write",
+      "curated": false,
+      "summary": "Transfer a DNS zone to another team."
+    },
+    {
+      "name": "netlify_create_env_vars",
+      "group": "Environment variables",
+      "access": "write",
+      "curated": false,
+      "summary": "Create environment variables."
+    },
+    {
+      "name": "netlify_delete_env_var_value",
+      "group": "Environment variables",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an environment variable value."
+    },
+    {
+      "name": "netlify_delete_site",
+      "group": "Sites",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a site with all its deploys, forms and settings."
+    },
+    {
+      "name": "netlify_disable_site",
+      "group": "Sites",
+      "access": "write",
+      "curated": false,
+      "summary": "Disable a site."
+    },
+    {
+      "name": "netlify_enable_site",
+      "group": "Sites",
+      "access": "write",
+      "curated": false,
+      "summary": "Enable a site."
+    },
+    {
+      "name": "netlify_get_env_var",
+      "group": "Environment variables",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one environment variable by key: scopes, is_secret and its values per context."
+    },
+    {
+      "name": "netlify_list_accessible_sites",
+      "group": "Sites",
+      "access": "read",
+      "curated": false,
+      "summary": "List every site this login can open, filtered to the connected team."
+    },
+    {
+      "name": "netlify_list_env_vars",
+      "group": "Environment variables",
+      "access": "read",
+      "curated": false,
+      "summary": "List environment variables."
+    },
+    {
+      "name": "netlify_set_env_var_value",
+      "group": "Environment variables",
+      "access": "write",
+      "curated": false,
+      "summary": "Set a value on an environment variable."
+    },
+    {
+      "name": "netlify_unlink_site_repo",
+      "group": "Sites",
+      "access": "write",
+      "curated": false,
+      "summary": "Unlink a site's repository."
+    },
+    {
+      "name": "netlify_update_env_var",
+      "group": "Environment variables",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an environment variable."
+    },
+    {
+      "name": "netlify_create_site_addon",
+      "group": "Add ons",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an add-on instance."
+    },
+    {
+      "name": "netlify_delete_site_addon",
+      "group": "Add ons",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an add-on instance."
+    },
+    {
+      "name": "netlify_get_addon_service",
+      "group": "Add ons",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an add-on service."
+    },
+    {
+      "name": "netlify_get_addon_service_manifest",
+      "group": "Add ons",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an add-on service's manifest."
+    },
+    {
+      "name": "netlify_get_site_addon",
+      "group": "Add ons",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an add-on instance."
+    },
+    {
+      "name": "netlify_list_addon_services",
+      "group": "Add ons",
+      "access": "read",
+      "curated": false,
+      "summary": "List add-on services."
+    },
+    {
+      "name": "netlify_list_site_addons",
+      "group": "Add ons",
+      "access": "read",
+      "curated": false,
+      "summary": "List a site's add-on instances."
+    },
+    {
+      "name": "netlify_update_site_addon",
+      "group": "Add ons",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an add-on instance."
+    },
+    {
+      "name": "netlify_delete_notification_hook",
+      "group": "Notification hooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an outgoing hook."
+    },
+    {
+      "name": "netlify_enable_notification_hook",
+      "group": "Notification hooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Re-enable an outgoing hook."
+    },
+    {
+      "name": "netlify_get_notification_hook",
+      "group": "Notification hooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an outgoing hook."
+    },
+    {
+      "name": "netlify_list_notification_hook_types",
+      "group": "Notification hooks",
+      "access": "read",
+      "curated": false,
+      "summary": "List outgoing hook types."
+    },
+    {
+      "name": "netlify_update_notification_hook",
+      "group": "Notification hooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an outgoing hook."
+    },
+    {
+      "name": "netlify_cancel_team",
+      "group": "Teams",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel (delete) the connected team."
+    },
+    {
+      "name": "netlify_create_site_asset",
+      "group": "Assets",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a site asset."
+    },
+    {
+      "name": "netlify_create_split_test",
+      "group": "Split tests",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a split test."
+    },
+    {
+      "name": "netlify_create_team",
+      "group": "Teams",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new Netlify team."
+    },
+    {
+      "name": "netlify_delete_site_asset",
+      "group": "Assets",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a site asset."
+    },
+    {
+      "name": "netlify_get_site_asset",
+      "group": "Assets",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a site asset."
+    },
+    {
+      "name": "netlify_get_site_asset_url",
+      "group": "Assets",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a site asset's URL."
+    },
+    {
+      "name": "netlify_get_split_test",
+      "group": "Split tests",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a split test."
+    },
+    {
+      "name": "netlify_get_submission",
+      "group": "Form submissions",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one form submission by id (Netlify answers with an one-item list)."
+    },
+    {
+      "name": "netlify_get_team",
+      "group": "Teams",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the connected team: name, slug, plan (type_name), billing details, capabilities and owners."
+    },
+    {
+      "name": "netlify_list_site_assets",
+      "group": "Assets",
+      "access": "read",
+      "curated": false,
+      "summary": "List a site's assets."
+    },
+    {
+      "name": "netlify_list_split_tests",
+      "group": "Split tests",
+      "access": "read",
+      "curated": false,
+      "summary": "List a site's split tests."
+    },
+    {
+      "name": "netlify_list_team_plans",
+      "group": "Teams",
+      "access": "read",
+      "curated": false,
+      "summary": "List plans available for new teams."
+    },
+    {
+      "name": "netlify_list_teams",
+      "group": "Teams",
+      "access": "read",
+      "curated": false,
+      "summary": "The connected team (this connection is pinned to one Netlify team; other teams of the same login are not shown)."
+    },
+    {
+      "name": "netlify_mark_submission_spam",
+      "group": "Form submissions",
+      "access": "write",
+      "curated": false,
+      "summary": "Mark a form submission as spam."
+    },
+    {
+      "name": "netlify_mark_submission_verified",
+      "group": "Form submissions",
+      "access": "write",
+      "curated": false,
+      "summary": "Mark a form submission as verified (not spam)."
+    },
+    {
+      "name": "netlify_publish_split_test",
+      "group": "Split tests",
+      "access": "write",
+      "curated": false,
+      "summary": "Publish a split test."
+    },
+    {
+      "name": "netlify_unpublish_split_test",
+      "group": "Split tests",
+      "access": "write",
+      "curated": false,
+      "summary": "Unpublish a split test."
+    },
+    {
+      "name": "netlify_update_site_asset",
+      "group": "Assets",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a site asset's state."
+    },
+    {
+      "name": "netlify_update_split_test",
+      "group": "Split tests",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a split test."
+    },
+    {
+      "name": "netlify_update_team",
+      "group": "Teams",
+      "access": "write",
+      "curated": false,
+      "summary": "Update the connected team's name, slug, billing details or plan."
+    },
+    {
+      "name": "netlify_add_team_member",
+      "group": "Team members",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a member to a team."
+    },
+    {
+      "name": "netlify_create_site_dev_server_hook",
+      "group": "Dev server hooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a dev server hook."
+    },
+    {
+      "name": "netlify_create_site_snippet",
+      "group": "Snippets",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a snippet."
+    },
+    {
+      "name": "netlify_delete_site_build_hook",
+      "group": "Build hooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a build hook."
+    },
+    {
+      "name": "netlify_delete_site_dev_server_hook",
+      "group": "Dev server hooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a dev server hook."
+    },
+    {
+      "name": "netlify_delete_site_snippet",
+      "group": "Snippets",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a snippet."
+    },
+    {
+      "name": "netlify_get_site_build_hook",
+      "group": "Build hooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a build hook."
+    },
+    {
+      "name": "netlify_get_site_dev_server",
+      "group": "Dev servers",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a dev server."
+    },
+    {
+      "name": "netlify_get_site_dev_server_hook",
+      "group": "Dev server hooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a dev server hook."
+    },
+    {
+      "name": "netlify_get_site_snippet",
+      "group": "Snippets",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a snippet."
+    },
+    {
+      "name": "netlify_get_team_member",
+      "group": "Team members",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a team member."
+    },
+    {
+      "name": "netlify_list_site_dev_server_hooks",
+      "group": "Dev server hooks",
+      "access": "read",
+      "curated": false,
+      "summary": "List a site's dev server hooks."
+    },
+    {
+      "name": "netlify_list_site_dev_servers",
+      "group": "Dev servers",
+      "access": "read",
+      "curated": false,
+      "summary": "List a site's dev servers."
+    },
+    {
+      "name": "netlify_list_site_snippets",
+      "group": "Snippets",
+      "access": "read",
+      "curated": false,
+      "summary": "List a site's snippets."
+    },
+    {
+      "name": "netlify_remove_team_member",
+      "group": "Team members",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a team member."
+    },
+    {
+      "name": "netlify_start_site_dev_server",
+      "group": "Dev servers",
+      "access": "write",
+      "curated": false,
+      "summary": "Start a dev server."
+    },
+    {
+      "name": "netlify_stop_site_dev_servers",
+      "group": "Dev servers",
+      "access": "write",
+      "curated": false,
+      "summary": "Stop a branch's dev servers."
+    },
+    {
+      "name": "netlify_update_site_build_hook",
+      "group": "Build hooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a build hook."
+    },
+    {
+      "name": "netlify_update_site_dev_server_hook",
+      "group": "Dev server hooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a dev server hook."
+    },
+    {
+      "name": "netlify_update_site_dev_server_state",
+      "group": "Dev servers",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a dev server's state."
+    },
+    {
+      "name": "netlify_update_site_snippet",
+      "group": "Snippets",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a snippet."
+    },
+    {
+      "name": "netlify_update_team_member",
+      "group": "Team members",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a team member."
+    },
+    {
+      "name": "netlify_create_deploy_key",
+      "group": "Deploy keys",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a deploy key."
+    },
+    {
+      "name": "netlify_delete_deploy_key",
+      "group": "Deploy keys",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a deploy key."
+    },
+    {
+      "name": "netlify_get_build",
+      "group": "Builds",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a build."
+    },
+    {
+      "name": "netlify_get_deploy_key",
+      "group": "Deploy keys",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a deploy key."
+    },
+    {
+      "name": "netlify_get_team_build_status",
+      "group": "Builds",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a team's build status."
+    },
+    {
+      "name": "netlify_list_deploy_keys",
+      "group": "Deploy keys",
+      "access": "read",
+      "curated": false,
+      "summary": "List deploy keys."
+    },
+    {
+      "name": "netlify_list_site_builds",
+      "group": "Builds",
+      "access": "read",
+      "curated": false,
+      "summary": "List a site's builds."
+    },
+    {
+      "name": "netlify_get_site_ai_gateway_token",
+      "group": "AI gateway",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a site's AI Gateway token."
+    },
+    {
+      "name": "netlify_get_site_file",
+      "group": "Files",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one file of the site's current deploy by its path."
+    },
+    {
+      "name": "netlify_get_site_tls_certificate",
+      "group": "TLS certificates",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a site's TLS certificate."
+    },
+    {
+      "name": "netlify_get_team_ai_gateway_token",
+      "group": "AI gateway",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the team's AI Gateway token."
+    },
+    {
+      "name": "netlify_list_ai_gateway_providers",
+      "group": "AI gateway",
+      "access": "read",
+      "curated": false,
+      "summary": "List AI Gateway providers and models."
+    },
+    {
+      "name": "netlify_list_site_files",
+      "group": "Files",
+      "access": "read",
+      "curated": false,
+      "summary": "List the files of the site's current deploy."
+    },
+    {
+      "name": "netlify_list_site_tls_certificates",
+      "group": "TLS certificates",
+      "access": "read",
+      "curated": false,
+      "summary": "List TLS certificates for a site's domain."
+    },
+    {
+      "name": "netlify_upload_deploy_file",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Upload one file of a deploy created with netlify_create_site_deploy (only the files its required list asks for)."
+    },
+    {
+      "name": "netlify_delete_site_form",
+      "group": "Forms",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a form."
+    },
+    {
+      "name": "netlify_get_site_metadata",
+      "group": "Site metadata",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a site's metadata."
+    },
+    {
+      "name": "netlify_update_site_metadata",
+      "group": "Site metadata",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a site's metadata."
+    },
+    {
+      "name": "netlify_get_current_user",
+      "group": "User",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the current user."
+    },
+    {
+      "name": "netlify_list_payment_methods",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "List the payment methods on file for this login (card brand, last four digits, expiry)."
+    },
+    {
+      "name": "netlify_list_team_audit_log",
+      "group": "Audit log",
+      "access": "read",
+      "curated": false,
+      "summary": "List a team's audit log events."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Deploy started",
+      "description": "A build starts for a new deploy of one of your sites."
+    },
+    {
+      "label": "Deploy succeeded",
+      "description": "A deploy finishes and is ready, published or as a preview."
+    },
+    {
+      "label": "Deploy failed",
+      "description": "A build or deploy of one of your sites fails."
+    },
+    {
+      "label": "Deploy locked",
+      "description": "Someone locks a deploy, so new deploys stop publishing automatically."
+    },
+    {
+      "label": "Deploy unlocked",
+      "description": "A locked deploy is unlocked and auto publishing starts again."
+    },
+    {
+      "label": "Deploy waiting for approval",
+      "description": "A deploy from an outside contributor waits for approval."
+    },
+    {
+      "label": "Deploy request approved",
+      "description": "A waiting deploy request is approved."
+    },
+    {
+      "label": "Deploy request rejected",
+      "description": "A waiting deploy request is rejected."
+    },
+    {
+      "label": "New form submission",
+      "description": "Someone submits a form on one of your sites."
+    },
+    {
+      "label": "Site added",
+      "description": "A new site appears in the team."
+    },
+    {
+      "label": "New form found",
+      "description": "Netlify finds a new form in a site's pages."
+    },
+    {
+      "label": "Domain added to Netlify DNS",
+      "description": "A new DNS zone is added to the team."
+    }
+  ],
+  "fields": [
+    {
+      "label": "Personal access token",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://docs.netlify.com/api/get-started/#authentication",
+  "prompts": [
+    {
+      "prompt": "Which of my sites had a failed deploy this week, and what went wrong each time?",
+      "tools": [
+        "list_sites",
+        "list_site_deploys"
+      ],
+      "answer": "2 of your 6 sites had failed deploys this week. Docs failed Tuesday with a missing environment variable, and the Marketing site failed Thursday on a Node version mismatch. All other deploys succeeded."
+    },
+    {
+      "prompt": "Publish this landing page as a preview on my marketing site and give me the link",
+      "tools": [
+        "deploy_files"
+      ],
+      "answer": "Done. Your landing page is published as a preview on the marketing site, so the live version is unchanged. The preview link is ready to share."
+    },
+    {
+      "prompt": "The last deploy of shop.example.com broke checkout: put the previous one back live",
+      "tools": [
+        "list_site_deploys",
+        "restore_deploy"
+      ],
+      "answer": "Done. shop.example.com is back on the previous deploy from this morning at 9:12. The broken one stays in your history if you want to inspect it."
+    },
+    {
+      "prompt": "Set STRIPE_PUBLIC_KEY for production on my storefront site, rebuild it and tell me when it is live",
+      "tools": [
+        "set_env_var",
+        "start_site_build",
+        "wait_for_deploy"
+      ]
+    },
+    {
+      "prompt": "Show this week's contact form submissions on my agency site and delete the spam ones",
+      "tools": [
+        "list_site_forms",
+        "list_form_submissions",
+        "delete_submission"
+      ]
+    },
+    {
+      "prompt": "Point docs.example.com at my docs site with a CNAME record",
+      "tools": [
+        "list_dns_zones",
+        "create_dns_record"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Netlify?",
+      "a": "Yes. Awwtomation hosts a Netlify MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Netlify to Claude?",
+      "a": "Connect Netlify in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Netlify with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Netlify. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Netlify?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What does Awwtomation need to connect Netlify?",
+      "a": "A Netlify personal access token. In Netlify click your avatar, then User settings, Applications, Personal access tokens, New access token. Give it a name, choose when it expires and select Generate token. Netlify shows the token once, so copy it straight into Awwtomation. If your team uses SAML single sign-on, tick Allow access to my SAML-based Netlify team when you create it. Resetting your Netlify password cancels every token, so you would connect again with a new one."
+    },
+    {
+      "q": "Can I connect more than one Netlify team?",
+      "a": "Yes. After the token is checked Awwtomation lists every team your login belongs to and you choose which ones to connect, each into its own Awwtomation workspace. A connection stays bound to the team you picked: the AI never has to name it, and a site, deploy, form or DNS zone that belongs to another team is refused before anything is sent."
+    },
+    {
+      "q": "Can the AI see my environment variable values?",
+      "a": "Not by default. Every answer shows the variable names, contexts and scopes but hides the values, along with database connection strings, AI Gateway tokens and the site password. reveal_secret shows one value when you ask, and only on a connection allowed to make changes. Variables you mark secret in Netlify are write-only for everyone, so only their local development value can be read back."
+    }
+  ]
+}

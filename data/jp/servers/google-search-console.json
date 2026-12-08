@@ -1,0 +1,75 @@
+{
+  "slug": "google-search-console",
+  "jaPath": "/jp/search-console-mcp/",
+  "seoTitle": "Search Console MCP：サーチコンソールをClaudeで分析",
+  "description": "Google Search Consoleの検索パフォーマンスをClaudeやChatGPTで分析できるMCPサーバーです。順位があと一歩のクエリ、CTRの低いクエリ、インデックス状況を会話で確認できます。",
+  "h1": "Google Search Console MCPサーバー",
+  "tagline": "1つのプロパティの検索パフォーマンス、上位まであと一歩のクエリ、CTRの低いクエリ、期間比較、サイトマップ、インデックス状況をAIで確認できます。",
+  "heroSub": "任意の期間のクリック数、表示回数、CTR、掲載順位を取り出し、アクセスが変わった理由を説明させられます。URLのまとめての検査や、サイトマップの送信と削除もチャットから頼めます。",
+  "answer": "Search Console MCPサーバーは、Google Search Consoleの検索データをClaudeやChatGPTから取得・分析できるようにするものです。Awwtomationでは自分のGoogle OAuthクライアントでSearch Consoleを認可し、AIクライアントにhttps://app.awwtomation.com/mcpを追加すると、31のツールが使えます。最初は読み取り専用です。",
+  "intro": [
+    "Search Console APIのすべての呼び出しに、Awwtomationが上乗せした分析（期間比較、上位まであと一歩のクエリ、キーワードのカニバリゼーションなど）を加えた31ツールです。読み取り27、書き込み4で、すべて最初から読み込まれます。クリック数の急減や平均掲載順位の低下など8種類の変化も監視できます。",
+    "SEO担当者やコンテンツ担当者なら、順位が落ちたページの特定、リライト候補の洗い出し、サイトマップの再送信を、レポート画面を開かずに進められます。GA4の接続と組み合わせれば、検索流入とサイト内の行動を続けて確認できます。"
+  ],
+  "connectStep": "接続には自分で用意したGoogle OAuthクライアントが必要です。そのCloudプロジェクトでSearch Console APIを有効にし、OAuth Client IDとOAuth Client Secretを入力したら、プロパティを所有するアカウントで認可して、接続するプロパティを選びます。",
+  "boundaryStep": "4つの書き込みツールは呼び出された時点で実行されるため、サイトマップやサイトの削除もその場で反映されます。Awwtomationの同意画面でGoogle Search Consoleを選ぶのは変更を任せるAIクライアントだけにし、レポートを見るだけのメンバーは読み取り専用にしておきましょう。",
+  "groups": {
+    "Analysis": "分析",
+    "Search analytics": "検索パフォーマンス",
+    "Sitemaps": "サイトマップ",
+    "Sites": "サイト",
+    "Inspection": "URL検査"
+  },
+  "prompts": [
+    {
+      "prompt": "直前の28日間と比べてクリック数が大きく減ったページと、それぞれのいまの順位を教えてください。",
+      "tools": ["compare_periods", "queries_for_page"],
+      "answer": "最も減ったのは/guides/crm-setupで420クリック減、crm setup guideで7位です。次は/blog/email-tipsで310クリック減、email tipsで9位に下がっています。"
+    },
+    {
+      "prompt": "1か月以上Googleに読み込まれていないサイトマップを再送信してください。",
+      "tools": ["list_sitemaps", "get_sitemap", "submit_sitemap"],
+      "answer": "該当した3つのサイトマップ（sitemap.xml、blog-sitemap.xml、products-sitemap.xml）を再送信しました。3つとも処理待ちと表示されています。"
+    },
+    {
+      "prompt": "4位前後で止まっているキーワードのうち、上位3位に入れば一番クリックが増えるものはどれですか？自分のページ同士で競合していないかも見てください。",
+      "tools": ["striking_distance_queries", "keyword_cannibalization"],
+      "answer": "最大の伸びしろはcrm for agenciesで、平均4.3位、表示回数6,200回、上位に入れば約280クリックの増加が見込めます。このクエリでは/crm-agenciesと/blog/best-crm-for-agenciesが競合しています。"
+    },
+    {
+      "prompt": "クリック数上位10ページがすべてインデックスされているか、サイトの所有権の確認が有効かを確かめてください。",
+      "tools": ["query_search_analytics", "inspect_url", "get_site"],
+      "answer": "クリック数上位10ページをURL検査にかけてインデックス登録の状態を一覧にし、あわせてプロパティの確認状態も調べて冒頭にまとめました。"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Search ConsoleのMCPサーバーはありますか？",
+      "a": "あります。AwwtomationがGoogle Search Console MCPサーバーをホストしているため、インストールやサーバーの運用は必要ありません。AIクライアントにAwwtomationを一度追加し、サインインすれば使えます。"
+    },
+    {
+      "q": "Search ConsoleをClaudeに接続する方法は？",
+      "a": "まずAwwtomationでGoogle Search Consoleを接続します。次にClaudeの「カスタマイズ」>「コネクタ」でカスタムコネクタを追加してhttps://app.awwtomation.com/mcpを入力し、OAuthで許可します。Claude Codeなら「claude mcp add --transport http awwtomation https://app.awwtomation.com/mcp」を1回実行するだけです。"
+    },
+    {
+      "q": "ChatGPTでSearch Consoleのデータを分析できますか？",
+      "a": "できます。Web版ChatGPTの「プラグイン」で「カスタム MCP サーバーを追加」を選び、URLを入力して認証をOAuthにします。開発者モードは不要です。読み書きの両方ができるのはBusiness・Enterprise・Eduで、Proは読み取りと取得に限られます。CursorやWindsurf、Codexなど他のMCPクライアントでも使えます。"
+    },
+    {
+      "q": "AIがSearch Consoleの設定を変更することはありますか？",
+      "a": "許可した場合だけです。Freeプランは読み取り専用です。有料プランでも新しい接続は読み取り専用で始まり、オーナーか管理者が書き込み操作をオンにするまで変更はできません。チームメンバーごと・接続ごとに「アクセスなし」「読み取り」「読み取りと書き込み」も設定できます。"
+    },
+    {
+      "q": "Search Consoleの接続に、自分のGoogle Cloudプロジェクトは必要ですか？",
+      "a": "必要です。接続には自分のGoogle OAuthクライアントを使うため、そのプロジェクトのOAuth Client IDとOAuth Client Secretを入力します。先に同じプロジェクトの「APIとサービス」→「ライブラリ」でSearch Console APIを有効にし、そのあとで認可してください。"
+    },
+    {
+      "q": "どのGoogleアカウントで認可し、どのプロパティが対象になりますか？",
+      "a": "プロパティを所有するGoogleアカウントで認可します。認可のあとで、接続するプロパティとそれぞれのワークスペースを選びます。確認されていないユーザーとして登録されているだけのプロパティは、呼び出しが失敗するため一覧から外れます。各接続は1つのプロパティに固定され、同じアカウントで見える別のプロパティにAIが切り替えることはできません。"
+    },
+    {
+      "q": "どんな検索データを取得できますか？",
+      "a": "クリック数、表示回数、CTR、平均掲載順位を、クエリ、ページ、国、デバイス、検索での見え方、日付、時間帯で分けて取得できます。hourly_performanceは今日の速報値を含む直近10日間を1時間単位で返し、discover_performanceとgoogle_news_performanceはDiscoverとGoogleニュースの数字を扱います。期間を指定しない場合は、3日前までの28日間が使われます。"
+    }
+  ]
+}

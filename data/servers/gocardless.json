@@ -1,0 +1,1147 @@
+{
+  "slug": "gocardless",
+  "name": "GoCardless",
+  "logo": "/connections/gocardless.svg",
+  "category": "pay",
+  "categoryLabel": "Payments & finance",
+  "color": "#97980b",
+  "seoTitle": "GoCardless MCP Server: Connect to Claude & ChatGPT",
+  "description": "Hosted GoCardless MCP server for Claude, ChatGPT and Cursor. Customers, mandates, payments, subscriptions, refunds. Read-only to start, free plan.",
+  "h1": "GoCardless MCP server",
+  "tagline": "Customers, mandates, payments, subscriptions, refunds, payouts and billing requests for your GoCardless account.",
+  "heroSub": "See why a payment failed, send a customer a link to set up Direct Debit, collect from a mandate, start or cancel a subscription, refund a payment, or reconcile a payout, in your live GoCardless account or your sandbox.",
+  "answer": "Yes, GoCardless works with MCP. Connect GoCardless to Awwtomation with the API key or token GoCardless issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 136 GoCardless tools, read-only until you allow writes.",
+  "intro": [
+    "Every operation of the GoCardless API is here, from mandate imports and blocks to outbound payments and sandbox scenarios, with everyday payment and customer tools loaded first and the rest one search away.",
+    "Teams use it to reconcile money in and money out without switching tabs: the assistant reads GoCardless, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "In GoCardless, open Developers and choose Create access token. Name it Awwtomation, choose Read-Write, and copy the token, because it is shown only once. Paste it into Awwtomation. It already says whether it is live or sandbox, so there is no app to register and no approval to wait for.",
+  "boundaryStep": "Payments, refunds and cancellations take effect the moment the AI calls them, and a live token touches real customers and real money. Use a Read-Only token for a look-only connection, keep teammates on read-only in Awwtomation, or connect a sandbox token first. The connection always says which environment it is on.",
+  "stats": {
+    "tools": 136,
+    "read": 66,
+    "write": 70,
+    "groups": 19,
+    "triggers": 15
+  },
+  "groups": [
+    "Billing requests",
+    "Outbound payments",
+    "Creditors",
+    "Mandates",
+    "Payouts and balances",
+    "Bank accounts",
+    "Customers",
+    "Payments",
+    "Subscriptions",
+    "Blocks",
+    "Instalment schedules",
+    "Mandate imports"
+  ],
+  "tools": [
+    {
+      "name": "gocardless_create_billing_request",
+      "group": "Billing requests",
+      "access": "write",
+      "curated": true,
+      "summary": "Start asking a customer for a payment, a mandate, or both."
+    },
+    {
+      "name": "gocardless_create_billing_request_flow",
+      "group": "Billing requests",
+      "access": "write",
+      "curated": true,
+      "summary": "Get the hosted link a customer opens to complete a billing request."
+    },
+    {
+      "name": "gocardless_create_payment_link",
+      "group": "Billing requests",
+      "access": "write",
+      "curated": true,
+      "summary": "Make a link a customer opens to pay or to set up Direct Debit, the usual way to start with a new customer."
+    },
+    {
+      "name": "gocardless_get_billing_request",
+      "group": "Billing requests",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one billing request by id (BRQ...): status, what it asks for, and the actions still open."
+    },
+    {
+      "name": "gocardless_list_billing_requests",
+      "group": "Billing requests",
+      "access": "read",
+      "curated": true,
+      "summary": "List billing requests: GoCardless's current way to get a mandate or a first payment from a new customer."
+    },
+    {
+      "name": "gocardless_list_outbound_payments",
+      "group": "Outbound payments",
+      "access": "read",
+      "curated": true,
+      "summary": "List money you have sent out."
+    },
+    {
+      "name": "gocardless_list_creditors",
+      "group": "Creditors",
+      "access": "read",
+      "curated": true,
+      "summary": "List the creditors on this account: who the money is collected for."
+    },
+    {
+      "name": "gocardless_cancel_mandate",
+      "group": "Mandates",
+      "access": "write",
+      "curated": true,
+      "summary": "Cancel a mandate at once, with all its payments that can still be cancelled."
+    },
+    {
+      "name": "gocardless_get_mandate",
+      "group": "Mandates",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one mandate by id (MD...): status, scheme, next possible charge date and links to its customer and bank account."
+    },
+    {
+      "name": "gocardless_list_mandates",
+      "group": "Mandates",
+      "access": "read",
+      "curated": true,
+      "summary": "List mandates: the permission to collect from a customer's bank account."
+    },
+    {
+      "name": "gocardless_account_summary",
+      "group": "Payouts and balances",
+      "access": "read",
+      "curated": true,
+      "summary": "The state of the GoCardless account in one call: which environment this is, its creditors and whether they are verified, balances, the latest payouts and recent failed payments."
+    },
+    {
+      "name": "gocardless_get_payout",
+      "group": "Payouts and balances",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one payout by id (PO...): amount, fees, currency, arrival_date and status."
+    },
+    {
+      "name": "gocardless_list_balances",
+      "group": "Payouts and balances",
+      "access": "read",
+      "curated": true,
+      "summary": "A creditor's balances, one row per type and currency: confirmed_funds (not yet in a payout), pending_payouts and pending_payments_submitted."
+    },
+    {
+      "name": "gocardless_list_payout_items",
+      "group": "Payouts and balances",
+      "access": "read",
+      "curated": true,
+      "summary": "List what makes up a payout: each payment, fee, refund and charge back."
+    },
+    {
+      "name": "gocardless_list_payouts",
+      "group": "Payouts and balances",
+      "access": "read",
+      "curated": true,
+      "summary": "List payouts: money GoCardless sends to the creditor's bank account."
+    },
+    {
+      "name": "gocardless_payout_reconciliation",
+      "group": "Payouts and balances",
+      "access": "read",
+      "curated": true,
+      "summary": "Reconcile a payout: the payout plus all its items added up by type (payments, fees, refunds, charge backs), and whether they add up to what was paid out."
+    },
+    {
+      "name": "gocardless_cancel_payment",
+      "group": "Payments",
+      "access": "write",
+      "curated": true,
+      "summary": "Cancel a payment before it reaches the bank."
+    },
+    {
+      "name": "gocardless_cancel_subscription",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": true,
+      "summary": "Cancel a subscription at once: no more payments are created under it."
+    },
+    {
+      "name": "gocardless_create_payment",
+      "group": "Payments",
+      "access": "write",
+      "curated": true,
+      "summary": "Collect a payment from a mandate."
+    },
+    {
+      "name": "gocardless_create_subscription",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": true,
+      "summary": "Collect a set amount on a schedule."
+    },
+    {
+      "name": "gocardless_customer_overview",
+      "group": "Customers",
+      "access": "read",
+      "curated": true,
+      "summary": "Everything about one customer in one call: their record, bank accounts, mandates, recent payments and subscriptions."
+    },
+    {
+      "name": "gocardless_get_customer",
+      "group": "Customers",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one customer by id (CU...): name, email, address and metadata."
+    },
+    {
+      "name": "gocardless_get_payment",
+      "group": "Payments",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one payment by id (PM...): amount, status, charge date and links."
+    },
+    {
+      "name": "gocardless_get_subscription",
+      "group": "Subscriptions",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one subscription by id (SB...): amount, interval, status and its next upcoming_payments."
+    },
+    {
+      "name": "gocardless_list_customer_bank_accounts",
+      "group": "Bank accounts",
+      "access": "read",
+      "curated": true,
+      "summary": "List a customer's bank accounts."
+    },
+    {
+      "name": "gocardless_list_customers",
+      "group": "Customers",
+      "access": "read",
+      "curated": true,
+      "summary": "List customers, newest first."
+    },
+    {
+      "name": "gocardless_list_payments",
+      "group": "Payments",
+      "access": "read",
+      "curated": true,
+      "summary": "List payments, newest first."
+    },
+    {
+      "name": "gocardless_list_subscriptions",
+      "group": "Subscriptions",
+      "access": "read",
+      "curated": true,
+      "summary": "List subscriptions."
+    },
+    {
+      "name": "gocardless_pause_subscription",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": true,
+      "summary": "Pause a subscription: no new payments are created until it resumes."
+    },
+    {
+      "name": "gocardless_payment_overview",
+      "group": "Payments",
+      "access": "read",
+      "curated": true,
+      "summary": "Everything about one payment in one call: amount and status, what happened to it and why (cause and description of the latest event, the answer to why did it fail), its events, its mandate, any refunds and the payout it went into."
+    },
+    {
+      "name": "gocardless_resume_subscription",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": true,
+      "summary": "Resume a paused subscription: payments start being created again, the next one on its earliest_charge_date_after_resume."
+    },
+    {
+      "name": "gocardless_retry_payment",
+      "group": "Payments",
+      "access": "write",
+      "curated": true,
+      "summary": "Collect a failed payment again, from its active mandate."
+    },
+    {
+      "name": "gocardless_update_subscription",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": true,
+      "summary": "Change a subscription's amount, name, payment_reference, metadata or retry_if_possible."
+    },
+    {
+      "name": "gocardless_create_instalment_schedule_with_dates",
+      "group": "Instalment schedules",
+      "access": "write",
+      "curated": true,
+      "summary": "Collect a total in parts on dates you pick."
+    },
+    {
+      "name": "gocardless_list_instalment_schedules",
+      "group": "Instalment schedules",
+      "access": "read",
+      "curated": true,
+      "summary": "List instalment schedules: a set total paid in fixed parts."
+    },
+    {
+      "name": "gocardless_list_events",
+      "group": "Events and webhooks",
+      "access": "read",
+      "curated": true,
+      "summary": "The account's history, newest first: every status change with its cause and description."
+    },
+    {
+      "name": "gocardless_list_refunds",
+      "group": "Refunds",
+      "access": "read",
+      "curated": true,
+      "summary": "List refunds, newest first."
+    },
+    {
+      "name": "gocardless_refund_payment",
+      "group": "Refunds",
+      "access": "write",
+      "curated": true,
+      "summary": "Refund a payment: all that is left, or part of it."
+    },
+    {
+      "name": "gocardless_cancel_billing_request",
+      "group": "Billing requests",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel a billing request that is not yet fulfilled."
+    },
+    {
+      "name": "gocardless_choose_billing_request_currency",
+      "group": "Billing requests",
+      "access": "write",
+      "curated": false,
+      "summary": "Change currency."
+    },
+    {
+      "name": "gocardless_collect_billing_request_bank_account",
+      "group": "Billing requests",
+      "access": "write",
+      "curated": false,
+      "summary": "Collect bank account details."
+    },
+    {
+      "name": "gocardless_collect_billing_request_customer_details",
+      "group": "Billing requests",
+      "access": "write",
+      "curated": false,
+      "summary": "Collect customer details."
+    },
+    {
+      "name": "gocardless_confirm_billing_request_payer_details",
+      "group": "Billing requests",
+      "access": "write",
+      "curated": false,
+      "summary": "Confirm the payer details."
+    },
+    {
+      "name": "gocardless_create_bank_authorisation",
+      "group": "Billing requests",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Bank Authorisation."
+    },
+    {
+      "name": "gocardless_create_billing_request_template",
+      "group": "Billing requests",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Billing Request Template."
+    },
+    {
+      "name": "gocardless_create_billing_request_with_actions",
+      "group": "Billing requests",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Billing Request with Actions."
+    },
+    {
+      "name": "gocardless_fallback_billing_request",
+      "group": "Billing requests",
+      "access": "write",
+      "curated": false,
+      "summary": "Trigger fallback."
+    },
+    {
+      "name": "gocardless_fulfil_billing_request",
+      "group": "Billing requests",
+      "access": "write",
+      "curated": false,
+      "summary": "Finish a billing request once its status is ready_to_fulfil, which executes the payment it asked for."
+    },
+    {
+      "name": "gocardless_get_bank_authorisation",
+      "group": "Billing requests",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a Bank Authorisation."
+    },
+    {
+      "name": "gocardless_get_billing_request_template",
+      "group": "Billing requests",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a single Billing Request Template."
+    },
+    {
+      "name": "gocardless_initialise_billing_request_flow",
+      "group": "Billing requests",
+      "access": "write",
+      "curated": false,
+      "summary": "Initialise a Billing Request Flow."
+    },
+    {
+      "name": "gocardless_list_billing_request_institutions",
+      "group": "Billing requests",
+      "access": "read",
+      "curated": false,
+      "summary": "List institutions for Billing Request."
+    },
+    {
+      "name": "gocardless_list_billing_request_templates",
+      "group": "Billing requests",
+      "access": "read",
+      "curated": false,
+      "summary": "List Billing Request Templates."
+    },
+    {
+      "name": "gocardless_list_institutions",
+      "group": "Billing requests",
+      "access": "read",
+      "curated": false,
+      "summary": "List Institutions."
+    },
+    {
+      "name": "gocardless_notify_billing_request",
+      "group": "Billing requests",
+      "access": "write",
+      "curated": false,
+      "summary": "Email the customer asking them to authorise the billing request."
+    },
+    {
+      "name": "gocardless_select_billing_request_institution",
+      "group": "Billing requests",
+      "access": "write",
+      "curated": false,
+      "summary": "Select institution for a Billing Request."
+    },
+    {
+      "name": "gocardless_update_billing_request_template",
+      "group": "Billing requests",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a Billing Request Template."
+    },
+    {
+      "name": "gocardless_approve_outbound_payment",
+      "group": "Outbound payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Approve an outbound payment whose status is pending_approval, so it is sent."
+    },
+    {
+      "name": "gocardless_cancel_outbound_payment",
+      "group": "Outbound payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel an outbound payment before it is sent."
+    },
+    {
+      "name": "gocardless_create_bank_account_holder_verification",
+      "group": "Outbound payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a bank account holder verification."
+    },
+    {
+      "name": "gocardless_create_outbound_payment",
+      "group": "Outbound payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Send money from your payment account to a recipient."
+    },
+    {
+      "name": "gocardless_create_outbound_payment_import",
+      "group": "Outbound payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an outbound payment import."
+    },
+    {
+      "name": "gocardless_create_outbound_withdrawal",
+      "group": "Outbound payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Move money from your payment account to your own verified business bank account."
+    },
+    {
+      "name": "gocardless_get_bank_account_holder_verification",
+      "group": "Outbound payments",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a bank account holder verification."
+    },
+    {
+      "name": "gocardless_get_outbound_payment",
+      "group": "Outbound payments",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one outbound payment by id (OUT...), with its status and verification result."
+    },
+    {
+      "name": "gocardless_get_outbound_payment_import",
+      "group": "Outbound payments",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an outbound payment import."
+    },
+    {
+      "name": "gocardless_get_outbound_payment_stats",
+      "group": "Outbound payments",
+      "access": "read",
+      "curated": false,
+      "summary": "Overall statistics on your outbound payments."
+    },
+    {
+      "name": "gocardless_list_outbound_payment_import_entries",
+      "group": "Outbound payments",
+      "access": "read",
+      "curated": false,
+      "summary": "List outbound payment import entries."
+    },
+    {
+      "name": "gocardless_list_outbound_payment_imports",
+      "group": "Outbound payments",
+      "access": "read",
+      "curated": false,
+      "summary": "List outbound payment imports."
+    },
+    {
+      "name": "gocardless_update_outbound_payment",
+      "group": "Outbound payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an outbound payment."
+    },
+    {
+      "name": "gocardless_create_creditor",
+      "group": "Creditors",
+      "access": "write",
+      "curated": false,
+      "summary": "Add another creditor."
+    },
+    {
+      "name": "gocardless_create_creditor_bank_account",
+      "group": "Creditors",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a creditor bank account."
+    },
+    {
+      "name": "gocardless_create_scheme_identifier",
+      "group": "Creditors",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a scheme identifier."
+    },
+    {
+      "name": "gocardless_create_verification_detail",
+      "group": "Creditors",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a verification detail."
+    },
+    {
+      "name": "gocardless_disable_creditor_bank_account",
+      "group": "Creditors",
+      "access": "write",
+      "curated": false,
+      "summary": "Disable a creditor bank account."
+    },
+    {
+      "name": "gocardless_get_creditor",
+      "group": "Creditors",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one creditor by id (CR...): its name, address, verification status, default payout accounts and whether it can create refunds."
+    },
+    {
+      "name": "gocardless_get_creditor_bank_account",
+      "group": "Creditors",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a single creditor bank account."
+    },
+    {
+      "name": "gocardless_get_scheme_identifier",
+      "group": "Creditors",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a single scheme identifier."
+    },
+    {
+      "name": "gocardless_list_creditor_bank_accounts",
+      "group": "Creditors",
+      "access": "read",
+      "curated": false,
+      "summary": "List creditor bank accounts."
+    },
+    {
+      "name": "gocardless_list_scheme_identifiers",
+      "group": "Creditors",
+      "access": "read",
+      "curated": false,
+      "summary": "List scheme identifiers."
+    },
+    {
+      "name": "gocardless_list_verification_details",
+      "group": "Creditors",
+      "access": "read",
+      "curated": false,
+      "summary": "List verification details."
+    },
+    {
+      "name": "gocardless_update_creditor",
+      "group": "Creditors",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a creditor."
+    },
+    {
+      "name": "gocardless_create_mandate",
+      "group": "Mandates",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a mandate directly on a customer bank account."
+    },
+    {
+      "name": "gocardless_create_mandate_pdf",
+      "group": "Mandates",
+      "access": "read",
+      "curated": false,
+      "summary": "Make a temporary link to a mandate as a PDF."
+    },
+    {
+      "name": "gocardless_get_funds_availability",
+      "group": "Mandates",
+      "access": "read",
+      "curated": false,
+      "summary": "Funds availability."
+    },
+    {
+      "name": "gocardless_get_transferred_mandate",
+      "group": "Mandates",
+      "access": "read",
+      "curated": false,
+      "summary": "Get updated customer bank details."
+    },
+    {
+      "name": "gocardless_reinstate_mandate",
+      "group": "Mandates",
+      "access": "write",
+      "curated": false,
+      "summary": "Send a cancelled or expired mandate to the banks again."
+    },
+    {
+      "name": "gocardless_update_mandate",
+      "group": "Mandates",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a mandate."
+    },
+    {
+      "name": "gocardless_list_negative_balance_limits",
+      "group": "Payouts and balances",
+      "access": "read",
+      "curated": false,
+      "summary": "List negative balance limits."
+    },
+    {
+      "name": "gocardless_update_payout",
+      "group": "Payouts and balances",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a payout."
+    },
+    {
+      "name": "gocardless_create_customer",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a customer directly."
+    },
+    {
+      "name": "gocardless_create_customer_bank_account",
+      "group": "Bank accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a bank account to a customer directly."
+    },
+    {
+      "name": "gocardless_disable_customer_bank_account",
+      "group": "Bank accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Disable a customer's bank account."
+    },
+    {
+      "name": "gocardless_get_bank_account_details",
+      "group": "Bank accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a customer's full bank details, encrypted so that only your own private key can read them (JSON Web Encryption)."
+    },
+    {
+      "name": "gocardless_get_customer_bank_account",
+      "group": "Bank accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a single customer bank account."
+    },
+    {
+      "name": "gocardless_handle_customer_notification",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Handle a notification."
+    },
+    {
+      "name": "gocardless_lookup_bank_details",
+      "group": "Bank accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Check bank details without storing anything: is the account reachable, and which schemes can reach it."
+    },
+    {
+      "name": "gocardless_remove_customer",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a customer for good."
+    },
+    {
+      "name": "gocardless_update_customer",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a customer's details: name, email, address, language, metadata."
+    },
+    {
+      "name": "gocardless_update_customer_bank_account",
+      "group": "Bank accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a customer bank account."
+    },
+    {
+      "name": "gocardless_update_payment",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a payment's metadata or retry_if_possible."
+    },
+    {
+      "name": "gocardless_add_mandate_import_entry",
+      "group": "Mandate imports",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a mandate import entry."
+    },
+    {
+      "name": "gocardless_cancel_instalment_schedule",
+      "group": "Instalment schedules",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel an instalment schedule at once: no further payments are collected for it."
+    },
+    {
+      "name": "gocardless_cancel_mandate_import",
+      "group": "Mandate imports",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel a mandate import."
+    },
+    {
+      "name": "gocardless_create_block",
+      "group": "Blocks",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a block."
+    },
+    {
+      "name": "gocardless_create_blocks_by_reference",
+      "group": "Blocks",
+      "access": "write",
+      "curated": false,
+      "summary": "Create blocks by reference."
+    },
+    {
+      "name": "gocardless_create_instalment_schedule_with_schedule",
+      "group": "Instalment schedules",
+      "access": "write",
+      "curated": false,
+      "summary": "Collect a total in parts on a regular schedule."
+    },
+    {
+      "name": "gocardless_create_mandate_import",
+      "group": "Mandate imports",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new mandate import."
+    },
+    {
+      "name": "gocardless_disable_block",
+      "group": "Blocks",
+      "access": "write",
+      "curated": false,
+      "summary": "Disable a block."
+    },
+    {
+      "name": "gocardless_enable_block",
+      "group": "Blocks",
+      "access": "write",
+      "curated": false,
+      "summary": "Enable a block."
+    },
+    {
+      "name": "gocardless_get_block",
+      "group": "Blocks",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a single block."
+    },
+    {
+      "name": "gocardless_get_instalment_schedule",
+      "group": "Instalment schedules",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a single instalment schedule."
+    },
+    {
+      "name": "gocardless_get_mandate_import",
+      "group": "Mandate imports",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a mandate import."
+    },
+    {
+      "name": "gocardless_list_blocks",
+      "group": "Blocks",
+      "access": "read",
+      "curated": false,
+      "summary": "List multiple blocks."
+    },
+    {
+      "name": "gocardless_list_mandate_import_entries",
+      "group": "Mandate imports",
+      "access": "read",
+      "curated": false,
+      "summary": "List all mandate import entries."
+    },
+    {
+      "name": "gocardless_submit_mandate_import",
+      "group": "Mandate imports",
+      "access": "write",
+      "curated": false,
+      "summary": "Submit a mandate import."
+    },
+    {
+      "name": "gocardless_update_instalment_schedule",
+      "group": "Instalment schedules",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an instalment schedule."
+    },
+    {
+      "name": "gocardless_create_refund",
+      "group": "Refunds",
+      "access": "write",
+      "curated": false,
+      "summary": "Refund a payment."
+    },
+    {
+      "name": "gocardless_get_event",
+      "group": "Events and webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one event by id (EV...), with what caused it."
+    },
+    {
+      "name": "gocardless_get_refund",
+      "group": "Refunds",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a single refund."
+    },
+    {
+      "name": "gocardless_get_webhook",
+      "group": "Events and webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one webhook delivery with its request and response."
+    },
+    {
+      "name": "gocardless_list_webhooks",
+      "group": "Events and webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "List webhook deliveries, with success or failure."
+    },
+    {
+      "name": "gocardless_retry_webhook",
+      "group": "Events and webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Send a webhook delivery again."
+    },
+    {
+      "name": "gocardless_update_refund",
+      "group": "Refunds",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a refund."
+    },
+    {
+      "name": "gocardless_get_payment_account",
+      "group": "Payment accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a single payment account details."
+    },
+    {
+      "name": "gocardless_get_payment_account_transaction",
+      "group": "Payment accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a single payment account transaction."
+    },
+    {
+      "name": "gocardless_list_payment_account_transactions",
+      "group": "Payment accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "List payment account transactions."
+    },
+    {
+      "name": "gocardless_list_payment_accounts",
+      "group": "Payment accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "List payment accounts."
+    },
+    {
+      "name": "gocardless_get_tax_rate",
+      "group": "Reference data",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a single tax rate."
+    },
+    {
+      "name": "gocardless_list_currency_exchange_rates",
+      "group": "Reference data",
+      "access": "read",
+      "curated": false,
+      "summary": "List exchange rates."
+    },
+    {
+      "name": "gocardless_list_tax_rates",
+      "group": "Reference data",
+      "access": "read",
+      "curated": false,
+      "summary": "List tax rates."
+    },
+    {
+      "name": "gocardless_create_payer_theme",
+      "group": "Branding",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a payer theme associated with a creditor."
+    },
+    {
+      "name": "gocardless_get_export",
+      "group": "Exports",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a single export."
+    },
+    {
+      "name": "gocardless_list_exports",
+      "group": "Exports",
+      "access": "read",
+      "curated": false,
+      "summary": "List exports."
+    },
+    {
+      "name": "gocardless_upload_logo",
+      "group": "Branding",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a logo associated with a creditor."
+    },
+    {
+      "name": "gocardless_run_scenario_simulator",
+      "group": "Sandbox testing",
+      "access": "write",
+      "curated": false,
+      "summary": "Sandbox only: make something happen to a test record, like a payment failing."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "New customer",
+      "description": "A customer is added to the account."
+    },
+    {
+      "label": "New mandate",
+      "description": "A customer sets up a mandate, so payments can be collected from their bank account."
+    },
+    {
+      "label": "Mandate status changed",
+      "description": "A mandate is submitted, activated, cancelled, failed, expired or transferred."
+    },
+    {
+      "label": "New payment",
+      "description": "A payment is created, by hand or by a subscription or instalment schedule."
+    },
+    {
+      "label": "Payment status changed",
+      "description": "A payment is submitted, confirmed, paid out, failed, cancelled or charged back."
+    },
+    {
+      "label": "New subscription",
+      "description": "A new subscription is set up."
+    },
+    {
+      "label": "Subscription status changed",
+      "description": "A subscription creates a payment, is paused or resumed, finishes or is cancelled."
+    },
+    {
+      "label": "New instalment schedule",
+      "description": "A new instalment schedule is set up."
+    },
+    {
+      "label": "New refund",
+      "description": "A refund is created on a payment."
+    },
+    {
+      "label": "Refund status changed",
+      "description": "A refund is paid, settled, bounced or returned."
+    },
+    {
+      "label": "New payout",
+      "description": "GoCardless creates a payout to the bank account."
+    },
+    {
+      "label": "Payout status changed",
+      "description": "A payout is paid or bounces."
+    }
+  ],
+  "fields": [
+    {
+      "label": "Access token",
+      "required": true
+    },
+    {
+      "label": "Signing key ID (only for sending money)",
+      "required": false
+    },
+    {
+      "label": "Signing private key (only for sending money)",
+      "required": false
+    }
+  ],
+  "docsUrl": "https://docs.gocardless.com/docs/getting-started/set-up",
+  "prompts": [
+    {
+      "prompt": "How does my GoCardless account stand: balances, latest payouts and anything that failed this month?",
+      "tools": [
+        "account_summary"
+      ],
+      "answer": "Your balance is 4,280 pounds, with 3 payouts in the last week; the latest was 1,150 pounds yesterday. 2 payments failed this month, both for insufficient funds, totaling 96 pounds."
+    },
+    {
+      "prompt": "Why did this payment fail, and can it be retried?",
+      "tools": [
+        "payment_overview",
+        "retry_payment"
+      ],
+      "answer": "The payment failed because the customer's account had insufficient funds. It can be retried, so I retried it, and it is now submitted and should settle in about 3 business days."
+    },
+    {
+      "prompt": "Who is sam@example.com, do they have an active mandate, and what have they paid?",
+      "tools": [
+        "customer_overview"
+      ],
+      "answer": "Sam has one active Direct Debit mandate, set up in February. They have made 9 successful payments of 24 pounds each, 216 pounds in total, with no failures."
+    },
+    {
+      "prompt": "Send a new customer a link to pay £50 and set up Direct Debit for later",
+      "tools": [
+        "create_payment_link"
+      ]
+    },
+    {
+      "prompt": "Collect £120 from this customer's mandate next week",
+      "tools": [
+        "list_mandates",
+        "create_payment"
+      ]
+    },
+    {
+      "prompt": "Start a £25 monthly subscription on this mandate, charged on the 1st",
+      "tools": [
+        "get_mandate",
+        "create_subscription"
+      ]
+    },
+    {
+      "prompt": "Refund £10 of this payment",
+      "tools": [
+        "refund_payment"
+      ]
+    },
+    {
+      "prompt": "Break down my last payout into payments, fees and refunds",
+      "tools": [
+        "list_payouts",
+        "payout_reconciliation"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for GoCardless?",
+      "a": "Yes. Awwtomation hosts a GoCardless MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect GoCardless to Claude?",
+      "a": "Connect GoCardless in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use GoCardless with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick GoCardless. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in GoCardless?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What does Awwtomation need to connect GoCardless?",
+      "a": "One access token. In GoCardless open Developers, choose Create access token, name it and copy it straight away, because it is shown only once. Paste it into Awwtomation and you are connected. There is no app, redirect URL or review, and the token is stored encrypted and used only on Awwtomation's servers."
+    },
+    {
+      "q": "Does it work with a GoCardless sandbox account?",
+      "a": "Yes. A token made in your sandbox dashboard connects your test account and a live token connects your real one. The token says which, so there is nothing to choose. They are separate accounts with separate ids, and a sandbox connection is a safe way to watch what an agent does. It can also make test events happen, like a payment failing."
+    },
+    {
+      "q": "Can the agent take payments or issue refunds?",
+      "a": "Yes, with a Read-Write token and write actions on. create_payment collects from a mandate and refund_payment refunds all or part of a payment, and on a live connection both move real money. Each of these tools says so in its description, and every create carries an idempotency key so a retry with the same key cannot charge twice. With a Read-Only token or read-only access in Awwtomation, these tools are not available."
+    }
+  ]
+}

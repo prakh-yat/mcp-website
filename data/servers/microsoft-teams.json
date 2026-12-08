@@ -1,0 +1,2137 @@
+{
+  "slug": "microsoft-teams",
+  "name": "Microsoft Teams",
+  "logo": "/connections/microsoft-teams.svg",
+  "category": "ops",
+  "categoryLabel": "Operations",
+  "color": "#7688fe",
+  "seoTitle": "Microsoft Teams MCP Server: Connect to Claude & ChatGPT",
+  "description": "Hosted Microsoft Teams MCP server for Claude and ChatGPT. Microsoft Teams end to end: chats and channels, posts and replies with mentions. Free plan.",
+  "h1": "Microsoft Teams MCP server",
+  "tagline": "Microsoft Teams end to end: chats and channels, posts and replies with mentions, meetings with transcripts and attendance, people and presence, members, tabs, apps and Shifts.",
+  "heroSub": "Catch up on the chats and channels you missed, reply in a thread or message a colleague by email address, pull the transcript of yesterday's meeting, and see who is free right now.",
+  "answer": "Yes, Microsoft Teams works with MCP. Connect Microsoft Teams to Awwtomation with a browser sign-in (OAuth), then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 278 Microsoft Teams tools, read-only until you allow writes.",
+  "intro": [
+    "All of Microsoft Teams in Microsoft Graph for a signed-in work or school account, from teams, channels and chats to messages, meetings, transcripts, presence, tags, tabs, apps and Shifts schedules, plus the Teams events Awwtomation can watch.",
+    "Teams use it to keep projects, people and schedules moving without switching tabs: the assistant reads Microsoft Teams, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "Register an app in the Microsoft Entra admin center for multiple Entra ID tenants, add Awwtomation's Redirect URI under Authentication as a Web platform, copy the Application (client) ID and a client secret Value into Awwtomation, tick what Awwtomation may do in Teams, then click Sign in with Microsoft and approve access on Microsoft's own page.",
+  "boundaryStep": "post_to_channel, send_direct_message and send_chat_message post the moment the AI calls them, and Teams notifies the people in that chat or channel right away. New connections start read-only, only clients ticked on the Awwtomation consent screen reach Teams, and Awwtomation sees only the teams, channels and chats your account is in.",
+  "stats": {
+    "tools": 278,
+    "read": 129,
+    "write": 149,
+    "groups": 18,
+    "triggers": 21
+  },
+  "groups": [
+    "Shifts",
+    "Apps",
+    "Channel messages",
+    "Members",
+    "Meetings",
+    "Channels",
+    "Chats",
+    "Chat messages",
+    "Teams",
+    "Presence",
+    "Tabs",
+    "Subscriptions"
+  ],
+  "tools": [
+    {
+      "name": "teams_get_channel_message",
+      "group": "Channel messages",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one channel message (a top-level post) with its text, sender, mentions, reactions and attachments."
+    },
+    {
+      "name": "teams_list_channel_message_replies",
+      "group": "Channel messages",
+      "access": "read",
+      "curated": true,
+      "summary": "List the replies to a channel message, newest first, with text, sender and time."
+    },
+    {
+      "name": "teams_list_channel_messages",
+      "group": "Channel messages",
+      "access": "read",
+      "curated": true,
+      "summary": "List a channel's messages (top-level posts, newest activity first; replies are separate)."
+    },
+    {
+      "name": "teams_post_to_channel",
+      "group": "Channel messages",
+      "access": "write",
+      "curated": true,
+      "summary": "Post in a Teams channel by team and channel name (or id or link): a new conversation (with an optional subject) or, with replyTo, a reply."
+    },
+    {
+      "name": "teams_read_channel",
+      "group": "Channel messages",
+      "access": "read",
+      "curated": true,
+      "summary": "Read a Teams channel by team and channel name (or id or link): its conversations, latest activity first, each with its replies oldest first, as compact rows (who, when, text, mentions, files, reactions)."
+    },
+    {
+      "name": "teams_reply_to_channel_message",
+      "group": "Channel messages",
+      "access": "write",
+      "curated": true,
+      "summary": "Reply in a channel thread (under an existing message)."
+    },
+    {
+      "name": "teams_send_channel_message",
+      "group": "Channel messages",
+      "access": "write",
+      "curated": true,
+      "summary": "Post a new message (a new conversation) in a channel."
+    },
+    {
+      "name": "teams_list_chat_members",
+      "group": "Members",
+      "access": "read",
+      "curated": true,
+      "summary": "List the people in a chat: displayName, email, userId, roles."
+    },
+    {
+      "name": "teams_list_team_members",
+      "group": "Members",
+      "access": "read",
+      "curated": true,
+      "summary": "List a team's members and owners: displayName, email, userId, roles (owner, guest or empty for member)."
+    },
+    {
+      "name": "teams_create_online_meeting",
+      "group": "Meetings",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a Teams meeting link (not a calendar event): subject, startDateTime, endDateTime (ISO, e.g. 2026-11-02T15:00:00Z), participants, lobby and recording options."
+    },
+    {
+      "name": "teams_find_online_meeting",
+      "group": "Meetings",
+      "access": "read",
+      "curated": true,
+      "summary": "Find a Teams meeting by its join link or meeting ID: give joinWebUrl (the https://teams.microsoft.com/l/meetup-join/..."
+    },
+    {
+      "name": "teams_get_meeting_transcript",
+      "group": "Meetings",
+      "access": "read",
+      "curated": true,
+      "summary": "A Teams meeting's transcript as plain speaker lines (\"Ada Lovelace: we ship Friday\"), from the meeting's join link, numeric meeting ID or online meeting id: finds the meeting, its latest transcript (or transcriptId) and reads it."
+    },
+    {
+      "name": "teams_get_meeting_transcript_content",
+      "group": "Meetings",
+      "access": "read",
+      "curated": true,
+      "summary": "The transcript text (WebVTT: who said what, with times)."
+    },
+    {
+      "name": "teams_list_attendance_reports",
+      "group": "Meetings",
+      "access": "read",
+      "curated": true,
+      "summary": "List the attendance reports of a meeting (one per time it ran): id, meetingStartDateTime, meetingEndDateTime, totalParticipantCount."
+    },
+    {
+      "name": "teams_list_meeting_transcripts",
+      "group": "Meetings",
+      "access": "read",
+      "curated": true,
+      "summary": "List a meeting's transcripts: id, createdDateTime, endDateTime."
+    },
+    {
+      "name": "teams_meeting_attendance",
+      "group": "Meetings",
+      "access": "read",
+      "curated": true,
+      "summary": "Who attended a Teams meeting and for how long, from its join link, numeric meeting ID or online meeting id: the latest attendance report (or reportId) with each attendee's name, email, role, minutes present and join and leave times."
+    },
+    {
+      "name": "teams_create_channel",
+      "group": "Channels",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a channel in a team: displayName (required, up to 50 characters, no # % & * { } / \\ : < > ? + | ' \"), description, membershipType (standard default, private or shared; private and shared need members with an owner)."
+    },
+    {
+      "name": "teams_create_chat",
+      "group": "Chats",
+      "access": "write",
+      "curated": true,
+      "summary": "Start a chat: chatType oneOnOne (exactly two people: the signed-in user and one other; an existing one-on-one chat is returned instead of a new one) or group (three or more, optional topic)."
+    },
+    {
+      "name": "teams_get_channel",
+      "group": "Channels",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one channel: displayName, description, membershipType, email, webUrl, isArchived, createdDateTime."
+    },
+    {
+      "name": "teams_get_chat",
+      "group": "Chats",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one chat: topic, chatType, members count, webUrl, onlineMeetingInfo (for meeting chats) and the signed-in user's viewpoint (hidden, last read time)."
+    },
+    {
+      "name": "teams_list_channels",
+      "group": "Channels",
+      "access": "read",
+      "curated": true,
+      "summary": "List a team's channels: id, displayName, description, membershipType (standard, private, shared), webUrl, isArchived."
+    },
+    {
+      "name": "teams_list_chats",
+      "group": "Chats",
+      "access": "read",
+      "curated": true,
+      "summary": "List the signed-in user's chats (one-on-one, group and meeting chats), most recent first: id, topic, chatType, webUrl and the last message (lastMessagePreview: from, text, time) with whether it is unread."
+    },
+    {
+      "name": "teams_mark_chat_read",
+      "group": "Chats",
+      "access": "write",
+      "curated": true,
+      "summary": "Mark a chat as read for the signed-in user."
+    },
+    {
+      "name": "teams_recent_chats",
+      "group": "Chats",
+      "access": "read",
+      "curated": true,
+      "summary": "What is new in the signed-in user's Teams chats: their chats, most recent first, each with the latest message (who, what, when), whether it is unread, the people in it and its chat id."
+    },
+    {
+      "name": "teams_find_channels",
+      "group": "Teams",
+      "access": "read",
+      "curated": true,
+      "summary": "Find teams and channels by name: the signed-in user's teams (filtered by team) with their channels (filtered by channel): ids, names, membershipType (standard, private, shared) and links."
+    },
+    {
+      "name": "teams_get_chat_message",
+      "group": "Chat messages",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one chat message with its text, sender, mentions, reactions, attachments and edit history."
+    },
+    {
+      "name": "teams_get_team",
+      "group": "Teams",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one team: displayName, description, visibility, isArchived, webUrl, and its member, messaging, fun and guest settings."
+    },
+    {
+      "name": "teams_list_chat_messages",
+      "group": "Chat messages",
+      "access": "read",
+      "curated": true,
+      "summary": "List a chat's messages, newest first, with readable text, sender, time, mentions, reactions and attachments."
+    },
+    {
+      "name": "teams_list_my_teams",
+      "group": "Teams",
+      "access": "read",
+      "curated": true,
+      "summary": "List the teams the signed-in user is a member of: id, displayName, description, webUrl, isArchived."
+    },
+    {
+      "name": "teams_react_to_chat_message",
+      "group": "Chat messages",
+      "access": "write",
+      "curated": true,
+      "summary": "Add a reaction to a chat message: reactionType is an emoji (👍 ❤️ 😆 😮 😢 😡) or like, heart, laugh, surprised, sad, angry."
+    },
+    {
+      "name": "teams_read_chat",
+      "group": "Chat messages",
+      "access": "read",
+      "curated": true,
+      "summary": "Read a Teams chat as compact rows, oldest first: who wrote what and when, with mentions, files and reactions."
+    },
+    {
+      "name": "teams_send_chat_message",
+      "group": "Chat messages",
+      "access": "write",
+      "curated": true,
+      "summary": "Send a message in a chat (one-on-one, group or meeting chat)."
+    },
+    {
+      "name": "teams_send_direct_message",
+      "group": "Chat messages",
+      "access": "write",
+      "curated": true,
+      "summary": "Message people in Teams by email address: one person goes to your one-on-one chat with them (started if needed); several go to the group chat with exactly them, or a new group chat (topic names it)."
+    },
+    {
+      "name": "teams_update_chat_message",
+      "group": "Chat messages",
+      "access": "write",
+      "curated": true,
+      "summary": "Edit a chat message the signed-in user sent: give the new text, markdown or html."
+    },
+    {
+      "name": "teams_get_my_presence",
+      "group": "Presence",
+      "access": "read",
+      "curated": true,
+      "summary": "The signed-in user's presence: availability (Available, Busy, DoNotDisturb, BeRightBack, Away, Offline) and activity (InACall, InAMeeting, Presenting...), plus the status message."
+    },
+    {
+      "name": "teams_get_user_presence",
+      "group": "Presence",
+      "access": "read",
+      "curated": true,
+      "summary": "Someone's Teams presence by email address or user id: availability (Available, Busy, DoNotDisturb, BeRightBack, Away, Offline), activity and status message."
+    },
+    {
+      "name": "teams_set_status",
+      "group": "Presence",
+      "access": "write",
+      "curated": true,
+      "summary": "Set how the signed-in user shows in Teams in one call: availability (Available, Busy, DoNotDisturb, BeRightBack, Away, Offline) for a duration (30m, 1h, 1 day), and/or the status message (with when it ends)."
+    },
+    {
+      "name": "teams_find_people",
+      "group": "People",
+      "access": "read",
+      "curated": true,
+      "summary": "Find people in the organization by name or email address, with their Teams presence (available, busy, away...) and status message: user id (what mentions and chats need), name, email, job title."
+    },
+    {
+      "name": "teams_get_profile",
+      "group": "People",
+      "access": "read",
+      "curated": true,
+      "summary": "The signed-in user's profile: id (the user id mentions and chats use), displayName, mail, userPrincipalName, jobTitle."
+    },
+    {
+      "name": "teams_list_users",
+      "group": "People",
+      "access": "read",
+      "curated": true,
+      "summary": "Find people in the organization by name or email address (for mentions, chats and team membership): id, displayName, mail, userPrincipalName, jobTitle."
+    },
+    {
+      "name": "teams_list_channel_files",
+      "group": "Files",
+      "access": "read",
+      "curated": true,
+      "summary": "The files in a Teams channel's Files tab, by team and channel name (or id or link), optionally a subfolder path: name, file or folder, size, link, last change and who made it."
+    },
+    {
+      "name": "teams_search_messages",
+      "group": "Search",
+      "access": "read",
+      "curated": true,
+      "summary": "Search the signed-in user's Teams messages (chats, and channels when the connection may read channel messages) with Microsoft Search: words, \"an exact phrase\", from:ada, sent>=2026-10-01."
+    },
+    {
+      "name": "teams_batch_read",
+      "group": "Other",
+      "access": "read",
+      "curated": true,
+      "summary": "Run up to 20 Teams read (GET) requests in one Microsoft Graph $batch, e.g. several chats' latest messages: [{ \"url\": \"/chats/19:abc@thread.v2/messages?$top=5\" }, ...]."
+    },
+    {
+      "name": "teams_approve_offer_shift_request",
+      "group": "Shifts",
+      "access": "write",
+      "curated": false,
+      "summary": "A manager approves an offer shift request (body message: an optional note to the requester)."
+    },
+    {
+      "name": "teams_approve_open_shift_change_request",
+      "group": "Shifts",
+      "access": "write",
+      "curated": false,
+      "summary": "A manager approves an open shift change request (body message: an optional note to the requester)."
+    },
+    {
+      "name": "teams_approve_swap_shifts_change_request",
+      "group": "Shifts",
+      "access": "write",
+      "curated": false,
+      "summary": "A manager approves a swap shifts change request (body message: an optional note to the requester)."
+    },
+    {
+      "name": "teams_approve_time_off_request",
+      "group": "Shifts",
+      "access": "write",
+      "curated": false,
+      "summary": "A manager approves a time off request (body message: an optional note to the requester)."
+    },
+    {
+      "name": "teams_clock_in",
+      "group": "Shifts",
+      "access": "write",
+      "curated": false,
+      "summary": "Clock the signed-in user in (starts a time card): optional isAtApprovedLocation, notes, onBehalfOfUserId (a manager clocking someone in)."
+    },
+    {
+      "name": "teams_clock_out",
+      "group": "Shifts",
+      "access": "write",
+      "curated": false,
+      "summary": "Clock out of a time card."
+    },
+    {
+      "name": "teams_confirm_time_card",
+      "group": "Shifts",
+      "access": "write",
+      "curated": false,
+      "summary": "Confirm a time card (the worker agrees it is right)."
+    },
+    {
+      "name": "teams_create_day_note",
+      "group": "Shifts",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a note to a day of the schedule: dayNoteDate (YYYY-MM-DD) and sharedDayNote { contentType, content }."
+    },
+    {
+      "name": "teams_create_offer_shift_request",
+      "group": "Shifts",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an offer shift request in the schedule."
+    },
+    {
+      "name": "teams_create_open_shift",
+      "group": "Shifts",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an open shift in the schedule."
+    },
+    {
+      "name": "teams_create_open_shift_change_request",
+      "group": "Shifts",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an open shift change request in the schedule."
+    },
+    {
+      "name": "teams_create_scheduling_group",
+      "group": "Shifts",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a scheduling group in the schedule."
+    },
+    {
+      "name": "teams_create_shift",
+      "group": "Shifts",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a shift in the schedule."
+    },
+    {
+      "name": "teams_create_swap_shifts_change_request",
+      "group": "Shifts",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a swap shifts change request in the schedule."
+    },
+    {
+      "name": "teams_create_time_card",
+      "group": "Shifts",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a time card in the schedule."
+    },
+    {
+      "name": "teams_create_time_off",
+      "group": "Shifts",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a time off in the schedule."
+    },
+    {
+      "name": "teams_create_time_off_reason",
+      "group": "Shifts",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a time off reason in the schedule."
+    },
+    {
+      "name": "teams_create_time_off_request",
+      "group": "Shifts",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a time off request in the schedule."
+    },
+    {
+      "name": "teams_create_workforce_integration",
+      "group": "Shifts",
+      "access": "write",
+      "curated": false,
+      "summary": "Register a workforce integration for Shifts (administrator): displayName, apiVersion, url, encryption, supportedEntities."
+    },
+    {
+      "name": "teams_decline_offer_shift_request",
+      "group": "Shifts",
+      "access": "write",
+      "curated": false,
+      "summary": "A manager declines an offer shift request (body message: an optional note to the requester)."
+    },
+    {
+      "name": "teams_decline_open_shift_change_request",
+      "group": "Shifts",
+      "access": "write",
+      "curated": false,
+      "summary": "A manager declines an open shift change request (body message: an optional note to the requester)."
+    },
+    {
+      "name": "teams_decline_swap_shifts_change_request",
+      "group": "Shifts",
+      "access": "write",
+      "curated": false,
+      "summary": "A manager declines a swap shifts change request (body message: an optional note to the requester)."
+    },
+    {
+      "name": "teams_decline_time_off_request",
+      "group": "Shifts",
+      "access": "write",
+      "curated": false,
+      "summary": "A manager declines a time off request (body message: an optional note to the requester)."
+    },
+    {
+      "name": "teams_delete_day_note",
+      "group": "Shifts",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a day note."
+    },
+    {
+      "name": "teams_delete_open_shift",
+      "group": "Shifts",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an open shift."
+    },
+    {
+      "name": "teams_delete_scheduling_group",
+      "group": "Shifts",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a scheduling group."
+    },
+    {
+      "name": "teams_delete_shift",
+      "group": "Shifts",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a shift."
+    },
+    {
+      "name": "teams_delete_time_card",
+      "group": "Shifts",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a time card."
+    },
+    {
+      "name": "teams_delete_time_off",
+      "group": "Shifts",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a time off."
+    },
+    {
+      "name": "teams_delete_time_off_reason",
+      "group": "Shifts",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a time off reason."
+    },
+    {
+      "name": "teams_delete_time_off_request",
+      "group": "Shifts",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a time off request."
+    },
+    {
+      "name": "teams_delete_workforce_integration",
+      "group": "Shifts",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a workforce integration."
+    },
+    {
+      "name": "teams_end_break",
+      "group": "Shifts",
+      "access": "write",
+      "curated": false,
+      "summary": "End the current break on a time card."
+    },
+    {
+      "name": "teams_get_day_note",
+      "group": "Shifts",
+      "access": "read",
+      "curated": false,
+      "summary": "One day note."
+    },
+    {
+      "name": "teams_get_offer_shift_request",
+      "group": "Shifts",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one offer shift request."
+    },
+    {
+      "name": "teams_get_open_shift",
+      "group": "Shifts",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one open shift."
+    },
+    {
+      "name": "teams_get_open_shift_change_request",
+      "group": "Shifts",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one open shift change request."
+    },
+    {
+      "name": "teams_get_schedule",
+      "group": "Shifts",
+      "access": "read",
+      "curated": false,
+      "summary": "A team's Shifts schedule settings: enabled, timeZone, provisionStatus, and whether swaps, offers, open shifts and time off requests are allowed."
+    },
+    {
+      "name": "teams_get_scheduling_group",
+      "group": "Shifts",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one scheduling group."
+    },
+    {
+      "name": "teams_get_shift",
+      "group": "Shifts",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one shift."
+    },
+    {
+      "name": "teams_get_swap_shifts_change_request",
+      "group": "Shifts",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one swap shifts change request."
+    },
+    {
+      "name": "teams_get_time_card",
+      "group": "Shifts",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one time card."
+    },
+    {
+      "name": "teams_get_time_off",
+      "group": "Shifts",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one time off."
+    },
+    {
+      "name": "teams_get_time_off_reason",
+      "group": "Shifts",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one time off reason."
+    },
+    {
+      "name": "teams_get_time_off_request",
+      "group": "Shifts",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one time off request."
+    },
+    {
+      "name": "teams_get_workforce_integration",
+      "group": "Shifts",
+      "access": "read",
+      "curated": false,
+      "summary": "One workforce integration."
+    },
+    {
+      "name": "teams_list_day_notes",
+      "group": "Shifts",
+      "access": "read",
+      "curated": false,
+      "summary": "List the notes managers left on days of the schedule."
+    },
+    {
+      "name": "teams_list_offer_shift_requests",
+      "group": "Shifts",
+      "access": "read",
+      "curated": false,
+      "summary": "List the schedule's offer shift requests."
+    },
+    {
+      "name": "teams_list_open_shift_change_requests",
+      "group": "Shifts",
+      "access": "read",
+      "curated": false,
+      "summary": "List the schedule's open shift change requests."
+    },
+    {
+      "name": "teams_list_open_shifts",
+      "group": "Shifts",
+      "access": "read",
+      "curated": false,
+      "summary": "List the schedule's open shifts."
+    },
+    {
+      "name": "teams_list_scheduling_groups",
+      "group": "Shifts",
+      "access": "read",
+      "curated": false,
+      "summary": "List the schedule's scheduling groups."
+    },
+    {
+      "name": "teams_list_shifts",
+      "group": "Shifts",
+      "access": "read",
+      "curated": false,
+      "summary": "List the schedule's shifts."
+    },
+    {
+      "name": "teams_list_swap_shifts_change_requests",
+      "group": "Shifts",
+      "access": "read",
+      "curated": false,
+      "summary": "List the schedule's swap shifts change requests."
+    },
+    {
+      "name": "teams_list_time_cards",
+      "group": "Shifts",
+      "access": "read",
+      "curated": false,
+      "summary": "List the schedule's time cards."
+    },
+    {
+      "name": "teams_list_time_off_reasons",
+      "group": "Shifts",
+      "access": "read",
+      "curated": false,
+      "summary": "List the schedule's time off reasons."
+    },
+    {
+      "name": "teams_list_time_off_requests",
+      "group": "Shifts",
+      "access": "read",
+      "curated": false,
+      "summary": "List the schedule's time off requests."
+    },
+    {
+      "name": "teams_list_times_off",
+      "group": "Shifts",
+      "access": "read",
+      "curated": false,
+      "summary": "List the schedule's times off."
+    },
+    {
+      "name": "teams_list_workforce_integrations",
+      "group": "Shifts",
+      "access": "read",
+      "curated": false,
+      "summary": "List the Shifts workforce integrations (links to outside scheduling systems)."
+    },
+    {
+      "name": "teams_replace_day_note",
+      "group": "Shifts",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace a day note."
+    },
+    {
+      "name": "teams_replace_open_shift",
+      "group": "Shifts",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace an open shift."
+    },
+    {
+      "name": "teams_replace_scheduling_group",
+      "group": "Shifts",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace a scheduling group."
+    },
+    {
+      "name": "teams_replace_shift",
+      "group": "Shifts",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace a shift."
+    },
+    {
+      "name": "teams_replace_time_card",
+      "group": "Shifts",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace a time card."
+    },
+    {
+      "name": "teams_replace_time_off",
+      "group": "Shifts",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace a time off."
+    },
+    {
+      "name": "teams_replace_time_off_reason",
+      "group": "Shifts",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace a time off reason."
+    },
+    {
+      "name": "teams_set_schedule",
+      "group": "Shifts",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or replace a team's Shifts schedule: enabled, timeZone (IANA, e.g. America/Chicago) and the request settings."
+    },
+    {
+      "name": "teams_share_schedule",
+      "group": "Shifts",
+      "access": "write",
+      "curated": false,
+      "summary": "Share (publish) the schedule for a time range so members see their shifts: notifyTeam, startDateTime, endDateTime."
+    },
+    {
+      "name": "teams_start_break",
+      "group": "Shifts",
+      "access": "write",
+      "curated": false,
+      "summary": "Start a break on a time card."
+    },
+    {
+      "name": "teams_update_workforce_integration",
+      "group": "Shifts",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a workforce integration."
+    },
+    {
+      "name": "teams_delete_catalog_app",
+      "group": "Apps",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an app from the organization's catalog (an administrator, or the submitter for their own pending app)."
+    },
+    {
+      "name": "teams_delete_catalog_app_definition",
+      "group": "Apps",
+      "access": "write",
+      "curated": false,
+      "summary": "Withdraw a submitted app version that is still waiting for review."
+    },
+    {
+      "name": "teams_get_catalog_app_bot",
+      "group": "Apps",
+      "access": "read",
+      "curated": false,
+      "summary": "The bot of a catalog app version (its Microsoft App ID)."
+    },
+    {
+      "name": "teams_get_chat_app",
+      "group": "Apps",
+      "access": "read",
+      "curated": false,
+      "summary": "One app installation in a chat."
+    },
+    {
+      "name": "teams_get_my_app",
+      "group": "Apps",
+      "access": "read",
+      "curated": false,
+      "summary": "One app the signed-in user installed."
+    },
+    {
+      "name": "teams_get_my_app_chat",
+      "group": "Apps",
+      "access": "read",
+      "curated": false,
+      "summary": "The one-on-one chat between the signed-in user and a personal app (its bot)."
+    },
+    {
+      "name": "teams_get_team_app",
+      "group": "Apps",
+      "access": "read",
+      "curated": false,
+      "summary": "One app installation in a team."
+    },
+    {
+      "name": "teams_install_chat_app",
+      "group": "Apps",
+      "access": "write",
+      "curated": false,
+      "summary": "Install an app in a chat: teamsApp@odata.bind (or appId)."
+    },
+    {
+      "name": "teams_install_my_app",
+      "group": "Apps",
+      "access": "write",
+      "curated": false,
+      "summary": "Install an app for the signed-in user (personal scope): teamsApp@odata.bind (or appId)."
+    },
+    {
+      "name": "teams_install_team_app",
+      "group": "Apps",
+      "access": "write",
+      "curated": false,
+      "summary": "Install an app in a team: teamsApp@odata.bind."
+    },
+    {
+      "name": "teams_list_catalog_apps",
+      "group": "Apps",
+      "access": "read",
+      "curated": false,
+      "summary": "List apps in the organization's Teams app catalog: id, externalId, displayName, distributionMethod (store, organization, sideloaded)."
+    },
+    {
+      "name": "teams_list_chat_apps",
+      "group": "Apps",
+      "access": "read",
+      "curated": false,
+      "summary": "List the apps installed in a chat; $expand=teamsAppDefinition names them."
+    },
+    {
+      "name": "teams_list_chat_permission_grants",
+      "group": "Apps",
+      "access": "read",
+      "curated": false,
+      "summary": "Apps that hold resource-specific permissions on this chat."
+    },
+    {
+      "name": "teams_list_my_apps",
+      "group": "Apps",
+      "access": "read",
+      "curated": false,
+      "summary": "List the apps the signed-in user installed for themselves (personal scope); $expand=teamsAppDefinition names them."
+    },
+    {
+      "name": "teams_list_team_apps",
+      "group": "Apps",
+      "access": "read",
+      "curated": false,
+      "summary": "List the apps installed in a team; $expand=teamsAppDefinition names them."
+    },
+    {
+      "name": "teams_list_team_permission_grants",
+      "group": "Apps",
+      "access": "read",
+      "curated": false,
+      "summary": "Apps that hold resource-specific permissions on this team."
+    },
+    {
+      "name": "teams_publish_catalog_app",
+      "group": "Apps",
+      "access": "write",
+      "curated": false,
+      "summary": "Publish a custom app to the organization's catalog from its app package (.zip, base64)."
+    },
+    {
+      "name": "teams_review_catalog_app",
+      "group": "Apps",
+      "access": "write",
+      "curated": false,
+      "summary": "An administrator approves or rejects an app submitted for review: publishingState published or rejected."
+    },
+    {
+      "name": "teams_send_activity_notification_to_recipients",
+      "group": "Apps",
+      "access": "write",
+      "curated": false,
+      "summary": "Send one activity feed notification to several people."
+    },
+    {
+      "name": "teams_send_chat_activity_notification",
+      "group": "Apps",
+      "access": "write",
+      "curated": false,
+      "summary": "Send an activity feed notification about a chat."
+    },
+    {
+      "name": "teams_send_team_activity_notification",
+      "group": "Apps",
+      "access": "write",
+      "curated": false,
+      "summary": "Send an activity feed notification about a team."
+    },
+    {
+      "name": "teams_send_user_activity_notification",
+      "group": "Apps",
+      "access": "write",
+      "curated": false,
+      "summary": "Send an activity feed notification to one person: topic, activityType, previewText."
+    },
+    {
+      "name": "teams_uninstall_chat_app",
+      "group": "Apps",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove an app from a chat."
+    },
+    {
+      "name": "teams_uninstall_my_app",
+      "group": "Apps",
+      "access": "write",
+      "curated": false,
+      "summary": "Uninstall one of the signed-in user's personal apps."
+    },
+    {
+      "name": "teams_uninstall_team_app",
+      "group": "Apps",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove an app from a team."
+    },
+    {
+      "name": "teams_update_catalog_app",
+      "group": "Apps",
+      "access": "write",
+      "curated": false,
+      "summary": "Upload a new version of a custom catalog app (package .zip as base64)."
+    },
+    {
+      "name": "teams_upgrade_chat_app",
+      "group": "Apps",
+      "access": "write",
+      "curated": false,
+      "summary": "Upgrade an app installed in a chat."
+    },
+    {
+      "name": "teams_upgrade_my_app",
+      "group": "Apps",
+      "access": "write",
+      "curated": false,
+      "summary": "Upgrade one of the signed-in user's personal apps to its latest version."
+    },
+    {
+      "name": "teams_upgrade_team_app",
+      "group": "Apps",
+      "access": "write",
+      "curated": false,
+      "summary": "Upgrade an app installed in a team to its latest version."
+    },
+    {
+      "name": "teams_delete_channel_message",
+      "group": "Channel messages",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a channel message the signed-in user sent."
+    },
+    {
+      "name": "teams_delete_channel_message_reply",
+      "group": "Channel messages",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a reply the signed-in user sent (restorable)."
+    },
+    {
+      "name": "teams_get_channel_message_hosted_content",
+      "group": "Channel messages",
+      "access": "read",
+      "curated": false,
+      "summary": "Details of one embedded image or snippet in a channel message."
+    },
+    {
+      "name": "teams_get_channel_message_hosted_content_value",
+      "group": "Channel messages",
+      "access": "read",
+      "curated": false,
+      "summary": "The embedded image itself (shown as an image) or the snippet's text."
+    },
+    {
+      "name": "teams_get_channel_message_reply",
+      "group": "Channel messages",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one reply in a channel thread."
+    },
+    {
+      "name": "teams_get_channel_reply_hosted_content",
+      "group": "Channel messages",
+      "access": "read",
+      "curated": false,
+      "summary": "Details of one embedded image or snippet in a reply."
+    },
+    {
+      "name": "teams_get_channel_reply_hosted_content_value",
+      "group": "Channel messages",
+      "access": "read",
+      "curated": false,
+      "summary": "The image embedded in a reply (shown as an image) or the snippet's text."
+    },
+    {
+      "name": "teams_list_channel_message_changes",
+      "group": "Channel messages",
+      "access": "read",
+      "curated": false,
+      "summary": "Track new and changed channel messages: the first call returns messages and an @odata.deltaLink; later calls with that link as cursor return only what changed since."
+    },
+    {
+      "name": "teams_list_channel_message_hosted_contents",
+      "group": "Channel messages",
+      "access": "read",
+      "curated": false,
+      "summary": "List the images and code snippets embedded in a channel message."
+    },
+    {
+      "name": "teams_list_channel_reply_changes",
+      "group": "Channel messages",
+      "access": "read",
+      "curated": false,
+      "summary": "Track new and changed replies to one channel message (delta round; pass @odata.deltaLink as cursor next time)."
+    },
+    {
+      "name": "teams_list_channel_reply_hosted_contents",
+      "group": "Channel messages",
+      "access": "read",
+      "curated": false,
+      "summary": "List the images and snippets embedded in a reply."
+    },
+    {
+      "name": "teams_react_to_channel_message",
+      "group": "Channel messages",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a reaction to a channel message: reactionType is an emoji (👍 ❤️ 😆 😮 😢 😡) or like, heart, laugh, surprised, sad, angry."
+    },
+    {
+      "name": "teams_react_to_channel_message_reply",
+      "group": "Channel messages",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a reaction to a reply (reactionType: an emoji or like, heart, laugh, surprised, sad, angry)."
+    },
+    {
+      "name": "teams_remove_channel_message_reaction",
+      "group": "Channel messages",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove the signed-in user's reaction from a channel message (reactionType as it was set)."
+    },
+    {
+      "name": "teams_remove_channel_reply_reaction",
+      "group": "Channel messages",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove the signed-in user's reaction from a reply."
+    },
+    {
+      "name": "teams_restore_channel_message",
+      "group": "Channel messages",
+      "access": "write",
+      "curated": false,
+      "summary": "Restore a channel message that was deleted with delete_channel_message."
+    },
+    {
+      "name": "teams_restore_channel_message_reply",
+      "group": "Channel messages",
+      "access": "write",
+      "curated": false,
+      "summary": "Restore a deleted reply."
+    },
+    {
+      "name": "teams_update_channel_message",
+      "group": "Channel messages",
+      "access": "write",
+      "curated": false,
+      "summary": "Edit a channel message the signed-in user sent: give the new text, markdown or html (and mentions to keep)."
+    },
+    {
+      "name": "teams_update_channel_message_reply",
+      "group": "Channel messages",
+      "access": "write",
+      "curated": false,
+      "summary": "Edit a reply the signed-in user sent in a channel thread."
+    },
+    {
+      "name": "teams_add_channel_member",
+      "group": "Members",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a person to a private or shared channel: user (email address or user id) and roles ([] or [\"owner\"])."
+    },
+    {
+      "name": "teams_add_chat_member",
+      "group": "Members",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a person to a group chat: user (email address or user id), and how much history they see (visibleHistoryStartDateTime: an ISO date-time; leave out for none, 0001-01-01T00:00:00Z for all)."
+    },
+    {
+      "name": "teams_add_team_member",
+      "group": "Members",
+      "access": "write",
+      "curated": false,
+      "summary": "Add one person to a team: user (an email address or user id) and roles ([] for member, [\"owner\"] for owner)."
+    },
+    {
+      "name": "teams_add_team_members",
+      "group": "Members",
+      "access": "write",
+      "curated": false,
+      "summary": "Add several people to a team in one call: users (email addresses or user ids) and roles for all of them."
+    },
+    {
+      "name": "teams_get_channel_member",
+      "group": "Members",
+      "access": "read",
+      "curated": false,
+      "summary": "One channel membership."
+    },
+    {
+      "name": "teams_get_channel_shared_team",
+      "group": "Members",
+      "access": "read",
+      "curated": false,
+      "summary": "One team a shared channel is shared with."
+    },
+    {
+      "name": "teams_get_chat_member",
+      "group": "Members",
+      "access": "read",
+      "curated": false,
+      "summary": "One chat membership."
+    },
+    {
+      "name": "teams_get_tag_member",
+      "group": "Members",
+      "access": "read",
+      "curated": false,
+      "summary": "One person in a tag."
+    },
+    {
+      "name": "teams_get_team_member",
+      "group": "Members",
+      "access": "read",
+      "curated": false,
+      "summary": "One team membership."
+    },
+    {
+      "name": "teams_list_channel_all_members",
+      "group": "Members",
+      "access": "read",
+      "curated": false,
+      "summary": "Everyone who can reach a channel, including people from teams a shared channel is shared with."
+    },
+    {
+      "name": "teams_list_channel_members",
+      "group": "Members",
+      "access": "read",
+      "curated": false,
+      "summary": "List a channel's direct members (private and shared channels have their own; standard channels list the team)."
+    },
+    {
+      "name": "teams_list_channel_shared_team_members",
+      "group": "Members",
+      "access": "read",
+      "curated": false,
+      "summary": "People of a team a channel is shared with who can reach the channel."
+    },
+    {
+      "name": "teams_list_channel_shared_teams",
+      "group": "Members",
+      "access": "read",
+      "curated": false,
+      "summary": "For a shared channel: the teams it is shared with."
+    },
+    {
+      "name": "teams_list_tag_members",
+      "group": "Members",
+      "access": "read",
+      "curated": false,
+      "summary": "List the people in a tag (userId, displayName)."
+    },
+    {
+      "name": "teams_remove_channel_member",
+      "group": "Members",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a person from a private or shared channel."
+    },
+    {
+      "name": "teams_remove_chat_member",
+      "group": "Members",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a person from a group chat."
+    },
+    {
+      "name": "teams_remove_tag_member",
+      "group": "Members",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a person from a tag."
+    },
+    {
+      "name": "teams_remove_team_member",
+      "group": "Members",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove one person from a team."
+    },
+    {
+      "name": "teams_remove_team_members",
+      "group": "Members",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove several people from a team in one call: users (email addresses or user ids)."
+    },
+    {
+      "name": "teams_unshare_channel_from_team",
+      "group": "Members",
+      "access": "write",
+      "curated": false,
+      "summary": "Stop sharing a shared channel with a team."
+    },
+    {
+      "name": "teams_update_channel_member",
+      "group": "Members",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a channel member's role: roles [\"owner\"] or []."
+    },
+    {
+      "name": "teams_update_team_member",
+      "group": "Members",
+      "access": "write",
+      "curated": false,
+      "summary": "Make a member an owner or back: roles [\"owner\"] or []."
+    },
+    {
+      "name": "teams_create_or_get_online_meeting",
+      "group": "Meetings",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a meeting tied to your own externalId, or return the one already made with it (safe to retry): externalId, subject, startDateTime, endDateTime, participants."
+    },
+    {
+      "name": "teams_delete_online_meeting",
+      "group": "Meetings",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a meeting the signed-in user organized."
+    },
+    {
+      "name": "teams_get_attendance_report",
+      "group": "Meetings",
+      "access": "read",
+      "curated": false,
+      "summary": "One attendance report; $expand=attendanceRecords includes who joined, when, for how long and their role."
+    },
+    {
+      "name": "teams_get_live_event_attendee_report",
+      "group": "Meetings",
+      "access": "read",
+      "curated": false,
+      "summary": "The attendee report of a Teams live event (CSV text)."
+    },
+    {
+      "name": "teams_get_meeting_recording",
+      "group": "Meetings",
+      "access": "read",
+      "curated": false,
+      "summary": "One recording's details (recordingContentUrl, times)."
+    },
+    {
+      "name": "teams_get_meeting_recording_content",
+      "group": "Meetings",
+      "access": "read",
+      "curated": false,
+      "summary": "The recording file (an MP4 video): reports its type and size, since a video cannot be read as text."
+    },
+    {
+      "name": "teams_get_meeting_transcript_info",
+      "group": "Meetings",
+      "access": "read",
+      "curated": false,
+      "summary": "One transcript's details: id, createdDateTime, endDateTime and the organizer."
+    },
+    {
+      "name": "teams_get_meeting_transcript_metadata",
+      "group": "Meetings",
+      "access": "read",
+      "curated": false,
+      "summary": "The transcript's metadata (speaker ids and spoken language per line)."
+    },
+    {
+      "name": "teams_get_online_meeting",
+      "group": "Meetings",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a Teams meeting by its id (from find_online_meeting or create_online_meeting): subject, times, joinWebUrl, joinMeetingIdSettings, chatInfo.threadId (the meeting chat id), lobby and recording options."
+    },
+    {
+      "name": "teams_get_virtual_appointment_join_url",
+      "group": "Meetings",
+      "access": "read",
+      "curated": false,
+      "summary": "The join link for a virtual appointment (Teams Premium virtual appointments)."
+    },
+    {
+      "name": "teams_list_attendance_records",
+      "group": "Meetings",
+      "access": "read",
+      "curated": false,
+      "summary": "Who attended a meeting: identity, emailAddress, role, totalAttendanceInSeconds and each join and leave time."
+    },
+    {
+      "name": "teams_list_meeting_recordings",
+      "group": "Meetings",
+      "access": "read",
+      "curated": false,
+      "summary": "List a meeting's recordings: id, createdDateTime, endDateTime, contentCorrelationId."
+    },
+    {
+      "name": "teams_send_virtual_appointment_reminder_sms",
+      "group": "Meetings",
+      "access": "write",
+      "curated": false,
+      "summary": "Send a reminder text to virtual appointment attendees (Teams Premium): attendees and remindBeforeTimeInMinutesType (mins15, mins30, mins60, mins120, mins1440)."
+    },
+    {
+      "name": "teams_send_virtual_appointment_sms",
+      "group": "Meetings",
+      "access": "write",
+      "curated": false,
+      "summary": "Text the attendees of a virtual appointment (Teams Premium): attendees ([{ phoneNumber, timeZone }]) and messageType (confirmation, reschedule, cancellation)."
+    },
+    {
+      "name": "teams_update_online_meeting",
+      "group": "Meetings",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a meeting's subject, times or options (lobbyBypassSettings, allowedPresenters, recordAutomatically, allowMeetingChat)."
+    },
+    {
+      "name": "teams_archive_channel",
+      "group": "Channels",
+      "access": "write",
+      "curated": false,
+      "summary": "Archive a channel so it becomes read-only."
+    },
+    {
+      "name": "teams_check_channel_access",
+      "group": "Channels",
+      "access": "read",
+      "curated": false,
+      "summary": "Whether a person can access a channel (useful for private and shared channels)."
+    },
+    {
+      "name": "teams_delete_channel",
+      "group": "Channels",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a channel (its messages and tabs go with it; it can be restored for 30 days in Teams)."
+    },
+    {
+      "name": "teams_delete_chat",
+      "group": "Chats",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a chat for everyone."
+    },
+    {
+      "name": "teams_get_channel_enabled_app",
+      "group": "Channels",
+      "access": "read",
+      "curated": false,
+      "summary": "One app enabled in a channel."
+    },
+    {
+      "name": "teams_get_channel_files_folder",
+      "group": "Channels",
+      "access": "read",
+      "curated": false,
+      "summary": "The SharePoint folder that holds the channel's Files tab: id, name, webUrl and parentReference.driveId."
+    },
+    {
+      "name": "teams_get_deleted_chat",
+      "group": "Chats",
+      "access": "read",
+      "curated": false,
+      "summary": "A deleted chat that can still be restored."
+    },
+    {
+      "name": "teams_get_primary_channel",
+      "group": "Channels",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the team's General (primary) channel, with its id for the channel tools."
+    },
+    {
+      "name": "teams_hide_chat",
+      "group": "Chats",
+      "access": "write",
+      "curated": false,
+      "summary": "Hide a chat from the signed-in user's chat list (a new message brings it back)."
+    },
+    {
+      "name": "teams_list_all_channels",
+      "group": "Channels",
+      "access": "read",
+      "curated": false,
+      "summary": "List every channel the team holds or that is shared with it (including shared channels hosted by other teams)."
+    },
+    {
+      "name": "teams_list_channel_enabled_apps",
+      "group": "Channels",
+      "access": "read",
+      "curated": false,
+      "summary": "Apps enabled in a channel (for private and shared channels)."
+    },
+    {
+      "name": "teams_list_incoming_channels",
+      "group": "Channels",
+      "access": "read",
+      "curated": false,
+      "summary": "List the shared channels other teams have shared into this team."
+    },
+    {
+      "name": "teams_list_pinned_chat_messages",
+      "group": "Chats",
+      "access": "read",
+      "curated": false,
+      "summary": "List the messages pinned in a chat; $expand=message includes each message."
+    },
+    {
+      "name": "teams_mark_chat_unread",
+      "group": "Chats",
+      "access": "write",
+      "curated": false,
+      "summary": "Mark a chat as unread for the signed-in user, optionally from a time (lastMessageReadDateTime)."
+    },
+    {
+      "name": "teams_pin_chat_message",
+      "group": "Chats",
+      "access": "write",
+      "curated": false,
+      "summary": "Pin a message in a chat: messageId."
+    },
+    {
+      "name": "teams_provision_channel_email",
+      "group": "Channels",
+      "access": "write",
+      "curated": false,
+      "summary": "Give the channel an email address (or return the one it has), so mail sent there is posted in the channel."
+    },
+    {
+      "name": "teams_remove_channel_email",
+      "group": "Channels",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove the channel's email address."
+    },
+    {
+      "name": "teams_remove_user_chat_access",
+      "group": "Chats",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a person's access to a chat, including its history (for example after they left)."
+    },
+    {
+      "name": "teams_restore_deleted_chat",
+      "group": "Chats",
+      "access": "write",
+      "curated": false,
+      "summary": "Restore a chat deleted within the last 30 days."
+    },
+    {
+      "name": "teams_unarchive_channel",
+      "group": "Channels",
+      "access": "write",
+      "curated": false,
+      "summary": "Restore an archived channel (its team must not be archived)."
+    },
+    {
+      "name": "teams_unhide_chat",
+      "group": "Chats",
+      "access": "write",
+      "curated": false,
+      "summary": "Show a hidden chat in the signed-in user's chat list again."
+    },
+    {
+      "name": "teams_unpin_chat_message",
+      "group": "Chats",
+      "access": "write",
+      "curated": false,
+      "summary": "Unpin a message."
+    },
+    {
+      "name": "teams_update_channel",
+      "group": "Channels",
+      "access": "write",
+      "curated": false,
+      "summary": "Rename a channel or change its description."
+    },
+    {
+      "name": "teams_update_chat",
+      "group": "Chats",
+      "access": "write",
+      "curated": false,
+      "summary": "Rename a group chat (topic)."
+    },
+    {
+      "name": "teams_archive_team",
+      "group": "Teams",
+      "access": "write",
+      "curated": false,
+      "summary": "Archive a team: it becomes read-only for members."
+    },
+    {
+      "name": "teams_clone_team",
+      "group": "Teams",
+      "access": "write",
+      "curated": false,
+      "summary": "Copy a team (its structure, not its messages): body displayName (required), mailNickname, description, visibility, partsToClone (apps,tabs,settings,channels,members)."
+    },
+    {
+      "name": "teams_create_team",
+      "group": "Teams",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new team."
+    },
+    {
+      "name": "teams_delete_chat_message",
+      "group": "Chat messages",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a chat message the signed-in user sent."
+    },
+    {
+      "name": "teams_get_chat_message_hosted_content",
+      "group": "Chat messages",
+      "access": "read",
+      "curated": false,
+      "summary": "Details of one image or snippet embedded in a chat message."
+    },
+    {
+      "name": "teams_get_chat_message_hosted_content_value",
+      "group": "Chat messages",
+      "access": "read",
+      "curated": false,
+      "summary": "The image embedded in a chat message (shown as an image) or the snippet's text."
+    },
+    {
+      "name": "teams_get_my_teams_settings",
+      "group": "Teams",
+      "access": "read",
+      "curated": false,
+      "summary": "The signed-in user's Teams settings: locale and region."
+    },
+    {
+      "name": "teams_get_team_operation",
+      "group": "Teams",
+      "access": "read",
+      "curated": false,
+      "summary": "Check a long-running team operation (create, clone, archive, unarchive): status notStarted, inProgress, succeeded or failed, and targetResourceId."
+    },
+    {
+      "name": "teams_get_team_photo",
+      "group": "Teams",
+      "access": "read",
+      "curated": false,
+      "summary": "The team's picture as an image."
+    },
+    {
+      "name": "teams_list_all_teams",
+      "group": "Teams",
+      "access": "read",
+      "curated": false,
+      "summary": "List every team in the organization (not only the ones the user belongs to): id, displayName, description, visibility."
+    },
+    {
+      "name": "teams_list_associated_teams",
+      "group": "Teams",
+      "access": "read",
+      "curated": false,
+      "summary": "List the teams the signed-in user is associated with: teams they belong to plus the host teams of shared channels they were added to directly."
+    },
+    {
+      "name": "teams_list_chat_message_changes",
+      "group": "Chat messages",
+      "access": "read",
+      "curated": false,
+      "summary": "Track new and changed messages in one chat: pass the @odata.deltaLink as cursor next time."
+    },
+    {
+      "name": "teams_list_chat_message_hosted_contents",
+      "group": "Chat messages",
+      "access": "read",
+      "curated": false,
+      "summary": "List the images and code snippets embedded in a chat message."
+    },
+    {
+      "name": "teams_list_deleted_teams",
+      "group": "Teams",
+      "access": "read",
+      "curated": false,
+      "summary": "List teams that were deleted and can still be restored (deleted within the last 30 days): id and their channels when expanded."
+    },
+    {
+      "name": "teams_remove_chat_message_reaction",
+      "group": "Chat messages",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove the signed-in user's reaction from a chat message."
+    },
+    {
+      "name": "teams_reply_with_quote",
+      "group": "Chat messages",
+      "access": "write",
+      "curated": false,
+      "summary": "Reply in a chat quoting one or more earlier messages: messageIds (from list_chat_messages) and the reply (text, markdown or html)."
+    },
+    {
+      "name": "teams_restore_chat_message",
+      "group": "Chat messages",
+      "access": "write",
+      "curated": false,
+      "summary": "Restore a chat message deleted with delete_chat_message."
+    },
+    {
+      "name": "teams_set_team_photo",
+      "group": "Teams",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace the team's picture: contentBase64 (a JPEG or PNG file as base64, up to 4 MB)."
+    },
+    {
+      "name": "teams_unarchive_team",
+      "group": "Teams",
+      "access": "write",
+      "curated": false,
+      "summary": "Restore an archived team so members can post again."
+    },
+    {
+      "name": "teams_update_team",
+      "group": "Teams",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a team's name, description, visibility or settings (memberSettings, messagingSettings, funSettings, guestSettings)."
+    },
+    {
+      "name": "teams_clear_my_automatic_work_location",
+      "group": "Presence",
+      "access": "write",
+      "curated": false,
+      "summary": "Stop the automatically detected work location."
+    },
+    {
+      "name": "teams_clear_my_preferred_presence",
+      "group": "Presence",
+      "access": "write",
+      "curated": false,
+      "summary": "Go back to automatic presence."
+    },
+    {
+      "name": "teams_clear_my_work_location",
+      "group": "Presence",
+      "access": "write",
+      "curated": false,
+      "summary": "Clear the work location set for today."
+    },
+    {
+      "name": "teams_clear_presence_session",
+      "group": "Presence",
+      "access": "write",
+      "curated": false,
+      "summary": "Clear this app's own presence session for the signed-in user (sessionId)."
+    },
+    {
+      "name": "teams_get_presences",
+      "group": "Presence",
+      "access": "read",
+      "curated": false,
+      "summary": "Presence of many people at once: ids (user ids, up to 650)."
+    },
+    {
+      "name": "teams_set_my_automatic_work_location",
+      "group": "Presence",
+      "access": "write",
+      "curated": false,
+      "summary": "Let Teams detect the signed-in user's work location (workLocationType and placeId from the network)."
+    },
+    {
+      "name": "teams_set_my_preferred_presence",
+      "group": "Presence",
+      "access": "write",
+      "curated": false,
+      "summary": "Set how the signed-in user shows: availability Available, Busy, DoNotDisturb, BeRightBack, Away or Offline (activity is filled in to match), optional expirationDuration (ISO 8601, e.g. PT1H; default 1 day)."
+    },
+    {
+      "name": "teams_set_my_status_message",
+      "group": "Presence",
+      "access": "write",
+      "curated": false,
+      "summary": "Set the signed-in user's status message: message (text), optional expiryDateTime (ISO)."
+    },
+    {
+      "name": "teams_set_my_work_location",
+      "group": "Presence",
+      "access": "write",
+      "curated": false,
+      "summary": "Set where the signed-in user works today: workLocationType office, remote or timeOff (and placeId for an office)."
+    },
+    {
+      "name": "teams_set_presence_session",
+      "group": "Presence",
+      "access": "write",
+      "curated": false,
+      "summary": "Set the presence of this app's own session for the signed-in user."
+    },
+    {
+      "name": "teams_add_channel_tab",
+      "group": "Tabs",
+      "access": "write",
+      "curated": false,
+      "summary": "Pin a tab in a channel: displayName, teamsApp@odata.bind (\"https://graph.microsoft.com/v1.0/appCatalogs/teamsApps/{appId}\") and configuration (entityId, contentUrl, websiteUrl)."
+    },
+    {
+      "name": "teams_add_chat_tab",
+      "group": "Tabs",
+      "access": "write",
+      "curated": false,
+      "summary": "Pin a tab in a chat: displayName, teamsApp@odata.bind (\"https://graph.microsoft.com/v1.0/appCatalogs/teamsApps/{appId}\") and configuration (entityId, contentUrl, websiteUrl)."
+    },
+    {
+      "name": "teams_get_channel_tab",
+      "group": "Tabs",
+      "access": "read",
+      "curated": false,
+      "summary": "One tab in a channel."
+    },
+    {
+      "name": "teams_get_chat_tab",
+      "group": "Tabs",
+      "access": "read",
+      "curated": false,
+      "summary": "One tab in a chat."
+    },
+    {
+      "name": "teams_list_channel_tabs",
+      "group": "Tabs",
+      "access": "read",
+      "curated": false,
+      "summary": "List the tabs pinned in a channel (the Files tab is not included): id, displayName, webUrl, configuration; $expand=teamsApp names the app."
+    },
+    {
+      "name": "teams_list_chat_tabs",
+      "group": "Tabs",
+      "access": "read",
+      "curated": false,
+      "summary": "List the tabs pinned in a chat (the Files tab is not included): id, displayName, webUrl, configuration; $expand=teamsApp names the app."
+    },
+    {
+      "name": "teams_remove_channel_tab",
+      "group": "Tabs",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a tab from a channel."
+    },
+    {
+      "name": "teams_remove_chat_tab",
+      "group": "Tabs",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a tab from a chat."
+    },
+    {
+      "name": "teams_update_channel_tab",
+      "group": "Tabs",
+      "access": "write",
+      "curated": false,
+      "summary": "Rename a tab or change its configuration in a channel."
+    },
+    {
+      "name": "teams_update_chat_tab",
+      "group": "Tabs",
+      "access": "write",
+      "curated": false,
+      "summary": "Rename a tab or change its configuration in a chat."
+    },
+    {
+      "name": "teams_create_subscription",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Get notified at your own https URL when Teams data changes: resource (/chats/{chatId}/messages, /teams/{teamId}/channels/{channelId}/messages, /users/{userId}/chats/getAllMessages, /teams/{teamId}/channels, /chats/{chatId}/members, /communications/presences/{userId}), changeType (created,updated,deleted), notificationUrl."
+    },
+    {
+      "name": "teams_delete_subscription",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Stop a change-notification subscription."
+    },
+    {
+      "name": "teams_get_subscription",
+      "group": "Subscriptions",
+      "access": "read",
+      "curated": false,
+      "summary": "One change-notification subscription."
+    },
+    {
+      "name": "teams_list_subscriptions",
+      "group": "Subscriptions",
+      "access": "read",
+      "curated": false,
+      "summary": "List the change-notification subscriptions this connection's app holds for the signed-in user."
+    },
+    {
+      "name": "teams_reauthorize_subscription",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Answer a reauthorizationRequired lifecycle notification so the subscription keeps delivering."
+    },
+    {
+      "name": "teams_renew_subscription",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Extend a subscription: expirationDateTime (Teams messages and chats: up to 3 days; presence: 1 hour)."
+    },
+    {
+      "name": "teams_create_tag",
+      "group": "Tags",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a tag with its members: displayName (up to 40 characters), description, members (user ids: [{ \"userId\": \"...\" }], 1 to 25)."
+    },
+    {
+      "name": "teams_delete_tag",
+      "group": "Tags",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a tag."
+    },
+    {
+      "name": "teams_get_tag",
+      "group": "Tags",
+      "access": "read",
+      "curated": false,
+      "summary": "One tag."
+    },
+    {
+      "name": "teams_list_tags",
+      "group": "Tags",
+      "access": "read",
+      "curated": false,
+      "summary": "List a team's tags (groups of people you can @mention together): id, displayName, memberCount."
+    },
+    {
+      "name": "teams_update_tag",
+      "group": "Tags",
+      "access": "write",
+      "curated": false,
+      "summary": "Rename a tag or change its description."
+    },
+    {
+      "name": "teams_get_user",
+      "group": "People",
+      "access": "read",
+      "curated": false,
+      "summary": "One person's basic profile by email address or user id: id, displayName, mail, userPrincipalName, jobTitle."
+    },
+    {
+      "name": "teams_get_teams_app_settings",
+      "group": "Organization",
+      "access": "read",
+      "curated": false,
+      "summary": "Organization settings for Teams apps (whether people may install apps that need resource-specific consent)."
+    },
+    {
+      "name": "teams_get_teamwork_settings",
+      "group": "Organization",
+      "access": "read",
+      "curated": false,
+      "summary": "Organization-wide Teams facts: whether Teams is enabled and the region (an administrator-approved permission)."
+    },
+    {
+      "name": "teams_update_teams_app_settings",
+      "group": "Organization",
+      "access": "write",
+      "curated": false,
+      "summary": "Change the organization's Teams app settings (Teams administrator)."
+    },
+    {
+      "name": "teams_list_drive_folder_items",
+      "group": "Files",
+      "access": "read",
+      "curated": false,
+      "summary": "List the files and folders in a channel's Files folder (or any folder you can read): give driveId and itemId from get_channel_files_folder."
+    },
+    {
+      "name": "teams_microsoft_search_query",
+      "group": "Search",
+      "access": "read",
+      "curated": false,
+      "summary": "Search the signed-in user's Teams chat and channel messages with Microsoft Search: query (words, \"exact phrase\", from:ada, sent>=2026-10-01), size (1 to 25, default 25), from (offset)."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Chat message received",
+      "description": "A new message is posted in any chat the connected person is in."
+    },
+    {
+      "label": "Chat message edited",
+      "description": "A message in one of the connected person's chats is edited or gets a reaction."
+    },
+    {
+      "label": "Chat message deleted",
+      "description": "A message in one of the connected person's chats is deleted."
+    },
+    {
+      "label": "Channel message posted",
+      "description": "A new conversation or reply is posted in a channel you choose."
+    },
+    {
+      "label": "Channel message edited",
+      "description": "A message in a channel you choose is edited or gets a reaction."
+    },
+    {
+      "label": "Chat started",
+      "description": "The connected person is added to a new one-on-one, group or meeting chat."
+    },
+    {
+      "label": "Channel created",
+      "description": "A new channel is added to a team you choose."
+    },
+    {
+      "label": "Team member added",
+      "description": "Someone joins a team you choose."
+    },
+    {
+      "label": "Presence changed",
+      "description": "Someone you watch becomes available, busy, away or offline in Teams."
+    },
+    {
+      "label": "New messages in a chat",
+      "description": "New or edited messages appear in a chat you watch since the last check."
+    },
+    {
+      "label": "Channel conversation changed",
+      "description": "A conversation in a channel you watch gets a new reply or an edit since the last check."
+    },
+    {
+      "label": "Added to a team",
+      "description": "The connected person joins or is added to a new team."
+    }
+  ],
+  "fields": [
+    {
+      "label": "Application (client) ID",
+      "required": true
+    },
+    {
+      "label": "Client secret Value",
+      "required": true
+    },
+    {
+      "label": "Directory (tenant) ID",
+      "required": false
+    },
+    {
+      "label": "What Awwtomation may do in Teams",
+      "required": false
+    }
+  ],
+  "docsUrl": "https://learn.microsoft.com/en-us/graph/teams-concept-overview",
+  "prompts": [
+    {
+      "prompt": "What did I miss in my Teams chats since yesterday?",
+      "tools": [
+        "recent_chats",
+        "read_chat"
+      ],
+      "answer": "You missed 31 messages across 5 chats since yesterday. Sam asked for the Q3 deck by Friday, Priya shared the new launch date (March 18), and the design group is waiting on your logo choice."
+    },
+    {
+      "prompt": "Summarize this week's conversations in the Launch channel of the Marketing team",
+      "tools": [
+        "read_channel"
+      ],
+      "answer": "Launch channel this week: the date moved to March 18, QA found 3 blocking bugs (2 are fixed), and Priya confirmed the press list. Open items are final copy approval and the pricing page review."
+    },
+    {
+      "prompt": "Post the release notes in Marketing's General channel and mention Priya",
+      "tools": [
+        "post_to_channel"
+      ],
+      "answer": "Done. The release notes for v2.4 are posted in Marketing's General channel with Priya mentioned, and the post is live now."
+    },
+    {
+      "prompt": "Message sam@contoso.com and ask whether the contract is signed",
+      "tools": [
+        "send_direct_message"
+      ]
+    },
+    {
+      "prompt": "Give me the transcript of this morning's standup and list the action items",
+      "tools": [
+        "get_meeting_transcript"
+      ]
+    },
+    {
+      "prompt": "Who joined Tuesday's client call, and for how long?",
+      "tools": [
+        "meeting_attendance"
+      ]
+    },
+    {
+      "prompt": "Is Dana free right now? Then set me to Do not disturb for an hour",
+      "tools": [
+        "find_people",
+        "set_status"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Microsoft Teams?",
+      "a": "Yes. Awwtomation hosts a Microsoft Teams MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Microsoft Teams to Claude?",
+      "a": "Connect Microsoft Teams in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Microsoft Teams with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Microsoft Teams. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Microsoft Teams?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "How do I connect Microsoft Teams to Awwtomation?",
+      "a": "Sign in with your work or school Microsoft account and approve access on Microsoft's own page, so your password never reaches Awwtomation. Today that sign-in runs through an app you register once in the Microsoft Entra admin center: pick Multiple Entra ID tenants, add Awwtomation's Redirect URI under Authentication as a Web platform, then copy the Application (client) ID and a client secret Value into the connect form and tick what Awwtomation may do in Teams. Tokens renew on their own after that."
+    },
+    {
+      "q": "Does it work with a personal Microsoft account?",
+      "a": "No. Microsoft offers Teams data through Microsoft Graph only for work or school accounts on Microsoft 365, so Awwtomation refuses a personal Outlook.com or Microsoft Teams (free) account when you connect. Sign in with the account your organization gave you."
+    },
+    {
+      "q": "Why does Microsoft say an administrator has to approve the app?",
+      "a": "The part that is always included (your teams and channels, your chat list, sending messages, people and presence) needs no administrator by Microsoft's rules. Read chats and meetings, ticked by default, needs one in organizations that let Microsoft manage consent, and the other five options need one too. An admin approves once for everyone: in the Entra admin center open Entra ID, Enterprise apps, pick the app, then Permissions and Grant admin consent. Your organization's own settings can be stricter."
+    }
+  ]
+}

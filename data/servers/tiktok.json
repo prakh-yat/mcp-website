@@ -1,0 +1,396 @@
+{
+  "slug": "tiktok",
+  "name": "TikTok",
+  "logo": "/connections/tiktok.webp",
+  "category": "content",
+  "categoryLabel": "Content & AI media",
+  "color": "#07a19c",
+  "seoTitle": "TikTok MCP Server: Connect TikTok to Claude & ChatGPT",
+  "description": "Hosted TikTok MCP server for Claude, ChatGPT and Cursor. Profile and video stats, direct posts, inbox drafts, photo carousels. Starts read-only. Free plan.",
+  "h1": "TikTok MCP server",
+  "tagline": "Profile and video stats, direct posts, inbox drafts, photo carousels, link lookups and data export for one TikTok creator account.",
+  "heroSub": "See which recent TikToks drew the most shares, publish a video from a link or send it to your inbox as a draft, post a photo carousel, and turn any TikTok URL into its title, author and embed code.",
+  "answer": "Yes, TikTok works with MCP. Connect TikTok to Awwtomation with a browser sign-in (OAuth), then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 34 TikTok tools, read-only until you allow writes.",
+  "intro": [
+    "Every posting, profile, video, embed and data export tool on the connection, plus the research and ad library tools an approved research project adds, and the triggers.",
+    "Teams use it to research, create and publish content without switching tabs: the assistant reads TikTok, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "Create an app at developers.tiktok.com, add Login Kit with Awwtomation's callback URL as a redirect URI, paste the app's Client key and Client secret, then authorize in TikTok. Fill the Research pair only if TikTok approved a research project.",
+  "boundaryStep": "post_video and post_photo publish as soon as the AI calls them, and upload_video_draft lands in your TikTok inbox. New connections are read-only until an owner allows writes, and only clients you tick on the Awwtomation consent screen reach TikTok.",
+  "stats": {
+    "tools": 34,
+    "read": 27,
+    "write": 7,
+    "groups": 6,
+    "triggers": 9
+  },
+  "groups": [
+    "Research",
+    "Posting",
+    "Commercial",
+    "Portability",
+    "Display",
+    "Embed"
+  ],
+  "tools": [
+    {
+      "name": "tiktok_cancel_post",
+      "group": "Posting",
+      "access": "write",
+      "curated": true,
+      "summary": "Cancel an in-flight post while TikTok is still downloading the media, using its publish_id."
+    },
+    {
+      "name": "tiktok_get_post_status",
+      "group": "Posting",
+      "access": "read",
+      "curated": true,
+      "summary": "Poll the outcome of a post created by tiktok_post_video, tiktok_post_photo or tiktok_upload_video_draft, using its publish_id."
+    },
+    {
+      "name": "tiktok_post_photo",
+      "group": "Posting",
+      "access": "write",
+      "curated": true,
+      "summary": "PUBLISH a photo carousel (up to 35 images) to the connected creator's TikTok profile, or send it to their inbox as a draft to finish in the TikTok app."
+    },
+    {
+      "name": "tiktok_post_video",
+      "group": "Posting",
+      "access": "write",
+      "curated": true,
+      "summary": "PUBLISH a video straight to the connected creator's TikTok profile from a public video URL."
+    },
+    {
+      "name": "tiktok_query_creator_info",
+      "group": "Posting",
+      "access": "read",
+      "curated": true,
+      "summary": "ALWAYS CALL THIS FIRST before posting."
+    },
+    {
+      "name": "tiktok_upload_video_draft",
+      "group": "Posting",
+      "access": "write",
+      "curated": true,
+      "summary": "Send a video to the connected creator's TikTok INBOX as a draft instead of publishing it."
+    },
+    {
+      "name": "tiktok_cancel_user_data_export",
+      "group": "Portability",
+      "access": "write",
+      "curated": true,
+      "summary": "Cancel a pending data-export request by request_id."
+    },
+    {
+      "name": "tiktok_check_user_data_export",
+      "group": "Portability",
+      "access": "read",
+      "curated": true,
+      "summary": "Check a data-export request by request_id: its status, when it was applied for, when TikTok finished collecting it, the format and the categories it covers."
+    },
+    {
+      "name": "tiktok_download_user_data_export",
+      "group": "Portability",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the download links for a COMPLETED data-export request."
+    },
+    {
+      "name": "tiktok_request_user_data_export",
+      "group": "Portability",
+      "access": "write",
+      "curated": true,
+      "summary": "Ask TikTok to build a downloadable archive of the connected user's own data (profile, videos, activity, direct messages)."
+    },
+    {
+      "name": "tiktok_get_user_info",
+      "group": "Display",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the connected TikTok creator's profile: open_id, display name, avatar, username, bio, verified badge and the follower / following / likes / video counts."
+    },
+    {
+      "name": "tiktok_list_videos",
+      "group": "Display",
+      "access": "read",
+      "curated": true,
+      "summary": "List the connected creator's own public TikTok posts, newest first, with captions, cover images, share links and the like / comment / share / view counts."
+    },
+    {
+      "name": "tiktok_query_videos",
+      "group": "Display",
+      "access": "read",
+      "curated": true,
+      "summary": "Fetch details for up to 20 SPECIFIC videos of the connected creator by video id."
+    },
+    {
+      "name": "tiktok_get_video_embed",
+      "group": "Embed",
+      "access": "read",
+      "curated": true,
+      "summary": "Turn ANY public TikTok video URL into its title, author name and profile link, thumbnail, and ready-to-paste embed HTML."
+    },
+    {
+      "name": "tiktok_research_create_compliance_task",
+      "group": "Research",
+      "access": "write",
+      "curated": false,
+      "summary": "Batch-check up to 10,000 video or comment ids against TikTok's current moderation state, so a research dataset can be scrubbed of content that has since been removed."
+    },
+    {
+      "name": "tiktok_research_download_compliance_task",
+      "group": "Research",
+      "access": "read",
+      "curated": false,
+      "summary": "Download the result of a COMPLETED batch compliance task by task_id - the ids that are no longer available on TikTok."
+    },
+    {
+      "name": "tiktok_research_get_compliance_task_status",
+      "group": "Research",
+      "access": "read",
+      "curated": false,
+      "summary": "Check a batch compliance task by task_id."
+    },
+    {
+      "name": "tiktok_research_get_playlist_info",
+      "group": "Research",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a public TikTok playlist by id: its name, item count, last-updated time and the ids of every video in it."
+    },
+    {
+      "name": "tiktok_research_get_shop_info",
+      "group": "Research",
+      "access": "read",
+      "curated": false,
+      "summary": "Look up a public TikTok Shop by shop name: rating, review count, items sold and its shop_id."
+    },
+    {
+      "name": "tiktok_research_get_user_info",
+      "group": "Research",
+      "access": "read",
+      "curated": false,
+      "summary": "Look up ANY public TikTok account by username: display name, bio, avatar, verified badge and the follower / following / likes / video counts."
+    },
+    {
+      "name": "tiktok_research_list_product_reviews",
+      "group": "Research",
+      "access": "read",
+      "curated": false,
+      "summary": "List the public customer reviews on a TikTok Shop product: review text, star rating, like count and time."
+    },
+    {
+      "name": "tiktok_research_list_shop_products",
+      "group": "Research",
+      "access": "read",
+      "curated": false,
+      "summary": "List the products of a public TikTok Shop with price, description, units sold, review count and the 1-5 star rating breakdown."
+    },
+    {
+      "name": "tiktok_research_list_user_followers",
+      "group": "Research",
+      "access": "read",
+      "curated": false,
+      "summary": "List the accounts that follow a given public TikTok account."
+    },
+    {
+      "name": "tiktok_research_list_user_following",
+      "group": "Research",
+      "access": "read",
+      "curated": false,
+      "summary": "List the accounts a given public TikTok account follows."
+    },
+    {
+      "name": "tiktok_research_list_user_liked_videos",
+      "group": "Research",
+      "access": "read",
+      "curated": false,
+      "summary": "List the public videos a TikTok account has liked."
+    },
+    {
+      "name": "tiktok_research_list_user_pinned_videos",
+      "group": "Research",
+      "access": "read",
+      "curated": false,
+      "summary": "List the videos a TikTok account has pinned to the top of its profile."
+    },
+    {
+      "name": "tiktok_research_list_user_reposted_videos",
+      "group": "Research",
+      "access": "read",
+      "curated": false,
+      "summary": "List the videos a TikTok account has reposted."
+    },
+    {
+      "name": "tiktok_research_list_video_comments",
+      "group": "Research",
+      "access": "read",
+      "curated": false,
+      "summary": "List the public comments on a TikTok video, or the replies under one comment."
+    },
+    {
+      "name": "tiktok_research_query_videos",
+      "group": "Research",
+      "access": "read",
+      "curated": false,
+      "summary": "Search PUBLIC TikTok videos across the whole platform by keyword, hashtag, username, region, music, effect, length or engagement."
+    },
+    {
+      "name": "tiktok_adlib_get_ad_details",
+      "group": "Commercial",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the full record for ONE ad in TikTok's Commercial Content Library by ad_id, including its title, call to action, destination URL, advertising objective, advertiser profile and the ad group's targeting_info."
+    },
+    {
+      "name": "tiktok_adlib_get_ad_report",
+      "group": "Commercial",
+      "access": "read",
+      "curated": false,
+      "summary": "Aggregate ad counts over time and by country from TikTok's Commercial Content Library - how many ads matching your filters ran in each country on each day."
+    },
+    {
+      "name": "tiktok_adlib_query_ads",
+      "group": "Commercial",
+      "access": "read",
+      "curated": false,
+      "summary": "Search TikTok's public Commercial Content Library for ADS by keyword, advertiser or country, over a published-date range."
+    },
+    {
+      "name": "tiktok_adlib_query_advertisers",
+      "group": "Commercial",
+      "access": "read",
+      "curated": false,
+      "summary": "Search advertisers in TikTok's Commercial Content Library by name and get their business_id and country - the business_id you then feed to tiktok_adlib_query_ads."
+    },
+    {
+      "name": "tiktok_adlib_query_commercial_content",
+      "group": "Commercial",
+      "access": "read",
+      "curated": false,
+      "summary": "Search BRANDED / paid-partnership creator posts (not paid ads) in TikTok's Commercial Content Library, by creator, brand or country over a published-date range."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Video posted",
+      "description": "A new video appears on the connected creator's profile."
+    },
+    {
+      "label": "Follower count hit a milestone",
+      "description": "Followers cross a number you care about."
+    },
+    {
+      "label": "Followers dropped",
+      "description": "Follower count falls by more than your chosen amount."
+    },
+    {
+      "label": "Total likes hit a milestone",
+      "description": "Lifetime likes across the profile cross a number you set."
+    },
+    {
+      "label": "Video views crossed a threshold",
+      "description": "One of your videos passes a view count you set."
+    },
+    {
+      "label": "Video likes crossed a threshold",
+      "description": "One of your videos passes a like count you set."
+    },
+    {
+      "label": "Comments spiked on a video",
+      "description": "Comments on a video jump sharply against its recent pace."
+    },
+    {
+      "label": "Shares spiked on a video",
+      "description": "Shares of a video jump sharply against its recent pace."
+    },
+    {
+      "label": "Engagement dropped",
+      "description": "Likes, comments and shares per view fall below your floor."
+    }
+  ],
+  "fields": [
+    {
+      "label": "Client key",
+      "required": true
+    },
+    {
+      "label": "Client secret",
+      "required": true
+    },
+    {
+      "label": "Research Client key (optional)",
+      "required": false
+    },
+    {
+      "label": "Research Client secret (optional)",
+      "required": false
+    }
+  ],
+  "docsUrl": "https://developers.tiktok.com/doc/login-kit-web",
+  "prompts": [
+    {
+      "prompt": "Which of my last 20 TikToks got the most shares compared with views?",
+      "tools": [
+        "get_user_info",
+        "list_videos"
+      ],
+      "answer": "Your highest share to view ratio from the last 20 posts is the Studio Tour at 2.4%, with 1,180 shares on 49k views. Next is the Packing Orders video at 1.9%. Most others sit around 0.6%."
+    },
+    {
+      "prompt": "Post the product video at this link with the caption below, visible to everyone",
+      "tools": [
+        "query_creator_info",
+        "post_video",
+        "get_post_status"
+      ],
+      "answer": "Done. The product video is posted publicly with your caption. It's processing now and should be live in a few minutes. The post ID is 7312840019."
+    },
+    {
+      "prompt": "Send these six photos to my TikTok inbox as a carousel draft so I can add a sound",
+      "tools": [
+        "query_creator_info",
+        "post_photo",
+        "get_post_status"
+      ],
+      "answer": "Done. Six photos were sent to your TikTok inbox as a carousel draft, in the order you gave them. Open the app to add a sound, then publish when you're ready."
+    },
+    {
+      "prompt": "Get the title, creator and thumbnail for these three TikTok links for our newsletter",
+      "tools": [
+        "get_video_embed"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for TikTok?",
+      "a": "Yes. Awwtomation hosts a TikTok MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect TikTok to Claude?",
+      "a": "Connect TikTok in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use TikTok with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick TikTok. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in TikTok?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Do I need my own TikTok developer app to connect?",
+      "a": "Yes. Create an app at developers.tiktok.com, add Login Kit, and register Awwtomation's callback URL as a redirect URI exactly as shown (https, no query string). Paste the app's Client key and Client secret into the connect form and authorize in TikTok's own window, so your password never reaches Awwtomation. Until TikTok reviews and approves the app, only the TikTok accounts you add as sandbox target users can authorize it, which is enough to try it on your own account."
+    },
+    {
+      "q": "Why do posts the AI publishes show up as private?",
+      "a": "Because TikTok forces every post from an app that has not passed its content-posting audit to private (SELF_ONLY), whatever privacy_level is sent. That audit is separate from app review, so an approved app can still post privately. Once your app passes, query_creator_info returns the privacy options the creator may use and post_video follows them. A post refused for spam or a daily cap comes back with an error, never reported as published."
+    },
+    {
+      "q": "How does the AI get a video or photos onto TikTok?",
+      "a": "By URL. post_video and upload_video_draft take a public video link on a domain or URL prefix verified in your app's URL properties, and TikTok downloads the file itself; there is no file upload. post_photo takes up to 35 image links for a carousel, published or sent to the inbox as a draft. Each call returns a publish_id that get_post_status checks, and cancel_post stops a post while TikTok is still downloading. Each posting endpoint allows 6 calls a minute."
+    }
+  ]
+}

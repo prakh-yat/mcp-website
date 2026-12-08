@@ -1,0 +1,281 @@
+{
+  "slug": "smile-io",
+  "name": "Smile.io",
+  "logo": "/connections/smile-io.svg",
+  "category": "ecom",
+  "categoryLabel": "Ecommerce",
+  "color": "#b68e12",
+  "seoTitle": "Smile.io MCP Server: Connect Smile.io to Claude & ChatGPT",
+  "description": "Hosted Smile.io MCP server for Claude and ChatGPT. Loyalty customers, points balances, rewards, discount codes, ways to earn. Starts read-only. Free plan.",
+  "h1": "Smile.io MCP server",
+  "tagline": "Loyalty customers, points balances, rewards, discount codes, ways to earn, referral settings and VIP tiers for one Smile.io program.",
+  "heroSub": "Look up what a customer has earned, correct a balance, redeem their points for a discount code, reward them for something they did, and see how your points, referral and VIP programs are set up.",
+  "answer": "Yes, Smile.io works with MCP. Connect Smile.io to Awwtomation with the API key or token Smile.io issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 20 Smile.io tools, read-only until you allow writes.",
+  "intro": [
+    "Every endpoint of Smile's REST API is here, from customers and points transactions to reward fulfillments and activities, with jobs like a full customer overview and a points total for any date range done in one call.",
+    "Teams use it to run the store without switching tabs: the assistant reads Smile.io, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "In Smile Admin, open Settings, then Developer tools, and click Generate new API key. Name it Awwtomation, tick the scopes and copy the key, which is shown only once. Paste it here. API keys come with Smile's Plus and Enterprise plans, and there is no app to register.",
+  "boundaryStep": "Changing a balance, spending a customer's points and recording an activity take effect the moment the AI calls them, and customers can see the result. To keep a connection to reading, tick only read scopes on the key or choose read-only access in Awwtomation. Each connection reaches one Smile account.",
+  "stats": {
+    "tools": 20,
+    "read": 14,
+    "write": 6,
+    "groups": 5,
+    "triggers": 6
+  },
+  "groups": [
+    "Points",
+    "Composites",
+    "Program",
+    "Customers",
+    "Rewards"
+  ],
+  "tools": [
+    {
+      "name": "smile_create_points_transaction",
+      "group": "Points",
+      "access": "write",
+      "curated": true,
+      "summary": "Add or remove points directly on a customer's balance, for corrections, goodwill credits or moving a balance over."
+    },
+    {
+      "name": "smile_get_points_product",
+      "group": "Points",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one reward customers can spend points on, by points product id from smile_list_points_products: its price in points and the reward it issues."
+    },
+    {
+      "name": "smile_get_points_transaction",
+      "group": "Points",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one points balance change by id from smile_list_points_transactions."
+    },
+    {
+      "name": "smile_list_points_products",
+      "group": "Points",
+      "access": "read",
+      "curated": true,
+      "summary": "List the rewards customers can spend points on: id (the points product id for smile_purchase_points_product), exchange_description such as \"100 Points = $1 off\", exchange_type, the price (points_price when fixed, variable_points_min, _max and _step when variable) and the reward."
+    },
+    {
+      "name": "smile_list_points_transactions",
+      "group": "Points",
+      "access": "read",
+      "curated": true,
+      "summary": "List points balance changes, newest first, both earned and spent: id, customer_id, points_change (positive added, negative deducted), description, internal_note and dates."
+    },
+    {
+      "name": "smile_purchase_points_product",
+      "group": "Points",
+      "access": "write",
+      "curated": true,
+      "summary": "Spend a customer's points on a reward."
+    },
+    {
+      "name": "smile_adjust_points",
+      "group": "Composites",
+      "access": "write",
+      "curated": true,
+      "summary": "Add or remove points on a customer's balance by email or customer_id, for corrections and goodwill credits."
+    },
+    {
+      "name": "smile_customer_overview",
+      "group": "Composites",
+      "access": "read",
+      "curated": true,
+      "summary": "Everything about one loyalty customer in one call, by email or customer_id: points balance, state, referral link, VIP tier by name with progress to the next one, latest points changes and rewards with discount codes."
+    },
+    {
+      "name": "smile_points_summary",
+      "group": "Composites",
+      "access": "read",
+      "curated": true,
+      "summary": "Totals of points added and removed over a date range, for everyone or one customer: points_added, points_removed, net, how many changes and customers, and the most common reasons."
+    },
+    {
+      "name": "smile_program_overview",
+      "group": "Composites",
+      "access": "read",
+      "curated": true,
+      "summary": "The whole loyalty program in one call: what points are called, the referral program and its rewards, the ways to earn, the rewards points can buy and the VIP tiers with their perks."
+    },
+    {
+      "name": "smile_redeem_points",
+      "group": "Composites",
+      "access": "write",
+      "curated": true,
+      "summary": "Spend a customer's points on a reward, by email or customer_id, and get the discount code back."
+    },
+    {
+      "name": "smile_get_points_settings",
+      "group": "Program",
+      "access": "read",
+      "curated": true,
+      "summary": "Get what this program calls its points (points_label one and other, such as Coin and Coins), to write balances the way customers see them."
+    },
+    {
+      "name": "smile_get_referral_settings",
+      "group": "Program",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the referral program: status (active or inactive), the reward for the person who refers (sender_reward) and for the friend they refer."
+    },
+    {
+      "name": "smile_list_earning_rules",
+      "group": "Program",
+      "access": "read",
+      "curated": true,
+      "summary": "List the enabled ways to earn: name, what is earned (fixed points, or points per amount spent), any earning limit, and which VIP tiers it is limited to."
+    },
+    {
+      "name": "smile_list_vip_tiers",
+      "group": "Program",
+      "access": "read",
+      "curated": true,
+      "summary": "List the VIP tiers, lowest first: id, name and milestone (points or money needed, depending on the program)."
+    },
+    {
+      "name": "smile_get_customer",
+      "group": "Customers",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one customer by Smile customer id (from smile_list_customers): points balance, state, referral link, birthday and VIP status (current tier, progress and what is left to the next tier)."
+    },
+    {
+      "name": "smile_list_customers",
+      "group": "Customers",
+      "access": "read",
+      "curated": true,
+      "summary": "List loyalty program customers, newest first, or look one up by email."
+    },
+    {
+      "name": "smile_create_activity",
+      "group": "Rewards",
+      "access": "write",
+      "curated": true,
+      "summary": "Tell Smile a customer did something rewardable, and Smile issues whatever the program's way to earn for it says."
+    },
+    {
+      "name": "smile_list_reward_fulfillments",
+      "group": "Rewards",
+      "access": "read",
+      "curated": true,
+      "summary": "List rewards already issued to customers, newest first: name, discount code, customer_id, fulfillment_status, usage_status (used, unused or untracked), expires_at, used_at and terms."
+    },
+    {
+      "name": "smile_create_or_update_customer_identity",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Link a customer record from another system to Smile, creating the Smile customer if the email is new."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Loyalty customer updated",
+      "description": "A customer joins the program or their details, state or balance change."
+    },
+    {
+      "label": "Points changed",
+      "description": "A customer's points balance changes because points were earned, spent or adjusted."
+    },
+    {
+      "label": "Reward issued or used",
+      "description": "A customer is issued a reward or uses one."
+    },
+    {
+      "label": "Reward option changed",
+      "description": "A reward customers can spend points on is added, changed or removed."
+    },
+    {
+      "label": "Way to earn changed",
+      "description": "A way to earn points is added, changed or removed."
+    },
+    {
+      "label": "VIP tier changed",
+      "description": "A VIP tier is added, changed or removed."
+    }
+  ],
+  "fields": [
+    {
+      "label": "API key",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://help.smile.io/en/articles/11328240-manage-api-keys",
+  "prompts": [
+    {
+      "prompt": "What's jane@example.com's points balance, VIP tier and unused discount codes?",
+      "tools": [
+        "customer_overview"
+      ],
+      "answer": "Jane has 1,850 points and sits in the Gold VIP tier. She has two unused discount codes: a $10 off code expiring January 15 and a free shipping code with no expiry."
+    },
+    {
+      "prompt": "How many points went out and were spent last month, and what were they for?",
+      "tools": [
+        "points_summary"
+      ],
+      "answer": "Last month 48,200 points were issued and 31,500 were spent. Most issued points came from purchases (36,000), then referrals (7,200) and birthday bonuses (5,000). Redemptions were mostly $5 and $10 discount rewards."
+    },
+    {
+      "prompt": "Add 500 points to jane@example.com as an apology for her late order",
+      "tools": [
+        "adjust_points"
+      ],
+      "answer": "Done. 500 points were added to jane@example.com with a note about her late order. Her balance is now 2,350 points, which keeps her in the Gold tier."
+    },
+    {
+      "prompt": "Redeem Jane's points for the $5 off reward and give me the code",
+      "tools": [
+        "list_points_products",
+        "redeem_points"
+      ]
+    },
+    {
+      "prompt": "Summarize how our loyalty program works: ways to earn, rewards, referrals and VIP tiers",
+      "tools": [
+        "program_overview"
+      ]
+    },
+    {
+      "prompt": "Which customers changed in the loyalty program since Monday?",
+      "tools": [
+        "list_customers"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Smile.io?",
+      "a": "Yes. Awwtomation hosts a Smile.io MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Smile.io to Claude?",
+      "a": "Connect Smile.io in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Smile.io with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Smile.io. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Smile.io?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What do I need to connect Smile.io?",
+      "a": "One API key, and a Smile Plus or Enterprise plan, because Smile only offers API access on those plans. In Smile Admin open Settings, then Developer tools, click Generate new API key, tick the scopes and copy the key straight away, since Smile shows it only once. Paste it into Awwtomation. There is no app to register and nothing to approve."
+    },
+    {
+      "q": "Which scopes should I tick on the key?",
+      "a": "Tick all of them if the AI should be able to change balances, redeem points and record activities. Tick only the read scopes for a key that can look but not touch. A key's scopes cannot be edited afterwards, so to change them you make a new key and connect again. Awwtomation tells you when it connects if the key cannot read something, and a tool that needs a missing scope says which one."
+    },
+    {
+      "q": "Can it change a customer's points?",
+      "a": "Yes. adjust_points adds or removes points by email or customer id and refuses before sending if the balance would go below zero. If two customers share the email, it asks which one rather than guessing. Each call changes the balance, so asking twice adds twice. Use it for corrections and goodwill credits."
+    }
+  ]
+}

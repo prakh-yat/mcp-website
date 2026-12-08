@@ -1,0 +1,1212 @@
+{
+  "slug": "paddle",
+  "name": "Paddle",
+  "logo": "/connections/paddle.svg",
+  "category": "pay",
+  "categoryLabel": "Payments & finance",
+  "color": "#7b34ce",
+  "seoTitle": "Paddle MCP Server: Connect Paddle to Claude & ChatGPT",
+  "description": "Hosted Paddle MCP server for Claude, ChatGPT and Cursor. Customers, subscriptions, transactions, refunds, prices, discounts. Read-only to start, free plan.",
+  "h1": "Paddle MCP server",
+  "tagline": "Customers, subscriptions, transactions, refunds, prices, discounts, revenue metrics and webhooks for your Paddle Billing account.",
+  "heroSub": "Check revenue and MRR, look up a customer by email, change or cancel a subscription, refund a payment, create a product and its price, or pull a report, in your live Paddle account or your sandbox.",
+  "answer": "Yes, Paddle works with MCP. Connect Paddle to Awwtomation with the API key or token Paddle issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 147 Paddle tools, read-only until you allow writes.",
+  "intro": [
+    "Every operation of the Paddle Billing API is here, from settings and checkout domains to webhook simulations and usage-based billing, with everyday customer, subscription and payment tools loaded first and the rest one search away.",
+    "Teams use it to reconcile money in and money out without switching tabs: the assistant reads Paddle, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "In Paddle, open My account, Settings, Authentication, then API keys. Make a new key named Awwtomation, choose its permissions and expiry, save, and copy it. Paste the key into Awwtomation. It already says whether it is live or sandbox, so there is no app to register and no approval to wait for.",
+  "boundaryStep": "Refunds, cancellations, plan changes and charges take effect the moment the AI calls them, and a live key touches real customers. The key's permissions set the limit: give it only .read permissions for a look-only connection, keep teammates on read-only in Awwtomation, or connect a sandbox key first.",
+  "stats": {
+    "tools": 147,
+    "read": 87,
+    "write": 60,
+    "groups": 15,
+    "triggers": 29
+  },
+  "groups": [
+    "Settings",
+    "Customers",
+    "Subscriptions",
+    "Usage based billing",
+    "Webhook simulations",
+    "Catalog",
+    "Metrics",
+    "Webhooks",
+    "Discounts",
+    "Transactions",
+    "Account",
+    "Reports"
+  ],
+  "tools": [
+    {
+      "name": "paddle_create_address",
+      "group": "Customers",
+      "access": "write",
+      "curated": true,
+      "summary": "Add an address to a customer."
+    },
+    {
+      "name": "paddle_create_customer",
+      "group": "Customers",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a customer."
+    },
+    {
+      "name": "paddle_create_customer_portal_session",
+      "group": "Customers",
+      "access": "write",
+      "curated": true,
+      "summary": "Make a signed link to the customer portal, where a customer manages their billing."
+    },
+    {
+      "name": "paddle_customer_overview",
+      "group": "Customers",
+      "access": "read",
+      "curated": true,
+      "summary": "Everything about one customer in one call: their record, addresses, businesses, subscriptions, recent payments and credit balances."
+    },
+    {
+      "name": "paddle_get_customer",
+      "group": "Customers",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one customer by id."
+    },
+    {
+      "name": "paddle_list_addresses",
+      "group": "Customers",
+      "access": "read",
+      "curated": true,
+      "summary": "List a customer's addresses."
+    },
+    {
+      "name": "paddle_list_customers",
+      "group": "Customers",
+      "access": "read",
+      "curated": true,
+      "summary": "List customers."
+    },
+    {
+      "name": "paddle_update_customer",
+      "group": "Customers",
+      "access": "write",
+      "curated": true,
+      "summary": "Change a customer's name, email, locale or custom data, or archive one with status=archived."
+    },
+    {
+      "name": "paddle_cancel_subscription",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": true,
+      "summary": "Cancel a subscription."
+    },
+    {
+      "name": "paddle_get_subscription",
+      "group": "Subscriptions",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one subscription: status, items with prices, next billing date, scheduled change, discount."
+    },
+    {
+      "name": "paddle_list_subscriptions",
+      "group": "Subscriptions",
+      "access": "read",
+      "curated": true,
+      "summary": "List subscriptions, newest first."
+    },
+    {
+      "name": "paddle_pause_subscription",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": true,
+      "summary": "Pause a subscription."
+    },
+    {
+      "name": "paddle_preview_subscription_update",
+      "group": "Subscriptions",
+      "access": "read",
+      "curated": true,
+      "summary": "See what paddle_update_subscription would do, with the same body, without changing anything: the immediate charge, the next bill and the prorated credits."
+    },
+    {
+      "name": "paddle_resume_subscription",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": true,
+      "summary": "Resume a paused subscription: effective_from immediately (the default here) or an RFC 3339 time."
+    },
+    {
+      "name": "paddle_subscription_overview",
+      "group": "Subscriptions",
+      "access": "read",
+      "curated": true,
+      "summary": "Everything about one subscription in one call: status, items, next bill (with amounts), scheduled changes, the customer, recent payments and recent history."
+    },
+    {
+      "name": "paddle_update_subscription",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": true,
+      "summary": "Change a subscription: items (upgrade, downgrade, seats), next_billed_at, discount, custom_data, or remove a scheduled change with scheduled_change=null."
+    },
+    {
+      "name": "paddle_create_price",
+      "group": "Catalog",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a price for a product."
+    },
+    {
+      "name": "paddle_create_product",
+      "group": "Catalog",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a product."
+    },
+    {
+      "name": "paddle_create_product_with_price",
+      "group": "Catalog",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a product and its price together, the usual first step of selling something."
+    },
+    {
+      "name": "paddle_get_revenue_metrics",
+      "group": "Metrics",
+      "access": "read",
+      "curated": true,
+      "summary": "Net revenue per day in a date range, in the account's balance currency."
+    },
+    {
+      "name": "paddle_list_prices",
+      "group": "Catalog",
+      "access": "read",
+      "curated": true,
+      "summary": "List prices."
+    },
+    {
+      "name": "paddle_list_products",
+      "group": "Catalog",
+      "access": "read",
+      "curated": true,
+      "summary": "List products in the catalog."
+    },
+    {
+      "name": "paddle_revenue_summary",
+      "group": "Metrics",
+      "access": "read",
+      "curated": true,
+      "summary": "The state of the business for a date range: net revenue, refunds, chargebacks, MRR at the start and end, and active subscribers at the start and end, with amounts already written out as money."
+    },
+    {
+      "name": "paddle_run_explore_metrics_query",
+      "group": "Metrics",
+      "access": "read",
+      "curated": true,
+      "summary": "Break a metric down any way you like, for example revenue by country per month."
+    },
+    {
+      "name": "paddle_update_price",
+      "group": "Catalog",
+      "access": "write",
+      "curated": true,
+      "summary": "Change a price, or archive it with status=archived."
+    },
+    {
+      "name": "paddle_update_product",
+      "group": "Catalog",
+      "access": "write",
+      "curated": true,
+      "summary": "Change a product, or archive it with status=archived."
+    },
+    {
+      "name": "paddle_create_notification_setting",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": true,
+      "summary": "Have Paddle send events to a URL or email."
+    },
+    {
+      "name": "paddle_list_notification_settings",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": true,
+      "summary": "List webhook destinations."
+    },
+    {
+      "name": "paddle_create_discount",
+      "group": "Discounts",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a discount."
+    },
+    {
+      "name": "paddle_list_discounts",
+      "group": "Discounts",
+      "access": "read",
+      "curated": true,
+      "summary": "List discounts."
+    },
+    {
+      "name": "paddle_create_transaction",
+      "group": "Transactions",
+      "access": "write",
+      "curated": true,
+      "summary": "Bill a customer, or make a checkout link."
+    },
+    {
+      "name": "paddle_get_transaction",
+      "group": "Transactions",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one transaction with its line items, totals, tax and payment attempts."
+    },
+    {
+      "name": "paddle_get_transaction_invoice_pdf",
+      "group": "Transactions",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a link to a transaction's invoice PDF."
+    },
+    {
+      "name": "paddle_list_transactions",
+      "group": "Transactions",
+      "access": "read",
+      "curated": true,
+      "summary": "List transactions (payments and invoices), newest first, up to 30 a page."
+    },
+    {
+      "name": "paddle_preview_transaction",
+      "group": "Transactions",
+      "access": "read",
+      "curated": true,
+      "summary": "Calculate totals, tax and discounts for items without creating a transaction."
+    },
+    {
+      "name": "paddle_account_readiness",
+      "group": "Account",
+      "access": "read",
+      "curated": true,
+      "summary": "Is this account set up to take payments? Which environment and account this is, what the API key may do, the verification status and open steps, the default payment link, payment methods and checkout domains."
+    },
+    {
+      "name": "paddle_get_report_download_url",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the download link for a ready report's CSV."
+    },
+    {
+      "name": "paddle_run_report",
+      "group": "Reports",
+      "access": "write",
+      "curated": true,
+      "summary": "Build a CSV report and get its download link, in one call."
+    },
+    {
+      "name": "paddle_create_adjustment",
+      "group": "Adjustments",
+      "access": "write",
+      "curated": true,
+      "summary": "Refund or credit a transaction."
+    },
+    {
+      "name": "paddle_list_adjustments",
+      "group": "Adjustments",
+      "access": "read",
+      "curated": true,
+      "summary": "List refunds, credits and chargebacks, 10 a page by default (50 at most)."
+    },
+    {
+      "name": "paddle_refund_transaction",
+      "group": "Adjustments",
+      "access": "write",
+      "curated": true,
+      "summary": "Refund a payment: everything, or an amount from one of its lines."
+    },
+    {
+      "name": "paddle_list_events",
+      "group": "Events",
+      "access": "read",
+      "curated": true,
+      "summary": "The account's event history, newest first: what happened, when, with its data."
+    },
+    {
+      "name": "paddle_create_client_token",
+      "group": "Settings",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a client-side token for Paddle.js in a web page."
+    },
+    {
+      "name": "paddle_delete_checkout_domain",
+      "group": "Settings",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a checkout domain."
+    },
+    {
+      "name": "paddle_get_balance_currency_settings",
+      "group": "Settings",
+      "access": "read",
+      "curated": false,
+      "summary": "Get balance currency settings."
+    },
+    {
+      "name": "paddle_get_checkout_domain",
+      "group": "Settings",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a checkout domain."
+    },
+    {
+      "name": "paddle_get_checkout_features",
+      "group": "Settings",
+      "access": "read",
+      "curated": false,
+      "summary": "Get checkout feature settings."
+    },
+    {
+      "name": "paddle_get_checkout_payment_method_settings",
+      "group": "Settings",
+      "access": "read",
+      "curated": false,
+      "summary": "Get checkout payment method settings."
+    },
+    {
+      "name": "paddle_get_checkout_recovery_settings",
+      "group": "Settings",
+      "access": "read",
+      "curated": false,
+      "summary": "Get checkout recovery settings."
+    },
+    {
+      "name": "paddle_get_checkout_styles",
+      "group": "Settings",
+      "access": "read",
+      "curated": false,
+      "summary": "Get inline checkout style settings."
+    },
+    {
+      "name": "paddle_get_checkout_url_settings",
+      "group": "Settings",
+      "access": "read",
+      "curated": false,
+      "summary": "The account's default payment link, the page paddle_create_transaction checkout links open on."
+    },
+    {
+      "name": "paddle_get_client_token",
+      "group": "Settings",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a client-side token."
+    },
+    {
+      "name": "paddle_get_currency_conversion_settings",
+      "group": "Settings",
+      "access": "read",
+      "curated": false,
+      "summary": "Get currency conversion settings."
+    },
+    {
+      "name": "paddle_get_overlay_checkout_styles",
+      "group": "Settings",
+      "access": "read",
+      "curated": false,
+      "summary": "Get overlay checkout style settings."
+    },
+    {
+      "name": "paddle_get_statement_descriptor_settings",
+      "group": "Settings",
+      "access": "read",
+      "curated": false,
+      "summary": "Get statement descriptor settings."
+    },
+    {
+      "name": "paddle_get_tax_settings",
+      "group": "Settings",
+      "access": "read",
+      "curated": false,
+      "summary": "Get tax settings."
+    },
+    {
+      "name": "paddle_list_checkout_domains",
+      "group": "Settings",
+      "access": "read",
+      "curated": false,
+      "summary": "List checkout domains."
+    },
+    {
+      "name": "paddle_list_client_tokens",
+      "group": "Settings",
+      "access": "read",
+      "curated": false,
+      "summary": "List client-side tokens, the public tokens used by Paddle.js in a web page."
+    },
+    {
+      "name": "paddle_update_balance_currency_settings",
+      "group": "Settings",
+      "access": "write",
+      "curated": false,
+      "summary": "Update balance currency settings."
+    },
+    {
+      "name": "paddle_update_checkout_features",
+      "group": "Settings",
+      "access": "write",
+      "curated": false,
+      "summary": "Update checkout feature settings."
+    },
+    {
+      "name": "paddle_update_checkout_payment_method_settings",
+      "group": "Settings",
+      "access": "write",
+      "curated": false,
+      "summary": "Update checkout payment method settings."
+    },
+    {
+      "name": "paddle_update_checkout_recovery_settings",
+      "group": "Settings",
+      "access": "write",
+      "curated": false,
+      "summary": "Update checkout recovery settings."
+    },
+    {
+      "name": "paddle_update_checkout_styles",
+      "group": "Settings",
+      "access": "write",
+      "curated": false,
+      "summary": "Update inline checkout style settings."
+    },
+    {
+      "name": "paddle_update_checkout_url_settings",
+      "group": "Settings",
+      "access": "write",
+      "curated": false,
+      "summary": "Set the account's default payment link."
+    },
+    {
+      "name": "paddle_update_client_token",
+      "group": "Settings",
+      "access": "write",
+      "curated": false,
+      "summary": "Rename a client-side token, or revoke it with status=revoked."
+    },
+    {
+      "name": "paddle_update_currency_conversion_settings",
+      "group": "Settings",
+      "access": "write",
+      "curated": false,
+      "summary": "Update currency conversion settings."
+    },
+    {
+      "name": "paddle_update_overlay_checkout_styles",
+      "group": "Settings",
+      "access": "write",
+      "curated": false,
+      "summary": "Update overlay checkout style settings."
+    },
+    {
+      "name": "paddle_update_statement_descriptor_settings",
+      "group": "Settings",
+      "access": "write",
+      "curated": false,
+      "summary": "Update statement descriptor settings."
+    },
+    {
+      "name": "paddle_update_tax_settings",
+      "group": "Settings",
+      "access": "write",
+      "curated": false,
+      "summary": "Update tax settings."
+    },
+    {
+      "name": "paddle_verify_checkout_domain_payment_method",
+      "group": "Settings",
+      "access": "write",
+      "curated": false,
+      "summary": "Verify a payment method for a checkout domain."
+    },
+    {
+      "name": "paddle_create_business",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a business to a customer."
+    },
+    {
+      "name": "paddle_delete_customer_payment_method",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a customer's saved payment method."
+    },
+    {
+      "name": "paddle_generate_customer_auth_token",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Make a short-lived token that lets Paddle.js show a customer's saved payment methods at checkout."
+    },
+    {
+      "name": "paddle_get_address",
+      "group": "Customers",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an address for a customer."
+    },
+    {
+      "name": "paddle_get_business",
+      "group": "Customers",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a business for a customer."
+    },
+    {
+      "name": "paddle_get_customer_payment_method",
+      "group": "Customers",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a payment method for a customer."
+    },
+    {
+      "name": "paddle_list_businesses",
+      "group": "Customers",
+      "access": "read",
+      "curated": false,
+      "summary": "List a customer's businesses (company name and tax number)."
+    },
+    {
+      "name": "paddle_list_credit_balances",
+      "group": "Customers",
+      "access": "read",
+      "curated": false,
+      "summary": "A customer's credit balances per currency: available, reserved and used."
+    },
+    {
+      "name": "paddle_list_customer_payment_methods",
+      "group": "Customers",
+      "access": "read",
+      "curated": false,
+      "summary": "List a customer's saved payment methods."
+    },
+    {
+      "name": "paddle_update_address",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an address for a customer."
+    },
+    {
+      "name": "paddle_update_business",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a business."
+    },
+    {
+      "name": "paddle_activate_subscription",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "End a trial now on an automatically billed subscription."
+    },
+    {
+      "name": "paddle_create_subscription_charge",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Bill an one-time charge against a subscription, using its saved payment method."
+    },
+    {
+      "name": "paddle_create_update_payment_method_transaction",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Get the transaction and checkout link that let a customer change the card on a subscription billed automatically."
+    },
+    {
+      "name": "paddle_list_subscription_history",
+      "group": "Subscriptions",
+      "access": "read",
+      "curated": false,
+      "summary": "The full record of changes to one subscription: what changed, when, and who or what did it."
+    },
+    {
+      "name": "paddle_preview_subscription_charge",
+      "group": "Subscriptions",
+      "access": "read",
+      "curated": false,
+      "summary": "See what paddle_create_subscription_charge would bill, with the same body, without charging."
+    },
+    {
+      "name": "paddle_create_meter",
+      "group": "Usage based billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a meter."
+    },
+    {
+      "name": "paddle_create_usage_balance_unit",
+      "group": "Usage based billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an usage balance unit."
+    },
+    {
+      "name": "paddle_get_meter",
+      "group": "Usage based billing",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a meter."
+    },
+    {
+      "name": "paddle_get_usage_balance",
+      "group": "Usage based billing",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an usage balance for a customer."
+    },
+    {
+      "name": "paddle_get_usage_balance_unit",
+      "group": "Usage based billing",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an usage balance unit."
+    },
+    {
+      "name": "paddle_list_meters",
+      "group": "Usage based billing",
+      "access": "read",
+      "curated": false,
+      "summary": "List meters."
+    },
+    {
+      "name": "paddle_list_usage_balance_grants",
+      "group": "Usage based billing",
+      "access": "read",
+      "curated": false,
+      "summary": "List grants for an usage balance."
+    },
+    {
+      "name": "paddle_list_usage_balance_units",
+      "group": "Usage based billing",
+      "access": "read",
+      "curated": false,
+      "summary": "List usage balance units."
+    },
+    {
+      "name": "paddle_list_usage_balances",
+      "group": "Usage based billing",
+      "access": "read",
+      "curated": false,
+      "summary": "List usage balances for a customer."
+    },
+    {
+      "name": "paddle_record_usage_events",
+      "group": "Usage based billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Record usage events."
+    },
+    {
+      "name": "paddle_update_meter",
+      "group": "Usage based billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a meter."
+    },
+    {
+      "name": "paddle_update_usage_balance_unit",
+      "group": "Usage based billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an usage balance unit."
+    },
+    {
+      "name": "paddle_create_simulation",
+      "group": "Webhook simulations",
+      "access": "write",
+      "curated": false,
+      "summary": "Set up a webhook simulation, one event or a scenario."
+    },
+    {
+      "name": "paddle_create_simulation_run",
+      "group": "Webhook simulations",
+      "access": "write",
+      "curated": false,
+      "summary": "Run a simulation now: Paddle sends its events to the destination."
+    },
+    {
+      "name": "paddle_get_simulation",
+      "group": "Webhook simulations",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a simulation."
+    },
+    {
+      "name": "paddle_get_simulation_run",
+      "group": "Webhook simulations",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a run for a simulation."
+    },
+    {
+      "name": "paddle_get_simulation_run_event",
+      "group": "Webhook simulations",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an event for a simulation run."
+    },
+    {
+      "name": "paddle_list_simulation_run_events",
+      "group": "Webhook simulations",
+      "access": "read",
+      "curated": false,
+      "summary": "List events for a simulation run."
+    },
+    {
+      "name": "paddle_list_simulation_runs",
+      "group": "Webhook simulations",
+      "access": "read",
+      "curated": false,
+      "summary": "List runs for a simulation."
+    },
+    {
+      "name": "paddle_list_simulation_types",
+      "group": "Webhook simulations",
+      "access": "read",
+      "curated": false,
+      "summary": "List simulation types."
+    },
+    {
+      "name": "paddle_list_simulations",
+      "group": "Webhook simulations",
+      "access": "read",
+      "curated": false,
+      "summary": "List webhook simulations: fake events you can fire at a destination to test it."
+    },
+    {
+      "name": "paddle_replay_simulation_run_event",
+      "group": "Webhook simulations",
+      "access": "write",
+      "curated": false,
+      "summary": "Replay an event for a simulation run."
+    },
+    {
+      "name": "paddle_update_simulation",
+      "group": "Webhook simulations",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a simulation."
+    },
+    {
+      "name": "paddle_get_active_subscribers_metrics",
+      "group": "Metrics",
+      "access": "read",
+      "curated": false,
+      "summary": "Active subscribers per day in a date range."
+    },
+    {
+      "name": "paddle_get_chargeback_metrics",
+      "group": "Metrics",
+      "access": "read",
+      "curated": false,
+      "summary": "Chargebacks per day in a date range."
+    },
+    {
+      "name": "paddle_get_checkout_conversion_metrics",
+      "group": "Metrics",
+      "access": "read",
+      "curated": false,
+      "summary": "Checkout conversion per day in a date range."
+    },
+    {
+      "name": "paddle_get_mrr_change_metrics",
+      "group": "Metrics",
+      "access": "read",
+      "curated": false,
+      "summary": "Net change in monthly recurring revenue per day in a date range; an amount can be negative."
+    },
+    {
+      "name": "paddle_get_mrr_metrics",
+      "group": "Metrics",
+      "access": "read",
+      "curated": false,
+      "summary": "Monthly recurring revenue per day in a date range."
+    },
+    {
+      "name": "paddle_get_price",
+      "group": "Catalog",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a price."
+    },
+    {
+      "name": "paddle_get_product",
+      "group": "Catalog",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a product."
+    },
+    {
+      "name": "paddle_get_refund_metrics",
+      "group": "Metrics",
+      "access": "read",
+      "curated": false,
+      "summary": "Refund amount per day in a date range."
+    },
+    {
+      "name": "paddle_list_explore_metric_entities",
+      "group": "Metrics",
+      "access": "read",
+      "curated": false,
+      "summary": "What paddle_run_explore_metrics_query can query: each metric entity with its measures, dimensions and filters."
+    },
+    {
+      "name": "paddle_preview_prices",
+      "group": "Catalog",
+      "access": "read",
+      "curated": false,
+      "summary": "Price a list of items for a location without creating anything: tax, discounts and local currency, with totals already formatted."
+    },
+    {
+      "name": "paddle_delete_notification_setting",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a webhook destination for good."
+    },
+    {
+      "name": "paddle_get_notification",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one webhook delivery with its full payload."
+    },
+    {
+      "name": "paddle_get_notification_setting",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one webhook destination."
+    },
+    {
+      "name": "paddle_list_notification_logs",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "List logs for a notification."
+    },
+    {
+      "name": "paddle_list_notifications",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "List webhook deliveries with their status and attempts."
+    },
+    {
+      "name": "paddle_replay_notification",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Send a webhook delivery again, to the same destination."
+    },
+    {
+      "name": "paddle_update_notification_setting",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a webhook destination."
+    },
+    {
+      "name": "paddle_create_discount_group",
+      "group": "Discounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a discount group."
+    },
+    {
+      "name": "paddle_get_discount",
+      "group": "Discounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a discount."
+    },
+    {
+      "name": "paddle_get_discount_group",
+      "group": "Discounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a discount group."
+    },
+    {
+      "name": "paddle_list_discount_groups",
+      "group": "Discounts",
+      "access": "read",
+      "curated": false,
+      "summary": "List discount groups."
+    },
+    {
+      "name": "paddle_update_discount",
+      "group": "Discounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a discount, or archive it with status=archived."
+    },
+    {
+      "name": "paddle_update_discount_group",
+      "group": "Discounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a discount group."
+    },
+    {
+      "name": "paddle_revise_transaction",
+      "group": "Transactions",
+      "access": "write",
+      "curated": false,
+      "summary": "Correct the customer details on a billed or completed transaction (name, address, business, tax number)."
+    },
+    {
+      "name": "paddle_update_transaction",
+      "group": "Transactions",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a draft or ready transaction, or set status=billed to issue an invoice, or status=canceled to cancel."
+    },
+    {
+      "name": "paddle_get_account",
+      "group": "Account",
+      "access": "read",
+      "curated": false,
+      "summary": "The account's business identity: Paddle id, legal name, display name, website and contact email."
+    },
+    {
+      "name": "paddle_get_api_root",
+      "group": "Account",
+      "access": "read",
+      "curated": false,
+      "summary": "Who this connection is: the Paddle account, sandbox or production, and every permission the API key holds."
+    },
+    {
+      "name": "paddle_get_verification",
+      "group": "Account",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a verification."
+    },
+    {
+      "name": "paddle_list_verifications",
+      "group": "Account",
+      "access": "read",
+      "curated": false,
+      "summary": "Whether the account is ready for live payments, and the steps still open."
+    },
+    {
+      "name": "paddle_update_account",
+      "group": "Account",
+      "access": "write",
+      "curated": false,
+      "summary": "Change the account's contact email."
+    },
+    {
+      "name": "paddle_create_report",
+      "group": "Reports",
+      "access": "write",
+      "curated": false,
+      "summary": "Ask Paddle to build a CSV report: type is transactions, transaction_line_items, adjustments, adjustment_line_items, products_prices, discounts, balance, payout_reconciliation, checkouts or subscriptions; filters narrow it."
+    },
+    {
+      "name": "paddle_get_report",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a report's status: pending, ready, failed or expired."
+    },
+    {
+      "name": "paddle_list_reports",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "List reports you have asked Paddle to build, with their status."
+    },
+    {
+      "name": "paddle_get_adjustment_credit_note",
+      "group": "Adjustments",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a link to an adjustment's credit note PDF."
+    },
+    {
+      "name": "paddle_get_ip_addresses",
+      "group": "Reference data",
+      "access": "read",
+      "curated": false,
+      "summary": "The IP addresses Paddle sends webhooks from, for this connection's environment."
+    },
+    {
+      "name": "paddle_list_countries",
+      "group": "Reference data",
+      "access": "read",
+      "curated": false,
+      "summary": "Countries Paddle supports, with their codes."
+    },
+    {
+      "name": "paddle_list_currencies",
+      "group": "Reference data",
+      "access": "read",
+      "curated": false,
+      "summary": "Currencies Paddle supports, with their decimal places: read this to turn an amount into money."
+    },
+    {
+      "name": "paddle_list_event_types",
+      "group": "Events",
+      "access": "read",
+      "curated": false,
+      "summary": "Every event type Paddle can send to a webhook, for use with paddle_create_notification_setting and paddle_list_events."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Payment completed",
+      "description": "A transaction is paid and Paddle has finished processing it."
+    },
+    {
+      "label": "Transaction paid",
+      "description": "A customer pays a transaction, before Paddle finishes processing it."
+    },
+    {
+      "label": "Payment failed",
+      "description": "A payment attempt on a transaction fails."
+    },
+    {
+      "label": "Transaction past due",
+      "description": "A transaction is overdue and has not been paid."
+    },
+    {
+      "label": "Invoice issued",
+      "description": "A transaction is marked as billed, so its invoice is issued."
+    },
+    {
+      "label": "Transaction canceled",
+      "description": "A transaction is canceled before it is paid."
+    },
+    {
+      "label": "Transaction revised",
+      "description": "Customer details on a billed or completed transaction are corrected."
+    },
+    {
+      "label": "New subscription",
+      "description": "A customer starts a subscription."
+    },
+    {
+      "label": "Subscription activated",
+      "description": "A subscription becomes active, for example when a trial ends."
+    },
+    {
+      "label": "Trial started",
+      "description": "A subscription enters a free trial."
+    },
+    {
+      "label": "Subscription changed",
+      "description": "Anything about a subscription changes: items, dates, status or scheduled changes."
+    },
+    {
+      "label": "Subscription past due",
+      "description": "A renewal payment fails and the subscription becomes past due."
+    }
+  ],
+  "fields": [
+    {
+      "label": "API key",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://developer.paddle.com/api-reference/about/authentication",
+  "prompts": [
+    {
+      "prompt": "What were my net revenue, refunds and MRR over the last 30 days?",
+      "tools": [
+        "revenue_summary"
+      ],
+      "answer": "Over the last 30 days net revenue was $48,200 after $2,140 in refunds. MRR stands at $31,600, up 4.8% from the prior period, with 912 active subscriptions."
+    },
+    {
+      "prompt": "Who is sam@example.com, what are they paying for, and have any of their payments failed?",
+      "tools": [
+        "customer_overview"
+      ],
+      "answer": "Sam is on the Team plan at $79 a month, billed monthly since August. One payment failed on the 3rd due to a declined card and was retried successfully two days later."
+    },
+    {
+      "prompt": "Which subscriptions are past due, and what does each customer owe?",
+      "tools": [
+        "list_subscriptions",
+        "subscription_overview"
+      ],
+      "answer": "7 subscriptions are past due, totaling $593. The largest is Northwind at $237 for 3 months, followed by Lena Ortiz at $79. The oldest has been past due for 12 days."
+    },
+    {
+      "prompt": "Move this subscription to the annual price, and show me what the customer pays before you do it",
+      "tools": [
+        "list_prices",
+        "preview_subscription_update",
+        "update_subscription"
+      ]
+    },
+    {
+      "prompt": "Refund $20 of this customer's last payment and tell me when Paddle approves it",
+      "tools": [
+        "list_transactions",
+        "refund_transaction",
+        "list_adjustments"
+      ]
+    },
+    {
+      "prompt": "Create a Pro plan at $29 a month with a 14 day trial, and give me a checkout link",
+      "tools": [
+        "create_product_with_price",
+        "create_transaction"
+      ]
+    },
+    {
+      "prompt": "Export last month's completed transactions as a CSV",
+      "tools": [
+        "run_report"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Paddle?",
+      "a": "Yes. Awwtomation hosts a Paddle MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Paddle to Claude?",
+      "a": "Connect Paddle in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Paddle with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Paddle. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Paddle?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What does Awwtomation need to connect Paddle?",
+      "a": "One API key. In Paddle open My account, Settings, Authentication, then API keys, make a key and copy it straight away, because it is shown only once. Paste it into Awwtomation and you are connected. There is no OAuth app, redirect URL or review, and the key is stored encrypted and used only on Awwtomation's servers."
+    },
+    {
+      "q": "Does it work with a Paddle sandbox account?",
+      "a": "Yes. A key made in your sandbox dashboard connects your test account and a live key connects your real one. The key says which, so there is nothing to choose. They are separate accounts with separate ids, so connect each on its own if you want both, and a sandbox connection is a safe way to watch what an agent does."
+    },
+    {
+      "q": "Does it work with Paddle Classic?",
+      "a": "No. This connector is for Paddle Billing, which everyone who signed up after August 2023 has. Paddle Classic is a separate older product with a different API, and pasting a Classic auth code gets a message saying so."
+    }
+  ]
+}

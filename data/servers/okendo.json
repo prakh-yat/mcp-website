@@ -1,0 +1,302 @@
+{
+  "slug": "okendo",
+  "name": "Okendo",
+  "logo": "/connections/okendo.webp",
+  "category": "ecom",
+  "categoryLabel": "Ecommerce",
+  "color": "#00a580",
+  "seoTitle": "Okendo MCP Server: Connect Okendo to Claude & ChatGPT",
+  "description": "Hosted Okendo MCP server for Claude and ChatGPT. Published reviews, star ratings, customer photos and videos, product Q&A, and your loyalty program rules.",
+  "h1": "Okendo MCP server",
+  "tagline": "Published reviews, star ratings, customer photos and videos, product Q&A, and your loyalty program rules.",
+  "heroSub": "Pull published reviews and star distributions for any product or collection, read AI review summaries and keywords, browse customer photos, and look up your loyalty earning and VIP tier rules.",
+  "answer": "Yes, Okendo works with MCP. Connect Okendo to Awwtomation with the API key or token Okendo issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 20 Okendo tools, read-only until you allow writes.",
+  "intro": [
+    "Every review, rating, media, Q&A, AI summary, loyalty and referral call available here, plus the store events the server can watch for you.",
+    "Teams use it to run the store without switching tabs: the assistant reads Okendo, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "Paste your Okendo User ID into the connect form. That is the only field, the Storefront REST API is public, so there is no API key to generate, and the User ID scopes the connection to that one store.",
+  "boundaryStep": "Only two calls write, registering a referral sender and minting a shopper loyalty token, and both run as soon as the AI calls them. Every other call only reads. Tick Okendo on the Awwtomation consent screen only for clients that should reach the store.",
+  "stats": {
+    "tools": 20,
+    "read": 18,
+    "write": 2,
+    "groups": 7,
+    "triggers": 13
+  },
+  "groups": [
+    "Loyalty",
+    "Aggregate",
+    "Media",
+    "Reviews",
+    "Questions",
+    "Summary",
+    "Referrals"
+  ],
+  "tools": [
+    {
+      "name": "okendo_get_loyalty_earning_rules",
+      "group": "Loyalty",
+      "access": "read",
+      "curated": true,
+      "summary": "List the loyalty program's point-earning rules (how shoppers earn points)."
+    },
+    {
+      "name": "okendo_get_loyalty_faq",
+      "group": "Loyalty",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the loyalty program's published FAQ (questions and answers)."
+    },
+    {
+      "name": "okendo_get_loyalty_legal_policies",
+      "group": "Loyalty",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the loyalty program's legal/terms text, policy URLs, and enrollment button copy."
+    },
+    {
+      "name": "okendo_get_loyalty_redemption_rules",
+      "group": "Loyalty",
+      "access": "read",
+      "curated": true,
+      "summary": "List the loyalty program's redemption rules (how shoppers spend points for rewards)."
+    },
+    {
+      "name": "okendo_get_loyalty_vip_program",
+      "group": "Loyalty",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the VIP tier structure, tiers, the benefits each unlocks, and the requirements to reach them."
+    },
+    {
+      "name": "okendo_loyalty_login",
+      "group": "Loyalty",
+      "access": "write",
+      "curated": true,
+      "summary": "Exchange a logged-in shopper's Shopify session token for a short-lived Okendo loyalty JWT + the shopper's loyalty details."
+    },
+    {
+      "name": "okendo_get_collection_review_aggregate",
+      "group": "Aggregate",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the review aggregate for a review group / Shopify collection, review count, average rating, and star distribution."
+    },
+    {
+      "name": "okendo_get_product_review_aggregate",
+      "group": "Aggregate",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the review aggregate for one Shopify product, review count, average rating, and star distribution."
+    },
+    {
+      "name": "okendo_get_store_review_aggregate",
+      "group": "Aggregate",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the store-wide review aggregate, total review count, average rating, and the star-rating distribution."
+    },
+    {
+      "name": "okendo_list_collection_review_media",
+      "group": "Media",
+      "access": "read",
+      "curated": true,
+      "summary": "List customer-submitted review media (photos and videos) for a review group / Shopify collection."
+    },
+    {
+      "name": "okendo_list_collection_reviews",
+      "group": "Reviews",
+      "access": "read",
+      "curated": true,
+      "summary": "List published reviews for a review group / Shopify collection, aggregated across its products."
+    },
+    {
+      "name": "okendo_list_product_review_media",
+      "group": "Media",
+      "access": "read",
+      "curated": true,
+      "summary": "List customer-submitted review media (photos and videos) for a single Shopify product."
+    },
+    {
+      "name": "okendo_list_product_reviews",
+      "group": "Reviews",
+      "access": "read",
+      "curated": true,
+      "summary": "List published reviews for a single Shopify product."
+    },
+    {
+      "name": "okendo_list_review_media",
+      "group": "Media",
+      "access": "read",
+      "curated": true,
+      "summary": "List customer-submitted review media (photos and videos) across the store, most recent first."
+    },
+    {
+      "name": "okendo_list_reviews",
+      "group": "Reviews",
+      "access": "read",
+      "curated": true,
+      "summary": "List published reviews across the whole store, most recent first."
+    },
+    {
+      "name": "okendo_get_product_reviews_keywords",
+      "group": "Summary",
+      "access": "read",
+      "curated": true,
+      "summary": "Get AI-extracted keyword topics for a product's reviews, keywordTopics, each with a topic and its keywords (name + occurrences)."
+    },
+    {
+      "name": "okendo_get_product_reviews_summary",
+      "group": "Summary",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the AI-generated reviews summary for a product (or its group summary, if the product belongs to a group configured to use one)."
+    },
+    {
+      "name": "okendo_list_collection_questions",
+      "group": "Questions",
+      "access": "read",
+      "curated": true,
+      "summary": "List published questions and their answers for a review group / Shopify collection, most recent first."
+    },
+    {
+      "name": "okendo_list_product_questions",
+      "group": "Questions",
+      "access": "read",
+      "curated": true,
+      "summary": "List published questions and their answers for a Shopify product, most recent first."
+    },
+    {
+      "name": "okendo_create_referral_sender",
+      "group": "Referrals",
+      "access": "write",
+      "curated": true,
+      "summary": "Register a shopper as a referral sender by email and get back their referralSenderId and a shareable referral link URL."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Review published",
+      "description": "A new customer review goes live on your store."
+    },
+    {
+      "label": "Negative review published",
+      "description": "A new review lands with a low star rating."
+    },
+    {
+      "label": "Review on a product",
+      "description": "A new review is published against a specific product."
+    },
+    {
+      "label": "Review in a collection",
+      "description": "A new review is published on any product in a collection."
+    },
+    {
+      "label": "Customer photo or video added",
+      "description": "A shopper submits a photo or video with their review."
+    },
+    {
+      "label": "Question asked about a product",
+      "description": "A shopper posts a new question on a product page."
+    },
+    {
+      "label": "Question asked in a collection",
+      "description": "A shopper posts a question on any product in a collection."
+    },
+    {
+      "label": "Loyalty earning rules changed",
+      "description": "The ways shoppers earn points are added to or edited."
+    },
+    {
+      "label": "Loyalty rewards changed",
+      "description": "The rewards shoppers can redeem points for are added to or edited."
+    },
+    {
+      "label": "VIP tiers changed",
+      "description": "The VIP tier structure or its benefits are edited."
+    },
+    {
+      "label": "Store rating dropped",
+      "description": "Your store-wide average star rating falls below the level you set."
+    },
+    {
+      "label": "Review count milestone",
+      "description": "Your total published review count crosses a number you set."
+    }
+  ],
+  "fields": [
+    {
+      "label": "Okendo User ID",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://docs.okendo.io/on-site/storefront-rest-api",
+  "prompts": [
+    {
+      "prompt": "Give me our store-wide rating, the star breakdown for the serum, and this week's reviews",
+      "tools": [
+        "get_store_review_aggregate",
+        "get_product_review_aggregate",
+        "list_reviews"
+      ],
+      "answer": "Your store rating is 4.7 across 3,180 reviews. The serum has 4.8 stars: 78% 5-star, 15% 4-star, 4% 3-star, 2% 2-star and 1% 1-star. 23 new reviews came in this week, mostly 5-star."
+    },
+    {
+      "prompt": "Pull every 1- and 2-star review in the skincare collection with the photos shoppers attached",
+      "tools": [
+        "list_collection_reviews",
+        "list_collection_review_media",
+        "get_collection_review_aggregate"
+      ],
+      "answer": "There are 17 reviews of 1 or 2 stars in the skincare collection, and 6 have photos. Common themes are irritation on sensitive skin and slow shipping. Photos show redness and a leaking pump."
+    },
+    {
+      "prompt": "Register jo@acme.com as a referral sender and tell me what a referral earns them",
+      "tools": [
+        "create_referral_sender",
+        "get_loyalty_earning_rules",
+        "get_loyalty_redemption_rules"
+      ],
+      "answer": "Done. jo@acme.com is registered as a referral sender. Each successful referral earns them 500 points, worth $5 off, and their friend gets 10% off a first order."
+    },
+    {
+      "prompt": "What are shoppers asking about the running shoe that the reviews already answer",
+      "tools": [
+        "list_product_questions",
+        "get_product_reviews_summary",
+        "get_product_reviews_keywords"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Okendo?",
+      "a": "Yes. Awwtomation hosts an Okendo MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Okendo to Claude?",
+      "a": "Connect Okendo in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Okendo with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Okendo. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Okendo?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Do I need an Okendo API key or admin login to connect?",
+      "a": "No. The connect form asks for one thing, your Okendo User ID. The Storefront REST API this integration reads is public, so there is no key to generate or rotate. The User ID is what pins the connection to a single store, so a second store means a second connection with its own User ID."
+    },
+    {
+      "q": "Can I ask about a whole collection, not just one product?",
+      "a": "Yes. Aggregates, review lists, customer media and Q&A all come in product and collection versions, where a collection is what Okendo treats as a review group. An agent can pull the star distribution for one SKU with get_product_review_aggregate, or roll up an entire Shopify collection with get_collection_review_aggregate and list_collection_reviews."
+    },
+    {
+      "q": "Can the agent reply to, edit, or delete reviews?",
+      "a": "No. Reviews, rating aggregates, customer media, Q&A, AI summaries and loyalty configuration are all read paths, so nothing here publishes, hides, or rewrites content. The only calls that write are create_referral_sender, which registers a shopper as a referral sender and returns their referralSenderId and share link, and loyalty_login. Moderation and review responses stay in the Okendo admin."
+    }
+  ]
+}

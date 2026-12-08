@@ -1,0 +1,108 @@
+{
+  "slug": "zcode",
+  "name": "ZCode",
+  "logo": "/ai-clients/zcode.svg",
+  "group": "editor",
+  "seoTitle": "ZCode MCP Server Setup: Connect 320+ Business Tools",
+  "description": "Add Awwtomation MCP to Z.ai's ZCode as an HTTP MCP server under Settings, MCP Servers. One URL and an OAuth sign-in reach 320+ tools. No headers or keys.",
+  "h1": "ZCode MCP server for Shopify, HubSpot and the rest of your business tools",
+  "heroSub": "Add Awwtomation as an HTTP server under Settings, then MCP Servers, and authorize it with OAuth. ZCode's agent can then read real orders, contacts, issues and analytics while it works on your code. No headers and no keys.",
+  "quickAnswer": "To add an MCP server to ZCode, go to Settings, then MCP Servers, click New MCP Server, set Type to HTTP and enter https://app.awwtomation.com/mcp as the service URL. Leave Headers empty, click Add, then click Open authorization on its row and sign in. One entry reaches every tool you connect.",
+  "surfaces": [
+    {
+      "name": "ZCode, added in Settings",
+      "where": "Settings, then MCP Servers",
+      "status": "supported",
+      "auth": "OAuth, from the Open authorization button"
+    },
+    {
+      "name": "ZCode, imported from another agent",
+      "where": "The Import icon on MCP Servers",
+      "status": "supported",
+      "auth": "Reads Claude Code, Codex CLI and OpenCode configs"
+    }
+  ],
+  "steps": [
+    {
+      "title": "Connect your tools in Awwtomation",
+      "text": "Sign in at app.awwtomation.com and connect the tools you want, for example Shopify, HubSpot or Stripe. Connections start read-only."
+    },
+    {
+      "title": "Open MCP Servers",
+      "text": "In ZCode, go to Settings, then MCP Servers, and click New MCP Server in the upper right. Choose User scope to have Awwtomation in every workspace, or Workspace for the current project only."
+    },
+    {
+      "title": "Fill in the form",
+      "text": "Name it Awwtomation, set Type to HTTP and enter the URL below as the service URL. Leave Headers and Environment variables empty, because Awwtomation signs in with OAuth, not a static key.",
+      "code": {
+        "label": "Service URL",
+        "value": "https://app.awwtomation.com/mcp"
+      }
+    },
+    {
+      "title": "Add it and authorize",
+      "text": "Click Add and confirm it shows as enabled under Configured MCP servers. When the row shows Open authorization, click it and sign in. ZCode's docs note it never opens a browser window on its own."
+    },
+    {
+      "title": "Sign in and approve",
+      "text": "Sign in to Awwtomation when ZCode opens the consent screen. Tick only the connectors ZCode should reach, then approve."
+    },
+    {
+      "title": "Or import it",
+      "text": "If Awwtomation is already set up in Claude Code, the Codex CLI or OpenCode, click the Import icon on MCP Servers, select it from the list and authorize it. The original file is left unchanged."
+    }
+  ],
+  "highlights": [
+    {
+      "title": "A form, no config file",
+      "text": "ZCode's New MCP Server dialog takes the type, URL and scope. A Full configuration mode also accepts pasted JSON if you prefer."
+    },
+    {
+      "title": "Import from other agents",
+      "text": "ZCode scans Claude Code, Codex CLI and OpenCode config files and lists their servers, so you do not set Awwtomation up twice."
+    },
+    {
+      "title": "Keep writes off until needed",
+      "text": "Awwtomation does not hold a write for approval once allowed. Keep connections read-only until you need a write, and give a coding agent only the connectors the task needs."
+    }
+  ],
+  "prompts": [
+    "Compare our Postman collection with what a HubSpot contact actually returns.",
+    "Pull three recent Shopify orders so I can type the order model.",
+    "List the Mixpanel events we track so I can type the analytics module.",
+    "Find this week's top checkout error in PostHog and open a Linear issue for it.",
+    "List the Stripe products and prices this checkout should offer.",
+    "Confirm the webhook payload matches what Shopify actually sends."
+  ],
+  "faq": [
+    {
+      "q": "Does ZCode support remote MCP servers?",
+      "a": "Yes. ZCode's MCP settings take stdio servers and remote HTTP or SSE servers. For a remote server that does not take a static key, you authorize it with OAuth from the server's row."
+    },
+    {
+      "q": "How do I add an MCP server to ZCode?",
+      "a": "Go to Settings, then MCP Servers, and click New MCP Server. Name it Awwtomation, set Type to HTTP, enter https://app.awwtomation.com/mcp as the service URL and click Add. Then click Open authorization on its row and sign in."
+    },
+    {
+      "q": "Do I need to add headers or environment variables?",
+      "a": "No. Awwtomation signs ZCode in with OAuth, so the Headers and Environment variables sections stay empty and there is no API key to store."
+    },
+    {
+      "q": "Can I paste a JSON config instead of using the form?",
+      "a": "Yes. ZCode's New MCP Server dialog has a Full configuration mode that accepts JSON, either as a server-name object or under an mcpServers key."
+    },
+    {
+      "q": "I already use Awwtomation in Claude Code or Codex. Do I set it up again?",
+      "a": "No. Click the Import icon on the MCP Servers page. ZCode reads the Claude Code, Codex CLI and OpenCode config files, so you can import Awwtomation and authorize it."
+    },
+    {
+      "q": "Which of my tools can ZCode reach?",
+      "a": "Only the connectors you tick on the Awwtomation consent screen. Connections start read-only, and write tools are opt-in per client."
+    }
+  ],
+  "related": [
+    "opencode",
+    "claude-code",
+    "codex"
+  ]
+}

@@ -1,0 +1,401 @@
+{
+  "slug": "afterpay",
+  "name": "Afterpay",
+  "logo": "/connections/afterpay.svg",
+  "category": "pay",
+  "categoryLabel": "Payments & finance",
+  "color": "#6f9d8e",
+  "seoTitle": "Afterpay MCP Server: Connect Afterpay to Claude & ChatGPT",
+  "description": "Afterpay MCP server for Claude and ChatGPT. Orders, checkouts, captures, refunds, voids, disputes and saved on file payments. Starts read-only. Free plan.",
+  "h1": "Afterpay MCP server",
+  "tagline": "Orders, checkouts, captures, refunds, voids, disputes and saved on file payments, for the Afterpay merchant account you connect.",
+  "heroSub": "Find any order, capture or refund it, start a checkout, answer a dispute with evidence, and total your sales for a period, all by asking, on live or sandbox.",
+  "answer": "Yes, Afterpay works with MCP. Connect Afterpay to Awwtomation with the API key or token Afterpay issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 37 Afterpay tools, read-only until you allow writes.",
+  "intro": [
+    "Every operation in the Afterpay Online API is here: checkouts, payments, disputes, on file grants, Cash App Pay grants and configuration, along with the older billing agreements. The everyday tools load by default and the rest are one search away. A few do a whole job at once, such as refunding what is left on an order after checking it first.",
+    "Teams use it to reconcile money in and money out without switching tabs: the assistant reads Afterpay, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "Sign in to your Afterpay Business Hub as a Hub Admin and open Settings, where your Merchant ID and Secret Key are. Open Afterpay in Awwtomation, paste both and connect. Awwtomation works out whether they are live or sandbox, and reads your region from your account, so there is nothing else to fill in. UK merchants use the Clearpay Business Hub.",
+  "boundaryStep": "Captures, refunds, voids, reversals and dispute answers take effect the moment the AI calls them, and on live details they move real money, so ask it to confirm first. New connections start read-only until an owner or admin allows writes in Awwtomation, because Afterpay's credentials have no read-only setting of their own. Card details are refused before anything is sent, and a dispute answer that would be empty is refused too, since Afterpay allows only one.",
+  "stats": {
+    "tools": 37,
+    "read": 16,
+    "write": 21,
+    "groups": 9,
+    "triggers": 3
+  },
+  "groups": [
+    "Payments",
+    "Composite",
+    "Disputes",
+    "Grants",
+    "Cash app pay grants",
+    "Checkouts",
+    "Configuration",
+    "Orders",
+    "Status"
+  ],
+  "tools": [
+    {
+      "name": "afterpay_authorize_payment",
+      "group": "Payments",
+      "access": "write",
+      "curated": true,
+      "summary": "Approve an order after the customer confirms, without taking the money yet (deferred capture)."
+    },
+    {
+      "name": "afterpay_capture_full_payment",
+      "group": "Payments",
+      "access": "write",
+      "curated": true,
+      "summary": "Finish a checkout and take the full amount now: this moves real money and starts the customer's payment plan."
+    },
+    {
+      "name": "afterpay_capture_payment",
+      "group": "Payments",
+      "access": "write",
+      "curated": true,
+      "summary": "Capture part or all of an approved order: this moves real money."
+    },
+    {
+      "name": "afterpay_create_refund",
+      "group": "Payments",
+      "access": "write",
+      "curated": true,
+      "summary": "Refund part or all of a captured order: this returns real money to the customer and cannot be undone."
+    },
+    {
+      "name": "afterpay_get_payment",
+      "group": "Payments",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one order by its numeric Afterpay order id: status, amounts, customer, items, events and refunds."
+    },
+    {
+      "name": "afterpay_get_payment_by_token",
+      "group": "Payments",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one order by its checkout token, when you have the token but not the order id."
+    },
+    {
+      "name": "afterpay_list_payments",
+      "group": "Payments",
+      "access": "read",
+      "curated": true,
+      "summary": "List or search orders, newest first by default."
+    },
+    {
+      "name": "afterpay_reverse_payment_by_token",
+      "group": "Payments",
+      "access": "write",
+      "curated": true,
+      "summary": "Cancel a just-made order by its checkout token, for when a capture or auth call timed out and you do not know if the order was made."
+    },
+    {
+      "name": "afterpay_update_payment_merchant_reference",
+      "group": "Payments",
+      "access": "write",
+      "curated": true,
+      "summary": "Set your own order number on an Afterpay order."
+    },
+    {
+      "name": "afterpay_update_shipping_courier",
+      "group": "Payments",
+      "access": "write",
+      "curated": true,
+      "summary": "Add shipping details to an order: when it shipped, the courier, tracking number and priority."
+    },
+    {
+      "name": "afterpay_void_payment",
+      "group": "Payments",
+      "access": "write",
+      "curated": true,
+      "summary": "Cancel what has not been captured yet on an approved order and refund the customer that part: this cannot be undone."
+    },
+    {
+      "name": "afterpay_accept_dispute",
+      "group": "Disputes",
+      "access": "write",
+      "curated": true,
+      "summary": "Give up a dispute: it is closed as lost and the customer keeps the money."
+    },
+    {
+      "name": "afterpay_account_overview",
+      "group": "Composite",
+      "access": "read",
+      "curated": true,
+      "summary": "Start here: which Afterpay system this connection is on (live or sandbox), the region and currency, the order amounts this merchant can take, the latest orders and the disputes waiting on you."
+    },
+    {
+      "name": "afterpay_capture_remaining_amount",
+      "group": "Composite",
+      "access": "write",
+      "curated": true,
+      "summary": "Capture everything still open on an approved order: this moves real money."
+    },
+    {
+      "name": "afterpay_create_grant",
+      "group": "Grants",
+      "access": "write",
+      "curated": true,
+      "summary": "Create the saved payment grant once the customer has approved, from the token of afterpay_create_grant_approval."
+    },
+    {
+      "name": "afterpay_create_grant_approval",
+      "group": "Grants",
+      "access": "write",
+      "curated": true,
+      "summary": "Start asking a customer to save Afterpay for later purchases."
+    },
+    {
+      "name": "afterpay_get_dispute",
+      "group": "Disputes",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one dispute: reason, status, amount, the customer's note and attachments, and the deadline."
+    },
+    {
+      "name": "afterpay_get_dispute_file",
+      "group": "Disputes",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a temporary download link for a dispute file, such as a customer's attachment."
+    },
+    {
+      "name": "afterpay_get_grant",
+      "group": "Grants",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one saved Afterpay grant by id: its status and details."
+    },
+    {
+      "name": "afterpay_list_disputes",
+      "group": "Disputes",
+      "access": "read",
+      "curated": true,
+      "summary": "List disputes on your orders."
+    },
+    {
+      "name": "afterpay_open_disputes",
+      "group": "Composite",
+      "access": "read",
+      "curated": true,
+      "summary": "Disputes waiting on you, soonest deadline first, each with its deadline, reason, amount and the customer's note, and the order for the first few."
+    },
+    {
+      "name": "afterpay_payment_overview",
+      "group": "Composite",
+      "access": "read",
+      "curated": true,
+      "summary": "Everything about one order in one call, found by order_id, token or merchant_reference (give one): status, amounts, what can be captured or refunded now and until when, its events and refunds, and any dispute."
+    },
+    {
+      "name": "afterpay_refund_remaining_amount",
+      "group": "Composite",
+      "access": "write",
+      "curated": true,
+      "summary": "Refund everything captured and not yet refunded on an order: this returns real money to the customer and cannot be undone."
+    },
+    {
+      "name": "afterpay_respond_to_dispute",
+      "group": "Disputes",
+      "access": "write",
+      "curated": true,
+      "summary": "Submit your evidence to challenge a dispute: there is only ONE chance, it goes in at once and cannot be changed."
+    },
+    {
+      "name": "afterpay_revoke_grant",
+      "group": "Grants",
+      "access": "write",
+      "curated": true,
+      "summary": "Cancel a saved Afterpay grant, so it can no longer be charged."
+    },
+    {
+      "name": "afterpay_sales_summary",
+      "group": "Composite",
+      "access": "read",
+      "curated": true,
+      "summary": "Add up orders in a period, per status and currency: order count, order value, refunds and what is still uncaptured."
+    },
+    {
+      "name": "afterpay_upload_dispute_file",
+      "group": "Disputes",
+      "access": "write",
+      "curated": true,
+      "summary": "Upload one evidence file for a dispute and get its id, to pass to afterpay_respond_to_dispute."
+    },
+    {
+      "name": "afterpay_create_checkout",
+      "group": "Checkouts",
+      "access": "write",
+      "curated": true,
+      "summary": "Start a checkout and get a token and redirectCheckoutUrl to send the customer to."
+    },
+    {
+      "name": "afterpay_get_cash_app_pay_grant",
+      "group": "Cash app pay grants",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a saved Cash App Pay grant, by the customer id and grant id."
+    },
+    {
+      "name": "afterpay_get_checkout",
+      "group": "Checkouts",
+      "access": "read",
+      "curated": true,
+      "summary": "Read a checkout that has not been completed yet."
+    },
+    {
+      "name": "afterpay_get_configuration",
+      "group": "Configuration",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the order amounts this merchant can take: minimumAmount and maximumAmount."
+    },
+    {
+      "name": "afterpay_revoke_cash_app_pay_grant",
+      "group": "Cash app pay grants",
+      "access": "write",
+      "curated": true,
+      "summary": "Cancel a saved Cash App Pay grant, so it can no longer be charged, by the customer id and grant id."
+    },
+    {
+      "name": "afterpay_create_order_from_grant",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Start an order using a customer's saved Afterpay or Cash App Pay grant."
+    },
+    {
+      "name": "afterpay_create_grant_alias",
+      "group": "Grants",
+      "access": "write",
+      "curated": false,
+      "summary": "Make a short lived alias of a grant token, used to load the payment schedule widget."
+    },
+    {
+      "name": "afterpay_start_grant_link",
+      "group": "Grants",
+      "access": "write",
+      "curated": false,
+      "summary": "Start the link flow with no Afterpay page: sends an one-time code to the customer's email or phone, which contacts a real customer."
+    },
+    {
+      "name": "afterpay_get_configuration_mappings",
+      "group": "Configuration",
+      "access": "read",
+      "curated": false,
+      "summary": "Get this merchant's Cash App Pay brand id, needed to set up Cash App Pay on file."
+    },
+    {
+      "name": "afterpay_ping",
+      "group": "Status",
+      "access": "read",
+      "curated": false,
+      "summary": "Check Afterpay's API is up."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "New order",
+      "description": "A customer's Afterpay order is created."
+    },
+    {
+      "label": "New dispute",
+      "description": "A customer opens a dispute on an order."
+    },
+    {
+      "label": "Dispute changed",
+      "description": "A dispute changes, for example when it is won, lost or needs your answer."
+    }
+  ],
+  "fields": [
+    {
+      "label": "Merchant ID",
+      "required": true
+    },
+    {
+      "label": "Secret Key",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://developers.cash.app/afterpay/api-reference/reference/introduction/authentication",
+  "prompts": [
+    {
+      "prompt": "What can still be captured or refunded on order 12345678?",
+      "tools": [
+        "get_payment"
+      ],
+      "answer": "Order 12345678 was authorized for 120.00. 80.00 has been captured so far, leaving 40.00 still open to capture. Of the captured amount, 80.00 is available to refund, and nothing has been refunded yet."
+    },
+    {
+      "prompt": "Refund 25.00 on this order and tell me what is left to refund",
+      "tools": [
+        "get_payment",
+        "create_refund"
+      ],
+      "answer": "Done. 25.00 was refunded on the order. Of the 120.00 total, 55.00 is left to refund. The refund is recorded under ID rf_90417 and shows as processed."
+    },
+    {
+      "prompt": "Find the order with my reference ORD-1042 and show its status and customer",
+      "tools": [
+        "list_payments",
+        "get_payment"
+      ],
+      "answer": "ORD-1042 is order 87654321, placed on October 28 for 96.50. Its status is APPROVED and fully captured. The customer is Jordan Ellis, jordan.e@example.com, shipping to Portland, Oregon."
+    },
+    {
+      "prompt": "Which disputes are waiting on me, and when are they due?",
+      "tools": [
+        "list_disputes",
+        "get_dispute"
+      ]
+    },
+    {
+      "prompt": "Answer this dispute with the attached proof of delivery",
+      "tools": [
+        "get_dispute",
+        "upload_dispute_file",
+        "respond_to_dispute"
+      ]
+    },
+    {
+      "prompt": "Make a checkout for 80.00 and give me the link to send my customer",
+      "tools": [
+        "get_configuration",
+        "create_checkout"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Afterpay?",
+      "a": "Yes. Awwtomation hosts an Afterpay MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Afterpay to Claude?",
+      "a": "Connect Afterpay in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Afterpay with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Afterpay. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Afterpay?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Do I need a developer app?",
+      "a": "No. Your Merchant ID and Secret Key are in the Settings tab of the Afterpay Business Hub. Only a Hub Admin can see the Secret Key, so ask one if you cannot."
+    },
+    {
+      "q": "Do I need an Afterpay merchant account?",
+      "a": "Yes. Afterpay reviews a business before opening a merchant account, and the credentials come from that account. Sandbox credentials come from your Afterpay account manager."
+    },
+    {
+      "q": "Is this live or a test?",
+      "a": "The credentials decide. Awwtomation tries them on Afterpay's live system and then on its sandbox, where no money moves, and the connection profile always says which one the AI is using."
+    }
+  ]
+}

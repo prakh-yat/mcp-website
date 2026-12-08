@@ -1,0 +1,419 @@
+{
+  "slug": "youtube-analytics",
+  "name": "YouTube Analytics",
+  "logo": "/connections/youtube-analytics.webp",
+  "category": "analytics",
+  "categoryLabel": "Analytics & SEO",
+  "color": "#ed1d24",
+  "seoTitle": "YouTube Analytics MCP Server: Connect to Claude & ChatGPT",
+  "description": "YouTube Analytics MCP server for Claude and ChatGPT. On-demand YouTube Analytics for one channel: views, watch time, retention, traffic sources. Free plan.",
+  "h1": "YouTube Analytics MCP server",
+  "tagline": "On-demand YouTube Analytics for one channel: views, watch time, retention, traffic sources, search terms, geography and audience.",
+  "heroSub": "Ask which videos gained the most subscribers last month, where viewers drop off in a video, which search terms find your channel, or how Shorts compare with long-form, and get the rows back straight away.",
+  "answer": "Yes, YouTube Analytics works with MCP. Connect YouTube Analytics to Awwtomation with a browser sign-in (OAuth), then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 40 YouTube Analytics tools, read-only until you allow writes.",
+  "intro": [
+    "Every report and group tool on the connection: preset reports with metric combinations YouTube accepts, a raw report runner, analytics groups, and the threshold triggers.",
+    "Teams use it to answer questions about traffic and performance without switching tabs: the assistant reads YouTube Analytics, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "Enable the YouTube Analytics API and YouTube Data API v3 in your Google Cloud project, create a Web application OAuth client with Awwtomation's callback URL, paste its Client ID and Secret, authorize, then pick the channel and its workspace.",
+  "boundaryStep": "Reports only read. The writes are analytics groups: create_group, add_group_item, remove_group_item and delete_group change the saved sets reports filter on. New connections are read-only, and only clients ticked on the Awwtomation consent screen reach it.",
+  "stats": {
+    "tools": 40,
+    "read": 35,
+    "write": 5,
+    "groups": 2,
+    "triggers": 8
+  },
+  "groups": [
+    "Reports",
+    "Groups"
+  ],
+  "tools": [
+    {
+      "name": "youtube_analytics_audience_retention",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Pass video=VIDEO_ID (exactly one, a list is rejected): the retention curve for that video at 100 evenly spaced points."
+    },
+    {
+      "name": "youtube_analytics_channel_summary",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Headline numbers for the whole channel over a date range: views, watch time, average view duration and percentage, subscribers gained and lost, likes, dislikes, comments and shares."
+    },
+    {
+      "name": "youtube_analytics_cities",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Views and watch time by city."
+    },
+    {
+      "name": "youtube_analytics_content_type_breakdown",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Views and watch time split by the kind of content: SHORTS, VIDEO_ON_DEMAND, LIVE_STREAM, STORY."
+    },
+    {
+      "name": "youtube_analytics_demographics",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Audience age and gender as a PERCENTAGE of views (viewerPercentage), the only metric this report accepts, there are no view counts here, and the percentages are of viewers who are signed in."
+    },
+    {
+      "name": "youtube_analytics_devices",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Views and watch time by device type: MOBILE, DESKTOP, TV, TABLET, GAME_CONSOLE."
+    },
+    {
+      "name": "youtube_analytics_external_traffic_sources",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "The websites and apps outside YouTube that sent viewers, ranked by views, Google Search, Reddit, a newsletter, an embed on your own site."
+    },
+    {
+      "name": "youtube_analytics_geography",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Views, watch time and subscribers gained by country (ISO 3166-1 two-letter codes; ZZ is unknown)."
+    },
+    {
+      "name": "youtube_analytics_live_vs_on_demand",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Views and watch time split between LIVE and ON_DEMAND playback."
+    },
+    {
+      "name": "youtube_analytics_playback_locations",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Where playback happened: WATCH (the video page), CHANNEL, EMBEDDED (another site), BROWSE, SEARCH, MOBILE, YT_OTHER."
+    },
+    {
+      "name": "youtube_analytics_playlist_detail",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Pass playlist=PLAYLIST_ID (or group=GROUP_ID of a playlist group): daily performance of that playlist."
+    },
+    {
+      "name": "youtube_analytics_revenue_over_time",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Estimated revenue, ad revenue, YouTube Premium partner revenue, gross revenue, CPM, playback CPM, ad impressions and monetized playbacks, per day."
+    },
+    {
+      "name": "youtube_analytics_run_report",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Run an arbitrary YouTube Analytics report, any dimensions × metrics × filters combination."
+    },
+    {
+      "name": "youtube_analytics_search_terms",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "The YouTube search queries that brought viewers to the channel, ranked by views."
+    },
+    {
+      "name": "youtube_analytics_sharing_services",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Where viewers shared the channel's videos, WhatsApp, Facebook, Instagram, copy-link and 130+ others, ranked by share count."
+    },
+    {
+      "name": "youtube_analytics_subscribed_status",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Views and watch time split between SUBSCRIBED and UNSUBSCRIBED viewers."
+    },
+    {
+      "name": "youtube_analytics_subscriber_growth",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Subscribers gained and lost per day."
+    },
+    {
+      "name": "youtube_analytics_suggested_video_sources",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "The videos that suggested yours (the \"Suggested videos\" rail), ranked by views."
+    },
+    {
+      "name": "youtube_analytics_top_playlists",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "The channel's playlists ranked by views, with watch time, playlist starts, views per start and average time in playlist."
+    },
+    {
+      "name": "youtube_analytics_top_videos",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "The channel's best-performing videos over the range, ranked by views, with watch time, average view duration and percentage, subscribers gained, likes, comments and shares."
+    },
+    {
+      "name": "youtube_analytics_traffic_sources",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Where views came from, by source TYPE: YT_SEARCH, RELATED_VIDEO, SHORTS, BROWSE-style surfaces, PLAYLIST, EXT_URL, NOTIFICATION, SUBSCRIBER and the rest."
+    },
+    {
+      "name": "youtube_analytics_us_states",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Views and watch time by US state (ISO 3166-2 codes such as US-CA)."
+    },
+    {
+      "name": "youtube_analytics_video_daily_performance",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Pass video=VIDEO_ID: day-by-day performance of that ONE video."
+    },
+    {
+      "name": "youtube_analytics_views_over_time",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Daily trend of views, watch time, average view duration and subscriber change."
+    },
+    {
+      "name": "youtube_analytics_list_group_items",
+      "group": "Groups",
+      "access": "read",
+      "curated": true,
+      "summary": "List the videos or playlists inside one analytics group."
+    },
+    {
+      "name": "youtube_analytics_list_groups",
+      "group": "Groups",
+      "access": "read",
+      "curated": true,
+      "summary": "List the analytics groups on this account."
+    },
+    {
+      "name": "youtube_analytics_ad_performance",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Gross revenue, ad impressions and CPM broken down by ad format (auctionInstream, reservedBumperInstream, auctionDisplay …)."
+    },
+    {
+      "name": "youtube_analytics_card_performance",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Card and card-teaser impressions, clicks and click-through rates for the range, as one aggregate row."
+    },
+    {
+      "name": "youtube_analytics_concurrent_viewers",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Pass video=VIDEO_ID of a live stream: average and peak concurrent viewers through it, minute by minute."
+    },
+    {
+      "name": "youtube_analytics_embedded_players",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "The specific pages embedding the channel's videos, ranked by views."
+    },
+    {
+      "name": "youtube_analytics_membership_cancellations",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Why channel members cancelled, by survey reason."
+    },
+    {
+      "name": "youtube_analytics_operating_systems",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Views and watch time by operating system."
+    },
+    {
+      "name": "youtube_analytics_playlist_traffic_sources",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "The playlists that drove views to the channel's videos, ranked by views."
+    },
+    {
+      "name": "youtube_analytics_views_by_month",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "The same trend aggregated by calendar month (YYYY-MM)."
+    },
+    {
+      "name": "youtube_analytics_youtube_product",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Views and watch time by which YouTube app the viewing happened in: CORE, MUSIC, KIDS, GAMING."
+    },
+    {
+      "name": "youtube_analytics_add_group_item",
+      "group": "Groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Add one video or playlist to an analytics group."
+    },
+    {
+      "name": "youtube_analytics_create_group",
+      "group": "Groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an empty analytics group, then fill it with add_group_item."
+    },
+    {
+      "name": "youtube_analytics_delete_group",
+      "group": "Groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an analytics group."
+    },
+    {
+      "name": "youtube_analytics_remove_group_item",
+      "group": "Groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove one item from an analytics group."
+    },
+    {
+      "name": "youtube_analytics_update_group",
+      "group": "Groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Rename an analytics group."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Views dropped",
+      "description": "Daily views fall below your chosen level compared with the previous period."
+    },
+    {
+      "label": "Watch time dropped",
+      "description": "Watch time for the channel falls below your chosen level."
+    },
+    {
+      "label": "Subscriber losses spiked",
+      "description": "Subscribers lost in a day rise above your chosen level."
+    },
+    {
+      "label": "A video is taking off",
+      "description": "One video's views rise above your chosen level for the period."
+    },
+    {
+      "label": "Search traffic dropped",
+      "description": "Views coming from YouTube search fall below your chosen level."
+    },
+    {
+      "label": "Engagement dropped",
+      "description": "Likes, comments and shares for the channel fall below your chosen level."
+    },
+    {
+      "label": "Shorts share shifted",
+      "description": "The split of views between Shorts and long-form moves past a level you pick."
+    },
+    {
+      "label": "Revenue dropped",
+      "description": "Estimated revenue falls below your chosen level (content owner accounts only)."
+    }
+  ],
+  "fields": [
+    {
+      "label": "OAuth Client ID",
+      "required": true
+    },
+    {
+      "label": "OAuth Client Secret",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://developers.google.com/youtube/analytics/reference/reports/query",
+  "prompts": [
+    {
+      "prompt": "Which of my videos gained the most subscribers in the last 90 days?",
+      "tools": [
+        "top_videos"
+      ],
+      "answer": "The video that gained the most subscribers over 90 days was Beginner Setup Guide with 1,240 new subscribers. Next were Budget Gear Tour (860) and Common Mistakes (540). Together they brought 41% of new subscribers."
+    },
+    {
+      "prompt": "Where do viewers drop off in this video, and is that better or worse than similar videos?",
+      "tools": [
+        "audience_retention"
+      ],
+      "answer": "Viewers drop off sharply at 0:42, where you move from the intro to the tutorial, and retention falls to 58% by the one minute mark. That's slightly worse than similar videos, which hold about 64%."
+    },
+    {
+      "prompt": "What search terms brought people to my channel last month, and how much of my traffic was search?",
+      "tools": [
+        "traffic_sources",
+        "search_terms"
+      ],
+      "answer": "Last month search terms like mirrorless camera for beginners and best vlog setup brought people to your channel. YouTube search drove 27% of your views, behind suggested videos at 41% and browse features at 19%."
+    },
+    {
+      "prompt": "Compare Shorts with long-form on views and watch time for this quarter",
+      "tools": [
+        "content_type_breakdown",
+        "channel_summary"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for YouTube Analytics?",
+      "a": "Yes. Awwtomation hosts a YouTube Analytics MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect YouTube Analytics to Claude?",
+      "a": "Connect YouTube Analytics in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use YouTube Analytics with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick YouTube Analytics. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in YouTube Analytics?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "How is this different from Awwtomation's YouTube Data and YouTube Reporting connectors?",
+      "a": "YouTube Analytics answers targeted questions on demand: pick a report, a date range and filters, and the rows come back in the same call. YouTube Data manages the channel itself, with videos, playlists, comments and captions. YouTube Reporting schedules daily bulk CSV exports for archives and warehouses. Analytics rows are keyed by bare video and playlist ids, so pair this connector with YouTube Data when you want titles next to the numbers."
+    },
+    {
+      "q": "Why are the last few days missing from my YouTube report?",
+      "a": "YouTube finalises a day's analytics two to three days late, so the end of a range that finishes near today is incomplete rather than a real drop. The report tools default to the last 28 days ending yesterday, and channel_summary works with no arguments at all. When there is no data for a range, the response simply has no rows. Pick an end date three or more days back when you compare periods."
+    },
+    {
+      "q": "Can the AI see my estimated YouTube revenue?",
+      "a": "Not on an ordinary creator channel. YouTube only returns revenue and ad-performance metrics on content owner reports, so revenue_over_time and ad_performance return an error on a channel connection whatever permissions were granted. That is YouTube's restriction, not a setup mistake, and earnings stay in YouTube Studio. The Revenue dropped trigger has the same limit. Everything else, from watch time to traffic sources and audience demographics, works for any channel you own."
+    }
+  ]
+}

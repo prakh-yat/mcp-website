@@ -1,0 +1,218 @@
+{
+  "slug": "heap",
+  "name": "Heap",
+  "logo": "/connections/heap.svg",
+  "category": "analytics",
+  "categoryLabel": "Analytics & SEO",
+  "color": "#25a46e",
+  "seoTitle": "Heap MCP Server: Connect Heap to Claude & ChatGPT",
+  "description": "Hosted Heap MCP server for Claude, ChatGPT and Cursor. Ask your Heap project about events, segments and trends in plain words. Starts read-only. Free plan.",
+  "h1": "Heap MCP server",
+  "tagline": "Ask your Heap project about events, segments and trends in plain words, and send server-side events and properties from your own data.",
+  "heroSub": "Ask how a metric moved against the previous period and get aggregated numbers back, or send events, user properties and account properties into Heap.",
+  "answer": "Yes, Heap works with MCP. Connect Heap to Awwtomation with a browser sign-in (OAuth), then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 11 Heap tools, read-only until you allow writes.",
+  "intro": [
+    "Sign in with Heap and your AI can find the events, segments and properties that match a question, run the analysis and explain the result. Heap returns aggregated numbers and no personal details, and that connection cannot change anything. A separate connection made with an App ID and API key can send server-side events, set user and account properties and handle user deletion requests. It only sends, because Heap's server-side API has no way to read.",
+    "Teams use it to answer questions about traffic and performance without switching tabs: the assistant reads Heap, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "Open Heap in Awwtomation, click Sign in with Heap, sign in and approve. There is no developer app and no callback URL to set up. If you use eu.heapanalytics.com, type EU under More options first. To send data or delete users, enter your App ID and API key under More options instead: a Heap admin finds both under Account, Manage, Privacy & Security.",
+  "boundaryStep": "A signed-in connection only reads aggregated numbers. Sending events, setting properties and deleting users wait until an owner or admin allows write actions in Awwtomation, and new connections start read-only. Sent events cannot be taken back. Deleting a user is permanent and covers every environment, so your AI has to confirm it first.",
+  "stats": {
+    "tools": 11,
+    "read": 2,
+    "write": 9,
+    "groups": 5,
+    "triggers": 0
+  },
+  "groups": [
+    "Users",
+    "Accounts",
+    "Ask heap",
+    "Events",
+    "Privacy"
+  ],
+  "tools": [
+    {
+      "name": "heap_add_user_properties",
+      "group": "Users",
+      "access": "write",
+      "curated": true,
+      "summary": "Set custom properties on one user in Heap, such as Sign Up Date or Total Spent."
+    },
+    {
+      "name": "heap_bulk_add_user_properties",
+      "group": "Users",
+      "access": "write",
+      "curated": true,
+      "summary": "Set custom properties on up to 1000 users in Heap in one request."
+    },
+    {
+      "name": "heap_identify_user",
+      "group": "Users",
+      "access": "write",
+      "curated": true,
+      "summary": "Tie an anonymous Heap user to a known identity, such as an email address."
+    },
+    {
+      "name": "heap_add_account_properties",
+      "group": "Accounts",
+      "access": "write",
+      "curated": true,
+      "summary": "Set custom properties on one account (company) in Heap, such as payment tier or account owner."
+    },
+    {
+      "name": "heap_bulk_add_account_properties",
+      "group": "Accounts",
+      "access": "write",
+      "curated": true,
+      "summary": "Set custom properties on up to 1000 accounts in Heap in one request."
+    },
+    {
+      "name": "heap_call_tool",
+      "group": "Ask heap",
+      "access": "write",
+      "curated": true,
+      "summary": "On a signed-in connection, run any Heap tool by name: find events and segments, and run an analysis."
+    },
+    {
+      "name": "heap_delete_users",
+      "group": "Privacy",
+      "access": "write",
+      "curated": true,
+      "summary": "PERMANENTLY delete users and all their data from every environment of this Heap account, for privacy requests such as GDPR erasure."
+    },
+    {
+      "name": "heap_get_deletion_status",
+      "group": "Privacy",
+      "access": "read",
+      "curated": true,
+      "summary": "Check an user deletion request in Heap."
+    },
+    {
+      "name": "heap_list_tools",
+      "group": "Ask heap",
+      "access": "read",
+      "curated": true,
+      "summary": "On a signed-in connection, list the tools Heap offers for asking about your data, with their parameters."
+    },
+    {
+      "name": "heap_track_event",
+      "group": "Events",
+      "access": "write",
+      "curated": true,
+      "summary": "Send one custom event to Heap from the server, such as a completed order or a sent email."
+    },
+    {
+      "name": "heap_track_events",
+      "group": "Events",
+      "access": "write",
+      "curated": true,
+      "summary": "Send up to 1000 custom events to Heap in one request."
+    }
+  ],
+  "triggers": [],
+  "fields": [
+    {
+      "label": "How you connect",
+      "required": false
+    },
+    {
+      "label": "Data region",
+      "required": false
+    },
+    {
+      "label": "App ID (to send data, instead of signing in)",
+      "required": false
+    },
+    {
+      "label": "API key (with the App ID)",
+      "required": false
+    },
+    {
+      "label": "Send events to another environment",
+      "required": false
+    }
+  ],
+  "docsUrl": "https://help.heap.io/hc/en-us/articles/50560292050321-Heap-MCP-overview",
+  "prompts": [
+    {
+      "prompt": "How did sign-ups trend over the last 30 days compared with the previous 30?",
+      "tools": [
+        "list_tools",
+        "call_tool"
+      ],
+      "answer": "Sign-ups in the last 30 days were 1,842, up 14% from 1,616 in the previous 30. The strongest week was November 17, with 508 sign-ups."
+    },
+    {
+      "prompt": "Which events and properties in Heap could tell me how many people finished onboarding?",
+      "tools": [
+        "list_tools",
+        "call_tool"
+      ],
+      "answer": "Onboarding completion is best tracked with the Onboarding Completed event, plus properties like plan and signup_source. The Profile Created and Invite Sent events cover the steps before it."
+    },
+    {
+      "prompt": "How active was my Enterprise segment over the last 90 days?",
+      "tools": [
+        "call_tool"
+      ],
+      "answer": "Your Enterprise segment had 312 active users in the last 90 days, steady month to month. They averaged 11 sessions each, and weekly actives peaked at 241 in early November."
+    },
+    {
+      "prompt": "Send an Order Completed event to Heap for alice@example.com with a total of 49.50",
+      "tools": [
+        "track_event"
+      ]
+    },
+    {
+      "prompt": "Load these past orders into Heap as events, without double counting if it has to retry",
+      "tools": [
+        "track_events"
+      ]
+    },
+    {
+      "prompt": "Set Plan to Pro on these users, and add the payment tier and owner to their account",
+      "tools": [
+        "bulk_add_user_properties",
+        "add_account_properties"
+      ]
+    },
+    {
+      "prompt": "Delete alice@example.com from Heap for a privacy request and tell me when it is done",
+      "tools": [
+        "delete_users",
+        "get_deletion_status"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Heap?",
+      "a": "Yes. Awwtomation hosts a Heap MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Heap to Claude?",
+      "a": "Connect Heap in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Heap with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Heap. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Heap?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Do I need an API key or developer app?",
+      "a": "Not to ask questions. You click Sign in with Heap, sign in and approve. An App ID and API key are only for sending data or deleting users, and a Heap admin finds them under Account, Manage, Privacy & Security."
+    },
+    {
+      "q": "Why are there two ways to connect?",
+      "a": "They reach different things. Signing in reads aggregated numbers and cannot change anything. An App ID and API key send data and delete users and cannot read. One connection is one or the other, so add a second connection to have both."
+    },
+    {
+      "q": "Can my AI see single users or raw events?",
+      "a": "No. Heap returns aggregated numbers and metadata, with no emails, names or other personal identifiers. Saved charts, dashboards and session replays are not reachable either, so it runs new analyses."
+    }
+  ]
+}

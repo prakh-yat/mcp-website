@@ -1,0 +1,2999 @@
+{
+  "slug": "adyen",
+  "name": "Adyen",
+  "logo": "/connections/adyen.svg",
+  "category": "pay",
+  "categoryLabel": "Payments & finance",
+  "color": "#00a955",
+  "seoTitle": "Adyen MCP Server: Connect Adyen to Claude & ChatGPT",
+  "description": "Hosted Adyen MCP server for Claude, ChatGPT and Cursor. Payment links, payments, captures, refunds, tokens, disputes, webhooks, stores. Starts read-only.",
+  "h1": "Adyen MCP server",
+  "tagline": "Payment links, payments, captures, refunds, tokens, disputes, webhooks, stores, terminals, transfers and onboarding, for the merchant account you connect.",
+  "heroSub": "Create a payment link, refund or capture a payment, prepare a dispute defense, add a webhook, check which roles a key is missing, and follow transfers on a balance account, on test or live.",
+  "answer": "Yes, Adyen works with MCP. Connect Adyen to Awwtomation with the API key or token Adyen issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 442 Adyen tools, read-only until you allow writes.",
+  "intro": [
+    "Every Adyen API a customer's key can call, from Checkout and Management to the balance platform, with the everyday tools loaded by default and the rest one search away. Card numbers are refused, so card data stays with Adyen.",
+    "Teams use it to reconcile money in and money out without switching tabs: the assistant reads Adyen, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "In your Customer Area open Developers, then API credentials, and open a credential or create a Web service user. Select Generate API key, copy the key, save, and paste it into Awwtomation. Awwtomation works out whether it is test or live, finds your live URL prefix and lists your merchant accounts for you to pick from.",
+  "boundaryStep": "Payments, captures, refunds and transfers take effect the moment the AI calls them, and on a live connection they move real money, so ask it to confirm first. Adyen's role on the key is the first limit: a call the role does not allow is refused. New connections start read-only until an owner or admin allows writes, and only clients you tick on the Awwtomation consent screen reach Adyen.",
+  "stats": {
+    "tools": 442,
+    "read": 184,
+    "write": 258,
+    "groups": 25,
+    "triggers": 27
+  },
+  "groups": [
+    "Management",
+    "Balance platform",
+    "Classic platforms",
+    "Legal entities",
+    "Checkout",
+    "Capital",
+    "Classic payments",
+    "Transfers",
+    "Issuing disputes",
+    "Account to account",
+    "Payouts",
+    "Stored value"
+  ],
+  "tools": [
+    {
+      "name": "adyen_create_merchant_webhook",
+      "group": "Management",
+      "access": "write",
+      "curated": true,
+      "summary": "Add a webhook to the connected merchant account: Adyen posts payment results to your url."
+    },
+    {
+      "name": "adyen_get_account_overview",
+      "group": "Management",
+      "access": "read",
+      "curated": true,
+      "summary": "Everything about this connection in one call: test or live, the credential's roles, the merchant account, its webhooks, payment methods and stores."
+    },
+    {
+      "name": "adyen_get_api_credential_details",
+      "group": "Management",
+      "access": "read",
+      "curated": true,
+      "summary": "See which API credential this connection uses: username, company, active flag, roles and allowed origins."
+    },
+    {
+      "name": "adyen_get_merchant_account",
+      "group": "Management",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the connected merchant account: name, status, capture delay, settlement currency, company, data centers."
+    },
+    {
+      "name": "adyen_list_merchant_accounts",
+      "group": "Management",
+      "access": "read",
+      "curated": true,
+      "summary": "List the merchant account this connection is bound to: id, name, status, company and live URL prefixes."
+    },
+    {
+      "name": "adyen_list_merchant_stores",
+      "group": "Management",
+      "access": "read",
+      "curated": true,
+      "summary": "List the stores of the connected merchant account: id, reference, description, address, status."
+    },
+    {
+      "name": "adyen_list_merchant_webhooks",
+      "group": "Management",
+      "access": "read",
+      "curated": true,
+      "summary": "List the webhooks on the connected merchant account: id, url, type, active, status."
+    },
+    {
+      "name": "adyen_list_payment_method_settings",
+      "group": "Management",
+      "access": "read",
+      "curated": true,
+      "summary": "List the payment methods switched on for the connected merchant account: id, type, enabled, currencies, countries."
+    },
+    {
+      "name": "adyen_list_terminals",
+      "group": "Management",
+      "access": "read",
+      "curated": true,
+      "summary": "List payment terminals the credential can see: id, model, serial number, store, status."
+    },
+    {
+      "name": "adyen_test_merchant_webhook",
+      "group": "Management",
+      "access": "write",
+      "curated": true,
+      "summary": "Send a test event to a webhook."
+    },
+    {
+      "name": "adyen_get_account_holder",
+      "group": "Balance platform",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one account holder: legal entity, status, capabilities, default balance account."
+    },
+    {
+      "name": "adyen_get_balance_account",
+      "group": "Balance platform",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one balance account: description, default currency, balances, status, account holder."
+    },
+    {
+      "name": "adyen_get_balance_account_overview",
+      "group": "Balance platform",
+      "access": "read",
+      "curated": true,
+      "summary": "One balance account in one call: balances, sweeps, current transfer limits and the last seven days of transactions, at most 20 of each."
+    },
+    {
+      "name": "adyen_get_legal_entity",
+      "group": "Legal entities",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one legal entity with its verification status and any open problems."
+    },
+    {
+      "name": "adyen_cancel_payment",
+      "group": "Checkout",
+      "access": "write",
+      "curated": true,
+      "summary": "Moves real money on a live connection."
+    },
+    {
+      "name": "adyen_capture_payment",
+      "group": "Checkout",
+      "access": "write",
+      "curated": true,
+      "summary": "Moves real money on a live connection."
+    },
+    {
+      "name": "adyen_create_checkout_session",
+      "group": "Checkout",
+      "access": "write",
+      "curated": true,
+      "summary": "Moves real money on a live connection."
+    },
+    {
+      "name": "adyen_create_payment",
+      "group": "Checkout",
+      "access": "write",
+      "curated": true,
+      "summary": "Moves real money on a live connection."
+    },
+    {
+      "name": "adyen_create_payment_link",
+      "group": "Checkout",
+      "access": "write",
+      "curated": true,
+      "summary": "Moves real money on a live connection."
+    },
+    {
+      "name": "adyen_delete_stored_payment_method",
+      "group": "Checkout",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete a shopper's saved payment details."
+    },
+    {
+      "name": "adyen_get_payment_link",
+      "group": "Checkout",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a payment link's status (active, completed, expired, paid, paymentPending), amount and url."
+    },
+    {
+      "name": "adyen_list_payment_methods",
+      "group": "Checkout",
+      "access": "read",
+      "curated": true,
+      "summary": "List the payment methods available for an amount and country (type, name, brands)."
+    },
+    {
+      "name": "adyen_list_stored_payment_methods",
+      "group": "Checkout",
+      "access": "read",
+      "curated": true,
+      "summary": "List a shopper's saved payment details (tokens): id, brand, last four, expiry."
+    },
+    {
+      "name": "adyen_refund_payment",
+      "group": "Checkout",
+      "access": "write",
+      "curated": true,
+      "summary": "Moves real money on a live connection."
+    },
+    {
+      "name": "adyen_reverse_payment",
+      "group": "Checkout",
+      "access": "write",
+      "curated": true,
+      "summary": "Moves real money on a live connection."
+    },
+    {
+      "name": "adyen_submit_payment_details",
+      "group": "Checkout",
+      "access": "write",
+      "curated": true,
+      "summary": "Moves real money on a live connection."
+    },
+    {
+      "name": "adyen_update_payment_amount",
+      "group": "Checkout",
+      "access": "write",
+      "curated": true,
+      "summary": "Moves real money on a live connection."
+    },
+    {
+      "name": "adyen_update_payment_link",
+      "group": "Checkout",
+      "access": "write",
+      "curated": true,
+      "summary": "Force a payment link to expire: send status expired."
+    },
+    {
+      "name": "adyen_create_transfer",
+      "group": "Transfers",
+      "access": "write",
+      "curated": true,
+      "summary": "Moves real money on a live connection."
+    },
+    {
+      "name": "adyen_get_transfer",
+      "group": "Transfers",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one transfer: amount, status, category, reason, counterparty."
+    },
+    {
+      "name": "adyen_list_transactions",
+      "group": "Transfers",
+      "access": "read",
+      "curated": true,
+      "summary": "List booked transactions on a balance platform: amount, status, bookingDate, transfer id."
+    },
+    {
+      "name": "adyen_list_transfers",
+      "group": "Transfers",
+      "access": "read",
+      "curated": true,
+      "summary": "List transfers on a balance platform: id, amount, status, category, direction."
+    },
+    {
+      "name": "adyen_accept_dispute",
+      "group": "Disputes",
+      "access": "write",
+      "curated": true,
+      "summary": "Accept a dispute: you lose the chargeback amount and it closes."
+    },
+    {
+      "name": "adyen_defend_dispute",
+      "group": "Disputes",
+      "access": "write",
+      "curated": true,
+      "summary": "Defend a dispute with a defense reason (adyen_list_dispute_defense_reasons) after supplying its documents."
+    },
+    {
+      "name": "adyen_list_dispute_defense_reasons",
+      "group": "Disputes",
+      "access": "read",
+      "curated": true,
+      "summary": "List the reasons a dispute can be defended with, and the documents each one needs."
+    },
+    {
+      "name": "adyen_supply_dispute_defense_document",
+      "group": "Disputes",
+      "access": "write",
+      "curated": true,
+      "summary": "Attach a defense document to a dispute."
+    },
+    {
+      "name": "adyen_get_merchant_balances",
+      "group": "Balance control",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the balances of the connected merchant account per currency."
+    },
+    {
+      "name": "adyen_activate_merchant_account",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Request to activate a merchant account."
+    },
+    {
+      "name": "adyen_add_apple_pay_domain",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Add an Apple Pay domain."
+    },
+    {
+      "name": "adyen_add_merchant_payout_setting",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a payout setting."
+    },
+    {
+      "name": "adyen_add_my_allowed_origin",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Add allowed origin."
+    },
+    {
+      "name": "adyen_add_terminal_theme_asset_for_company",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Add an asset to a terminal theme."
+    },
+    {
+      "name": "adyen_add_terminal_theme_asset_for_merchant",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Add an asset to a terminal theme."
+    },
+    {
+      "name": "adyen_apply_terminal_theme_for_company",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Apply a terminal theme."
+    },
+    {
+      "name": "adyen_apply_terminal_theme_for_merchant",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Apply a terminal theme."
+    },
+    {
+      "name": "adyen_apply_terminal_theme_for_store",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Apply a terminal theme."
+    },
+    {
+      "name": "adyen_apply_terminal_theme_for_terminal",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Apply a terminal theme."
+    },
+    {
+      "name": "adyen_cancel_company_terminal_order",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel an order."
+    },
+    {
+      "name": "adyen_cancel_merchant_terminal_order",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel an order."
+    },
+    {
+      "name": "adyen_create_company_allowed_origin",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an allowed origin."
+    },
+    {
+      "name": "adyen_create_company_api_credential",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an API credential."
+    },
+    {
+      "name": "adyen_create_company_donation_campaign",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a donation campaign."
+    },
+    {
+      "name": "adyen_create_company_shipping_location",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a shipping location."
+    },
+    {
+      "name": "adyen_create_company_terminal_order",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an order."
+    },
+    {
+      "name": "adyen_create_company_user",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new user."
+    },
+    {
+      "name": "adyen_create_company_webhook",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Set up a webhook."
+    },
+    {
+      "name": "adyen_create_merchant_account",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a merchant account."
+    },
+    {
+      "name": "adyen_create_merchant_allowed_origin",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an allowed origin."
+    },
+    {
+      "name": "adyen_create_merchant_api_credential",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an API credential."
+    },
+    {
+      "name": "adyen_create_merchant_shipping_location",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a shipping location."
+    },
+    {
+      "name": "adyen_create_merchant_split_configuration",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a split configuration profile."
+    },
+    {
+      "name": "adyen_create_merchant_store",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a store."
+    },
+    {
+      "name": "adyen_create_merchant_terminal_order",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an order."
+    },
+    {
+      "name": "adyen_create_merchant_user",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new user."
+    },
+    {
+      "name": "adyen_create_split_configuration_rule",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a rule."
+    },
+    {
+      "name": "adyen_create_store",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a store."
+    },
+    {
+      "name": "adyen_create_terminal_theme_for_company",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a terminal theme."
+    },
+    {
+      "name": "adyen_create_terminal_theme_for_merchant",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a terminal theme."
+    },
+    {
+      "name": "adyen_delete_company_allowed_origin",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an allowed origin."
+    },
+    {
+      "name": "adyen_delete_company_donation_campaign",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a donation campaign."
+    },
+    {
+      "name": "adyen_delete_company_webhook",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a webhook."
+    },
+    {
+      "name": "adyen_delete_merchant_allowed_origin",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an allowed origin."
+    },
+    {
+      "name": "adyen_delete_merchant_payout_setting",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a payout setting."
+    },
+    {
+      "name": "adyen_delete_merchant_split_configuration",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a split configuration profile."
+    },
+    {
+      "name": "adyen_delete_merchant_split_configuration_rule",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a rule."
+    },
+    {
+      "name": "adyen_delete_merchant_webhook",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a webhook."
+    },
+    {
+      "name": "adyen_delete_terminal_theme_asset_for_company",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an asset from a terminal theme."
+    },
+    {
+      "name": "adyen_delete_terminal_theme_asset_for_merchant",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an asset from a terminal theme."
+    },
+    {
+      "name": "adyen_delete_terminal_theme_for_company",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a terminal theme."
+    },
+    {
+      "name": "adyen_delete_terminal_theme_for_merchant",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a terminal theme."
+    },
+    {
+      "name": "adyen_edit_terminal_theme_asset_for_company",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace a theme asset."
+    },
+    {
+      "name": "adyen_edit_terminal_theme_asset_for_merchant",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace a theme asset."
+    },
+    {
+      "name": "adyen_generate_company_client_certificate",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Generate a client certificate."
+    },
+    {
+      "name": "adyen_generate_company_new_client_key",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Generate new client key."
+    },
+    {
+      "name": "adyen_generate_merchant_new_client_key",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Generate new client key."
+    },
+    {
+      "name": "adyen_generate_my_client_key",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Generate a client key."
+    },
+    {
+      "name": "adyen_get_company",
+      "group": "Management",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a company account."
+    },
+    {
+      "name": "adyen_get_company_allowed_origin",
+      "group": "Management",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an allowed origin."
+    },
+    {
+      "name": "adyen_get_company_android_app",
+      "group": "Management",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Android app."
+    },
+    {
+      "name": "adyen_get_company_api_credential",
+      "group": "Management",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an API credential."
+    },
+    {
+      "name": "adyen_get_company_terminal_action",
+      "group": "Management",
+      "access": "read",
+      "curated": false,
+      "summary": "Get terminal action."
+    },
+    {
+      "name": "adyen_get_company_terminal_logo",
+      "group": "Management",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the terminal logo."
+    },
+    {
+      "name": "adyen_get_company_terminal_order",
+      "group": "Management",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an order."
+    },
+    {
+      "name": "adyen_get_company_terminal_settings",
+      "group": "Management",
+      "access": "read",
+      "curated": false,
+      "summary": "Get terminal settings."
+    },
+    {
+      "name": "adyen_get_company_user",
+      "group": "Management",
+      "access": "read",
+      "curated": false,
+      "summary": "Get user details."
+    },
+    {
+      "name": "adyen_get_company_webhook",
+      "group": "Management",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a webhook."
+    },
+    {
+      "name": "adyen_get_merchant_allowed_origin",
+      "group": "Management",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an allowed origin."
+    },
+    {
+      "name": "adyen_get_merchant_api_credential",
+      "group": "Management",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an API credential."
+    },
+    {
+      "name": "adyen_get_merchant_apple_pay_domains",
+      "group": "Management",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Apple Pay domains."
+    },
+    {
+      "name": "adyen_get_merchant_payout_setting",
+      "group": "Management",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a payout setting."
+    },
+    {
+      "name": "adyen_get_merchant_split_configuration",
+      "group": "Management",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a split configuration profile."
+    },
+    {
+      "name": "adyen_get_merchant_store",
+      "group": "Management",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a store."
+    },
+    {
+      "name": "adyen_get_merchant_terminal_logo",
+      "group": "Management",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the terminal logo."
+    },
+    {
+      "name": "adyen_get_merchant_terminal_order",
+      "group": "Management",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an order."
+    },
+    {
+      "name": "adyen_get_merchant_terminal_settings",
+      "group": "Management",
+      "access": "read",
+      "curated": false,
+      "summary": "Get terminal settings."
+    },
+    {
+      "name": "adyen_get_merchant_user",
+      "group": "Management",
+      "access": "read",
+      "curated": false,
+      "summary": "Get user details."
+    },
+    {
+      "name": "adyen_get_merchant_webhook",
+      "group": "Management",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a webhook."
+    },
+    {
+      "name": "adyen_get_my_allowed_origin",
+      "group": "Management",
+      "access": "read",
+      "curated": false,
+      "summary": "Get allowed origin details."
+    },
+    {
+      "name": "adyen_get_payment_method_settings",
+      "group": "Management",
+      "access": "read",
+      "curated": false,
+      "summary": "Get payment method details."
+    },
+    {
+      "name": "adyen_get_store",
+      "group": "Management",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a store."
+    },
+    {
+      "name": "adyen_get_store_terminal_logo",
+      "group": "Management",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the terminal logo."
+    },
+    {
+      "name": "adyen_get_store_terminal_logo_by_reference",
+      "group": "Management",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the terminal logo."
+    },
+    {
+      "name": "adyen_get_store_terminal_settings",
+      "group": "Management",
+      "access": "read",
+      "curated": false,
+      "summary": "Get terminal settings."
+    },
+    {
+      "name": "adyen_get_store_terminal_settings_by_reference",
+      "group": "Management",
+      "access": "read",
+      "curated": false,
+      "summary": "Get terminal settings."
+    },
+    {
+      "name": "adyen_get_terminal_logo",
+      "group": "Management",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the terminal logo."
+    },
+    {
+      "name": "adyen_get_terminal_settings",
+      "group": "Management",
+      "access": "read",
+      "curated": false,
+      "summary": "Get terminal settings."
+    },
+    {
+      "name": "adyen_get_terminal_theme_by_id_for_company",
+      "group": "Management",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a terminal theme."
+    },
+    {
+      "name": "adyen_get_terminal_theme_by_id_for_merchant",
+      "group": "Management",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a terminal theme."
+    },
+    {
+      "name": "adyen_list_companies",
+      "group": "Management",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a list of company accounts."
+    },
+    {
+      "name": "adyen_list_company_allowed_origins",
+      "group": "Management",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a list of allowed origins."
+    },
+    {
+      "name": "adyen_list_company_android_apps",
+      "group": "Management",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a list of Android apps."
+    },
+    {
+      "name": "adyen_list_company_android_certificates",
+      "group": "Management",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a list of Android certificates."
+    },
+    {
+      "name": "adyen_list_company_api_credentials",
+      "group": "Management",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a list of API credentials."
+    },
+    {
+      "name": "adyen_list_company_billing_entities",
+      "group": "Management",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a list of billing entities."
+    },
+    {
+      "name": "adyen_list_company_client_certificates",
+      "group": "Management",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve all valid client certificates for this company."
+    },
+    {
+      "name": "adyen_list_company_donation_campaigns_for_account_holder",
+      "group": "Management",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the donation campaigns for an account holder."
+    },
+    {
+      "name": "adyen_list_company_merchant_accounts",
+      "group": "Management",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a list of merchant accounts."
+    },
+    {
+      "name": "adyen_list_company_nonprofits",
+      "group": "Management",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a list of nonprofits."
+    },
+    {
+      "name": "adyen_list_company_shipping_locations",
+      "group": "Management",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a list of shipping locations."
+    },
+    {
+      "name": "adyen_list_company_terminal_actions",
+      "group": "Management",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a list of terminal actions."
+    },
+    {
+      "name": "adyen_list_company_terminal_models",
+      "group": "Management",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a list of terminal models."
+    },
+    {
+      "name": "adyen_list_company_terminal_orders",
+      "group": "Management",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a list of orders."
+    },
+    {
+      "name": "adyen_list_company_terminal_products",
+      "group": "Management",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a list of terminal products."
+    },
+    {
+      "name": "adyen_list_company_users",
+      "group": "Management",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a list of users."
+    },
+    {
+      "name": "adyen_list_company_webhooks",
+      "group": "Management",
+      "access": "read",
+      "curated": false,
+      "summary": "List all webhooks."
+    },
+    {
+      "name": "adyen_list_merchant_allowed_origins",
+      "group": "Management",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a list of allowed origins."
+    },
+    {
+      "name": "adyen_list_merchant_api_credentials",
+      "group": "Management",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a list of API credentials."
+    },
+    {
+      "name": "adyen_list_merchant_billing_entities",
+      "group": "Management",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a list of billing entities."
+    },
+    {
+      "name": "adyen_list_merchant_payout_settings",
+      "group": "Management",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a list of payout settings."
+    },
+    {
+      "name": "adyen_list_merchant_shipping_locations",
+      "group": "Management",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a list of shipping locations."
+    },
+    {
+      "name": "adyen_list_merchant_split_configurations",
+      "group": "Management",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a list of split configuration profiles."
+    },
+    {
+      "name": "adyen_list_merchant_terminal_models",
+      "group": "Management",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a list of terminal models."
+    },
+    {
+      "name": "adyen_list_merchant_terminal_orders",
+      "group": "Management",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a list of orders."
+    },
+    {
+      "name": "adyen_list_merchant_terminal_products",
+      "group": "Management",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a list of terminal products."
+    },
+    {
+      "name": "adyen_list_merchant_users",
+      "group": "Management",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a list of users."
+    },
+    {
+      "name": "adyen_list_my_allowed_origins",
+      "group": "Management",
+      "access": "read",
+      "curated": false,
+      "summary": "Get allowed origins."
+    },
+    {
+      "name": "adyen_list_stores",
+      "group": "Management",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a list of stores."
+    },
+    {
+      "name": "adyen_list_terminal_themes_for_company",
+      "group": "Management",
+      "access": "read",
+      "curated": false,
+      "summary": "List terminal themes."
+    },
+    {
+      "name": "adyen_list_terminal_themes_for_merchant",
+      "group": "Management",
+      "access": "read",
+      "curated": false,
+      "summary": "List terminal themes."
+    },
+    {
+      "name": "adyen_reassign_terminal",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Reassign a terminal."
+    },
+    {
+      "name": "adyen_remove_my_allowed_origin",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove allowed origin."
+    },
+    {
+      "name": "adyen_reprocess_company_android_app",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Reprocess Android App."
+    },
+    {
+      "name": "adyen_request_payment_method",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Request a payment method."
+    },
+    {
+      "name": "adyen_schedule_terminal_action",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a terminal action."
+    },
+    {
+      "name": "adyen_test_company_webhook",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Test a webhook."
+    },
+    {
+      "name": "adyen_unapply_terminal_theme_for_company",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Unapply a terminal theme."
+    },
+    {
+      "name": "adyen_unapply_terminal_theme_for_merchant",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Unapply a terminal theme."
+    },
+    {
+      "name": "adyen_unapply_terminal_theme_for_store",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Unapply a terminal theme."
+    },
+    {
+      "name": "adyen_unapply_terminal_theme_for_terminal",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Unapply a terminal theme."
+    },
+    {
+      "name": "adyen_update_company_api_credential",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an API credential."
+    },
+    {
+      "name": "adyen_update_company_donation_campaign",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a donation campaign."
+    },
+    {
+      "name": "adyen_update_company_donation_campaign_status",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Activate or end a donation campaign."
+    },
+    {
+      "name": "adyen_update_company_terminal_logo",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Update the terminal logo."
+    },
+    {
+      "name": "adyen_update_company_terminal_order",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an order."
+    },
+    {
+      "name": "adyen_update_company_terminal_settings",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Update terminal settings."
+    },
+    {
+      "name": "adyen_update_company_user",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Update user details."
+    },
+    {
+      "name": "adyen_update_company_webhook",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a webhook."
+    },
+    {
+      "name": "adyen_update_merchant_api_credential",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an API credential."
+    },
+    {
+      "name": "adyen_update_merchant_payout_setting",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a payout setting."
+    },
+    {
+      "name": "adyen_update_merchant_split_conditions",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Update the split conditions."
+    },
+    {
+      "name": "adyen_update_merchant_split_logic",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Update the split logic."
+    },
+    {
+      "name": "adyen_update_merchant_store",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a store."
+    },
+    {
+      "name": "adyen_update_merchant_terminal_logo",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Update the terminal logo."
+    },
+    {
+      "name": "adyen_update_merchant_terminal_order",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an order."
+    },
+    {
+      "name": "adyen_update_merchant_terminal_settings",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Update terminal settings."
+    },
+    {
+      "name": "adyen_update_merchant_user",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an user."
+    },
+    {
+      "name": "adyen_update_merchant_webhook",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a webhook."
+    },
+    {
+      "name": "adyen_update_payment_method_settings",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a payment method."
+    },
+    {
+      "name": "adyen_update_split_configuration",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Update the description of the split configuration profile."
+    },
+    {
+      "name": "adyen_update_store",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a store."
+    },
+    {
+      "name": "adyen_update_store_terminal_logo",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Update the terminal logo."
+    },
+    {
+      "name": "adyen_update_store_terminal_logo_by_reference",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Update the terminal logo."
+    },
+    {
+      "name": "adyen_update_store_terminal_settings",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Update terminal settings."
+    },
+    {
+      "name": "adyen_update_store_terminal_settings_by_reference",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Update terminal settings."
+    },
+    {
+      "name": "adyen_update_terminal_logo",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Update the logo."
+    },
+    {
+      "name": "adyen_update_terminal_settings",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Update terminal settings."
+    },
+    {
+      "name": "adyen_update_terminal_theme_for_company",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Update the metadata of a terminal theme."
+    },
+    {
+      "name": "adyen_update_terminal_theme_for_merchant",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Update the metadata of a terminal theme."
+    },
+    {
+      "name": "adyen_upload_company_android_app",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Upload Android App."
+    },
+    {
+      "name": "adyen_upload_company_android_certificate",
+      "group": "Management",
+      "access": "write",
+      "curated": false,
+      "summary": "Upload Android certificate."
+    },
+    {
+      "name": "adyen_apply_balance_account_payout_schedule",
+      "group": "Balance platform",
+      "access": "write",
+      "curated": false,
+      "summary": "Moves real money on a live connection."
+    },
+    {
+      "name": "adyen_approve_balance_account_transfer_limits",
+      "group": "Balance platform",
+      "access": "write",
+      "curated": false,
+      "summary": "Approve pending transfer limits."
+    },
+    {
+      "name": "adyen_approve_sca_association",
+      "group": "Balance platform",
+      "access": "write",
+      "curated": false,
+      "summary": "Approve a pending approval association."
+    },
+    {
+      "name": "adyen_calculate_transfer_routes",
+      "group": "Balance platform",
+      "access": "read",
+      "curated": false,
+      "summary": "Calculate transfer routes."
+    },
+    {
+      "name": "adyen_cancel_mandate",
+      "group": "Balance platform",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel a mandate."
+    },
+    {
+      "name": "adyen_create_account_holder",
+      "group": "Balance platform",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an account holder."
+    },
+    {
+      "name": "adyen_create_authorised_card_users",
+      "group": "Balance platform",
+      "access": "write",
+      "curated": false,
+      "summary": "Create authorized users for a card."
+    },
+    {
+      "name": "adyen_create_balance_account",
+      "group": "Balance platform",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a balance account."
+    },
+    {
+      "name": "adyen_create_balance_account_transfer_limit",
+      "group": "Balance platform",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a transfer limit."
+    },
+    {
+      "name": "adyen_create_balance_platform_transfer_limit",
+      "group": "Balance platform",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a transfer limit."
+    },
+    {
+      "name": "adyen_create_balance_webhook_setting",
+      "group": "Balance platform",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a balance webhook setting."
+    },
+    {
+      "name": "adyen_create_network_token_provisioning_data",
+      "group": "Balance platform",
+      "access": "write",
+      "curated": false,
+      "summary": "Create network token provisioning data."
+    },
+    {
+      "name": "adyen_create_payment_instrument",
+      "group": "Balance platform",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a payment instrument."
+    },
+    {
+      "name": "adyen_create_payment_instrument_group",
+      "group": "Balance platform",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a payment instrument group."
+    },
+    {
+      "name": "adyen_create_recurring_top_up",
+      "group": "Balance platform",
+      "access": "write",
+      "curated": false,
+      "summary": "Moves real money on a live connection."
+    },
+    {
+      "name": "adyen_create_sweep",
+      "group": "Balance platform",
+      "access": "write",
+      "curated": false,
+      "summary": "Moves real money on a live connection."
+    },
+    {
+      "name": "adyen_create_transaction_rule",
+      "group": "Balance platform",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a transaction rule."
+    },
+    {
+      "name": "adyen_delete_authorised_card_users",
+      "group": "Balance platform",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete the authorized users for a card."
+    },
+    {
+      "name": "adyen_delete_balance_account_payout_schedule",
+      "group": "Balance platform",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a managed payout schedule on a balance account."
+    },
+    {
+      "name": "adyen_delete_balance_account_transfer_limit",
+      "group": "Balance platform",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a scheduled or pending transfer limit."
+    },
+    {
+      "name": "adyen_delete_balance_platform_transfer_limit",
+      "group": "Balance platform",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a scheduled or pending transfer limit."
+    },
+    {
+      "name": "adyen_delete_balance_webhook_setting",
+      "group": "Balance platform",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a balance webhook setting by id."
+    },
+    {
+      "name": "adyen_delete_recurring_top_up",
+      "group": "Balance platform",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a recurring top up."
+    },
+    {
+      "name": "adyen_delete_sca_device",
+      "group": "Balance platform",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an SCA device."
+    },
+    {
+      "name": "adyen_delete_sca_device_old",
+      "group": "Balance platform",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a registration of an SCA device."
+    },
+    {
+      "name": "adyen_delete_sweep",
+      "group": "Balance platform",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a sweep."
+    },
+    {
+      "name": "adyen_delete_transaction_rule",
+      "group": "Balance platform",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a transaction rule."
+    },
+    {
+      "name": "adyen_finish_sca_device_association_old",
+      "group": "Balance platform",
+      "access": "write",
+      "curated": false,
+      "summary": "Complete an association between an SCA device and a resource."
+    },
+    {
+      "name": "adyen_finish_sca_device_registration",
+      "group": "Balance platform",
+      "access": "write",
+      "curated": false,
+      "summary": "Finish registration process for a SCA device."
+    },
+    {
+      "name": "adyen_finish_sca_device_registration_old",
+      "group": "Balance platform",
+      "access": "write",
+      "curated": false,
+      "summary": "Complete the registration of an SCA device."
+    },
+    {
+      "name": "adyen_get_account_holder_tax_form",
+      "group": "Balance platform",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a tax form."
+    },
+    {
+      "name": "adyen_get_account_holder_tax_form_summary",
+      "group": "Balance platform",
+      "access": "read",
+      "curated": false,
+      "summary": "Get summary of tax forms for an account holder."
+    },
+    {
+      "name": "adyen_get_balance_account_payout_schedule",
+      "group": "Balance platform",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a specific managed payout schedule on a balance account."
+    },
+    {
+      "name": "adyen_get_balance_account_transfer_limit",
+      "group": "Balance platform",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the details of a transfer limit."
+    },
+    {
+      "name": "adyen_get_balance_platform",
+      "group": "Balance platform",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a balance platform."
+    },
+    {
+      "name": "adyen_get_balance_platform_payout_schedule",
+      "group": "Balance platform",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a specific managed payout schedule on your balance platform."
+    },
+    {
+      "name": "adyen_get_balance_platform_transfer_limit",
+      "group": "Balance platform",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the details of a transfer limit."
+    },
+    {
+      "name": "adyen_get_balance_webhook_setting",
+      "group": "Balance platform",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a balance webhook setting by id."
+    },
+    {
+      "name": "adyen_get_card_order_items",
+      "group": "Balance platform",
+      "access": "read",
+      "curated": false,
+      "summary": "Get card order items."
+    },
+    {
+      "name": "adyen_get_current_balance_account_transfer_limits",
+      "group": "Balance platform",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all current transfer limits."
+    },
+    {
+      "name": "adyen_get_mandate",
+      "group": "Balance platform",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a specific mandate."
+    },
+    {
+      "name": "adyen_get_network_token",
+      "group": "Balance platform",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a network token."
+    },
+    {
+      "name": "adyen_get_network_token_activation_data",
+      "group": "Balance platform",
+      "access": "read",
+      "curated": false,
+      "summary": "Get network token activation data."
+    },
+    {
+      "name": "adyen_get_payment_instrument",
+      "group": "Balance platform",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a payment instrument."
+    },
+    {
+      "name": "adyen_get_payment_instrument_group",
+      "group": "Balance platform",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a payment instrument group."
+    },
+    {
+      "name": "adyen_get_sweep",
+      "group": "Balance platform",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a sweep."
+    },
+    {
+      "name": "adyen_get_transaction_rule",
+      "group": "Balance platform",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a transaction rule."
+    },
+    {
+      "name": "adyen_list_account_holder_balance_accounts",
+      "group": "Balance platform",
+      "access": "read",
+      "curated": false,
+      "summary": "List an account holder's balance accounts."
+    },
+    {
+      "name": "adyen_list_account_holder_transaction_rules",
+      "group": "Balance platform",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all transaction rules for an account holder."
+    },
+    {
+      "name": "adyen_list_account_holders",
+      "group": "Balance platform",
+      "access": "read",
+      "curated": false,
+      "summary": "List the account holders on a balance platform."
+    },
+    {
+      "name": "adyen_list_authorised_card_users",
+      "group": "Balance platform",
+      "access": "read",
+      "curated": false,
+      "summary": "Get authorized users for a card."
+    },
+    {
+      "name": "adyen_list_balance_account_payment_instruments",
+      "group": "Balance platform",
+      "access": "read",
+      "curated": false,
+      "summary": "Get payment instruments linked to a balance account."
+    },
+    {
+      "name": "adyen_list_balance_account_payout_schedules",
+      "group": "Balance platform",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all managed payout schedules on a balance account."
+    },
+    {
+      "name": "adyen_list_balance_account_transaction_rules",
+      "group": "Balance platform",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all transaction rules for a balance account."
+    },
+    {
+      "name": "adyen_list_balance_account_transfer_limits",
+      "group": "Balance platform",
+      "access": "read",
+      "curated": false,
+      "summary": "Filter and view the transfer limits."
+    },
+    {
+      "name": "adyen_list_balance_platform_payout_schedules",
+      "group": "Balance platform",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all managed payout schedules on your balance platform."
+    },
+    {
+      "name": "adyen_list_balance_platform_transaction_rules",
+      "group": "Balance platform",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all transaction rules for a balance platform."
+    },
+    {
+      "name": "adyen_list_balance_platform_transfer_limits",
+      "group": "Balance platform",
+      "access": "read",
+      "curated": false,
+      "summary": "Filter and view the transfer limits."
+    },
+    {
+      "name": "adyen_list_balance_webhook_settings",
+      "group": "Balance platform",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all balance webhook settings."
+    },
+    {
+      "name": "adyen_list_card_orders",
+      "group": "Balance platform",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a list of card orders."
+    },
+    {
+      "name": "adyen_list_instrument_group_transaction_rules",
+      "group": "Balance platform",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all transaction rules for a payment instrument group."
+    },
+    {
+      "name": "adyen_list_mandates",
+      "group": "Balance platform",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a list of mandates."
+    },
+    {
+      "name": "adyen_list_network_tokens",
+      "group": "Balance platform",
+      "access": "read",
+      "curated": false,
+      "summary": "List network tokens."
+    },
+    {
+      "name": "adyen_list_payment_instrument_transaction_rules",
+      "group": "Balance platform",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all transaction rules for a payment instrument."
+    },
+    {
+      "name": "adyen_list_payout_schedule_executions",
+      "group": "Balance platform",
+      "access": "read",
+      "curated": false,
+      "summary": "View executions of a managed payout schedule."
+    },
+    {
+      "name": "adyen_list_recurring_top_ups",
+      "group": "Balance platform",
+      "access": "read",
+      "curated": false,
+      "summary": "Get recurring top ups for a specific balanceAccountId."
+    },
+    {
+      "name": "adyen_list_sca_associations",
+      "group": "Balance platform",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a list of devices associated with an entity."
+    },
+    {
+      "name": "adyen_list_sca_devices",
+      "group": "Balance platform",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a list of registered SCA devices."
+    },
+    {
+      "name": "adyen_list_sweep_executions",
+      "group": "Balance platform",
+      "access": "read",
+      "curated": false,
+      "summary": "View executions of a custom payout schedule."
+    },
+    {
+      "name": "adyen_list_sweeps",
+      "group": "Balance platform",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all sweeps for a balance account."
+    },
+    {
+      "name": "adyen_remove_sca_association",
+      "group": "Balance platform",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete association to devices."
+    },
+    {
+      "name": "adyen_start_sca_device_association_old",
+      "group": "Balance platform",
+      "access": "write",
+      "curated": false,
+      "summary": "Initiate an association between an SCA device and a resource."
+    },
+    {
+      "name": "adyen_start_sca_device_registration",
+      "group": "Balance platform",
+      "access": "write",
+      "curated": false,
+      "summary": "Begin SCA device registration."
+    },
+    {
+      "name": "adyen_start_sca_device_registration_old",
+      "group": "Balance platform",
+      "access": "write",
+      "curated": false,
+      "summary": "Initiate the registration of an SCA device."
+    },
+    {
+      "name": "adyen_submit_sca_association",
+      "group": "Balance platform",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new SCA association for a device."
+    },
+    {
+      "name": "adyen_update_account_holder",
+      "group": "Balance platform",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an account holder."
+    },
+    {
+      "name": "adyen_update_authorised_card_users",
+      "group": "Balance platform",
+      "access": "write",
+      "curated": false,
+      "summary": "Update the authorized users for a card."
+    },
+    {
+      "name": "adyen_update_balance_account",
+      "group": "Balance platform",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a balance account."
+    },
+    {
+      "name": "adyen_update_balance_account_payout_schedule",
+      "group": "Balance platform",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a managed payout schedule on a balance account."
+    },
+    {
+      "name": "adyen_update_balance_webhook_setting",
+      "group": "Balance platform",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a balance webhook setting by id."
+    },
+    {
+      "name": "adyen_update_mandate",
+      "group": "Balance platform",
+      "access": "write",
+      "curated": false,
+      "summary": "Amend a mandate."
+    },
+    {
+      "name": "adyen_update_network_token",
+      "group": "Balance platform",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a network token."
+    },
+    {
+      "name": "adyen_update_payment_instrument",
+      "group": "Balance platform",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a payment instrument."
+    },
+    {
+      "name": "adyen_update_recurring_top_up",
+      "group": "Balance platform",
+      "access": "write",
+      "curated": false,
+      "summary": "Moves real money on a live connection."
+    },
+    {
+      "name": "adyen_update_sweep",
+      "group": "Balance platform",
+      "access": "write",
+      "curated": false,
+      "summary": "Moves real money on a live connection."
+    },
+    {
+      "name": "adyen_update_transaction_rule",
+      "group": "Balance platform",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a transaction rule."
+    },
+    {
+      "name": "adyen_validate_bank_account_identification",
+      "group": "Balance platform",
+      "access": "read",
+      "curated": false,
+      "summary": "Validate a bank account."
+    },
+    {
+      "name": "adyen_classic_account_holder_balance",
+      "group": "Classic platforms",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the balances of an account holder."
+    },
+    {
+      "name": "adyen_classic_account_holder_transaction_list",
+      "group": "Classic platforms",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a list of transactions."
+    },
+    {
+      "name": "adyen_classic_check_account_holder",
+      "group": "Classic platforms",
+      "access": "write",
+      "curated": false,
+      "summary": "Trigger verification."
+    },
+    {
+      "name": "adyen_classic_close_account",
+      "group": "Classic platforms",
+      "access": "write",
+      "curated": false,
+      "summary": "Close an account."
+    },
+    {
+      "name": "adyen_classic_close_account_holder",
+      "group": "Classic platforms",
+      "access": "write",
+      "curated": false,
+      "summary": "Close an account holder."
+    },
+    {
+      "name": "adyen_classic_close_stores",
+      "group": "Classic platforms",
+      "access": "write",
+      "curated": false,
+      "summary": "Close stores."
+    },
+    {
+      "name": "adyen_classic_create_account",
+      "group": "Classic platforms",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an account."
+    },
+    {
+      "name": "adyen_classic_create_account_holder",
+      "group": "Classic platforms",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an account holder."
+    },
+    {
+      "name": "adyen_classic_create_notification_configuration",
+      "group": "Classic platforms",
+      "access": "write",
+      "curated": false,
+      "summary": "Subscribe to notifications."
+    },
+    {
+      "name": "adyen_classic_debit_account_holder",
+      "group": "Classic platforms",
+      "access": "write",
+      "curated": false,
+      "summary": "Moves real money on a live connection."
+    },
+    {
+      "name": "adyen_classic_delete_bank_accounts",
+      "group": "Classic platforms",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete bank accounts."
+    },
+    {
+      "name": "adyen_classic_delete_legal_arrangements",
+      "group": "Classic platforms",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete legal arrangements."
+    },
+    {
+      "name": "adyen_classic_delete_notification_configurations",
+      "group": "Classic platforms",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a notification subscription configuration."
+    },
+    {
+      "name": "adyen_classic_delete_payout_methods",
+      "group": "Classic platforms",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete payout methods."
+    },
+    {
+      "name": "adyen_classic_delete_shareholders",
+      "group": "Classic platforms",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete shareholders."
+    },
+    {
+      "name": "adyen_classic_delete_signatories",
+      "group": "Classic platforms",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete signatories."
+    },
+    {
+      "name": "adyen_classic_get_account_holder",
+      "group": "Classic platforms",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an account holder."
+    },
+    {
+      "name": "adyen_classic_get_notification_configuration",
+      "group": "Classic platforms",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a notification subscription configuration."
+    },
+    {
+      "name": "adyen_classic_get_notification_configuration_list",
+      "group": "Classic platforms",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a list of notification subscription configurations."
+    },
+    {
+      "name": "adyen_classic_get_onboarding_url",
+      "group": "Classic platforms",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a link to a Adyen-hosted onboarding page."
+    },
+    {
+      "name": "adyen_classic_get_pci_questionnaire_url",
+      "group": "Classic platforms",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a link to a PCI compliance questionnaire."
+    },
+    {
+      "name": "adyen_classic_get_tax_form",
+      "group": "Classic platforms",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a tax form."
+    },
+    {
+      "name": "adyen_classic_get_uploaded_documents",
+      "group": "Classic platforms",
+      "access": "read",
+      "curated": false,
+      "summary": "Get documents."
+    },
+    {
+      "name": "adyen_classic_payout_account_holder",
+      "group": "Classic platforms",
+      "access": "write",
+      "curated": false,
+      "summary": "Moves real money on a live connection."
+    },
+    {
+      "name": "adyen_classic_refund_funds_transfer",
+      "group": "Classic platforms",
+      "access": "write",
+      "curated": false,
+      "summary": "Moves real money on a live connection."
+    },
+    {
+      "name": "adyen_classic_refund_not_paid_out_transfers",
+      "group": "Classic platforms",
+      "access": "write",
+      "curated": false,
+      "summary": "Moves real money on a live connection."
+    },
+    {
+      "name": "adyen_classic_setup_beneficiary",
+      "group": "Classic platforms",
+      "access": "write",
+      "curated": false,
+      "summary": "Moves real money on a live connection."
+    },
+    {
+      "name": "adyen_classic_suspend_account_holder",
+      "group": "Classic platforms",
+      "access": "write",
+      "curated": false,
+      "summary": "Suspend an account holder."
+    },
+    {
+      "name": "adyen_classic_test_notification_configuration",
+      "group": "Classic platforms",
+      "access": "write",
+      "curated": false,
+      "summary": "Test a notification configuration."
+    },
+    {
+      "name": "adyen_classic_transfer_funds",
+      "group": "Classic platforms",
+      "access": "write",
+      "curated": false,
+      "summary": "Moves real money on a live connection."
+    },
+    {
+      "name": "adyen_classic_un_suspend_account_holder",
+      "group": "Classic platforms",
+      "access": "write",
+      "curated": false,
+      "summary": "Unsuspend an account holder."
+    },
+    {
+      "name": "adyen_classic_update_account",
+      "group": "Classic platforms",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an account."
+    },
+    {
+      "name": "adyen_classic_update_account_holder",
+      "group": "Classic platforms",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an account holder."
+    },
+    {
+      "name": "adyen_classic_update_account_holder_state",
+      "group": "Classic platforms",
+      "access": "write",
+      "curated": false,
+      "summary": "Update payout or processing state."
+    },
+    {
+      "name": "adyen_classic_update_notification_configuration",
+      "group": "Classic platforms",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a notification subscription configuration."
+    },
+    {
+      "name": "adyen_classic_upload_document",
+      "group": "Classic platforms",
+      "access": "write",
+      "curated": false,
+      "summary": "Upload a document."
+    },
+    {
+      "name": "adyen_accept_terms_of_service",
+      "group": "Legal entities",
+      "access": "write",
+      "curated": false,
+      "summary": "Accept Terms of Service."
+    },
+    {
+      "name": "adyen_check_legal_entity_verification_errors",
+      "group": "Legal entities",
+      "access": "read",
+      "curated": false,
+      "summary": "Check a legal entity's verification errors."
+    },
+    {
+      "name": "adyen_confirm_data_review",
+      "group": "Legal entities",
+      "access": "write",
+      "curated": false,
+      "summary": "Confirm data review."
+    },
+    {
+      "name": "adyen_create_business_line",
+      "group": "Legal entities",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a business line."
+    },
+    {
+      "name": "adyen_create_legal_entity",
+      "group": "Legal entities",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a legal entity."
+    },
+    {
+      "name": "adyen_create_onboarding_link",
+      "group": "Legal entities",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a link to Adyen's hosted onboarding page for a legal entity."
+    },
+    {
+      "name": "adyen_create_transfer_instrument",
+      "group": "Legal entities",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a transfer instrument."
+    },
+    {
+      "name": "adyen_delete_business_line",
+      "group": "Legal entities",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a business line."
+    },
+    {
+      "name": "adyen_delete_document",
+      "group": "Legal entities",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a document."
+    },
+    {
+      "name": "adyen_delete_transfer_instrument",
+      "group": "Legal entities",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a transfer instrument."
+    },
+    {
+      "name": "adyen_generate_pci_questionnaire",
+      "group": "Legal entities",
+      "access": "write",
+      "curated": false,
+      "summary": "Generate PCI questionnaire."
+    },
+    {
+      "name": "adyen_get_accepted_terms_of_service_document",
+      "group": "Legal entities",
+      "access": "read",
+      "curated": false,
+      "summary": "Get accepted Terms of Service document."
+    },
+    {
+      "name": "adyen_get_business_line",
+      "group": "Legal entities",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a business line."
+    },
+    {
+      "name": "adyen_get_document",
+      "group": "Legal entities",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a document."
+    },
+    {
+      "name": "adyen_get_onboarding_theme",
+      "group": "Legal entities",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an onboarding link theme."
+    },
+    {
+      "name": "adyen_get_pci_questionnaire",
+      "group": "Legal entities",
+      "access": "read",
+      "curated": false,
+      "summary": "Get PCI questionnaire."
+    },
+    {
+      "name": "adyen_get_pci_signing_status",
+      "group": "Legal entities",
+      "access": "read",
+      "curated": false,
+      "summary": "Calculate PCI status of a legal entity."
+    },
+    {
+      "name": "adyen_get_tax_electronic_delivery_consent",
+      "group": "Legal entities",
+      "access": "read",
+      "curated": false,
+      "summary": "Check the status of consent for electronic delivery of tax forms."
+    },
+    {
+      "name": "adyen_get_terms_of_service_document",
+      "group": "Legal entities",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Terms of Service document."
+    },
+    {
+      "name": "adyen_get_terms_of_service_status",
+      "group": "Legal entities",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Terms of Service status."
+    },
+    {
+      "name": "adyen_get_transfer_instrument",
+      "group": "Legal entities",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a transfer instrument."
+    },
+    {
+      "name": "adyen_list_business_lines",
+      "group": "Legal entities",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all business lines under a legal entity."
+    },
+    {
+      "name": "adyen_list_onboarding_themes",
+      "group": "Legal entities",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a list of hosted onboarding page themes."
+    },
+    {
+      "name": "adyen_list_pci_questionnaires",
+      "group": "Legal entities",
+      "access": "read",
+      "curated": false,
+      "summary": "Get PCI questionnaire details."
+    },
+    {
+      "name": "adyen_list_terms_of_service_acceptances",
+      "group": "Legal entities",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Terms of Service information for a legal entity."
+    },
+    {
+      "name": "adyen_request_periodic_review",
+      "group": "Legal entities",
+      "access": "write",
+      "curated": false,
+      "summary": "Request periodic data review."
+    },
+    {
+      "name": "adyen_set_tax_electronic_delivery_consent",
+      "group": "Legal entities",
+      "access": "write",
+      "curated": false,
+      "summary": "Set the consent status for electronic delivery of tax forms."
+    },
+    {
+      "name": "adyen_sign_pci_questionnaire",
+      "group": "Legal entities",
+      "access": "write",
+      "curated": false,
+      "summary": "Sign PCI questionnaire."
+    },
+    {
+      "name": "adyen_update_business_line",
+      "group": "Legal entities",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a business line."
+    },
+    {
+      "name": "adyen_update_document",
+      "group": "Legal entities",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a document."
+    },
+    {
+      "name": "adyen_update_legal_entity",
+      "group": "Legal entities",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a legal entity."
+    },
+    {
+      "name": "adyen_update_transfer_instrument",
+      "group": "Legal entities",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a transfer instrument."
+    },
+    {
+      "name": "adyen_upload_document",
+      "group": "Legal entities",
+      "access": "write",
+      "curated": false,
+      "summary": "Upload a document for verification checks."
+    },
+    {
+      "name": "adyen_calculate_tax",
+      "group": "Checkout",
+      "access": "read",
+      "curated": false,
+      "summary": "Calculate the tax for a transaction."
+    },
+    {
+      "name": "adyen_cancel_order",
+      "group": "Checkout",
+      "access": "write",
+      "curated": false,
+      "summary": "Moves real money on a live connection."
+    },
+    {
+      "name": "adyen_cancel_payment_by_reference",
+      "group": "Checkout",
+      "access": "write",
+      "curated": false,
+      "summary": "Moves real money on a live connection."
+    },
+    {
+      "name": "adyen_create_apple_pay_session",
+      "group": "Checkout",
+      "access": "write",
+      "curated": false,
+      "summary": "Get an Apple Pay session."
+    },
+    {
+      "name": "adyen_create_donation",
+      "group": "Checkout",
+      "access": "write",
+      "curated": false,
+      "summary": "Moves real money on a live connection."
+    },
+    {
+      "name": "adyen_create_order",
+      "group": "Checkout",
+      "access": "write",
+      "curated": false,
+      "summary": "Moves real money on a live connection."
+    },
+    {
+      "name": "adyen_create_stored_payment_method",
+      "group": "Checkout",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a token to store payment details."
+    },
+    {
+      "name": "adyen_get_card_details",
+      "group": "Checkout",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the brands and other details of a card."
+    },
+    {
+      "name": "adyen_get_checkout_session_result",
+      "group": "Checkout",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the result of a checkout session."
+    },
+    {
+      "name": "adyen_get_gift_card_balance",
+      "group": "Checkout",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the balance of a gift card."
+    },
+    {
+      "name": "adyen_list_donation_campaigns",
+      "group": "Checkout",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a list of donation campaigns."
+    },
+    {
+      "name": "adyen_update_checkout_session",
+      "group": "Checkout",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a payment session."
+    },
+    {
+      "name": "adyen_update_paypal_order",
+      "group": "Checkout",
+      "access": "write",
+      "curated": false,
+      "summary": "Moves real money on a live connection."
+    },
+    {
+      "name": "adyen_validate_shopper_id",
+      "group": "Checkout",
+      "access": "read",
+      "curated": false,
+      "summary": "Validates shopper Id."
+    },
+    {
+      "name": "adyen_verify_shopper_tax_identification",
+      "group": "Checkout",
+      "access": "read",
+      "curated": false,
+      "summary": "Verify the shopper's tax identification."
+    },
+    {
+      "name": "adyen_calculate_capital_offer",
+      "group": "Capital",
+      "access": "read",
+      "curated": false,
+      "summary": "Calculate a preliminary offer for a selected financing amount."
+    },
+    {
+      "name": "adyen_classic_adjust_authorisation",
+      "group": "Classic payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Moves real money on a live connection."
+    },
+    {
+      "name": "adyen_classic_authorise_3d",
+      "group": "Classic payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Moves real money on a live connection."
+    },
+    {
+      "name": "adyen_classic_authorise_3ds2",
+      "group": "Classic payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Moves real money on a live connection."
+    },
+    {
+      "name": "adyen_classic_authorise_payment",
+      "group": "Classic payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Moves real money on a live connection."
+    },
+    {
+      "name": "adyen_classic_cancel_or_refund",
+      "group": "Classic payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Moves real money on a live connection."
+    },
+    {
+      "name": "adyen_classic_cancel_payment",
+      "group": "Classic payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Moves real money on a live connection."
+    },
+    {
+      "name": "adyen_classic_capture_payment",
+      "group": "Classic payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Moves real money on a live connection."
+    },
+    {
+      "name": "adyen_classic_get_3ds2_result",
+      "group": "Classic payments",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the 3DS2 authentication result."
+    },
+    {
+      "name": "adyen_classic_get_authentication_result",
+      "group": "Classic payments",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the 3DS authentication result."
+    },
+    {
+      "name": "adyen_classic_refund_payment",
+      "group": "Classic payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Moves real money on a live connection."
+    },
+    {
+      "name": "adyen_classic_technical_cancel",
+      "group": "Classic payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Moves real money on a live connection."
+    },
+    {
+      "name": "adyen_classic_void_pending_refund",
+      "group": "Classic payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Moves real money on a live connection."
+    },
+    {
+      "name": "adyen_create_capital_static_offer",
+      "group": "Capital",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a static offer for a selected financing amount."
+    },
+    {
+      "name": "adyen_get_capital_disbursement",
+      "group": "Capital",
+      "access": "read",
+      "curated": false,
+      "summary": "Get disbursement details."
+    },
+    {
+      "name": "adyen_get_capital_grant",
+      "group": "Capital",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the details of a grant."
+    },
+    {
+      "name": "adyen_get_capital_grant_account",
+      "group": "Capital",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the information of your grant account."
+    },
+    {
+      "name": "adyen_get_capital_grant_offer",
+      "group": "Capital",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the details of a static offer."
+    },
+    {
+      "name": "adyen_list_capital_disbursements",
+      "group": "Capital",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all the disbursements of a grant."
+    },
+    {
+      "name": "adyen_list_capital_dynamic_offers",
+      "group": "Capital",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all available dynamic offers."
+    },
+    {
+      "name": "adyen_list_capital_grant_offers",
+      "group": "Capital",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all available static offers."
+    },
+    {
+      "name": "adyen_list_capital_grants",
+      "group": "Capital",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all the grants of an account holder."
+    },
+    {
+      "name": "adyen_request_capital_grant",
+      "group": "Capital",
+      "access": "write",
+      "curated": false,
+      "summary": "Moves real money on a live connection."
+    },
+    {
+      "name": "adyen_update_capital_disbursement",
+      "group": "Capital",
+      "access": "write",
+      "curated": false,
+      "summary": "Moves real money on a live connection."
+    },
+    {
+      "name": "adyen_approve_transfers",
+      "group": "Transfers",
+      "access": "write",
+      "curated": false,
+      "summary": "Moves real money on a live connection."
+    },
+    {
+      "name": "adyen_cancel_transfers",
+      "group": "Transfers",
+      "access": "write",
+      "curated": false,
+      "summary": "Moves real money on a live connection."
+    },
+    {
+      "name": "adyen_create_cashout",
+      "group": "Transfers",
+      "access": "write",
+      "curated": false,
+      "summary": "Moves real money on a live connection."
+    },
+    {
+      "name": "adyen_get_transaction",
+      "group": "Transfers",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one booked transaction."
+    },
+    {
+      "name": "adyen_return_transfer",
+      "group": "Transfers",
+      "access": "write",
+      "curated": false,
+      "summary": "Moves real money on a live connection."
+    },
+    {
+      "name": "adyen_add_issuing_dispute_attachment",
+      "group": "Issuing disputes",
+      "access": "write",
+      "curated": false,
+      "summary": "Add an attachment to a dispute."
+    },
+    {
+      "name": "adyen_create_issuing_dispute",
+      "group": "Issuing disputes",
+      "access": "write",
+      "curated": false,
+      "summary": "Raise a dispute."
+    },
+    {
+      "name": "adyen_delete_issuing_dispute_attachment",
+      "group": "Issuing disputes",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete attachment from a dispute."
+    },
+    {
+      "name": "adyen_get_issuing_dispute",
+      "group": "Issuing disputes",
+      "access": "read",
+      "curated": false,
+      "summary": "Get dispute by ID."
+    },
+    {
+      "name": "adyen_get_issuing_dispute_attachment",
+      "group": "Issuing disputes",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an attachment."
+    },
+    {
+      "name": "adyen_list_issuing_dispute_attachments",
+      "group": "Issuing disputes",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all attachments linked to a raised dispute."
+    },
+    {
+      "name": "adyen_list_issuing_disputes",
+      "group": "Issuing disputes",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a list of raised disputes."
+    },
+    {
+      "name": "adyen_update_issuing_dispute",
+      "group": "Issuing disputes",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a raised dispute."
+    },
+    {
+      "name": "adyen_a2a_authenticate_ideal_user",
+      "group": "Account to account",
+      "access": "write",
+      "curated": false,
+      "summary": "Authenticate iDEAL profile."
+    },
+    {
+      "name": "adyen_a2a_cancel_payment",
+      "group": "Account to account",
+      "access": "write",
+      "curated": false,
+      "summary": "Moves real money on a live connection."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Payment authorised",
+      "description": "A payment is authorised, or refused: the event says which."
+    },
+    {
+      "label": "Payment captured",
+      "description": "A capture you asked for goes through."
+    },
+    {
+      "label": "Capture failed",
+      "description": "A capture fails after Adyen accepted the request."
+    },
+    {
+      "label": "Payment cancelled",
+      "description": "An authorised payment is cancelled."
+    },
+    {
+      "label": "Payment refunded",
+      "description": "A refund you asked for is processed."
+    },
+    {
+      "label": "Refund failed",
+      "description": "A refund fails after Adyen accepted the request."
+    },
+    {
+      "label": "Refund returned",
+      "description": "Refunded money comes back because the shopper's bank returned it."
+    },
+    {
+      "label": "Chargeback coming",
+      "description": "A shopper's bank warns of a dispute before the chargeback is made."
+    },
+    {
+      "label": "Chargeback received",
+      "description": "Money is taken back from you for a disputed payment."
+    },
+    {
+      "label": "Chargeback reversed",
+      "description": "A disputed amount comes back to you."
+    },
+    {
+      "label": "Second chargeback",
+      "description": "The bank disputes a payment again after a defense."
+    },
+    {
+      "label": "Bank asked for information",
+      "description": "A shopper's bank wants more information about a payment."
+    }
+  ],
+  "fields": [
+    {
+      "label": "Adyen API key",
+      "required": true
+    },
+    {
+      "label": "Merchant account (optional)",
+      "required": false
+    },
+    {
+      "label": "Live URL prefix (optional)",
+      "required": false
+    },
+    {
+      "label": "Data center (optional)",
+      "required": false
+    },
+    {
+      "label": "Balance platform key (optional)",
+      "required": false
+    },
+    {
+      "label": "Legal entity key (optional)",
+      "required": false
+    }
+  ],
+  "docsUrl": "https://docs.adyen.com/development-resources/api-credentials",
+  "prompts": [
+    {
+      "prompt": "Is this connection on test or live? Show what is set up on my merchant account and which roles my key has",
+      "tools": [
+        "get_account_overview",
+        "get_api_credential_details"
+      ],
+      "answer": "This connection is on test. Your merchant account has 3 payment methods enabled: cards, iDEAL and PayPal. The API key holds the payments, refunds and payment links roles. It cannot manage webhooks or terminals."
+    },
+    {
+      "prompt": "Make a 49 EUR payment link for order 1042 and give me the link to send to the customer",
+      "tools": [
+        "list_payment_methods",
+        "create_payment_link",
+        "get_payment_link"
+      ],
+      "answer": "Your 49.00 EUR payment link for order 1042 is ready. Cards and iDEAL are both offered, and the link expires in 7 days. Send this one to the customer: pay.example/link/PL3C8A91F."
+    },
+    {
+      "prompt": "Refund 20 EUR on payment 8835511210681190, and ask me to confirm before you send it",
+      "tools": [
+        "refund_payment"
+      ],
+      "answer": "Done. 20.00 EUR was refunded on payment 8835511210681190, with refund reference RF-5521. The original payment was 49.00 EUR, so 29.00 EUR can still be refunded."
+    },
+    {
+      "prompt": "We got a chargeback on this payment. What can we defend it with, and which documents do we need?",
+      "tools": [
+        "list_dispute_defense_reasons",
+        "supply_dispute_defense_document",
+        "defend_dispute"
+      ]
+    },
+    {
+      "prompt": "Add a webhook for payment results to https://example.com/adyen and send it a test event",
+      "tools": [
+        "list_merchant_webhooks",
+        "create_merchant_webhook",
+        "test_merchant_webhook"
+      ]
+    },
+    {
+      "prompt": "What moved on balance account BA00000000000000000000001 last week, and which sweeps run on it?",
+      "tools": [
+        "get_balance_account_overview",
+        "list_transfers"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Adyen?",
+      "a": "Yes. Awwtomation hosts an Adyen MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Adyen to Claude?",
+      "a": "Connect Adyen in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Adyen with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Adyen. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Adyen?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What does Awwtomation need to connect Adyen?",
+      "a": "One API key. In your Customer Area open Developers, then API credentials, choose the Payments tab and open a credential, or create a Web service user. Select Generate API key, copy it and save. Adyen shows the key once. Your user needs the Manage API credentials or Merchant admin role."
+    },
+    {
+      "q": "Do I have to say whether the key is test or live?",
+      "a": "No. A key works in one environment only, so Awwtomation tries it and remembers which. The connection name says TEST or LIVE, and so does every write the AI makes. Live and test each have their own Customer Area and their own keys."
+    },
+    {
+      "q": "Where do I find my live URL prefix?",
+      "a": "You usually don't need to. Awwtomation reads it from your merchant account when the key can read accounts. If it can't, the prefix is in your live Customer Area under Developers, API URLs, Prefix, and it goes under More options."
+    }
+  ]
+}

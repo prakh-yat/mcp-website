@@ -1,0 +1,2367 @@
+{
+  "slug": "basecamp",
+  "name": "Basecamp",
+  "logo": "/connections/basecamp.webp",
+  "category": "ops",
+  "categoryLabel": "Operations",
+  "color": "#3ea552",
+  "seoTitle": "Basecamp MCP Server: Connect Basecamp to Claude & ChatGPT",
+  "description": "Hosted Basecamp MCP server for Claude and ChatGPT. Basecamp for AI clients: projects, to-dos, message boards, card tables, schedules, documents. Free plan.",
+  "h1": "Basecamp MCP server",
+  "tagline": "Basecamp for AI clients: projects, to-dos, message boards, card tables, schedules, documents, Campfire chat and reports, with your own access.",
+  "heroSub": "Ask what is overdue across your projects, add a to-do from a project's name, post a message, move a card or catch up on a project, all as you and with the access you already have in Basecamp.",
+  "answer": "Yes, Basecamp works with MCP. Connect Basecamp to Awwtomation with a browser sign-in (OAuth), then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 312 Basecamp tools, read-only until you allow writes.",
+  "intro": [
+    "Every Basecamp endpoint is a tool, plus one-call jobs that walk the project for you, so a to-do needs a project and a list name instead of a chain of IDs. Updates keep the fields you did not mention, and links work wherever an ID goes.",
+    "Teams use it to keep projects, people and schedules moving without switching tabs: the assistant reads Basecamp, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "Open Basecamp in Awwtomation, click Authorize with Basecamp, sign in, pick your account and approve. There is no developer app and no callback URL to set up. If your account offers personal access tokens, one goes under More options instead.",
+  "boundaryStep": "The AI sees and changes only what you can in Basecamp. Reading changes nothing. Adding, editing, moving and trashing wait until an owner or admin allows write actions in Awwtomation, and new connections start read-only. Choosing Read-only access on Basecamp's approval page holds it to reading whatever Awwtomation allows.",
+  "stats": {
+    "tools": 312,
+    "read": 148,
+    "write": 164,
+    "groups": 35,
+    "triggers": 25
+  },
+  "groups": [
+    "Card tables",
+    "Files",
+    "People",
+    "Todos",
+    "Everything",
+    "Messages",
+    "Campfire",
+    "Check ins",
+    "Templates",
+    "Schedule",
+    "Projects",
+    "Recordings"
+  ],
+  "tools": [
+    {
+      "name": "basecamp_create_card",
+      "group": "Card tables",
+      "access": "write",
+      "curated": true,
+      "summary": "The column id comes from basecamp_get_card_table."
+    },
+    {
+      "name": "basecamp_get_card",
+      "group": "Card tables",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a card by ID"
+    },
+    {
+      "name": "basecamp_get_card_table",
+      "group": "Card tables",
+      "access": "read",
+      "curated": true,
+      "summary": "The card table id is tool_ids.kanban_board of basecamp_get_project."
+    },
+    {
+      "name": "basecamp_list_cards_in_column",
+      "group": "Card tables",
+      "access": "read",
+      "curated": true,
+      "summary": "The column id comes from basecamp_get_card_table."
+    },
+    {
+      "name": "basecamp_move_card",
+      "group": "Card tables",
+      "access": "write",
+      "curated": true,
+      "summary": "column_id may be a column of another card table in the same project."
+    },
+    {
+      "name": "basecamp_update_card",
+      "group": "Card tables",
+      "access": "write",
+      "curated": true,
+      "summary": "Update an existing card"
+    },
+    {
+      "name": "basecamp_complete_todo",
+      "group": "Todos",
+      "access": "write",
+      "curated": true,
+      "summary": "Marks the to-do done."
+    },
+    {
+      "name": "basecamp_create_document",
+      "group": "Files",
+      "access": "write",
+      "curated": true,
+      "summary": "The folder id is tool_ids.vault of basecamp_get_project, or from basecamp_list_vaults."
+    },
+    {
+      "name": "basecamp_create_todo",
+      "group": "Todos",
+      "access": "write",
+      "curated": true,
+      "summary": "The to-do list id comes from basecamp_list_todolists."
+    },
+    {
+      "name": "basecamp_create_todolist",
+      "group": "Todos",
+      "access": "write",
+      "curated": true,
+      "summary": "The to-do set id is tool_ids.todoset of basecamp_get_project."
+    },
+    {
+      "name": "basecamp_get_document",
+      "group": "Files",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a single document by id"
+    },
+    {
+      "name": "basecamp_get_my_profile",
+      "group": "People",
+      "access": "read",
+      "curated": true,
+      "summary": "The connected person, with the id and attachable_sgid other tools take."
+    },
+    {
+      "name": "basecamp_get_todo",
+      "group": "Todos",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a single todo by id"
+    },
+    {
+      "name": "basecamp_list_documents",
+      "group": "Files",
+      "access": "read",
+      "curated": true,
+      "summary": "The folder id is tool_ids.vault of basecamp_get_project, or from basecamp_list_vaults."
+    },
+    {
+      "name": "basecamp_list_people",
+      "group": "People",
+      "access": "read",
+      "curated": true,
+      "summary": "Everyone visible in the account, with the id and attachable_sgid other tools take."
+    },
+    {
+      "name": "basecamp_list_project_people",
+      "group": "People",
+      "access": "read",
+      "curated": true,
+      "summary": "list project people"
+    },
+    {
+      "name": "basecamp_list_todolists",
+      "group": "Todos",
+      "access": "read",
+      "curated": true,
+      "summary": "The to-do lists of a project's to-do set."
+    },
+    {
+      "name": "basecamp_list_todos",
+      "group": "Todos",
+      "access": "read",
+      "curated": true,
+      "summary": "The to-dos of one to-do list: basecamp_list_todolists gives the list ids."
+    },
+    {
+      "name": "basecamp_list_uploads",
+      "group": "Files",
+      "access": "read",
+      "curated": true,
+      "summary": "The folder id is tool_ids.vault of basecamp_get_project, or from basecamp_list_vaults."
+    },
+    {
+      "name": "basecamp_uncomplete_todo",
+      "group": "Todos",
+      "access": "write",
+      "curated": true,
+      "summary": "Mark a todo as incomplete"
+    },
+    {
+      "name": "basecamp_update_todo",
+      "group": "Todos",
+      "access": "write",
+      "curated": true,
+      "summary": "Send only the fields to change: Awwtomation reads the to-do first and sends everything else back, because Basecamp clears any field a plain update leaves out."
+    },
+    {
+      "name": "basecamp_create_comment",
+      "group": "Messages",
+      "access": "write",
+      "curated": true,
+      "summary": "Works on any recording that takes comments: to-do, message, document, upload, card."
+    },
+    {
+      "name": "basecamp_create_message",
+      "group": "Messages",
+      "access": "write",
+      "curated": true,
+      "summary": "The message board id is tool_ids.message_board of basecamp_get_project."
+    },
+    {
+      "name": "basecamp_get_message",
+      "group": "Messages",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a single message by id"
+    },
+    {
+      "name": "basecamp_list_all_open_todos",
+      "group": "Everything",
+      "access": "read",
+      "curated": true,
+      "summary": "Active, incomplete to-dos across all accessible projects, grouped by project (paginated)."
+    },
+    {
+      "name": "basecamp_list_all_overdue_todos",
+      "group": "Everything",
+      "access": "read",
+      "curated": true,
+      "summary": "Get every overdue to-do across all accessible projects, oldest-due-date-first."
+    },
+    {
+      "name": "basecamp_list_comments",
+      "group": "Messages",
+      "access": "read",
+      "curated": true,
+      "summary": "Works on any recording that takes comments."
+    },
+    {
+      "name": "basecamp_list_messages",
+      "group": "Messages",
+      "access": "read",
+      "curated": true,
+      "summary": "The message board id is tool_ids.message_board of basecamp_get_project."
+    },
+    {
+      "name": "basecamp_create_campfire_line",
+      "group": "Campfire",
+      "access": "write",
+      "curated": true,
+      "summary": "The Campfire id is tool_ids.chat of basecamp_get_project."
+    },
+    {
+      "name": "basecamp_list_campfire_lines",
+      "group": "Campfire",
+      "access": "read",
+      "curated": true,
+      "summary": "The Campfire id is tool_ids.chat of basecamp_get_project, or from basecamp_list_campfires."
+    },
+    {
+      "name": "basecamp_create_schedule_entry",
+      "group": "Schedule",
+      "access": "write",
+      "curated": true,
+      "summary": "The schedule id is tool_ids.schedule of basecamp_get_project."
+    },
+    {
+      "name": "basecamp_list_schedule_entries",
+      "group": "Schedule",
+      "access": "read",
+      "curated": true,
+      "summary": "The schedule id is tool_ids.schedule of basecamp_get_project."
+    },
+    {
+      "name": "basecamp_get_project",
+      "group": "Projects",
+      "access": "read",
+      "curated": true,
+      "summary": "tool_ids in the answer holds the id of each tool switched on in the project (message_board, todoset, vault, schedule, chat, questionnaire, inbox, kanban_board): those ids are what the list and create tools take."
+    },
+    {
+      "name": "basecamp_list_projects",
+      "group": "Projects",
+      "access": "read",
+      "curated": true,
+      "summary": "Start here: every project."
+    },
+    {
+      "name": "basecamp_trash_recording",
+      "group": "Recordings",
+      "access": "write",
+      "curated": true,
+      "summary": "Moves any recording to the trash."
+    },
+    {
+      "name": "basecamp_add_card",
+      "group": "Common jobs",
+      "access": "write",
+      "curated": true,
+      "summary": "Add a card from a project and a column name."
+    },
+    {
+      "name": "basecamp_add_todo",
+      "group": "Common jobs",
+      "access": "write",
+      "curated": true,
+      "summary": "Add a to-do from a project and a list name."
+    },
+    {
+      "name": "basecamp_download_file",
+      "group": "Common jobs",
+      "access": "read",
+      "curated": true,
+      "summary": "Read a stored file from its download_url."
+    },
+    {
+      "name": "basecamp_find_project",
+      "group": "Common jobs",
+      "access": "read",
+      "curated": true,
+      "summary": "Find a project by name, with its id and tool ids."
+    },
+    {
+      "name": "basecamp_get_project_image",
+      "group": "Common jobs",
+      "access": "read",
+      "curated": true,
+      "summary": "A project's logo or wallpaper."
+    },
+    {
+      "name": "basecamp_get_project_overview",
+      "group": "Common jobs",
+      "access": "read",
+      "curated": true,
+      "summary": "A project's details, people, to-do lists, messages and recent activity in one call."
+    },
+    {
+      "name": "basecamp_list_project_todos",
+      "group": "Common jobs",
+      "access": "read",
+      "curated": true,
+      "summary": "Every to-do list of a project with its to-dos."
+    },
+    {
+      "name": "basecamp_post_message",
+      "group": "Common jobs",
+      "access": "write",
+      "curated": true,
+      "summary": "Post a message to a project's message board."
+    },
+    {
+      "name": "basecamp_post_to_campfire",
+      "group": "Common jobs",
+      "access": "write",
+      "curated": true,
+      "summary": "Send a line to a project's Campfire."
+    },
+    {
+      "name": "basecamp_upload_file",
+      "group": "Common jobs",
+      "access": "write",
+      "curated": true,
+      "summary": "Upload a file to a project's Docs & Files."
+    },
+    {
+      "name": "basecamp_list_my_assignments",
+      "group": "My assignments",
+      "access": "read",
+      "curated": true,
+      "summary": "What is assigned to the connected person, split into priorities and non_priorities."
+    },
+    {
+      "name": "basecamp_list_my_notifications",
+      "group": "My notifications",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the current user's notifications (the \"Hey!\" menu in Basecamp 4)."
+    },
+    {
+      "name": "basecamp_list_upcoming_schedule",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Get upcoming schedule entries and assignable items within a date window."
+    },
+    {
+      "name": "basecamp_search",
+      "group": "Search",
+      "access": "read",
+      "curated": true,
+      "summary": "Search across the whole account."
+    },
+    {
+      "name": "basecamp_get_project_timeline",
+      "group": "Timeline",
+      "access": "read",
+      "curated": true,
+      "summary": "Get project timeline"
+    },
+    {
+      "name": "basecamp_create_card_column",
+      "group": "Card tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a column in a card table"
+    },
+    {
+      "name": "basecamp_create_card_step",
+      "group": "Card tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a step on a card"
+    },
+    {
+      "name": "basecamp_create_wormhole",
+      "group": "Card tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a wormhole to a card table: a standing shortcut that sends cards to a column on another card table, usually in another project."
+    },
+    {
+      "name": "basecamp_delete_wormhole",
+      "group": "Card tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Permanently delete a card table's wormhole, the shortcut that sends cards to another card table."
+    },
+    {
+      "name": "basecamp_disable_card_column_on_hold",
+      "group": "Card tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Disable on-hold section in a column"
+    },
+    {
+      "name": "basecamp_enable_card_column_on_hold",
+      "group": "Card tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Enable on-hold section in a column"
+    },
+    {
+      "name": "basecamp_get_card_column",
+      "group": "Card tables",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a card column by ID"
+    },
+    {
+      "name": "basecamp_get_card_step",
+      "group": "Card tables",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a step by ID"
+    },
+    {
+      "name": "basecamp_move_card_column",
+      "group": "Card tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Move a column to a slot within its card table."
+    },
+    {
+      "name": "basecamp_reposition_card_step",
+      "group": "Card tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Reposition a step within a card"
+    },
+    {
+      "name": "basecamp_set_card_column_color",
+      "group": "Card tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Set the color of a column"
+    },
+    {
+      "name": "basecamp_set_card_step_completion",
+      "group": "Card tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Set card step completion status (PUT with completion: \"on\" to complete, \"\" to uncomplete)"
+    },
+    {
+      "name": "basecamp_subscribe_to_card_column",
+      "group": "Card tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Subscribe to a card column (watch for changes)"
+    },
+    {
+      "name": "basecamp_unsubscribe_from_card_column",
+      "group": "Card tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Unsubscribe from a card column (stop watching for changes)"
+    },
+    {
+      "name": "basecamp_update_card_column",
+      "group": "Card tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an existing column"
+    },
+    {
+      "name": "basecamp_update_card_step",
+      "group": "Card tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an existing step"
+    },
+    {
+      "name": "basecamp_update_wormhole",
+      "group": "Card tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Point a card table's wormhole, its shortcut for sending cards to another card table, at a different destination column"
+    },
+    {
+      "name": "basecamp_create_attachment",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Send the file as JSON: file_name plus content_base64."
+    },
+    {
+      "name": "basecamp_create_cloud_file",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new cloud file in a vault."
+    },
+    {
+      "name": "basecamp_create_google_document",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new Google document in a vault."
+    },
+    {
+      "name": "basecamp_create_hill_chart_version",
+      "group": "Todos",
+      "access": "write",
+      "curated": false,
+      "summary": "Post a progress update on a todoset's hill chart."
+    },
+    {
+      "name": "basecamp_create_todolist_group",
+      "group": "Todos",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new group in a todolist"
+    },
+    {
+      "name": "basecamp_create_todoset_todo",
+      "group": "Todos",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a to-do directly under a project's to-do set, outside any to-do list."
+    },
+    {
+      "name": "basecamp_create_upload",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Two steps: basecamp_create_attachment gives the attachable_sgid this needs."
+    },
+    {
+      "name": "basecamp_create_upload_version",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace an upload's file with a new version The recording keeps its id, its URL and its comments; the previous file becomes a past version."
+    },
+    {
+      "name": "basecamp_create_vault",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new vault (subfolder) in a vault"
+    },
+    {
+      "name": "basecamp_disable_out_of_office",
+      "group": "People",
+      "access": "write",
+      "curated": false,
+      "summary": "Disable out of office for a person."
+    },
+    {
+      "name": "basecamp_disable_project_clients",
+      "group": "People",
+      "access": "write",
+      "curated": false,
+      "summary": "Disable clients on a project 403 while the project still has any client users: revoke them first with UpdateProjectClientAccess."
+    },
+    {
+      "name": "basecamp_enable_out_of_office",
+      "group": "People",
+      "access": "write",
+      "curated": false,
+      "summary": "Enable or replace out of office for a person."
+    },
+    {
+      "name": "basecamp_enable_project_clients",
+      "group": "People",
+      "access": "write",
+      "curated": false,
+      "summary": "Enable clients on a project so client users can be added to it A deliberate step separate from adding clients: it turns on the project's client-facing surface and applies the default client visibility (the timeline and most docked tools become client-visible; the card table, Campfire, and Doors stay private)."
+    },
+    {
+      "name": "basecamp_enroll_people",
+      "group": "People",
+      "access": "write",
+      "curated": false,
+      "summary": "Add people to the Basecamp account and send each new person an invitation, optionally granting them several projects at once."
+    },
+    {
+      "name": "basecamp_get_cloud_file",
+      "group": "Files",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a single cloud file by id"
+    },
+    {
+      "name": "basecamp_get_google_document",
+      "group": "Files",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a single Google document by id"
+    },
+    {
+      "name": "basecamp_get_hill_chart",
+      "group": "Todos",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the hill chart for a todoset"
+    },
+    {
+      "name": "basecamp_get_hill_chart_version",
+      "group": "Todos",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one progress update from a todoset's hill chart"
+    },
+    {
+      "name": "basecamp_get_my_preferences",
+      "group": "People",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the current user's preferences"
+    },
+    {
+      "name": "basecamp_get_out_of_office",
+      "group": "People",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the out of office status for a person"
+    },
+    {
+      "name": "basecamp_get_person",
+      "group": "People",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a person by ID"
+    },
+    {
+      "name": "basecamp_get_recording_subscription",
+      "group": "People",
+      "access": "read",
+      "curated": false,
+      "summary": "Get subscription information for a recording"
+    },
+    {
+      "name": "basecamp_get_todolist",
+      "group": "Todos",
+      "access": "read",
+      "curated": false,
+      "summary": "get todolist"
+    },
+    {
+      "name": "basecamp_get_todoset",
+      "group": "Todos",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a todoset (container for todolists in a project)"
+    },
+    {
+      "name": "basecamp_get_upload",
+      "group": "Files",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a single upload by id"
+    },
+    {
+      "name": "basecamp_get_vault",
+      "group": "Files",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a single vault by id"
+    },
+    {
+      "name": "basecamp_join_project",
+      "group": "People",
+      "access": "write",
+      "curated": false,
+      "summary": "Join the current person to an all-access project they can see the id of but are not on yet, when the project's admissions policy lets them in."
+    },
+    {
+      "name": "basecamp_list_assignable_people",
+      "group": "People",
+      "access": "read",
+      "curated": false,
+      "summary": "List people who can be assigned todos"
+    },
+    {
+      "name": "basecamp_list_hill_chart_versions",
+      "group": "Todos",
+      "access": "read",
+      "curated": false,
+      "summary": "List the progress updates on a todoset's hill chart, newest first."
+    },
+    {
+      "name": "basecamp_list_pingable_people",
+      "group": "People",
+      "access": "read",
+      "curated": false,
+      "summary": "list pingable people"
+    },
+    {
+      "name": "basecamp_list_todolist_groups",
+      "group": "Todos",
+      "access": "read",
+      "curated": false,
+      "summary": "list todolist groups"
+    },
+    {
+      "name": "basecamp_list_upload_versions",
+      "group": "Files",
+      "access": "read",
+      "curated": false,
+      "summary": "list upload versions"
+    },
+    {
+      "name": "basecamp_list_vaults",
+      "group": "Files",
+      "access": "read",
+      "curated": false,
+      "summary": "list vaults"
+    },
+    {
+      "name": "basecamp_reposition_todo",
+      "group": "Todos",
+      "access": "write",
+      "curated": false,
+      "summary": "Reposition a todo within its todolist, or move it into another list or the to-do set in the same project."
+    },
+    {
+      "name": "basecamp_reposition_todolist",
+      "group": "Todos",
+      "access": "write",
+      "curated": false,
+      "summary": "Reposition a to-do list within its to-do set."
+    },
+    {
+      "name": "basecamp_reposition_todolist_group",
+      "group": "Todos",
+      "access": "write",
+      "curated": false,
+      "summary": "Reposition a todolist group"
+    },
+    {
+      "name": "basecamp_set_vault_view",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Set how the current person sees one folder (vault) in Docs & Files: grid or list."
+    },
+    {
+      "name": "basecamp_subscribe_to_recording",
+      "group": "People",
+      "access": "write",
+      "curated": false,
+      "summary": "Subscribe the current user to a recording"
+    },
+    {
+      "name": "basecamp_unsubscribe_from_recording",
+      "group": "People",
+      "access": "write",
+      "curated": false,
+      "summary": "Unsubscribe the current user from a recording"
+    },
+    {
+      "name": "basecamp_update_cloud_file",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Send only the fields to change: Awwtomation reads the file first and sends the rest back, because Basecamp clears any field left out."
+    },
+    {
+      "name": "basecamp_update_document",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Send only the fields to change: Awwtomation reads the document first and sends the rest back, because Basecamp clears any field left out."
+    },
+    {
+      "name": "basecamp_update_google_document",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Send only the fields to change: Awwtomation reads the document first and sends the rest back, because Basecamp clears any field left out."
+    },
+    {
+      "name": "basecamp_update_hill_chart_settings",
+      "group": "Todos",
+      "access": "write",
+      "curated": false,
+      "summary": "Track or untrack todolists on a hill chart"
+    },
+    {
+      "name": "basecamp_update_my_preferences",
+      "group": "People",
+      "access": "write",
+      "curated": false,
+      "summary": "Update the current user's preferences."
+    },
+    {
+      "name": "basecamp_update_my_profile",
+      "group": "People",
+      "access": "write",
+      "curated": false,
+      "summary": "Name, title, bio, location, time zone and display settings."
+    },
+    {
+      "name": "basecamp_update_project_access",
+      "group": "People",
+      "access": "write",
+      "curated": false,
+      "summary": "Add or remove people on a project."
+    },
+    {
+      "name": "basecamp_update_project_client_access",
+      "group": "People",
+      "access": "write",
+      "curated": false,
+      "summary": "Update project client access (grant/revoke/create client users) The client-side counterpart to UpdateProjectAccess: grant adds existing client users by id, revoke removes client users, and create invites brand-new clients by email (name optional, defaulting to the address)."
+    },
+    {
+      "name": "basecamp_update_recording_subscribers",
+      "group": "People",
+      "access": "write",
+      "curated": false,
+      "summary": "Update subscriptions by adding or removing specific users"
+    },
+    {
+      "name": "basecamp_update_todolist",
+      "group": "Todos",
+      "access": "write",
+      "curated": false,
+      "summary": "Send only the fields to change: Awwtomation reads the list first and sends the rest back, because Basecamp clears any field left out."
+    },
+    {
+      "name": "basecamp_update_upload",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an existing upload"
+    },
+    {
+      "name": "basecamp_update_vault",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an existing vault"
+    },
+    {
+      "name": "basecamp_create_message_type",
+      "group": "Messages",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new message type in a project"
+    },
+    {
+      "name": "basecamp_delete_message_type",
+      "group": "Messages",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a message type"
+    },
+    {
+      "name": "basecamp_get_comment",
+      "group": "Messages",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a single comment by id"
+    },
+    {
+      "name": "basecamp_get_message_board",
+      "group": "Messages",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a message board"
+    },
+    {
+      "name": "basecamp_get_message_type",
+      "group": "Messages",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a single message type by id"
+    },
+    {
+      "name": "basecamp_list_all_cards_without_due_date",
+      "group": "Everything",
+      "access": "read",
+      "curated": false,
+      "summary": "Open cards with no due date across all accessible projects, grouped by project (paginated)."
+    },
+    {
+      "name": "basecamp_list_all_checkin_answers",
+      "group": "Everything",
+      "access": "read",
+      "curated": false,
+      "summary": "Get every automatic check-in answer across all accessible projects, newest-first."
+    },
+    {
+      "name": "basecamp_list_all_comments",
+      "group": "Everything",
+      "access": "read",
+      "curated": false,
+      "summary": "Get every comment across all accessible projects, newest-first (paginated)."
+    },
+    {
+      "name": "basecamp_list_all_completed_cards",
+      "group": "Everything",
+      "access": "read",
+      "curated": false,
+      "summary": "Completed cards across all accessible projects, grouped by project (paginated)."
+    },
+    {
+      "name": "basecamp_list_all_completed_todos",
+      "group": "Everything",
+      "access": "read",
+      "curated": false,
+      "summary": "Completed to-dos across all accessible projects, grouped by project (paginated)."
+    },
+    {
+      "name": "basecamp_list_all_files",
+      "group": "Everything",
+      "access": "read",
+      "curated": false,
+      "summary": "Get every file recording across all accessible projects, newest-first (paginated)."
+    },
+    {
+      "name": "basecamp_list_all_forwards",
+      "group": "Everything",
+      "access": "read",
+      "curated": false,
+      "summary": "Get every inbox forward across all accessible projects, newest-first (paginated)."
+    },
+    {
+      "name": "basecamp_list_all_messages",
+      "group": "Everything",
+      "access": "read",
+      "curated": false,
+      "summary": "Get every message across all accessible projects, newest-first (paginated)."
+    },
+    {
+      "name": "basecamp_list_all_not_now_cards",
+      "group": "Everything",
+      "access": "read",
+      "curated": false,
+      "summary": "Cards parked in a project's \"Not now\" column across all accessible projects, grouped by project (paginated)."
+    },
+    {
+      "name": "basecamp_list_all_open_cards",
+      "group": "Everything",
+      "access": "read",
+      "curated": false,
+      "summary": "Incomplete cards in active columns across all accessible projects, grouped by project (paginated)."
+    },
+    {
+      "name": "basecamp_list_all_overdue_cards",
+      "group": "Everything",
+      "access": "read",
+      "curated": false,
+      "summary": "Get every overdue card across all accessible projects, oldest-due-date-first."
+    },
+    {
+      "name": "basecamp_list_all_todos_without_due_date",
+      "group": "Everything",
+      "access": "read",
+      "curated": false,
+      "summary": "Open to-dos with no due date across all accessible projects, grouped by project (paginated)."
+    },
+    {
+      "name": "basecamp_list_all_unassigned_cards",
+      "group": "Everything",
+      "access": "read",
+      "curated": false,
+      "summary": "Open, unassigned cards across all accessible projects, grouped by project (paginated)."
+    },
+    {
+      "name": "basecamp_list_all_unassigned_todos",
+      "group": "Everything",
+      "access": "read",
+      "curated": false,
+      "summary": "Open, unassigned to-dos across all accessible projects, grouped by project (paginated)."
+    },
+    {
+      "name": "basecamp_list_message_types",
+      "group": "Messages",
+      "access": "read",
+      "curated": false,
+      "summary": "list message types"
+    },
+    {
+      "name": "basecamp_pin_message",
+      "group": "Messages",
+      "access": "write",
+      "curated": false,
+      "summary": "Pin a message to the top of the message board"
+    },
+    {
+      "name": "basecamp_unpin_message",
+      "group": "Messages",
+      "access": "write",
+      "curated": false,
+      "summary": "Unpin a message from the message board"
+    },
+    {
+      "name": "basecamp_update_comment",
+      "group": "Messages",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an existing comment"
+    },
+    {
+      "name": "basecamp_update_message",
+      "group": "Messages",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an existing message"
+    },
+    {
+      "name": "basecamp_update_message_type",
+      "group": "Messages",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an existing message type"
+    },
+    {
+      "name": "basecamp_create_answer",
+      "group": "Check ins",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new answer for a question"
+    },
+    {
+      "name": "basecamp_create_campfire_upload",
+      "group": "Campfire",
+      "access": "write",
+      "curated": false,
+      "summary": "Send the file as JSON: file_name plus content_base64."
+    },
+    {
+      "name": "basecamp_create_chatbot",
+      "group": "Campfire",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new chatbot for a campfire"
+    },
+    {
+      "name": "basecamp_create_project_from_template",
+      "group": "Templates",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a project from a template (asynchronous)"
+    },
+    {
+      "name": "basecamp_create_question",
+      "group": "Check ins",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new question in a questionnaire"
+    },
+    {
+      "name": "basecamp_create_template",
+      "group": "Templates",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new template"
+    },
+    {
+      "name": "basecamp_create_template_library_card_table",
+      "group": "Templates",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a card table template with the default columns"
+    },
+    {
+      "name": "basecamp_create_template_library_copy",
+      "group": "Templates",
+      "access": "write",
+      "curated": false,
+      "summary": "Start copying a to-do list or card table template into a project"
+    },
+    {
+      "name": "basecamp_create_template_library_todolist",
+      "group": "Templates",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an empty to-do list template"
+    },
+    {
+      "name": "basecamp_create_templatification",
+      "group": "Templates",
+      "access": "write",
+      "curated": false,
+      "summary": "Templatify a to-do list or card table"
+    },
+    {
+      "name": "basecamp_delete_campfire_line",
+      "group": "Campfire",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a campfire line; allowed for the line's creator or an admin."
+    },
+    {
+      "name": "basecamp_delete_chatbot",
+      "group": "Campfire",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a chatbot"
+    },
+    {
+      "name": "basecamp_delete_template",
+      "group": "Templates",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a template (trash it)"
+    },
+    {
+      "name": "basecamp_get_answer",
+      "group": "Check ins",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a single answer by id"
+    },
+    {
+      "name": "basecamp_get_campfire",
+      "group": "Campfire",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a campfire by ID"
+    },
+    {
+      "name": "basecamp_get_campfire_line",
+      "group": "Campfire",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a campfire line by ID"
+    },
+    {
+      "name": "basecamp_get_chatbot",
+      "group": "Campfire",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a chatbot by ID"
+    },
+    {
+      "name": "basecamp_get_project_construction",
+      "group": "Templates",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the status of a project construction"
+    },
+    {
+      "name": "basecamp_get_question",
+      "group": "Check ins",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a single question by id"
+    },
+    {
+      "name": "basecamp_get_questionnaire",
+      "group": "Check ins",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a questionnaire (automatic check-ins container) by id"
+    },
+    {
+      "name": "basecamp_get_template",
+      "group": "Templates",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a single template by id"
+    },
+    {
+      "name": "basecamp_get_template_library_copy",
+      "group": "Templates",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the current status of a to-do list template copy"
+    },
+    {
+      "name": "basecamp_get_templatification",
+      "group": "Templates",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a templatification"
+    },
+    {
+      "name": "basecamp_list_answers",
+      "group": "Check ins",
+      "access": "read",
+      "curated": false,
+      "summary": "list answers"
+    },
+    {
+      "name": "basecamp_list_answers_by_person",
+      "group": "Check ins",
+      "access": "read",
+      "curated": false,
+      "summary": "list answers by person"
+    },
+    {
+      "name": "basecamp_list_campfire_uploads",
+      "group": "Campfire",
+      "access": "read",
+      "curated": false,
+      "summary": "list campfire uploads"
+    },
+    {
+      "name": "basecamp_list_campfires",
+      "group": "Campfire",
+      "access": "read",
+      "curated": false,
+      "summary": "list campfires"
+    },
+    {
+      "name": "basecamp_list_chatbots",
+      "group": "Campfire",
+      "access": "read",
+      "curated": false,
+      "summary": "list chatbots"
+    },
+    {
+      "name": "basecamp_list_my_question_reminders",
+      "group": "Check ins",
+      "access": "read",
+      "curated": false,
+      "summary": "Get pending check-in reminders for the current user Returns questions that are pending a response from the authenticated user."
+    },
+    {
+      "name": "basecamp_list_question_answerers",
+      "group": "Check ins",
+      "access": "read",
+      "curated": false,
+      "summary": "list question answerers"
+    },
+    {
+      "name": "basecamp_list_questions",
+      "group": "Check ins",
+      "access": "read",
+      "curated": false,
+      "summary": "list questions"
+    },
+    {
+      "name": "basecamp_list_template_library_card_tables",
+      "group": "Templates",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the account's card table templates"
+    },
+    {
+      "name": "basecamp_list_template_library_todolists",
+      "group": "Templates",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the account's to-do list templates"
+    },
+    {
+      "name": "basecamp_list_templates",
+      "group": "Templates",
+      "access": "read",
+      "curated": false,
+      "summary": "list templates"
+    },
+    {
+      "name": "basecamp_pause_question",
+      "group": "Check ins",
+      "access": "write",
+      "curated": false,
+      "summary": "Pause a check-in question (stops sending reminders)"
+    },
+    {
+      "name": "basecamp_post_chatbot_line",
+      "group": "Campfire",
+      "access": "write",
+      "curated": false,
+      "summary": "Post a line into a Campfire AS a chatbot, with the chatbot's own key."
+    },
+    {
+      "name": "basecamp_resume_question",
+      "group": "Check ins",
+      "access": "write",
+      "curated": false,
+      "summary": "Resume a paused check-in question (resumes sending reminders)"
+    },
+    {
+      "name": "basecamp_update_answer",
+      "group": "Check ins",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an existing answer"
+    },
+    {
+      "name": "basecamp_update_campfire_line",
+      "group": "Campfire",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an existing campfire line; the content is always treated as rich text (HTML)."
+    },
+    {
+      "name": "basecamp_update_chatbot",
+      "group": "Campfire",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an existing chatbot"
+    },
+    {
+      "name": "basecamp_update_question",
+      "group": "Check ins",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an existing question's title, schedule or both."
+    },
+    {
+      "name": "basecamp_update_question_notification_settings",
+      "group": "Check ins",
+      "access": "write",
+      "curated": false,
+      "summary": "Update notification settings for a check-in question"
+    },
+    {
+      "name": "basecamp_update_template",
+      "group": "Templates",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an existing template"
+    },
+    {
+      "name": "basecamp_create_timesheet_entry",
+      "group": "Schedule",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a timesheet entry on a recording"
+    },
+    {
+      "name": "basecamp_delete_timesheet_entry",
+      "group": "Schedule",
+      "access": "write",
+      "curated": false,
+      "summary": "delete timesheet entry"
+    },
+    {
+      "name": "basecamp_get_project_timesheet",
+      "group": "Schedule",
+      "access": "read",
+      "curated": false,
+      "summary": "Get timesheet for a specific project"
+    },
+    {
+      "name": "basecamp_get_recording_timesheet",
+      "group": "Schedule",
+      "access": "read",
+      "curated": false,
+      "summary": "Get timesheet for a specific recording"
+    },
+    {
+      "name": "basecamp_get_schedule",
+      "group": "Schedule",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a schedule"
+    },
+    {
+      "name": "basecamp_get_schedule_entry",
+      "group": "Schedule",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a single schedule entry by id."
+    },
+    {
+      "name": "basecamp_get_schedule_entry_occurrence",
+      "group": "Schedule",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a specific occurrence of a recurring schedule entry"
+    },
+    {
+      "name": "basecamp_get_timesheet_entry",
+      "group": "Schedule",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a single timesheet entry"
+    },
+    {
+      "name": "basecamp_get_timesheet_report",
+      "group": "Schedule",
+      "access": "read",
+      "curated": false,
+      "summary": "Get account-wide timesheet report"
+    },
+    {
+      "name": "basecamp_update_schedule_entry",
+      "group": "Schedule",
+      "access": "write",
+      "curated": false,
+      "summary": "Send only the fields to change: Awwtomation reads the entry first and sends the rest back, because Basecamp clears any field left out."
+    },
+    {
+      "name": "basecamp_update_schedule_settings",
+      "group": "Schedule",
+      "access": "write",
+      "curated": false,
+      "summary": "Update schedule settings"
+    },
+    {
+      "name": "basecamp_update_timesheet_entry",
+      "group": "Schedule",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a timesheet entry"
+    },
+    {
+      "name": "basecamp_archive_project",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Archive a project, removing it from the active project list (returns 204 No Content)."
+    },
+    {
+      "name": "basecamp_archive_recording",
+      "group": "Recordings",
+      "access": "write",
+      "curated": false,
+      "summary": "archive recording"
+    },
+    {
+      "name": "basecamp_copy_recording",
+      "group": "Recordings",
+      "access": "write",
+      "curated": false,
+      "summary": "Start copying a recording into another project; poll GetFiling for the result."
+    },
+    {
+      "name": "basecamp_create_project",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new project"
+    },
+    {
+      "name": "basecamp_get_filing",
+      "group": "Recordings",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the state of a move or copy started by MoveRecording or CopyRecording."
+    },
+    {
+      "name": "basecamp_get_recording",
+      "group": "Recordings",
+      "access": "read",
+      "curated": false,
+      "summary": "Get any recording by id, whatever its type (to-do, message, document, upload, card, comment and more): the generic shape with type, title, status, parent and bucket."
+    },
+    {
+      "name": "basecamp_list_events",
+      "group": "Recordings",
+      "access": "read",
+      "curated": false,
+      "summary": "list events"
+    },
+    {
+      "name": "basecamp_list_recent_projects",
+      "group": "Projects",
+      "access": "read",
+      "curated": false,
+      "summary": "List the projects the current user has most recently visited, most recent visit first."
+    },
+    {
+      "name": "basecamp_list_recording_backlinks",
+      "group": "Recordings",
+      "access": "read",
+      "curated": false,
+      "summary": "List the recordings whose rich text references this recording, newest first (the most recent 20)."
+    },
+    {
+      "name": "basecamp_list_recordings",
+      "group": "Recordings",
+      "access": "read",
+      "curated": false,
+      "summary": "List one type of content across projects."
+    },
+    {
+      "name": "basecamp_move_recording",
+      "group": "Recordings",
+      "access": "write",
+      "curated": false,
+      "summary": "Start moving a recording into another project; poll GetFiling for the result."
+    },
+    {
+      "name": "basecamp_move_recording_to_vault",
+      "group": "Recordings",
+      "access": "write",
+      "curated": false,
+      "summary": "Move a document, upload or vault into another vault in its project, or reorder it in its own vault."
+    },
+    {
+      "name": "basecamp_record_project_visit",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Record that the current user visited a project, moving it to the front of ListRecentProjects (returns 204 No Content)."
+    },
+    {
+      "name": "basecamp_remove_project_logo",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove the project's logo (returns 204 even when absent)."
+    },
+    {
+      "name": "basecamp_remove_project_wallpaper",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove the project's wallpaper (returns 204 No Content)."
+    },
+    {
+      "name": "basecamp_spotlight_recording",
+      "group": "Recordings",
+      "access": "write",
+      "curated": false,
+      "summary": "Put a recording's card in the spotlight area on its project or template home page."
+    },
+    {
+      "name": "basecamp_trash_project",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Trashes the whole project and everything in it; Basecamp deletes it for good after 30 days."
+    },
+    {
+      "name": "basecamp_unarchive_project",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Restore a project to active status from trash as well as from the archive (returns 204 No Content)."
+    },
+    {
+      "name": "basecamp_unarchive_recording",
+      "group": "Recordings",
+      "access": "write",
+      "curated": false,
+      "summary": "Unarchive a recording (restore to active status)"
+    },
+    {
+      "name": "basecamp_unspotlight_recording",
+      "group": "Recordings",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a recording from the spotlight area."
+    },
+    {
+      "name": "basecamp_update_project",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Send only the fields to change: Awwtomation fills in the name and description from the project when you leave them out."
+    },
+    {
+      "name": "basecamp_update_project_logo",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Send the image as JSON: file_name plus content_base64."
+    },
+    {
+      "name": "basecamp_update_project_wallpaper",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Send the image as JSON: file_name plus content_base64."
+    },
+    {
+      "name": "basecamp_complete_subtask",
+      "group": "Subtasks",
+      "access": "write",
+      "curated": false,
+      "summary": "Mark a subtask as completed"
+    },
+    {
+      "name": "basecamp_create_external_link",
+      "group": "Dock",
+      "access": "write",
+      "curated": false,
+      "summary": "Add an external link (a Figma file, a Dropbox folder, a GitHub repository or any address) to a project's External links section."
+    },
+    {
+      "name": "basecamp_create_project_tool",
+      "group": "Dock",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a tool in a project dock"
+    },
+    {
+      "name": "basecamp_create_subtask",
+      "group": "Subtasks",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a subtask under a to-do or a card Any other recording answers 403 Forbidden."
+    },
+    {
+      "name": "basecamp_delete_project_tool",
+      "group": "Dock",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a tool from the dock: deletes an external link or an empty extra tool, and disables any other tool (returns 204 No Content either way)."
+    },
+    {
+      "name": "basecamp_delete_subtask",
+      "group": "Subtasks",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a subtask On accounts where deleting is limited to admins and the creator, everyone else gets 403 Forbidden."
+    },
+    {
+      "name": "basecamp_disable_project_tool",
+      "group": "Dock",
+      "access": "write",
+      "curated": false,
+      "summary": "Disable a tool (hide it from the project dock)"
+    },
+    {
+      "name": "basecamp_enable_project_tool",
+      "group": "Dock",
+      "access": "write",
+      "curated": false,
+      "summary": "Enable a tool (show it on the project dock)"
+    },
+    {
+      "name": "basecamp_get_project_tool",
+      "group": "Dock",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a dock tool by id"
+    },
+    {
+      "name": "basecamp_get_subtask",
+      "group": "Subtasks",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a subtask by ID"
+    },
+    {
+      "name": "basecamp_list_subtasks",
+      "group": "Subtasks",
+      "access": "read",
+      "curated": false,
+      "summary": "List a recording's subtasks, in position order Only to-dos and cards hold subtasks; check for subtasks_count and subtasks_url on the parent's JSON."
+    },
+    {
+      "name": "basecamp_rename_project_tool",
+      "group": "Dock",
+      "access": "write",
+      "curated": false,
+      "summary": "Update (rename) an existing tool"
+    },
+    {
+      "name": "basecamp_reposition_project_tool",
+      "group": "Dock",
+      "access": "write",
+      "curated": false,
+      "summary": "Reposition a tool on the project dock"
+    },
+    {
+      "name": "basecamp_reposition_subtask",
+      "group": "Subtasks",
+      "access": "write",
+      "curated": false,
+      "summary": "Move a subtask to a new position among its siblings"
+    },
+    {
+      "name": "basecamp_uncomplete_subtask",
+      "group": "Subtasks",
+      "access": "write",
+      "curated": false,
+      "summary": "Mark a subtask as not completed"
+    },
+    {
+      "name": "basecamp_update_subtask",
+      "group": "Subtasks",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a subtask A partial update: every omitted parameter is left unchanged."
+    },
+    {
+      "name": "basecamp_create_event_boost",
+      "group": "Boosts",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a boost on a specific event within a recording."
+    },
+    {
+      "name": "basecamp_create_gauge_needle",
+      "group": "Gauges",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a gauge needle (progress update) for a project"
+    },
+    {
+      "name": "basecamp_create_recording_boost",
+      "group": "Boosts",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a boost on a recording"
+    },
+    {
+      "name": "basecamp_delete_boost",
+      "group": "Boosts",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a boost"
+    },
+    {
+      "name": "basecamp_delete_gauge_needle",
+      "group": "Gauges",
+      "access": "write",
+      "curated": false,
+      "summary": "Destroy a gauge needle"
+    },
+    {
+      "name": "basecamp_get_boost",
+      "group": "Boosts",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a single boost"
+    },
+    {
+      "name": "basecamp_get_client_approval",
+      "group": "Clients",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a single client approval by id"
+    },
+    {
+      "name": "basecamp_get_client_correspondence",
+      "group": "Clients",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a single client correspondence by id"
+    },
+    {
+      "name": "basecamp_get_client_reply",
+      "group": "Clients",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a single client reply by id"
+    },
+    {
+      "name": "basecamp_get_gauge_needle",
+      "group": "Gauges",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a gauge needle by ID"
+    },
+    {
+      "name": "basecamp_list_client_approvals",
+      "group": "Clients",
+      "access": "read",
+      "curated": false,
+      "summary": "list client approvals"
+    },
+    {
+      "name": "basecamp_list_client_correspondences",
+      "group": "Clients",
+      "access": "read",
+      "curated": false,
+      "summary": "list client correspondences"
+    },
+    {
+      "name": "basecamp_list_client_replies",
+      "group": "Clients",
+      "access": "read",
+      "curated": false,
+      "summary": "list client replies"
+    },
+    {
+      "name": "basecamp_list_event_boosts",
+      "group": "Boosts",
+      "access": "read",
+      "curated": false,
+      "summary": "List boosts on a specific event within a recording."
+    },
+    {
+      "name": "basecamp_list_gauge_needles",
+      "group": "Gauges",
+      "access": "read",
+      "curated": false,
+      "summary": "List gauge needles for a project, ordered newest first."
+    },
+    {
+      "name": "basecamp_list_gauges",
+      "group": "Gauges",
+      "access": "read",
+      "curated": false,
+      "summary": "List gauges across all projects the authenticated user has access to."
+    },
+    {
+      "name": "basecamp_list_recording_boosts",
+      "group": "Boosts",
+      "access": "read",
+      "curated": false,
+      "summary": "List boosts on a recording"
+    },
+    {
+      "name": "basecamp_set_client_visibility",
+      "group": "Clients",
+      "access": "write",
+      "curated": false,
+      "summary": "Set client visibility for a recording"
+    },
+    {
+      "name": "basecamp_set_project_gauge",
+      "group": "Gauges",
+      "access": "write",
+      "curated": false,
+      "summary": "Enable or disable the gauge for a project."
+    },
+    {
+      "name": "basecamp_update_boost",
+      "group": "Boosts",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace the content of a boost."
+    },
+    {
+      "name": "basecamp_update_gauge_needle",
+      "group": "Gauges",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a gauge needle's description."
+    },
+    {
+      "name": "basecamp_deprioritize_assignment",
+      "group": "My assignments",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a recording from Up Next (returns 204 No Content)."
+    },
+    {
+      "name": "basecamp_list_my_completed_assignments",
+      "group": "My assignments",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the current user's completed assignments."
+    },
+    {
+      "name": "basecamp_list_my_due_assignments",
+      "group": "My assignments",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the current user's assignments filtered by due date scope."
+    },
+    {
+      "name": "basecamp_prioritize_assignment",
+      "group": "My assignments",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a recording to Up Next: the current user's ordered list of prioritized assignments (the priorities returned by GetMyAssignments)."
+    },
+    {
+      "name": "basecamp_reorder_up_next",
+      "group": "My assignments",
+      "access": "write",
+      "curated": false,
+      "summary": "Move an already-prioritized recording to a new 1-based position in Up Next (returns 204 No Content)."
+    },
+    {
+      "name": "basecamp_create_bubble_up",
+      "group": "My notifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Bubble up a recording for the current user, resurfacing it in the current user's readings (the BC5 successor to \"save\")."
+    },
+    {
+      "name": "basecamp_create_folder",
+      "group": "Folders",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a folder for the authenticated user and file the given projects into it."
+    },
+    {
+      "name": "basecamp_create_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Webhooks belong to one project: bucketId is the project id."
+    },
+    {
+      "name": "basecamp_delete_bubble_up",
+      "group": "My notifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove the current user's bubble-up from a recording (returns 204 No Content)."
+    },
+    {
+      "name": "basecamp_delete_folder",
+      "group": "Folders",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a folder and unpin its projects from the home screen (returns 204 No Content)."
+    },
+    {
+      "name": "basecamp_delete_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a webhook"
+    },
+    {
+      "name": "basecamp_get_account",
+      "group": "Account",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the account for the current access token"
+    },
+    {
+      "name": "basecamp_get_authorization",
+      "group": "Account",
+      "access": "read",
+      "curated": false,
+      "summary": "Who this connection signs in as and which Basecamp accounts it reaches: identity, accounts (product bc3 is Basecamp), scope (full or read) and when the token expires."
+    },
+    {
+      "name": "basecamp_get_folder",
+      "group": "Folders",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one folder, with the projects grouped inside it expanded under projects."
+    },
+    {
+      "name": "basecamp_get_forward",
+      "group": "Forwards",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a forward by ID"
+    },
+    {
+      "name": "basecamp_get_forward_reply",
+      "group": "Forwards",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a forward reply by ID"
+    },
+    {
+      "name": "basecamp_get_inbox",
+      "group": "Forwards",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an inbox by ID"
+    },
+    {
+      "name": "basecamp_get_person_progress",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a person's activity timeline"
+    },
+    {
+      "name": "basecamp_get_progress_report",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Get account-wide activity feed (progress report)"
+    },
+    {
+      "name": "basecamp_get_webhook",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a single webhook by id"
+    },
+    {
+      "name": "basecamp_list_assigned_todos",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Get todos assigned to a specific person"
+    },
+    {
+      "name": "basecamp_list_folders",
+      "group": "Folders",
+      "access": "read",
+      "curated": false,
+      "summary": "List the authenticated user's folders in home-screen order."
+    },
+    {
+      "name": "basecamp_list_forward_replies",
+      "group": "Forwards",
+      "access": "read",
+      "curated": false,
+      "summary": "list forward replies"
+    },
+    {
+      "name": "basecamp_list_forwards",
+      "group": "Forwards",
+      "access": "read",
+      "curated": false,
+      "summary": "list forwards"
+    },
+    {
+      "name": "basecamp_list_my_bubble_ups",
+      "group": "My notifications",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the current user's current and scheduled bubble-ups (paginated, 50 per page)."
+    },
+    {
+      "name": "basecamp_list_overdue_todos",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Get overdue todos grouped by lateness"
+    },
+    {
+      "name": "basecamp_list_webhooks",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Webhooks belong to one project: bucketId is the project id."
+    },
+    {
+      "name": "basecamp_mark_as_read",
+      "group": "My notifications",
+      "access": "write",
+      "curated": false,
+      "summary": "mark as read"
+    },
+    {
+      "name": "basecamp_remove_account_logo",
+      "group": "Account",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove the account logo."
+    },
+    {
+      "name": "basecamp_update_account_logo",
+      "group": "Account",
+      "access": "write",
+      "curated": false,
+      "summary": "Send the image as JSON: file_name plus content_base64."
+    },
+    {
+      "name": "basecamp_update_account_name",
+      "group": "Account",
+      "access": "write",
+      "curated": false,
+      "summary": "Rename the current account."
+    },
+    {
+      "name": "basecamp_update_folder",
+      "group": "Folders",
+      "access": "write",
+      "curated": false,
+      "summary": "Rename a folder."
+    },
+    {
+      "name": "basecamp_update_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an existing webhook"
+    },
+    {
+      "name": "basecamp_create_bookmark",
+      "group": "Bookmarks",
+      "access": "write",
+      "curated": false,
+      "summary": "Bookmark a recording for the current user."
+    },
+    {
+      "name": "basecamp_create_lineup_marker",
+      "group": "Lineup",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new lineup marker."
+    },
+    {
+      "name": "basecamp_delete_bookmark",
+      "group": "Bookmarks",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove the current user's bookmark from a recording (returns 204 No Content)."
+    },
+    {
+      "name": "basecamp_delete_lineup_marker",
+      "group": "Lineup",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a lineup marker"
+    },
+    {
+      "name": "basecamp_get_bookmark",
+      "group": "Bookmarks",
+      "access": "read",
+      "curated": false,
+      "summary": "Report whether the current user has bookmarked the recording."
+    },
+    {
+      "name": "basecamp_list_lineup_markers",
+      "group": "Lineup",
+      "access": "read",
+      "curated": false,
+      "summary": "List all lineup markers for the account"
+    },
+    {
+      "name": "basecamp_list_my_bookmarks",
+      "group": "Bookmarks",
+      "access": "read",
+      "curated": false,
+      "summary": "List the current user's bookmarks, most recently bookmarked first (paginated)."
+    },
+    {
+      "name": "basecamp_update_lineup_marker",
+      "group": "Lineup",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an existing lineup marker."
+    },
+    {
+      "name": "basecamp_create_ping",
+      "group": "Pings",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Ping with people, or return the one that already holds exactly them."
+    },
+    {
+      "name": "basecamp_get_ping",
+      "group": "Pings",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a Ping by its id, which is its bucket's id."
+    },
+    {
+      "name": "basecamp_list_pings",
+      "group": "Pings",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Pings: the caller's active Pings that have a line in them, most recently updated first, in one unpaginated response."
+    },
+    {
+      "name": "basecamp_create_embed",
+      "group": "Embeds",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an embed for a URL, or return the one Basecamp already has for it."
+    },
+    {
+      "name": "basecamp_get_calendar",
+      "group": "Calendars",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a calendar by its bucket id."
+    },
+    {
+      "name": "basecamp_get_embed",
+      "group": "Embeds",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an embed by its sgid."
+    },
+    {
+      "name": "basecamp_get_my_note",
+      "group": "My notes",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the authenticated user's note: a per-person notebook singleton at /my/notes.json."
+    },
+    {
+      "name": "basecamp_get_search_metadata",
+      "group": "Search",
+      "access": "read",
+      "curated": false,
+      "summary": "Get search metadata (available filter options)"
+    },
+    {
+      "name": "basecamp_poll_account_events",
+      "group": "Events",
+      "access": "read",
+      "curated": false,
+      "summary": "The account's event feed, oldest first."
+    },
+    {
+      "name": "basecamp_poll_my_inbox",
+      "group": "Events",
+      "access": "read",
+      "curated": false,
+      "summary": "Poll the authenticated agent's inbox for the items that addressed it (oldest first, strict item-id order); people receive 403."
+    },
+    {
+      "name": "basecamp_update_calendar",
+      "group": "Calendars",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a calendar's display color."
+    },
+    {
+      "name": "basecamp_update_my_note",
+      "group": "My notes",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace the note's content, recording a new revision server-side."
+    },
+    {
+      "name": "basecamp_list_my_drafts",
+      "group": "Drafts",
+      "access": "read",
+      "curated": false,
+      "summary": "List the current user's drafts across their active projects, most recently updated first (paginated, capped at 250 like /my/assignments)."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "To-do added",
+      "description": "A to-do is added, published, or moved in from another project."
+    },
+    {
+      "label": "To-do completed",
+      "description": "A to-do is completed."
+    },
+    {
+      "label": "To-do moved",
+      "description": "A to-do moves to another list, or to another group within its list."
+    },
+    {
+      "label": "To-do edited",
+      "description": "A to-do's name or notes are edited."
+    },
+    {
+      "label": "To-do dates changed",
+      "description": "A to-do gains a due or start date, its dates move, or they are cleared."
+    },
+    {
+      "label": "To-do reassigned",
+      "description": "A to-do's assignees change."
+    },
+    {
+      "label": "Card added",
+      "description": "A card is added to a card table or moved in from another project."
+    },
+    {
+      "label": "Card completed",
+      "description": "A card is completed."
+    },
+    {
+      "label": "Card moved",
+      "description": "A card moves to another column, or on or off hold."
+    },
+    {
+      "label": "Card edited",
+      "description": "A card's title or body is edited."
+    },
+    {
+      "label": "Card due date changed",
+      "description": "A card's due date is set, moved or cleared."
+    },
+    {
+      "label": "Card reassigned",
+      "description": "A card's assignees change."
+    }
+  ],
+  "fields": [
+    {
+      "label": "How you connect",
+      "required": false
+    },
+    {
+      "label": "Permissions",
+      "required": false
+    },
+    {
+      "label": "Personal access token (instead of signing in)",
+      "required": false
+    },
+    {
+      "label": "Your own app's client ID (instead of signing in through Awwtomation)",
+      "required": false
+    },
+    {
+      "label": "Your own app's client secret",
+      "required": false
+    }
+  ],
+  "docsUrl": "https://github.com/basecamp/bc-api",
+  "prompts": [
+    {
+      "prompt": "What is overdue across all my projects, and who is each to-do assigned to?",
+      "tools": [
+        "list_all_overdue_todos",
+        "list_my_assignments"
+      ],
+      "answer": "7 to-dos are overdue across your projects. Three are in Website relaunch, assigned to Ann, Raj and you. The oldest is the footer copy review, due 9 days ago and assigned to Raj. The rest sit in Q4 Planning."
+    },
+    {
+      "prompt": "Catch me up on the Website relaunch project: who is on it, what is left to do and what was said this week",
+      "tools": [
+        "get_project_overview",
+        "list_project_todos",
+        "get_project_timeline"
+      ],
+      "answer": "Website relaunch has 6 people on it and 12 to-dos left, 3 of them due this week. This week the team agreed on the new navigation, and Raj posted the staging link on Wednesday."
+    },
+    {
+      "prompt": "Add a to-do to the Launch list in Website relaunch, assign it to Ann and make it due on Friday",
+      "tools": [
+        "add_todo",
+        "list_project_people",
+        "update_todo"
+      ],
+      "answer": "Done. The to-do \"Finalize pricing page copy\" is added to the Launch list in Website relaunch, assigned to Ann and due this Friday. Ann will be notified automatically."
+    },
+    {
+      "prompt": "Move every card in Review that has been approved to Done, and comment on each one with what changed",
+      "tools": [
+        "get_card_table",
+        "list_cards_in_column",
+        "move_card",
+        "create_comment"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Basecamp?",
+      "a": "Yes. Awwtomation hosts a Basecamp MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Basecamp to Claude?",
+      "a": "Connect Basecamp in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Basecamp with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Basecamp. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Basecamp?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Do I need a Basecamp developer app or API key?",
+      "a": "No. Awwtomation is a registered OAuth client of Basecamp, so you click Authorize with Basecamp, sign in, pick your account and approve. If your account offers personal access tokens, you can use one instead under More options, and a company that wants its own app can register one at Launchpad and enter it there too."
+    },
+    {
+      "q": "Which Basecamp plans and versions work?",
+      "a": "Every Basecamp account has the API, on any plan. Basecamp 3, 4 and 5 all share this API, so older accounts connect the same way. Basecamp 2 and Basecamp Classic have separate, older APIs and do not work with this connector."
+    },
+    {
+      "q": "Can it reach more than one Basecamp account?",
+      "a": "Each Awwtomation connection holds one Basecamp account, and a call aimed at another account is refused. If you belong to several, connect each one to its own Awwtomation workspace. Basecamp's approval page asks which account to use when you sign in."
+    }
+  ]
+}

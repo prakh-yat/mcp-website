@@ -1,0 +1,678 @@
+{
+  "slug": "callrail",
+  "name": "CallRail",
+  "logo": "/connections/call-rail.webp",
+  "category": "analytics",
+  "categoryLabel": "Analytics & SEO",
+  "color": "#126cd3",
+  "seoTitle": "CallRail MCP Server: Connect CallRail to Claude & ChatGPT",
+  "description": "CallRail MCP server for Claude and ChatGPT. Calls, recordings, texts, form submissions and lead timelines from every tracking number you run. Free plan.",
+  "h1": "CallRail MCP server",
+  "tagline": "Calls, recordings, texts, form submissions and lead timelines from every tracking number you run.",
+  "heroSub": "Pull recordings and the page-view trail behind a call, qualify calls and texts with tags and values, create source or keyword-pool tracking numbers, and watch webhooks for missed calls.",
+  "answer": "Yes, CallRail works with MCP. Connect CallRail to Awwtomation with the API key or token CallRail issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 73 CallRail tools, read-only until you allow writes.",
+  "intro": [
+    "Every call, tracker, lead, form, text and company operation the API exposes, plus the webhook and polled triggers your agent can subscribe to.",
+    "Teams use it to answer questions about traffic and performance without switching tabs: the assistant reads CallRail, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "Paste one API key, created under My Account → API Keys → Create API key. No OAuth popup, redirect URL or client secret. Then choose which account to connect and its workspace, every request is locked to it.",
+  "boundaryStep": "Tick CallRail on the Awwtomation consent screen only for clients that should reach customers. Those actions run straight away: sending a real SMS, placing an outbound call, disabling a tracker and releasing its number. The Free plan is read-only, and every other tool stays searchable.",
+  "stats": {
+    "tools": 73,
+    "read": 34,
+    "write": 39,
+    "groups": 16,
+    "triggers": 17
+  },
+  "groups": [
+    "Calls",
+    "Trackers",
+    "Companies",
+    "Form submissions",
+    "Integration filters",
+    "Integrations",
+    "Message flows",
+    "Summary emails",
+    "Users",
+    "Caller IDs",
+    "Notifications",
+    "Tags"
+  ],
+  "tools": [
+    {
+      "name": "callrail_create_call",
+      "group": "Calls",
+      "access": "write",
+      "curated": true,
+      "summary": "Place a REAL outbound phone call: CallRail dials business_phone_number first, then bridges the answering agent to customer_phone_number."
+    },
+    {
+      "name": "callrail_get_call",
+      "group": "Calls",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one call in full by its id."
+    },
+    {
+      "name": "callrail_get_call_page_views",
+      "group": "Calls",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the website browsing history for the visitor session that produced a call, every page they viewed, in order, with timestamps and referrers."
+    },
+    {
+      "name": "callrail_get_call_recording",
+      "group": "Calls",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the recording for a call: a short-lived download URL for the audio plus a shareable stand-alone player URL."
+    },
+    {
+      "name": "callrail_get_calls_summary",
+      "group": "Calls",
+      "access": "read",
+      "curated": true,
+      "summary": "Aggregate call counts for a period, optionally grouped by a marketing dimension."
+    },
+    {
+      "name": "callrail_get_calls_timeseries",
+      "group": "Calls",
+      "access": "read",
+      "curated": true,
+      "summary": "Call volume over time, bucketed by hour, day, week, month or year."
+    },
+    {
+      "name": "callrail_list_calls",
+      "group": "Calls",
+      "access": "read",
+      "curated": true,
+      "summary": "List individual tracked phone calls, newest first."
+    },
+    {
+      "name": "callrail_update_call",
+      "group": "Calls",
+      "access": "write",
+      "curated": true,
+      "summary": "Update a call's CRM fields: qualify it as a lead, set its value, add a note, apply tags, rename the customer, or mark it as spam."
+    },
+    {
+      "name": "callrail_create_session_tracker",
+      "group": "Trackers",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a SESSION tracker (keyword pool): a POOL of tracking numbers, one served per website visitor, so each call can be tied back to that visitor's keywords and browsing history."
+    },
+    {
+      "name": "callrail_create_source_tracker",
+      "group": "Trackers",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a SOURCE tracker: ONE tracking number dedicated to one channel, a billboard, a print ad, a Google Ads campaign, a specific referring site."
+    },
+    {
+      "name": "callrail_get_tracker",
+      "group": "Trackers",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one tracker in full: its type, tracking number(s), destination, call flow, source rules, whisper message, swap targets and SMS setting."
+    },
+    {
+      "name": "callrail_list_trackers",
+      "group": "Trackers",
+      "access": "read",
+      "curated": true,
+      "summary": "List the tracking numbers (trackers) in this account: their type (source or session/keyword pool), the phone number(s) they own, the company they belong to, their call flow, source configuration, SMS capability and status."
+    },
+    {
+      "name": "callrail_create_company",
+      "group": "Companies",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a company in this account."
+    },
+    {
+      "name": "callrail_get_company",
+      "group": "Companies",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one company by id: its name, time zone, status, script URL and the feature switches (CallScore, CallScribe, external form capture, cookie/swap settings) that govern how calls to it are tracked and analysed."
+    },
+    {
+      "name": "callrail_list_companies",
+      "group": "Companies",
+      "access": "read",
+      "curated": true,
+      "summary": "List the companies in this account, the top-level containers that own trackers, calls, forms and users."
+    },
+    {
+      "name": "callrail_update_company",
+      "group": "Companies",
+      "access": "write",
+      "curated": true,
+      "summary": "Update one company: rename it, change its time zone, or turn its tracking and analysis features on or off (CallScore lead scoring, CallScribe transcription, external form capture, PPC/landing-page source overrides, cookie duration)."
+    },
+    {
+      "name": "callrail_get_forms_summary",
+      "group": "Form submissions",
+      "access": "read",
+      "curated": true,
+      "summary": "Aggregate form-submission counts for a period, optionally grouped by source, keywords, campaign, referrer, landing page, form name or company."
+    },
+    {
+      "name": "callrail_list_form_submissions",
+      "group": "Form submissions",
+      "access": "read",
+      "curated": true,
+      "summary": "List website form submissions captured by CallRail, newest first, with the submitted field values and their marketing attribution (source, referrer, landing page, UTMs)."
+    },
+    {
+      "name": "callrail_list_users",
+      "group": "Users",
+      "access": "read",
+      "curated": true,
+      "summary": "List the users on this account with their name, email, role and creation date."
+    },
+    {
+      "name": "callrail_update_form_submission",
+      "group": "Form submissions",
+      "access": "write",
+      "curated": true,
+      "summary": "Qualify a form submission: set its lead status and value, add a note, or apply tags."
+    },
+    {
+      "name": "callrail_create_tag",
+      "group": "Tags",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a tag."
+    },
+    {
+      "name": "callrail_list_outbound_caller_ids",
+      "group": "Caller IDs",
+      "access": "read",
+      "curated": true,
+      "summary": "List a company's verified Outbound Caller IDs, the external phone numbers allowed to appear as the caller when placing outbound calls through CallRail."
+    },
+    {
+      "name": "callrail_list_tags",
+      "group": "Tags",
+      "access": "read",
+      "curated": true,
+      "summary": "List the tags defined in this account, with their id, name, colour, level and status."
+    },
+    {
+      "name": "callrail_update_tag",
+      "group": "Tags",
+      "access": "write",
+      "curated": true,
+      "summary": "Rename a tag, recolour it, or disable it."
+    },
+    {
+      "name": "callrail_get_conversation",
+      "group": "Text messages",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one text conversation with its full message history, who said what, when, and in which direction."
+    },
+    {
+      "name": "callrail_get_sms_thread",
+      "group": "SMS threads",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one SMS thread with its paginated message history."
+    },
+    {
+      "name": "callrail_list_conversations",
+      "group": "Text messages",
+      "access": "read",
+      "curated": true,
+      "summary": "List text-message conversations, each with its participants, tracking number and recent messages."
+    },
+    {
+      "name": "callrail_list_sms_threads",
+      "group": "SMS threads",
+      "access": "read",
+      "curated": true,
+      "summary": "List SMS threads in the newer thread shape, the same conversations as callrail_list_conversations, but with the CRM layer (lead qualification, tags, notes, value) and a keyword search over customer name, phone number and tag."
+    },
+    {
+      "name": "callrail_send_text_message",
+      "group": "Text messages",
+      "access": "write",
+      "curated": true,
+      "summary": "Send a REAL SMS (or MMS) to a customer from one of your CallRail tracking numbers."
+    },
+    {
+      "name": "callrail_update_sms_thread",
+      "group": "SMS threads",
+      "access": "write",
+      "curated": true,
+      "summary": "Qualify an SMS thread: set its lead status and value, add notes, apply tags."
+    },
+    {
+      "name": "callrail_get_account",
+      "group": "Accounts",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the CallRail account this connection is locked to: its name, id, plan, outbound recording setting and the hard call/SMS quotas it is billed against."
+    },
+    {
+      "name": "callrail_get_lead_timeline",
+      "group": "Leads",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one lead's complete interaction timeline: every call, text, form submission, chat and milestone in order, plus first-touch and last-touch attribution, the touchpoint that created and qualified the lead, tags, click ids (gclid/gbraid/wbraid/msclkid/fbclid) and any AI Convert Assist insight."
+    },
+    {
+      "name": "callrail_list_leads",
+      "group": "Leads",
+      "access": "read",
+      "curated": true,
+      "summary": "List leads, people, deduplicated across every interaction they have had with the business (calls, texts, forms, chats) rather than one row per call."
+    },
+    {
+      "name": "callrail_disable_tracker",
+      "group": "Trackers",
+      "access": "write",
+      "curated": false,
+      "summary": "Disable a tracker and release its tracking number(s)."
+    },
+    {
+      "name": "callrail_update_session_tracker",
+      "group": "Trackers",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a SESSION tracker (keyword pool): rename it, grow the pool, change the call flow or which visitors it serves, adjust swap targets or the whisper message, or replace a spam-hit number in the pool."
+    },
+    {
+      "name": "callrail_update_source_tracker",
+      "group": "Trackers",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a SOURCE tracker: rename it, change where calls ring or whether they are recorded (call_flow), change which traffic it serves (source), set the campaign name, whisper message or swap targets, or replace its phone number."
+    },
+    {
+      "name": "callrail_bulk_update_companies",
+      "group": "Companies",
+      "access": "write",
+      "curated": false,
+      "summary": "Apply one setting to many companies at once (currently external form capture)."
+    },
+    {
+      "name": "callrail_disable_company",
+      "group": "Companies",
+      "access": "write",
+      "curated": false,
+      "summary": "Disable a company."
+    },
+    {
+      "name": "callrail_create_form_submission",
+      "group": "Form submissions",
+      "access": "write",
+      "curated": false,
+      "summary": "Record a form submission in CallRail from an external system, for forms CallRail's JavaScript does not capture itself."
+    },
+    {
+      "name": "callrail_create_integration",
+      "group": "Integrations",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an integration for a company, most usefully a Webhooks integration that POSTs call, text and form events to your own URLs in real time."
+    },
+    {
+      "name": "callrail_create_integration_filter",
+      "group": "Integration filters",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an integration filter so an integration only fires for calls that matter, for example only first-time calls over 30 seconds, or only calls already marked as good leads."
+    },
+    {
+      "name": "callrail_create_message_flow",
+      "group": "Message flows",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a message flow: an automation that responds to inbound texts on a tracking number, auto-reply, apply tags, then hand off."
+    },
+    {
+      "name": "callrail_create_summary_email",
+      "group": "Summary emails",
+      "access": "write",
+      "curated": false,
+      "summary": "Subscribe someone to recurring summary emails of call activity."
+    },
+    {
+      "name": "callrail_create_user",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Invite a new user to the account."
+    },
+    {
+      "name": "callrail_delete_integration_filter",
+      "group": "Integration filters",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an integration filter."
+    },
+    {
+      "name": "callrail_delete_message_flow",
+      "group": "Message flows",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a message flow."
+    },
+    {
+      "name": "callrail_delete_summary_email",
+      "group": "Summary emails",
+      "access": "write",
+      "curated": false,
+      "summary": "Unsubscribe someone from summary emails."
+    },
+    {
+      "name": "callrail_delete_user",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove an user from the account, revoking their access immediately."
+    },
+    {
+      "name": "callrail_disable_integration",
+      "group": "Integrations",
+      "access": "write",
+      "curated": false,
+      "summary": "Disable an integration so CallRail stops sending it events."
+    },
+    {
+      "name": "callrail_get_integration",
+      "group": "Integrations",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one integration: its type, state and full config (for a Webhooks integration, the URLs subscribed to each event)."
+    },
+    {
+      "name": "callrail_get_integration_filter",
+      "group": "Integration filters",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one integration filter: the integration it belongs to and the tracker, call-type, duration and lead-status conditions a call must meet to be forwarded."
+    },
+    {
+      "name": "callrail_get_message_flow",
+      "group": "Message flows",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one message flow with its complete step graph."
+    },
+    {
+      "name": "callrail_get_summary_email",
+      "group": "Summary emails",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one summary-email subscription: who receives it, on what schedule, for which company, and which sections it includes."
+    },
+    {
+      "name": "callrail_get_user",
+      "group": "Users",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one user by id: name, email, role and the companies they can access."
+    },
+    {
+      "name": "callrail_list_integration_filters",
+      "group": "Integration filters",
+      "access": "read",
+      "curated": false,
+      "summary": "List a company's integration filters, the rules that decide WHICH calls reach an integration (by tracker, call type, duration or lead status), so a CRM only receives real leads instead of every misdial."
+    },
+    {
+      "name": "callrail_list_integrations",
+      "group": "Integrations",
+      "access": "read",
+      "curated": false,
+      "summary": "List a company's integrations, webhooks and the other systems CallRail pushes call, text and form events into."
+    },
+    {
+      "name": "callrail_list_message_flows",
+      "group": "Message flows",
+      "access": "read",
+      "curated": false,
+      "summary": "List the message flows in this account, the automations that run when a tracking number receives an inbound text (auto-replies, tagging, routing)."
+    },
+    {
+      "name": "callrail_list_summary_emails",
+      "group": "Summary emails",
+      "access": "read",
+      "curated": false,
+      "summary": "List summary-email subscriptions, the recurring digests of call activity CallRail emails to users."
+    },
+    {
+      "name": "callrail_set_ignored_form_fields",
+      "group": "Form submissions",
+      "access": "write",
+      "curated": false,
+      "summary": "Set which form field NAMES CallRail should stop capturing, the tool for keeping passwords, card numbers and other sensitive inputs out of CallRail."
+    },
+    {
+      "name": "callrail_update_integration",
+      "group": "Integrations",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an integration: activate or disable it, or change its config."
+    },
+    {
+      "name": "callrail_update_integration_filter",
+      "group": "Integration filters",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an integration filter's conditions, which trackers it covers, the call type, the duration bounds or the required lead status."
+    },
+    {
+      "name": "callrail_update_message_flow",
+      "group": "Message flows",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a message flow's name, entry point or steps."
+    },
+    {
+      "name": "callrail_update_summary_email",
+      "group": "Summary emails",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a summary-email subscription's cadence, sections or filters."
+    },
+    {
+      "name": "callrail_update_user",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an user's company access, name or email."
+    },
+    {
+      "name": "callrail_create_notification",
+      "group": "Notifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a notification rule so someone is alerted about incoming calls or texts."
+    },
+    {
+      "name": "callrail_create_outbound_caller_id",
+      "group": "Caller IDs",
+      "access": "write",
+      "curated": false,
+      "summary": "Start verifying an external phone number so it can be used as the caller id on outbound calls."
+    },
+    {
+      "name": "callrail_delete_notification",
+      "group": "Notifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a notification rule."
+    },
+    {
+      "name": "callrail_delete_outbound_caller_id",
+      "group": "Caller IDs",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a verified Outbound Caller ID."
+    },
+    {
+      "name": "callrail_delete_tag",
+      "group": "Tags",
+      "access": "write",
+      "curated": false,
+      "summary": "Permanently remove a tag and detach it from every call, text and form submission it was applied to."
+    },
+    {
+      "name": "callrail_get_outbound_caller_id",
+      "group": "Caller IDs",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one Outbound Caller ID: its number, name and whether verification has completed."
+    },
+    {
+      "name": "callrail_list_notifications",
+      "group": "Notifications",
+      "access": "read",
+      "curated": false,
+      "summary": "List the call and text notification rules on this account, who gets alerted, for which company or tracker, on which call types, and through which channels (email, desktop, mobile push)."
+    },
+    {
+      "name": "callrail_update_notification",
+      "group": "Notifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a notification rule, change its scope, which call types trigger it, or which channels it uses."
+    },
+    {
+      "name": "callrail_list_accounts",
+      "group": "Accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "List the CallRail account this connection is locked to."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Call ended",
+      "description": "A tracked phone call finishes, with its source, duration and recording."
+    },
+    {
+      "label": "Call started",
+      "description": "Someone dials a tracking number, before the call is routed to your team."
+    },
+    {
+      "label": "Call answered",
+      "description": "A tracked call is connected to someone on your team."
+    },
+    {
+      "label": "Call missed",
+      "description": "A tracked call ends without anyone on your team answering it."
+    },
+    {
+      "label": "Call details changed",
+      "description": "A call is tagged, qualified, given a value or otherwise edited."
+    },
+    {
+      "label": "Text message received",
+      "description": "A customer texts one of your tracking numbers."
+    },
+    {
+      "label": "Text message sent",
+      "description": "Your team sends a text from a tracking number."
+    },
+    {
+      "label": "Form submitted",
+      "description": "A website form tracked by CallRail is submitted, with its marketing source."
+    },
+    {
+      "label": "Outbound call ended",
+      "description": "A call your team placed from a tracking number finishes."
+    },
+    {
+      "label": "Outbound call details changed",
+      "description": "An outbound call is tagged, qualified or otherwise edited."
+    },
+    {
+      "label": "New lead",
+      "description": "A new person contacts the business for the first time across calls, texts or forms."
+    },
+    {
+      "label": "First-time caller",
+      "description": "A caller who has never phoned the business before gets through."
+    }
+  ],
+  "fields": [
+    {
+      "label": "API key",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://apidocs.callrail.com/",
+  "prompts": [
+    {
+      "prompt": "Compare call and form-submission volume by source for last month",
+      "tools": [
+        "get_calls_summary",
+        "get_forms_summary",
+        "get_calls_timeseries"
+      ],
+      "answer": "Last month Google Ads drove 214 calls and 61 form submissions, the most of any source. Organic search had 132 calls and 88 forms. Direct had 47 calls and 9 forms. Calls peaked in the second week."
+    },
+    {
+      "prompt": "Mark last week's calls from our Google Ads number as qualified leads",
+      "tools": [
+        "list_trackers",
+        "list_calls",
+        "update_call"
+      ],
+      "answer": "Done. 18 calls from last week to your Google Ads tracking number are marked as qualified leads. 6 other calls from that number were under 30 seconds, so I left them alone."
+    },
+    {
+      "prompt": "Spin up a source tracking number for the new radio spot in Dallas",
+      "tools": [
+        "list_companies",
+        "create_source_tracker",
+        "get_tracker"
+      ],
+      "answer": "Done. A new source tracker is created for the Dallas radio spot with a local 214 number. It forwards to your main line and is active, with the number ready to read out on air."
+    },
+    {
+      "prompt": "What pages did our best lead this week view before calling, and did they text back?",
+      "tools": [
+        "list_leads",
+        "get_lead_timeline",
+        "get_call_page_views"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for CallRail?",
+      "a": "Yes. Awwtomation hosts a CallRail MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect CallRail to Claude?",
+      "a": "Connect CallRail in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use CallRail with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick CallRail. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in CallRail?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Do I need an OAuth app or a redirect URL to connect CallRail?",
+      "a": "No. CallRail shows an API key on one screen, My Account → API Keys → Create API key, and that single value is all the connect form asks for. There is no client secret, redirect URL or token refresh to manage; the key is held server-side and used over HTTPS. At connect time you also pick which CallRail account to connect and which workspace it belongs in, and every request is locked to that account."
+    },
+    {
+      "q": "How much of the CallRail API does the server cover?",
+      "a": "All of it: 73 operations across 16 modules, split 34 read and 39 write, plus 17 triggers Awwtomation can watch. 33 tools load into your AI client by default and the rest stay searchable, loading on demand. The modules span calls, trackers, companies, form submissions, users, tags, text messaging, integrations and webhooks."
+    },
+    {
+      "q": "Can the agent actually place calls and send texts, or is it reporting only?",
+      "a": "It can do both, and the writes are real. callrail_create_call dials your business_phone_number first, then bridges whoever answers to the customer_phone_number; callrail_send_text_message sends an actual SMS or MMS from one of your tracking numbers. Outbound calls depend on a verified caller ID, which callrail_list_outbound_caller_ids lists for a company. callrail_get_account reports the account's plan and the hard call and SMS quotas it is billed against."
+    }
+  ]
+}

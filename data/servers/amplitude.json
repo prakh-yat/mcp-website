@@ -1,0 +1,1823 @@
+{
+  "slug": "amplitude",
+  "name": "Amplitude",
+  "logo": "/connections/amplitude.webp",
+  "category": "analytics",
+  "categoryLabel": "Analytics & SEO",
+  "color": "#0053f1",
+  "seoTitle": "Amplitude MCP Server: Connect Amplitude to Claude & ChatGPT",
+  "description": "Hosted Amplitude MCP server for Claude, ChatGPT and Cursor. Event, funnel and retention analysis, users and cohorts, the tracking plan. Starts read-only.",
+  "h1": "Amplitude MCP server",
+  "tagline": "Event, funnel and retention analysis, users and cohorts, the tracking plan, annotations, raw event export and Experiment flags.",
+  "heroSub": "Chart an event trend, find where a funnel leaks, compare retention before and after a launch, look up one user's timeline, pull a cohort's members, and export raw events for the hours you need.",
+  "answer": "Yes, Amplitude works with MCP. Connect Amplitude to Awwtomation with the API key or token Amplitude issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 232 Amplitude tools, read-only until you allow writes.",
+  "intro": [
+    "Every Amplitude API a project key reaches, plus saved charts, Experiment and Enterprise organization tools when you add their keys, and the metrics Awwtomation can watch.",
+    "Teams use it to answer questions about traffic and performance without switching tabs: the assistant reads Amplitude, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "Paste the project's API Key and Secret Key from Settings → Organization settings → Projects → your project → General (Admins and Managers see them). The US or EU region is detected for you. Optional keys sit under More options.",
+  "boundaryStep": "upload_events, identify_users, upload_cohort and tracking-plan edits change the project as soon as the AI calls them. Tick Amplitude on the Awwtomation consent screen only for clients that should write, and keep reporting teammates read-only.",
+  "stats": {
+    "tools": 232,
+    "read": 121,
+    "write": 111,
+    "groups": 34,
+    "triggers": 15
+  },
+  "groups": [
+    "Taxonomy",
+    "Experiment experiments",
+    "Experiment flags",
+    "Analytics",
+    "Taxonomy v1",
+    "Annotations",
+    "Lookup tables",
+    "SCIM",
+    "User management",
+    "Privacy",
+    "Cohorts",
+    "Destinations"
+  ],
+  "tools": [
+    {
+      "name": "amplitude_create_event_type",
+      "group": "Taxonomy",
+      "access": "write",
+      "curated": true,
+      "summary": "Add an event type to the tracking plan."
+    },
+    {
+      "name": "amplitude_list_event_categories",
+      "group": "Taxonomy",
+      "access": "read",
+      "curated": true,
+      "summary": "List all event categories."
+    },
+    {
+      "name": "amplitude_list_event_properties",
+      "group": "Taxonomy",
+      "access": "read",
+      "curated": true,
+      "summary": "Get event-specific (with event_type) or all shared event properties."
+    },
+    {
+      "name": "amplitude_list_event_types",
+      "group": "Taxonomy",
+      "access": "read",
+      "curated": true,
+      "summary": "List all (visible) event types."
+    },
+    {
+      "name": "amplitude_list_user_properties",
+      "group": "Taxonomy",
+      "access": "read",
+      "curated": true,
+      "summary": "List all (visible) user properties."
+    },
+    {
+      "name": "amplitude_update_event_type",
+      "group": "Taxonomy",
+      "access": "write",
+      "curated": true,
+      "summary": "Update/rename an event type's metadata."
+    },
+    {
+      "name": "amplitude_list_experiments",
+      "group": "Experiment experiments",
+      "access": "read",
+      "curated": true,
+      "summary": "List experiments with configuration details."
+    },
+    {
+      "name": "amplitude_list_flags",
+      "group": "Experiment flags",
+      "access": "read",
+      "curated": true,
+      "summary": "List flags with configuration details."
+    },
+    {
+      "name": "amplitude_active_and_new_users",
+      "group": "Analytics",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the number of active or new users over a date range."
+    },
+    {
+      "name": "amplitude_average_session_length",
+      "group": "Analytics",
+      "access": "read",
+      "curated": true,
+      "summary": "Average session length (seconds) per day."
+    },
+    {
+      "name": "amplitude_event_segmentation",
+      "group": "Analytics",
+      "access": "read",
+      "curated": true,
+      "summary": "Metrics for up to two events with optional segments and group-bys (the Event Segmentation chart)."
+    },
+    {
+      "name": "amplitude_funnel_analysis",
+      "group": "Analytics",
+      "access": "read",
+      "curated": true,
+      "summary": "Funnel conversion and drop-off for an ordered list of events."
+    },
+    {
+      "name": "amplitude_get_chart_results",
+      "group": "Analytics",
+      "access": "read",
+      "curated": true,
+      "summary": "Get JSON results from a saved chart by chart ID (legacy-documented path)."
+    },
+    {
+      "name": "amplitude_get_user_activity",
+      "group": "Analytics",
+      "access": "read",
+      "curated": true,
+      "summary": "A user's summary stats plus their most/least recent events."
+    },
+    {
+      "name": "amplitude_list_events",
+      "group": "Analytics",
+      "access": "read",
+      "curated": true,
+      "summary": "List visible events with this week's totals, uniques and %DAU."
+    },
+    {
+      "name": "amplitude_realtime_active_users",
+      "group": "Analytics",
+      "access": "read",
+      "curated": true,
+      "summary": "Active users at 5-minute granularity for today and yesterday."
+    },
+    {
+      "name": "amplitude_retention_analysis",
+      "group": "Analytics",
+      "access": "read",
+      "curated": true,
+      "summary": "User retention for a starting action and a returning action."
+    },
+    {
+      "name": "amplitude_revenue_ltv",
+      "group": "Analytics",
+      "access": "read",
+      "curated": true,
+      "summary": "Lifetime value of new users (Revenue LTV chart)."
+    },
+    {
+      "name": "amplitude_search_users",
+      "group": "Analytics",
+      "access": "read",
+      "curated": true,
+      "summary": "Find an user by Amplitude ID, device ID, user ID or user ID prefix."
+    },
+    {
+      "name": "amplitude_user_composition",
+      "group": "Analytics",
+      "access": "read",
+      "curated": true,
+      "summary": "Distribution of users across the values of an user property."
+    },
+    {
+      "name": "amplitude_create_annotation",
+      "group": "Annotations",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a chart annotation (global or chart-specific, point or range)."
+    },
+    {
+      "name": "amplitude_list_annotations",
+      "group": "Annotations",
+      "access": "read",
+      "curated": true,
+      "summary": "List annotations with optional filters."
+    },
+    {
+      "name": "amplitude_download_dsar_output",
+      "group": "Privacy",
+      "access": "read",
+      "curated": true,
+      "summary": "Download one output file of a finished CCPA/GDPR data access request (DSAR) and return its records."
+    },
+    {
+      "name": "amplitude_check_recent_ingestion",
+      "group": "Ingestion",
+      "access": "read",
+      "curated": true,
+      "summary": "Check recent event ingestion with an ingestion API key."
+    },
+    {
+      "name": "amplitude_download_cohort_file",
+      "group": "Cohorts",
+      "access": "read",
+      "curated": true,
+      "summary": "Download a finished cohort export (step 3 of the cohort download) and return its members as rows."
+    },
+    {
+      "name": "amplitude_get_cohort_members",
+      "group": "Cohorts",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the users in a behavioral cohort in one call: starts the cohort export, waits for Amplitude to build it, downloads and returns the members."
+    },
+    {
+      "name": "amplitude_identify_users",
+      "group": "Ingestion",
+      "access": "write",
+      "curated": true,
+      "summary": "Set/update user properties without sending an event (Identify API)."
+    },
+    {
+      "name": "amplitude_list_cohorts",
+      "group": "Cohorts",
+      "access": "read",
+      "curated": true,
+      "summary": "List all discoverable cohorts in the project."
+    },
+    {
+      "name": "amplitude_upload_cohort",
+      "group": "Cohorts",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a cohort, or replace an existing cohort's members, from a list of IDs."
+    },
+    {
+      "name": "amplitude_upload_events",
+      "group": "Ingestion",
+      "access": "write",
+      "curated": true,
+      "summary": "Send events (real-time) via the HTTP V2 API."
+    },
+    {
+      "name": "amplitude_evaluate_variants",
+      "group": "Experiment evaluation",
+      "access": "read",
+      "curated": true,
+      "summary": "Remote-evaluate flags/experiments for an user (variant assignment)."
+    },
+    {
+      "name": "amplitude_list_saved_charts",
+      "group": "Charts",
+      "access": "read",
+      "curated": true,
+      "summary": "List charts."
+    },
+    {
+      "name": "amplitude_query_saved_chart",
+      "group": "Charts",
+      "access": "read",
+      "curated": true,
+      "summary": "Query chart."
+    },
+    {
+      "name": "amplitude_list_projects",
+      "group": "Developer account",
+      "access": "read",
+      "curated": true,
+      "summary": "List projects."
+    },
+    {
+      "name": "amplitude_list_session_replays",
+      "group": "Session replay",
+      "access": "read",
+      "curated": true,
+      "summary": "Paginated list of session replays for the project."
+    },
+    {
+      "name": "amplitude_create_release",
+      "group": "Releases",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a release (shown as chart annotations)."
+    },
+    {
+      "name": "amplitude_export_events",
+      "group": "Export",
+      "access": "read",
+      "curated": true,
+      "summary": "Export raw events for a UTC hour range with the Export API, unpacked into JSON."
+    },
+    {
+      "name": "amplitude_get_user_profile",
+      "group": "User profile",
+      "access": "read",
+      "curated": true,
+      "summary": "Fetch an user's profile: user properties, cohort IDs, computations, recommendations and prediction propensities."
+    },
+    {
+      "name": "amplitude_create_event_category",
+      "group": "Taxonomy",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an event category."
+    },
+    {
+      "name": "amplitude_create_event_property",
+      "group": "Taxonomy",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a shared event property or an event-specific override."
+    },
+    {
+      "name": "amplitude_create_group_property",
+      "group": "Taxonomy",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a shared group property or a group-type override."
+    },
+    {
+      "name": "amplitude_create_user_property",
+      "group": "Taxonomy",
+      "access": "write",
+      "curated": false,
+      "summary": "Add an user property to the tracking plan."
+    },
+    {
+      "name": "amplitude_delete_event_category",
+      "group": "Taxonomy",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an event category."
+    },
+    {
+      "name": "amplitude_delete_event_property",
+      "group": "Taxonomy",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an event property (from one event or globally)."
+    },
+    {
+      "name": "amplitude_delete_event_type",
+      "group": "Taxonomy",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an event type."
+    },
+    {
+      "name": "amplitude_delete_user_property",
+      "group": "Taxonomy",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an user property."
+    },
+    {
+      "name": "amplitude_get_event_category",
+      "group": "Taxonomy",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an event category (and its ID) by NAME."
+    },
+    {
+      "name": "amplitude_get_event_property",
+      "group": "Taxonomy",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a single event property (optionally for one event)."
+    },
+    {
+      "name": "amplitude_get_event_type",
+      "group": "Taxonomy",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one event type by name."
+    },
+    {
+      "name": "amplitude_get_group_property",
+      "group": "Taxonomy",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a single group property."
+    },
+    {
+      "name": "amplitude_get_user_property",
+      "group": "Taxonomy",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one user property."
+    },
+    {
+      "name": "amplitude_list_group_properties",
+      "group": "Taxonomy",
+      "access": "read",
+      "curated": false,
+      "summary": "Get group-type-specific or all shared group properties."
+    },
+    {
+      "name": "amplitude_restore_event_property",
+      "group": "Taxonomy",
+      "access": "write",
+      "curated": false,
+      "summary": "Restore a deleted event property."
+    },
+    {
+      "name": "amplitude_restore_event_type",
+      "group": "Taxonomy",
+      "access": "write",
+      "curated": false,
+      "summary": "Restore a deleted event type."
+    },
+    {
+      "name": "amplitude_restore_user_property",
+      "group": "Taxonomy",
+      "access": "write",
+      "curated": false,
+      "summary": "Restore a deleted user property."
+    },
+    {
+      "name": "amplitude_update_event_category",
+      "group": "Taxonomy",
+      "access": "write",
+      "curated": false,
+      "summary": "Rename an event category."
+    },
+    {
+      "name": "amplitude_update_event_property",
+      "group": "Taxonomy",
+      "access": "write",
+      "curated": false,
+      "summary": "Update/rename an event property (shared or override)."
+    },
+    {
+      "name": "amplitude_update_group_property",
+      "group": "Taxonomy",
+      "access": "write",
+      "curated": false,
+      "summary": "Update/rename a group property."
+    },
+    {
+      "name": "amplitude_update_user_property",
+      "group": "Taxonomy",
+      "access": "write",
+      "curated": false,
+      "summary": "Update/rename an user property."
+    },
+    {
+      "name": "amplitude_add_experiment_deployments",
+      "group": "Experiment experiments",
+      "access": "write",
+      "curated": false,
+      "summary": "Attach deployment(s) to an experiment."
+    },
+    {
+      "name": "amplitude_add_experiment_variant_cohorts",
+      "group": "Experiment experiments",
+      "access": "write",
+      "curated": false,
+      "summary": "Add cohorts to an experiment variant."
+    },
+    {
+      "name": "amplitude_add_experiment_variant_users",
+      "group": "Experiment experiments",
+      "access": "write",
+      "curated": false,
+      "summary": "Add individual users/devices to an experiment variant."
+    },
+    {
+      "name": "amplitude_add_flag_deployments",
+      "group": "Experiment flags",
+      "access": "write",
+      "curated": false,
+      "summary": "Attach deployment(s) to a flag."
+    },
+    {
+      "name": "amplitude_add_flag_variant_cohorts",
+      "group": "Experiment flags",
+      "access": "write",
+      "curated": false,
+      "summary": "Add cohorts to a flag variant."
+    },
+    {
+      "name": "amplitude_add_flag_variant_users",
+      "group": "Experiment flags",
+      "access": "write",
+      "curated": false,
+      "summary": "Add individual users/devices to a flag variant."
+    },
+    {
+      "name": "amplitude_bulk_remove_experiment_variant_cohorts",
+      "group": "Experiment experiments",
+      "access": "write",
+      "curated": false,
+      "summary": "Bulk remove cohorts from an experiment variant."
+    },
+    {
+      "name": "amplitude_bulk_remove_experiment_variant_users",
+      "group": "Experiment experiments",
+      "access": "write",
+      "curated": false,
+      "summary": "Bulk remove users/devices (by ID) from an experiment variant."
+    },
+    {
+      "name": "amplitude_bulk_remove_flag_variant_cohorts",
+      "group": "Experiment flags",
+      "access": "write",
+      "curated": false,
+      "summary": "Bulk remove cohorts from a flag variant."
+    },
+    {
+      "name": "amplitude_bulk_remove_flag_variant_users",
+      "group": "Experiment flags",
+      "access": "write",
+      "curated": false,
+      "summary": "Bulk remove users/devices (by ID) from a flag variant."
+    },
+    {
+      "name": "amplitude_create_experiment",
+      "group": "Experiment experiments",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new experiment (feature experiment)."
+    },
+    {
+      "name": "amplitude_create_experiment_variant",
+      "group": "Experiment experiments",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a variant on an experiment."
+    },
+    {
+      "name": "amplitude_create_flag",
+      "group": "Experiment flags",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new flag."
+    },
+    {
+      "name": "amplitude_create_flag_variant",
+      "group": "Experiment flags",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a variant on a flag."
+    },
+    {
+      "name": "amplitude_delete_experiment_variant",
+      "group": "Experiment experiments",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a variant from an experiment."
+    },
+    {
+      "name": "amplitude_delete_flag_variant",
+      "group": "Experiment flags",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a variant from a flag."
+    },
+    {
+      "name": "amplitude_get_experiment",
+      "group": "Experiment experiments",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an experiment's configuration details."
+    },
+    {
+      "name": "amplitude_get_experiment_variant",
+      "group": "Experiment experiments",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one variant of an experiment."
+    },
+    {
+      "name": "amplitude_get_experiment_version",
+      "group": "Experiment experiments",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one version of an experiment."
+    },
+    {
+      "name": "amplitude_get_flag",
+      "group": "Experiment flags",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a flag's configuration details."
+    },
+    {
+      "name": "amplitude_get_flag_variant",
+      "group": "Experiment flags",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one variant of a flag."
+    },
+    {
+      "name": "amplitude_get_flag_version",
+      "group": "Experiment flags",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one version of a flag."
+    },
+    {
+      "name": "amplitude_list_experiment_deployments",
+      "group": "Experiment experiments",
+      "access": "read",
+      "curated": false,
+      "summary": "List deployments attached to an experiment."
+    },
+    {
+      "name": "amplitude_list_experiment_variant_cohorts",
+      "group": "Experiment experiments",
+      "access": "read",
+      "curated": false,
+      "summary": "Get cohort inclusions for an experiment variant."
+    },
+    {
+      "name": "amplitude_list_experiment_variant_users",
+      "group": "Experiment experiments",
+      "access": "read",
+      "curated": false,
+      "summary": "Get individual inclusions (user/device IDs) for an experiment variant."
+    },
+    {
+      "name": "amplitude_list_experiment_variants",
+      "group": "Experiment experiments",
+      "access": "read",
+      "curated": false,
+      "summary": "List an experiment's variants."
+    },
+    {
+      "name": "amplitude_list_experiment_versions",
+      "group": "Experiment experiments",
+      "access": "read",
+      "curated": false,
+      "summary": "List all versions of an experiment."
+    },
+    {
+      "name": "amplitude_list_flag_deployments",
+      "group": "Experiment flags",
+      "access": "read",
+      "curated": false,
+      "summary": "List deployments attached to a flag."
+    },
+    {
+      "name": "amplitude_list_flag_variant_cohorts",
+      "group": "Experiment flags",
+      "access": "read",
+      "curated": false,
+      "summary": "Get cohort inclusions for a flag variant."
+    },
+    {
+      "name": "amplitude_list_flag_variant_users",
+      "group": "Experiment flags",
+      "access": "read",
+      "curated": false,
+      "summary": "Get individual inclusions (user/device IDs) for a flag variant."
+    },
+    {
+      "name": "amplitude_list_flag_variants",
+      "group": "Experiment flags",
+      "access": "read",
+      "curated": false,
+      "summary": "List a flag's variants."
+    },
+    {
+      "name": "amplitude_list_flag_versions",
+      "group": "Experiment flags",
+      "access": "read",
+      "curated": false,
+      "summary": "List all versions of a flag."
+    },
+    {
+      "name": "amplitude_remove_all_experiment_variant_users",
+      "group": "Experiment experiments",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove ALL individual inclusions from an experiment variant."
+    },
+    {
+      "name": "amplitude_remove_all_flag_variant_users",
+      "group": "Experiment flags",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove ALL individual inclusions from a flag variant."
+    },
+    {
+      "name": "amplitude_remove_experiment_deployment",
+      "group": "Experiment experiments",
+      "access": "write",
+      "curated": false,
+      "summary": "Detach a deployment from an experiment."
+    },
+    {
+      "name": "amplitude_remove_experiment_variant_user",
+      "group": "Experiment experiments",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove one included user from an experiment variant by array index."
+    },
+    {
+      "name": "amplitude_remove_flag_deployment",
+      "group": "Experiment flags",
+      "access": "write",
+      "curated": false,
+      "summary": "Detach a deployment from a flag."
+    },
+    {
+      "name": "amplitude_remove_flag_variant_user",
+      "group": "Experiment flags",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove one included user from a flag variant by array index."
+    },
+    {
+      "name": "amplitude_update_experiment",
+      "group": "Experiment experiments",
+      "access": "write",
+      "curated": false,
+      "summary": "Edit an experiment (settings, targeting, enable/disable, archive, decision/rollout)."
+    },
+    {
+      "name": "amplitude_update_experiment_variant",
+      "group": "Experiment experiments",
+      "access": "write",
+      "curated": false,
+      "summary": "Edit an experiment variant."
+    },
+    {
+      "name": "amplitude_update_flag",
+      "group": "Experiment flags",
+      "access": "write",
+      "curated": false,
+      "summary": "Edit a flag (settings, targeting, enable/disable, archive)."
+    },
+    {
+      "name": "amplitude_update_flag_variant",
+      "group": "Experiment flags",
+      "access": "write",
+      "curated": false,
+      "summary": "Edit a flag variant."
+    },
+    {
+      "name": "amplitude_average_sessions_per_user",
+      "group": "Analytics",
+      "access": "read",
+      "curated": false,
+      "summary": "Average number of sessions per user per day."
+    },
+    {
+      "name": "amplitude_dev_create_event",
+      "group": "Taxonomy v1",
+      "access": "write",
+      "curated": false,
+      "summary": "Create event taxonomy entry."
+    },
+    {
+      "name": "amplitude_dev_create_event_property",
+      "group": "Taxonomy v1",
+      "access": "write",
+      "curated": false,
+      "summary": "Create event property."
+    },
+    {
+      "name": "amplitude_dev_create_user_property",
+      "group": "Taxonomy v1",
+      "access": "write",
+      "curated": false,
+      "summary": "Create user property."
+    },
+    {
+      "name": "amplitude_dev_delete_event",
+      "group": "Taxonomy v1",
+      "access": "write",
+      "curated": false,
+      "summary": "Soft-delete event taxonomy entry."
+    },
+    {
+      "name": "amplitude_dev_delete_event_property",
+      "group": "Taxonomy v1",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete event property."
+    },
+    {
+      "name": "amplitude_dev_delete_user_property",
+      "group": "Taxonomy v1",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete user property."
+    },
+    {
+      "name": "amplitude_dev_get_event",
+      "group": "Taxonomy v1",
+      "access": "read",
+      "curated": false,
+      "summary": "Get event taxonomy entry."
+    },
+    {
+      "name": "amplitude_dev_get_event_property",
+      "group": "Taxonomy v1",
+      "access": "read",
+      "curated": false,
+      "summary": "Get event property."
+    },
+    {
+      "name": "amplitude_dev_get_user_property",
+      "group": "Taxonomy v1",
+      "access": "read",
+      "curated": false,
+      "summary": "Get user property."
+    },
+    {
+      "name": "amplitude_dev_list_event_properties",
+      "group": "Taxonomy v1",
+      "access": "read",
+      "curated": false,
+      "summary": "List event properties for an event."
+    },
+    {
+      "name": "amplitude_dev_list_events",
+      "group": "Taxonomy v1",
+      "access": "read",
+      "curated": false,
+      "summary": "List event taxonomy entries."
+    },
+    {
+      "name": "amplitude_dev_list_user_properties",
+      "group": "Taxonomy v1",
+      "access": "read",
+      "curated": false,
+      "summary": "List user properties for a project."
+    },
+    {
+      "name": "amplitude_dev_update_event",
+      "group": "Taxonomy v1",
+      "access": "write",
+      "curated": false,
+      "summary": "Update event taxonomy entry."
+    },
+    {
+      "name": "amplitude_dev_update_event_property",
+      "group": "Taxonomy v1",
+      "access": "write",
+      "curated": false,
+      "summary": "Update event property metadata."
+    },
+    {
+      "name": "amplitude_dev_update_user_property",
+      "group": "Taxonomy v1",
+      "access": "write",
+      "curated": false,
+      "summary": "Update user property metadata."
+    },
+    {
+      "name": "amplitude_get_chart_results_csv",
+      "group": "Analytics",
+      "access": "read",
+      "curated": false,
+      "summary": "Export the results of a saved chart by chart ID."
+    },
+    {
+      "name": "amplitude_session_length_distribution",
+      "group": "Analytics",
+      "access": "read",
+      "curated": false,
+      "summary": "Number of sessions per session-length bucket in a date range."
+    },
+    {
+      "name": "amplitude_bulk_assign_annotation_category",
+      "group": "Annotations",
+      "access": "write",
+      "curated": false,
+      "summary": "Assign a category to many annotations at once."
+    },
+    {
+      "name": "amplitude_create_annotation_category",
+      "group": "Annotations",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an annotation category."
+    },
+    {
+      "name": "amplitude_create_annotation_v2",
+      "group": "Annotations",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a date-granularity annotation via query params."
+    },
+    {
+      "name": "amplitude_delete_annotation",
+      "group": "Annotations",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an annotation."
+    },
+    {
+      "name": "amplitude_delete_annotation_category",
+      "group": "Annotations",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an annotation category."
+    },
+    {
+      "name": "amplitude_get_annotation",
+      "group": "Annotations",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one annotation by ID."
+    },
+    {
+      "name": "amplitude_get_annotation_category",
+      "group": "Annotations",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an annotation category by ID."
+    },
+    {
+      "name": "amplitude_list_annotation_categories",
+      "group": "Annotations",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all annotation categories (or one by name)."
+    },
+    {
+      "name": "amplitude_list_annotations_v2",
+      "group": "Annotations",
+      "access": "read",
+      "curated": false,
+      "summary": "List chart annotations with the legacy v2 Chart Annotations API, or fetch one by `id`."
+    },
+    {
+      "name": "amplitude_update_annotation",
+      "group": "Annotations",
+      "access": "write",
+      "curated": false,
+      "summary": "Partially update an annotation (only supplied fields change)."
+    },
+    {
+      "name": "amplitude_update_annotation_category",
+      "group": "Annotations",
+      "access": "write",
+      "curated": false,
+      "summary": "Rename an annotation category."
+    },
+    {
+      "name": "amplitude_create_lookup_table",
+      "group": "Lookup tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a lookup table from a CSV mapped to an existing property."
+    },
+    {
+      "name": "amplitude_create_lookup_table_v1",
+      "group": "Lookup tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a lookup table by uploading a CSV."
+    },
+    {
+      "name": "amplitude_delete_lookup_table",
+      "group": "Lookup tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a lookup table."
+    },
+    {
+      "name": "amplitude_delete_lookup_table_v1",
+      "group": "Lookup tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a lookup table."
+    },
+    {
+      "name": "amplitude_download_lookup_table_csv",
+      "group": "Lookup tables",
+      "access": "read",
+      "curated": false,
+      "summary": "Download the table (with incremental changes applied) as CSV."
+    },
+    {
+      "name": "amplitude_get_lookup_table",
+      "group": "Lookup tables",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a lookup table's metadata."
+    },
+    {
+      "name": "amplitude_get_lookup_table_v1",
+      "group": "Lookup tables",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a lookup table's metadata by name."
+    },
+    {
+      "name": "amplitude_list_lookup_tables",
+      "group": "Lookup tables",
+      "access": "read",
+      "curated": false,
+      "summary": "List all lookup tables in the project."
+    },
+    {
+      "name": "amplitude_list_lookup_tables_v1",
+      "group": "Lookup tables",
+      "access": "read",
+      "curated": false,
+      "summary": "List all lookup tables in the project."
+    },
+    {
+      "name": "amplitude_replace_lookup_table",
+      "group": "Lookup tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace the table's CSV (and/or key property) entirely."
+    },
+    {
+      "name": "amplitude_update_lookup_table",
+      "group": "Lookup tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Incrementally merge a CSV into the existing table and/or change the key property."
+    },
+    {
+      "name": "amplitude_update_lookup_table_v1",
+      "group": "Lookup tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace a lookup table's columns and data with a new CSV."
+    },
+    {
+      "name": "amplitude_add_group_member",
+      "group": "User management",
+      "access": "write",
+      "curated": false,
+      "summary": "Add an user to a permission group."
+    },
+    {
+      "name": "amplitude_create_project_role_assignment",
+      "group": "User management",
+      "access": "write",
+      "curated": false,
+      "summary": "Grant an user or group an explicit role on a project."
+    },
+    {
+      "name": "amplitude_delete_project_role_assignment",
+      "group": "User management",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an explicit project role assignment."
+    },
+    {
+      "name": "amplitude_get_project_access",
+      "group": "User management",
+      "access": "read",
+      "curated": false,
+      "summary": "Resolve who has access to a project and via what."
+    },
+    {
+      "name": "amplitude_get_project_role_assignment",
+      "group": "User management",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one project role assignment."
+    },
+    {
+      "name": "amplitude_get_role",
+      "group": "User management",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a role definition."
+    },
+    {
+      "name": "amplitude_get_user_effective_access",
+      "group": "User management",
+      "access": "read",
+      "curated": false,
+      "summary": "Resolve all project access an user has (direct, group, org-level)."
+    },
+    {
+      "name": "amplitude_list_project_role_assignments",
+      "group": "User management",
+      "access": "read",
+      "curated": false,
+      "summary": "List explicit project role assignments (filter by principal, project, role)."
+    },
+    {
+      "name": "amplitude_list_roles",
+      "group": "User management",
+      "access": "read",
+      "curated": false,
+      "summary": "List role definitions in the organization."
+    },
+    {
+      "name": "amplitude_remove_group_member",
+      "group": "User management",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove an user from a permission group."
+    },
+    {
+      "name": "amplitude_scim_create_group",
+      "group": "SCIM",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a permission group (adds existing users, invites new ones)."
+    },
+    {
+      "name": "amplitude_scim_create_user",
+      "group": "SCIM",
+      "access": "write",
+      "curated": false,
+      "summary": "Invite (create) an user; sends an email invitation."
+    },
+    {
+      "name": "amplitude_scim_delete_group",
+      "group": "SCIM",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a permission group."
+    },
+    {
+      "name": "amplitude_scim_delete_user",
+      "group": "SCIM",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove an user from the organization (or revoke a pending invite)."
+    },
+    {
+      "name": "amplitude_scim_get_group",
+      "group": "SCIM",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a permission group by numeric ID."
+    },
+    {
+      "name": "amplitude_scim_get_user",
+      "group": "SCIM",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one user by email."
+    },
+    {
+      "name": "amplitude_scim_list_groups",
+      "group": "SCIM",
+      "access": "read",
+      "curated": false,
+      "summary": "List permission groups with members."
+    },
+    {
+      "name": "amplitude_scim_list_users",
+      "group": "SCIM",
+      "access": "read",
+      "curated": false,
+      "summary": "List organization users (joined + pending), paginated and filterable."
+    },
+    {
+      "name": "amplitude_scim_replace_user",
+      "group": "SCIM",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an user (full resource); active:false removes the user from the org."
+    },
+    {
+      "name": "amplitude_scim_update_group",
+      "group": "SCIM",
+      "access": "write",
+      "curated": false,
+      "summary": "Add/remove group members (and rename via replace)."
+    },
+    {
+      "name": "amplitude_scim_update_user",
+      "group": "SCIM",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an user via PATCH (same semantics as PUT per docs)."
+    },
+    {
+      "name": "amplitude_update_project_role_assignment",
+      "group": "User management",
+      "access": "write",
+      "curated": false,
+      "summary": "Change the role on an existing project role assignment."
+    },
+    {
+      "name": "amplitude_create_dsar_request",
+      "group": "Privacy",
+      "access": "write",
+      "curated": false,
+      "summary": "Start an async export of all event data for one user."
+    },
+    {
+      "name": "amplitude_create_org_deletion_request",
+      "group": "Privacy",
+      "access": "write",
+      "curated": false,
+      "summary": "Submit an org-wide user deletion request (up to 100,000 IDs)."
+    },
+    {
+      "name": "amplitude_get_dsar_request",
+      "group": "Privacy",
+      "access": "read",
+      "curated": false,
+      "summary": "Poll a DSAR job."
+    },
+    {
+      "name": "amplitude_get_org_deletion_request",
+      "group": "Privacy",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one deletion request's status."
+    },
+    {
+      "name": "amplitude_list_deletion_jobs",
+      "group": "Privacy",
+      "access": "read",
+      "curated": false,
+      "summary": "List deletion jobs scheduled within a date range."
+    },
+    {
+      "name": "amplitude_list_org_deletion_requests",
+      "group": "Privacy",
+      "access": "read",
+      "curated": false,
+      "summary": "List all deletion requests for the org."
+    },
+    {
+      "name": "amplitude_remove_user_from_deletion_job",
+      "group": "Privacy",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove one Amplitude ID from a staged deletion job."
+    },
+    {
+      "name": "amplitude_request_user_deletion",
+      "group": "Privacy",
+      "access": "write",
+      "curated": false,
+      "summary": "Schedule deletion of all data for up to 100 users (project or org-wide)."
+    },
+    {
+      "name": "amplitude_batch_upload_events",
+      "group": "Ingestion",
+      "access": "write",
+      "curated": false,
+      "summary": "Bulk-upload events via the Batch Event Upload API (higher throughput, delayed processing)."
+    },
+    {
+      "name": "amplitude_check_event_recent_ingestion",
+      "group": "Ingestion",
+      "access": "read",
+      "curated": false,
+      "summary": "Check recent event ingestion."
+    },
+    {
+      "name": "amplitude_create_destination",
+      "group": "Destinations",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a destination."
+    },
+    {
+      "name": "amplitude_generate_snowflake_key",
+      "group": "Destinations",
+      "access": "write",
+      "curated": false,
+      "summary": "Generate an RSA key pair for Snowflake authentication."
+    },
+    {
+      "name": "amplitude_get_cohort_download_status",
+      "group": "Cohorts",
+      "access": "read",
+      "curated": false,
+      "summary": "Poll an async cohort download request."
+    },
+    {
+      "name": "amplitude_get_cohort_download_usage",
+      "group": "Cohorts",
+      "access": "read",
+      "curated": false,
+      "summary": "Current monthly Behavioral Cohorts Download API usage and limit."
+    },
+    {
+      "name": "amplitude_get_destination",
+      "group": "Destinations",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a destination."
+    },
+    {
+      "name": "amplitude_get_destination_type",
+      "group": "Destinations",
+      "access": "read",
+      "curated": false,
+      "summary": "Get destination partner type."
+    },
+    {
+      "name": "amplitude_group_identify",
+      "group": "Ingestion",
+      "access": "write",
+      "curated": false,
+      "summary": "Set/update group (account) properties (Group Identify API)."
+    },
+    {
+      "name": "amplitude_list_destination_types",
+      "group": "Destinations",
+      "access": "read",
+      "curated": false,
+      "summary": "List destination partner types."
+    },
+    {
+      "name": "amplitude_list_destinations",
+      "group": "Destinations",
+      "access": "read",
+      "curated": false,
+      "summary": "List destinations."
+    },
+    {
+      "name": "amplitude_request_cohort_download",
+      "group": "Cohorts",
+      "access": "read",
+      "curated": false,
+      "summary": "Start an async export of one cohort's members; returns a request_id."
+    },
+    {
+      "name": "amplitude_send_attribution_event",
+      "group": "Ingestion",
+      "access": "write",
+      "curated": false,
+      "summary": "Send a mobile attribution (install/campaign) event from an MMP or ad platform."
+    },
+    {
+      "name": "amplitude_send_otlp_traces",
+      "group": "Ingestion",
+      "access": "write",
+      "curated": false,
+      "summary": "Ingest OpenTelemetry (GenAI) traces for Agent Analytics via OTLP/HTTP."
+    },
+    {
+      "name": "amplitude_test_destination",
+      "group": "Destinations",
+      "access": "write",
+      "curated": false,
+      "summary": "Test an event streaming destination connection."
+    },
+    {
+      "name": "amplitude_update_cohort_membership",
+      "group": "Cohorts",
+      "access": "write",
+      "curated": false,
+      "summary": "Incrementally add/remove IDs in an existing cohort."
+    },
+    {
+      "name": "amplitude_update_destination",
+      "group": "Destinations",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a destination."
+    },
+    {
+      "name": "amplitude_create_mutex_group",
+      "group": "Experiment mutex groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a mutex group."
+    },
+    {
+      "name": "amplitude_dev_archive_flag",
+      "group": "Feature flags v1",
+      "access": "write",
+      "curated": false,
+      "summary": "Archive feature flag."
+    },
+    {
+      "name": "amplitude_dev_create_flag",
+      "group": "Feature flags v1",
+      "access": "write",
+      "curated": false,
+      "summary": "Create feature flag."
+    },
+    {
+      "name": "amplitude_dev_get_flag",
+      "group": "Feature flags v1",
+      "access": "read",
+      "curated": false,
+      "summary": "Get feature flag."
+    },
+    {
+      "name": "amplitude_dev_list_flags",
+      "group": "Feature flags v1",
+      "access": "read",
+      "curated": false,
+      "summary": "List feature flags."
+    },
+    {
+      "name": "amplitude_dev_update_flag",
+      "group": "Feature flags v1",
+      "access": "write",
+      "curated": false,
+      "summary": "Update feature flag."
+    },
+    {
+      "name": "amplitude_get_cohort_member_ids",
+      "group": "Experiment evaluation",
+      "access": "read",
+      "curated": false,
+      "summary": "UNDOCUMENTED (server SDK-internal): download cohort membership for local evaluation."
+    },
+    {
+      "name": "amplitude_get_flag_configs",
+      "group": "Experiment evaluation",
+      "access": "read",
+      "curated": false,
+      "summary": "Download flag configurations for local evaluation."
+    },
+    {
+      "name": "amplitude_get_mutex_group",
+      "group": "Experiment mutex groups",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a mutex group."
+    },
+    {
+      "name": "amplitude_list_mutex_groups",
+      "group": "Experiment mutex groups",
+      "access": "read",
+      "curated": false,
+      "summary": "List mutual-exclusion (mutex) groups."
+    },
+    {
+      "name": "amplitude_sdk_evaluate_variants",
+      "group": "Experiment evaluation",
+      "access": "read",
+      "curated": false,
+      "summary": "Remote-evaluate flags for an user through the SDK v2 endpoint."
+    },
+    {
+      "name": "amplitude_sdk_get_flag_configs",
+      "group": "Experiment evaluation",
+      "access": "read",
+      "curated": false,
+      "summary": "SEMI-DOCUMENTED: flag config download used by SDKs and the Web Experiment script."
+    },
+    {
+      "name": "amplitude_update_mutex_group",
+      "group": "Experiment mutex groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Edit a mutex group's name/description or archive it."
+    },
+    {
+      "name": "amplitude_update_mutex_group_slot",
+      "group": "Experiment mutex groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Edit the contents of one mutex group slot."
+    },
+    {
+      "name": "amplitude_create_channel_classifier",
+      "group": "Channel classifiers",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a classifier under a new name."
+    },
+    {
+      "name": "amplitude_create_holdout_group",
+      "group": "Experiment holdouts",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a holdout group."
+    },
+    {
+      "name": "amplitude_get_channel_classifier",
+      "group": "Channel classifiers",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one classifier by name."
+    },
+    {
+      "name": "amplitude_get_holdout_group",
+      "group": "Experiment holdouts",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a holdout group."
+    },
+    {
+      "name": "amplitude_list_channel_classifiers",
+      "group": "Channel classifiers",
+      "access": "read",
+      "curated": false,
+      "summary": "List every channel classifier in the project."
+    },
+    {
+      "name": "amplitude_list_holdout_groups",
+      "group": "Experiment holdouts",
+      "access": "read",
+      "curated": false,
+      "summary": "List holdout groups."
+    },
+    {
+      "name": "amplitude_update_channel_classifier",
+      "group": "Channel classifiers",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace a classifier's full definition."
+    },
+    {
+      "name": "amplitude_update_holdout_group",
+      "group": "Experiment holdouts",
+      "access": "write",
+      "curated": false,
+      "summary": "Edit or archive a holdout group."
+    },
+    {
+      "name": "amplitude_create_deployment",
+      "group": "Experiment deployments",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a deployment (generates a deployment key)."
+    },
+    {
+      "name": "amplitude_get_saved_chart",
+      "group": "Charts",
+      "access": "read",
+      "curated": false,
+      "summary": "Get chart."
+    },
+    {
+      "name": "amplitude_get_zone_metrics",
+      "group": "Heatmaps",
+      "access": "read",
+      "curated": false,
+      "summary": "Query zone metrics (engagement per page zone) for a page URL."
+    },
+    {
+      "name": "amplitude_heatmap_click_map",
+      "group": "Heatmaps",
+      "access": "read",
+      "curated": false,
+      "summary": "Query the click map (where visitors click) for a page URL."
+    },
+    {
+      "name": "amplitude_heatmap_scroll_map",
+      "group": "Heatmaps",
+      "access": "read",
+      "curated": false,
+      "summary": "Query the scroll map (how far visitors scroll, where the average fold sits) for a page URL."
+    },
+    {
+      "name": "amplitude_list_deployments",
+      "group": "Experiment deployments",
+      "access": "read",
+      "curated": false,
+      "summary": "List deployments (client/server deployment keys) that flags/experiments can be assigned to."
+    },
+    {
+      "name": "amplitude_update_deployment",
+      "group": "Experiment deployments",
+      "access": "write",
+      "curated": false,
+      "summary": "Rename or archive/restore a deployment."
+    },
+    {
+      "name": "amplitude_export_guide_survey_translations",
+      "group": "Guides surveys",
+      "access": "read",
+      "curated": false,
+      "summary": "Export translations as XLIFF 1.2."
+    },
+    {
+      "name": "amplitude_get_agent_insight",
+      "group": "Agent analytics",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a saved Agent Analytics insight."
+    },
+    {
+      "name": "amplitude_get_context",
+      "group": "Developer account",
+      "access": "read",
+      "curated": false,
+      "summary": "Get authenticated context."
+    },
+    {
+      "name": "amplitude_get_session_replay_files",
+      "group": "Session replay",
+      "access": "read",
+      "curated": false,
+      "summary": "Paginated presigned S3 URLs of rrweb event files for one replay."
+    },
+    {
+      "name": "amplitude_get_skill",
+      "group": "Skills",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a skill document."
+    },
+    {
+      "name": "amplitude_get_user_mappings",
+      "group": "User mapping",
+      "access": "read",
+      "curated": false,
+      "summary": "List mappings involving the given user IDs."
+    },
+    {
+      "name": "amplitude_import_guide_survey_translations",
+      "group": "Guides surveys",
+      "access": "write",
+      "curated": false,
+      "summary": "Import an XLIFF 1.2 file of translations."
+    },
+    {
+      "name": "amplitude_list_agent_insights",
+      "group": "Agent analytics",
+      "access": "read",
+      "curated": false,
+      "summary": "List saved Agent Analytics insights."
+    },
+    {
+      "name": "amplitude_list_skills",
+      "group": "Skills",
+      "access": "read",
+      "curated": false,
+      "summary": "List available skills."
+    },
+    {
+      "name": "amplitude_map_users",
+      "group": "User mapping",
+      "access": "write",
+      "curated": false,
+      "summary": "Map (alias) user_ids onto a global user_id, or unmap them, with the User Mapping (aliasing) API."
+    },
+    {
+      "name": "amplitude_get_event_streaming_metrics",
+      "group": "Event streaming",
+      "access": "read",
+      "curated": false,
+      "summary": "Delivery metrics summary for one event-streaming destination (sync)."
+    },
+    {
+      "name": "amplitude_ingest_ai_feedback",
+      "group": "AI feedback",
+      "access": "write",
+      "curated": false,
+      "summary": "Send customer feedback items (with optional threaded conversation parts) into an AI Feedback webhook source."
+    },
+    {
+      "name": "amplitude_list_versions",
+      "group": "Experiment versions",
+      "access": "read",
+      "curated": false,
+      "summary": "List versions (change history) across all flags/experiments the key can access."
+    },
+    {
+      "name": "amplitude_query_audit_logs",
+      "group": "Audit logs",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve organization audit events for a date range (SIEM/compliance export)."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Event volume dropped",
+      "description": "A tracked event fires far less often than in the previous period."
+    },
+    {
+      "label": "Event volume spiked",
+      "description": "A tracked event fires far more often than in the previous period."
+    },
+    {
+      "label": "Funnel conversion dropped",
+      "description": "The conversion rate through a funnel falls below your target."
+    },
+    {
+      "label": "Retention dropped",
+      "description": "The share of users coming back falls below your target."
+    },
+    {
+      "label": "Active users dropped",
+      "description": "Active users fall well below the previous period."
+    },
+    {
+      "label": "New users below target",
+      "description": "Fewer new users arrive than the number you set."
+    },
+    {
+      "label": "Revenue per user dropped",
+      "description": "Average revenue per new user falls below your target."
+    },
+    {
+      "label": "Live users dropped",
+      "description": "The number of users active right now falls below your chosen level."
+    },
+    {
+      "label": "Saved chart crossed a line",
+      "description": "A metric in a saved chart crosses the number you set."
+    },
+    {
+      "label": "Data stopped arriving",
+      "description": "No new events have reached the project in the last eight hours."
+    },
+    {
+      "label": "Cohort created",
+      "description": "A new behavioral cohort is saved in the project."
+    },
+    {
+      "label": "Chart annotation added",
+      "description": "Someone marks a release, campaign or incident on your charts."
+    }
+  ],
+  "fields": [
+    {
+      "label": "API Key",
+      "required": true
+    },
+    {
+      "label": "Secret Key",
+      "required": true
+    },
+    {
+      "label": "Personal Access Token (optional)",
+      "required": false
+    },
+    {
+      "label": "Experiment Management API key (optional)",
+      "required": false
+    },
+    {
+      "label": "Experiment deployment key (optional)",
+      "required": false
+    },
+    {
+      "label": "SCIM key (optional, Enterprise)",
+      "required": false
+    },
+    {
+      "label": "Organization API key (optional, Enterprise)",
+      "required": false
+    },
+    {
+      "label": "Organization secret key (optional, Enterprise)",
+      "required": false
+    },
+    {
+      "label": "Organization ID (optional)",
+      "required": false
+    },
+    {
+      "label": "Project ID (optional)",
+      "required": false
+    }
+  ],
+  "docsUrl": "https://amplitude.com/docs/apis/authentication",
+  "prompts": [
+    {
+      "prompt": "Where do new users drop off between Sign Up, Create Project and Invite Teammate over the last 30 days",
+      "tools": [
+        "list_events",
+        "funnel_analysis"
+      ],
+      "answer": "Over the last 30 days, 5,200 users signed up. 58% went on to Create Project, which is 3,016. Of those, only 41% invited a teammate. The biggest drop is Sign Up to Create Project, losing 2,184 people."
+    },
+    {
+      "prompt": "Compare week-one retention for people who signed up before and after the new onboarding shipped on May 12",
+      "tools": [
+        "list_events",
+        "retention_analysis"
+      ],
+      "answer": "Week-one retention rose from 31% before May 12 to 39% after, an 8 point lift. The new onboarding cohort was 1,480 people and the older one 2,110. Day 1 improved most, up from 52% to 63%."
+    },
+    {
+      "prompt": "Who is in the Churn Risk cohort, and which plan is each of them on",
+      "tools": [
+        "list_cohorts",
+        "get_cohort_members"
+      ],
+      "answer": "The Churn Risk cohort has 63 users. 38 are on Starter, 19 on Pro and 6 on Business. The largest account at risk is Lumen Labs on Business, with no sessions in 21 days."
+    },
+    {
+      "prompt": "Add a Trial Started event to the tracking plan under the Billing category",
+      "tools": [
+        "list_event_categories",
+        "create_event_type"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Amplitude?",
+      "a": "Yes. Awwtomation hosts an Amplitude MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Amplitude to Claude?",
+      "a": "Connect Amplitude in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Amplitude with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Amplitude. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Amplitude?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Which Amplitude keys do I need to connect?",
+      "a": "Two: the project's API Key and Secret Key. Both are on Settings → Organization settings → Projects → your project → General, and only Admins and Managers can see them (newer projects show the Secret Key once, under Organization settings → API Keys). Amplitude's REST APIs accept this key pair rather than OAuth, and the pair does not expire. One connection is one Amplitude project."
+    },
+    {
+      "q": "Does the Amplitude MCP server work with EU data residency projects?",
+      "a": "Yes. When you connect, Awwtomation tries your keys against Amplitude's US hosts and then its EU hosts, stores the region that answered, and routes every API to that region's host from then on, so you never pick a region. The one exception is Amplitude's User Profile API, which Amplitude only offers for US projects, so on an EU connection get_user_profile returns a clear error instead of sending a request that cannot succeed."
+    },
+    {
+      "q": "What do the optional Amplitude keys under More options add?",
+      "a": "Each adds one more family of tools. A Personal Access Token adds saved charts (list_saved_charts finds them by name, query_saved_chart runs them), the project list, destinations and heatmaps, and an Experiment Management API key adds flags, experiments, deployments, mutex and holdout groups. SCIM and organization keys (Enterprise) add user provisioning, data access requests, audit logs and role management. A tool that needs a missing key names the key and where to create it."
+    }
+  ]
+}

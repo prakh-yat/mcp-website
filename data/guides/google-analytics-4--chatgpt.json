@@ -1,0 +1,116 @@
+{
+  "server": "google-analytics-4",
+  "serverName": "Google Analytics 4",
+  "logo": "/connections/google-analytics.webp",
+  "color": "#c38600",
+  "client": "chatgpt",
+  "clientName": "ChatGPT",
+  "seoTitle": "Connect Google Analytics 4 to ChatGPT: MCP Setup and Prompts",
+  "description": "Connect Google Analytics 4 to ChatGPT with one hosted MCP URL: read-only access, the full Google Analytics 4 tool catalogue and tested prompts. Start free.",
+  "h1": "Connect Google Analytics 4 to ChatGPT",
+  "keyword": "how to connect google analytics to chatgpt?",
+  "answer": "Connect Google Analytics 4 in Awwtomation, add https://app.awwtomation.com/mcp to ChatGPT as a remote MCP server with OAuth, approve the consent screen, then ask a read-only question. No local install; Google Analytics 4 credentials stay on Awwtomation's server.",
+  "connectStep": "Enable the Analytics Admin API and Analytics Data API in Google Cloud, add your OAuth Client ID and Secret, authorize with a Google account that has property access, then pick the properties.",
+  "steps": [
+    {
+      "title": "Open Plugins",
+      "text": "In ChatGPT on the web, go to Plugins, select + and choose Add custom MCP server. There is no Developer mode to switch on first."
+    },
+    {
+      "title": "Add the Awwtomation URL",
+      "text": "Name it Awwtomation, add a description if you want one, and paste the server URL under Connection.",
+      "code": {
+        "label": "Server URL",
+        "value": "https://app.awwtomation.com/mcp"
+      }
+    },
+    {
+      "title": "Choose OAuth and create it",
+      "text": "Set authentication to OAuth. Read the risk warning, tick I understand and want to continue, then select Create as a plugin."
+    },
+    {
+      "title": "Install and sign in",
+      "text": "Review the tools, install the plugin and sign in to Awwtomation when asked. Tick only the connectors ChatGPT should reach."
+    },
+    {
+      "title": "Use it in a chat",
+      "text": "Start a new chat, type @, select Awwtomation and ask the first-check prompt below."
+    }
+  ],
+  "prompts": [
+    {
+      "role": "first_check",
+      "text": "Show sessions, key events and revenue by channel for last month against the month before.",
+      "tools": [
+        "ga4_get_property",
+        "ga4_batch_run_reports"
+      ]
+    },
+    {
+      "role": "prompt",
+      "text": "Top 20 landing pages by sessions and key events for the last 30 days.",
+      "tools": [
+        "ga4_run_report"
+      ]
+    },
+    {
+      "role": "prompt",
+      "text": "Audit this property: data retention, key events, data streams and Google Ads links.",
+      "tools": [
+        "ga4_get_data_retention_settings",
+        "ga4_list_key_events",
+        "ga4_list_data_streams",
+        "ga4_list_google_ads_links"
+      ]
+    },
+    {
+      "role": "prompt",
+      "text": "Who is on the site right now, and on which pages?",
+      "tools": [
+        "ga4_run_realtime_report"
+      ]
+    }
+  ],
+  "nativePrompt": {
+    "text": "Top 20 landing pages by sessions and key events for the last 30 days. Summarize the answer as a weekly update for my team.",
+    "why": "ChatGPT is where the numbers become the update your team reads.",
+    "tools": [
+      "ga4_run_report"
+    ]
+  },
+  "writeExample": {
+    "text": "Mark purchase and sign_up as key events if they are not already.",
+    "tools": [
+      "ga4_list_key_events",
+      "ga4_create_key_event"
+    ]
+  },
+  "multiAccount": "One Google Analytics 4 connection can cover several properties; you pick them when you authorize.",
+  "troubleshooting": [
+    "Google Analytics 4 tools are missing: the Awwtomation consent screen was approved without Google Analytics 4 ticked. Sign in again from ChatGPT and tick Google Analytics 4.",
+    "Answers come from the wrong Google Analytics 4 account: the connection was authorized against another one. Ask ChatGPT to run list_connections to see which Google Analytics 4 account it reached.",
+    "ChatGPT says it has no tool for the job: the tool sits outside the curated default set. Ask ChatGPT to use ga4_search_tools to find it."
+  ],
+  "faq": [
+    {
+      "q": "Is there an official Google Analytics 4 connector for ChatGPT?",
+      "a": "Google's official MCP server exist. Awwtomation adds several Google Analytics 4 accounts behind one URL, read-only teammates, and Google Analytics 4 next to every other tool you connect."
+    },
+    {
+      "q": "Can ChatGPT change my Google Analytics 4 data?",
+      "a": "Only if you allow it. Connections start read-only; write tools are switched on per client on the consent screen."
+    },
+    {
+      "q": "Can I connect more than one Google Analytics 4 account?",
+      "a": "One Google Analytics 4 connection can cover several properties; you pick them when you authorize. Every connection appears under one Awwtomation URL, so the assistant can compare accounts in one answer."
+    },
+    {
+      "q": "What does it cost?",
+      "a": "The Free plan covers read-only tools and two connections. Paid plans add workspaces, connections and write actions."
+    },
+    {
+      "q": "Which ChatGPT plan do I need?",
+      "a": "OpenAI lists custom MCP servers with reads and writes for Business, Enterprise and Edu on the web, and with read and fetch only for Pro. Free, Go and Plus are not listed. On Business, only admins and owners create and publish the plugin, and members use it once it is published."
+    }
+  ]
+}

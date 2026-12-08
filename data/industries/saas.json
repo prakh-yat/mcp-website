@@ -1,0 +1,125 @@
+{
+  "slug": "saas",
+  "name": "SaaS",
+  "seoTitle": "AI for SaaS Companies: Sales, Success and RevOps via MCP",
+  "description": "AI for SaaS companies: give Claude or ChatGPT live access to HubSpot, Stripe, Mixpanel, Intercom and Linear through one hosted MCP URL. No API keys to paste.",
+  "h1": "AI for SaaS companies: one connection across CRM, billing and product data",
+  "heroSub": "AI for SaaS teams that already run a CRM, a billing system, product analytics and a helpdesk. Connect each account to Awwtomation MCP once, add one URL to Claude or ChatGPT, and ask questions that cross them all.",
+  "pains": [
+    {
+      "title": "Renewals need three systems",
+      "text": "The renewal date is in billing, the usage trend in product analytics and the risk in the helpdesk. One assistant reading all three gives customer success a single answer."
+    },
+    {
+      "title": "CRM and billing disagree",
+      "text": "What closed-won in the CRM and what is billed in Stripe drift apart. RevOps builds the gap list by hand at month end."
+    },
+    {
+      "title": "Product signal never reaches sales",
+      "text": "Trial workspaces that invite teammates are warm leads, but usage data lives away from the CRM and outbound tools."
+    },
+    {
+      "title": "Board numbers come from four dashboards",
+      "text": "New subscriptions, pipeline, active accounts and open tickets sit in different tools. Reading them at the source avoids copy and paste."
+    }
+  ],
+  "workflows": [
+    {
+      "title": "Renewal risk check",
+      "prompt": "Which accounts renew in the next 60 days, and which of them have falling usage or an open support ticket?",
+      "servers": [
+        "chargebee",
+        "mixpanel",
+        "intercom",
+        "hubspot"
+      ],
+      "outcome": "Renewal date, usage trend and open queue in one answer, with each account's owner."
+    },
+    {
+      "title": "Closed-won vs billed",
+      "prompt": "Which deals closed-won this quarter have no active Stripe subscription, or one for a different amount?",
+      "servers": [
+        "hubspot",
+        "stripe"
+      ],
+      "outcome": "The gap between what was sold and what is billed, without a manual month-end reconciliation."
+    },
+    {
+      "title": "Product-qualified leads",
+      "prompt": "Which trial workspaces invited three or more teammates this week but have no open deal? Find a likely buyer at each company.",
+      "servers": [
+        "posthog",
+        "hubspot",
+        "apollo"
+      ],
+      "outcome": "Product usage finds the account, the CRM confirms nobody owns it and Apollo finds the buyer."
+    },
+    {
+      "title": "Cold list check",
+      "prompt": "Before this campaign sends, check its lead list. Who already pays us in Stripe or has an open Intercom conversation?",
+      "servers": [
+        "instantly",
+        "stripe",
+        "intercom"
+      ],
+      "outcome": "A cold email to a paying customer costs more than a missed lead, so the list is read against billing and the helpdesk first."
+    },
+    {
+      "title": "Bugs by revenue",
+      "prompt": "Rank our open bugs by the monthly revenue of the customers who reported them.",
+      "servers": [
+        "linear",
+        "zendesk",
+        "stripe"
+      ],
+      "outcome": "The tracker knows the bug, the helpdesk knows who hit it and billing knows what they pay."
+    },
+    {
+      "title": "Board numbers",
+      "prompt": "Give me this month's board numbers: new subscriptions, cancellations, pipeline created, weekly active accounts and open tickets.",
+      "servers": [
+        "stripe",
+        "hubspot",
+        "mixpanel",
+        "intercom"
+      ],
+      "outcome": "Five figures from four systems, read at the source instead of copied out of four dashboards."
+    }
+  ],
+  "servers": [
+    "hubspot",
+    "stripe",
+    "chargebee",
+    "mixpanel",
+    "amplitude",
+    "posthog",
+    "intercom",
+    "zendesk",
+    "linear",
+    "apollo",
+    "instantly",
+    "slack"
+  ],
+  "faq": [
+    {
+      "q": "What is MCP for SaaS companies?",
+      "a": "MCP is the Model Context Protocol, the standard AI clients use to call outside tools. For a SaaS company it lets Claude or ChatGPT read your CRM, billing, product analytics and helpdesk directly. Awwtomation hosts those servers behind one URL, so there is nothing to deploy."
+    },
+    {
+      "q": "How do I use Claude or ChatGPT with my SaaS company's data?",
+      "a": "Connect each account in Awwtomation first, then add https://app.awwtomation.com/mcp as a custom connector in Claude or a custom MCP server in ChatGPT and sign in with OAuth. No key is pasted into the AI client."
+    },
+    {
+      "q": "Can AI predict churn for a SaaS business?",
+      "a": "It can show the signals, not a prediction model. With billing, product analytics and your helpdesk connected, the AI can list accounts with a renewal coming, falling usage and open tickets. Awwtomation does not score accounts or send alerts."
+    },
+    {
+      "q": "Can the AI issue refunds or change a customer's subscription?",
+      "a": "Only if you allow it. Connections start read-only and write tools are opt-in per client. Keep billing read-only for everyone except finance."
+    },
+    {
+      "q": "Is this for AI features inside my product, or for running the business?",
+      "a": "For running the business. Awwtomation connects the tools your own team uses to the AI client they already work in. It is not an SDK for embedding integrations in the product you sell."
+    }
+  ]
+}

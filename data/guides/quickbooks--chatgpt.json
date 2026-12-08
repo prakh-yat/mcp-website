@@ -1,0 +1,117 @@
+{
+  "server": "quickbooks",
+  "serverName": "QuickBooks",
+  "logo": "/connections/quickbooks.webp",
+  "color": "#2c9f1c",
+  "client": "chatgpt",
+  "clientName": "ChatGPT",
+  "seoTitle": "Connect QuickBooks to ChatGPT: MCP Connector Setup | Awwtomation",
+  "description": "Connect QuickBooks to ChatGPT with one hosted MCP URL: read-only access, the full QuickBooks tool catalogue and tested prompts. Start free.",
+  "h1": "Connect QuickBooks to ChatGPT",
+  "keyword": "how to connect quickbooks to chatgpt?",
+  "answer": "Connect QuickBooks in Awwtomation, add https://app.awwtomation.com/mcp to ChatGPT as a remote MCP server with OAuth, approve the consent screen, then ask a read-only question. No local install; QuickBooks credentials stay on Awwtomation's server.",
+  "connectStep": "Enter the Client ID and Client Secret from your own Intuit developer app (optional environment), authorize in the browser and pick the company. The connection is locked to that one company file.",
+  "steps": [
+    {
+      "title": "Open Plugins",
+      "text": "In ChatGPT on the web, go to Plugins, select + and choose Add custom MCP server. There is no Developer mode to switch on first."
+    },
+    {
+      "title": "Add the Awwtomation URL",
+      "text": "Name it Awwtomation, add a description if you want one, and paste the server URL under Connection.",
+      "code": {
+        "label": "Server URL",
+        "value": "https://app.awwtomation.com/mcp"
+      }
+    },
+    {
+      "title": "Choose OAuth and create it",
+      "text": "Set authentication to OAuth. Read the risk warning, tick I understand and want to continue, then select Create as a plugin."
+    },
+    {
+      "title": "Install and sign in",
+      "text": "Review the tools, install the plugin and sign in to Awwtomation when asked. Tick only the connectors ChatGPT should reach."
+    },
+    {
+      "title": "Use it in a chat",
+      "text": "Start a new chat, type @, select Awwtomation and ask the first-check prompt below."
+    }
+  ],
+  "prompts": [
+    {
+      "role": "first_check",
+      "text": "Show company info and this month's profit and loss.",
+      "tools": [
+        "quickbooks_get_companyinfo",
+        "quickbooks_run_report"
+      ]
+    },
+    {
+      "role": "prompt",
+      "text": "Show aged receivables and which invoices are more than 60 days past due.",
+      "tools": [
+        "quickbooks_run_report",
+        "quickbooks_query"
+      ]
+    },
+    {
+      "role": "prompt",
+      "text": "What changed on invoices and payments since Friday, and who still owes us?",
+      "tools": [
+        "quickbooks_cdc",
+        "quickbooks_query",
+        "quickbooks_run_report"
+      ]
+    },
+    {
+      "role": "prompt",
+      "text": "Run last quarter's cash flow report and explain the three biggest movements.",
+      "tools": [
+        "quickbooks_run_report"
+      ]
+    }
+  ],
+  "nativePrompt": {
+    "text": "Show aged receivables and which invoices are more than 60 days past due. Summarize the answer as a weekly update for my team.",
+    "why": "ChatGPT is where the numbers become the update your team reads.",
+    "tools": [
+      "quickbooks_run_report",
+      "quickbooks_query"
+    ]
+  },
+  "writeExample": {
+    "text": "Email invoice 1042 to the customer.",
+    "tools": [
+      "quickbooks_get_invoice",
+      "quickbooks_send_invoice"
+    ]
+  },
+  "multiAccount": "Each QuickBooks company file needs its own connection.",
+  "troubleshooting": [
+    "QuickBooks tools are missing: the Awwtomation consent screen was approved without QuickBooks ticked. Sign in again from ChatGPT and tick QuickBooks.",
+    "Answers come from the wrong QuickBooks account: the connection was authorized against another one. Ask ChatGPT to run list_connections to see which QuickBooks account it reached.",
+    "ChatGPT says it has no tool for the job: the tool sits outside the curated default set. Ask ChatGPT to use quickbooks_search_tools to find it."
+  ],
+  "faq": [
+    {
+      "q": "Is there an official QuickBooks connector for ChatGPT?",
+      "a": "Intuit's own AI options exist. Awwtomation adds several QuickBooks accounts behind one URL, read-only teammates, and QuickBooks next to every other tool you connect."
+    },
+    {
+      "q": "Can ChatGPT change my QuickBooks data?",
+      "a": "Only if you allow it. Connections start read-only; write tools are switched on per client on the consent screen."
+    },
+    {
+      "q": "Can I connect more than one QuickBooks account?",
+      "a": "Each QuickBooks company file needs its own connection. Every connection appears under one Awwtomation URL, so the assistant can compare accounts in one answer."
+    },
+    {
+      "q": "What does it cost?",
+      "a": "The Free plan covers read-only tools and two connections. Paid plans add workspaces, connections and write actions."
+    },
+    {
+      "q": "Which ChatGPT plan do I need?",
+      "a": "OpenAI lists custom MCP servers with reads and writes for Business, Enterprise and Edu on the web, and with read and fetch only for Pro. Free, Go and Plus are not listed. On Business, only admins and owners create and publish the plugin, and members use it once it is published."
+    }
+  ]
+}

@@ -1,0 +1,855 @@
+{
+  "slug": "ecwid",
+  "name": "Ecwid",
+  "logo": "/connections/ecwid.webp",
+  "category": "ecom",
+  "categoryLabel": "Ecommerce",
+  "color": "#7b34ce",
+  "seoTitle": "Ecwid MCP Server: Connect Ecwid to Claude & ChatGPT",
+  "description": "Hosted Ecwid MCP server for Claude and ChatGPT. Products, variations, stock levels, orders, customers, coupons and abandoned carts in one store. Free plan.",
+  "h1": "Ecwid MCP server",
+  "tagline": "Products, variations, stock levels, orders, customers, coupons and abandoned carts in one store.",
+  "heroSub": "Adjust stock, edit prices and variations, search orders by status, create coupons and pull an invoice, against the single store your secret token is scoped to.",
+  "answer": "Yes, Ecwid works with MCP. Connect Ecwid to Awwtomation with the API key or token Ecwid issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 98 Ecwid tools, read-only until you allow writes.",
+  "intro": [
+    "Every catalog, order, customer, coupon and store-settings tool on this connection, plus the store events Awwtomation can watch.",
+    "Teams use it to run the store without switching tabs: the assistant reads Ecwid, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "Paste two values copied from your Ecwid account: Store ID and Secret token. No OAuth app, client secret, or redirect URL. The token is scoped to exactly one store, so the MCP is locked to that store.",
+  "boundaryStep": "Deleting a product or an order, or rewriting store settings, takes effect as soon as the AI calls it. Tick Ecwid on the Awwtomation consent screen only for clients that should manage the store, and keep reporting teammates on read-only. Rarer tools stay searchable.",
+  "stats": {
+    "tools": 98,
+    "read": 33,
+    "write": 65,
+    "groups": 14,
+    "triggers": 24
+  },
+  "groups": [
+    "Products",
+    "Store profile",
+    "Orders",
+    "Combinations",
+    "Categories",
+    "Customers",
+    "Discount coupons",
+    "Application storage",
+    "Cart",
+    "Customer groups",
+    "Product types",
+    "Starter site"
+  ],
+  "tools": [
+    {
+      "name": "ecwid_adjust_product_inventory",
+      "group": "Products",
+      "access": "write",
+      "curated": true,
+      "summary": "Increase or decrease a product's in-stock quantity by a relative delta rather than setting an absolute value, which avoids race conditions when stock changes frequently."
+    },
+    {
+      "name": "ecwid_create_product",
+      "group": "Products",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a new product in the store."
+    },
+    {
+      "name": "ecwid_delete_product",
+      "group": "Products",
+      "access": "write",
+      "curated": true,
+      "summary": "Permanently delete a product from the store by its numeric product id."
+    },
+    {
+      "name": "ecwid_get_product",
+      "group": "Products",
+      "access": "read",
+      "curated": true,
+      "summary": "Get all details of a single product by its numeric internal product id."
+    },
+    {
+      "name": "ecwid_get_products",
+      "group": "Products",
+      "access": "read",
+      "curated": true,
+      "summary": "Search or filter products in the store catalog, returning full product details."
+    },
+    {
+      "name": "ecwid_update_product",
+      "group": "Products",
+      "access": "write",
+      "curated": true,
+      "summary": "Update an existing product identified by its numeric product id."
+    },
+    {
+      "name": "ecwid_upload_gallery_image",
+      "group": "Products",
+      "access": "write",
+      "curated": true,
+      "summary": "Add an image to the product's gallery (does not touch the main image)."
+    },
+    {
+      "name": "ecwid_upload_product_image",
+      "group": "Products",
+      "access": "write",
+      "curated": true,
+      "summary": "Upload (or replace) the main image of a product."
+    },
+    {
+      "name": "ecwid_get_payment_options",
+      "group": "Store profile",
+      "access": "read",
+      "curated": true,
+      "summary": "List all payment methods set up in the store."
+    },
+    {
+      "name": "ecwid_get_shipping_options",
+      "group": "Store profile",
+      "access": "read",
+      "curated": true,
+      "summary": "List all shipping methods configured for the store."
+    },
+    {
+      "name": "ecwid_get_store_profile",
+      "group": "Store profile",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve the store profile: the complete store-settings object."
+    },
+    {
+      "name": "ecwid_update_store_profile",
+      "group": "Store profile",
+      "access": "write",
+      "curated": true,
+      "summary": "Update the store profile / store settings."
+    },
+    {
+      "name": "ecwid_create_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a new order in the store (useful for custom checkouts or backfilling past sales)."
+    },
+    {
+      "name": "ecwid_delete_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Permanently delete an order, addressed by its orderNumber (use orderNumber, not vendorOrderNumber)."
+    },
+    {
+      "name": "ecwid_get_order",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "Get full details of a single order by its orderNumber (the numeric order identifier, use orderNumber here, NOT the human-facing vendorOrderNumber which may carry a store-defined prefix/suffix)."
+    },
+    {
+      "name": "ecwid_get_order_invoice_html",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the HTML code of the invoice for an order, addressed by its orderNumber (use orderNumber, not vendorOrderNumber)."
+    },
+    {
+      "name": "ecwid_search_orders",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "Search and filter orders in the Ecwid store."
+    },
+    {
+      "name": "ecwid_update_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Update an existing order, addressed by its orderNumber (use orderNumber, not vendorOrderNumber)."
+    },
+    {
+      "name": "ecwid_create_product_combination",
+      "group": "Combinations",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a new variation (combination) for the product identified by numeric productId."
+    },
+    {
+      "name": "ecwid_delete_product_combination",
+      "group": "Combinations",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete a single variation (combination) identified by numeric combinationId from the product identified by numeric productId."
+    },
+    {
+      "name": "ecwid_get_product_combinations",
+      "group": "Combinations",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve ALL variations (a.k.a."
+    },
+    {
+      "name": "ecwid_update_product_combination",
+      "group": "Combinations",
+      "access": "write",
+      "curated": true,
+      "summary": "Update an existing variation (combination) identified by numeric combinationId under the given numeric productId."
+    },
+    {
+      "name": "ecwid_create_category",
+      "group": "Categories",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a new category in the store catalog."
+    },
+    {
+      "name": "ecwid_delete_category",
+      "group": "Categories",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete a category by its numeric categoryId."
+    },
+    {
+      "name": "ecwid_get_categories",
+      "group": "Categories",
+      "access": "read",
+      "curated": true,
+      "summary": "Search and list categories in the store catalog."
+    },
+    {
+      "name": "ecwid_get_category",
+      "group": "Categories",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve the complete details of a single category by its numeric id, including name, description, enabled status, parentId, orderBy, image URLs (thumbnailUrl/imageUrl/originalImageUrl/hdThumbnailUrl), and (if present) the productIds assigned to it plus name/description translations."
+    },
+    {
+      "name": "ecwid_update_category",
+      "group": "Categories",
+      "access": "write",
+      "curated": true,
+      "summary": "Update an existing category, addressed by its numeric categoryId."
+    },
+    {
+      "name": "ecwid_create_customer",
+      "group": "Customers",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a new customer account."
+    },
+    {
+      "name": "ecwid_create_discount_coupon",
+      "group": "Discount coupons",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a new discount coupon."
+    },
+    {
+      "name": "ecwid_delete_customer",
+      "group": "Customers",
+      "access": "write",
+      "curated": true,
+      "summary": "Permanently delete a customer account by numeric customerId."
+    },
+    {
+      "name": "ecwid_delete_discount_coupon",
+      "group": "Discount coupons",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete a discount coupon from the store."
+    },
+    {
+      "name": "ecwid_get_customer",
+      "group": "Customers",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve complete details for a single customer by their numeric customerId."
+    },
+    {
+      "name": "ecwid_get_discount_coupon",
+      "group": "Discount coupons",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a single discount coupon."
+    },
+    {
+      "name": "ecwid_get_discount_coupons",
+      "group": "Discount coupons",
+      "access": "read",
+      "curated": true,
+      "summary": "Search and list discount coupons in the store with pagination."
+    },
+    {
+      "name": "ecwid_search_customers",
+      "group": "Customers",
+      "access": "read",
+      "curated": true,
+      "summary": "Search and list customer accounts in the store with filtering and pagination."
+    },
+    {
+      "name": "ecwid_update_customer",
+      "group": "Customers",
+      "access": "write",
+      "curated": true,
+      "summary": "Update an existing customer identified by numeric customerId."
+    },
+    {
+      "name": "ecwid_update_discount_coupon",
+      "group": "Discount coupons",
+      "access": "write",
+      "curated": true,
+      "summary": "Update an existing discount coupon."
+    },
+    {
+      "name": "ecwid_calculate_order_details",
+      "group": "Cart",
+      "access": "write",
+      "curated": true,
+      "summary": "Calculate order details, shipping rates, taxes, discounts and totals, for a prospective order WITHOUT creating it."
+    },
+    {
+      "name": "ecwid_create_customer_group",
+      "group": "Customer groups",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a new customer group in the store."
+    },
+    {
+      "name": "ecwid_get_customer_groups",
+      "group": "Customer groups",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves a paginated list of all customer groups in the store."
+    },
+    {
+      "name": "ecwid_get_product_type",
+      "group": "Product types",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve the details of a single product type (class) by its numeric classId."
+    },
+    {
+      "name": "ecwid_get_product_types",
+      "group": "Product types",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve all product types (called \"classes\" in the Ecwid API) defined in the store."
+    },
+    {
+      "name": "ecwid_search_carts",
+      "group": "Cart",
+      "access": "read",
+      "curated": true,
+      "summary": "Search and list abandoned carts in the store."
+    },
+    {
+      "name": "ecwid_create_batch_request",
+      "group": "Batch",
+      "access": "write",
+      "curated": true,
+      "summary": "Submit multiple Ecwid REST API operations in a single batch request (up to 500 operations)."
+    },
+    {
+      "name": "ecwid_delete_all_gallery_images",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove all gallery images attached to a product in one call (the main image is not affected)."
+    },
+    {
+      "name": "ecwid_delete_all_product_files",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove all downloadable files (e-goods) attached to a product in one call."
+    },
+    {
+      "name": "ecwid_delete_gallery_image",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a single gallery image from a product, identified by the numeric fileId of the gallery image."
+    },
+    {
+      "name": "ecwid_delete_product_file",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a single downloadable file (e-goods) from a product, identified by the numeric product id and the file's internal fileId."
+    },
+    {
+      "name": "ecwid_delete_product_image",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete the main image of a product (gallery images are not affected)."
+    },
+    {
+      "name": "ecwid_download_product_file",
+      "group": "Products",
+      "access": "read",
+      "curated": false,
+      "summary": "Download a product's downloadable file (e-goods / digital product) by the numeric product id and the numeric internal fileId."
+    },
+    {
+      "name": "ecwid_get_deleted_products",
+      "group": "Products",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists products that were DELETED from the store, for sync/reconciliation."
+    },
+    {
+      "name": "ecwid_update_product_file_description",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Edit the description of an existing product file (e-goods), identified by the numeric product id and the file's internal fileId."
+    },
+    {
+      "name": "ecwid_upload_product_file",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Upload a downloadable file (e-goods / digital product) to a product."
+    },
+    {
+      "name": "ecwid_create_payment_option",
+      "group": "Store profile",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new payment option."
+    },
+    {
+      "name": "ecwid_create_shipping_option",
+      "group": "Store profile",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new shipping option."
+    },
+    {
+      "name": "ecwid_delete_email_logo",
+      "group": "Store profile",
+      "access": "write",
+      "curated": false,
+      "summary": "Removes the email logo image from the store profile."
+    },
+    {
+      "name": "ecwid_delete_invoice_logo",
+      "group": "Store profile",
+      "access": "write",
+      "curated": false,
+      "summary": "Removes the invoice logo image from the store profile."
+    },
+    {
+      "name": "ecwid_delete_store_logo",
+      "group": "Store profile",
+      "access": "write",
+      "curated": false,
+      "summary": "Removes the currently set store logo image from the store profile."
+    },
+    {
+      "name": "ecwid_get_latest_stats",
+      "group": "Store profile",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns the timestamps of the most recent updates to each major store data domain, products, orders, profile, categories, discount coupons, abandoned sales, and customers (e.g. productsUpdated, ordersUpdated, customersUpdated)."
+    },
+    {
+      "name": "ecwid_update_payment_option",
+      "group": "Store profile",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an existing payment option, addressed by its optionId."
+    },
+    {
+      "name": "ecwid_update_shipping_option",
+      "group": "Store profile",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an existing shipping option, addressed by its optionId."
+    },
+    {
+      "name": "ecwid_upload_email_logo",
+      "group": "Store profile",
+      "access": "write",
+      "curated": false,
+      "summary": "Uploads the logo image used in transactional store emails."
+    },
+    {
+      "name": "ecwid_upload_invoice_logo",
+      "group": "Store profile",
+      "access": "write",
+      "curated": false,
+      "summary": "Uploads the logo image printed on order invoices."
+    },
+    {
+      "name": "ecwid_upload_store_logo",
+      "group": "Store profile",
+      "access": "write",
+      "curated": false,
+      "summary": "Uploads the store logo image shown in the storefront."
+    },
+    {
+      "name": "ecwid_delete_all_item_option_files",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete ALL files attached by the customer to an order item's file-upload option in one call."
+    },
+    {
+      "name": "ecwid_delete_item_option_file",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a single file that a customer attached to an order item's file-upload option."
+    },
+    {
+      "name": "ecwid_get_deleted_orders",
+      "group": "Orders",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists orders that were DELETED from the store, for sync/reconciliation."
+    },
+    {
+      "name": "ecwid_upload_item_option_file",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Attach a file to an order item's 'file upload' product option (the product option type must be FILES)."
+    },
+    {
+      "name": "ecwid_adjust_product_combination_inventory",
+      "group": "Combinations",
+      "access": "write",
+      "curated": false,
+      "summary": "Adjust the stock quantity of a single variation (combination) by a RELATIVE delta rather than setting an absolute value."
+    },
+    {
+      "name": "ecwid_delete_all_product_combinations",
+      "group": "Combinations",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete ALL variations (combinations) of the product identified by numeric productId in one call."
+    },
+    {
+      "name": "ecwid_delete_product_combination_image",
+      "group": "Combinations",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete the custom image of a single variation (combination), scoped by numeric productId and combinationId."
+    },
+    {
+      "name": "ecwid_get_product_combination",
+      "group": "Combinations",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a single product variation (combination) by its numeric combinationId, scoped to the given numeric productId."
+    },
+    {
+      "name": "ecwid_upload_product_combination_image",
+      "group": "Combinations",
+      "access": "write",
+      "curated": false,
+      "summary": "Upload (set/replace) the custom image for a single variation (combination), scoped by numeric productId and combinationId."
+    },
+    {
+      "name": "ecwid_delete_category_image",
+      "group": "Categories",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove the image currently associated with the category identified by numeric categoryId."
+    },
+    {
+      "name": "ecwid_upload_category_image",
+      "group": "Categories",
+      "access": "write",
+      "curated": false,
+      "summary": "Upload (or replace) the main image of a category identified by numeric categoryId."
+    },
+    {
+      "name": "ecwid_get_deleted_customers",
+      "group": "Customers",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists customers that were DELETED from the store, for sync/reconciliation."
+    },
+    {
+      "name": "ecwid_get_deleted_discount_coupons",
+      "group": "Discount coupons",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists discount coupons that were DELETED from the store, for sync/reconciliation."
+    },
+    {
+      "name": "ecwid_convert_cart_to_order",
+      "group": "Cart",
+      "access": "write",
+      "curated": false,
+      "summary": "Convert an abandoned cart into a completed (placed) order."
+    },
+    {
+      "name": "ecwid_create_product_type",
+      "group": "Product types",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new product type (class), optionally together with its attributes, in one call."
+    },
+    {
+      "name": "ecwid_create_storage_value",
+      "group": "Application storage",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or replace the value stored under a given key (upsert)."
+    },
+    {
+      "name": "ecwid_delete_customer_group",
+      "group": "Customer groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a customer group by its numeric groupId."
+    },
+    {
+      "name": "ecwid_delete_product_type",
+      "group": "Product types",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a product type (class) by its numeric classId."
+    },
+    {
+      "name": "ecwid_delete_storage_value",
+      "group": "Application storage",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a single application-storage entry by its key."
+    },
+    {
+      "name": "ecwid_get_cart",
+      "group": "Cart",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve full details of a single abandoned cart by its cartId."
+    },
+    {
+      "name": "ecwid_get_customer_group",
+      "group": "Customer groups",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a single customer group by its numeric internal id."
+    },
+    {
+      "name": "ecwid_get_starter_site",
+      "group": "Starter site",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns the Instant/Starter Site configuration for the store: cover image URLs and thumbnails (desktop and mobile), cover title/subtitle, customer quote block (quoteContent, quotePersonName, quotePersonTitle, quotePersonImageUrl), section visibility flags (showCoverImage, showQuote, etc.), and the cover button settings."
+    },
+    {
+      "name": "ecwid_get_storage_keys",
+      "group": "Application storage",
+      "access": "read",
+      "curated": false,
+      "summary": "List ALL application-storage key/value pairs the app has set for this store."
+    },
+    {
+      "name": "ecwid_get_storage_value",
+      "group": "Application storage",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a single application-storage entry by its key."
+    },
+    {
+      "name": "ecwid_update_cart",
+      "group": "Cart",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an abandoned cart identified by its string cartId (case-sensitive UUID)."
+    },
+    {
+      "name": "ecwid_update_customer_group",
+      "group": "Customer groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an existing customer group identified by its numeric groupId."
+    },
+    {
+      "name": "ecwid_update_product_type",
+      "group": "Product types",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an existing product type (class) identified by its numeric classId, including renaming it and managing ALL of its attributes in one request."
+    },
+    {
+      "name": "ecwid_update_starter_site",
+      "group": "Starter site",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the Instant/Starter Site configuration."
+    },
+    {
+      "name": "ecwid_update_storage_value",
+      "group": "Application storage",
+      "access": "write",
+      "curated": false,
+      "summary": "Update the value stored under a given key; per the docs, if the key does not yet exist the value is created (upsert)."
+    },
+    {
+      "name": "ecwid_upload_starter_site_cover",
+      "group": "Starter site",
+      "access": "write",
+      "curated": false,
+      "summary": "Uploads the Starter Site cover/background image."
+    },
+    {
+      "name": "ecwid_upload_starter_site_owner_portrait",
+      "group": "Starter site",
+      "access": "write",
+      "curated": false,
+      "summary": "Uploads the store-owner portrait image shown on the Starter Site."
+    },
+    {
+      "name": "ecwid_upload_starter_site_quote_person",
+      "group": "Starter site",
+      "access": "write",
+      "curated": false,
+      "summary": "Uploads the portrait image for the testimonial/quote person shown on the Starter Site."
+    },
+    {
+      "name": "ecwid_get_batch_request_status",
+      "group": "Batch",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the execution status and results of a previously submitted batch request by its 'ticket'."
+    },
+    {
+      "name": "ecwid_get_application_status",
+      "group": "Application",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the current installation, billing, and subscription status of YOUR application (the calling app) in this Ecwid store."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Order placed",
+      "description": "A shopper completes checkout and a new order appears in the store."
+    },
+    {
+      "label": "Order updated",
+      "description": "Any detail on an existing order changes."
+    },
+    {
+      "label": "Order paid",
+      "description": "An order's payment status moves to paid."
+    },
+    {
+      "label": "Order shipped",
+      "description": "An order's fulfilment status moves to shipped or delivered."
+    },
+    {
+      "label": "Order refunded",
+      "description": "An order's payment status moves to refunded or partially refunded."
+    },
+    {
+      "label": "Order cancelled",
+      "description": "An order's status moves to cancelled."
+    },
+    {
+      "label": "Order deleted",
+      "description": "An order is removed from the store."
+    },
+    {
+      "label": "Product created",
+      "description": "A new product is added to the catalog."
+    },
+    {
+      "label": "Product updated",
+      "description": "A product's price, description, or other details change."
+    },
+    {
+      "label": "Product out of stock",
+      "description": "A product's stock level drops to zero or below your reorder point."
+    },
+    {
+      "label": "Product deleted",
+      "description": "A product is removed from the catalog."
+    },
+    {
+      "label": "Customer created",
+      "description": "A new customer account is added to the store."
+    }
+  ],
+  "fields": [
+    {
+      "label": "Store ID",
+      "required": true
+    },
+    {
+      "label": "Secret token",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://docs.ecwid.com/get-started/make-your-first-api-request",
+  "prompts": [
+    {
+      "prompt": "Show me every unshipped order from last week and what's in each one",
+      "tools": [
+        "search_orders",
+        "get_order"
+      ],
+      "answer": "6 orders from last week are still unshipped. The oldest, #1042, is waiting since Monday: 2 candles and a diffuser. The others include 14 items in total, mostly soap sets and one gift box."
+    },
+    {
+      "prompt": "Find our low-stock candle products and bump each one's inventory by 40",
+      "tools": [
+        "get_products",
+        "adjust_product_inventory"
+      ],
+      "answer": "Done. 5 low-stock candle products each got 40 more units. Amber Glow went from 3 to 43, Cedar Night from 6 to 46, and the others rose by the same amount."
+    },
+    {
+      "prompt": "Add the new espresso blend as a product with its main image and a large size variation",
+      "tools": [
+        "create_product",
+        "upload_product_image",
+        "create_product_combination"
+      ],
+      "answer": "Done. The espresso blend is added as a product with its main image, and a large size variation priced at $18.50. It is saved as enabled and shows in your store now."
+    },
+    {
+      "prompt": "Which customers in our wholesale group have ordered in the last 90 days?",
+      "tools": [
+        "get_customer_groups",
+        "search_customers",
+        "search_orders"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Ecwid?",
+      "a": "Yes. Awwtomation hosts an Ecwid MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Ecwid to Claude?",
+      "a": "Connect Ecwid in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Ecwid with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Ecwid. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Ecwid?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Do I need to register an Ecwid OAuth app to connect?",
+      "a": "No. The connect form asks for two values you copy out of Ecwid: a Store ID and a Secret token. There is no OAuth app, client secret, or redirect URL to set up. That secret token is scoped to exactly one store, so the hosted server is locked to that store and cannot reach another."
+    },
+    {
+      "q": "Why do the order tools want an orderNumber instead of the number printed on my invoice?",
+      "a": "Ecwid addresses orders by orderNumber, the numeric internal identifier. The vendorOrderNumber your customers and staff see can carry a store-defined prefix or suffix, so it is not what get_order, update_order, delete_order or get_order_invoice_html accept. If the agent only has the human-facing number, have it run search_orders first to resolve the real orderNumber."
+    },
+    {
+      "q": "How should the agent change stock levels on a store that is actively selling?",
+      "a": "Use adjust_product_inventory, which moves a product's in-stock quantity by a relative delta rather than writing an absolute value. That avoids the race where a checkout completes between the agent reading a count and writing a new one. update_product is still there when you genuinely want to set an exact figure, such as after a physical stock count."
+    }
+  ]
+}

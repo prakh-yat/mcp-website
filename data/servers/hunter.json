@@ -1,0 +1,427 @@
+{
+  "slug": "hunter",
+  "name": "Hunter",
+  "logo": "/connections/hunterio.webp",
+  "category": "crm",
+  "categoryLabel": "CRM & messaging",
+  "color": "#fa5320",
+  "seoTitle": "Hunter MCP Server: Connect Hunter to Claude & ChatGPT",
+  "description": "Hosted Hunter MCP server for Claude, ChatGPT and Cursor. Email lookups, address verification, person and company enrichment. Read-only to start, free plan.",
+  "h1": "Hunter MCP server",
+  "tagline": "Email lookups, address verification, person and company enrichment, saved leads and cold-email campaigns.",
+  "heroSub": "Find the email addresses behind a domain, verify them before you send, enrich a person or company from one address, then save the result as a lead and queue it into a campaign.",
+  "answer": "Yes, Hunter works with MCP. Connect Hunter to Awwtomation with the API key or token Hunter issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 39 Hunter tools, read-only until you allow writes.",
+  "intro": [
+    "Every email lookup, verification, enrichment, lead, list, campaign and account tool your agent can call, plus the changes it can watch for.",
+    "Teams use it to work the pipeline and the inbox without switching tabs: the assistant reads Hunter, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "Paste your key into the API key field. Get it from hunter.io, sign in, then your account menu → API. No OAuth app, client secret, or redirect URL. It is scoped to the one Hunter account that owns the key.",
+  "boundaryStep": "Tick Hunter on the Awwtomation consent screen only for clients that need it. Adding recipients to a live campaign or deleting a lead runs the moment the AI calls it. A read-only teammate still covers lookups, verification, enrichment and reading your leads, lists and campaigns.",
+  "stats": {
+    "tools": 39,
+    "read": 21,
+    "write": 18,
+    "groups": 10,
+    "triggers": 9
+  },
+  "groups": [
+    "Leads lists",
+    "Leads",
+    "Search",
+    "API keys",
+    "Campaigns",
+    "Custom attributes",
+    "Account",
+    "Connected apps",
+    "Enrichment",
+    "Verification"
+  ],
+  "tools": [
+    {
+      "name": "hunter_create_leads_list",
+      "group": "Leads lists",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a new leads list (a folder to group leads)."
+    },
+    {
+      "name": "hunter_list_leads_lists",
+      "group": "Leads lists",
+      "access": "read",
+      "curated": true,
+      "summary": "List your leads lists (the folders that group saved leads)."
+    },
+    {
+      "name": "hunter_create_lead",
+      "group": "Leads",
+      "access": "write",
+      "curated": true,
+      "summary": "Save a new lead (contact) to your Hunter account."
+    },
+    {
+      "name": "hunter_discover",
+      "group": "Search",
+      "access": "write",
+      "curated": true,
+      "summary": "Find COMPANIES matching a search, a prospecting endpoint distinct from the email lookups."
+    },
+    {
+      "name": "hunter_domain_finder",
+      "group": "Search",
+      "access": "read",
+      "curated": true,
+      "summary": "Resolve a company NAME to its most likely web domain(s), the inverse of most Hunter lookups."
+    },
+    {
+      "name": "hunter_domain_search",
+      "group": "Search",
+      "access": "read",
+      "curated": true,
+      "summary": "Find the email addresses Hunter knows for a company."
+    },
+    {
+      "name": "hunter_email_count",
+      "group": "Search",
+      "access": "read",
+      "curated": true,
+      "summary": "Count how many email addresses Hunter has for a company, WITHOUT consuming a credit and without authentication cost, a free way to gauge coverage before running hunter_domain_search."
+    },
+    {
+      "name": "hunter_email_finder",
+      "group": "Search",
+      "access": "read",
+      "curated": true,
+      "summary": "Find the most likely email address for ONE specific person at a company."
+    },
+    {
+      "name": "hunter_get_lead",
+      "group": "Leads",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one saved lead by its numeric id."
+    },
+    {
+      "name": "hunter_list_leads",
+      "group": "Leads",
+      "access": "read",
+      "curated": true,
+      "summary": "List the leads saved in your Hunter account (the CRM-style contact store), newest first, with pagination and filters."
+    },
+    {
+      "name": "hunter_update_lead",
+      "group": "Leads",
+      "access": "write",
+      "curated": true,
+      "summary": "Update a saved lead by id."
+    },
+    {
+      "name": "hunter_add_campaign_recipients",
+      "group": "Campaigns",
+      "access": "write",
+      "curated": true,
+      "summary": "Add recipients to a campaign so they enter the sending sequence."
+    },
+    {
+      "name": "hunter_list_campaign_recipients",
+      "group": "Campaigns",
+      "access": "read",
+      "curated": true,
+      "summary": "List the recipients of one campaign and their sending status."
+    },
+    {
+      "name": "hunter_list_campaigns",
+      "group": "Campaigns",
+      "access": "read",
+      "curated": true,
+      "summary": "List your Hunter email campaigns (cold-email sequences)."
+    },
+    {
+      "name": "hunter_combined_enrichment",
+      "group": "Enrichment",
+      "access": "read",
+      "curated": true,
+      "summary": "Enrich a PERSON AND their COMPANY in a single request from one email address, the union of hunter_person_enrichment and hunter_company_enrichment."
+    },
+    {
+      "name": "hunter_company_enrichment",
+      "group": "Enrichment",
+      "access": "read",
+      "curated": true,
+      "summary": "Enrich a COMPANY, return everything Hunter knows about an organization from its domain: legal name, description, industry, headcount, founded year, location, tech stack, and social profiles."
+    },
+    {
+      "name": "hunter_get_account",
+      "group": "Account",
+      "access": "read",
+      "curated": true,
+      "summary": "Get your Hunter account information and usage, the plan, reset date, team id, and how many search/verification/credit requests you have used and have left this period."
+    },
+    {
+      "name": "hunter_person_enrichment",
+      "group": "Enrichment",
+      "access": "read",
+      "curated": true,
+      "summary": "Enrich a PERSON, return everything Hunter knows about someone from their email address (or LinkedIn handle): full name, role, seniority, location, social profiles, and their company."
+    },
+    {
+      "name": "hunter_email_verifier",
+      "group": "Verification",
+      "access": "read",
+      "curated": true,
+      "summary": "Verify whether a single email address is valid and deliverable."
+    },
+    {
+      "name": "hunter_delete_leads_list",
+      "group": "Leads lists",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a leads list by id."
+    },
+    {
+      "name": "hunter_favorite_leads_list",
+      "group": "Leads lists",
+      "access": "write",
+      "curated": false,
+      "summary": "Mark a leads list as a favorite (pins it in the Hunter UI)."
+    },
+    {
+      "name": "hunter_get_leads_list",
+      "group": "Leads lists",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one leads list by id, including its metadata and lead count."
+    },
+    {
+      "name": "hunter_unfavorite_leads_list",
+      "group": "Leads lists",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove the favorite mark from a leads list."
+    },
+    {
+      "name": "hunter_update_leads_list",
+      "group": "Leads lists",
+      "access": "write",
+      "curated": false,
+      "summary": "Rename a leads list by id."
+    },
+    {
+      "name": "hunter_delete_lead",
+      "group": "Leads",
+      "access": "write",
+      "curated": false,
+      "summary": "Permanently delete a saved lead by id."
+    },
+    {
+      "name": "hunter_cancel_campaign_recipients",
+      "group": "Campaigns",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel the emails scheduled to be sent to specific recipients in a campaign (removes them from the remaining sequence)."
+    },
+    {
+      "name": "hunter_create_api_key",
+      "group": "API keys",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new API key."
+    },
+    {
+      "name": "hunter_create_custom_attribute",
+      "group": "Custom attributes",
+      "access": "write",
+      "curated": false,
+      "summary": "Define a new custom attribute for your leads."
+    },
+    {
+      "name": "hunter_delete_api_key",
+      "group": "API keys",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an API key by id."
+    },
+    {
+      "name": "hunter_delete_custom_attribute",
+      "group": "Custom attributes",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a custom attribute definition."
+    },
+    {
+      "name": "hunter_list_api_keys",
+      "group": "API keys",
+      "access": "read",
+      "curated": false,
+      "summary": "List the API keys on your account (the key tokens are masked)."
+    },
+    {
+      "name": "hunter_list_custom_attributes",
+      "group": "Custom attributes",
+      "access": "read",
+      "curated": false,
+      "summary": "List the custom attributes defined for your leads (the extra fields beyond the built-in ones)."
+    },
+    {
+      "name": "hunter_update_api_key",
+      "group": "API keys",
+      "access": "write",
+      "curated": false,
+      "summary": "Rename an API key."
+    },
+    {
+      "name": "hunter_update_custom_attribute",
+      "group": "Custom attributes",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a custom attribute definition (e.g. rename it or change its options)."
+    },
+    {
+      "name": "hunter_get_connected_app",
+      "group": "Connected apps",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one connected app with its field mappings."
+    },
+    {
+      "name": "hunter_get_usage",
+      "group": "Account",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the current billing period's usage and remaining requests, broken down by request type."
+    },
+    {
+      "name": "hunter_list_connected_apps",
+      "group": "Connected apps",
+      "access": "read",
+      "curated": false,
+      "summary": "List the third-party apps connected to your Hunter account (CRMs, email tools, automation)."
+    },
+    {
+      "name": "hunter_list_team_members",
+      "group": "Account",
+      "access": "read",
+      "curated": false,
+      "summary": "List the members of your Hunter team, with their ids, names, and emails."
+    },
+    {
+      "name": "hunter_push_leads_to_connected_app",
+      "group": "Connected apps",
+      "access": "write",
+      "curated": false,
+      "summary": "Sync leads to a connected CRM/app asynchronously."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Lead added",
+      "description": "A new lead is saved to your Hunter lead store."
+    },
+    {
+      "label": "Lead list created",
+      "description": "A new lead list is set up."
+    },
+    {
+      "label": "Campaign created",
+      "description": "A new cold email campaign is created."
+    },
+    {
+      "label": "Recipient added to a campaign",
+      "description": "A lead is queued into one of your email campaigns."
+    },
+    {
+      "label": "Custom lead field created",
+      "description": "A new custom attribute is added for leads."
+    },
+    {
+      "label": "Team member added",
+      "description": "Someone new joins your Hunter team."
+    },
+    {
+      "label": "App connected",
+      "description": "A CRM or other app is connected to your Hunter account."
+    },
+    {
+      "label": "API key created",
+      "description": "A new API key is generated on the account."
+    },
+    {
+      "label": "Search credits running low",
+      "description": "Remaining searches or verifications for the month fall below your limit."
+    }
+  ],
+  "fields": [
+    {
+      "label": "API key",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://hunter.io/api-documentation/v2",
+  "prompts": [
+    {
+      "prompt": "Pull every address at acme.com and tell me each person's role and seniority",
+      "tools": [
+        "domain_search",
+        "person_enrichment"
+      ],
+      "answer": "Found 17 addresses at acme.com. Dana Whitfield is VP of Sales, a senior leader. Marcus Lee is Head of Marketing and Priya Nair is a Marketing Manager. 11 of the addresses were verified."
+    },
+    {
+      "prompt": "Check the last 50 leads I saved for dead email addresses and flag them",
+      "tools": [
+        "list_leads",
+        "email_verifier",
+        "update_lead"
+      ],
+      "answer": "Done. I checked your last 50 saved leads: 41 are valid, 6 are risky and 3 are invalid. All 9 are flagged in your list so you can clean them."
+    },
+    {
+      "prompt": "Find the head of marketing at acme.com, verify the address, then save them to my Q3 list",
+      "tools": [
+        "email_finder",
+        "email_verifier",
+        "list_leads_lists",
+        "create_lead"
+      ],
+      "answer": "Done. Acme's head of marketing, Marcus Lee, was found at marcus@acme.com, and the address verified as valid. He is now saved to your Q3 list."
+    },
+    {
+      "prompt": "Which leads in my Q3 list are already queued in the outbound campaign",
+      "tools": [
+        "list_leads_lists",
+        "list_leads",
+        "list_campaigns",
+        "list_campaign_recipients"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Hunter?",
+      "a": "Yes. Awwtomation hosts a Hunter MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Hunter to Claude?",
+      "a": "Connect Hunter in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Hunter with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Hunter. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Hunter?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Do I need to set up a Hunter OAuth app or client secret?",
+      "a": "No. The connect form asks for one thing, an API key, and there is no OAuth app, client secret, or redirect URL to configure. Copy the key from the Hunter dashboard: go to hunter.io, sign in, open your account menu, then API. Paste it and the connection is live."
+    },
+    {
+      "q": "Which Hunter account and team does the connection cover?",
+      "a": "The MCP server is locked to the single Hunter account that owns the API key you pasted, so the agent sees exactly what that account sees and nothing beyond it. Team context is still readable through hunter_list_team_members, which returns the ids, names, and emails of the people on your team. If you need a different account's data, connect that account's key separately."
+    },
+    {
+      "q": "Does the agent spend my Hunter search and verification credits?",
+      "a": "Yes. Address lookups, verifications, and enrichment draw on your Hunter account's own monthly allowance, so an agent left to fan out over a large list will consume it the same way you would. The exception is hunter_email_count, which reports how many addresses Hunter holds for a company without consuming a credit, so the agent can gauge coverage before committing to hunter_domain_search. hunter_get_usage breaks the current billing period down by request type, hunter_get_account shows the plan and reset date, and the Search credits running low trigger fires when the remaining searches or verifications fall below your limit."
+    }
+  ]
+}

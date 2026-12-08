@@ -1,0 +1,1594 @@
+{
+  "slug": "greenhouse",
+  "name": "Greenhouse",
+  "logo": "/connections/greenhouse.svg",
+  "category": "ops",
+  "categoryLabel": "Operations",
+  "color": "#23a47f",
+  "seoTitle": "Greenhouse MCP Server: Connect to Claude & ChatGPT",
+  "description": "Hosted Greenhouse MCP server for Claude, ChatGPT and Cursor. Candidates, applications, jobs, interviews, scorecards. Read-only to start, free plan.",
+  "h1": "Greenhouse MCP server",
+  "tagline": "Candidates, applications, jobs, interviews, scorecards, offers and notes in the Greenhouse Recruiting account you connect.",
+  "heroSub": "Ask where a candidate stands, see which jobs are stalling and who has gone quiet, move people between stages, log notes and read scorecards, all in the Greenhouse account your hiring team already uses.",
+  "answer": "Yes, Greenhouse works with MCP. Connect Greenhouse to Awwtomation with the API key or token Greenhouse issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 201 Greenhouse tools, read-only until you allow writes.",
+  "intro": [
+    "Every documented operation in Greenhouse's Harvest API, with the everyday hiring tools loaded by default and the rest, from approvals and custom fields to prospect pools, your public job boards and the audit log, one search away.",
+    "Teams use it to keep projects, people and schedules moving without switching tabs: the assistant reads Greenhouse, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "As a Greenhouse Site Admin, open Configure, then Dev Center, then API Credentials, and create a credential with the API type Harvest V3 (OAuth). Copy the Client ID and Client secret into Awwtomation, then tick what the AI may do under Manage scopes. There is no app to review and nothing to deploy.",
+  "boundaryStep": "Moving, rejecting and hiring candidates and everything else that edits Greenhouse are writes and wait until an owner or admin allows write actions; new connections start read-only. The scopes you tick on the credential are a second limit that Greenhouse enforces itself. Moves and rejections can email candidates, so the AI is told to ask first.",
+  "stats": {
+    "tools": 201,
+    "read": 95,
+    "write": 106,
+    "groups": 41,
+    "triggers": 20
+  },
+  "groups": [
+    "Public job board",
+    "Applications",
+    "Users",
+    "Candidates",
+    "Blocked spam sources",
+    "Composites",
+    "Custom field options",
+    "Openings",
+    "Approval flows",
+    "Jobs",
+    "Custom fields",
+    "Departments"
+  ],
+  "tools": [
+    {
+      "name": "greenhouse_create_application",
+      "group": "Applications",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a new application for an existing candidate."
+    },
+    {
+      "name": "greenhouse_hire_application",
+      "group": "Applications",
+      "access": "write",
+      "curated": true,
+      "summary": "Mark an application as hired and close out the matching opening on the job."
+    },
+    {
+      "name": "greenhouse_list_applications",
+      "group": "Applications",
+      "access": "read",
+      "curated": true,
+      "summary": "Applications represent a candidate's journey on a specific job, the bridge between a candidate (person) and a job."
+    },
+    {
+      "name": "greenhouse_list_users",
+      "group": "Users",
+      "access": "read",
+      "curated": true,
+      "summary": "Users are the Greenhouse accounts inside your organization, recruiters, hiring managers, interviewers, coordinators, sourcers, and site admins."
+    },
+    {
+      "name": "greenhouse_move_application",
+      "group": "Applications",
+      "access": "write",
+      "curated": true,
+      "summary": "Advance the candidate to a new interview stage."
+    },
+    {
+      "name": "greenhouse_search_applications",
+      "group": "Applications",
+      "access": "read",
+      "curated": true,
+      "summary": "Search applications through Greenhouse's full-text candidate search index, returning the same application shape as GET /v3/applications with richer pipeline filters (job status, department, office, hiring team, candidate tag, stage outcome, etc.)."
+    },
+    {
+      "name": "greenhouse_unreject_application",
+      "group": "Applications",
+      "access": "write",
+      "curated": true,
+      "summary": "Reverse a rejection, putting the application back into the in-process state on the stage it was rejected from."
+    },
+    {
+      "name": "greenhouse_update_application",
+      "group": "Applications",
+      "access": "write",
+      "curated": true,
+      "summary": "Patch attribution and metadata fields on an existing application (source, referrer, recruiter, coordinator, prospect pool/stage, rejection date, custom fields)."
+    },
+    {
+      "name": "greenhouse_create_candidate",
+      "group": "Candidates",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a new candidate profile in your organization."
+    },
+    {
+      "name": "greenhouse_list_candidates",
+      "group": "Candidates",
+      "access": "read",
+      "curated": true,
+      "summary": "Candidates are the people your organization is recruiting, both active applicants and prospects."
+    },
+    {
+      "name": "greenhouse_search_candidates",
+      "group": "Candidates",
+      "access": "read",
+      "curated": true,
+      "summary": "Search candidates through Greenhouse's full-text candidate search index, returning the same candidate shape as GET /v3/candidates with richer pipeline filters (job, stage, recruiter, coordinator, source, candidate tag, prospect pool, etc.)."
+    },
+    {
+      "name": "greenhouse_update_candidate",
+      "group": "Candidates",
+      "access": "write",
+      "curated": true,
+      "summary": "Patch an existing candidate's profile fields."
+    },
+    {
+      "name": "greenhouse_candidate_overview",
+      "group": "Composites",
+      "access": "read",
+      "curated": true,
+      "summary": "Everything about one candidate in one call: profile, every application with its job and stage, recent notes, scorecards, interviews and the list of files."
+    },
+    {
+      "name": "greenhouse_download_attachment",
+      "group": "Composites",
+      "access": "read",
+      "curated": true,
+      "summary": "Read a file on a candidate: a resume, cover letter, take-home test or offer document."
+    },
+    {
+      "name": "greenhouse_get_bulk_results",
+      "group": "Composites",
+      "access": "read",
+      "curated": true,
+      "summary": "Read the row-by-row results of a finished bulk job, to see which rows failed and why."
+    },
+    {
+      "name": "greenhouse_get_record",
+      "group": "Composites",
+      "access": "read",
+      "curated": true,
+      "summary": "Fetch ONE Greenhouse record by id: a candidate, application, job, offer, scorecard, interview, user, note or any other resource."
+    },
+    {
+      "name": "greenhouse_job_pipeline",
+      "group": "Composites",
+      "access": "read",
+      "curated": true,
+      "summary": "See how a job's hiring is going: each interview stage in order, how many active candidates sit in it, and who has had no activity for stalled_days (default 14), oldest first."
+    },
+    {
+      "name": "greenhouse_list_openings",
+      "group": "Openings",
+      "access": "read",
+      "curated": true,
+      "summary": "Openings are the individual headcount slots beneath a job, one opening per seat you intend to hire for."
+    },
+    {
+      "name": "greenhouse_move_application_to_stage",
+      "group": "Composites",
+      "access": "write",
+      "curated": true,
+      "summary": "Move a candidate's application to another stage of the same job, by stage name, or to the next stage if you name none."
+    },
+    {
+      "name": "greenhouse_reject_application_by_reason",
+      "group": "Composites",
+      "access": "write",
+      "curated": true,
+      "summary": "Reject a candidate's application with a reason given by name."
+    },
+    {
+      "name": "greenhouse_list_jobs",
+      "group": "Jobs",
+      "access": "read",
+      "curated": true,
+      "summary": "Jobs are the open requisitions and hiring plans your organization is recruiting against."
+    },
+    {
+      "name": "greenhouse_search_jobs",
+      "group": "Jobs",
+      "access": "read",
+      "curated": true,
+      "summary": "Search jobs by free-text term, returning the same job shape as GET /v3/jobs with hiring-team and custom-field filters (assigned user and role, department, office, external posting, custom field answer, templates)."
+    },
+    {
+      "name": "greenhouse_update_job",
+      "group": "Jobs",
+      "access": "write",
+      "curated": true,
+      "summary": "Patch an existing job's editable fields."
+    },
+    {
+      "name": "greenhouse_create_interview",
+      "group": "Interviews",
+      "access": "write",
+      "curated": true,
+      "summary": "Record an interview that is already scheduled on an external calendar against a candidate's application at a specific slot on the job's interview plan."
+    },
+    {
+      "name": "greenhouse_create_note",
+      "group": "Notes",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a candidate note, log an email, or record an activity-feed entry on a candidate."
+    },
+    {
+      "name": "greenhouse_list_departments",
+      "group": "Departments",
+      "access": "read",
+      "curated": true,
+      "summary": "Departments are the organizational units jobs are assigned to (e.g. Engineering, Marketing)."
+    },
+    {
+      "name": "greenhouse_list_interviews",
+      "group": "Interviews",
+      "access": "read",
+      "curated": true,
+      "summary": "Interviews are scheduled interview events on a candidate's application, each row pairs an application with a slot on the job's interview plan (the job_interview) and carries the start/end time, location, organizer, video conferencing link, and lifecycle status."
+    },
+    {
+      "name": "greenhouse_list_notes",
+      "group": "Notes",
+      "access": "read",
+      "curated": true,
+      "summary": "Notes are free-form entries on a candidate's profile, candidate notes, logged emails, system activity, interview feedback, and other entries that appear in the candidate activity feed."
+    },
+    {
+      "name": "greenhouse_list_offices",
+      "group": "Offices",
+      "access": "read",
+      "curated": true,
+      "summary": "Offices are the organization's recruiting locations (e.g. San Francisco, New York, Remote (US)) and the foundational scoping unit for jobs, candidates, custom-field visibility, and pay-range display."
+    },
+    {
+      "name": "greenhouse_update_interview",
+      "group": "Interviews",
+      "access": "write",
+      "curated": true,
+      "summary": "Patch a scheduled interview's time, location, video conferencing link, external calendar event id, or interviewer panel."
+    },
+    {
+      "name": "greenhouse_create_applied_candidate_tag",
+      "group": "Applied candidate tags",
+      "access": "write",
+      "curated": true,
+      "summary": "Apply an existing tag to a candidate."
+    },
+    {
+      "name": "greenhouse_create_attachment",
+      "group": "Attachments",
+      "access": "write",
+      "curated": true,
+      "summary": "Attach a file to an existing application."
+    },
+    {
+      "name": "greenhouse_list_attachments",
+      "group": "Attachments",
+      "access": "read",
+      "curated": true,
+      "summary": "Attachments are files associated with an application, resumes, cover letters, take-home tests, offer documents, e-signed agreements, and other supporting documents."
+    },
+    {
+      "name": "greenhouse_list_candidate_tags",
+      "group": "Candidate tags",
+      "access": "read",
+      "curated": true,
+      "summary": "Candidate tags are the org-wide library of tag names available to apply to candidates (e.g. engineering, referral, 2026-grad)."
+    },
+    {
+      "name": "greenhouse_list_job_posts",
+      "group": "Job posts",
+      "access": "read",
+      "curated": true,
+      "summary": "Job posts are the candidate-facing listings of a job."
+    },
+    {
+      "name": "greenhouse_list_offers",
+      "group": "Offers",
+      "access": "read",
+      "curated": true,
+      "summary": "Offers are the formal job offers extended to a candidate's application."
+    },
+    {
+      "name": "greenhouse_list_scorecards",
+      "group": "Scorecards",
+      "access": "read",
+      "curated": true,
+      "summary": "Scorecards are the per-interview evaluations that interviewers fill out: overall recommendation, key takeaways, private and public notes, and ratings on the interview kit's focus attributes."
+    },
+    {
+      "name": "greenhouse_update_offer",
+      "group": "Offers",
+      "access": "write",
+      "curated": true,
+      "summary": "Patch fields on an existing offer."
+    },
+    {
+      "name": "greenhouse_list_rejection_reasons",
+      "group": "Rejection reasons",
+      "access": "read",
+      "curated": true,
+      "summary": "Rejection reasons are the organization-defined dictionary of outcomes recorded when an application is rejected (e.g. Not a cultural fit, Lacking skill(s)/qualification(s), Wasn't interested, Didn't like offer, Spam)."
+    },
+    {
+      "name": "greenhouse_list_application_stages",
+      "group": "Application stages",
+      "access": "read",
+      "curated": true,
+      "summary": "Application stages are the rows that make up a candidate's stage history on an application, one row per interview stage the application has occupied, with entered_at and exited_at timestamps."
+    },
+    {
+      "name": "greenhouse_list_job_interview_stages",
+      "group": "Everything else",
+      "access": "read",
+      "curated": true,
+      "summary": "Interview stages are the steps of a job's interview plan, for example Application Review, Phone Screen, Onsite, and Offer."
+    },
+    {
+      "name": "greenhouse_list_sources",
+      "group": "Everything else",
+      "access": "read",
+      "curated": true,
+      "summary": "Sources are the organization-defined dictionary of channels through which candidates enter the pipeline, job boards (e.g. LinkedIn, Indeed), agencies, referrals, internal applicants, prospecting tools, events, and other ways an application is attributed."
+    },
+    {
+      "name": "greenhouse_get_public_department",
+      "group": "Public job board",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one department on a public job board, with its published jobs."
+    },
+    {
+      "name": "greenhouse_get_public_job",
+      "group": "Public job board",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one published job post as candidates see it."
+    },
+    {
+      "name": "greenhouse_get_public_job_board",
+      "group": "Public job board",
+      "access": "read",
+      "curated": false,
+      "summary": "Read a public job board's name and intro text, as candidates see it."
+    },
+    {
+      "name": "greenhouse_get_public_office",
+      "group": "Public job board",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one office on a public job board, with its published jobs."
+    },
+    {
+      "name": "greenhouse_get_public_section",
+      "group": "Public job board",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one prospect post section of a public job board."
+    },
+    {
+      "name": "greenhouse_list_public_degrees",
+      "group": "Public job board",
+      "access": "read",
+      "curated": false,
+      "summary": "List the degrees an application form offers."
+    },
+    {
+      "name": "greenhouse_list_public_departments",
+      "group": "Public job board",
+      "access": "read",
+      "curated": false,
+      "summary": "List a public job board's departments with the jobs published in each."
+    },
+    {
+      "name": "greenhouse_list_public_disciplines",
+      "group": "Public job board",
+      "access": "read",
+      "curated": false,
+      "summary": "List the disciplines an application form offers."
+    },
+    {
+      "name": "greenhouse_list_public_jobs",
+      "group": "Public job board",
+      "access": "read",
+      "curated": false,
+      "summary": "List the jobs published on a public job board, as candidates see them."
+    },
+    {
+      "name": "greenhouse_list_public_offices",
+      "group": "Public job board",
+      "access": "read",
+      "curated": false,
+      "summary": "List a public job board's offices with the jobs published in each."
+    },
+    {
+      "name": "greenhouse_list_public_schools",
+      "group": "Public job board",
+      "access": "read",
+      "curated": false,
+      "summary": "List the schools an application form offers."
+    },
+    {
+      "name": "greenhouse_list_public_sections",
+      "group": "Public job board",
+      "access": "read",
+      "curated": false,
+      "summary": "List the prospect post sections of a public job board."
+    },
+    {
+      "name": "greenhouse_submit_job_application",
+      "group": "Public job board",
+      "access": "write",
+      "curated": false,
+      "summary": "Submit an application to a published job post, the way the careers page does."
+    },
+    {
+      "name": "greenhouse_activate_user",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Reactivate a previously deactivated user so they can sign in to Greenhouse and be assigned to new jobs again."
+    },
+    {
+      "name": "greenhouse_bulk_activate_users",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Reactivate up to the bulk-endpoint cap of users in a single request."
+    },
+    {
+      "name": "greenhouse_bulk_create_users",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Create up to the bulk-endpoint cap of users in a single request."
+    },
+    {
+      "name": "greenhouse_bulk_deactivate_users",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Deactivate up to the bulk-endpoint cap of users in a single request."
+    },
+    {
+      "name": "greenhouse_bulk_move_applications",
+      "group": "Applications",
+      "access": "write",
+      "curated": false,
+      "summary": "Move many applications between stages, or to other jobs, in a single request."
+    },
+    {
+      "name": "greenhouse_bulk_revoke_user_permissions",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Demote up to the bulk-endpoint cap of site admins to Basic users in a single request."
+    },
+    {
+      "name": "greenhouse_bulk_update_users",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Update up to the bulk-endpoint cap of users in a single request."
+    },
+    {
+      "name": "greenhouse_convert_prospect_to_candidate",
+      "group": "Applications",
+      "access": "write",
+      "curated": false,
+      "summary": "Promote a prospect application to a candidate application on a specific job."
+    },
+    {
+      "name": "greenhouse_create_user",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new Greenhouse user in your organization."
+    },
+    {
+      "name": "greenhouse_deactivate_user",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Deactivate a Greenhouse user."
+    },
+    {
+      "name": "greenhouse_delete_application",
+      "group": "Applications",
+      "access": "write",
+      "curated": false,
+      "summary": "Permanently delete a single application, along with its interview stages, scorecards, rejection details, and prospect details."
+    },
+    {
+      "name": "greenhouse_reject_application",
+      "group": "Applications",
+      "access": "write",
+      "curated": false,
+      "summary": "Reject an application and record the reason."
+    },
+    {
+      "name": "greenhouse_revoke_user_permissions",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Demote a Site Admin to a Basic user, removing their organization-wide access."
+    },
+    {
+      "name": "greenhouse_update_user",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Patch an existing user's profile fields."
+    },
+    {
+      "name": "greenhouse_anonymize_candidate",
+      "group": "Candidates",
+      "access": "write",
+      "curated": false,
+      "summary": "Anonymize selected categories of personally identifiable data on a candidate (for GDPR, CCPA, or other right-to-be-forgotten requests)."
+    },
+    {
+      "name": "greenhouse_bulk_create_candidates",
+      "group": "Candidates",
+      "access": "write",
+      "curated": false,
+      "summary": "Asynchronously create many candidate profiles in a single call, typically for HRIS sync workflows that create a batch of candidates at once."
+    },
+    {
+      "name": "greenhouse_delete_candidate",
+      "group": "Candidates",
+      "access": "write",
+      "curated": false,
+      "summary": "Permanently delete a candidate and all of their applications, attachments, scorecards, notes, and other associated records."
+    },
+    {
+      "name": "greenhouse_merge_candidates",
+      "group": "Candidates",
+      "access": "write",
+      "curated": false,
+      "summary": "Merge two candidate profiles by collapsing the candidate identified by secondary_candidate_id into the candidate at {id}."
+    },
+    {
+      "name": "greenhouse_bulk_create_blocked_spam_sources",
+      "group": "Blocked spam sources",
+      "access": "write",
+      "curated": false,
+      "summary": "Adds multiple blocked spam sources in a single request, typically used to sync the blocklist from an external security tool."
+    },
+    {
+      "name": "greenhouse_bulk_create_custom_field_options",
+      "group": "Custom field options",
+      "access": "write",
+      "curated": false,
+      "summary": "Asynchronously add many options at once, typically for HRIS sync workflows that replace or extend a dropdown's option set in a single pass."
+    },
+    {
+      "name": "greenhouse_bulk_create_openings",
+      "group": "Openings",
+      "access": "write",
+      "curated": false,
+      "summary": "Asynchronously add many openings across one or more jobs in a single call, typically for HRIS sync workflows that open or extend headcount on a batch of requisitions."
+    },
+    {
+      "name": "greenhouse_bulk_delete_blocked_spam_sources",
+      "group": "Blocked spam sources",
+      "access": "write",
+      "curated": false,
+      "summary": "Removes multiple blocked spam sources in a single request, identified by id."
+    },
+    {
+      "name": "greenhouse_bulk_delete_custom_field_options",
+      "group": "Custom field options",
+      "access": "write",
+      "curated": false,
+      "summary": "Asynchronously archive many options at once by id."
+    },
+    {
+      "name": "greenhouse_bulk_delete_openings",
+      "group": "Openings",
+      "access": "write",
+      "curated": false,
+      "summary": "Asynchronously remove many openings in a single call."
+    },
+    {
+      "name": "greenhouse_bulk_update_blocked_spam_sources",
+      "group": "Blocked spam sources",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the note on multiple blocked spam sources in a single request."
+    },
+    {
+      "name": "greenhouse_bulk_update_custom_field_options",
+      "group": "Custom field options",
+      "access": "write",
+      "curated": false,
+      "summary": "Asynchronously edit the label, sort order, or external id of many options in one call, most often used to reorder a dropdown after an upstream HRIS reshuffle or to rename options en masse."
+    },
+    {
+      "name": "greenhouse_bulk_update_openings",
+      "group": "Openings",
+      "access": "write",
+      "curated": false,
+      "summary": "Asynchronously patch many openings in a single call, commonly for HRIS integrations that close batches of headcount with status: \"closed\" and close_reason_id, or reconcile partner opening_id values after a sync."
+    },
+    {
+      "name": "greenhouse_create_blocked_spam_source",
+      "group": "Blocked spam sources",
+      "access": "write",
+      "curated": false,
+      "summary": "Adds a new IP address, CIDR range, email address, or email domain to the organization's spam blocklist."
+    },
+    {
+      "name": "greenhouse_create_custom_field_option",
+      "group": "Custom field options",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a new selectable value to a single_select or multi_select custom field."
+    },
+    {
+      "name": "greenhouse_create_opening",
+      "group": "Openings",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a new headcount slot to an existing job."
+    },
+    {
+      "name": "greenhouse_delete_blocked_spam_source",
+      "group": "Blocked spam sources",
+      "access": "write",
+      "curated": false,
+      "summary": "Removes a blocked spam source."
+    },
+    {
+      "name": "greenhouse_delete_custom_field_option",
+      "group": "Custom field options",
+      "access": "write",
+      "curated": false,
+      "summary": "Archive a custom field option so it can no longer be selected on new records."
+    },
+    {
+      "name": "greenhouse_delete_opening",
+      "group": "Openings",
+      "access": "write",
+      "curated": false,
+      "summary": "Permanently remove an opening from its job."
+    },
+    {
+      "name": "greenhouse_list_blocked_spam_sources",
+      "group": "Blocked spam sources",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists the IP addresses, CIDR ranges, email addresses, and email domains the organization has blocked from submitting applications."
+    },
+    {
+      "name": "greenhouse_list_custom_field_options",
+      "group": "Custom field options",
+      "access": "read",
+      "curated": false,
+      "summary": "Custom field options are the selectable values on a single_select or multi_select custom field, each row belongs to exactly one custom field via custom_field_id."
+    },
+    {
+      "name": "greenhouse_update_blocked_spam_source",
+      "group": "Blocked spam sources",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the note on a blocked spam source."
+    },
+    {
+      "name": "greenhouse_update_custom_field_option",
+      "group": "Custom field options",
+      "access": "write",
+      "curated": false,
+      "summary": "Edit the display label, sort order, or external id of an existing custom field option."
+    },
+    {
+      "name": "greenhouse_update_opening",
+      "group": "Openings",
+      "access": "write",
+      "curated": false,
+      "summary": "Patch an existing opening's editable fields, or change its status."
+    },
+    {
+      "name": "greenhouse_bulk_create_jobs",
+      "group": "Jobs",
+      "access": "write",
+      "curated": false,
+      "summary": "Asynchronously create many jobs in a single call, typically for HRIS sync workflows that open a batch of requisitions at once."
+    },
+    {
+      "name": "greenhouse_create_approval_flow",
+      "group": "Approval flows",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a multi-step approval flow on a job (and optionally a specific offer), seeded with the supplied approver groups."
+    },
+    {
+      "name": "greenhouse_create_job",
+      "group": "Jobs",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new job from an existing template."
+    },
+    {
+      "name": "greenhouse_list_approval_flows",
+      "group": "Approval flows",
+      "access": "read",
+      "curated": false,
+      "summary": "Approval flows are the multi-step approval definitions attached to a job or to a candidate's offer."
+    },
+    {
+      "name": "greenhouse_replace_approval_flow_approver_groups",
+      "group": "Approval flows",
+      "access": "write",
+      "curated": false,
+      "summary": "Wholesale-replace the ordered tiers of approvers on an existing approval flow, the V3 equivalent of rebuilding the flow's structure from an external HRIS."
+    },
+    {
+      "name": "greenhouse_request_approval_flow_approvals",
+      "group": "Approval flows",
+      "access": "write",
+      "curated": false,
+      "summary": "Start an existing pending approval flow by emailing its initial approver(s) and recording who requested the approvals."
+    },
+    {
+      "name": "greenhouse_update_approval_flow",
+      "group": "Approval flows",
+      "access": "write",
+      "curated": false,
+      "summary": "Toggle whether an existing approval flow is sequential (approver groups resolve one at a time in sort_order) or parallel (all groups activate at once)."
+    },
+    {
+      "name": "greenhouse_bulk_create_user_job_permissions",
+      "group": "User job permissions",
+      "access": "write",
+      "curated": false,
+      "summary": "Asynchronously grant Job Admin roles on specific jobs to many users in a single call."
+    },
+    {
+      "name": "greenhouse_bulk_update_departments",
+      "group": "Departments",
+      "access": "write",
+      "curated": false,
+      "summary": "Asynchronously update many departments in a single request."
+    },
+    {
+      "name": "greenhouse_bulk_update_offices",
+      "group": "Offices",
+      "access": "write",
+      "curated": false,
+      "summary": "Update up to the bulk-endpoint cap of offices in a single request."
+    },
+    {
+      "name": "greenhouse_create_custom_field",
+      "group": "Custom fields",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a new custom field to your organization's dictionary."
+    },
+    {
+      "name": "greenhouse_create_department",
+      "group": "Departments",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a department in the caller's organization."
+    },
+    {
+      "name": "greenhouse_create_job_note",
+      "group": "Job notes",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a free-form note attached to a job."
+    },
+    {
+      "name": "greenhouse_create_office",
+      "group": "Offices",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new office for the organization."
+    },
+    {
+      "name": "greenhouse_create_user_job_permission",
+      "group": "User job permissions",
+      "access": "write",
+      "curated": false,
+      "summary": "Grant an user a Job Admin role on a single job."
+    },
+    {
+      "name": "greenhouse_delete_custom_field",
+      "group": "Custom fields",
+      "access": "write",
+      "curated": false,
+      "summary": "Permanently delete a custom field from your organization's dictionary, along with all stored values on parent records (jobs, offers, candidates, applications, etc.) and any associated custom_field_options."
+    },
+    {
+      "name": "greenhouse_delete_interview",
+      "group": "Interviews",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel and delete a scheduled interview."
+    },
+    {
+      "name": "greenhouse_delete_job_note",
+      "group": "Job notes",
+      "access": "write",
+      "curated": false,
+      "summary": "Permanently delete a job note."
+    },
+    {
+      "name": "greenhouse_delete_note",
+      "group": "Notes",
+      "access": "write",
+      "curated": false,
+      "summary": "Permanently delete a candidate note."
+    },
+    {
+      "name": "greenhouse_delete_user_job_permission",
+      "group": "User job permissions",
+      "access": "write",
+      "curated": false,
+      "summary": "Revoke a single user job permission by id, removing that user's Job Admin role on the job."
+    },
+    {
+      "name": "greenhouse_list_custom_fields",
+      "group": "Custom fields",
+      "access": "read",
+      "curated": false,
+      "summary": "Custom fields are the org-defined dictionary of structured data your organization layers onto core resources, jobs, offers, openings, candidates, applications, and users."
+    },
+    {
+      "name": "greenhouse_list_job_notes",
+      "group": "Job notes",
+      "access": "read",
+      "curated": false,
+      "summary": "Job notes are free-form, organization-internal notes attached to a job (the requisition)."
+    },
+    {
+      "name": "greenhouse_list_user_job_permissions",
+      "group": "User job permissions",
+      "access": "read",
+      "curated": false,
+      "summary": "User job permissions are the per-user, per-job access grants that pair an user with a Job Admin role on a specific job."
+    },
+    {
+      "name": "greenhouse_update_custom_field",
+      "group": "Custom fields",
+      "access": "write",
+      "curated": false,
+      "summary": "Edit the definition of an existing custom field."
+    },
+    {
+      "name": "greenhouse_update_department",
+      "group": "Departments",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an existing department's name, external_id, or position in the department tree."
+    },
+    {
+      "name": "greenhouse_update_job_note",
+      "group": "Job notes",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an existing job note."
+    },
+    {
+      "name": "greenhouse_update_note",
+      "group": "Notes",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a candidate note."
+    },
+    {
+      "name": "greenhouse_update_office",
+      "group": "Offices",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an existing office."
+    },
+    {
+      "name": "greenhouse_create_candidate_education",
+      "group": "Candidate educations",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a new education entry to a candidate's profile."
+    },
+    {
+      "name": "greenhouse_create_candidate_employment",
+      "group": "Candidate employments",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a new work history entry to a candidate's profile."
+    },
+    {
+      "name": "greenhouse_create_candidate_tag",
+      "group": "Candidate tags",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a new tag to your organization's candidate-tag dictionary."
+    },
+    {
+      "name": "greenhouse_create_custom_field_department",
+      "group": "Custom field departments",
+      "access": "write",
+      "curated": false,
+      "summary": "Restrict a custom field's visibility to one additional department."
+    },
+    {
+      "name": "greenhouse_create_custom_field_office",
+      "group": "Custom field offices",
+      "access": "write",
+      "curated": false,
+      "summary": "Restrict a custom field's visibility to one additional office."
+    },
+    {
+      "name": "greenhouse_create_future_job_permission",
+      "group": "Future job permissions",
+      "access": "write",
+      "curated": false,
+      "summary": "Grant an user a Job Admin role on future jobs matching an optional department and/or office scope."
+    },
+    {
+      "name": "greenhouse_create_job_hiring_manager",
+      "group": "Job hiring managers",
+      "access": "write",
+      "curated": false,
+      "summary": "Assign an user as a hiring manager on a job."
+    },
+    {
+      "name": "greenhouse_create_job_owner",
+      "group": "Job owners",
+      "access": "write",
+      "curated": false,
+      "summary": "Add an user to a job's hiring team as a recruiter, sourcer, or coordinator."
+    },
+    {
+      "name": "greenhouse_create_job_post",
+      "group": "Job posts",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new job post by duplicating an existing one."
+    },
+    {
+      "name": "greenhouse_create_job_post_location",
+      "group": "Job post locations",
+      "access": "write",
+      "curated": false,
+      "summary": "Attach a location to an existing job_post."
+    },
+    {
+      "name": "greenhouse_create_offer",
+      "group": "Offers",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new offer on an existing application."
+    },
+    {
+      "name": "greenhouse_create_scorecard",
+      "group": "Scorecards",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a scorecard for a given interview kit on a given application."
+    },
+    {
+      "name": "greenhouse_delete_applied_candidate_tag",
+      "group": "Applied candidate tags",
+      "access": "write",
+      "curated": false,
+      "summary": "Detach a single tag from a candidate."
+    },
+    {
+      "name": "greenhouse_delete_attachment",
+      "group": "Attachments",
+      "access": "write",
+      "curated": false,
+      "summary": "Permanently remove an attachment from its application."
+    },
+    {
+      "name": "greenhouse_delete_candidate_education",
+      "group": "Candidate educations",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a single education entry from a candidate's profile."
+    },
+    {
+      "name": "greenhouse_delete_candidate_employment",
+      "group": "Candidate employments",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a single employment entry from a candidate's profile."
+    },
+    {
+      "name": "greenhouse_delete_candidate_tag",
+      "group": "Candidate tags",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a tag from your organization's candidate-tag dictionary."
+    },
+    {
+      "name": "greenhouse_delete_custom_field_department",
+      "group": "Custom field departments",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a department from a custom field's visibility scope."
+    },
+    {
+      "name": "greenhouse_delete_custom_field_office",
+      "group": "Custom field offices",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove an office from a custom field's visibility scope."
+    },
+    {
+      "name": "greenhouse_delete_future_job_permission",
+      "group": "Future job permissions",
+      "access": "write",
+      "curated": false,
+      "summary": "Revoke a single future job permission by id."
+    },
+    {
+      "name": "greenhouse_delete_job_hiring_manager",
+      "group": "Job hiring managers",
+      "access": "write",
+      "curated": false,
+      "summary": "Unassign a hiring manager from a job by deleting the join row."
+    },
+    {
+      "name": "greenhouse_delete_job_owner",
+      "group": "Job owners",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove an user from the hiring team in one role by deleting the join row."
+    },
+    {
+      "name": "greenhouse_delete_job_post_location",
+      "group": "Job post locations",
+      "access": "write",
+      "curated": false,
+      "summary": "Detach a single location from a job post."
+    },
+    {
+      "name": "greenhouse_list_applied_candidate_tags",
+      "group": "Applied candidate tags",
+      "access": "read",
+      "curated": false,
+      "summary": "Applied candidate tags are the join rows between candidates and the organization's candidate-tag dictionary, one row per (candidate, tag) pair."
+    },
+    {
+      "name": "greenhouse_list_candidate_educations",
+      "group": "Candidate educations",
+      "access": "read",
+      "curated": false,
+      "summary": "Candidate educations are the school/degree/discipline entries on a candidate's profile, one row per education entry."
+    },
+    {
+      "name": "greenhouse_list_candidate_employments",
+      "group": "Candidate employments",
+      "access": "read",
+      "curated": false,
+      "summary": "Candidate employments are the work history entries on a candidate's profile, one row per employer/title the candidate has held."
+    },
+    {
+      "name": "greenhouse_list_custom_field_departments",
+      "group": "Custom field departments",
+      "access": "read",
+      "curated": false,
+      "summary": "A custom_field_department restricts a custom field's visibility to a single department, so the field only appears on jobs, offers, or candidates whose department matches."
+    },
+    {
+      "name": "greenhouse_list_custom_field_offices",
+      "group": "Custom field offices",
+      "access": "read",
+      "curated": false,
+      "summary": "A custom_field_office restricts a custom field's visibility to a single office, so the field only appears on jobs, openings, or offers whose office matches."
+    },
+    {
+      "name": "greenhouse_list_future_job_permissions",
+      "group": "Future job permissions",
+      "access": "read",
+      "curated": false,
+      "summary": "Future job permissions grant an user a Job Admin role on jobs that don't exist yet, when a new job is created in the matching department and/or office, the permission automatically assigns the user that role on the job."
+    },
+    {
+      "name": "greenhouse_list_job_hiring_managers",
+      "group": "Job hiring managers",
+      "access": "read",
+      "curated": false,
+      "summary": "Job hiring managers are users designated as hiring managers on a job, typically the subject-matter expert for the role who reviews candidates in the Hiring Manager Review stage and receives notifications about new applicants."
+    },
+    {
+      "name": "greenhouse_list_job_owners",
+      "group": "Job owners",
+      "access": "read",
+      "curated": false,
+      "summary": "Job owners are the recruiters, sourcers, and coordinators on a job's hiring team, the users who own sourcing, recruiting, and scheduling work for the role."
+    },
+    {
+      "name": "greenhouse_list_job_post_locations",
+      "group": "Job post locations",
+      "access": "read",
+      "curated": false,
+      "summary": "Job post locations are the join rows that attach one or more locations to a job_post, a multi-location posting (e.g. San Francisco, Remote (US), New York on a single role) has one row per location."
+    },
+    {
+      "name": "greenhouse_update_job_post",
+      "group": "Job posts",
+      "access": "write",
+      "curated": false,
+      "summary": "Edit a job post in place, change its public title, replace its HTML body, or transition its publication status between draft and live."
+    },
+    {
+      "name": "greenhouse_update_scorecard",
+      "group": "Scorecards",
+      "access": "write",
+      "curated": false,
+      "summary": "Patch an existing scorecard."
+    },
+    {
+      "name": "greenhouse_create_referrer",
+      "group": "Referrers",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a referrer that has no Greenhouse user account, such as an outside referrer, so applications can be credited to them."
+    },
+    {
+      "name": "greenhouse_create_user_email",
+      "group": "User emails",
+      "access": "write",
+      "curated": false,
+      "summary": "Attach an additional email address to a Greenhouse user, the V3 replacement for V1 POST /users/{id}/email_addresses."
+    },
+    {
+      "name": "greenhouse_get_bulk_request",
+      "group": "Bulk requests",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a single bulk request, including the per-row success and failure result files."
+    },
+    {
+      "name": "greenhouse_get_rejection_reason",
+      "group": "Rejection reasons",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a single rejection reason by id."
+    },
+    {
+      "name": "greenhouse_list_approver_groups",
+      "group": "Approver groups",
+      "access": "read",
+      "curated": false,
+      "summary": "Approver groups are the ordered tiers of approvers inside a single approval flow on a job or offer."
+    },
+    {
+      "name": "greenhouse_list_bulk_requests",
+      "group": "Bulk requests",
+      "access": "read",
+      "curated": false,
+      "summary": "Bulk requests track the asynchronous bulk operations submitted to Harvest V3."
+    },
+    {
+      "name": "greenhouse_list_referrers",
+      "group": "Referrers",
+      "access": "read",
+      "curated": false,
+      "summary": "Referrers are the people credited with bringing a candidate into the pipeline, typically employees making referrals, but also agency recruiters, LinkedIn recruiters, or any other party captured under \"Who Gets Credit\" on a candidate's application."
+    },
+    {
+      "name": "greenhouse_list_rejection_details",
+      "group": "Rejection details",
+      "access": "read",
+      "curated": false,
+      "summary": "Rejection details are the per-application rejection records, one row per rejected application, capturing who rejected it, when, why (the rejection reason), the linked rejection note, and any answers to the organization's rejection question custom fields."
+    },
+    {
+      "name": "greenhouse_list_user_emails",
+      "group": "User emails",
+      "access": "read",
+      "curated": false,
+      "summary": "User emails are the email addresses attached to a Greenhouse user."
+    },
+    {
+      "name": "greenhouse_replace_approver_in_group",
+      "group": "Approver groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Swap one approver in an approver group for another user without rebuilding the rest of the approval flow, the V3 replacement for V1 PUT /v1/approval_flows/{id}/approver_groups/{id}/replace_approver."
+    },
+    {
+      "name": "greenhouse_update_rejection_detail",
+      "group": "Rejection details",
+      "access": "write",
+      "curated": false,
+      "summary": "Patch the rejection reason or rejection question custom field answers on a rejected application without changing its rejected_at timestamp."
+    },
+    {
+      "name": "greenhouse_list_ai_opt_out_statuses",
+      "group": "AI opt out statuses",
+      "access": "read",
+      "curated": false,
+      "summary": "A candidate's decision to opt out of AI-assisted review (Talent Matching) for a specific job."
+    },
+    {
+      "name": "greenhouse_list_approvers",
+      "group": "Approvers",
+      "access": "read",
+      "curated": false,
+      "summary": "Approvers are the individual users assigned to approve a job, offer, or other approvable resource."
+    },
+    {
+      "name": "greenhouse_list_audit_log_events",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Read the audit log: who changed or looked at what in Greenhouse in the last 30 days."
+    },
+    {
+      "name": "greenhouse_list_candidate_attribute_types",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Candidate attribute types are the structured attribute dictionary on a job, the per-job catalog of evaluable traits (e.g. JavaScript, Leadership, Years of experience) that get rated on scorecards and that AI matching uses to score candidate fit."
+    },
+    {
+      "name": "greenhouse_list_close_reasons",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Close reasons are the organization-defined dictionary of outcomes recorded when an opening is closed (e.g. Hire - New Headcount, Hire - Backfill, On Hold, Not Filling)."
+    },
+    {
+      "name": "greenhouse_list_default_interviewers",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Default interviewers are the users pre-selected as the interview panel for a specific stage on a job."
+    },
+    {
+      "name": "greenhouse_list_demographic_answer_options",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Demographic answer options are the selectable choices on a demographic_question."
+    },
+    {
+      "name": "greenhouse_list_demographic_answers",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Demographic answers are individual applicant submissions to the organization's voluntary demographic questions on a job post, distinct from the federally-mandated EEOC questionnaire, which has its own resource."
+    },
+    {
+      "name": "greenhouse_list_demographic_question_sets",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Demographic question sets are named groupings of demographic_questions an organization attaches to a job post or candidate survey to collect self-reported applicant demographic data (e.g. for DE&I reporting)."
+    },
+    {
+      "name": "greenhouse_list_demographic_questions",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Demographic questions are the voluntary self-identification prompts applicants see on job posts and candidate surveys (separate from the EEOC questionnaire, which carries its own legally-mandated wording)."
+    },
+    {
+      "name": "greenhouse_list_eeoc",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "EEOC responses capture a candidate's voluntary self-identification of race, gender, veteran status, and disability status, collected via the federally-approved Equal Employment Opportunity Commission questionnaire."
+    },
+    {
+      "name": "greenhouse_list_email_templates",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Email templates are reusable subject/body pairs your organization uses to communicate with candidates, prospects, and the hiring team."
+    },
+    {
+      "name": "greenhouse_list_focus_candidate_attributes",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Focus candidate attributes are the subset of a job's job_candidate_attributes that an individual interview kit elevates as focus areas, the attributes Greenhouse highlights at the top of the interviewer's scorecard so they know which traits to prioritize for that interview."
+    },
+    {
+      "name": "greenhouse_list_interview_kits",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Interview kits are the per-job, per-slot evaluation packets interviewers see when conducting an interview, the instructions, exercises, scorecard questions, and focus attributes attached to one slot on one job's interview plan."
+    },
+    {
+      "name": "greenhouse_list_interview_media",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Interview media contains recordings and transcripts created by Greenhouse AI notetaking."
+    },
+    {
+      "name": "greenhouse_list_interviewer_tags",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Interviewer tags are organization-defined labels assigned to interviewer users, such as \"Bar Raiser,\" \"Diversity Trained,\" or \"Senior.\" They are surfaced as Interviewer Groups in the Greenhouse UI and used by schedulers to narrow the pool of interviewers when selecting one for a stage."
+    },
+    {
+      "name": "greenhouse_list_interviewers",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Interviewers are the panel members on actual scheduled interviews, each row pairs one interview with one user (or, for external attendees, one email address)."
+    },
+    {
+      "name": "greenhouse_list_job_board_custom_locations",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Job board custom locations are the curated list of location strings a site admin maintains for posting jobs to a given job board."
+    },
+    {
+      "name": "greenhouse_list_job_boards",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "A job board is a destination an organization publishes job posts to, either the organization's single internal board (visible only to signed-in employees) or one of its external boards (public careers site, embedded iFrame, or syndicated integration)."
+    },
+    {
+      "name": "greenhouse_list_job_candidate_attributes",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Job candidate attributes are the per-job instances of a job's candidate_attribute_types, one row for each evaluable trait (e.g. JavaScript, Leadership) configured on a specific job."
+    },
+    {
+      "name": "greenhouse_list_job_interviews",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Job interviews are the interview slots configured on a job's interview plan, the template definitions that say, for example, \"this job's Onsite stage has a 30-minute recruiter chat, a 45-minute hiring manager interview, and a take-home test.\" Each slot belongs to a job_interview_stage on a specific job and carries the default name, duration, scheduling type, and scorecard requirement."
+    },
+    {
+      "name": "greenhouse_list_job_post_searchable_locations",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Searchable locations are the individual geographic locations attached to a job post, one row per location, each with a formatted display string plus its component city, region (state/province), postal code, county, country, and latitude/longitude."
+    },
+    {
+      "name": "greenhouse_list_pay_input_ranges",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Pay input ranges are the per-job-post minimum and maximum values for a pay component (e.g. base salary, bonus) referenced by a pay transparency rule."
+    },
+    {
+      "name": "greenhouse_list_pay_inputs",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Pay inputs are the individual compensation components (e.g. Base Salary, Sign-on Bonus, Equity) that make up a Greenhouse pay transparency rule."
+    },
+    {
+      "name": "greenhouse_list_prospect_details",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "A prospect detail is the per-prospect record that captures where a candidate sits in the CRM: which prospect pool and stage they currently occupy, who owns them, and the department/office they are being considered for."
+    },
+    {
+      "name": "greenhouse_list_prospect_pool_stages",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Prospect pool stages are the smaller buckets inside a prospect pool that recruiters use to track where each passive prospect sits in their nurture process, for example Not Reviewed, In Discussion, or Keep Warm - Senior."
+    },
+    {
+      "name": "greenhouse_list_prospect_pools",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "A prospect pool is an organization-defined collection of prospects (candidates not yet attached to a specific job), typically used to manage talent communities and sourcing pipelines."
+    },
+    {
+      "name": "greenhouse_list_scorecard_candidate_attributes",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Scorecard candidate attributes are the per-scorecard ratings an interviewer captured on each focus attribute, what they thought of this candidate on each attribute on this scorecard."
+    },
+    {
+      "name": "greenhouse_list_scorecard_question_answer_options",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Scorecard question answer options are the join rows between a scorecard question answer and the option(s) selected for it, one row per (scorecard_question_answer_id, scorecard_question_option_id) pair."
+    },
+    {
+      "name": "greenhouse_list_scorecard_question_answers",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "A scorecard question answer is one interviewer's response to a single question on a scorecard."
+    },
+    {
+      "name": "greenhouse_list_scorecard_question_candidate_attributes",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Scorecard question candidate attributes are the join that tells an interviewer which focus attributes a given scorecard question is asking them to assess."
+    },
+    {
+      "name": "greenhouse_list_scorecard_question_options",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Scorecard question options are the multiple-choice values shown to interviewers for single_select and multi_select scorecard_questions."
+    },
+    {
+      "name": "greenhouse_list_scorecard_questions",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Scorecard questions are the prompts configured on an interview_kit that interviewers answer when submitting a scorecard."
+    },
+    {
+      "name": "greenhouse_list_tracking_links",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Tracking links are unique short URLs (e.g. https://grnh.se/<token>) that an organization shares to attribute candidates to a source, campaign URLs, referral links, employee outreach, social posts, and third-party board placements."
+    },
+    {
+      "name": "greenhouse_list_user_roles",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "User roles are the organization-wide dictionary of access levels an user can hold, the categories themselves, not the per-user assignments."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Candidate added",
+      "description": "A new candidate or prospect is added to Greenhouse."
+    },
+    {
+      "label": "Candidate updated",
+      "description": "A candidate's profile changes."
+    },
+    {
+      "label": "New application",
+      "description": "Someone applies, or is added to a job."
+    },
+    {
+      "label": "Application changed",
+      "description": "An application is moved, rejected, hired or edited."
+    },
+    {
+      "label": "Candidate activity",
+      "description": "There is new activity on a candidate's application."
+    },
+    {
+      "label": "Candidate moved stage",
+      "description": "A candidate enters a new interview stage."
+    },
+    {
+      "label": "Candidate rejected",
+      "description": "An application is rejected, with its reason."
+    },
+    {
+      "label": "Job created",
+      "description": "A new job is created."
+    },
+    {
+      "label": "Job opened",
+      "description": "A job opens for hiring."
+    },
+    {
+      "label": "Job closed",
+      "description": "A job closes."
+    },
+    {
+      "label": "Job changed",
+      "description": "A job's details change."
+    },
+    {
+      "label": "Job post changed",
+      "description": "A job post is edited, published or taken down."
+    }
+  ],
+  "fields": [
+    {
+      "label": "Client ID",
+      "required": true
+    },
+    {
+      "label": "Client secret",
+      "required": true
+    },
+    {
+      "label": "Act as this user",
+      "required": false
+    },
+    {
+      "label": "Job Board API key",
+      "required": false
+    }
+  ],
+  "docsUrl": "https://harvestdocs.greenhouse.io/docs/authentication",
+  "prompts": [
+    {
+      "prompt": "Where is Ada Byron in our hiring process, and what did her interviewers say?",
+      "tools": [
+        "candidate_overview"
+      ],
+      "answer": "Ada Byron is in the Technical Interview stage, 9 days in. Three interviewers weighed in: two strong yes, one lean yes, praising her systems design and noting a gap in testing habits."
+    },
+    {
+      "prompt": "How is the Senior Engineer job going? Who has had no activity for two weeks?",
+      "tools": [
+        "job_pipeline"
+      ],
+      "answer": "Senior Engineer has 31 active candidates: 12 in screening, 9 in technical interview, 6 onsite and 4 at offer. 5 candidates have had no activity for two weeks, led by Jon Park at 19 days."
+    },
+    {
+      "prompt": "Move Ada's application to the Onsite stage",
+      "tools": [
+        "candidate_overview",
+        "move_application_to_stage"
+      ],
+      "answer": "Done. Ada's application moved from Technical Interview to Onsite. The recruiter and hiring manager will see the new stage in her profile."
+    },
+    {
+      "prompt": "Which interviews are booked next week, and which scorecards are still missing?",
+      "tools": [
+        "list_interviews",
+        "list_scorecards"
+      ]
+    },
+    {
+      "prompt": "Add this candidate to the Product Designer job and note that a teammate referred her",
+      "tools": [
+        "search_candidates",
+        "create_candidate",
+        "create_note"
+      ]
+    },
+    {
+      "prompt": "Reject this application as lacking skills, with no email to the candidate",
+      "tools": [
+        "reject_application_by_reason"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Greenhouse?",
+      "a": "Yes. Awwtomation hosts a Greenhouse MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Greenhouse to Claude?",
+      "a": "Connect Greenhouse in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Greenhouse with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Greenhouse. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Greenhouse?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What does Awwtomation need to connect Greenhouse?",
+      "a": "A Client ID and Client secret from a Harvest V3 (OAuth) credential. A Site Admin makes one under Configure, Dev Center, API Credentials, then ticks what the AI may do under Manage scopes. Greenhouse shows the secret only once. Awwtomation stores it encrypted, exchanges it for short-lived access tokens on the server, and shows you the organization it belongs to. The secret never reaches your AI client."
+    },
+    {
+      "q": "Which scopes should I tick?",
+      "a": "Only what you want the AI to do. For reading, start with List on Candidates, Applications, Jobs, Job interview stages and Users, then add Notes, Interviews, Scorecards and Offers when you need them. To let it make changes, add scopes such as Move and Reject on Applications. If a tool needs a scope you did not tick, the AI is told which one, and you can add it without connecting again."
+    },
+    {
+      "q": "Why not just use an older Harvest API key?",
+      "a": "Greenhouse is retiring Harvest v1 and v2 and the Basic-auth keys that go with them, and said those versions would stop on August 31, 2026. This connector is built on Harvest v3, which uses the Client ID and secret instead, so a new credential is the one to make."
+    }
+  ]
+}

@@ -1,0 +1,231 @@
+{
+  "slug": "google-data-studio",
+  "name": "Google Data Studio",
+  "logo": "/connections/google-data-studio.svg",
+  "category": "analytics",
+  "categoryLabel": "Analytics & SEO",
+  "color": "#4285f4",
+  "seoTitle": "Google Data Studio MCP Server: Connect to Claude & ChatGPT",
+  "description": "Google Data Studio MCP server for Claude and ChatGPT. Find Data Studio reports and data sources, audit who can open them, share or unshare them. Free plan.",
+  "h1": "Google Data Studio MCP server",
+  "tagline": "Find Data Studio reports and data sources, audit who can open them, share or unshare them, and build new reports from a template.",
+  "heroSub": "Ask which dashboards anyone with the link can open, share a client report with a few emails, switch link sharing off, or build a report on a client's own data, from the AI client you already use.",
+  "answer": "Yes, Google Data Studio works with MCP. Connect Google Data Studio to Awwtomation with a browser sign-in (OAuth), then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 13 Google Data Studio tools, read-only until you allow writes.",
+  "intro": [
+    "Every Data Studio API method, asset search and sharing, plus tools that find reports by name, check the sharing of many reports at once and build Linking API report links. Google now calls the product Data Studio again; links on either domain work.",
+    "Teams use it to answer questions about traffic and performance without switching tabs: the assistant reads Google Data Studio, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "Sign in with a Google Workspace or Cloud Identity account. Google only lets apps a Workspace admin has approved use Data Studio's API, so an admin first adds the client ID and the Data Studio scopes under domain-wide delegation in the Admin console. The connect form shows both.",
+  "boundaryStep": "Connections start read-only. Once an owner allows writes, share_with_people, unshare_with_people and set_link_sharing change who can open a report as soon as the AI calls them. Google's API cannot read a report's charts or numbers, and cannot delete anything.",
+  "stats": {
+    "tools": 13,
+    "read": 7,
+    "write": 6,
+    "groups": 3,
+    "triggers": 5
+  },
+  "groups": [
+    "Permissions",
+    "Assets",
+    "Linking"
+  ],
+  "tools": [
+    {
+      "name": "data_studio_add_members",
+      "group": "Permissions",
+      "access": "write",
+      "curated": true,
+      "summary": "Give people, groups or a domain a role on a report or data source (Google's addMembers)."
+    },
+    {
+      "name": "data_studio_get_permissions",
+      "group": "Permissions",
+      "access": "read",
+      "curated": true,
+      "summary": "Who has access to one report or data source: the members of each role (OWNER, EDITOR, VIEWER, LINK_VIEWER, LINK_EDITOR) and the etag."
+    },
+    {
+      "name": "data_studio_revoke_members",
+      "group": "Permissions",
+      "access": "write",
+      "curated": true,
+      "summary": "Remove people, groups or a domain from every role on a report or data source (Google's revokeAllPermissions)."
+    },
+    {
+      "name": "data_studio_set_link_sharing",
+      "group": "Permissions",
+      "access": "write",
+      "curated": true,
+      "summary": "Turn link sharing off, or on for view or edit, for anyone or a domain."
+    },
+    {
+      "name": "data_studio_share_with_people",
+      "group": "Permissions",
+      "access": "write",
+      "curated": true,
+      "summary": "Share with people, groups or a domain as viewer or editor."
+    },
+    {
+      "name": "data_studio_sharing_audit",
+      "group": "Permissions",
+      "access": "read",
+      "curated": true,
+      "summary": "Check the sharing of many assets and flag link sharing and outsiders."
+    },
+    {
+      "name": "data_studio_unshare_with_people",
+      "group": "Permissions",
+      "access": "write",
+      "curated": true,
+      "summary": "Remove people, groups or a domain, saying who really had access."
+    },
+    {
+      "name": "data_studio_update_permissions",
+      "group": "Permissions",
+      "access": "write",
+      "curated": true,
+      "summary": "Set the members of one or more roles on a report or data source in one write (Google's permissions.patch)."
+    },
+    {
+      "name": "data_studio_find_data_sources",
+      "group": "Assets",
+      "access": "read",
+      "curated": true,
+      "summary": "Find data sources by name, owner or who they were shared with, with links."
+    },
+    {
+      "name": "data_studio_find_reports",
+      "group": "Assets",
+      "access": "read",
+      "curated": true,
+      "summary": "Find reports by name, owner or who they were shared with, with links."
+    },
+    {
+      "name": "data_studio_get_asset",
+      "group": "Assets",
+      "access": "read",
+      "curated": true,
+      "summary": "One report or data source by id or link: details and who has access, in words."
+    },
+    {
+      "name": "data_studio_search_assets",
+      "group": "Assets",
+      "access": "read",
+      "curated": true,
+      "summary": "Search the Data Studio reports or data sources the signed-in Google account can see, by title words or filters (owner:me, creator:me, to:/from:email)."
+    },
+    {
+      "name": "data_studio_build_report_link",
+      "group": "Linking",
+      "access": "read",
+      "curated": true,
+      "summary": "Build a Linking API link that creates a report from a template on the opener's data."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Report created",
+      "description": "A new Data Studio report shows up among the reports the connected account can see."
+    },
+    {
+      "label": "Report edited",
+      "description": "Someone edits a report, so its last-updated time moves forward."
+    },
+    {
+      "label": "Report removed",
+      "description": "A report is moved to the trash or the account can no longer see it."
+    },
+    {
+      "label": "Sharing changed",
+      "description": "Someone gains or loses access to a report you are watching."
+    },
+    {
+      "label": "Link sharing turned on",
+      "description": "A report you are watching becomes open to anyone with the link, or to a whole domain."
+    }
+  ],
+  "fields": [
+    {
+      "label": "OAuth Client ID",
+      "required": true
+    },
+    {
+      "label": "OAuth Client Secret",
+      "required": true
+    },
+    {
+      "label": "Scopes your Workspace super admin authorizes",
+      "required": false
+    }
+  ],
+  "docsUrl": "https://developers.google.com/looker-studio/integrate/api",
+  "prompts": [
+    {
+      "prompt": "Which of my Data Studio reports can anyone with the link open, and who outside the company has access?",
+      "tools": [
+        "sharing_audit"
+      ],
+      "answer": "5 of your 38 reports are open to anyone with the link, including Q3 Client Dashboard and Weekly Ops. 7 people outside the company have access, mostly viewers from two agencies."
+    },
+    {
+      "prompt": "Find the Q3 client dashboard and share it with ana@client.com as a viewer",
+      "tools": [
+        "find_reports",
+        "share_with_people"
+      ],
+      "answer": "Done. Q3 Client Dashboard is shared with ana@client.com as a viewer. She will have access straight away and cannot edit the report."
+    },
+    {
+      "prompt": "Turn link sharing off on every report the audit flags as open to anyone",
+      "tools": [
+        "sharing_audit",
+        "set_link_sharing"
+      ],
+      "answer": "Done. Link sharing is turned off on all 5 flagged reports. Only named people can open them now, and a fresh audit shows nothing open to anyone."
+    },
+    {
+      "prompt": "Remove the freelancer's access from all of my reports",
+      "tools": [
+        "find_reports",
+        "unshare_with_people"
+      ]
+    },
+    {
+      "prompt": "Build a report link from our SEO template for the client's Search Console property client.com",
+      "tools": [
+        "find_reports",
+        "build_report_link"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Google Data Studio?",
+      "a": "Yes. Awwtomation hosts a Google Data Studio MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Google Data Studio to Claude?",
+      "a": "Connect Google Data Studio in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Google Data Studio with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Google Data Studio. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Google Data Studio?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Why does Google show Error 400: invalid_scope when I sign in?",
+      "a": "Data Studio's API only answers apps that a Google Workspace admin has approved for the organization. Until an admin adds the app's client ID with the Data Studio scopes (Admin console, Security, Access and data control, API controls, Manage domain-wide delegation, Add new), Google refuses the sign-in with that error. After that, people in the organization connect without a consent screen at all. The connect form shows the client ID and the scopes to give your admin."
+    },
+    {
+      "q": "Can I connect a personal Gmail account?",
+      "a": "No. Google opens the Data Studio API only to Google Workspace and Cloud Identity accounts. Reports a personal account owns can still be reached: share them with your Workspace account and connect that one, since every tool covers everything the signed-in account can see."
+    },
+    {
+      "q": "Can the AI read the charts or numbers inside a report?",
+      "a": "No. Google's API covers finding reports and data sources and managing who can open them. It cannot read a report's pages, charts, fields or data, and it cannot create, copy or delete reports. For the numbers, connect the data source itself, such as Google Analytics, Search Console or BigQuery. To create a report, build_report_link makes a Linking API link that copies a template onto the opener's own data."
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "server": "stripe",
+  "serverName": "Stripe",
+  "logo": "/connections/stripe.webp",
+  "color": "#635bff",
+  "client": "claude-code",
+  "clientName": "Claude Code",
+  "seoTitle": "Stripe MCP for Claude Code: Setup and Prompts | Awwtomation",
+  "description": "Connect Stripe to Claude Code with one hosted MCP URL: read-only access, the full Stripe tool catalogue and tested prompts. Start free.",
+  "h1": "Use Stripe in Claude Code with MCP",
+  "keyword": "stripe mcp claude code",
+  "answer": "Connect Stripe in Awwtomation, add https://app.awwtomation.com/mcp to Claude Code as a remote MCP server with OAuth, approve the consent screen, then ask a read-only question. No local install; Stripe credentials stay on Awwtomation's server.",
+  "connectStep": "Copy a Secret API key from your Stripe dashboard and paste it into the connect form. The connection is locked to the account that owns the key.",
+  "steps": [
+    {
+      "title": "Add the server",
+      "text": "Run one command in your terminal.",
+      "code": {
+        "label": "Terminal",
+        "value": "claude mcp add --transport http awwtomation https://app.awwtomation.com/mcp"
+      }
+    },
+    {
+      "title": "Authenticate",
+      "text": "Start Claude Code, type /mcp, pick awwtomation and complete the browser sign-in."
+    },
+    {
+      "title": "Tick connectors",
+      "text": "On the consent screen tick only the connectors this project should use."
+    },
+    {
+      "title": "Run a first check",
+      "text": "Ask the first-check prompt below and confirm the tool calls Claude Code shows."
+    }
+  ],
+  "prompts": [
+    {
+      "role": "first_check",
+      "text": "Show this month's charges, refunds and net volume.",
+      "tools": [
+        "stripe_list_charges",
+        "stripe_list_refunds",
+        "stripe_list_balance_transactions"
+      ]
+    },
+    {
+      "role": "prompt",
+      "text": "Which customers on active subscriptions had a payment fail this month?",
+      "tools": [
+        "stripe_list_payment_intents",
+        "stripe_list_subscriptions",
+        "stripe_search_customers"
+      ]
+    },
+    {
+      "role": "prompt",
+      "text": "List invoices unpaid after 30 days and who owns them.",
+      "tools": [
+        "stripe_list_invoices",
+        "stripe_get_customers"
+      ]
+    },
+    {
+      "role": "prompt",
+      "text": "MRR by price from active subscriptions.",
+      "tools": [
+        "stripe_list_subscriptions"
+      ]
+    }
+  ],
+  "nativePrompt": {
+    "text": "List every Stripe price ID referenced in this repository and check each still exists and is active.",
+    "why": "Claude Code works inside your repository, so it can check live Stripe data against the code itself.",
+    "tools": [
+      "stripe_list_prices"
+    ]
+  },
+  "writeExample": {
+    "text": "Move everyone still on the old Pro price onto the new monthly price.",
+    "tools": [
+      "stripe_list_subscriptions",
+      "stripe_update_subscriptions"
+    ]
+  },
+  "multiAccount": "Each Stripe account needs its own connection.",
+  "troubleshooting": [
+    "Stripe tools are missing: the Awwtomation consent screen was approved without Stripe ticked. Sign in again from Claude Code and tick Stripe.",
+    "Answers come from the wrong Stripe account: the connection was authorized against another one. Ask Claude Code to run list_connections to see which Stripe account it reached.",
+    "Claude Code says it has no tool for the job: the tool sits outside the curated default set. Ask Claude Code to use stripe_search_tools to find it."
+  ],
+  "faq": [
+    {
+      "q": "Is there an official Stripe connector for Claude Code?",
+      "a": "Stripe's official MCP server exist. Awwtomation adds several Stripe accounts behind one URL, read-only teammates, and Stripe next to every other tool you connect."
+    },
+    {
+      "q": "Can Claude Code change my Stripe data?",
+      "a": "Only if you allow it. Connections start read-only; write tools are switched on per client on the consent screen."
+    },
+    {
+      "q": "Can I connect more than one Stripe account?",
+      "a": "Each Stripe account needs its own connection. Every connection appears under one Awwtomation URL, so the assistant can compare accounts in one answer."
+    },
+    {
+      "q": "What does it cost?",
+      "a": "The Free plan covers read-only tools and two connections. Paid plans add workspaces, connections and write actions."
+    },
+    {
+      "q": "Which Claude Code plan do I need?",
+      "a": "Claude Code needs a Claude Pro, Max, Ultra, Team or Enterprise plan, or a Console account. The free Claude plan does not include it. Awwtomation works the same on all of them."
+    }
+  ]
+}

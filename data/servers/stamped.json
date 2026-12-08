@@ -1,0 +1,896 @@
+{
+  "slug": "stamped",
+  "name": "Stamped",
+  "logo": "/connections/stamped.svg",
+  "category": "ecom",
+  "categoryLabel": "Ecommerce",
+  "color": "#bc8800",
+  "seoTitle": "Stamped MCP Server: Connect Stamped to Claude & ChatGPT",
+  "description": "Hosted Stamped MCP server for Claude, ChatGPT and Cursor. Product reviews, customer questions, NPS answers, review requests. Read-only to start, free plan.",
+  "h1": "Stamped MCP server",
+  "tagline": "Product reviews, customer questions, NPS answers, review requests, loyalty points, rewards and VIP tiers for one Stamped store.",
+  "heroSub": "Read and answer your reviews, publish or hide them, reply to customer questions, schedule review requests, look up what a customer has earned, and correct a points balance.",
+  "answer": "Yes, Stamped works with MCP. Connect Stamped to Awwtomation with the API key or token Stamped issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 104 Stamped tools, read-only until you allow writes.",
+  "intro": [
+    "Every route in Stamped's API reference is here, across reviews, questions, NPS, review requests, customers, products, orders, loyalty and webhooks, with jobs like a full customer overview and a review summary for any period done in one call.",
+    "Teams use it to run the store without switching tabs: the assistant reads Stamped, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "In Stamped, open Settings, then Reviews Integrations, then API Keys. Click Show under Store Hash and copy the number, then click + Add API Key and copy the new key. Paste both here. The API Public Key at the top of that page is optional, and turns on the tools for what shoppers see. Stamped says API access needs a Professional or Enterprise plan, and only the store owner can make keys.",
+  "boundaryStep": "Publishing a review, replying to one and changing a points balance take effect the moment the AI calls them, and customers can see the result. Stamped keys have no read-only setting, so choose read-only access in Awwtomation to keep a connection to reading. Each connection reaches one Stamped store.",
+  "stats": {
+    "tools": 104,
+    "read": 47,
+    "write": 57,
+    "groups": 13,
+    "triggers": 9
+  },
+  "groups": [
+    "Reviews",
+    "Legacy loyalty",
+    "Loyalty",
+    "Questions",
+    "Customers",
+    "Review requests",
+    "Orders",
+    "Nps",
+    "Products",
+    "Composites",
+    "Webhooks",
+    "Product groups"
+  ],
+  "tools": [
+    {
+      "name": "stamped_add_review_tag",
+      "group": "Reviews",
+      "access": "write",
+      "curated": true,
+      "summary": "Add a tag to a review, to organize it or show it in a tagged widget."
+    },
+    {
+      "name": "stamped_delete_review",
+      "group": "Reviews",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete a review for good."
+    },
+    {
+      "name": "stamped_get_product_review_summary",
+      "group": "Reviews",
+      "access": "read",
+      "curated": true,
+      "summary": "Rating totals per product: star counts (star1 to star5), average and total, for up to 100 products."
+    },
+    {
+      "name": "stamped_get_review",
+      "group": "Reviews",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one review by id from stamped_list_reviews, with its reply, photos and customer."
+    },
+    {
+      "name": "stamped_list_reviews",
+      "group": "Reviews",
+      "access": "read",
+      "curated": true,
+      "summary": "List your store's reviews, published or not, with rating, text, reply, product and customer."
+    },
+    {
+      "name": "stamped_publish_review",
+      "group": "Reviews",
+      "access": "write",
+      "curated": true,
+      "summary": "Publish a review, so shoppers see it on your store."
+    },
+    {
+      "name": "stamped_reply_to_review",
+      "group": "Reviews",
+      "access": "write",
+      "curated": true,
+      "summary": "Reply to a review as the store."
+    },
+    {
+      "name": "stamped_unpublish_review",
+      "group": "Reviews",
+      "access": "write",
+      "curated": true,
+      "summary": "Take a review off your store without deleting it."
+    },
+    {
+      "name": "stamped_list_legacy_customers",
+      "group": "Legacy loyalty",
+      "access": "read",
+      "curated": true,
+      "summary": "For stores on the older Loyalty 1.0 or Reviews only: list customers with the numeric id the legacy tools need, email, points and VIP tier."
+    },
+    {
+      "name": "stamped_adjust_customer_vip_tier",
+      "group": "Loyalty",
+      "access": "write",
+      "curated": true,
+      "summary": "Move a customer to a VIP tier, by customerId from stamped_lookup_customer."
+    },
+    {
+      "name": "stamped_get_customer_points",
+      "group": "Loyalty",
+      "access": "read",
+      "curated": true,
+      "summary": "A customer's points: totalCredit, totalDebit and totalPoints, by customerId from stamped_lookup_customer."
+    },
+    {
+      "name": "stamped_list_activities",
+      "group": "Loyalty",
+      "access": "read",
+      "curated": true,
+      "summary": "The store-wide loyalty ledger, newest first: every action that earned or spent points, with customerId, the rule, pointsCredit, pointsDebit, the order and its totals."
+    },
+    {
+      "name": "stamped_list_customer_rewards",
+      "group": "Loyalty",
+      "access": "read",
+      "curated": true,
+      "summary": "One customer's rewards and coupon codes, by customerId from stamped_lookup_customer."
+    },
+    {
+      "name": "stamped_list_loyalty_rules",
+      "group": "Loyalty",
+      "access": "read",
+      "curated": true,
+      "summary": "The loyalty program's rules, both ways to earn and rewards to spend on."
+    },
+    {
+      "name": "stamped_list_rewards",
+      "group": "Loyalty",
+      "access": "read",
+      "curated": true,
+      "summary": "Every reward customers have been issued across the store: rewardId, customerId, status, title, couponCode, value and expiry."
+    },
+    {
+      "name": "stamped_list_vip_tiers",
+      "group": "Loyalty",
+      "access": "read",
+      "curated": true,
+      "summary": "The VIP tiers: display.title is the exact name stamped_adjust_customer_vip_tier needs, ruleCorrelationId the id, and rule.priority the order, with 0 the base tier."
+    },
+    {
+      "name": "stamped_redeem_customer_reward",
+      "group": "Loyalty",
+      "access": "write",
+      "curated": true,
+      "summary": "Spend a customer's points on a reward."
+    },
+    {
+      "name": "stamped_trigger_customer_activity",
+      "group": "Loyalty",
+      "access": "write",
+      "curated": true,
+      "summary": "Run a loyalty earning rule for a customer, which awards whatever that rule gives."
+    },
+    {
+      "name": "stamped_void_customer_coupon",
+      "group": "Loyalty",
+      "access": "write",
+      "curated": true,
+      "summary": "Cancel a coupon a customer got from a reward, so it no longer works."
+    },
+    {
+      "name": "stamped_list_questions",
+      "group": "Questions",
+      "access": "read",
+      "curated": true,
+      "summary": "List customer questions about products, with the answers so far, whether each is public, and the customer."
+    },
+    {
+      "name": "stamped_reply_to_question",
+      "group": "Questions",
+      "access": "write",
+      "curated": true,
+      "summary": "Answer a customer's question as the store."
+    },
+    {
+      "name": "stamped_create_review_requests",
+      "group": "Review requests",
+      "access": "write",
+      "curated": true,
+      "summary": "Schedule review request emails, one per order, up to 100 in a call."
+    },
+    {
+      "name": "stamped_delete_review_request",
+      "group": "Review requests",
+      "access": "write",
+      "curated": true,
+      "summary": "Cancel a scheduled review request so it never goes out."
+    },
+    {
+      "name": "stamped_get_customer",
+      "group": "Customers",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one customer by customerId (from stamped_lookup_customer or stamped_list_customers): contact details, addresses, tags, referral code, notifications, unsubscribes and points and VIP activity."
+    },
+    {
+      "name": "stamped_list_customers",
+      "group": "Customers",
+      "access": "read",
+      "curated": true,
+      "summary": "List or filter customer records: customerId (the id other customer tools need), email, names, tags, referralCode and activity (vipTier, totalPoints, totalReviews)."
+    },
+    {
+      "name": "stamped_list_review_requests",
+      "group": "Review requests",
+      "access": "read",
+      "curated": true,
+      "summary": "List review request emails, sent or scheduled: id, customer, order, products, and the date scheduled."
+    },
+    {
+      "name": "stamped_lookup_customer",
+      "group": "Customers",
+      "access": "read",
+      "curated": true,
+      "summary": "Find one customer by exact email or platform id, and get their customerId, tags, points and VIP tier."
+    },
+    {
+      "name": "stamped_send_review_request",
+      "group": "Review requests",
+      "access": "write",
+      "curated": true,
+      "summary": "Email a review request to the customer right now, rather than on its scheduled date."
+    },
+    {
+      "name": "stamped_unsubscribe_emails",
+      "group": "Review requests",
+      "access": "write",
+      "curated": true,
+      "summary": "Stop review request emails to these addresses."
+    },
+    {
+      "name": "stamped_list_customer_orders",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "List one customer's orders, by customerId from stamped_lookup_customer."
+    },
+    {
+      "name": "stamped_lookup_order",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "Find one order by platform id and get its Stamped orderId."
+    },
+    {
+      "name": "stamped_list_nps_responses",
+      "group": "Nps",
+      "access": "read",
+      "curated": true,
+      "summary": "List Net Promoter Score survey answers: rating from 0 to 10, comment, any reply, state and customer."
+    },
+    {
+      "name": "stamped_list_products",
+      "group": "Products",
+      "access": "read",
+      "curated": true,
+      "summary": "List or filter the product catalog Stamped holds: productId, title, handle, status, vendor, type, tags, variants and images."
+    },
+    {
+      "name": "stamped_reply_to_nps_response",
+      "group": "Nps",
+      "access": "write",
+      "curated": true,
+      "summary": "Reply to an NPS answer."
+    },
+    {
+      "name": "stamped_adjust_points",
+      "group": "Composites",
+      "access": "write",
+      "curated": true,
+      "summary": "Add or remove a customer's loyalty points by email or id, on whichever program the store has."
+    },
+    {
+      "name": "stamped_customer_overview",
+      "group": "Composites",
+      "access": "read",
+      "curated": true,
+      "summary": "Everything about one customer in one call: record and tags, points, rewards and coupon codes, latest loyalty activity, orders and their reviews."
+    },
+    {
+      "name": "stamped_loyalty_program_overview",
+      "group": "Composites",
+      "access": "read",
+      "curated": true,
+      "summary": "How the store's Loyalty 2.0 program is set up: ways to earn and rewards with their ids and titles, and VIP tiers with their exact names."
+    },
+    {
+      "name": "stamped_reviews_summary",
+      "group": "Composites",
+      "access": "read",
+      "curated": true,
+      "summary": "Totals for a period, which Stamped has no report for: how many reviews, average rating, count per star, how many have a reply, and up to 10 of the lowest rated with ids."
+    },
+    {
+      "name": "stamped_archive_review",
+      "group": "Reviews",
+      "access": "write",
+      "curated": false,
+      "summary": "Archive a review, which takes it off your store and out of the main list without deleting it."
+    },
+    {
+      "name": "stamped_create_review",
+      "group": "Reviews",
+      "access": "write",
+      "curated": false,
+      "summary": "Submit a review the way a customer would through the store's form, for moving in reviews from elsewhere."
+    },
+    {
+      "name": "stamped_delete_review_reply",
+      "group": "Reviews",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove your reply from a review."
+    },
+    {
+      "name": "stamped_get_product_ratings",
+      "group": "Reviews",
+      "access": "read",
+      "curated": false,
+      "summary": "The star rating and review count shoppers see for each product, with the breakdown per star."
+    },
+    {
+      "name": "stamped_get_review_details",
+      "group": "Reviews",
+      "access": "read",
+      "curated": false,
+      "summary": "Extra detail on a review beyond stamped_get_review, such as the order and email behind it."
+    },
+    {
+      "name": "stamped_get_reviews_overview",
+      "group": "Reviews",
+      "access": "read",
+      "curated": false,
+      "summary": "The headline numbers from the Reviews dashboard home page."
+    },
+    {
+      "name": "stamped_list_public_reviews",
+      "group": "Reviews",
+      "access": "read",
+      "curated": false,
+      "summary": "The reviews shoppers can see on your store, for one product or all of them, as the store widget shows them: author, rating, title, message, photos and any reply."
+    },
+    {
+      "name": "stamped_list_review_sources",
+      "group": "Reviews",
+      "access": "read",
+      "curated": false,
+      "summary": "Where your reviews came from, such as email, the widget or an import."
+    },
+    {
+      "name": "stamped_list_review_tags",
+      "group": "Reviews",
+      "access": "read",
+      "curated": false,
+      "summary": "The tags in use on your reviews, for stamped_add_review_tag and for filtering."
+    },
+    {
+      "name": "stamped_remove_review_tag",
+      "group": "Reviews",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a tag from a review."
+    },
+    {
+      "name": "stamped_search_review_products",
+      "group": "Reviews",
+      "access": "read",
+      "curated": false,
+      "summary": "Find products by name among those Stamped knows from reviews, and get the productId that review tools use."
+    },
+    {
+      "name": "stamped_toggle_review_featured",
+      "group": "Reviews",
+      "access": "write",
+      "curated": false,
+      "summary": "Flip whether a review is featured."
+    },
+    {
+      "name": "stamped_vote_on_review",
+      "group": "Reviews",
+      "access": "write",
+      "curated": false,
+      "summary": "Cast a shopper's helpful or unhelpful vote on a review."
+    },
+    {
+      "name": "stamped_create_legacy_customer",
+      "group": "Legacy loyalty",
+      "access": "write",
+      "curated": false,
+      "summary": "For stores on the older Loyalty 1.0: add a customer to the loyalty program."
+    },
+    {
+      "name": "stamped_create_legacy_order",
+      "group": "Legacy loyalty",
+      "access": "write",
+      "curated": false,
+      "summary": "For stores on the older Loyalty 1.0: record an order, which awards points to the customer with that email."
+    },
+    {
+      "name": "stamped_delete_legacy_customer",
+      "group": "Legacy loyalty",
+      "access": "write",
+      "curated": false,
+      "summary": "For stores on the older Loyalty 1.0: delete a customer, with their points."
+    },
+    {
+      "name": "stamped_get_legacy_customer",
+      "group": "Legacy loyalty",
+      "access": "read",
+      "curated": false,
+      "summary": "For stores on the older Loyalty 1.0 or Reviews only: get one customer with points and VIP tier, by the numeric id from stamped_list_legacy_customers."
+    },
+    {
+      "name": "stamped_get_legacy_loyalty_overview",
+      "group": "Legacy loyalty",
+      "access": "read",
+      "curated": false,
+      "summary": "For stores on the older Loyalty 1.0: the headline numbers from the Rewards dashboard home page."
+    },
+    {
+      "name": "stamped_legacy_adjust_points",
+      "group": "Legacy loyalty",
+      "access": "write",
+      "curated": false,
+      "summary": "For stores on the older Loyalty 1.0: add or remove points."
+    },
+    {
+      "name": "stamped_legacy_adjust_vip_tier",
+      "group": "Legacy loyalty",
+      "access": "write",
+      "curated": false,
+      "summary": "For stores on the older Loyalty 1.0: move a customer to a VIP tier."
+    },
+    {
+      "name": "stamped_legacy_redeem_reward",
+      "group": "Legacy loyalty",
+      "access": "write",
+      "curated": false,
+      "summary": "For stores on the older Loyalty 1.0: spend a customer's points on a reward."
+    },
+    {
+      "name": "stamped_list_legacy_customer_activities",
+      "group": "Legacy loyalty",
+      "access": "read",
+      "curated": false,
+      "summary": "For stores on the older Loyalty 1.0: one customer's points history, by the numeric id from stamped_list_legacy_customers."
+    },
+    {
+      "name": "stamped_list_legacy_products",
+      "group": "Legacy loyalty",
+      "access": "read",
+      "curated": false,
+      "summary": "The product list that Stamped's older V2 API holds: productId, title, image, URL, type, brand and SKU."
+    },
+    {
+      "name": "stamped_list_legacy_vip_tiers",
+      "group": "Legacy loyalty",
+      "access": "read",
+      "curated": false,
+      "summary": "For stores on the older Loyalty 1.0: the VIP tiers with their ids."
+    },
+    {
+      "name": "stamped_save_legacy_product",
+      "group": "Legacy loyalty",
+      "access": "write",
+      "curated": false,
+      "summary": "Add or update one product in the older V2 product list."
+    },
+    {
+      "name": "stamped_update_legacy_customer",
+      "group": "Legacy loyalty",
+      "access": "write",
+      "curated": false,
+      "summary": "For stores on the older Loyalty 1.0: change a customer's details, by the numeric id from stamped_list_legacy_customers."
+    },
+    {
+      "name": "stamped_adjust_customer_points",
+      "group": "Loyalty",
+      "access": "write",
+      "curated": false,
+      "summary": "Add or remove loyalty points on a customer, by customerId from stamped_lookup_customer."
+    },
+    {
+      "name": "stamped_create_custom_activity",
+      "group": "Loyalty",
+      "access": "write",
+      "curated": false,
+      "summary": "Run a custom earning rule for a customer by email."
+    },
+    {
+      "name": "stamped_list_customer_activities",
+      "group": "Loyalty",
+      "access": "read",
+      "curated": false,
+      "summary": "One customer's loyalty history: what earned or spent points and when, by customerId from stamped_lookup_customer."
+    },
+    {
+      "name": "stamped_archive_question",
+      "group": "Questions",
+      "access": "write",
+      "curated": false,
+      "summary": "Archive a question, taking it out of the main list without deleting it."
+    },
+    {
+      "name": "stamped_create_question",
+      "group": "Questions",
+      "access": "write",
+      "curated": false,
+      "summary": "Submit a product question the way a customer would through the store's form."
+    },
+    {
+      "name": "stamped_delete_question",
+      "group": "Questions",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a question and its answers for good."
+    },
+    {
+      "name": "stamped_list_question_tags",
+      "group": "Questions",
+      "access": "read",
+      "curated": false,
+      "summary": "The tags in use on your questions."
+    },
+    {
+      "name": "stamped_publish_question",
+      "group": "Questions",
+      "access": "write",
+      "curated": false,
+      "summary": "Show a question and its answers on your store."
+    },
+    {
+      "name": "stamped_unpublish_question",
+      "group": "Questions",
+      "access": "write",
+      "curated": false,
+      "summary": "Take a question off your store without deleting it."
+    },
+    {
+      "name": "stamped_vote_on_question",
+      "group": "Questions",
+      "access": "write",
+      "curated": false,
+      "summary": "Cast a shopper's vote on a question."
+    },
+    {
+      "name": "stamped_create_customer",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a customer record, for headless or custom stores."
+    },
+    {
+      "name": "stamped_delete_customer",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a customer record, by customerId from stamped_lookup_customer."
+    },
+    {
+      "name": "stamped_get_customer_referrer",
+      "group": "Customers",
+      "access": "read",
+      "curated": false,
+      "summary": "Get who referred a customer, by customerId from stamped_lookup_customer."
+    },
+    {
+      "name": "stamped_get_review_request",
+      "group": "Review requests",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one review request by id from stamped_list_review_requests, with the customer, order, products and schedule."
+    },
+    {
+      "name": "stamped_list_customer_referrals",
+      "group": "Customers",
+      "access": "read",
+      "curated": false,
+      "summary": "List the people a customer has referred, by customerId from stamped_lookup_customer."
+    },
+    {
+      "name": "stamped_resubscribe_emails",
+      "group": "Review requests",
+      "access": "write",
+      "curated": false,
+      "summary": "Let review request emails go to these addresses again."
+    },
+    {
+      "name": "stamped_update_customer",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Change fields on a customer record, by customerId from stamped_lookup_customer."
+    },
+    {
+      "name": "stamped_update_review_request",
+      "group": "Review requests",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a scheduled review request, such as its address or date."
+    },
+    {
+      "name": "stamped_create_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Record an order, for headless or custom stores."
+    },
+    {
+      "name": "stamped_delete_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an order record, by orderId from stamped_lookup_order."
+    },
+    {
+      "name": "stamped_get_order",
+      "group": "Orders",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one order by Stamped orderId (from stamped_lookup_order or stamped_list_orders): cart states, totals, line items, discounts and the order's history."
+    },
+    {
+      "name": "stamped_list_orders",
+      "group": "Orders",
+      "access": "read",
+      "curated": false,
+      "summary": "List order records: orderId, customerId, currency, cart states with totals and line items, and tags."
+    },
+    {
+      "name": "stamped_update_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an order's cart, by orderId from stamped_lookup_order: most often to mark it paid or fulfilled, which can award points or start a review request."
+    },
+    {
+      "name": "stamped_archive_nps_response",
+      "group": "Nps",
+      "access": "write",
+      "curated": false,
+      "summary": "Archive an NPS answer."
+    },
+    {
+      "name": "stamped_create_product",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a product to Stamped's catalog, for headless or custom stores."
+    },
+    {
+      "name": "stamped_delete_nps_reply",
+      "group": "Nps",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove your reply from an NPS answer."
+    },
+    {
+      "name": "stamped_delete_nps_response",
+      "group": "Nps",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an NPS answer for good."
+    },
+    {
+      "name": "stamped_delete_product",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a product from Stamped's catalog, by productId from stamped_lookup_product."
+    },
+    {
+      "name": "stamped_get_product",
+      "group": "Products",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one product by Stamped productId (from stamped_lookup_product or stamped_list_products), with variants and images."
+    },
+    {
+      "name": "stamped_list_nps_tags",
+      "group": "Nps",
+      "access": "read",
+      "curated": false,
+      "summary": "The tags in use on your NPS answers."
+    },
+    {
+      "name": "stamped_lookup_product",
+      "group": "Products",
+      "access": "read",
+      "curated": false,
+      "summary": "Find one product by platform id and get its Stamped productId."
+    },
+    {
+      "name": "stamped_update_product",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Change fields on a product, by productId from stamped_lookup_product."
+    },
+    {
+      "name": "stamped_create_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Send Stamped events to a URL."
+    },
+    {
+      "name": "stamped_delete_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a webhook, so events stop going to its URL."
+    },
+    {
+      "name": "stamped_list_webhooks",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "List the store's webhooks: id, webhookURL, events and whether each is on."
+    },
+    {
+      "name": "stamped_update_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a webhook's URL, events or on/off state."
+    },
+    {
+      "name": "stamped_delete_product_group",
+      "group": "Product groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a product group."
+    },
+    {
+      "name": "stamped_list_product_groups",
+      "group": "Product groups",
+      "access": "read",
+      "curated": false,
+      "summary": "List product groups, which share reviews across similar products, with each group's id, name and matching rules."
+    },
+    {
+      "name": "stamped_save_product_group",
+      "group": "Product groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a product group, or change one by giving its id from stamped_list_product_groups."
+    },
+    {
+      "name": "stamped_get_store",
+      "group": "Account",
+      "access": "read",
+      "curated": false,
+      "summary": "Details of the connected Stamped store, such as its web address and platform."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "New review",
+      "description": "A customer leaves a review."
+    },
+    {
+      "label": "New question",
+      "description": "A customer asks a question about a product."
+    },
+    {
+      "label": "New NPS response",
+      "description": "A customer answers your Net Promoter Score survey."
+    },
+    {
+      "label": "Customer added",
+      "description": "A new customer appears in Stamped."
+    },
+    {
+      "label": "Customer changed on the older loyalty program",
+      "description": "A customer's record changes on a store using Loyalty 1.0."
+    },
+    {
+      "label": "Points earned or spent",
+      "description": "A customer earns or spends loyalty points."
+    },
+    {
+      "label": "Reward issued",
+      "description": "A customer gets a reward or coupon from the loyalty program."
+    },
+    {
+      "label": "Order recorded",
+      "description": "A new order appears in Stamped."
+    },
+    {
+      "label": "Review request added or changed",
+      "description": "A review request email is scheduled or its details change."
+    }
+  ],
+  "fields": [
+    {
+      "label": "Store Hash",
+      "required": true
+    },
+    {
+      "label": "API key",
+      "required": true
+    },
+    {
+      "label": "API Public Key (optional)",
+      "required": false
+    }
+  ],
+  "docsUrl": "https://developers.stamped.io/docs/getting-started",
+  "prompts": [
+    {
+      "prompt": "Summarize last month's reviews: average rating, stars and the worst ones",
+      "tools": [
+        "reviews_summary"
+      ],
+      "answer": "Last month brought 96 reviews averaging 4.5 stars. 71 were five star, 14 four star, 4 three star, 3 two star and 4 one star. The worst complained about late delivery and a loose zipper on the travel duffel."
+    },
+    {
+      "prompt": "Show this month's one-star reviews, and draft a reply to each for me to check",
+      "tools": [
+        "list_reviews",
+        "reply_to_review"
+      ],
+      "answer": "Four one star reviews came in this month, and I've saved a draft reply to each for you to check. Two cover late shipping, one a faulty zip and one a color mismatch. Each offers a fix."
+    },
+    {
+      "prompt": "What's jane@example.com's points balance, tier and recent orders and reviews?",
+      "tools": [
+        "customer_overview"
+      ],
+      "answer": "Jane has 1,240 points and is a Silver member. She placed 3 orders recently, the latest on November 28, and left two reviews: five stars for the linen throw and four stars for the candle set."
+    },
+    {
+      "prompt": "Add 500 points to jane@example.com as an apology for her late order",
+      "tools": [
+        "adjust_points"
+      ]
+    },
+    {
+      "prompt": "Which product questions are waiting for an answer?",
+      "tools": [
+        "list_questions"
+      ]
+    },
+    {
+      "prompt": "Explain how our loyalty program works: ways to earn, rewards and VIP tiers",
+      "tools": [
+        "loyalty_program_overview"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Stamped?",
+      "a": "Yes. Awwtomation hosts a Stamped MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Stamped to Claude?",
+      "a": "Connect Stamped in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Stamped with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Stamped. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Stamped?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What do I need to connect Stamped?",
+      "a": "Your Store Hash and an API key, both on the API Keys page in Stamped, under Settings, then Reviews Integrations. Stamped says API access needs a Professional or Enterprise plan, and only the store owner can make keys. There is no app to register. The API Public Key on the same page is optional, and you need it for the tools that work with what shoppers see."
+    },
+    {
+      "q": "Does it work on my Stamped plan and loyalty version?",
+      "a": "Reviews, questions, NPS and review requests use Stamped's V2 API. Customers, products, orders and loyalty points use its V3 API, which Stamped only gives stores on the Loyalty 2.0 dashboard. Awwtomation checks both when you connect and tells you if your store lacks one. On an older store there are separate tools for Loyalty 1.0 customers, points and rewards."
+    },
+    {
+      "q": "Can the AI reply to reviews?",
+      "a": "Yes. A reply shows publicly under the review and sends no email, unless the AI is told to keep it private or email the customer too. Stamped's public reference does not cover this route, but its own dashboard uses it. If Stamped refuses your key there, the AI will say so and you can reply in the dashboard. Publishing, hiding and tagging reviews work the same way."
+    }
+  ]
+}

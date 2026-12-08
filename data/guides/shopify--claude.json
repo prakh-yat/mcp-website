@@ -1,0 +1,130 @@
+{
+  "server": "shopify",
+  "serverName": "Shopify",
+  "logo": "/connections/shopify.webp",
+  "color": "#7ca038",
+  "client": "claude",
+  "clientName": "Claude",
+  "seoTitle": "Connect Shopify to Claude (MCP): Setup, Tools & Prompts",
+  "description": "Connect Shopify to Claude with one hosted MCP URL: read-only access, the full Shopify tool catalogue and tested prompts. Start free.",
+  "h1": "Connect Shopify to Claude",
+  "keyword": "connect claude to shopify",
+  "answer": "Connect Shopify in Awwtomation, add https://app.awwtomation.com/mcp to Claude as a remote MCP server with OAuth, approve the consent screen, then ask a read-only question. No local install; Shopify credentials stay on Awwtomation's server.",
+  "connectStep": "Create an app in the Shopify Dev Dashboard, paste Awwtomation's callback URL into its URL settings, then enter the store domain, Client ID and Client Secret and approve. Each store is its own connection.",
+  "steps": [
+    {
+      "title": "Open Connectors",
+      "text": "In Claude (desktop app or claude.ai) go to Customize, then Connectors, click + and choose Add custom connector."
+    },
+    {
+      "title": "Paste the Awwtomation URL",
+      "text": "Paste the server URL exactly as shown and click Continue. Check the name Claude fills in. There is no token to create or paste.",
+      "code": {
+        "label": "Server URL",
+        "value": "https://app.awwtomation.com/mcp"
+      }
+    },
+    {
+      "title": "Pick automatic registration",
+      "text": "Leave the sign-in method on OAuth and pick Automatic registration (DCR) for the OAuth client. On some forms that option reads Register automatically. Then click Add. Awwtomation supports DCR, not CIMD."
+    },
+    {
+      "title": "Sign in and pick tools",
+      "text": "Claude opens the Awwtomation consent screen. Sign in and tick only the connectors this client should reach."
+    },
+    {
+      "title": "Ask a read-only question",
+      "text": "Start a chat, enable the connector from the tools menu and ask the first-check prompt below."
+    }
+  ],
+  "prompts": [
+    {
+      "role": "first_check",
+      "text": "How many orders came in last week, and which are still unfulfilled?",
+      "tools": [
+        "shopify_count_orders",
+        "shopify_get_orders",
+        "shopify_get_fulfillment_orders"
+      ]
+    },
+    {
+      "role": "prompt",
+      "text": "Which variants are below 10 units at any location?",
+      "tools": [
+        "shopify_get_inventory_levels",
+        "shopify_get_products",
+        "shopify_get_locations"
+      ]
+    },
+    {
+      "role": "prompt",
+      "text": "Top 10 products by revenue last month against the month before.",
+      "tools": [
+        "shopify_get_orders",
+        "shopify_get_products"
+      ]
+    },
+    {
+      "role": "prompt",
+      "text": "Find customers who spent over $500 lifetime but have not ordered in 120 days.",
+      "tools": [
+        "shopify_get_customers",
+        "shopify_get_customer_orders"
+      ]
+    },
+    {
+      "role": "prompt",
+      "text": "Total refunds by product this quarter.",
+      "tools": [
+        "shopify_get_orders",
+        "shopify_get_order_refunds"
+      ]
+    }
+  ],
+  "nativePrompt": {
+    "text": "Which variants are below 10 units at any location? Turn the answer into a short brief I can paste into Slack.",
+    "why": "Claude is where a report becomes a brief for the team.",
+    "tools": [
+      "shopify_get_inventory_levels",
+      "shopify_get_products",
+      "shopify_get_locations"
+    ]
+  },
+  "writeExample": {
+    "text": "Set the Sydney warehouse stock to 40 for every variant of the merino tee.",
+    "tools": [
+      "shopify_get_products",
+      "shopify_get_product_variants",
+      "shopify_get_locations",
+      "shopify_set_inventory_level"
+    ]
+  },
+  "multiAccount": "Each Shopify store needs its own connection.",
+  "troubleshooting": [
+    "Shopify tools are missing: the Awwtomation consent screen was approved without Shopify ticked. Sign in again from Claude and tick Shopify.",
+    "Answers come from the wrong Shopify account: the connection was authorized against another one. Ask Claude to run list_connections to see which Shopify account it reached.",
+    "Claude says it has no tool for the job: the tool sits outside the curated default set. Ask Claude to use shopify_search_tools to find it."
+  ],
+  "faq": [
+    {
+      "q": "Is there an official Shopify connector for Claude?",
+      "a": "Shopify's own AI options exist. Awwtomation adds several Shopify accounts behind one URL, read-only teammates, and Shopify next to every other tool you connect."
+    },
+    {
+      "q": "Can Claude change my Shopify data?",
+      "a": "Only if you allow it. Connections start read-only; write tools are switched on per client on the consent screen."
+    },
+    {
+      "q": "Can I connect more than one Shopify account?",
+      "a": "Each Shopify store needs its own connection. Every connection appears under one Awwtomation URL, so the assistant can compare accounts in one answer."
+    },
+    {
+      "q": "What does it cost?",
+      "a": "The Free plan covers read-only tools and two connections. Paid plans add workspaces, connections and write actions."
+    },
+    {
+      "q": "Which Claude plan do I need?",
+      "a": "Any Claude plan. Anthropic lists custom connectors on Free, Pro, Max, Ultra, Team and Enterprise. Free allows one, and Awwtomation only needs one. On Team and Enterprise, an Owner adds it under Organization settings, then Connectors, before members connect."
+    }
+  ]
+}

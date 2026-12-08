@@ -1,0 +1,1830 @@
+{
+  "slug": "dropbox",
+  "name": "Dropbox",
+  "logo": "/connections/dropbox.svg",
+  "category": "ops",
+  "categoryLabel": "Operations",
+  "color": "#0061fe",
+  "seoTitle": "Dropbox MCP Server: Connect Dropbox to Claude & ChatGPT",
+  "description": "Hosted Dropbox MCP server for Claude and ChatGPT. Find, read and upload files, organize folders, bring back earlier versions. Starts read-only. Free plan.",
+  "h1": "Dropbox MCP server",
+  "tagline": "Find, read and upload files, organize folders, bring back earlier versions, share links and folders, collect files with requests and run your Dropbox team.",
+  "heroSub": "Find the newest contract and summarize it, upload a report to the right client folder, send a shared link that expires at the end of the month, and restore what someone deleted, all from your AI client.",
+  "answer": "Yes, Dropbox works with MCP. Connect Dropbox to Awwtomation with a browser sign-in (OAuth), then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 235 Dropbox tools, read-only until you allow writes.",
+  "intro": [
+    "Every Dropbox API call a signed-in account can make, from files, search and revisions to sharing, file requests, file properties and document text extraction, plus the team admin API for members, groups and team folders.",
+    "Teams use it to keep projects, people and schedules moving without switching tabs: the assistant reads Dropbox, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "In the Dropbox App Console create an app with Scoped access and Full Dropbox, tick the permissions Awwtomation lists on the Permissions tab and click Submit, then add Awwtomation's redirect URI on the Settings tab. Enter the App key and App secret in Awwtomation and sign in with Dropbox.",
+  "boundaryStep": "Uploads, moves, renames, deletions and new shared links happen the moment the AI calls them. Deleted files go to Dropbox's deleted files, where they can be restored. New connections start read-only until an owner or admin allows writes; reading, searching and downloading stay available because they change nothing.",
+  "stats": {
+    "tools": 235,
+    "read": 100,
+    "write": 135,
+    "groups": 18,
+    "triggers": 18
+  },
+  "groups": [
+    "Sharing",
+    "Team members",
+    "Files",
+    "File properties",
+    "Content processing",
+    "Team folders",
+    "Team groups",
+    "Files content",
+    "Account",
+    "File requests",
+    "Team devices and apps",
+    "Files upload sessions"
+  ],
+  "tools": [
+    {
+      "name": "dropbox_sharing_add_file_member",
+      "group": "Sharing",
+      "access": "write",
+      "curated": true,
+      "summary": "Adds specified members to a file."
+    },
+    {
+      "name": "dropbox_sharing_add_folder_member",
+      "group": "Sharing",
+      "access": "write",
+      "curated": true,
+      "summary": "Allows an owner or editor (if the ACL update policy allows) of a shared folder to add another member."
+    },
+    {
+      "name": "dropbox_sharing_create_shared_link_with_settings",
+      "group": "Sharing",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a shared link with custom settings."
+    },
+    {
+      "name": "dropbox_sharing_get_shared_link_metadata",
+      "group": "Sharing",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the shared link's metadata."
+    },
+    {
+      "name": "dropbox_sharing_list_folder_members",
+      "group": "Sharing",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns shared folder membership by its folder ID."
+    },
+    {
+      "name": "dropbox_sharing_list_folders",
+      "group": "Sharing",
+      "access": "read",
+      "curated": true,
+      "summary": "Return the list of all shared folders the current user has access to."
+    },
+    {
+      "name": "dropbox_sharing_list_received_files",
+      "group": "Sharing",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns a list of all files shared with current user."
+    },
+    {
+      "name": "dropbox_sharing_list_shared_links",
+      "group": "Sharing",
+      "access": "read",
+      "curated": true,
+      "summary": "List shared links of this user."
+    },
+    {
+      "name": "dropbox_sharing_revoke_shared_link",
+      "group": "Sharing",
+      "access": "write",
+      "curated": true,
+      "summary": "Revoke a shared link."
+    },
+    {
+      "name": "dropbox_sharing_share_folder",
+      "group": "Sharing",
+      "access": "write",
+      "curated": true,
+      "summary": "Share a folder with collaborators."
+    },
+    {
+      "name": "dropbox_copy_batch",
+      "group": "Files",
+      "access": "write",
+      "curated": true,
+      "summary": "Copy multiple files or folders to different locations at once in the user's Dropbox."
+    },
+    {
+      "name": "dropbox_copy_file_or_folder",
+      "group": "Files",
+      "access": "write",
+      "curated": true,
+      "summary": "Copy a file or folder to a different location in the user's Dropbox."
+    },
+    {
+      "name": "dropbox_create_folder",
+      "group": "Files",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a folder at a given path."
+    },
+    {
+      "name": "dropbox_delete_batch",
+      "group": "Files",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete multiple files/folders at once."
+    },
+    {
+      "name": "dropbox_delete_file_or_folder",
+      "group": "Files",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete the file or folder at a given path."
+    },
+    {
+      "name": "dropbox_get_metadata",
+      "group": "Files",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns the metadata for a file or folder."
+    },
+    {
+      "name": "dropbox_list_folder",
+      "group": "Files",
+      "access": "read",
+      "curated": true,
+      "summary": "Starts returning the contents of a folder."
+    },
+    {
+      "name": "dropbox_list_folder_continue",
+      "group": "Files",
+      "access": "read",
+      "curated": true,
+      "summary": "Once a cursor has been retrieved from dropbox_list_folder, use this to paginate through all files and retrieve updates to the folder, following the same rules as documented for dropbox_list_folder."
+    },
+    {
+      "name": "dropbox_list_revisions",
+      "group": "Files",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns revisions for files based on a file path or a file id."
+    },
+    {
+      "name": "dropbox_move_batch",
+      "group": "Files",
+      "access": "write",
+      "curated": true,
+      "summary": "Move multiple files or folders to different locations at once in the user's Dropbox."
+    },
+    {
+      "name": "dropbox_move_file_or_folder",
+      "group": "Files",
+      "access": "write",
+      "curated": true,
+      "summary": "Move a file or folder to a different location in the user's Dropbox."
+    },
+    {
+      "name": "dropbox_restore_file",
+      "group": "Files",
+      "access": "write",
+      "curated": true,
+      "summary": "Restore a specific revision of a file to the given path."
+    },
+    {
+      "name": "dropbox_save_url",
+      "group": "Files",
+      "access": "write",
+      "curated": true,
+      "summary": "Save the data from a specified URL into a file in user's Dropbox."
+    },
+    {
+      "name": "dropbox_save_url_check_job_status",
+      "group": "Files",
+      "access": "write",
+      "curated": true,
+      "summary": "Check the status of a dropbox_save_url job."
+    },
+    {
+      "name": "dropbox_search_files",
+      "group": "Files",
+      "access": "read",
+      "curated": true,
+      "summary": "Searches for files and folders."
+    },
+    {
+      "name": "dropbox_search_files_continue",
+      "group": "Files",
+      "access": "read",
+      "curated": true,
+      "summary": "Fetches the next page of search results returned from dropbox_search_files."
+    },
+    {
+      "name": "dropbox_upload_file",
+      "group": "Files",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a new file with the contents provided in the request."
+    },
+    {
+      "name": "dropbox_download_file",
+      "group": "Files content",
+      "access": "read",
+      "curated": true,
+      "summary": "Download a file from an user's Dropbox."
+    },
+    {
+      "name": "dropbox_get_temporary_link",
+      "group": "Files content",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a temporary link to stream content of a file."
+    },
+    {
+      "name": "dropbox_get_thumbnail_v2",
+      "group": "Files content",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a thumbnail for an image."
+    },
+    {
+      "name": "dropbox_file_requests_create",
+      "group": "File requests",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a file request for this user."
+    },
+    {
+      "name": "dropbox_file_requests_list_v2",
+      "group": "File requests",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns a list of file requests owned by this user."
+    },
+    {
+      "name": "dropbox_users_get_current_account",
+      "group": "Account",
+      "access": "read",
+      "curated": true,
+      "summary": "Get information about the current user's account."
+    },
+    {
+      "name": "dropbox_users_get_space_usage",
+      "group": "Account",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the space usage information for the current user's account."
+    },
+    {
+      "name": "dropbox_extract_file_text",
+      "group": "Composite",
+      "access": "read",
+      "curated": true,
+      "summary": "Read a document's contents as Markdown (default) or plain text: PDF, Word, PowerPoint, Excel, Paper, HTML and more, up to 50 MB, with optional OCR for scanned PDFs."
+    },
+    {
+      "name": "dropbox_list_folder_all",
+      "group": "Composite",
+      "access": "read",
+      "curated": true,
+      "summary": "List everything in a folder in one call (it follows Dropbox's pages for you): each entry's type (file, folder, deleted), name, path, id, size, modified time and rev."
+    },
+    {
+      "name": "dropbox_share_file",
+      "group": "Composite",
+      "access": "write",
+      "curated": true,
+      "summary": "Get a shared link for a file or folder: creates one, or returns the existing link when the file already has one (Dropbox refuses a second)."
+    },
+    {
+      "name": "dropbox_wait_for_job",
+      "group": "Composite",
+      "access": "read",
+      "curated": true,
+      "summary": "Wait for a Dropbox job to finish and return its result: copy_batch, move_batch, delete_batch, create_folder_batch, save_url, upload_session_finish_batch, sharing jobs, content processing and team jobs answer with an async_job_id."
+    },
+    {
+      "name": "dropbox_sharing_check_job_status",
+      "group": "Sharing",
+      "access": "write",
+      "curated": false,
+      "summary": "Returns the status of an asynchronous job."
+    },
+    {
+      "name": "dropbox_sharing_check_remove_member_job_status",
+      "group": "Sharing",
+      "access": "write",
+      "curated": false,
+      "summary": "Returns the status of an asynchronous job for sharing a folder."
+    },
+    {
+      "name": "dropbox_sharing_check_share_job_status",
+      "group": "Sharing",
+      "access": "write",
+      "curated": false,
+      "summary": "Returns the status of an asynchronous job for sharing a folder."
+    },
+    {
+      "name": "dropbox_sharing_get_file_metadata",
+      "group": "Sharing",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns shared file metadata."
+    },
+    {
+      "name": "dropbox_sharing_get_file_metadata_batch",
+      "group": "Sharing",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns shared file metadata."
+    },
+    {
+      "name": "dropbox_sharing_get_folder_metadata",
+      "group": "Sharing",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns shared folder metadata by its folder ID."
+    },
+    {
+      "name": "dropbox_sharing_get_shared_link_file",
+      "group": "Sharing",
+      "access": "read",
+      "curated": false,
+      "summary": "Download the shared link's file from an user's Dropbox."
+    },
+    {
+      "name": "dropbox_sharing_list_file_members",
+      "group": "Sharing",
+      "access": "read",
+      "curated": false,
+      "summary": "Use to obtain the members who have been invited to a file, both inherited and uninherited members."
+    },
+    {
+      "name": "dropbox_sharing_list_file_members_batch",
+      "group": "Sharing",
+      "access": "read",
+      "curated": false,
+      "summary": "Get members of multiple files at once."
+    },
+    {
+      "name": "dropbox_sharing_list_file_members_continue",
+      "group": "Sharing",
+      "access": "read",
+      "curated": false,
+      "summary": "Once a cursor has been retrieved from dropbox_sharing_list_file_members or dropbox_sharing_list_file_members_batch, use this to paginate through all shared file members."
+    },
+    {
+      "name": "dropbox_sharing_list_folder_members_continue",
+      "group": "Sharing",
+      "access": "read",
+      "curated": false,
+      "summary": "Once a cursor has been retrieved from dropbox_sharing_list_folder_members, use this to paginate through all shared folder members."
+    },
+    {
+      "name": "dropbox_sharing_list_folders_continue",
+      "group": "Sharing",
+      "access": "read",
+      "curated": false,
+      "summary": "Once a cursor has been retrieved from dropbox_sharing_list_folders, use this to paginate through all shared folders."
+    },
+    {
+      "name": "dropbox_sharing_list_mountable_folders",
+      "group": "Sharing",
+      "access": "read",
+      "curated": false,
+      "summary": "Return the list of all shared folders the current user can mount or unmount."
+    },
+    {
+      "name": "dropbox_sharing_list_mountable_folders_continue",
+      "group": "Sharing",
+      "access": "read",
+      "curated": false,
+      "summary": "Once a cursor has been retrieved from dropbox_sharing_list_mountable_folders, use this to paginate through all mountable shared folders."
+    },
+    {
+      "name": "dropbox_sharing_list_received_files_continue",
+      "group": "Sharing",
+      "access": "read",
+      "curated": false,
+      "summary": "Get more results with a cursor from dropbox_sharing_list_received_files."
+    },
+    {
+      "name": "dropbox_sharing_modify_shared_link_settings",
+      "group": "Sharing",
+      "access": "write",
+      "curated": false,
+      "summary": "Modify the shared link's settings."
+    },
+    {
+      "name": "dropbox_sharing_mount_folder",
+      "group": "Sharing",
+      "access": "write",
+      "curated": false,
+      "summary": "The current user mounts the designated folder."
+    },
+    {
+      "name": "dropbox_sharing_relinquish_file_membership",
+      "group": "Sharing",
+      "access": "write",
+      "curated": false,
+      "summary": "The current user relinquishes their membership in the designated file."
+    },
+    {
+      "name": "dropbox_sharing_relinquish_folder_membership",
+      "group": "Sharing",
+      "access": "write",
+      "curated": false,
+      "summary": "The current user relinquishes their membership in the designated shared folder and will no longer have access to the folder."
+    },
+    {
+      "name": "dropbox_sharing_remove_file_member_2",
+      "group": "Sharing",
+      "access": "write",
+      "curated": false,
+      "summary": "Removes a specified member from the file."
+    },
+    {
+      "name": "dropbox_sharing_remove_folder_member",
+      "group": "Sharing",
+      "access": "write",
+      "curated": false,
+      "summary": "Allows an owner or editor (if the ACL update policy allows) of a shared folder to remove another member."
+    },
+    {
+      "name": "dropbox_sharing_set_access_inheritance",
+      "group": "Sharing",
+      "access": "write",
+      "curated": false,
+      "summary": "Change the inheritance policy of an existing Shared Folder."
+    },
+    {
+      "name": "dropbox_sharing_transfer_folder",
+      "group": "Sharing",
+      "access": "write",
+      "curated": false,
+      "summary": "Transfer ownership of a shared folder to a member of the shared folder."
+    },
+    {
+      "name": "dropbox_sharing_unmount_folder",
+      "group": "Sharing",
+      "access": "write",
+      "curated": false,
+      "summary": "The current user unmounts the designated folder."
+    },
+    {
+      "name": "dropbox_sharing_unshare_file",
+      "group": "Sharing",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove all members from this file."
+    },
+    {
+      "name": "dropbox_sharing_unshare_folder",
+      "group": "Sharing",
+      "access": "write",
+      "curated": false,
+      "summary": "Allows a shared folder owner to unshare the folder."
+    },
+    {
+      "name": "dropbox_sharing_update_file_member",
+      "group": "Sharing",
+      "access": "write",
+      "curated": false,
+      "summary": "Changes a member's access on a shared file."
+    },
+    {
+      "name": "dropbox_sharing_update_file_policy",
+      "group": "Sharing",
+      "access": "write",
+      "curated": false,
+      "summary": "Update the viewer info policy of a file."
+    },
+    {
+      "name": "dropbox_sharing_update_folder_member",
+      "group": "Sharing",
+      "access": "write",
+      "curated": false,
+      "summary": "Allows an owner or editor of a shared folder to update another member's permissions."
+    },
+    {
+      "name": "dropbox_sharing_update_folder_policy",
+      "group": "Sharing",
+      "access": "write",
+      "curated": false,
+      "summary": "Update the sharing policies for a shared folder."
+    },
+    {
+      "name": "dropbox_team_member_space_limits_excluded_users_add",
+      "group": "Team members",
+      "access": "write",
+      "curated": false,
+      "summary": "Add users to member space limits excluded users list."
+    },
+    {
+      "name": "dropbox_team_member_space_limits_excluded_users_list",
+      "group": "Team members",
+      "access": "read",
+      "curated": false,
+      "summary": "List member space limits excluded users."
+    },
+    {
+      "name": "dropbox_team_member_space_limits_excluded_users_list_continue",
+      "group": "Team members",
+      "access": "read",
+      "curated": false,
+      "summary": "Continue listing member space limits excluded users."
+    },
+    {
+      "name": "dropbox_team_member_space_limits_excluded_users_remove",
+      "group": "Team members",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove users from member space limits excluded users list."
+    },
+    {
+      "name": "dropbox_team_member_space_limits_get_custom_quota",
+      "group": "Team members",
+      "access": "read",
+      "curated": false,
+      "summary": "Get users custom quota."
+    },
+    {
+      "name": "dropbox_team_member_space_limits_remove_custom_quota",
+      "group": "Team members",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove users custom quota."
+    },
+    {
+      "name": "dropbox_team_member_space_limits_set_custom_quota",
+      "group": "Team members",
+      "access": "write",
+      "curated": false,
+      "summary": "Set users custom quota."
+    },
+    {
+      "name": "dropbox_team_members_add",
+      "group": "Team members",
+      "access": "write",
+      "curated": false,
+      "summary": "Adds members to a team."
+    },
+    {
+      "name": "dropbox_team_members_add_job_status_get",
+      "group": "Team members",
+      "access": "write",
+      "curated": false,
+      "summary": "Once an async_job_id is returned from dropbox_team_members_add , use this to poll the status of the asynchronous request."
+    },
+    {
+      "name": "dropbox_team_members_add_job_status_get_v2",
+      "group": "Team members",
+      "access": "write",
+      "curated": false,
+      "summary": "Once an async_job_id is returned from dropbox_team_members_add_v2 , use this to poll the status of the asynchronous request."
+    },
+    {
+      "name": "dropbox_team_members_add_v2",
+      "group": "Team members",
+      "access": "write",
+      "curated": false,
+      "summary": "Adds members to a team."
+    },
+    {
+      "name": "dropbox_team_members_delete_former_member_files",
+      "group": "Team members",
+      "access": "write",
+      "curated": false,
+      "summary": "Permanently delete the files of an user who has been removed from the team."
+    },
+    {
+      "name": "dropbox_team_members_delete_profile_photo",
+      "group": "Team members",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a team member's profile photo."
+    },
+    {
+      "name": "dropbox_team_members_delete_profile_photo_v2",
+      "group": "Team members",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a team member's profile photo."
+    },
+    {
+      "name": "dropbox_team_members_get_available_team_member_roles",
+      "group": "Team members",
+      "access": "read",
+      "curated": false,
+      "summary": "Get available TeamMemberRoles for the connected team."
+    },
+    {
+      "name": "dropbox_team_members_get_info",
+      "group": "Team members",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns information about multiple team members."
+    },
+    {
+      "name": "dropbox_team_members_get_info_v2",
+      "group": "Team members",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns information about multiple team members."
+    },
+    {
+      "name": "dropbox_team_members_list",
+      "group": "Team members",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists members of a team."
+    },
+    {
+      "name": "dropbox_team_members_list_continue",
+      "group": "Team members",
+      "access": "read",
+      "curated": false,
+      "summary": "Once a cursor has been retrieved from dropbox_team_members_list, use this to paginate through all team members."
+    },
+    {
+      "name": "dropbox_team_members_list_continue_v2",
+      "group": "Team members",
+      "access": "read",
+      "curated": false,
+      "summary": "Once a cursor has been retrieved from dropbox_team_members_list_v2, use this to paginate through all team members."
+    },
+    {
+      "name": "dropbox_team_members_list_v2",
+      "group": "Team members",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists members of a team."
+    },
+    {
+      "name": "dropbox_team_members_move_former_member_files",
+      "group": "Team members",
+      "access": "write",
+      "curated": false,
+      "summary": "Moves removed member's files to a different member."
+    },
+    {
+      "name": "dropbox_team_members_move_former_member_files_job_status_check",
+      "group": "Team members",
+      "access": "write",
+      "curated": false,
+      "summary": "Once an async_job_id is returned from dropbox_team_members_move_former_member_files , use this to poll the status of the asynchronous request."
+    },
+    {
+      "name": "dropbox_team_members_recover",
+      "group": "Team members",
+      "access": "write",
+      "curated": false,
+      "summary": "Recover a deleted member."
+    },
+    {
+      "name": "dropbox_team_members_remove",
+      "group": "Team members",
+      "access": "write",
+      "curated": false,
+      "summary": "Removes a member from a team."
+    },
+    {
+      "name": "dropbox_team_members_remove_job_status_get",
+      "group": "Team members",
+      "access": "write",
+      "curated": false,
+      "summary": "Once an async_job_id is returned from dropbox_team_members_remove , use this to poll the status of the asynchronous request."
+    },
+    {
+      "name": "dropbox_team_members_secondary_emails_add",
+      "group": "Team members",
+      "access": "write",
+      "curated": false,
+      "summary": "Add secondary emails to users."
+    },
+    {
+      "name": "dropbox_team_members_secondary_emails_delete",
+      "group": "Team members",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete secondary emails from users Permission : Team member management."
+    },
+    {
+      "name": "dropbox_team_members_secondary_emails_resend_verification_emails",
+      "group": "Team members",
+      "access": "write",
+      "curated": false,
+      "summary": "Resend secondary email verification emails."
+    },
+    {
+      "name": "dropbox_team_members_send_welcome_email",
+      "group": "Team members",
+      "access": "write",
+      "curated": false,
+      "summary": "Sends welcome email to pending team member."
+    },
+    {
+      "name": "dropbox_team_members_set_admin_permissions",
+      "group": "Team members",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a team member's permissions."
+    },
+    {
+      "name": "dropbox_team_members_set_admin_permissions_v2",
+      "group": "Team members",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a team member's permissions."
+    },
+    {
+      "name": "dropbox_team_members_set_profile",
+      "group": "Team members",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a team member's profile."
+    },
+    {
+      "name": "dropbox_team_members_set_profile_photo",
+      "group": "Team members",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a team member's profile photo."
+    },
+    {
+      "name": "dropbox_team_members_set_profile_photo_v2",
+      "group": "Team members",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a team member's profile photo."
+    },
+    {
+      "name": "dropbox_team_members_set_profile_v2",
+      "group": "Team members",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a team member's profile."
+    },
+    {
+      "name": "dropbox_team_members_suspend",
+      "group": "Team members",
+      "access": "write",
+      "curated": false,
+      "summary": "Suspend a member from a team."
+    },
+    {
+      "name": "dropbox_team_members_suspend_batch",
+      "group": "Team members",
+      "access": "write",
+      "curated": false,
+      "summary": "Launch a member suspension batch."
+    },
+    {
+      "name": "dropbox_team_members_suspend_batch_job_status_check",
+      "group": "Team members",
+      "access": "write",
+      "curated": false,
+      "summary": "Poll a previously launched member suspension batch job."
+    },
+    {
+      "name": "dropbox_team_members_unsuspend",
+      "group": "Team members",
+      "access": "write",
+      "curated": false,
+      "summary": "Unsuspend a member from a team."
+    },
+    {
+      "name": "dropbox_copy_batch_check",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Returns the status of an asynchronous job for dropbox_copy_batch."
+    },
+    {
+      "name": "dropbox_copy_reference_get",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Get a copy reference to a file or folder."
+    },
+    {
+      "name": "dropbox_copy_reference_save",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Save a copy reference returned by dropbox_copy_reference_get to the user's Dropbox."
+    },
+    {
+      "name": "dropbox_create_folder_batch",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Create multiple folders at once."
+    },
+    {
+      "name": "dropbox_create_folder_batch_check",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Returns the status of an asynchronous job for dropbox_create_folder_batch."
+    },
+    {
+      "name": "dropbox_delete_batch_check",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Returns the status of an asynchronous job for dropbox_delete_batch."
+    },
+    {
+      "name": "dropbox_get_file_lock_batch",
+      "group": "Files",
+      "access": "read",
+      "curated": false,
+      "summary": "Return the lock metadata for the given list of paths."
+    },
+    {
+      "name": "dropbox_get_temporary_upload_link",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Get an one-time use temporary upload link to upload a file to a Dropbox location."
+    },
+    {
+      "name": "dropbox_list_folder_get_latest_cursor",
+      "group": "Files",
+      "access": "read",
+      "curated": false,
+      "summary": "A way to quickly get a cursor for the folder's state."
+    },
+    {
+      "name": "dropbox_lock_file_batch",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Lock the files at the given paths."
+    },
+    {
+      "name": "dropbox_move_batch_check",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Returns the status of an asynchronous job for dropbox_move_batch."
+    },
+    {
+      "name": "dropbox_permanently_delete",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Permanently delete the file or folder at a given path (see https://www.dropbox.com/en/help/40)."
+    },
+    {
+      "name": "dropbox_tags_add",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a tag to an item."
+    },
+    {
+      "name": "dropbox_tags_get",
+      "group": "Files",
+      "access": "read",
+      "curated": false,
+      "summary": "Get list of tags assigned to items."
+    },
+    {
+      "name": "dropbox_tags_remove",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a tag from an item."
+    },
+    {
+      "name": "dropbox_unlock_file_batch",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Unlock the files at the given paths."
+    },
+    {
+      "name": "dropbox_file_properties_properties_add",
+      "group": "File properties",
+      "access": "write",
+      "curated": false,
+      "summary": "Add property groups to a Dropbox file."
+    },
+    {
+      "name": "dropbox_file_properties_properties_overwrite",
+      "group": "File properties",
+      "access": "write",
+      "curated": false,
+      "summary": "Overwrite property groups associated with a file."
+    },
+    {
+      "name": "dropbox_file_properties_properties_remove",
+      "group": "File properties",
+      "access": "write",
+      "curated": false,
+      "summary": "Permanently removes the specified property group from the file."
+    },
+    {
+      "name": "dropbox_file_properties_properties_search",
+      "group": "File properties",
+      "access": "read",
+      "curated": false,
+      "summary": "Search across property templates for particular property field values."
+    },
+    {
+      "name": "dropbox_file_properties_properties_search_continue",
+      "group": "File properties",
+      "access": "read",
+      "curated": false,
+      "summary": "Once a cursor has been retrieved from dropbox_file_properties_properties_search, use this to paginate through all search results."
+    },
+    {
+      "name": "dropbox_file_properties_properties_update",
+      "group": "File properties",
+      "access": "write",
+      "curated": false,
+      "summary": "Add, update or remove properties associated with the supplied file and templates."
+    },
+    {
+      "name": "dropbox_file_properties_templates_add_for_team",
+      "group": "File properties",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a template associated with a team."
+    },
+    {
+      "name": "dropbox_file_properties_templates_add_for_user",
+      "group": "File properties",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a template associated with an user."
+    },
+    {
+      "name": "dropbox_file_properties_templates_get_for_team",
+      "group": "File properties",
+      "access": "write",
+      "curated": false,
+      "summary": "Get the schema for a specified template."
+    },
+    {
+      "name": "dropbox_file_properties_templates_get_for_user",
+      "group": "File properties",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the schema for a specified template."
+    },
+    {
+      "name": "dropbox_file_properties_templates_list_for_team",
+      "group": "File properties",
+      "access": "write",
+      "curated": false,
+      "summary": "Get the template identifiers for a team."
+    },
+    {
+      "name": "dropbox_file_properties_templates_list_for_user",
+      "group": "File properties",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the template identifiers for a team."
+    },
+    {
+      "name": "dropbox_file_properties_templates_remove_for_team",
+      "group": "File properties",
+      "access": "write",
+      "curated": false,
+      "summary": "Permanently removes the specified template created from dropbox_file_properties_templates_add_for_user."
+    },
+    {
+      "name": "dropbox_file_properties_templates_remove_for_user",
+      "group": "File properties",
+      "access": "write",
+      "curated": false,
+      "summary": "Permanently removes the specified template created from dropbox_file_properties_templates_add_for_user."
+    },
+    {
+      "name": "dropbox_file_properties_templates_update_for_team",
+      "group": "File properties",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a template associated with a team."
+    },
+    {
+      "name": "dropbox_file_properties_templates_update_for_user",
+      "group": "File properties",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a template associated with an user."
+    },
+    {
+      "name": "dropbox_content_download_transform_output",
+      "group": "Content processing",
+      "access": "read",
+      "curated": false,
+      "summary": "Download the output of a completed `get_transform_async` job."
+    },
+    {
+      "name": "dropbox_content_get_keyframes_async",
+      "group": "Content processing",
+      "access": "read",
+      "curated": false,
+      "summary": "Asynchronous scene-change keyframe extraction for video files."
+    },
+    {
+      "name": "dropbox_content_get_keyframes_async_check",
+      "group": "Content processing",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns the status or result of specified get_keyframes_async task."
+    },
+    {
+      "name": "dropbox_content_get_markdown_async",
+      "group": "Content processing",
+      "access": "read",
+      "curated": false,
+      "summary": "Asynchronous document-to-markdown conversion for supported file formats."
+    },
+    {
+      "name": "dropbox_content_get_markdown_async_check",
+      "group": "Content processing",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns the status or result of specified get_markdown_async task."
+    },
+    {
+      "name": "dropbox_content_get_metadata_async",
+      "group": "Content processing",
+      "access": "read",
+      "curated": false,
+      "summary": "Asynchronous file metadata extraction for supported file formats."
+    },
+    {
+      "name": "dropbox_content_get_metadata_async_check",
+      "group": "Content processing",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns the status or result of specified get_metadata_async task."
+    },
+    {
+      "name": "dropbox_content_get_ocr_async",
+      "group": "Content processing",
+      "access": "read",
+      "curated": false,
+      "summary": "Asynchronous OCR (optical character recognition) text extraction for images and PDFs, including scanned / non-text PDFs."
+    },
+    {
+      "name": "dropbox_content_get_ocr_async_check",
+      "group": "Content processing",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns the status or result of specified get_ocr_async task."
+    },
+    {
+      "name": "dropbox_content_get_text_async",
+      "group": "Content processing",
+      "access": "read",
+      "curated": false,
+      "summary": "Asynchronous plain-text extraction from documents."
+    },
+    {
+      "name": "dropbox_content_get_text_async_check",
+      "group": "Content processing",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns the status or result of specified get_text_async task."
+    },
+    {
+      "name": "dropbox_content_get_transcript_async",
+      "group": "Content processing",
+      "access": "read",
+      "curated": false,
+      "summary": "Asynchronous transcript generation for audio and video files."
+    },
+    {
+      "name": "dropbox_content_get_transcript_async_check",
+      "group": "Content processing",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns the status or result of specified get_transcript_async task."
+    },
+    {
+      "name": "dropbox_content_get_transform_async",
+      "group": "Content processing",
+      "access": "read",
+      "curated": false,
+      "summary": "Asynchronous file transformation: produces a new file from an existing one."
+    },
+    {
+      "name": "dropbox_content_get_transform_async_check",
+      "group": "Content processing",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns the status or result of specified get_transform_async task."
+    },
+    {
+      "name": "dropbox_team_folder_activate",
+      "group": "Team folders",
+      "access": "write",
+      "curated": false,
+      "summary": "Sets an archived team folder's status to active."
+    },
+    {
+      "name": "dropbox_team_folder_archive",
+      "group": "Team folders",
+      "access": "write",
+      "curated": false,
+      "summary": "Sets an active team folder's status to archived and removes all folder and file members."
+    },
+    {
+      "name": "dropbox_team_folder_archive_check",
+      "group": "Team folders",
+      "access": "write",
+      "curated": false,
+      "summary": "Returns the status of an asynchronous job for archiving a team folder."
+    },
+    {
+      "name": "dropbox_team_folder_create",
+      "group": "Team folders",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new, active, team folder with no members."
+    },
+    {
+      "name": "dropbox_team_folder_get_info",
+      "group": "Team folders",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves metadata for team folders."
+    },
+    {
+      "name": "dropbox_team_folder_list",
+      "group": "Team folders",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists all team folders."
+    },
+    {
+      "name": "dropbox_team_folder_list_continue",
+      "group": "Team folders",
+      "access": "read",
+      "curated": false,
+      "summary": "Once a cursor has been retrieved from dropbox_team_folder_list, use this to paginate through all team folders."
+    },
+    {
+      "name": "dropbox_team_folder_permanently_delete",
+      "group": "Team folders",
+      "access": "write",
+      "curated": false,
+      "summary": "Permanently deletes an archived team folder."
+    },
+    {
+      "name": "dropbox_team_folder_rename",
+      "group": "Team folders",
+      "access": "write",
+      "curated": false,
+      "summary": "Changes an active team folder's name."
+    },
+    {
+      "name": "dropbox_team_folder_restore",
+      "group": "Team folders",
+      "access": "write",
+      "curated": false,
+      "summary": "Sets an inactive team folder's status to active."
+    },
+    {
+      "name": "dropbox_team_folder_update_sync_settings",
+      "group": "Team folders",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the sync settings on a team folder or its contents."
+    },
+    {
+      "name": "dropbox_team_namespaces_list",
+      "group": "Team folders",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of all team-accessible namespaces."
+    },
+    {
+      "name": "dropbox_team_namespaces_list_continue",
+      "group": "Team folders",
+      "access": "read",
+      "curated": false,
+      "summary": "Once a cursor has been retrieved from dropbox_team_namespaces_list, use this to paginate through all team-accessible namespaces."
+    },
+    {
+      "name": "dropbox_team_groups_create",
+      "group": "Team groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new, empty group, with a requested name."
+    },
+    {
+      "name": "dropbox_team_groups_delete",
+      "group": "Team groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a group."
+    },
+    {
+      "name": "dropbox_team_groups_get_info",
+      "group": "Team groups",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves information about one or more groups."
+    },
+    {
+      "name": "dropbox_team_groups_job_status_get",
+      "group": "Team groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Once an async_job_id is returned from dropbox_team_groups_delete, dropbox_team_groups_members_add , or dropbox_team_groups_members_remove use this method to poll the status of granting/revoking group members' access to group-owned resources."
+    },
+    {
+      "name": "dropbox_team_groups_list",
+      "group": "Team groups",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists groups on a team."
+    },
+    {
+      "name": "dropbox_team_groups_list_continue",
+      "group": "Team groups",
+      "access": "read",
+      "curated": false,
+      "summary": "Once a cursor has been retrieved from dropbox_team_groups_list, use this to paginate through all groups."
+    },
+    {
+      "name": "dropbox_team_groups_members_add",
+      "group": "Team groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Adds members to a group."
+    },
+    {
+      "name": "dropbox_team_groups_members_list",
+      "group": "Team groups",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists members of a group."
+    },
+    {
+      "name": "dropbox_team_groups_members_list_continue",
+      "group": "Team groups",
+      "access": "read",
+      "curated": false,
+      "summary": "Once a cursor has been retrieved from dropbox_team_groups_members_list, use this to paginate through all members of the group."
+    },
+    {
+      "name": "dropbox_team_groups_members_remove",
+      "group": "Team groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Removes members from a group."
+    },
+    {
+      "name": "dropbox_team_groups_members_set_access_type",
+      "group": "Team groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Sets a member's access type in a group."
+    },
+    {
+      "name": "dropbox_team_groups_update",
+      "group": "Team groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a group's name and/or external ID."
+    },
+    {
+      "name": "dropbox_download_folder_zip",
+      "group": "Files content",
+      "access": "read",
+      "curated": false,
+      "summary": "Download a folder from the user's Dropbox, as a zip file."
+    },
+    {
+      "name": "dropbox_export_file",
+      "group": "Files content",
+      "access": "read",
+      "curated": false,
+      "summary": "Export a file from an user's Dropbox."
+    },
+    {
+      "name": "dropbox_get_preview",
+      "group": "Files content",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a preview for a file."
+    },
+    {
+      "name": "dropbox_get_thumbnail",
+      "group": "Files content",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a thumbnail for an image."
+    },
+    {
+      "name": "dropbox_get_thumbnail_batch",
+      "group": "Files content",
+      "access": "read",
+      "curated": false,
+      "summary": "Get thumbnails for a list of images."
+    },
+    {
+      "name": "dropbox_paper_create",
+      "group": "Files content",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new Paper doc with the provided content."
+    },
+    {
+      "name": "dropbox_paper_update",
+      "group": "Files content",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an existing Paper doc with the provided content."
+    },
+    {
+      "name": "dropbox_account_delete_profile_photo",
+      "group": "Account",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes the current user's profile photo."
+    },
+    {
+      "name": "dropbox_account_get_photo",
+      "group": "Account",
+      "access": "read",
+      "curated": false,
+      "summary": "This lovely endpoint gets the account photo of a given user."
+    },
+    {
+      "name": "dropbox_account_set_profile_photo",
+      "group": "Account",
+      "access": "write",
+      "curated": false,
+      "summary": "Sets an user's profile photo."
+    },
+    {
+      "name": "dropbox_check_user",
+      "group": "Account",
+      "access": "read",
+      "curated": false,
+      "summary": "This endpoint performs User Authentication, validating the supplied access token, and returns the supplied string, to allow you to test your code and connection to the Dropbox API."
+    },
+    {
+      "name": "dropbox_file_requests_count",
+      "group": "File requests",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns the total number of file requests owned by this user."
+    },
+    {
+      "name": "dropbox_file_requests_delete",
+      "group": "File requests",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a batch of closed file requests."
+    },
+    {
+      "name": "dropbox_file_requests_delete_all_closed",
+      "group": "File requests",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete all closed file requests owned by this user."
+    },
+    {
+      "name": "dropbox_file_requests_get",
+      "group": "File requests",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns the specified file request."
+    },
+    {
+      "name": "dropbox_file_requests_list",
+      "group": "File requests",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of file requests owned by this user."
+    },
+    {
+      "name": "dropbox_file_requests_list_continue",
+      "group": "File requests",
+      "access": "read",
+      "curated": false,
+      "summary": "Once a cursor has been retrieved from dropbox_file_requests_list_v2, use this to paginate through all file requests."
+    },
+    {
+      "name": "dropbox_file_requests_update",
+      "group": "File requests",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a file request."
+    },
+    {
+      "name": "dropbox_users_features_get_values",
+      "group": "Account",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a list of feature values that may be configured for the current account."
+    },
+    {
+      "name": "dropbox_users_get_account",
+      "group": "Account",
+      "access": "read",
+      "curated": false,
+      "summary": "Get information about an user's account."
+    },
+    {
+      "name": "dropbox_users_get_account_batch",
+      "group": "Account",
+      "access": "read",
+      "curated": false,
+      "summary": "Get information about multiple user accounts."
+    },
+    {
+      "name": "dropbox_team_devices_list_member_devices",
+      "group": "Team devices and apps",
+      "access": "read",
+      "curated": false,
+      "summary": "List all device sessions of a team's member."
+    },
+    {
+      "name": "dropbox_team_devices_list_members_devices",
+      "group": "Team devices and apps",
+      "access": "read",
+      "curated": false,
+      "summary": "List all device sessions of a team."
+    },
+    {
+      "name": "dropbox_team_devices_revoke_device_session",
+      "group": "Team devices and apps",
+      "access": "write",
+      "curated": false,
+      "summary": "Revoke a device session of a team's member."
+    },
+    {
+      "name": "dropbox_team_devices_revoke_device_session_batch",
+      "group": "Team devices and apps",
+      "access": "write",
+      "curated": false,
+      "summary": "Revoke a list of device sessions of team members."
+    },
+    {
+      "name": "dropbox_team_linked_apps_list_member_linked_apps",
+      "group": "Team devices and apps",
+      "access": "read",
+      "curated": false,
+      "summary": "List all linked applications of the team member."
+    },
+    {
+      "name": "dropbox_team_linked_apps_list_members_linked_apps",
+      "group": "Team devices and apps",
+      "access": "read",
+      "curated": false,
+      "summary": "List all applications linked to the team members' accounts."
+    },
+    {
+      "name": "dropbox_team_linked_apps_revoke_linked_app",
+      "group": "Team devices and apps",
+      "access": "write",
+      "curated": false,
+      "summary": "Revoke a linked application of the team member."
+    },
+    {
+      "name": "dropbox_team_linked_apps_revoke_linked_app_batch",
+      "group": "Team devices and apps",
+      "access": "write",
+      "curated": false,
+      "summary": "Revoke a list of linked applications of the team members."
+    },
+    {
+      "name": "dropbox_team_features_get_values",
+      "group": "Team settings",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the values for one or more features."
+    },
+    {
+      "name": "dropbox_team_get_info",
+      "group": "Team settings",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves information about a team."
+    },
+    {
+      "name": "dropbox_team_legal_holds_create_policy",
+      "group": "Team legal holds",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates new legal hold policy."
+    },
+    {
+      "name": "dropbox_team_legal_holds_get_policy",
+      "group": "Team legal holds",
+      "access": "write",
+      "curated": false,
+      "summary": "Gets a legal hold by Id."
+    },
+    {
+      "name": "dropbox_team_legal_holds_list_held_revisions",
+      "group": "Team legal holds",
+      "access": "write",
+      "curated": false,
+      "summary": "List the file metadata that's under the hold."
+    },
+    {
+      "name": "dropbox_team_legal_holds_list_held_revisions_continue",
+      "group": "Team legal holds",
+      "access": "write",
+      "curated": false,
+      "summary": "Continue listing the file metadata that's under the hold."
+    },
+    {
+      "name": "dropbox_team_legal_holds_list_policies",
+      "group": "Team legal holds",
+      "access": "write",
+      "curated": false,
+      "summary": "Lists legal holds on a team."
+    },
+    {
+      "name": "dropbox_team_legal_holds_release_policy",
+      "group": "Team legal holds",
+      "access": "write",
+      "curated": false,
+      "summary": "Releases a legal hold by Id."
+    },
+    {
+      "name": "dropbox_team_legal_holds_update_policy",
+      "group": "Team legal holds",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a legal hold."
+    },
+    {
+      "name": "dropbox_team_sharing_allowlist_add",
+      "group": "Team settings",
+      "access": "write",
+      "curated": false,
+      "summary": "Endpoint adds Approve List entries."
+    },
+    {
+      "name": "dropbox_team_sharing_allowlist_list",
+      "group": "Team settings",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists Approve List entries for given team, from newest to oldest, returning up to `limit` entries at a time."
+    },
+    {
+      "name": "dropbox_team_sharing_allowlist_list_continue",
+      "group": "Team settings",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists entries associated with given team, starting from a the cursor."
+    },
+    {
+      "name": "dropbox_team_sharing_allowlist_remove",
+      "group": "Team settings",
+      "access": "write",
+      "curated": false,
+      "summary": "Endpoint removes Approve List entries."
+    },
+    {
+      "name": "dropbox_team_token_get_authenticated_admin",
+      "group": "Team settings",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns the member profile of the admin who generated the team access token used to make the call."
+    },
+    {
+      "name": "dropbox_upload_session_append",
+      "group": "Files upload sessions",
+      "access": "write",
+      "curated": false,
+      "summary": "Append more data to an upload session."
+    },
+    {
+      "name": "dropbox_upload_session_append_batch",
+      "group": "Files upload sessions",
+      "access": "write",
+      "curated": false,
+      "summary": "Append more data to multiple upload sessions."
+    },
+    {
+      "name": "dropbox_upload_session_finish",
+      "group": "Files upload sessions",
+      "access": "write",
+      "curated": false,
+      "summary": "Finish an upload session and save the uploaded data to the given file path."
+    },
+    {
+      "name": "dropbox_upload_session_finish_batch",
+      "group": "Files upload sessions",
+      "access": "write",
+      "curated": false,
+      "summary": "This route helps you commit many files at once into an user's Dropbox."
+    },
+    {
+      "name": "dropbox_upload_session_finish_batch_check",
+      "group": "Files upload sessions",
+      "access": "write",
+      "curated": false,
+      "summary": "Returns the status of an asynchronous job for upload_session/finish_batch."
+    },
+    {
+      "name": "dropbox_upload_session_start",
+      "group": "Files upload sessions",
+      "access": "write",
+      "curated": false,
+      "summary": "Upload sessions allow you to upload a single file in one or more requests, for example where the size of the file is greater than 150 MiB."
+    },
+    {
+      "name": "dropbox_upload_session_start_batch",
+      "group": "Files upload sessions",
+      "access": "write",
+      "curated": false,
+      "summary": "Start a batch of upload sessions."
+    },
+    {
+      "name": "dropbox_contacts_delete_manual_contacts",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Removes all manually added contacts."
+    },
+    {
+      "name": "dropbox_contacts_delete_manual_contacts_batch",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Removes manually added contacts from the given list."
+    },
+    {
+      "name": "dropbox_team_log_get_events",
+      "group": "Team log",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves team events."
+    },
+    {
+      "name": "dropbox_team_log_get_events_continue",
+      "group": "Team log",
+      "access": "read",
+      "curated": false,
+      "summary": "Once a cursor has been retrieved from dropbox_team_log_get_events, use this to paginate through all events."
+    },
+    {
+      "name": "dropbox_paper_docs_get_metadata",
+      "group": "Paper",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns metadata for a Paper doc or Cloud Doc."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "File added",
+      "description": "A new file appears in a folder you are watching."
+    },
+    {
+      "label": "File changed",
+      "description": "A file in a folder you are watching is saved with new contents."
+    },
+    {
+      "label": "File or folder deleted",
+      "description": "A file or folder disappears from a folder you are watching."
+    },
+    {
+      "label": "Folder added",
+      "description": "A new folder is created inside a folder you are watching."
+    },
+    {
+      "label": "New file version saved",
+      "description": "A new version of a file you are watching is stored in its history."
+    },
+    {
+      "label": "New file matches a search",
+      "description": "A file matching a search you are watching shows up in your Dropbox."
+    },
+    {
+      "label": "Shared link created",
+      "description": "A new shared link is made for one of your files or folders."
+    },
+    {
+      "label": "Shared folder added",
+      "description": "You join or are added to a shared folder."
+    },
+    {
+      "label": "File shared with you",
+      "description": "Someone shares a single file with you."
+    },
+    {
+      "label": "Person added to a shared folder",
+      "description": "Someone is invited to or joins a shared folder you are watching."
+    },
+    {
+      "label": "File request created",
+      "description": "A new file request is set up in your Dropbox."
+    },
+    {
+      "label": "Files received for a request",
+      "description": "Someone uploads files to one of your file requests."
+    }
+  ],
+  "fields": [
+    {
+      "label": "App key",
+      "required": true
+    },
+    {
+      "label": "App secret",
+      "required": true
+    },
+    {
+      "label": "Team admin tools",
+      "required": false
+    }
+  ],
+  "docsUrl": "https://docs.dropboxapi.com/dropbox-api/docs/get-started/tutorial/app-console",
+  "prompts": [
+    {
+      "prompt": "Find the newest contract PDF in my Dropbox and summarize what it commits us to",
+      "tools": [
+        "search_files",
+        "extract_file_text"
+      ],
+      "answer": "The newest contract PDF is Cloudline Services Agreement, uploaded October 3. It commits you to a 24 month term at $4,200 a month, 30 days notice for termination and a 5% cap on annual increases."
+    },
+    {
+      "prompt": "Save these meeting notes as a text file in the Acme client folder",
+      "tools": [
+        "upload_file"
+      ],
+      "answer": "Done. Your meeting notes are saved as a text file, meeting-notes.txt, in the Acme client folder. It was uploaded a moment ago, and the file is 2 KB."
+    },
+    {
+      "prompt": "Give me a link to the Q3 report that anyone can open, expiring at the end of the month",
+      "tools": [
+        "search_files",
+        "share_file"
+      ],
+      "answer": "Done. A link to the Q3 report is ready, and anyone can open it. It expires on November 30. Here is the link: dropbox.example/s/q3rpt8f2k."
+    },
+    {
+      "prompt": "Move every screenshot in my Inbox folder into Images/Screenshots",
+      "tools": [
+        "list_folder_all",
+        "move_batch",
+        "wait_for_job"
+      ]
+    },
+    {
+      "prompt": "Someone deleted the brand guidelines yesterday. Bring the files back",
+      "tools": [
+        "list_folder_all",
+        "list_revisions",
+        "restore_file"
+      ]
+    },
+    {
+      "prompt": "Ask our client to upload their signed forms to a new Dropbox folder by Friday",
+      "tools": [
+        "file_requests_create"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Dropbox?",
+      "a": "Yes. Awwtomation hosts a Dropbox MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Dropbox to Claude?",
+      "a": "Connect Dropbox in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Dropbox with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Dropbox. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Dropbox?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What do I need to connect Dropbox?",
+      "a": "A Dropbox app of your own until Awwtomation's Dropbox app is switched on. In the Dropbox App Console click Create app, choose Scoped access and Full Dropbox, tick the permissions Awwtomation lists on the Permissions tab and click Submit, and add Awwtomation's redirect URI on the Settings tab. Enter the App key and App secret in Awwtomation, click Sign in with Dropbox and approve access. A new app works for your own account straight away, with no review."
+    },
+    {
+      "q": "Can the AI read PDFs, Word files and spreadsheets?",
+      "a": "Text files come back as text and photos as images. For PDFs, Word, PowerPoint and Excel files, extract_file_text uses Dropbox's own content processing to return the document as Markdown or plain text, with optional OCR for scanned PDFs. Dropbox still marks that feature as a preview. For anything else the AI can get a download link that works for four hours."
+    },
+    {
+      "q": "Does it work with Dropbox team accounts and team folders?",
+      "a": "Yes. A connection is the account that signs in, and in a team with a team space the AI reaches the team folders by asking for the team space. A team admin can tick Team admin tools when connecting to also manage members, groups, team folders, devices, legal holds and the activity log; file tools then act as that admin."
+    }
+  ]
+}

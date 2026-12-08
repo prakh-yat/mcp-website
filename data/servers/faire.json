@@ -1,0 +1,466 @@
+{
+  "slug": "faire",
+  "name": "Faire",
+  "logo": "/connections/faire.svg",
+  "category": "ecom",
+  "categoryLabel": "Ecommerce",
+  "color": "#7b34ce",
+  "seoTitle": "Faire MCP Server: Connect Faire to Claude & ChatGPT",
+  "description": "Faire MCP server for Claude and ChatGPT. Wholesale orders, shipments, stock, prices, products, prepacks and reviews in the Faire brand account you connect.",
+  "h1": "Faire MCP server",
+  "tagline": "Wholesale orders, shipments, stock, prices, products, prepacks and reviews in the Faire brand account you connect.",
+  "heroSub": "Ask which orders still need to ship, accept and track them, set stock and prices across your whole catalog in one message, and see how the month sold, in the Faire brand account you already run.",
+  "answer": "Yes, Faire works with MCP. Connect Faire to Awwtomation with the API key or token Faire issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 45 Faire tools, read-only until you allow writes.",
+  "intro": [
+    "Every operation in Faire's External API, with the everyday order, stock and catalog tools loaded by default and the rest, from prepacks to geo restrictions, one search away.",
+    "Teams use it to run the store without switching tabs: the assistant reads Faire, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "In your Faire brand portal open Settings, then Integrations, generate an API key and paste it into Awwtomation. If the portal does not offer one, Faire's integrations team issues it by email. Awwtomation checks which brand it belongs to and locks the connection to it.",
+  "boundaryStep": "Accepting, shipping and canceling orders, and changing stock, prices and products are writes and wait until an owner or admin allows write actions; new connections start read-only. Order actions reach a real retailer, so keep teammates who only report on read-only.",
+  "stats": {
+    "tools": 45,
+    "read": 19,
+    "write": 26,
+    "groups": 10,
+    "triggers": 4
+  },
+  "groups": [
+    "Products",
+    "Orders",
+    "Inventory",
+    "Composites",
+    "Prepacks",
+    "Variants",
+    "Prices",
+    "Brand",
+    "Retailers",
+    "Reviews"
+  ],
+  "tools": [
+    {
+      "name": "faire_create_product",
+      "group": "Products",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a product with its variants."
+    },
+    {
+      "name": "faire_delete_product",
+      "group": "Products",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete a product: it leaves Faire."
+    },
+    {
+      "name": "faire_get_product",
+      "group": "Products",
+      "access": "read",
+      "curated": true,
+      "summary": "One product by id with its variants, whatever its state (deleted ones too)."
+    },
+    {
+      "name": "faire_get_product_custom_tags",
+      "group": "Products",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves the brand-defined product organization tags for a product."
+    },
+    {
+      "name": "faire_list_product_types",
+      "group": "Products",
+      "access": "read",
+      "curated": true,
+      "summary": "Every Faire product type (taxonomy type) with its id."
+    },
+    {
+      "name": "faire_list_products",
+      "group": "Products",
+      "access": "read",
+      "curated": true,
+      "summary": "List the brand's products with their variants, oldest update first."
+    },
+    {
+      "name": "faire_set_product_custom_tags",
+      "group": "Products",
+      "access": "write",
+      "curated": true,
+      "summary": "Replaces the brand-defined product organization tags on a product."
+    },
+    {
+      "name": "faire_set_product_geo_restrictions",
+      "group": "Products",
+      "access": "write",
+      "curated": true,
+      "summary": "Replaces the countries and states where a product is NOT available for sale."
+    },
+    {
+      "name": "faire_update_product",
+      "group": "Products",
+      "access": "write",
+      "curated": true,
+      "summary": "Change a product: send only the fields to change."
+    },
+    {
+      "name": "faire_upload_image",
+      "group": "Products",
+      "access": "write",
+      "curated": true,
+      "summary": "Upload an image to Faire and get its hosted URL, to use in images on a product or variant within a day (an unattached upload may be deleted)."
+    },
+    {
+      "name": "faire_accept_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Accept a NEW order and move it to PROCESSING."
+    },
+    {
+      "name": "faire_add_order_shipments",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Add tracking to an order and move it to PRE_TRANSIT, then IN_TRANSIT when the carrier scans it."
+    },
+    {
+      "name": "faire_backorder_order_items",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Backorder or discontinue items on ONE order, which splits them into a new order for the retailer to confirm."
+    },
+    {
+      "name": "faire_cancel_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Cancel an order for real: the retailer is told and the order moves to CANCELED."
+    },
+    {
+      "name": "faire_get_order",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "One order by id, with its items, shipments, shipping address and payout costs."
+    },
+    {
+      "name": "faire_get_order_packing_slip",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "The order's packing slip as a PDF (returned as base64)."
+    },
+    {
+      "name": "faire_list_orders",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "List the brand's orders (state, items, shipments, shipping address, payout costs), oldest update first."
+    },
+    {
+      "name": "faire_get_inventory_by_skus",
+      "group": "Inventory",
+      "access": "read",
+      "curated": true,
+      "summary": "Stock for many variants by SKU: on hand, committed to open orders, and available, keyed by SKU."
+    },
+    {
+      "name": "faire_get_inventory_by_variant_ids",
+      "group": "Inventory",
+      "access": "read",
+      "curated": true,
+      "summary": "Stock for many variants by id: on hand, committed to open orders, and available, keyed by variant id."
+    },
+    {
+      "name": "faire_update_available_inventory_by_skus",
+      "group": "Inventory",
+      "access": "write",
+      "curated": true,
+      "summary": "Set units free to sell (available), by SKU."
+    },
+    {
+      "name": "faire_update_on_hand_inventory_by_skus",
+      "group": "Inventory",
+      "access": "write",
+      "curated": true,
+      "summary": "Set units physically held (on hand), by SKU."
+    },
+    {
+      "name": "faire_create_product_prepacks",
+      "group": "Prepacks",
+      "access": "write",
+      "curated": true,
+      "summary": "Add several prepacks to a product in one call."
+    },
+    {
+      "name": "faire_create_product_variant",
+      "group": "Variants",
+      "access": "write",
+      "curated": true,
+      "summary": "Add a variant to a product."
+    },
+    {
+      "name": "faire_delete_product_prepack",
+      "group": "Prepacks",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete a prepack."
+    },
+    {
+      "name": "faire_delete_product_variant",
+      "group": "Variants",
+      "access": "write",
+      "curated": true,
+      "summary": "This endpoint deletes a single variant given a product ID and a variant ID."
+    },
+    {
+      "name": "faire_find_variant_by_sku",
+      "group": "Composites",
+      "access": "read",
+      "curated": true,
+      "summary": "Find a variant from its SKU (case-sensitive): product id and name, variant id, prices per market and current stock (on hand, committed, available)."
+    },
+    {
+      "name": "faire_get_fulfillment_queue",
+      "group": "Composites",
+      "access": "read",
+      "curated": true,
+      "summary": "Orders that still need action, in ship-date order: NEW (accept with faire_accept_order), PROCESSING (ship with faire_add_order_shipments), BACKORDERED and PENDING_RETAILER_CONFIRMATION."
+    },
+    {
+      "name": "faire_get_low_stock_variants",
+      "group": "Composites",
+      "access": "read",
+      "curated": true,
+      "summary": "Variants at or below a stock level, lowest first, with product name, SKU and units available."
+    },
+    {
+      "name": "faire_get_order_fulfillment_details",
+      "group": "Composites",
+      "access": "read",
+      "curated": true,
+      "summary": "Everything needed to fulfil one order in one call: the order, the retailer (is_upmarket_plus_retailer means a packing slip in every package), current stock for each item, and which items are short."
+    },
+    {
+      "name": "faire_get_sales_summary",
+      "group": "Composites",
+      "access": "read",
+      "curated": true,
+      "summary": "Wholesale sales for a period, added up from the orders: order and unit counts by state, wholesale value of items, what Faire pays out, commission, top products and top retailers, per currency."
+    },
+    {
+      "name": "faire_list_product_prepacks",
+      "group": "Prepacks",
+      "access": "read",
+      "curated": true,
+      "summary": "The product's active prepacks (fixed mixes of variants sold as one)."
+    },
+    {
+      "name": "faire_set_product_variant_option_sets",
+      "group": "Variants",
+      "access": "write",
+      "curated": true,
+      "summary": "This endpoint replaces the current variant option sets of a product by the given new variant option sets."
+    },
+    {
+      "name": "faire_update_product_variant",
+      "group": "Variants",
+      "access": "write",
+      "curated": true,
+      "summary": "This endpoint accepts a variant with only the fields populated that you want to modify."
+    },
+    {
+      "name": "faire_update_prices_by_skus",
+      "group": "Prices",
+      "access": "write",
+      "curated": true,
+      "summary": "Set wholesale and retail prices for many variants at once, by SKU, per market."
+    },
+    {
+      "name": "faire_get_brand_profile",
+      "group": "Brand",
+      "access": "read",
+      "curated": true,
+      "summary": "The brand this connection belongs to: brand_id, name, default currency and locale."
+    },
+    {
+      "name": "faire_get_retailer",
+      "group": "Retailers",
+      "access": "read",
+      "curated": true,
+      "summary": "A retailer's public profile: name, Faire Insider status, and is_upmarket_plus_retailer (true means a packing slip in every package)."
+    },
+    {
+      "name": "faire_list_product_reviews",
+      "group": "Reviews",
+      "access": "read",
+      "curated": true,
+      "summary": "Reviews retailers left on the brand's products: rating, comment, order id, retailer id and any reply."
+    },
+    {
+      "name": "faire_clear_product_lead_time",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Clears the product-level custom lead time override."
+    },
+    {
+      "name": "faire_delete_product_image",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Removes an image from a product."
+    },
+    {
+      "name": "faire_update_available_inventory_by_variant_ids",
+      "group": "Inventory",
+      "access": "write",
+      "curated": false,
+      "summary": "Set units free to sell (available), by variant id."
+    },
+    {
+      "name": "faire_update_on_hand_inventory_by_variant_ids",
+      "group": "Inventory",
+      "access": "write",
+      "curated": false,
+      "summary": "Set units physically held (on hand), by variant id."
+    },
+    {
+      "name": "faire_create_product_prepack",
+      "group": "Prepacks",
+      "access": "write",
+      "curated": false,
+      "summary": "Add one prepack to a product."
+    },
+    {
+      "name": "faire_delete_variant_image",
+      "group": "Variants",
+      "access": "write",
+      "curated": false,
+      "summary": "Removes an image from a variant."
+    },
+    {
+      "name": "faire_get_product_prepack",
+      "group": "Prepacks",
+      "access": "read",
+      "curated": false,
+      "summary": "One prepack of a product."
+    },
+    {
+      "name": "faire_update_prices_by_variant_ids",
+      "group": "Prices",
+      "access": "write",
+      "curated": false,
+      "summary": "Set wholesale and retail prices for many variants at once, by variant id, per market."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "New wholesale order",
+      "description": "A retailer places an order with your brand."
+    },
+    {
+      "label": "Order updated",
+      "description": "An order changes: accepted, shipped, delivered, backordered or canceled."
+    },
+    {
+      "label": "Product added or changed",
+      "description": "A product or one of its variants is added or changed."
+    },
+    {
+      "label": "New product review",
+      "description": "A retailer reviews one of your products."
+    }
+  ],
+  "fields": [
+    {
+      "label": "Access token",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://developers.faire.com/docs",
+  "prompts": [
+    {
+      "prompt": "Which Faire orders do I still need to accept or ship? Soonest ship date first",
+      "tools": [
+        "get_fulfillment_queue"
+      ],
+      "answer": "You have 7 orders to action. 3 need accepting, and 4 are ready to ship. The soonest ship date is tomorrow for order BXDMJBWXID, then Thursday for the next two. The rest are due next week."
+    },
+    {
+      "prompt": "Pull everything I need to fulfil order BXDMJBWXID, and tell me if any item is short or needs a packing slip",
+      "tools": [
+        "get_order_fulfillment_details",
+        "get_order_packing_slip"
+      ],
+      "answer": "Order BXDMJBWXID has 5 items, 12 units total. One item, the linen napkin set, is short by 2 units, since stock shows 10. A packing slip is ready and lists all items."
+    },
+    {
+      "prompt": "Add UPS tracking 1Z999AA10123456784 to that order",
+      "tools": [
+        "add_order_shipments"
+      ],
+      "answer": "Done. UPS tracking 1Z999AA10123456784 is added to order BXDMJBWXID. The order now shows as shipped, and the retailer is notified of the tracking number."
+    },
+    {
+      "prompt": "Set available stock to 40 for SKU CANDLE-VAN and 12 for SKU CANDLE-FIG",
+      "tools": [
+        "update_available_inventory_by_skus"
+      ]
+    },
+    {
+      "prompt": "Which of my variants have five or fewer units left?",
+      "tools": [
+        "get_low_stock_variants"
+      ]
+    },
+    {
+      "prompt": "Raise the US wholesale price of SKU CANDLE-VAN to 9.50 dollars",
+      "tools": [
+        "find_variant_by_sku",
+        "update_prices_by_skus"
+      ]
+    },
+    {
+      "prompt": "How did October sell on Faire? Show payout, top products and top retailers",
+      "tools": [
+        "get_sales_summary"
+      ]
+    },
+    {
+      "prompt": "Summarise this quarter's retailer reviews and tell me which products get the lowest ratings",
+      "tools": [
+        "list_product_reviews"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Faire?",
+      "a": "Yes. Awwtomation hosts a Faire MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Faire to Claude?",
+      "a": "Connect Faire in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Faire with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Faire. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Faire?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What does Awwtomation need to connect a Faire brand?",
+      "a": "Your brand's access token. In your Faire brand portal open Settings, then Integrations, and generate an API key. If you do not see that option, email integrations.support@faire.com from the email address on your Faire account and ask for your API access token. Paste it into Awwtomation, which checks which brand it belongs to, stores it encrypted and locks the connection to that brand. The token never reaches your AI client."
+    },
+    {
+      "q": "Does this work for retailers buying on Faire?",
+      "a": "No. Faire says it has no retailer API, so the connection needs a brand account. It works for the orders, products and stock of the brand you connect, and it can read the public profile of a retailer who has ordered from you."
+    },
+    {
+      "q": "Will the AI update stock correctly?",
+      "a": "Faire keeps on hand, committed and available apart, and available is on hand minus what open orders hold. Awwtomation has separate tools for each number and says when to use which, so a figure that already excludes open orders is not subtracted twice. A quantity sent to the wrong tool is refused rather than dropped. One unknown SKU fails a whole batch by default, so the tools can apply the rest and report which SKUs were not applied."
+    }
+  ]
+}

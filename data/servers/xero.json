@@ -1,0 +1,2722 @@
+{
+  "slug": "xero",
+  "name": "Xero",
+  "logo": "/connections/xero.svg",
+  "category": "pay",
+  "categoryLabel": "Payments & finance",
+  "color": "#179dbc",
+  "seoTitle": "Xero MCP Server: Connect Xero to Claude & ChatGPT",
+  "description": "Hosted Xero MCP server for Claude and ChatGPT. Invoices, bills, bank transactions, the chart of accounts, payroll and the reports your accountant asks for.",
+  "h1": "Xero MCP server",
+  "tagline": "Invoices, bills, bank transactions, the chart of accounts, payroll and the reports your accountant asks for",
+  "heroSub": "Raise and email invoices, code and pay bills, record money in and out, post manual journals, run payroll and pull the P&L or balance sheet for any organization you connect.",
+  "answer": "Yes, Xero works with MCP. Connect Xero to Awwtomation with a browser sign-in (OAuth), then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 364 Xero tools, read-only until you allow writes.",
+  "intro": [
+    "Every read and write the agent can make against a connected organization, plus the ledger changes Awwtomation can watch for.",
+    "Teams use it to reconcile money in and money out without switching tabs: the assistant reads Xero, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "Register your own Xero OAuth app, paste its Client ID and Client secret, then authorize once in the browser, no password is shared. Pick which organizations the connection covers and the workspace each belongs in.",
+  "boundaryStep": "When a client signs in, tick Xero on the Awwtomation consent screen only if it should touch your books. Emailing an invoice, applying a payment or posting a manual journal runs as soon as the AI calls it. A read-only teammate stays on reports and lookups.",
+  "stats": {
+    "tools": 364,
+    "read": 198,
+    "write": 166,
+    "groups": 39,
+    "triggers": 25
+  },
+  "groups": [
+    "Payroll",
+    "Payroll au",
+    "Projects",
+    "Files",
+    "Reports",
+    "Contacts",
+    "Credit notes",
+    "Invoices",
+    "Purchase orders",
+    "Bank transactions",
+    "Finance",
+    "Items"
+  ],
+  "tools": [
+    {
+      "name": "xero_get_report_balance_sheet",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves report for balancesheet"
+    },
+    {
+      "name": "xero_get_report_profit_and_loss",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves report for profit and loss"
+    },
+    {
+      "name": "xero_get_report_trial_balance",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves report for trial balance"
+    },
+    {
+      "name": "xero_get_reports_list",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves a list of the organistaions unique reports that require an uuid to fetch"
+    },
+    {
+      "name": "xero_create_contacts",
+      "group": "Contacts",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates multiple contacts (bulk) in a Xero organisation"
+    },
+    {
+      "name": "xero_create_credit_notes",
+      "group": "Credit notes",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a new credit note"
+    },
+    {
+      "name": "xero_create_invoices",
+      "group": "Invoices",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates one or more sales invoices or purchase bills"
+    },
+    {
+      "name": "xero_email_invoice",
+      "group": "Invoices",
+      "access": "write",
+      "curated": true,
+      "summary": "Sends a copy of a specific invoice to related contact via email"
+    },
+    {
+      "name": "xero_get_contact",
+      "group": "Contacts",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves a specific contacts in a Xero organisation using an unique contact Id"
+    },
+    {
+      "name": "xero_get_contacts",
+      "group": "Contacts",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves all contacts in a Xero organisation"
+    },
+    {
+      "name": "xero_get_credit_notes",
+      "group": "Credit notes",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves any credit notes"
+    },
+    {
+      "name": "xero_get_invoice",
+      "group": "Invoices",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves a specific sales invoice or purchase bill using an unique invoice Id"
+    },
+    {
+      "name": "xero_get_invoices",
+      "group": "Invoices",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves sales invoices or purchase bills"
+    },
+    {
+      "name": "xero_update_contact",
+      "group": "Contacts",
+      "access": "write",
+      "curated": true,
+      "summary": "Updates a specific contact in a Xero organisation"
+    },
+    {
+      "name": "xero_update_invoice",
+      "group": "Invoices",
+      "access": "write",
+      "curated": true,
+      "summary": "Updates a specific sales invoices or purchase bills"
+    },
+    {
+      "name": "xero_create_purchase_orders",
+      "group": "Purchase orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates one or more purchase orders"
+    },
+    {
+      "name": "xero_get_purchase_orders",
+      "group": "Purchase orders",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves purchase orders"
+    },
+    {
+      "name": "xero_create_bank_transactions",
+      "group": "Bank transactions",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates one or more spent or received money transaction"
+    },
+    {
+      "name": "xero_create_items",
+      "group": "Items",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates one or more items"
+    },
+    {
+      "name": "xero_create_quotes",
+      "group": "Quotes",
+      "access": "write",
+      "curated": true,
+      "summary": "Create one or more quotes"
+    },
+    {
+      "name": "xero_get_bank_transaction",
+      "group": "Bank transactions",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves a single spent or received money transaction by using an unique bank transaction Id"
+    },
+    {
+      "name": "xero_get_bank_transactions",
+      "group": "Bank transactions",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves any spent or received money transactions"
+    },
+    {
+      "name": "xero_get_item",
+      "group": "Items",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves a specific item using an unique item Id"
+    },
+    {
+      "name": "xero_get_items",
+      "group": "Items",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves items"
+    },
+    {
+      "name": "xero_get_quotes",
+      "group": "Quotes",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves sales quotes"
+    },
+    {
+      "name": "xero_get_tracking_categories",
+      "group": "Tracking categories",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves tracking categories and options"
+    },
+    {
+      "name": "xero_create_payments",
+      "group": "Payments",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates multiple payments for invoices or credit notes"
+    },
+    {
+      "name": "xero_get_payment",
+      "group": "Payments",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves a specific payment for invoices and credit notes using an unique payment Id"
+    },
+    {
+      "name": "xero_get_payments",
+      "group": "Payments",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves payments for invoices and credit notes"
+    },
+    {
+      "name": "xero_create_account",
+      "group": "Accounts",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a new chart of accounts"
+    },
+    {
+      "name": "xero_get_account",
+      "group": "Accounts",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves a single chart of accounts by using an unique account Id"
+    },
+    {
+      "name": "xero_get_accounts",
+      "group": "Accounts",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves the full chart of accounts"
+    },
+    {
+      "name": "xero_update_account",
+      "group": "Accounts",
+      "access": "write",
+      "curated": true,
+      "summary": "Updates a chart of accounts"
+    },
+    {
+      "name": "xero_get_tax_rates",
+      "group": "Tax rates",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves tax rates"
+    },
+    {
+      "name": "xero_get_journals",
+      "group": "Journals",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves journals"
+    },
+    {
+      "name": "xero_get_organisations",
+      "group": "Organisation",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves Xero organisation details"
+    },
+    {
+      "name": "xero_payroll_approve_timesheet",
+      "group": "Payroll",
+      "access": "write",
+      "curated": false,
+      "summary": "Approves a specific timesheet"
+    },
+    {
+      "name": "xero_payroll_create_benefit",
+      "group": "Payroll",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new employee benefit"
+    },
+    {
+      "name": "xero_payroll_create_deduction",
+      "group": "Payroll",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new deduction"
+    },
+    {
+      "name": "xero_payroll_create_earnings_rate",
+      "group": "Payroll",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new earnings rate"
+    },
+    {
+      "name": "xero_payroll_create_employee",
+      "group": "Payroll",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates employees"
+    },
+    {
+      "name": "xero_payroll_create_employee_earnings_template",
+      "group": "Payroll",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates an earnings template records for a specific employee"
+    },
+    {
+      "name": "xero_payroll_create_employee_earnings_template_2",
+      "group": "Payroll",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates earnings template records for an employee"
+    },
+    {
+      "name": "xero_payroll_create_employee_leave",
+      "group": "Payroll",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates leave records for a specific employee"
+    },
+    {
+      "name": "xero_payroll_create_employee_leave_setup",
+      "group": "Payroll",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a leave set-up for a specific employee."
+    },
+    {
+      "name": "xero_payroll_create_employee_leave_type",
+      "group": "Payroll",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates employee leave type records"
+    },
+    {
+      "name": "xero_payroll_create_employee_opening_balances",
+      "group": "Payroll",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates an opening balance for a specific employee"
+    },
+    {
+      "name": "xero_payroll_create_employee_opening_balances_2",
+      "group": "Payroll",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates opening balances for a specific employee"
+    },
+    {
+      "name": "xero_payroll_create_employee_payment_method",
+      "group": "Payroll",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates an employee payment method"
+    },
+    {
+      "name": "xero_payroll_create_employee_salary_and_wage",
+      "group": "Payroll",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a salary and wage record for a specific employee"
+    },
+    {
+      "name": "xero_payroll_create_employee_statutory_sick_leave",
+      "group": "Payroll",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates statutory sick leave records"
+    },
+    {
+      "name": "xero_payroll_create_employee_working_pattern",
+      "group": "Payroll",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates an employee working pattern"
+    },
+    {
+      "name": "xero_payroll_create_employment",
+      "group": "Payroll",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates employment detail for a specific employee using an unique employee ID"
+    },
+    {
+      "name": "xero_payroll_create_leave_type",
+      "group": "Payroll",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new leave type"
+    },
+    {
+      "name": "xero_payroll_create_multiple_employee_earnings_template",
+      "group": "Payroll",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates multiple earnings template records for a specific employee using an unique employee ID"
+    },
+    {
+      "name": "xero_payroll_create_multiple_employee_earnings_template_2",
+      "group": "Payroll",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates multiple employee earnings template records for a specific employee"
+    },
+    {
+      "name": "xero_payroll_create_pay_run",
+      "group": "Payroll",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a pay run"
+    },
+    {
+      "name": "xero_payroll_create_pay_run_calendar",
+      "group": "Payroll",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new payrun calendar"
+    },
+    {
+      "name": "xero_payroll_create_reimbursement",
+      "group": "Payroll",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new reimbursement"
+    },
+    {
+      "name": "xero_payroll_create_superannuation",
+      "group": "Payroll",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new superannuation"
+    },
+    {
+      "name": "xero_payroll_create_timesheet",
+      "group": "Payroll",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new timesheet"
+    },
+    {
+      "name": "xero_payroll_create_timesheet_line",
+      "group": "Payroll",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new timesheet line for a specific timesheet using an unique timesheet ID"
+    },
+    {
+      "name": "xero_payroll_delete_employee_earnings_template",
+      "group": "Payroll",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a specific employee's earnings template record"
+    },
+    {
+      "name": "xero_payroll_delete_employee_earnings_template_2",
+      "group": "Payroll",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes an employee's earnings template record"
+    },
+    {
+      "name": "xero_payroll_delete_employee_leave",
+      "group": "Payroll",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a specific employee's leave record"
+    },
+    {
+      "name": "xero_payroll_delete_employee_salary_and_wage",
+      "group": "Payroll",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a salary and wages record for a specific employee"
+    },
+    {
+      "name": "xero_payroll_delete_employee_working_pattern",
+      "group": "Payroll",
+      "access": "write",
+      "curated": false,
+      "summary": "deletes employee's working patterns"
+    },
+    {
+      "name": "xero_payroll_delete_timesheet",
+      "group": "Payroll",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a specific timesheet"
+    },
+    {
+      "name": "xero_payroll_delete_timesheet_line",
+      "group": "Payroll",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a specific timesheet line"
+    },
+    {
+      "name": "xero_payroll_get_benefit",
+      "group": "Payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a specific benefit by using an unique benefit ID"
+    },
+    {
+      "name": "xero_payroll_get_benefits",
+      "group": "Payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves employee benefits"
+    },
+    {
+      "name": "xero_payroll_get_deduction",
+      "group": "Payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a specific deduction by using an unique deduction ID"
+    },
+    {
+      "name": "xero_payroll_get_deductions",
+      "group": "Payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves deductions"
+    },
+    {
+      "name": "xero_payroll_get_earnings_order",
+      "group": "Payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a specific earnings orders by using an unique earnings orders id"
+    },
+    {
+      "name": "xero_payroll_get_earnings_orders",
+      "group": "Payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves earnings orders"
+    },
+    {
+      "name": "xero_payroll_get_earnings_rate",
+      "group": "Payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a specific earnings rates by using an unique earnings rate id"
+    },
+    {
+      "name": "xero_payroll_get_earnings_rates",
+      "group": "Payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves earnings rates"
+    },
+    {
+      "name": "xero_payroll_get_employee",
+      "group": "Payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves specific employees by using an unique employee ID"
+    },
+    {
+      "name": "xero_payroll_get_employee_leave",
+      "group": "Payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a specific employee's leave record using an unique employee ID"
+    },
+    {
+      "name": "xero_payroll_get_employee_leave_balances",
+      "group": "Payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a specific employee's leave balances using an unique employee ID"
+    },
+    {
+      "name": "xero_payroll_get_employee_leave_periods",
+      "group": "Payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a specific employee's leave periods using an unique employee ID"
+    },
+    {
+      "name": "xero_payroll_get_employee_leave_types",
+      "group": "Payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a specific employee's leave types using an unique employee ID"
+    },
+    {
+      "name": "xero_payroll_get_employee_leaves",
+      "group": "Payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a specific employee's leave records using an unique employee ID"
+    },
+    {
+      "name": "xero_payroll_get_employee_opening_balances",
+      "group": "Payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a specific employee's openingbalances using an unique employee ID"
+    },
+    {
+      "name": "xero_payroll_get_employee_opening_balances_2",
+      "group": "Payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves the opening balance for a specific employee"
+    },
+    {
+      "name": "xero_payroll_get_employee_pay_template",
+      "group": "Payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a specific employee pay templates using an unique employee ID"
+    },
+    {
+      "name": "xero_payroll_get_employee_payment_method",
+      "group": "Payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a specific employee's payment method using an unique employee ID"
+    },
+    {
+      "name": "xero_payroll_get_employee_salary_and_wage",
+      "group": "Payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a specific salary and wages record for a specific employee using an unique salary and wage id"
+    },
+    {
+      "name": "xero_payroll_get_employee_salary_and_wages",
+      "group": "Payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a specific employee's salary and wages by using an unique employee ID"
+    },
+    {
+      "name": "xero_payroll_get_employee_statutory_leave_balances",
+      "group": "Payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a specific employee's leave balances using an unique employee ID"
+    },
+    {
+      "name": "xero_payroll_get_employee_statutory_sick_leave",
+      "group": "Payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a statutory sick leave for an employee"
+    },
+    {
+      "name": "xero_payroll_get_employee_tax",
+      "group": "Payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves tax records for a specific employee using an unique employee ID"
+    },
+    {
+      "name": "xero_payroll_get_employee_working_pattern",
+      "group": "Payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves employee's working patterns"
+    },
+    {
+      "name": "xero_payroll_get_employee_working_patterns",
+      "group": "Payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves employee's working patterns"
+    },
+    {
+      "name": "xero_payroll_get_employees",
+      "group": "Payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves employees"
+    },
+    {
+      "name": "xero_payroll_get_leave_type",
+      "group": "Payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a specific leave type by using an unique leave type ID"
+    },
+    {
+      "name": "xero_payroll_get_leave_types",
+      "group": "Payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves leave types"
+    },
+    {
+      "name": "xero_payroll_get_pay_run",
+      "group": "Payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a specific pay run by using an unique pay run ID"
+    },
+    {
+      "name": "xero_payroll_get_pay_run_calendar",
+      "group": "Payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a specific payrun calendar by using an unique payrun calendar ID"
+    },
+    {
+      "name": "xero_payroll_get_pay_run_calendars",
+      "group": "Payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves payrun calendars"
+    },
+    {
+      "name": "xero_payroll_get_pay_runs",
+      "group": "Payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves pay runs"
+    },
+    {
+      "name": "xero_payroll_get_pay_slip",
+      "group": "Payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a specific payslip by using an unique payslip ID"
+    },
+    {
+      "name": "xero_payroll_get_pay_slip_2",
+      "group": "Payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a specific payslip by an unique pay slip ID"
+    },
+    {
+      "name": "xero_payroll_get_pay_slips",
+      "group": "Payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves payslips"
+    },
+    {
+      "name": "xero_payroll_get_pay_slips_2",
+      "group": "Payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves payslips"
+    },
+    {
+      "name": "xero_payroll_get_reimbursement",
+      "group": "Payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a specific reimbursement by using an unique reimbursement id"
+    },
+    {
+      "name": "xero_payroll_get_reimbursements",
+      "group": "Payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves reimbursements"
+    },
+    {
+      "name": "xero_payroll_get_settings",
+      "group": "Payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves payroll settings"
+    },
+    {
+      "name": "xero_payroll_get_statutory_deduction",
+      "group": "Payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a specific statutory deduction by using an unique statutory deductions id"
+    },
+    {
+      "name": "xero_payroll_get_statutory_deductions",
+      "group": "Payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves statutory deductions"
+    },
+    {
+      "name": "xero_payroll_get_statutory_leave_summary",
+      "group": "Payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a specific employee's summary of statutory leaves using an unique employee ID"
+    },
+    {
+      "name": "xero_payroll_get_superannuation",
+      "group": "Payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a specific superannuation using an unique superannuation ID"
+    },
+    {
+      "name": "xero_payroll_get_superannuations",
+      "group": "Payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves superannuations"
+    },
+    {
+      "name": "xero_payroll_get_timesheet",
+      "group": "Payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a specific timesheet by using an unique timesheet ID"
+    },
+    {
+      "name": "xero_payroll_get_timesheets",
+      "group": "Payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves timesheets"
+    },
+    {
+      "name": "xero_payroll_get_tracking_categories",
+      "group": "Payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves tracking categories"
+    },
+    {
+      "name": "xero_payroll_get_tracking_categories_2",
+      "group": "Payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves tracking categories"
+    },
+    {
+      "name": "xero_payroll_revert_timesheet",
+      "group": "Payroll",
+      "access": "write",
+      "curated": false,
+      "summary": "Reverts a specific timesheet to draft"
+    },
+    {
+      "name": "xero_payroll_update_employee",
+      "group": "Payroll",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a specific employee's detail"
+    },
+    {
+      "name": "xero_payroll_update_employee_earnings_template",
+      "group": "Payroll",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a specific employee's earnings template records"
+    },
+    {
+      "name": "xero_payroll_update_employee_earnings_template_2",
+      "group": "Payroll",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an earnings template records for an employee"
+    },
+    {
+      "name": "xero_payroll_update_employee_leave",
+      "group": "Payroll",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a specific employee's leave records"
+    },
+    {
+      "name": "xero_payroll_update_employee_opening_balances",
+      "group": "Payroll",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a specific employee's opening balances"
+    },
+    {
+      "name": "xero_payroll_update_employee_salary_and_wage",
+      "group": "Payroll",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates salary and wages record for a specific employee"
+    },
+    {
+      "name": "xero_payroll_update_employee_tax",
+      "group": "Payroll",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the tax records for a specific employee"
+    },
+    {
+      "name": "xero_payroll_update_pay_slip_line_items",
+      "group": "Payroll",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates an employee pay slip"
+    },
+    {
+      "name": "xero_payroll_update_timesheet_line",
+      "group": "Payroll",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a specific timesheet line for a specific timesheet"
+    },
+    {
+      "name": "xero_payroll_au_approve_leave_application",
+      "group": "Payroll au",
+      "access": "write",
+      "curated": false,
+      "summary": "Approve a requested leave application by an unique leave application id"
+    },
+    {
+      "name": "xero_payroll_au_create_employee",
+      "group": "Payroll au",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a payroll employee"
+    },
+    {
+      "name": "xero_payroll_au_create_leave_application",
+      "group": "Payroll au",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a leave application"
+    },
+    {
+      "name": "xero_payroll_au_create_pay_item",
+      "group": "Payroll au",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a pay item"
+    },
+    {
+      "name": "xero_payroll_au_create_pay_run",
+      "group": "Payroll au",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a pay run"
+    },
+    {
+      "name": "xero_payroll_au_create_payroll_calendar",
+      "group": "Payroll au",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a Payroll Calendar"
+    },
+    {
+      "name": "xero_payroll_au_create_superfund",
+      "group": "Payroll au",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a superfund"
+    },
+    {
+      "name": "xero_payroll_au_create_timesheet",
+      "group": "Payroll au",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a timesheet"
+    },
+    {
+      "name": "xero_payroll_au_get_employee",
+      "group": "Payroll au",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves an employee's detail by unique employee id"
+    },
+    {
+      "name": "xero_payroll_au_get_employees",
+      "group": "Payroll au",
+      "access": "read",
+      "curated": false,
+      "summary": "Searches payroll employees"
+    },
+    {
+      "name": "xero_payroll_au_get_leave_application",
+      "group": "Payroll au",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a leave application by an unique leave application id"
+    },
+    {
+      "name": "xero_payroll_au_get_leave_applications",
+      "group": "Payroll au",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves leave applications"
+    },
+    {
+      "name": "xero_payroll_au_get_leave_applications_v2",
+      "group": "Payroll au",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves leave applications including leave requests"
+    },
+    {
+      "name": "xero_payroll_au_get_pay_items",
+      "group": "Payroll au",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves pay items"
+    },
+    {
+      "name": "xero_payroll_au_get_pay_run",
+      "group": "Payroll au",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a pay run by using an unique pay run id"
+    },
+    {
+      "name": "xero_payroll_au_get_pay_runs",
+      "group": "Payroll au",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves pay runs"
+    },
+    {
+      "name": "xero_payroll_au_get_payroll_calendar",
+      "group": "Payroll au",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves payroll calendar by using an unique payroll calendar ID"
+    },
+    {
+      "name": "xero_payroll_au_get_payroll_calendars",
+      "group": "Payroll au",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves payroll calendars"
+    },
+    {
+      "name": "xero_payroll_au_get_payslip",
+      "group": "Payroll au",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves for a payslip by an unique payslip id"
+    },
+    {
+      "name": "xero_payroll_au_get_settings",
+      "group": "Payroll au",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves payroll settings"
+    },
+    {
+      "name": "xero_payroll_au_get_superfund",
+      "group": "Payroll au",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a superfund by using an unique superfund ID"
+    },
+    {
+      "name": "xero_payroll_au_get_superfund_products",
+      "group": "Payroll au",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves superfund products"
+    },
+    {
+      "name": "xero_payroll_au_get_superfunds",
+      "group": "Payroll au",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves superfunds"
+    },
+    {
+      "name": "xero_payroll_au_get_timesheet",
+      "group": "Payroll au",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a timesheet by using an unique timesheet id"
+    },
+    {
+      "name": "xero_payroll_au_get_timesheets",
+      "group": "Payroll au",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves timesheets"
+    },
+    {
+      "name": "xero_payroll_au_reject_leave_application",
+      "group": "Payroll au",
+      "access": "write",
+      "curated": false,
+      "summary": "Reject a leave application by an unique leave application id"
+    },
+    {
+      "name": "xero_payroll_au_update_employee",
+      "group": "Payroll au",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an employee's detail."
+    },
+    {
+      "name": "xero_payroll_au_update_leave_application",
+      "group": "Payroll au",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a specific leave application"
+    },
+    {
+      "name": "xero_payroll_au_update_pay_run",
+      "group": "Payroll au",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a pay run."
+    },
+    {
+      "name": "xero_payroll_au_update_payslip",
+      "group": "Payroll au",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a payslip."
+    },
+    {
+      "name": "xero_payroll_au_update_superfund",
+      "group": "Payroll au",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a superfund."
+    },
+    {
+      "name": "xero_payroll_au_update_timesheet",
+      "group": "Payroll au",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a timesheet."
+    },
+    {
+      "name": "xero_projects_create_project",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Create one or more new projects"
+    },
+    {
+      "name": "xero_projects_create_task",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Allows you to create a task."
+    },
+    {
+      "name": "xero_projects_create_time_entry",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a time entry for a specific project."
+    },
+    {
+      "name": "xero_projects_delete_task",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Allows you to delete a task."
+    },
+    {
+      "name": "xero_projects_delete_time_entry",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a time entry for a specific project."
+    },
+    {
+      "name": "xero_projects_get_project",
+      "group": "Projects",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a single project."
+    },
+    {
+      "name": "xero_projects_get_project_users",
+      "group": "Projects",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a list of all project users."
+    },
+    {
+      "name": "xero_projects_get_projects",
+      "group": "Projects",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves all projects."
+    },
+    {
+      "name": "xero_projects_get_task",
+      "group": "Projects",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a single project task."
+    },
+    {
+      "name": "xero_projects_get_tasks",
+      "group": "Projects",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves all project tasks."
+    },
+    {
+      "name": "xero_projects_get_time_entries",
+      "group": "Projects",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves all time entries associated with a specific project."
+    },
+    {
+      "name": "xero_projects_get_time_entry",
+      "group": "Projects",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a single time entry for a specific project."
+    },
+    {
+      "name": "xero_projects_patch_project",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "creates a project for the specified contact."
+    },
+    {
+      "name": "xero_projects_update_project",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a specific project."
+    },
+    {
+      "name": "xero_projects_update_task",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Allows you to update a task."
+    },
+    {
+      "name": "xero_projects_update_time_entry",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a time entry for a specific project."
+    },
+    {
+      "name": "xero_files_create_file_association",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new file association."
+    },
+    {
+      "name": "xero_files_create_folder",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new folder."
+    },
+    {
+      "name": "xero_files_delete_file",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a specific file."
+    },
+    {
+      "name": "xero_files_delete_file_association",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes an existing file association."
+    },
+    {
+      "name": "xero_files_delete_folder",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a folder."
+    },
+    {
+      "name": "xero_files_get_associations_by_object",
+      "group": "Files",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves an association object using an unique object ID."
+    },
+    {
+      "name": "xero_files_get_associations_count",
+      "group": "Files",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a count of associations for a list of objects.."
+    },
+    {
+      "name": "xero_files_get_file",
+      "group": "Files",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a file by an unique file ID"
+    },
+    {
+      "name": "xero_files_get_file_associations",
+      "group": "Files",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a specific file associations."
+    },
+    {
+      "name": "xero_files_get_files",
+      "group": "Files",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves files"
+    },
+    {
+      "name": "xero_files_get_folder",
+      "group": "Files",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves specific folder by using an unique folder ID."
+    },
+    {
+      "name": "xero_files_get_folders",
+      "group": "Files",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves folders."
+    },
+    {
+      "name": "xero_files_get_inbox",
+      "group": "Files",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves inbox folder."
+    },
+    {
+      "name": "xero_files_update_file",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a file."
+    },
+    {
+      "name": "xero_files_update_folder",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an existing folder."
+    },
+    {
+      "name": "xero_get_report_aged_payables_by_contact",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves report for aged payables by contact"
+    },
+    {
+      "name": "xero_get_report_aged_receivables_by_contact",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves report for aged receivables by contact"
+    },
+    {
+      "name": "xero_get_report_bank_summary",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves report for bank summary"
+    },
+    {
+      "name": "xero_get_report_budget_summary",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves report for budget summary"
+    },
+    {
+      "name": "xero_get_report_executive_summary",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves report for executive summary"
+    },
+    {
+      "name": "xero_get_report_from_id",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a specific report using an unique ReportID"
+    },
+    {
+      "name": "xero_get_report_ten_ninety_nine",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve reports for 1099"
+    },
+    {
+      "name": "xero_create_contact_history",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new history record for a specific contact"
+    },
+    {
+      "name": "xero_create_credit_note_allocation",
+      "group": "Credit notes",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates allocation for a specific credit note"
+    },
+    {
+      "name": "xero_create_credit_note_history",
+      "group": "Credit notes",
+      "access": "write",
+      "curated": false,
+      "summary": "Retrieves history records of a specific credit note"
+    },
+    {
+      "name": "xero_create_invoice_history",
+      "group": "Invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a history record for a specific invoice"
+    },
+    {
+      "name": "xero_delete_credit_note_allocations",
+      "group": "Credit notes",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes an Allocation from a Credit Note"
+    },
+    {
+      "name": "xero_get_contact_attachments",
+      "group": "Contacts",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves attachments for a specific contact in a Xero organisation"
+    },
+    {
+      "name": "xero_get_contact_by_contact_number",
+      "group": "Contacts",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a specific contact by contact number in a Xero organisation"
+    },
+    {
+      "name": "xero_get_contact_cissettings",
+      "group": "Contacts",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves CIS settings for a specific contact in a Xero organisation"
+    },
+    {
+      "name": "xero_get_contact_history",
+      "group": "Contacts",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves history records for a specific contact"
+    },
+    {
+      "name": "xero_get_credit_note",
+      "group": "Credit notes",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a specific credit note using an unique credit note Id"
+    },
+    {
+      "name": "xero_get_credit_note_attachments",
+      "group": "Credit notes",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves attachments for a specific credit notes"
+    },
+    {
+      "name": "xero_get_credit_note_history",
+      "group": "Credit notes",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves history records of a specific credit note"
+    },
+    {
+      "name": "xero_get_invoice_attachments",
+      "group": "Invoices",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves attachments for a specific invoice or purchase bill"
+    },
+    {
+      "name": "xero_get_invoice_history",
+      "group": "Invoices",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves history records for a specific invoice"
+    },
+    {
+      "name": "xero_get_online_invoice",
+      "group": "Invoices",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a URL to an online invoice"
+    },
+    {
+      "name": "xero_update_credit_note",
+      "group": "Credit notes",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a specific credit note"
+    },
+    {
+      "name": "xero_update_or_create_contacts",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates or creates one or more contacts in a Xero organisation"
+    },
+    {
+      "name": "xero_update_or_create_credit_notes",
+      "group": "Credit notes",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates or creates one or more credit notes"
+    },
+    {
+      "name": "xero_update_or_create_invoices",
+      "group": "Invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates or creates one or more sales invoices or purchase bills"
+    },
+    {
+      "name": "xero_create_purchase_order_history",
+      "group": "Purchase orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a history record for a specific purchase orders"
+    },
+    {
+      "name": "xero_get_purchase_order",
+      "group": "Purchase orders",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a specific purchase order using an unique purchase order Id"
+    },
+    {
+      "name": "xero_get_purchase_order_attachments",
+      "group": "Purchase orders",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves attachments for a specific purchase order"
+    },
+    {
+      "name": "xero_get_purchase_order_by_number",
+      "group": "Purchase orders",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a specific purchase order using purchase order number"
+    },
+    {
+      "name": "xero_get_purchase_order_history",
+      "group": "Purchase orders",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves history for a specific purchase order"
+    },
+    {
+      "name": "xero_update_or_create_purchase_orders",
+      "group": "Purchase orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates or creates one or more purchase orders"
+    },
+    {
+      "name": "xero_update_purchase_order",
+      "group": "Purchase orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a specific purchase order"
+    },
+    {
+      "name": "xero_create_bank_transaction_history_record",
+      "group": "Bank transactions",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a history record for a specific bank transactions"
+    },
+    {
+      "name": "xero_create_item_history",
+      "group": "Items",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a history record for a specific item"
+    },
+    {
+      "name": "xero_create_manual_journal_history_record",
+      "group": "Manual journals",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a history record for a specific manual journal"
+    },
+    {
+      "name": "xero_create_manual_journals",
+      "group": "Manual journals",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates one or more manual journals"
+    },
+    {
+      "name": "xero_create_quote_history",
+      "group": "Quotes",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a history record for a specific quote"
+    },
+    {
+      "name": "xero_create_repeating_invoice_history",
+      "group": "Repeating invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a history record for a specific repeating invoice"
+    },
+    {
+      "name": "xero_create_repeating_invoices",
+      "group": "Repeating invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates one or more repeating invoice templates"
+    },
+    {
+      "name": "xero_create_tracking_category",
+      "group": "Tracking categories",
+      "access": "write",
+      "curated": false,
+      "summary": "Create tracking categories"
+    },
+    {
+      "name": "xero_create_tracking_options",
+      "group": "Tracking categories",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates options for a specific tracking category"
+    },
+    {
+      "name": "xero_delete_item",
+      "group": "Items",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a specific item"
+    },
+    {
+      "name": "xero_delete_tracking_category",
+      "group": "Tracking categories",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a specific tracking category"
+    },
+    {
+      "name": "xero_delete_tracking_options",
+      "group": "Tracking categories",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a specific option for a specific tracking category"
+    },
+    {
+      "name": "xero_finance_get_bank_statement_accounting",
+      "group": "Finance",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Bank Statement Accounting."
+    },
+    {
+      "name": "xero_finance_get_cash_validation",
+      "group": "Finance",
+      "access": "read",
+      "curated": false,
+      "summary": "Get cash validation."
+    },
+    {
+      "name": "xero_finance_get_financial_statement_balance_sheet",
+      "group": "Finance",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Balance Sheet report."
+    },
+    {
+      "name": "xero_finance_get_financial_statement_cashflow",
+      "group": "Finance",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Cash flow report."
+    },
+    {
+      "name": "xero_finance_get_financial_statement_contacts_expense",
+      "group": "Finance",
+      "access": "read",
+      "curated": false,
+      "summary": "Get expense by contacts report."
+    },
+    {
+      "name": "xero_finance_get_financial_statement_contacts_revenue",
+      "group": "Finance",
+      "access": "read",
+      "curated": false,
+      "summary": "Get revenue by contacts report."
+    },
+    {
+      "name": "xero_finance_get_financial_statement_profit_and_loss",
+      "group": "Finance",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Profit & Loss report."
+    },
+    {
+      "name": "xero_finance_get_financial_statement_trial_balance",
+      "group": "Finance",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Trial Balance report."
+    },
+    {
+      "name": "xero_get_bank_transaction_attachments",
+      "group": "Bank transactions",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves any attachments from a specific bank transactions"
+    },
+    {
+      "name": "xero_get_bank_transactions_history",
+      "group": "Bank transactions",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves history from a specific bank transaction using an unique bank transaction Id"
+    },
+    {
+      "name": "xero_get_item_history",
+      "group": "Items",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves history for a specific item"
+    },
+    {
+      "name": "xero_get_manual_journal",
+      "group": "Manual journals",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a specific manual journal"
+    },
+    {
+      "name": "xero_get_manual_journal_attachments",
+      "group": "Manual journals",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves attachment for a specific manual journal"
+    },
+    {
+      "name": "xero_get_manual_journals",
+      "group": "Manual journals",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves manual journals"
+    },
+    {
+      "name": "xero_get_manual_journals_history",
+      "group": "Manual journals",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves history for a specific manual journal"
+    },
+    {
+      "name": "xero_get_quote",
+      "group": "Quotes",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a specific quote using an unique quote Id"
+    },
+    {
+      "name": "xero_get_quote_attachments",
+      "group": "Quotes",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves attachments for a specific quote"
+    },
+    {
+      "name": "xero_get_quote_history",
+      "group": "Quotes",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves history records of a specific quote"
+    },
+    {
+      "name": "xero_get_repeating_invoice",
+      "group": "Repeating invoices",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a specific repeating invoice by using an unique repeating invoice Id"
+    },
+    {
+      "name": "xero_get_repeating_invoice_attachments",
+      "group": "Repeating invoices",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves attachments from a specific repeating invoice"
+    },
+    {
+      "name": "xero_get_repeating_invoice_history",
+      "group": "Repeating invoices",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves history record for a specific repeating invoice"
+    },
+    {
+      "name": "xero_get_repeating_invoices",
+      "group": "Repeating invoices",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves repeating invoices"
+    },
+    {
+      "name": "xero_get_tracking_category",
+      "group": "Tracking categories",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves specific tracking categories and options using an unique tracking category Id"
+    },
+    {
+      "name": "xero_update_bank_transaction",
+      "group": "Bank transactions",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a single spent or received money transaction"
+    },
+    {
+      "name": "xero_update_item",
+      "group": "Items",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a specific item"
+    },
+    {
+      "name": "xero_update_manual_journal",
+      "group": "Manual journals",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a specific manual journal"
+    },
+    {
+      "name": "xero_update_or_create_bank_transactions",
+      "group": "Bank transactions",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates or creates one or more spent or received money transaction"
+    },
+    {
+      "name": "xero_update_or_create_items",
+      "group": "Items",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates or creates one or more items"
+    },
+    {
+      "name": "xero_update_or_create_manual_journals",
+      "group": "Manual journals",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates or creates a single manual journal"
+    },
+    {
+      "name": "xero_update_or_create_quotes",
+      "group": "Quotes",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates or creates one or more quotes"
+    },
+    {
+      "name": "xero_update_or_create_repeating_invoices",
+      "group": "Repeating invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates or deletes one or more repeating invoice templates"
+    },
+    {
+      "name": "xero_update_quote",
+      "group": "Quotes",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a specific quote"
+    },
+    {
+      "name": "xero_update_repeating_invoice",
+      "group": "Repeating invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a specific repeating invoice template"
+    },
+    {
+      "name": "xero_update_tracking_category",
+      "group": "Tracking categories",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a specific tracking category"
+    },
+    {
+      "name": "xero_update_tracking_options",
+      "group": "Tracking categories",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a specific option for a specific tracking category"
+    },
+    {
+      "name": "xero_bankfeeds_create_feed_connections",
+      "group": "Bankfeeds",
+      "access": "write",
+      "curated": false,
+      "summary": "Create one or more new feed connection."
+    },
+    {
+      "name": "xero_bankfeeds_create_statements",
+      "group": "Bankfeeds",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates one or more new statements"
+    },
+    {
+      "name": "xero_bankfeeds_delete_feed_connections",
+      "group": "Bankfeeds",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an existing feed connection."
+    },
+    {
+      "name": "xero_bankfeeds_get_feed_connection",
+      "group": "Bankfeeds",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve single feed connection based on an unique id provided."
+    },
+    {
+      "name": "xero_bankfeeds_get_feed_connections",
+      "group": "Bankfeeds",
+      "access": "read",
+      "curated": false,
+      "summary": "Searches for feed connections."
+    },
+    {
+      "name": "xero_bankfeeds_get_statement",
+      "group": "Bankfeeds",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve single statement based on unique id provided."
+    },
+    {
+      "name": "xero_bankfeeds_get_statements",
+      "group": "Bankfeeds",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve all statements."
+    },
+    {
+      "name": "xero_create_batch_payment",
+      "group": "Batch payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates one or many batch payments for invoices"
+    },
+    {
+      "name": "xero_create_batch_payment_history_record",
+      "group": "Batch payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a history record for a specific batch payment"
+    },
+    {
+      "name": "xero_create_contact_group",
+      "group": "Contact groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a contact group"
+    },
+    {
+      "name": "xero_create_contact_group_contacts",
+      "group": "Contact groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates contacts to a specific contact group"
+    },
+    {
+      "name": "xero_create_payment",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a single payment for invoice or credit notes"
+    },
+    {
+      "name": "xero_create_payment_history",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a history record for a specific payment"
+    },
+    {
+      "name": "xero_create_receipt",
+      "group": "Receipts",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates draft expense claim receipts for any user"
+    },
+    {
+      "name": "xero_create_receipt_history",
+      "group": "Receipts",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a history record for a specific receipt"
+    },
+    {
+      "name": "xero_delete_batch_payment",
+      "group": "Batch payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a specific batch payment for invoices and credit notes"
+    },
+    {
+      "name": "xero_delete_batch_payment_by_url_param",
+      "group": "Batch payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a specific batch payment for invoices and credit notes"
+    },
+    {
+      "name": "xero_delete_contact_group_contact",
+      "group": "Contact groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a specific contact from a contact group using an unique contact Id"
+    },
+    {
+      "name": "xero_delete_contact_group_contacts",
+      "group": "Contact groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes all contacts from a specific contact group"
+    },
+    {
+      "name": "xero_delete_payment",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a specific payment for invoices and credit notes"
+    },
+    {
+      "name": "xero_get_batch_payment",
+      "group": "Batch payments",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a specific batch payment using an unique batch payment Id"
+    },
+    {
+      "name": "xero_get_batch_payment_history",
+      "group": "Batch payments",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves history from a specific batch payment"
+    },
+    {
+      "name": "xero_get_batch_payments",
+      "group": "Batch payments",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves either one or many batch payments for invoices"
+    },
+    {
+      "name": "xero_get_contact_group",
+      "group": "Contact groups",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a specific contact group by using an unique contact group Id"
+    },
+    {
+      "name": "xero_get_contact_groups",
+      "group": "Contact groups",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves the contact Id and name of each contact group"
+    },
+    {
+      "name": "xero_get_payment_history",
+      "group": "Payments",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves history records of a specific payment"
+    },
+    {
+      "name": "xero_get_receipt",
+      "group": "Receipts",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a specific draft expense claim receipt by using an unique receipt Id"
+    },
+    {
+      "name": "xero_get_receipt_attachments",
+      "group": "Receipts",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves attachments for a specific expense claim receipt"
+    },
+    {
+      "name": "xero_get_receipt_history",
+      "group": "Receipts",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a history record for a specific receipt"
+    },
+    {
+      "name": "xero_get_receipts",
+      "group": "Receipts",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves draft expense claim receipts for any user"
+    },
+    {
+      "name": "xero_update_contact_group",
+      "group": "Contact groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a specific contact group"
+    },
+    {
+      "name": "xero_update_receipt",
+      "group": "Receipts",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a specific draft expense claim receipts"
+    },
+    {
+      "name": "xero_assets_create_asset",
+      "group": "Assets",
+      "access": "write",
+      "curated": false,
+      "summary": "adds a fixed asset."
+    },
+    {
+      "name": "xero_assets_create_asset_type",
+      "group": "Assets",
+      "access": "write",
+      "curated": false,
+      "summary": "adds a fixed asset type."
+    },
+    {
+      "name": "xero_assets_get_asset_by_id",
+      "group": "Assets",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves fixed asset by id."
+    },
+    {
+      "name": "xero_assets_get_asset_settings",
+      "group": "Assets",
+      "access": "read",
+      "curated": false,
+      "summary": "searches fixed asset settings."
+    },
+    {
+      "name": "xero_assets_get_asset_types",
+      "group": "Assets",
+      "access": "read",
+      "curated": false,
+      "summary": "searches fixed asset types."
+    },
+    {
+      "name": "xero_assets_get_assets",
+      "group": "Assets",
+      "access": "read",
+      "curated": false,
+      "summary": "searches fixed asset."
+    },
+    {
+      "name": "xero_create_bank_transfer",
+      "group": "Bank transfers",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a bank transfer"
+    },
+    {
+      "name": "xero_create_bank_transfer_history_record",
+      "group": "Bank transfers",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a history record for a specific bank transfer"
+    },
+    {
+      "name": "xero_create_expense_claim_history",
+      "group": "Expense claims",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a history record for a specific expense claim"
+    },
+    {
+      "name": "xero_create_expense_claims",
+      "group": "Expense claims",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates expense claims"
+    },
+    {
+      "name": "xero_create_overpayment_allocations",
+      "group": "Overpayments",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a single allocation for a specific overpayment"
+    },
+    {
+      "name": "xero_create_overpayment_history",
+      "group": "Overpayments",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a history record for a specific overpayment"
+    },
+    {
+      "name": "xero_create_prepayment_allocations",
+      "group": "Prepayments",
+      "access": "write",
+      "curated": false,
+      "summary": "Allows you to create an Allocation for prepayments"
+    },
+    {
+      "name": "xero_create_prepayment_history",
+      "group": "Prepayments",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a history record for a specific prepayment"
+    },
+    {
+      "name": "xero_delete_account",
+      "group": "Accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a chart of accounts"
+    },
+    {
+      "name": "xero_delete_overpayment_allocations",
+      "group": "Overpayments",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes an Allocation from an overpayment"
+    },
+    {
+      "name": "xero_delete_prepayment_allocations",
+      "group": "Prepayments",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes an Allocation from a Prepayment"
+    },
+    {
+      "name": "xero_get_account_attachments",
+      "group": "Accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves attachments for a specific accounts by using an unique account Id"
+    },
+    {
+      "name": "xero_get_bank_transfer",
+      "group": "Bank transfers",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves specific bank transfers by using an unique bank transfer Id"
+    },
+    {
+      "name": "xero_get_bank_transfer_attachments",
+      "group": "Bank transfers",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves attachments from a specific bank transfer"
+    },
+    {
+      "name": "xero_get_bank_transfer_history",
+      "group": "Bank transfers",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves history from a specific bank transfer using an unique bank transfer Id"
+    },
+    {
+      "name": "xero_get_bank_transfers",
+      "group": "Bank transfers",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves all bank transfers"
+    },
+    {
+      "name": "xero_get_expense_claim",
+      "group": "Expense claims",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a specific expense claim using an unique expense claim Id"
+    },
+    {
+      "name": "xero_get_expense_claim_history",
+      "group": "Expense claims",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves history records of a specific expense claim"
+    },
+    {
+      "name": "xero_get_expense_claims",
+      "group": "Expense claims",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves expense claims"
+    },
+    {
+      "name": "xero_get_overpayment",
+      "group": "Overpayments",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a specific overpayment using an unique overpayment Id"
+    },
+    {
+      "name": "xero_get_overpayment_history",
+      "group": "Overpayments",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves history records of a specific overpayment"
+    },
+    {
+      "name": "xero_get_overpayments",
+      "group": "Overpayments",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves overpayments"
+    },
+    {
+      "name": "xero_get_prepayment",
+      "group": "Prepayments",
+      "access": "read",
+      "curated": false,
+      "summary": "Allows you to retrieve a specified prepayments"
+    },
+    {
+      "name": "xero_get_prepayment_history",
+      "group": "Prepayments",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves history record for a specific prepayment"
+    },
+    {
+      "name": "xero_get_prepayments",
+      "group": "Prepayments",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves prepayments"
+    },
+    {
+      "name": "xero_update_expense_claim",
+      "group": "Expense claims",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a specific expense claims"
+    },
+    {
+      "name": "xero_create_linked_transaction",
+      "group": "Linked transactions",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates linked transactions (billable expenses)"
+    },
+    {
+      "name": "xero_delete_linked_transaction",
+      "group": "Linked transactions",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a specific linked transactions (billable expenses)"
+    },
+    {
+      "name": "xero_get_linked_transaction",
+      "group": "Linked transactions",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a specific linked transaction (billable expenses) using an unique linked transaction Id"
+    },
+    {
+      "name": "xero_get_linked_transactions",
+      "group": "Linked transactions",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves linked transactions (billable expenses)"
+    },
+    {
+      "name": "xero_update_linked_transaction",
+      "group": "Linked transactions",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a specific linked transactions (billable expenses)"
+    },
+    {
+      "name": "xero_app_store_get_subscription",
+      "group": "App store",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a subscription for a given subscriptionId"
+    },
+    {
+      "name": "xero_app_store_get_usage_records",
+      "group": "App store",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets all usage records related to the subscription"
+    },
+    {
+      "name": "xero_app_store_post_usage_records",
+      "group": "App store",
+      "access": "write",
+      "curated": false,
+      "summary": "Send metered usage belonging to this subscription and subscription item"
+    },
+    {
+      "name": "xero_app_store_put_usage_records",
+      "group": "App store",
+      "access": "write",
+      "curated": false,
+      "summary": "Update and existing metered usage belonging to this subscription and subscription item"
+    },
+    {
+      "name": "xero_create_branding_theme_payment_services",
+      "group": "Branding themes",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new custom payment service for a specific branding theme"
+    },
+    {
+      "name": "xero_create_tax_rates",
+      "group": "Tax rates",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates one or more tax rates"
+    },
+    {
+      "name": "xero_get_branding_theme",
+      "group": "Branding themes",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a specific branding theme using an unique branding theme Id"
+    },
+    {
+      "name": "xero_get_branding_theme_payment_services",
+      "group": "Branding themes",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves the payment services for a specific branding theme"
+    },
+    {
+      "name": "xero_get_branding_themes",
+      "group": "Branding themes",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves all the branding themes"
+    },
+    {
+      "name": "xero_get_tax_rate_by_tax_type",
+      "group": "Tax rates",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a specific tax rate according to given TaxType code"
+    },
+    {
+      "name": "xero_update_tax_rate",
+      "group": "Tax rates",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates tax rates"
+    },
+    {
+      "name": "xero_get_journal",
+      "group": "Journals",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a specific journal using an unique journal Id."
+    },
+    {
+      "name": "xero_get_journal_by_number",
+      "group": "Journals",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a specific journal using an unique journal number."
+    },
+    {
+      "name": "xero_get_organisation_actions",
+      "group": "Organisation",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a list of the key actions your app has permission to perform in the connected Xero organisation."
+    },
+    {
+      "name": "xero_get_organisation_cissettings",
+      "group": "Organisation",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves the CIS settings for the Xero organistaion."
+    },
+    {
+      "name": "xero_create_currency",
+      "group": "Currencies",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new currency for a Xero organisation"
+    },
+    {
+      "name": "xero_create_payment_service",
+      "group": "Payment services",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a payment service"
+    },
+    {
+      "name": "xero_get_budget",
+      "group": "Budgets",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a specific budget, which includes budget lines"
+    },
+    {
+      "name": "xero_get_budgets",
+      "group": "Budgets",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a list of budgets"
+    },
+    {
+      "name": "xero_get_currencies",
+      "group": "Currencies",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves currencies for your Xero organisation"
+    },
+    {
+      "name": "xero_get_payment_services",
+      "group": "Payment services",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves payment services"
+    },
+    {
+      "name": "xero_get_user",
+      "group": "Users",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a specific user"
+    },
+    {
+      "name": "xero_get_users",
+      "group": "Users",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves users"
+    },
+    {
+      "name": "xero_get_invoice_reminders",
+      "group": "Invoice reminders",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves invoice reminder settings"
+    },
+    {
+      "name": "xero_post_setup",
+      "group": "Setup",
+      "access": "write",
+      "curated": false,
+      "summary": "Sets the chart of accounts, the conversion date and conversion balances"
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Invoice created",
+      "description": "A new sales invoice is raised for a customer."
+    },
+    {
+      "label": "Invoice paid",
+      "description": "An invoice is marked paid or its status otherwise changes."
+    },
+    {
+      "label": "Bill received",
+      "description": "A new supplier bill is entered against the organisation."
+    },
+    {
+      "label": "Contact added",
+      "description": "A new customer or supplier is added to the contact list."
+    },
+    {
+      "label": "Contact updated",
+      "description": "Details on an existing customer or supplier change."
+    },
+    {
+      "label": "Payment recorded",
+      "description": "A payment is applied against an invoice or bill."
+    },
+    {
+      "label": "Bank transaction added",
+      "description": "Money in or out is recorded against a bank account."
+    },
+    {
+      "label": "Credit note issued",
+      "description": "A credit note is raised for a customer or supplier."
+    },
+    {
+      "label": "Product or service changed",
+      "description": "An inventory item is added or its price or details change."
+    },
+    {
+      "label": "Expense claim submitted",
+      "description": "An expense claim is created or moves to a new status."
+    },
+    {
+      "label": "Overpayment received",
+      "description": "A customer pays more than the invoice amount and an overpayment is recorded."
+    },
+    {
+      "label": "Recurring invoice changed",
+      "description": "A repeating invoice template is created or edited."
+    }
+  ],
+  "fields": [
+    {
+      "label": "Auth type",
+      "required": false
+    },
+    {
+      "label": "Client ID",
+      "required": true
+    },
+    {
+      "label": "Client secret",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://developer.xero.com/documentation/guides/oauth2/auth-flow/",
+  "prompts": [
+    {
+      "prompt": "Which invoices are more than 30 days overdue, and who do I chase",
+      "tools": [
+        "get_invoices",
+        "get_contacts"
+      ],
+      "answer": "Six invoices are more than 30 days overdue, totaling $8,640. Chase Harbor Logistics first at $3,200, 47 days late, then Fernhill Foods at $2,150 and Orbit Labs at $1,480. Three smaller ones are under $600."
+    },
+    {
+      "prompt": "Recode every draft bill sitting on the old office rent account",
+      "tools": [
+        "get_accounts",
+        "get_invoices",
+        "update_invoice"
+      ],
+      "answer": "Done. Seven draft bills that used the old office rent account are recoded to the new Rent account. Bills already approved or paid weren't touched."
+    },
+    {
+      "prompt": "Raise a purchase order to Bunnings for the site materials list",
+      "tools": [
+        "get_contacts",
+        "get_items",
+        "create_purchase_orders"
+      ],
+      "answer": "Done. A purchase order for Bunnings is raised from your site materials list, 14 items totaling $2,684 including GST. It's saved as a draft, ready to send."
+    },
+    {
+      "prompt": "Do any payments logged this month not match an invoice or credit note",
+      "tools": [
+        "get_payments",
+        "get_invoices",
+        "get_credit_notes"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Xero?",
+      "a": "Yes. Awwtomation hosts a Xero MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Xero to Claude?",
+      "a": "Connect Xero in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Xero with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Xero. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Xero?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Do I need my own Xero OAuth app, or does Awwtomation supply one?",
+      "a": "You connect with your own Xero OAuth app. The connect form asks for Auth type, Client ID and Client secret, and from there you authorize in your browser, no password is ever shared with Awwtomation. After the redirect you choose which organizations to connect and which workspace each one belongs in."
+    },
+    {
+      "q": "How much of the Xero API can the agent actually reach?",
+      "a": "A connection can read and write across the full API: invoices, bills, contacts, the chart of accounts, bank transactions, payments, credit notes, quotes, purchase orders, items, tax rates, tracking, manual journals and the financial reports, plus Payroll (AU/UK/NZ), Files, Assets and Projects. That comes to 364 operations across 39 API modules, 198 reads and 166 writes."
+    },
+    {
+      "q": "Will 364 tools swamp my AI client's context window?",
+      "a": "No. Only 36 tools load by default: a curated set covering the everyday workflows. The rest stay searchable, so the agent finds something like a tracking category or an assets call when a request actually needs it, instead of carrying all 39 modules in every conversation. On Scale and Enterprise, a teammate's connection can load the full catalog up front."
+    }
+  ]
+}

@@ -1,0 +1,945 @@
+{
+  "slug": "lever",
+  "name": "Lever",
+  "logo": "/connections/lever.svg",
+  "category": "ops",
+  "categoryLabel": "Operations",
+  "color": "#45a39e",
+  "seoTitle": "Lever MCP Server: Connect Lever to Claude & ChatGPT",
+  "description": "Hosted Lever MCP server for Claude, ChatGPT and Cursor. Candidates, job postings, stages, notes, interviews, feedback. Read-only to start, free plan.",
+  "h1": "Lever MCP server",
+  "tagline": "Candidates, job postings, stages, notes, interviews, feedback, offers and requisitions in the Lever account you connect.",
+  "heroSub": "Ask where a candidate stands, see how many people sit in each stage and who has gone quiet, move people along, log notes and read feedback, all in the Lever account your hiring team already uses.",
+  "answer": "Yes, Lever works with MCP. Connect Lever to Awwtomation with the API key or token Lever issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 110 Lever tools, read-only until you allow writes.",
+  "intro": [
+    "Every documented operation in Lever's Data API, with the everyday hiring tools loaded by default and the rest, from templates and requisition fields to user admin, webhooks, EEO answers and the audit log, one search away.",
+    "Teams use it to keep projects, people and schedules moving without switching tabs: the assistant reads Lever, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "As a Lever Super Admin, open Settings, then Integrations and API, then API Credentials, and generate a key under the Data API. Tick the endpoints the AI may use, then paste the key into Awwtomation. There is one field, and Awwtomation finds your data center by itself.",
+  "boundaryStep": "Moving, archiving and adding candidates and everything else that edits Lever are writes and wait until an owner or admin allows write actions; new connections start read-only. The endpoints you tick on the key are a second limit that Lever enforces itself. Lever records each change under a person's name, so Awwtomation uses the teammate you choose and never guesses between several Super Admins.",
+  "stats": {
+    "tools": 110,
+    "read": 56,
+    "write": 54,
+    "groups": 26,
+    "triggers": 10
+  },
+  "groups": [
+    "Opportunities",
+    "Postings",
+    "Requisition fields",
+    "Composites",
+    "Pipeline",
+    "Users",
+    "Feedback",
+    "Feedback templates",
+    "Form templates",
+    "Interviews",
+    "Notes",
+    "Panels"
+  ],
+  "tools": [
+    {
+      "name": "lever_add_contact_links",
+      "group": "Opportunities",
+      "access": "write",
+      "curated": true,
+      "summary": "Add links, such as a LinkedIn profile, to the person behind an opportunity."
+    },
+    {
+      "name": "lever_add_opportunity_sources",
+      "group": "Opportunities",
+      "access": "write",
+      "curated": true,
+      "summary": "Add sources to an opportunity."
+    },
+    {
+      "name": "lever_add_opportunity_tags",
+      "group": "Opportunities",
+      "access": "write",
+      "curated": true,
+      "summary": "Add tags to an opportunity."
+    },
+    {
+      "name": "lever_create_opportunity",
+      "group": "Opportunities",
+      "access": "write",
+      "curated": true,
+      "summary": "Add a candidate as a new opportunity, with JSON details only."
+    },
+    {
+      "name": "lever_get_opportunity",
+      "group": "Opportunities",
+      "access": "read",
+      "curated": true,
+      "summary": "Read one opportunity by id, with its stage, owner, tags, sources, applications, urls and archive status."
+    },
+    {
+      "name": "lever_list_opportunities",
+      "group": "Opportunities",
+      "access": "read",
+      "curated": true,
+      "summary": "List candidates' opportunities (one person's candidacy for a role), newest activity first."
+    },
+    {
+      "name": "lever_remove_opportunity_tags",
+      "group": "Opportunities",
+      "access": "write",
+      "curated": true,
+      "summary": "Remove tags from an opportunity."
+    },
+    {
+      "name": "lever_update_opportunity_archived",
+      "group": "Opportunities",
+      "access": "write",
+      "curated": true,
+      "summary": "Archive an opportunity with a reason id, change its reason, or restore it with reason null."
+    },
+    {
+      "name": "lever_update_opportunity_stage",
+      "group": "Opportunities",
+      "access": "write",
+      "curated": true,
+      "summary": "Move an opportunity to a stage by stage id."
+    },
+    {
+      "name": "lever_apply_to_posting",
+      "group": "Postings",
+      "access": "write",
+      "curated": true,
+      "summary": "Submit an application for a candidate to a published or unlisted posting, with their real details only."
+    },
+    {
+      "name": "lever_create_posting",
+      "group": "Postings",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a job posting."
+    },
+    {
+      "name": "lever_get_posting",
+      "group": "Postings",
+      "access": "read",
+      "curated": true,
+      "summary": "Read one posting with its job description, categories, owner and links."
+    },
+    {
+      "name": "lever_get_posting_application_questions",
+      "group": "Postings",
+      "access": "read",
+      "curated": true,
+      "summary": "Read a posting's application form: every question and whether it is required, with EEO questions when enabled."
+    },
+    {
+      "name": "lever_list_postings",
+      "group": "Postings",
+      "access": "read",
+      "curated": true,
+      "summary": "List job postings in any state."
+    },
+    {
+      "name": "lever_update_posting",
+      "group": "Postings",
+      "access": "write",
+      "curated": true,
+      "summary": "Change a posting: only the fields you send change."
+    },
+    {
+      "name": "lever_add_candidate",
+      "group": "Composites",
+      "access": "write",
+      "curated": true,
+      "summary": "Add a person to Lever in one call, optionally on a posting and with a resume, which Lever reads to fill in missing details."
+    },
+    {
+      "name": "lever_archive_opportunity",
+      "group": "Composites",
+      "access": "write",
+      "curated": true,
+      "summary": "Archive a candidate by the reason's name, such as Underqualified or Hired, or put them back with restore=true."
+    },
+    {
+      "name": "lever_candidate_overview",
+      "group": "Composites",
+      "access": "read",
+      "curated": true,
+      "summary": "Everything about one candidate in one call: details, stage, owner, applications, notes, feedback, interviews, offers, files and resumes."
+    },
+    {
+      "name": "lever_download_document",
+      "group": "Composites",
+      "access": "read",
+      "curated": true,
+      "summary": "Read a document on a candidate: an uploaded file, a resume or an offer."
+    },
+    {
+      "name": "lever_list_archive_reasons",
+      "group": "Pipeline",
+      "access": "read",
+      "curated": true,
+      "summary": "List the reasons a candidate can be archived, each marked hired or non-hired, active or inactive."
+    },
+    {
+      "name": "lever_list_sources",
+      "group": "Pipeline",
+      "access": "read",
+      "curated": true,
+      "summary": "List every source candidates came from, with how many opportunities have it."
+    },
+    {
+      "name": "lever_list_stages",
+      "group": "Pipeline",
+      "access": "read",
+      "curated": true,
+      "summary": "List the pipeline stages with id and name."
+    },
+    {
+      "name": "lever_list_tags",
+      "group": "Pipeline",
+      "access": "read",
+      "curated": true,
+      "summary": "List every tag on the account, with how many opportunities have it."
+    },
+    {
+      "name": "lever_move_to_stage",
+      "group": "Composites",
+      "access": "write",
+      "curated": true,
+      "summary": "Move a candidate to a stage by the stage's name, such as Phone screen."
+    },
+    {
+      "name": "lever_outstanding_feedback",
+      "group": "Composites",
+      "access": "read",
+      "curated": true,
+      "summary": "Who still owes interview feedback on an opportunity, following Lever's own rule: the interview happened, was not canceled, has a feedback template other than no-feedback, and the interviewer has no submitted form."
+    },
+    {
+      "name": "lever_pipeline_summary",
+      "group": "Composites",
+      "access": "read",
+      "curated": true,
+      "summary": "How many active candidates sit in each stage, across the account or for one posting, and who has gone quiet."
+    },
+    {
+      "name": "lever_list_users",
+      "group": "Users",
+      "access": "read",
+      "curated": true,
+      "summary": "List the people on the Lever account with their id, name, username, email and access role."
+    },
+    {
+      "name": "lever_create_feedback",
+      "group": "Feedback",
+      "access": "write",
+      "curated": true,
+      "summary": "Submit a feedback form on an opportunity."
+    },
+    {
+      "name": "lever_create_note",
+      "group": "Notes",
+      "access": "write",
+      "curated": true,
+      "summary": "Add a note to an opportunity, or a comment on an existing note with note_id."
+    },
+    {
+      "name": "lever_create_panel",
+      "group": "Panels",
+      "access": "write",
+      "curated": true,
+      "summary": "Schedule interviews for an opportunity as a new panel."
+    },
+    {
+      "name": "lever_get_feedback_template",
+      "group": "Feedback templates",
+      "access": "read",
+      "curated": true,
+      "summary": "Read one feedback template with its fields."
+    },
+    {
+      "name": "lever_get_requisition",
+      "group": "Requisitions",
+      "access": "read",
+      "curated": true,
+      "summary": "Read one requisition by its Lever id, from lever_list_requisitions."
+    },
+    {
+      "name": "lever_list_feedback",
+      "group": "Feedback",
+      "access": "read",
+      "curated": true,
+      "summary": "List the feedback forms submitted on an opportunity, with each interviewer's answers and score."
+    },
+    {
+      "name": "lever_list_feedback_templates",
+      "group": "Feedback templates",
+      "access": "read",
+      "curated": true,
+      "summary": "List the active feedback templates."
+    },
+    {
+      "name": "lever_list_interviews",
+      "group": "Interviews",
+      "access": "read",
+      "curated": true,
+      "summary": "List the interviews on an opportunity with date, duration, interviewers, location and feedback."
+    },
+    {
+      "name": "lever_list_notes",
+      "group": "Notes",
+      "access": "read",
+      "curated": true,
+      "summary": "List the notes on an opportunity, with their comments, authors and times."
+    },
+    {
+      "name": "lever_list_panels",
+      "group": "Panels",
+      "access": "read",
+      "curated": true,
+      "summary": "List the interview panels on an opportunity: each schedule of interviews with its times and stage."
+    },
+    {
+      "name": "lever_list_requisitions",
+      "group": "Requisitions",
+      "access": "read",
+      "curated": true,
+      "summary": "List headcount requisitions with status, headcount, hired count, owner and custom fields."
+    },
+    {
+      "name": "lever_list_files",
+      "group": "Files",
+      "access": "read",
+      "curated": true,
+      "summary": "List the files on an opportunity, such as cover letters and portfolios."
+    },
+    {
+      "name": "lever_upload_opportunity_file",
+      "group": "Files",
+      "access": "write",
+      "curated": true,
+      "summary": "Attach a file to an opportunity."
+    },
+    {
+      "name": "lever_list_profile_forms",
+      "group": "Profile forms",
+      "access": "read",
+      "curated": true,
+      "summary": "List the completed profile forms on an opportunity: extra information such as salary expectations or visa details."
+    },
+    {
+      "name": "lever_get_contact",
+      "group": "Contacts",
+      "access": "read",
+      "curated": true,
+      "summary": "Read one person's details: name, headline, location, emails and phones."
+    },
+    {
+      "name": "lever_list_referrals",
+      "group": "Referrals",
+      "access": "read",
+      "curated": true,
+      "summary": "List the referrals on an opportunity, with who referred the person and their answers."
+    },
+    {
+      "name": "lever_list_resumes",
+      "group": "Resumes",
+      "access": "read",
+      "curated": true,
+      "summary": "List an opportunity's resumes, with Lever's parsed work history and education."
+    },
+    {
+      "name": "lever_update_contact",
+      "group": "Contacts",
+      "access": "write",
+      "curated": true,
+      "summary": "Update a person's name, headline, location, emails or phones."
+    },
+    {
+      "name": "lever_list_offers",
+      "group": "Offers",
+      "access": "read",
+      "curated": true,
+      "summary": "List an opportunity's offers with status, fields such as salary, and signature progress."
+    },
+    {
+      "name": "lever_upload_file",
+      "group": "Uploads",
+      "access": "write",
+      "curated": true,
+      "summary": "Store a file for 24 hours so lever_apply_to_posting can use it."
+    },
+    {
+      "name": "lever_list_deleted_opportunities",
+      "group": "Opportunities",
+      "access": "read",
+      "curated": false,
+      "summary": "List opportunities deleted from Lever, for keeping another system in step."
+    },
+    {
+      "name": "lever_list_opportunity_file_actions",
+      "group": "Opportunities",
+      "access": "read",
+      "curated": false,
+      "summary": "List file activity on an opportunity: uploads, resume imports and removals."
+    },
+    {
+      "name": "lever_remove_contact_links",
+      "group": "Opportunities",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove links from the person behind an opportunity."
+    },
+    {
+      "name": "lever_remove_opportunity_sources",
+      "group": "Opportunities",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove sources from an opportunity."
+    },
+    {
+      "name": "lever_add_requisition_field_options",
+      "group": "Requisition fields",
+      "access": "write",
+      "curated": false,
+      "summary": "Add options to a dropdown requisition field."
+    },
+    {
+      "name": "lever_create_requisition_field",
+      "group": "Requisition fields",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a custom requisition field."
+    },
+    {
+      "name": "lever_delete_requisition_field",
+      "group": "Requisition fields",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a requisition field."
+    },
+    {
+      "name": "lever_delete_requisition_field_options",
+      "group": "Requisition fields",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove options from a dropdown requisition field."
+    },
+    {
+      "name": "lever_get_requisition_field",
+      "group": "Requisition fields",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one requisition field by its id, such as cost_center."
+    },
+    {
+      "name": "lever_list_deleted_postings",
+      "group": "Postings",
+      "access": "read",
+      "curated": false,
+      "summary": "List postings deleted within a time window of at most 30 days."
+    },
+    {
+      "name": "lever_list_posting_users",
+      "group": "Postings",
+      "access": "read",
+      "curated": false,
+      "summary": "See who can reach a posting: the users and roles with access, and whether access came through a role."
+    },
+    {
+      "name": "lever_list_requisition_fields",
+      "group": "Requisition fields",
+      "access": "read",
+      "curated": false,
+      "summary": "List the custom fields requisitions can carry, with their ids, types and options."
+    },
+    {
+      "name": "lever_update_requisition_field",
+      "group": "Requisition fields",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace a requisition field."
+    },
+    {
+      "name": "lever_update_requisition_field_options",
+      "group": "Requisition fields",
+      "access": "write",
+      "curated": false,
+      "summary": "Rename options on a dropdown requisition field."
+    },
+    {
+      "name": "lever_get_archive_reason",
+      "group": "Pipeline",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one archive reason by id."
+    },
+    {
+      "name": "lever_get_stage",
+      "group": "Pipeline",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one pipeline stage by id."
+    },
+    {
+      "name": "lever_list_disposition_stages",
+      "group": "Pipeline",
+      "access": "read",
+      "curated": false,
+      "summary": "The whole pipeline in one call: every stage with its milestone and order, and every archive reason."
+    },
+    {
+      "name": "lever_create_user",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a person to the Lever account."
+    },
+    {
+      "name": "lever_deactivate_user",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Stop a person from signing in to Lever."
+    },
+    {
+      "name": "lever_get_user",
+      "group": "Users",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one user by id, from lever_list_users."
+    },
+    {
+      "name": "lever_reactivate_user",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Let a deactivated person sign in to Lever again."
+    },
+    {
+      "name": "lever_update_user",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace an user."
+    },
+    {
+      "name": "lever_create_feedback_template",
+      "group": "Feedback templates",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a feedback template."
+    },
+    {
+      "name": "lever_create_form_template",
+      "group": "Form templates",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a profile form template."
+    },
+    {
+      "name": "lever_create_interview",
+      "group": "Interviews",
+      "access": "write",
+      "curated": false,
+      "summary": "Add an interview to a panel made through the API (externallyManaged is true)."
+    },
+    {
+      "name": "lever_create_requisition",
+      "group": "Requisitions",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a requisition."
+    },
+    {
+      "name": "lever_delete_feedback",
+      "group": "Feedback",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a feedback form from an opportunity."
+    },
+    {
+      "name": "lever_delete_feedback_template",
+      "group": "Feedback templates",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a feedback template made through the API."
+    },
+    {
+      "name": "lever_delete_form_template",
+      "group": "Form templates",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a profile form template made through the API."
+    },
+    {
+      "name": "lever_delete_interview",
+      "group": "Interviews",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an interview from a panel made through the API."
+    },
+    {
+      "name": "lever_delete_note",
+      "group": "Notes",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a note made through the API."
+    },
+    {
+      "name": "lever_delete_panel",
+      "group": "Panels",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a panel made through the API, with its interviews."
+    },
+    {
+      "name": "lever_delete_requisition",
+      "group": "Requisitions",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a requisition."
+    },
+    {
+      "name": "lever_get_feedback",
+      "group": "Feedback",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one feedback form by id, from lever_list_feedback."
+    },
+    {
+      "name": "lever_get_form_template",
+      "group": "Form templates",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one profile form template with its fields, ready to fill in for lever_create_profile_form."
+    },
+    {
+      "name": "lever_get_interview",
+      "group": "Interviews",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one interview by id, from lever_list_interviews."
+    },
+    {
+      "name": "lever_get_note",
+      "group": "Notes",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one note by id, from lever_list_notes."
+    },
+    {
+      "name": "lever_get_panel",
+      "group": "Panels",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one interview panel by id, from lever_list_panels."
+    },
+    {
+      "name": "lever_list_form_templates",
+      "group": "Form templates",
+      "access": "read",
+      "curated": false,
+      "summary": "List the active profile form templates."
+    },
+    {
+      "name": "lever_update_feedback",
+      "group": "Feedback",
+      "access": "write",
+      "curated": false,
+      "summary": "Change the saved answers on a feedback form."
+    },
+    {
+      "name": "lever_update_feedback_template",
+      "group": "Feedback templates",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace a feedback template."
+    },
+    {
+      "name": "lever_update_form_template",
+      "group": "Form templates",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace a profile form template."
+    },
+    {
+      "name": "lever_update_interview",
+      "group": "Interviews",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace an interview on a panel made through the API."
+    },
+    {
+      "name": "lever_update_note",
+      "group": "Notes",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace a note made through the API: the whole note becomes what you send."
+    },
+    {
+      "name": "lever_update_panel",
+      "group": "Panels",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace a panel made through the API."
+    },
+    {
+      "name": "lever_update_requisition",
+      "group": "Requisitions",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace a requisition."
+    },
+    {
+      "name": "lever_create_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Send Lever events to a web address."
+    },
+    {
+      "name": "lever_delete_file",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a file from an opportunity."
+    },
+    {
+      "name": "lever_delete_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a webhook made through the API."
+    },
+    {
+      "name": "lever_get_file",
+      "group": "Files",
+      "access": "read",
+      "curated": false,
+      "summary": "Read a file's details: name, type, size and upload time."
+    },
+    {
+      "name": "lever_list_webhooks",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "List webhooks with their event and address."
+    },
+    {
+      "name": "lever_update_webhooks",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Change webhooks made through the API."
+    },
+    {
+      "name": "lever_create_profile_form",
+      "group": "Profile forms",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a completed profile form to an opportunity."
+    },
+    {
+      "name": "lever_get_profile_form",
+      "group": "Profile forms",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one completed profile form by id, from lever_list_profile_forms."
+    },
+    {
+      "name": "lever_get_public_posting",
+      "group": "Public postings",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one published job from a company's public job site, with no key."
+    },
+    {
+      "name": "lever_get_referral",
+      "group": "Referrals",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one referral by id, from lever_list_referrals."
+    },
+    {
+      "name": "lever_get_resume",
+      "group": "Resumes",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one resume's parsed work history and education."
+    },
+    {
+      "name": "lever_list_eeo_responses",
+      "group": "Eeo",
+      "access": "read",
+      "curated": false,
+      "summary": "Equal employment answers without anything identifying the person, for totals."
+    },
+    {
+      "name": "lever_list_eeo_responses_pii",
+      "group": "Eeo",
+      "access": "read",
+      "curated": false,
+      "summary": "Equal employment answers tied to named people: gender, race, disability, veteran status."
+    },
+    {
+      "name": "lever_list_public_postings",
+      "group": "Public postings",
+      "access": "read",
+      "curated": false,
+      "summary": "Read a company's published jobs from its public job site, as a visitor sees them, with no key."
+    },
+    {
+      "name": "lever_get_diversity_survey",
+      "group": "Surveys",
+      "access": "read",
+      "curated": false,
+      "summary": "Read the diversity survey linked to a posting's location: its questions and answer choices, not anyone's answers."
+    },
+    {
+      "name": "lever_list_audit_events",
+      "group": "Audit",
+      "access": "read",
+      "curated": false,
+      "summary": "List security activity, newest first: sign-ins, user and role changes, API keys and data exports."
+    },
+    {
+      "name": "lever_list_deleted_applications",
+      "group": "Applications",
+      "access": "read",
+      "curated": false,
+      "summary": "List applications deleted within a time window of at most 30 days."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Candidate added",
+      "description": "A new candidate is added to Lever, by applying, a referral, an agency or a teammate."
+    },
+    {
+      "label": "Candidate updated",
+      "description": "Anything changes on a candidate's opportunity in Lever."
+    },
+    {
+      "label": "Candidate moved stage",
+      "description": "A candidate moves to another stage in the pipeline."
+    },
+    {
+      "label": "Candidate archived",
+      "description": "A candidate is archived, whether hired or for another reason."
+    },
+    {
+      "label": "Candidate deleted",
+      "description": "A candidate's opportunity is deleted from Lever."
+    },
+    {
+      "label": "Job posting changed",
+      "description": "A job posting is added or changed, including being published or closed."
+    },
+    {
+      "label": "Requisition added",
+      "description": "A new headcount requisition is created."
+    },
+    {
+      "label": "User added",
+      "description": "A new person is added to your Lever account."
+    },
+    {
+      "label": "Tag added",
+      "description": "A new tag appears on the account."
+    },
+    {
+      "label": "Source added",
+      "description": "A new candidate source appears on the account."
+    }
+  ],
+  "fields": [
+    {
+      "label": "API key",
+      "required": true
+    },
+    {
+      "label": "Act as this user",
+      "required": false
+    }
+  ],
+  "docsUrl": "https://hire.lever.co/developer/documentation",
+  "prompts": [
+    {
+      "prompt": "Where is Shane Smith in our hiring process, and what did his interviewers say?",
+      "tools": [
+        "candidate_overview"
+      ],
+      "answer": "Shane Smith is at the Onsite stage, 6 days in. Three interviewers weighed in: two hire and one lean hire, praising his debugging skills and noting less experience with Kubernetes."
+    },
+    {
+      "prompt": "How is the Infrastructure Engineer role going? Who has had no activity for two weeks?",
+      "tools": [
+        "pipeline_summary"
+      ],
+      "answer": "Infrastructure Engineer has 24 active candidates: 9 in screening, 8 in phone screens, 5 onsite and 2 at offer. 4 have had no activity for two weeks, led by Leo Park at 17 days."
+    },
+    {
+      "prompt": "Move Shane to the Phone screen stage and leave a note saying why",
+      "tools": [
+        "move_to_stage",
+        "create_note"
+      ],
+      "answer": "Done. Shane moved to the Phone screen stage, with a note saying his resume fits the role and the recruiter wants a first conversation."
+    },
+    {
+      "prompt": "Who still owes feedback on Shane's interviews?",
+      "tools": [
+        "outstanding_feedback"
+      ]
+    },
+    {
+      "prompt": "Add this person to the Product Designer posting, with the resume at this link",
+      "tools": [
+        "list_postings",
+        "add_candidate"
+      ]
+    },
+    {
+      "prompt": "Draft a posting for a Senior Recruiter in Berlin, and leave it unpublished",
+      "tools": [
+        "create_posting"
+      ]
+    },
+    {
+      "prompt": "Archive this candidate as Underqualified",
+      "tools": [
+        "archive_opportunity"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Lever?",
+      "a": "Yes. Awwtomation hosts a Lever MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Lever to Claude?",
+      "a": "Connect Lever in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Lever with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Lever. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Lever?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What does Awwtomation need to connect Lever?",
+      "a": "One Data API key. A Super Admin makes it under Settings, Integrations and API, API Credentials, and ticks which endpoints it may use. Lever shows the key only once. Awwtomation stores it encrypted, works out whether your account is on Lever's global or EU data center, and shows you the account it belongs to. The key never reaches your AI client."
+    },
+    {
+      "q": "Which endpoints should I tick on the key?",
+      "a": "Only what you want the AI to do. For reading, start with Opportunities, Contacts, Postings, Stages, Users, Notes, Feedback and Interviews. To let it make changes, add the matching write endpoints. If a tool needs one you did not tick, the AI is told which. Access to confidential roles is a separate choice that can only be made when the key is created."
+    },
+    {
+      "q": "Whose name do changes appear under in Lever?",
+      "a": "Lever records most changes under a person. If your account has one Super Admin, Awwtomation uses them and tells you when you connect. Otherwise add a teammate's email under More options, or the AI asks you who to use the first time it needs one. It can also name someone for a single change, by email or by name."
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "slug": "mixpanel",
+  "jaPath": "/jp/mixpanel-mcp/",
+  "seoTitle": "Mixpanel MCPサーバー：ファネルや継続率をClaudeで分析",
+  "description": "MixpanelのイベントデータをClaudeやChatGPTから分析できるMCPサーバーです。ファネル、リテンション、セグメンテーションのクエリや、コホート、ユーザープロファイルを会話で扱えます。",
+  "h1": "Mixpanel MCPサーバー",
+  "tagline": "1つのプロジェクトのファネル、リテンション、セグメンテーションのクエリ、保存済みレポート、コホート、ユーザープロファイルをAIで扱えます。",
+  "heroSub": "セグメンテーション、ファネル、リテンションのクエリを実行し、生イベントの書き出しやJQLの結果取得、ユーザーやグループのプロファイル更新まで行えます。対象は、サービスアカウントが指す1つのプロジェクトです。",
+  "answer": "Mixpanel MCPサーバーは、Mixpanelのイベント分析やプロファイル操作をClaudeやChatGPTから呼び出せるようにするものです。AwwtomationにMixpanelのサービスアカウントとProject IDを登録し、AIクライアントにhttps://app.awwtomation.com/mcpを追加すると、105のMixpanelツールが使えます。最初は読み取り専用です。",
+  "intro": [
+    "クエリ、エクスポート、インポート、プロファイルの操作を105ツール（読み取り44、書き込み61）に収め、厳選した29個を最初から読み込みます。イベント量の急増や急減、ファネルのコンバージョン低下、主要イベントの停止など9種類の変化も監視できます。",
+    "プロダクトマネージャーやグロース担当なら、リリース前後の継続率の比較や、解約しそうなユーザーへのタグ付けを、レポートを組まずに質問だけで進められます。HubSpotやKlaviyoと組み合わせれば、分析の結果を顧客対応や配信につなげられます。"
+  ],
+  "connectStep": "「Organization Settings」→「Service Accounts」でサービスアカウントを作り、Service Account username、Service Account secret、Project IDを貼り付けます。データリージョン（us、eu、in）は任意です。1つの接続は1つのプロジェクトに対応します。",
+  "boundaryStep": "プロファイルやスキーマの削除、イベントのインポートは、AIが呼び出したその場で実行されます。Awwtomationの同意画面でMixpanelを選ぶのは、データを書き込ませるAIクライアントだけにしてください。読み取り専用のチームメンバーは、クエリとエクスポートだけを使えます。",
+  "groups": {
+    "Warehouse imports": "ウェアハウスインポート",
+    "User profiles": "ユーザープロファイル",
+    "Group profiles": "グループプロファイル",
+    "Event breakdown": "イベント内訳",
+    "Experiment actions": "実験の操作",
+    "Experiment management": "実験の管理",
+    "Flag management": "フラグ管理",
+    "Segmentation": "セグメンテーション",
+    "Delete schemas": "スキーマ削除",
+    "Identities": "ID管理",
+    "Project membership": "プロジェクトメンバー",
+    "Retrieve pipelines": "パイプライン取得"
+  },
+  "prompts": [
+    {
+      "prompt": "先月よく発生したイベントと、今日急に増えているイベントを教えてください。",
+      "tools": ["query_months_top_event_names", "query_top_events", "list_recent_events"],
+      "answer": "先月の上位はPage View（120万）、Search（28.4万）、Add to Cart（9.6万）でした。今日はCheckout Startedが日次平均の3.1倍に増え、Coupon Appliedも80%増えています。"
+    },
+    {
+      "prompt": "churn-riskコホートの全プロファイルに、plan_status = at_riskを付けてください。",
+      "tools": ["cohorts_list", "engage_query", "profile_batch_update"],
+      "answer": "churn-riskコホートの342件すべてで、plan_statusをat_riskに更新しました。1回のバッチで処理し、失敗はありません。"
+    },
+    {
+      "prompt": "ウェアハウスからのユーザーインポートを開始して、終わったら教えてください。",
+      "tools": ["create_people_import", "run_an_import", "get_import_history"],
+      "answer": "インポートは約4分で完了しました。18,420件のプロファイルを処理し、17,960件を更新、460件を新規作成して、エラーは0件です。"
+    },
+    {
+      "prompt": "直近のリリースの注釈より後に登録したユーザーで、リテンションが下がっていないか見てください。",
+      "tools": ["list_all_annotations_for_project", "retention_query", "segmentation_query"],
+      "answer": "最新のリリース注釈の日付を基準に、前後の登録コホートでリテンションを比べ、差が出ている週と関係しそうなイベントをまとめました。"
+    }
+  ],
+  "faq": [
+    {
+      "q": "MixpanelのMCPサーバーはありますか？",
+      "a": "あります。AwwtomationがMixpanel MCPサーバーをホストしているため、インストールやサーバーの運用は必要ありません。AIクライアントにAwwtomationを一度追加し、サインインすれば使えます。"
+    },
+    {
+      "q": "MixpanelをClaudeに接続する方法は？",
+      "a": "まずAwwtomationでMixpanelを接続します。次にClaudeの「カスタマイズ」>「コネクタ」でカスタムコネクタを追加してhttps://app.awwtomation.com/mcpを入力し、OAuthで許可します。Claude Codeなら「claude mcp add --transport http awwtomation https://app.awwtomation.com/mcp」を1回実行するだけです。"
+    },
+    {
+      "q": "ChatGPTでMixpanelを使えますか？",
+      "a": "使えます。Web版ChatGPTの「プラグイン」で「カスタム MCP サーバーを追加」を選び、URLを入力して認証をOAuthにします。開発者モードは不要です。読み書きの両方ができるのはBusiness・Enterprise・Eduで、Proは読み取りと取得に限られます。CursorやWindsurf、Codexなど他のMCPクライアントでも使えます。"
+    },
+    {
+      "q": "AIがMixpanelのデータを変更することはありますか？",
+      "a": "許可した場合だけです。Freeプランは読み取り専用です。有料プランでも新しい接続は読み取り専用で始まり、オーナーか管理者が書き込み操作をオンにするまで変更はできません。チームメンバーごと・接続ごとに「アクセスなし」「読み取り」「読み取りと書き込み」も設定できます。"
+    },
+    {
+      "q": "Mixpanelとの認証はOAuthですか？キーの貼り付けですか？",
+      "a": "OAuthではなく、Mixpanelが推奨しているサービスアカウントの認証情報を貼り付けて接続します。OAuthのリダイレクトも、トークンの更新もありません。サービスアカウントはプロジェクトの中ではなく、組織レベルの「Organization Settings」→「Service Accounts」で作成し、username、secret、数字のProject IDを貼り付けます。Project TokenとGDPR OAuth Tokenは任意で、空欄でもかまいません。"
+    },
+    {
+      "q": "1つの接続で複数のプロジェクトを分析できますか？",
+      "a": "できません。登録したProject IDがすべてのクエリに自動で入るため、接続は1つのプロジェクトに固定されます。複数のプロジェクトを扱う場合はそれぞれを別に接続してください。AIはプロジェクトIDを推測せず、使う接続を選びます。"
+    },
+    {
+      "q": "データがEUやインドのリージョンにあっても使えますか？",
+      "a": "使えます。接続フォームの任意項目「Data region」にus、eu、inのいずれかを入れておけば、リージョンは接続時に一度決まり、クエリごとに指定する必要はありません。"
+    }
+  ]
+}

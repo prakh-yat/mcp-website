@@ -1,0 +1,35 @@
+/** App icons of other MCP and integration platforms, used on comparison and alternatives pages. */
+const TOOL_LOGOS: Record<string, string> = {
+  composio: "/tools/composio.webp",
+  "composio mcp": "/tools/composio.webp",
+  zapier: "/tools/zapier.webp",
+  "zapier mcp": "/tools/zapier.webp",
+  pipedream: "/tools/pipedream.webp",
+  "pipedream connect": "/tools/pipedream.webp",
+  "pipedream mcp": "/tools/pipedream.webp",
+  smithery: "/tools/smithery.webp",
+  "smithery connect": "/tools/smithery.webp",
+  mintmcp: "/tools/mintmcp.webp",
+  klavis: "/tools/klavis.webp",
+  "klavis ai": "/tools/klavis.webp",
+  paragon: "/tools/paragon.webp",
+  nango: "/tools/nango.webp",
+  n8n: "/tools/n8n.webp",
+  make: "/tools/make.webp",
+  "make.com": "/tools/make.webp",
+  activepieces: "/tools/activepieces.webp",
+  arcade: "/tools/arcade.webp",
+  "arcade.dev": "/tools/arcade.webp",
+  merge: "/tools/merge.webp",
+  "merge agent handler": "/tools/merge.webp",
+  glama: "/tools/glama.webp",
+  "mcp.so": "/tools/mcp-so.webp",
+  pulsemcp: "/tools/pulsemcp.webp",
+  "mcp registry": "/tools/mcp-registry.webp",
+  "official mcp registry": "/tools/mcp-registry.webp",
+  docker: "/tools/docker.webp",
+  "docker mcp catalog": "/tools/docker.webp",
+  "docker mcp toolkit": "/tools/docker.webp"
+};
+
+export const toolLogo = (name?: string | null) => (name ? TOOL_LOGOS[name.trim().toLowerCase()] : undefined);

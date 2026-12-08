@@ -1,0 +1,2037 @@
+{
+  "slug": "sharepoint",
+  "name": "SharePoint",
+  "logo": "/connections/sharepoint.svg",
+  "category": "ops",
+  "categoryLabel": "Operations",
+  "color": "#0498a8",
+  "seoTitle": "SharePoint MCP Server: Connect to Claude & ChatGPT",
+  "description": "SharePoint MCP server for Claude and ChatGPT. SharePoint end to end: search every site you can open, read and update lists. Read-only to start, free plan.",
+  "h1": "SharePoint MCP server",
+  "tagline": "SharePoint end to end: search every site you can open, read and update lists, work with document libraries, and draft and publish pages.",
+  "heroSub": "Pull the open items out of a team's task list, sum up the newest proposal in a document library, add a row for a new client, and draft a news post for the intranet.",
+  "answer": "Yes, SharePoint works with MCP. Connect SharePoint to Awwtomation with a browser sign-in (OAuth), then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 264 SharePoint tools, read-only until you allow writes.",
+  "intro": [
+    "All of SharePoint in Microsoft Graph for a signed-in work or school account, from sites, lists, columns and content types to document libraries, pages, permissions and the term store, plus the list changes Awwtomation can watch.",
+    "Teams use it to keep projects, people and schedules moving without switching tabs: the assistant reads SharePoint, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "Register an app in the Microsoft Entra admin center, add Awwtomation's Redirect URI under Authentication as a Web platform, copy the Application (client) ID and a client secret Value into Awwtomation, then click Sign in with Microsoft and approve access on Microsoft's own page. In most organizations an administrator approves SharePoint once.",
+  "boundaryStep": "create_list_item, update_list_item, upload_file, publish_page, delete_item and create_sharing_link act the moment the AI calls them, and deleted things go to the site's recycle bin. New connections start read-only, only clients ticked on the Awwtomation consent screen reach your sites, and the AI can never open more than you can in SharePoint yourself.",
+  "stats": {
+    "tools": 264,
+    "read": 148,
+    "write": 116,
+    "groups": 27,
+    "triggers": 14
+  },
+  "groups": [
+    "Content types",
+    "Page layout",
+    "Term store",
+    "Permissions",
+    "Analytics",
+    "Items",
+    "Columns",
+    "Sites",
+    "Library items",
+    "Pages",
+    "Library sharing",
+    "Library sharing links"
+  ],
+  "tools": [
+    {
+      "name": "sharepoint_create_list_item",
+      "group": "Items",
+      "access": "write",
+      "curated": true,
+      "summary": "Add a row to a list."
+    },
+    {
+      "name": "sharepoint_create_list_items",
+      "group": "Items",
+      "access": "write",
+      "curated": true,
+      "summary": "Add many rows to a list in one call, up to 100."
+    },
+    {
+      "name": "sharepoint_delete_list_item",
+      "group": "Items",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete a row (it goes to the site's recycle bin)."
+    },
+    {
+      "name": "sharepoint_get_list_item",
+      "group": "Items",
+      "access": "read",
+      "curated": true,
+      "summary": "Read one row with its column values under fields."
+    },
+    {
+      "name": "sharepoint_list_item_changes",
+      "group": "Items",
+      "access": "read",
+      "curated": true,
+      "summary": "See which rows changed since last time: the first call pages through all rows and ends with @odata.deltaLink (deltaCursor); keep it, and pass it as cursor next time to get only what changed."
+    },
+    {
+      "name": "sharepoint_list_items",
+      "group": "Items",
+      "access": "read",
+      "curated": true,
+      "summary": "Read rows of a list, with their column values under fields."
+    },
+    {
+      "name": "sharepoint_update_list_item",
+      "group": "Items",
+      "access": "write",
+      "curated": true,
+      "summary": "Change column values of a row."
+    },
+    {
+      "name": "sharepoint_create_list_column",
+      "group": "Columns",
+      "access": "write",
+      "curated": true,
+      "summary": "Add a column to a list."
+    },
+    {
+      "name": "sharepoint_get_root_site",
+      "group": "Sites",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the organization's home site (https://contoso.sharepoint.com): id, displayName, webUrl and the SharePoint host name."
+    },
+    {
+      "name": "sharepoint_get_site",
+      "group": "Sites",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one site: id, displayName, description, webUrl, siteCollection hostname, created and modified dates."
+    },
+    {
+      "name": "sharepoint_list_followed_sites",
+      "group": "Sites",
+      "access": "read",
+      "curated": true,
+      "summary": "List the sites the signed-in person follows (the star in SharePoint): a quick way to find the sites they use."
+    },
+    {
+      "name": "sharepoint_list_list_columns",
+      "group": "Columns",
+      "access": "read",
+      "curated": true,
+      "summary": "List a list's columns: name (the internal name to use in fields and filters), displayName, and the type facet (text, choice with its choices, lookup...)."
+    },
+    {
+      "name": "sharepoint_list_subsites",
+      "group": "Sites",
+      "access": "read",
+      "curated": true,
+      "summary": "List the subsites directly under a site (not the whole tree)."
+    },
+    {
+      "name": "sharepoint_resolve_url",
+      "group": "Sites",
+      "access": "read",
+      "curated": true,
+      "summary": "Work out what a SharePoint link points to and get the ids every other tool takes."
+    },
+    {
+      "name": "sharepoint_search_sites",
+      "group": "Sites",
+      "access": "read",
+      "curated": true,
+      "summary": "Find SharePoint sites by keyword."
+    },
+    {
+      "name": "sharepoint_copy_item",
+      "group": "Library items",
+      "access": "write",
+      "curated": true,
+      "summary": "Copy a file or folder (with everything in it) into a folder, optionally under a new name."
+    },
+    {
+      "name": "sharepoint_create_folder",
+      "group": "Library items",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a folder inside a folder."
+    },
+    {
+      "name": "sharepoint_delete_item",
+      "group": "Library items",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete a file or folder (with everything in it)."
+    },
+    {
+      "name": "sharepoint_ensure_folder",
+      "group": "Library items",
+      "access": "write",
+      "curated": true,
+      "summary": "Make sure a folder path exists in a document library, creating each missing level: path /Clients/Acme/2026 gives that folder (with its id) whether it was there or not."
+    },
+    {
+      "name": "sharepoint_get_item",
+      "group": "Library items",
+      "access": "read",
+      "curated": true,
+      "summary": "One file or folder's details: name, size, file type, folder childCount, created and modified (when and by whom), parentReference (folder and path), sharepointIds and webUrl."
+    },
+    {
+      "name": "sharepoint_list_files",
+      "group": "Library items",
+      "access": "read",
+      "curated": true,
+      "summary": "List the files and folders in a document library, going straight from a site."
+    },
+    {
+      "name": "sharepoint_move_item",
+      "group": "Library items",
+      "access": "write",
+      "curated": true,
+      "summary": "Move a file or folder into another folder of the same library, optionally renaming it."
+    },
+    {
+      "name": "sharepoint_update_item",
+      "group": "Library items",
+      "access": "write",
+      "curated": true,
+      "summary": "Rename a file or folder, or move it to another folder in the same library."
+    },
+    {
+      "name": "sharepoint_create_page",
+      "group": "Pages",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a SharePoint page from a title and its content."
+    },
+    {
+      "name": "sharepoint_delete_page",
+      "group": "Pages",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete a page (to the site's recycle bin)."
+    },
+    {
+      "name": "sharepoint_get_page",
+      "group": "Pages",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a modern page with its layout and web parts."
+    },
+    {
+      "name": "sharepoint_list_pages",
+      "group": "Pages",
+      "access": "read",
+      "curated": true,
+      "summary": "List a site's pages: id, name (home.aspx), title, webUrl, publishingState, modified date."
+    },
+    {
+      "name": "sharepoint_publish_page",
+      "group": "Pages",
+      "access": "write",
+      "curated": true,
+      "summary": "Publish a page so everyone who can open the site sees the latest version."
+    },
+    {
+      "name": "sharepoint_read_page",
+      "group": "Pages",
+      "access": "read",
+      "curated": true,
+      "summary": "Read a SharePoint page the way a person does: its title, words in reading order, and what other web parts it has (images, links, people...)."
+    },
+    {
+      "name": "sharepoint_update_page",
+      "group": "Pages",
+      "access": "write",
+      "curated": true,
+      "summary": "Change a page: title, description, showComments, showRecommendedPages, thumbnailWebUrl, titleArea, canvasLayout."
+    },
+    {
+      "name": "sharepoint_create_list",
+      "group": "Lists",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a list."
+    },
+    {
+      "name": "sharepoint_create_sharing_link",
+      "group": "Library sharing",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a link to a file or folder that people can open."
+    },
+    {
+      "name": "sharepoint_describe_list",
+      "group": "Lists",
+      "access": "read",
+      "curated": true,
+      "summary": "Get everything needed to work with a list in one call: its id and address, every visible column (name is the internal name to use in fields and filters, with displayName, type, choices, whether required, indexed), its content types and a few sample rows."
+    },
+    {
+      "name": "sharepoint_get_list",
+      "group": "Lists",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one list."
+    },
+    {
+      "name": "sharepoint_list_lists",
+      "group": "Lists",
+      "access": "read",
+      "curated": true,
+      "summary": "List the lists and document libraries of a site: id, name, displayName, webUrl, list { template, hidden }."
+    },
+    {
+      "name": "sharepoint_list_permissions",
+      "group": "Library sharing",
+      "access": "read",
+      "curated": true,
+      "summary": "Who can open a file or folder: each permission's id, roles (read, write, owner), the people or group it was granted to, and sharing links (link.webUrl, type, scope)."
+    },
+    {
+      "name": "sharepoint_share_with_people",
+      "group": "Library sharing",
+      "access": "write",
+      "curated": true,
+      "summary": "Share a file or folder with specific people by email: recipients (\"ada@example.com, bob@example.com\" or a list), roles read (default) or write, an optional message."
+    },
+    {
+      "name": "sharepoint_read_file",
+      "group": "Library content",
+      "access": "read",
+      "curated": true,
+      "summary": "Read a file's contents: plain text, CSV, JSON, Markdown, HTML and code as text; Word (.docx), PowerPoint (.pptx) and Excel (.xlsx) as their text; PNG, JPEG, GIF and WebP as the image."
+    },
+    {
+      "name": "sharepoint_upload_file",
+      "group": "Library content",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a file in a document library, or replace one, from text or base64 bytes."
+    },
+    {
+      "name": "sharepoint_list_site_libraries",
+      "group": "Libraries",
+      "access": "read",
+      "curated": true,
+      "summary": "List a site's document libraries: each id is the driveId the file tools take, with name and webUrl."
+    },
+    {
+      "name": "sharepoint_list_versions",
+      "group": "Library versions",
+      "access": "read",
+      "curated": true,
+      "summary": "A file's earlier versions, newest first: id, lastModifiedDateTime, lastModifiedBy, size."
+    },
+    {
+      "name": "sharepoint_search_files",
+      "group": "Library files",
+      "access": "read",
+      "curated": true,
+      "summary": "Search one document library for files and folders whose name, content or metadata match the words in q."
+    },
+    {
+      "name": "sharepoint_search",
+      "group": "Search",
+      "access": "read",
+      "curated": true,
+      "summary": "Search everything the signed-in person can read across SharePoint, ranked by Microsoft: files and their contents, list rows, and lists."
+    },
+    {
+      "name": "sharepoint_add_column_to_content_type",
+      "group": "Content types",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a column to a site content type: pass \"sourceColumn@odata.bind\" with the site column's URL, or define a new one."
+    },
+    {
+      "name": "sharepoint_add_column_to_list_content_type",
+      "group": "Content types",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a column to a content type on a list."
+    },
+    {
+      "name": "sharepoint_add_content_type_from_hub",
+      "group": "Content types",
+      "access": "write",
+      "curated": false,
+      "summary": "Add or sync a published content type from the organization's content type hub to this site."
+    },
+    {
+      "name": "sharepoint_add_list_content_type_from_hub",
+      "group": "Content types",
+      "access": "write",
+      "curated": false,
+      "summary": "Add or sync a content type from the hub to a list."
+    },
+    {
+      "name": "sharepoint_associate_content_type_with_hub_sites",
+      "group": "Content types",
+      "access": "write",
+      "curated": false,
+      "summary": "Associate a published content type with hub sites."
+    },
+    {
+      "name": "sharepoint_copy_content_type_to_list",
+      "group": "Content types",
+      "access": "write",
+      "curated": false,
+      "summary": "Attach a site content type to a list: contentType is the site content type's URL."
+    },
+    {
+      "name": "sharepoint_copy_content_type_to_site",
+      "group": "Content types",
+      "access": "write",
+      "curated": false,
+      "summary": "Copy a content type onto a site from another site: contentType is the source's full URL or id."
+    },
+    {
+      "name": "sharepoint_copy_file_to_default_content_location",
+      "group": "Content types",
+      "access": "write",
+      "curated": false,
+      "summary": "Copy a file to a content type's default content location (a template or a document set's default content)."
+    },
+    {
+      "name": "sharepoint_create_list_content_type",
+      "group": "Content types",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a content type on a list directly."
+    },
+    {
+      "name": "sharepoint_create_site_content_type",
+      "group": "Content types",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a content type on a site."
+    },
+    {
+      "name": "sharepoint_delete_list_content_type",
+      "group": "Content types",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a content type from a list."
+    },
+    {
+      "name": "sharepoint_delete_site_content_type",
+      "group": "Content types",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a site content type."
+    },
+    {
+      "name": "sharepoint_get_content_type_base",
+      "group": "Content types",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the content type this one inherits from."
+    },
+    {
+      "name": "sharepoint_get_content_type_base_type",
+      "group": "Content types",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one content type from the inheritance chain."
+    },
+    {
+      "name": "sharepoint_get_content_type_column",
+      "group": "Content types",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one column of a site content type."
+    },
+    {
+      "name": "sharepoint_get_content_type_column_link",
+      "group": "Content types",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one column link of a content type."
+    },
+    {
+      "name": "sharepoint_get_content_type_column_position",
+      "group": "Content types",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one column by its position entry."
+    },
+    {
+      "name": "sharepoint_get_list_content_type",
+      "group": "Content types",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one content type of a list."
+    },
+    {
+      "name": "sharepoint_get_list_content_type_column",
+      "group": "Content types",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one column of a content type on a list."
+    },
+    {
+      "name": "sharepoint_get_site_content_type",
+      "group": "Content types",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one content type of a site."
+    },
+    {
+      "name": "sharepoint_is_content_type_published",
+      "group": "Content types",
+      "access": "read",
+      "curated": false,
+      "summary": "Whether a content type is published to the hub."
+    },
+    {
+      "name": "sharepoint_list_applicable_content_types",
+      "group": "Content types",
+      "access": "read",
+      "curated": false,
+      "summary": "List the site content types that can be added to a list."
+    },
+    {
+      "name": "sharepoint_list_content_type_base_types",
+      "group": "Content types",
+      "access": "read",
+      "curated": false,
+      "summary": "List the whole chain of content types this one inherits from."
+    },
+    {
+      "name": "sharepoint_list_content_type_column_links",
+      "group": "Content types",
+      "access": "read",
+      "curated": false,
+      "summary": "List the column links of a content type (which site columns it includes)."
+    },
+    {
+      "name": "sharepoint_list_content_type_column_positions",
+      "group": "Content types",
+      "access": "read",
+      "curated": false,
+      "summary": "List a content type's columns in the order the form shows them."
+    },
+    {
+      "name": "sharepoint_list_content_type_columns",
+      "group": "Content types",
+      "access": "read",
+      "curated": false,
+      "summary": "List the columns of a site content type."
+    },
+    {
+      "name": "sharepoint_list_hub_content_types",
+      "group": "Content types",
+      "access": "read",
+      "curated": false,
+      "summary": "List content types from the organization's hub that can be added to this site."
+    },
+    {
+      "name": "sharepoint_list_hub_content_types_for_list",
+      "group": "Content types",
+      "access": "read",
+      "curated": false,
+      "summary": "List content types from the hub that can be added to this list."
+    },
+    {
+      "name": "sharepoint_list_list_content_type_columns",
+      "group": "Content types",
+      "access": "read",
+      "curated": false,
+      "summary": "List the columns of a content type on a list."
+    },
+    {
+      "name": "sharepoint_list_list_content_types",
+      "group": "Content types",
+      "access": "read",
+      "curated": false,
+      "summary": "List the content types attached to a list."
+    },
+    {
+      "name": "sharepoint_list_site_content_types",
+      "group": "Content types",
+      "access": "read",
+      "curated": false,
+      "summary": "List the content types of a site: id (0x...), name, description, group, parentId, hidden."
+    },
+    {
+      "name": "sharepoint_publish_content_type",
+      "group": "Content types",
+      "access": "write",
+      "curated": false,
+      "summary": "Publish a content type in a content type hub so other sites can use it."
+    },
+    {
+      "name": "sharepoint_remove_column_from_content_type",
+      "group": "Content types",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a column from a site content type."
+    },
+    {
+      "name": "sharepoint_remove_column_from_list_content_type",
+      "group": "Content types",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a column from a content type on a list."
+    },
+    {
+      "name": "sharepoint_unpublish_content_type",
+      "group": "Content types",
+      "access": "write",
+      "curated": false,
+      "summary": "Unpublish a content type from a content type hub."
+    },
+    {
+      "name": "sharepoint_update_content_type_column",
+      "group": "Content types",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a column of a site content type."
+    },
+    {
+      "name": "sharepoint_update_list_content_type",
+      "group": "Content types",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a content type on a list."
+    },
+    {
+      "name": "sharepoint_update_list_content_type_column",
+      "group": "Content types",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a column of a content type on a list."
+    },
+    {
+      "name": "sharepoint_update_site_content_type",
+      "group": "Content types",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a site content type: name, description, group, hidden, readOnly, sealed."
+    },
+    {
+      "name": "sharepoint_add_section_column_web_part",
+      "group": "Page layout",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a web part to a column of a horizontal section."
+    },
+    {
+      "name": "sharepoint_add_vertical_section_web_part",
+      "group": "Page layout",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a web part to a page's vertical section."
+    },
+    {
+      "name": "sharepoint_create_page_section",
+      "group": "Page layout",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a horizontal section to a page."
+    },
+    {
+      "name": "sharepoint_create_page_vertical_section",
+      "group": "Page layout",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a vertical section (side column) to a page."
+    },
+    {
+      "name": "sharepoint_delete_page_section",
+      "group": "Page layout",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a horizontal section from a page."
+    },
+    {
+      "name": "sharepoint_delete_page_vertical_section",
+      "group": "Page layout",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a page's vertical section."
+    },
+    {
+      "name": "sharepoint_delete_page_web_part",
+      "group": "Page layout",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a web part from a page."
+    },
+    {
+      "name": "sharepoint_delete_section_column_web_part",
+      "group": "Page layout",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a web part from a column."
+    },
+    {
+      "name": "sharepoint_delete_vertical_section_web_part",
+      "group": "Page layout",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a web part from the vertical section."
+    },
+    {
+      "name": "sharepoint_get_page_layout",
+      "group": "Page layout",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a page's layout: its horizontal sections, columns, web parts, and the vertical section."
+    },
+    {
+      "name": "sharepoint_get_page_section",
+      "group": "Page layout",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one horizontal section of a page."
+    },
+    {
+      "name": "sharepoint_get_page_section_column",
+      "group": "Page layout",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one column of a horizontal section."
+    },
+    {
+      "name": "sharepoint_get_page_vertical_section",
+      "group": "Page layout",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a page's vertical section (the side column), if it has one."
+    },
+    {
+      "name": "sharepoint_get_page_web_part",
+      "group": "Page layout",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one web part of a page by its instance id."
+    },
+    {
+      "name": "sharepoint_get_page_web_part_position",
+      "group": "Page layout",
+      "access": "read",
+      "curated": false,
+      "summary": "Where a web part sits on a page: horizontal section, column and index, or the vertical section."
+    },
+    {
+      "name": "sharepoint_get_page_web_parts_by_position",
+      "group": "Page layout",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the web parts at a position on a page."
+    },
+    {
+      "name": "sharepoint_get_section_column_web_part",
+      "group": "Page layout",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one web part in a column, by its index."
+    },
+    {
+      "name": "sharepoint_get_section_column_web_part_position",
+      "group": "Page layout",
+      "access": "read",
+      "curated": false,
+      "summary": "Where a web part sits: section, column and index."
+    },
+    {
+      "name": "sharepoint_get_vertical_section_web_part",
+      "group": "Page layout",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one web part of the vertical section, by its index."
+    },
+    {
+      "name": "sharepoint_get_vertical_section_web_part_position",
+      "group": "Page layout",
+      "access": "read",
+      "curated": false,
+      "summary": "Where a web part of the vertical section sits."
+    },
+    {
+      "name": "sharepoint_list_page_section_columns",
+      "group": "Page layout",
+      "access": "read",
+      "curated": false,
+      "summary": "List the columns of a horizontal section."
+    },
+    {
+      "name": "sharepoint_list_page_sections",
+      "group": "Page layout",
+      "access": "read",
+      "curated": false,
+      "summary": "List a page's horizontal sections: id, layout, emphasis."
+    },
+    {
+      "name": "sharepoint_list_page_web_parts",
+      "group": "Page layout",
+      "access": "read",
+      "curated": false,
+      "summary": "List every web part on a page, in order: text ones carry innerHtml."
+    },
+    {
+      "name": "sharepoint_list_section_column_web_parts",
+      "group": "Page layout",
+      "access": "read",
+      "curated": false,
+      "summary": "List the web parts in a column of a horizontal section."
+    },
+    {
+      "name": "sharepoint_list_vertical_section_web_parts",
+      "group": "Page layout",
+      "access": "read",
+      "curated": false,
+      "summary": "List the web parts in a page's vertical section."
+    },
+    {
+      "name": "sharepoint_update_page_section",
+      "group": "Page layout",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a horizontal section: layout, emphasis, columns."
+    },
+    {
+      "name": "sharepoint_update_page_vertical_section",
+      "group": "Page layout",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a page's vertical section."
+    },
+    {
+      "name": "sharepoint_update_page_web_part",
+      "group": "Page layout",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a web part on a page."
+    },
+    {
+      "name": "sharepoint_update_section_column_web_part",
+      "group": "Page layout",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a web part in a column."
+    },
+    {
+      "name": "sharepoint_update_vertical_section_web_part",
+      "group": "Page layout",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a web part of the vertical section."
+    },
+    {
+      "name": "sharepoint_create_child_term",
+      "group": "Term store",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a term under another term."
+    },
+    {
+      "name": "sharepoint_create_term",
+      "group": "Term store",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a top-level term in a set."
+    },
+    {
+      "name": "sharepoint_create_term_group",
+      "group": "Term store",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a group in the term store."
+    },
+    {
+      "name": "sharepoint_create_term_relation",
+      "group": "Term store",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a pin or reuse relation on a term."
+    },
+    {
+      "name": "sharepoint_create_term_set",
+      "group": "Term store",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a term set."
+    },
+    {
+      "name": "sharepoint_delete_term",
+      "group": "Term store",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a term."
+    },
+    {
+      "name": "sharepoint_delete_term_group",
+      "group": "Term store",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a term group."
+    },
+    {
+      "name": "sharepoint_delete_term_set",
+      "group": "Term store",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a term set."
+    },
+    {
+      "name": "sharepoint_get_term",
+      "group": "Term store",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one term: labels, descriptions, properties."
+    },
+    {
+      "name": "sharepoint_get_term_group",
+      "group": "Term store",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one term group."
+    },
+    {
+      "name": "sharepoint_get_term_relation",
+      "group": "Term store",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one relation of a term."
+    },
+    {
+      "name": "sharepoint_get_term_set",
+      "group": "Term store",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one term set."
+    },
+    {
+      "name": "sharepoint_get_term_set_relation",
+      "group": "Term store",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one relation of a set."
+    },
+    {
+      "name": "sharepoint_get_term_store",
+      "group": "Term store",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the term store of a site: id, defaultLanguageTag, languageTags."
+    },
+    {
+      "name": "sharepoint_list_term_children",
+      "group": "Term store",
+      "access": "read",
+      "curated": false,
+      "summary": "List the terms directly under a term."
+    },
+    {
+      "name": "sharepoint_list_term_groups",
+      "group": "Term store",
+      "access": "read",
+      "curated": false,
+      "summary": "List the groups of a term store: id, displayName, scope."
+    },
+    {
+      "name": "sharepoint_list_term_relations",
+      "group": "Term store",
+      "access": "read",
+      "curated": false,
+      "summary": "List a term's pin and reuse relations."
+    },
+    {
+      "name": "sharepoint_list_term_set_children",
+      "group": "Term store",
+      "access": "read",
+      "curated": false,
+      "summary": "List the top-level terms of a set: id, labels."
+    },
+    {
+      "name": "sharepoint_list_term_set_relations",
+      "group": "Term store",
+      "access": "read",
+      "curated": false,
+      "summary": "List the pin and reuse relations of a set."
+    },
+    {
+      "name": "sharepoint_list_term_set_terms",
+      "group": "Term store",
+      "access": "read",
+      "curated": false,
+      "summary": "List every term of a set, at any level."
+    },
+    {
+      "name": "sharepoint_list_term_sets",
+      "group": "Term store",
+      "access": "read",
+      "curated": false,
+      "summary": "List the term sets of a group: id, localizedNames, description."
+    },
+    {
+      "name": "sharepoint_update_term",
+      "group": "Term store",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a term: labels, descriptions, properties."
+    },
+    {
+      "name": "sharepoint_update_term_set",
+      "group": "Term store",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a term set: description, localizedNames, properties."
+    },
+    {
+      "name": "sharepoint_update_term_store",
+      "group": "Term store",
+      "access": "write",
+      "curated": false,
+      "summary": "Change the term store: defaultLanguageTag, languageTags."
+    },
+    {
+      "name": "sharepoint_delete_list_item_permission",
+      "group": "Permissions",
+      "access": "write",
+      "curated": false,
+      "summary": "Take away a permission on a list item."
+    },
+    {
+      "name": "sharepoint_delete_list_permission",
+      "group": "Permissions",
+      "access": "write",
+      "curated": false,
+      "summary": "Take away a permission on a list."
+    },
+    {
+      "name": "sharepoint_get_list_item_permission",
+      "group": "Permissions",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one permission on a list item."
+    },
+    {
+      "name": "sharepoint_get_list_permission",
+      "group": "Permissions",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one permission on a list."
+    },
+    {
+      "name": "sharepoint_get_site_permission",
+      "group": "Permissions",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one application permission on a site."
+    },
+    {
+      "name": "sharepoint_grant_app_access_to_list",
+      "group": "Permissions",
+      "access": "write",
+      "curated": false,
+      "summary": "Grant an application a role on a list (for Lists/ListItems.SelectedOperations.Selected apps)."
+    },
+    {
+      "name": "sharepoint_grant_app_access_to_list_item",
+      "group": "Permissions",
+      "access": "write",
+      "curated": false,
+      "summary": "Grant an application a role on a list item (for Lists/ListItems.SelectedOperations.Selected apps)."
+    },
+    {
+      "name": "sharepoint_grant_app_access_to_site",
+      "group": "Permissions",
+      "access": "write",
+      "curated": false,
+      "summary": "Grant an application a role on a site, for apps using Sites.Selected."
+    },
+    {
+      "name": "sharepoint_grant_list_item_link_access",
+      "group": "Permissions",
+      "access": "write",
+      "curated": false,
+      "summary": "Give named people access through an existing sharing link on a list item."
+    },
+    {
+      "name": "sharepoint_grant_list_link_access",
+      "group": "Permissions",
+      "access": "write",
+      "curated": false,
+      "summary": "Give named people access through an existing sharing link on a list."
+    },
+    {
+      "name": "sharepoint_grant_site_link_access",
+      "group": "Permissions",
+      "access": "write",
+      "curated": false,
+      "summary": "Give named people access through a sharing link on a site."
+    },
+    {
+      "name": "sharepoint_list_list_item_permissions",
+      "group": "Permissions",
+      "access": "read",
+      "curated": false,
+      "summary": "See who can open a list item: roles and the person, group, link or app each permission goes to."
+    },
+    {
+      "name": "sharepoint_list_list_permissions",
+      "group": "Permissions",
+      "access": "read",
+      "curated": false,
+      "summary": "See who can open a list: roles and the person, group, link or app each permission goes to."
+    },
+    {
+      "name": "sharepoint_list_site_permissions",
+      "group": "Permissions",
+      "access": "read",
+      "curated": false,
+      "summary": "List which applications have access to a site through Sites.Selected."
+    },
+    {
+      "name": "sharepoint_revoke_list_item_link_access",
+      "group": "Permissions",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove named people from a sharing link on a list item."
+    },
+    {
+      "name": "sharepoint_revoke_list_link_access",
+      "group": "Permissions",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove named people from a sharing link on a list."
+    },
+    {
+      "name": "sharepoint_revoke_site_link_access",
+      "group": "Permissions",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove named people from a sharing link on a site."
+    },
+    {
+      "name": "sharepoint_update_list_item_permission",
+      "group": "Permissions",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a permission's roles on a list item."
+    },
+    {
+      "name": "sharepoint_update_list_permission",
+      "group": "Permissions",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a permission's roles on a list."
+    },
+    {
+      "name": "sharepoint_get_list_item_activity_by_interval",
+      "group": "Analytics",
+      "access": "read",
+      "curated": false,
+      "summary": "Views and edits of a row or file per day, week or month."
+    },
+    {
+      "name": "sharepoint_get_list_item_analytics",
+      "group": "Analytics",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the analytics object for a row or file: allTime and lastSevenDays via $expand."
+    },
+    {
+      "name": "sharepoint_get_list_item_analytics_all_time",
+      "group": "Analytics",
+      "access": "read",
+      "curated": false,
+      "summary": "How often a row or file was used over its lifetime: access { actionCount, actorCount }."
+    },
+    {
+      "name": "sharepoint_get_list_item_analytics_last_seven_days",
+      "group": "Analytics",
+      "access": "read",
+      "curated": false,
+      "summary": "How often a row or file was used in the last seven days: access { actionCount, actorCount }."
+    },
+    {
+      "name": "sharepoint_get_site_activity_by_interval",
+      "group": "Analytics",
+      "access": "read",
+      "curated": false,
+      "summary": "Views and edits of a site per day, week or month, between two dates."
+    },
+    {
+      "name": "sharepoint_get_site_activity_stat",
+      "group": "Analytics",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one period of a site's activity statistics."
+    },
+    {
+      "name": "sharepoint_get_site_activity_stat_activity",
+      "group": "Analytics",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one activity from a period of a site's statistics."
+    },
+    {
+      "name": "sharepoint_get_site_analytics",
+      "group": "Analytics",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a site's analytics object; allTime and lastSevenDays are expanded by default: access counts and unique viewers."
+    },
+    {
+      "name": "sharepoint_get_site_analytics_all_time",
+      "group": "Analytics",
+      "access": "read",
+      "curated": false,
+      "summary": "How often a site was used over its lifetime: access { actionCount, actorCount }."
+    },
+    {
+      "name": "sharepoint_get_site_analytics_last_seven_days",
+      "group": "Analytics",
+      "access": "read",
+      "curated": false,
+      "summary": "How often a site was used in the last seven days: access { actionCount, actorCount }."
+    },
+    {
+      "name": "sharepoint_list_list_activities",
+      "group": "Analytics",
+      "access": "read",
+      "curated": false,
+      "summary": "List recent activity on a list: who did what and when."
+    },
+    {
+      "name": "sharepoint_list_list_item_activities",
+      "group": "Analytics",
+      "access": "read",
+      "curated": false,
+      "summary": "List recent activity on a row or file: who did what and when."
+    },
+    {
+      "name": "sharepoint_list_site_activity_stat_activities",
+      "group": "Analytics",
+      "access": "read",
+      "curated": false,
+      "summary": "List the individual activities in one period of a site's statistics."
+    },
+    {
+      "name": "sharepoint_list_site_activity_stats",
+      "group": "Analytics",
+      "access": "read",
+      "curated": false,
+      "summary": "List a site's activity statistics by period."
+    },
+    {
+      "name": "sharepoint_create_list_item_link",
+      "group": "Items",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a sharing link to a list item."
+    },
+    {
+      "name": "sharepoint_get_list_item_fields",
+      "group": "Items",
+      "access": "read",
+      "curated": false,
+      "summary": "Read only the column values of a row."
+    },
+    {
+      "name": "sharepoint_get_list_item_file",
+      "group": "Items",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the file behind a row of a document library, with driveId and id for the file tools."
+    },
+    {
+      "name": "sharepoint_get_list_item_file_content",
+      "group": "Items",
+      "access": "read",
+      "curated": false,
+      "summary": "Read the file behind a row of a document library: text, Office files as text, images as the image."
+    },
+    {
+      "name": "sharepoint_replace_list_item_file_content",
+      "group": "Items",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace the contents of the file behind a row of a document library, up to 4 MB."
+    },
+    {
+      "name": "sharepoint_update_list_item_properties",
+      "group": "Items",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a list item's own properties (rarely needed)."
+    },
+    {
+      "name": "sharepoint_create_site_column",
+      "group": "Columns",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a column on a site."
+    },
+    {
+      "name": "sharepoint_delete_list_column",
+      "group": "Columns",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a list column and the values in it."
+    },
+    {
+      "name": "sharepoint_delete_site_column",
+      "group": "Columns",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a site column."
+    },
+    {
+      "name": "sharepoint_follow_sites",
+      "group": "Sites",
+      "access": "write",
+      "curated": false,
+      "summary": "Follow one or more sites for the signed-in person."
+    },
+    {
+      "name": "sharepoint_get_group_site",
+      "group": "Sites",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the team site of a Microsoft 365 group or Team, by the group's id."
+    },
+    {
+      "name": "sharepoint_get_list_column",
+      "group": "Columns",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one column of a list."
+    },
+    {
+      "name": "sharepoint_get_site_column",
+      "group": "Columns",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one site column."
+    },
+    {
+      "name": "sharepoint_get_site_external_column",
+      "group": "Columns",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one external column of a site."
+    },
+    {
+      "name": "sharepoint_get_site_item",
+      "group": "Sites",
+      "access": "read",
+      "curated": false,
+      "summary": "Get any item in a site by its id, whatever it is (a list, a list item, a file)."
+    },
+    {
+      "name": "sharepoint_get_site_operation",
+      "group": "Sites",
+      "access": "read",
+      "curated": false,
+      "summary": "Check one long-running operation: status (notStarted, running, succeeded, failed), percentageComplete, resourceId."
+    },
+    {
+      "name": "sharepoint_list_site_columns",
+      "group": "Columns",
+      "access": "read",
+      "curated": false,
+      "summary": "List the columns defined on a site (usable by every list under it): name, displayName, type facet, required."
+    },
+    {
+      "name": "sharepoint_list_site_external_columns",
+      "group": "Columns",
+      "access": "read",
+      "curated": false,
+      "summary": "List columns a site can use from its parent or a content type hub (not defined on the site itself)."
+    },
+    {
+      "name": "sharepoint_list_site_operations",
+      "group": "Sites",
+      "access": "read",
+      "curated": false,
+      "summary": "List long-running operations on a site (for example a list being provisioned), with status and percentageComplete."
+    },
+    {
+      "name": "sharepoint_unfollow_sites",
+      "group": "Sites",
+      "access": "write",
+      "curated": false,
+      "summary": "Stop following one or more sites."
+    },
+    {
+      "name": "sharepoint_update_list_column",
+      "group": "Columns",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a list column: displayName, description, required, hidden, indexed, choices."
+    },
+    {
+      "name": "sharepoint_update_site_column",
+      "group": "Columns",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a site column: displayName, description, required, hidden, indexed and its type facet."
+    },
+    {
+      "name": "sharepoint_get_root_folder",
+      "group": "Library items",
+      "access": "read",
+      "curated": false,
+      "summary": "The top folder of the library: id, childCount, size, webUrl."
+    },
+    {
+      "name": "sharepoint_list_children",
+      "group": "Library items",
+      "access": "read",
+      "curated": false,
+      "summary": "List the files and folders inside a folder of a document library."
+    },
+    {
+      "name": "sharepoint_permanently_delete_item",
+      "group": "Library items",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a file or folder permanently, skipping the recycle bin: it cannot be restored."
+    },
+    {
+      "name": "sharepoint_create_page_raw",
+      "group": "Pages",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a page from a full sitePage object: name (ending .aspx), title, pageLayout (article or home), promotionKind (page or newsPost), titleArea, canvasLayout."
+    },
+    {
+      "name": "sharepoint_get_page_metadata",
+      "group": "Pages",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a page's metadata only: name, title, webUrl, publishingState."
+    },
+    {
+      "name": "sharepoint_list_site_pages",
+      "group": "Pages",
+      "access": "read",
+      "curated": false,
+      "summary": "List a site's modern pages only, with promotionKind (page or newsPost), showComments and more."
+    },
+    {
+      "name": "sharepoint_create_permission",
+      "group": "Library sharing",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a permission object directly."
+    },
+    {
+      "name": "sharepoint_create_subscription",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Get notified when a list changes."
+    },
+    {
+      "name": "sharepoint_delete_list",
+      "group": "Lists",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a list and all its items."
+    },
+    {
+      "name": "sharepoint_delete_permission",
+      "group": "Library sharing",
+      "access": "write",
+      "curated": false,
+      "summary": "Stop sharing: remove a person's access or delete a sharing link."
+    },
+    {
+      "name": "sharepoint_delete_subscription",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Stop a subscription."
+    },
+    {
+      "name": "sharepoint_get_list_operation",
+      "group": "Lists",
+      "access": "read",
+      "curated": false,
+      "summary": "Check one long-running operation on a list."
+    },
+    {
+      "name": "sharepoint_get_list_subscription",
+      "group": "Subscriptions",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one change-notification subscription on a list."
+    },
+    {
+      "name": "sharepoint_get_permission",
+      "group": "Library sharing",
+      "access": "read",
+      "curated": false,
+      "summary": "One permission on a file or folder: roles, who it was granted to, and its sharing link if it is one."
+    },
+    {
+      "name": "sharepoint_get_shared_file_content",
+      "group": "Library sharing links",
+      "access": "read",
+      "curated": false,
+      "summary": "Download the file a sharing link points to, read like sharepoint_read_file (text, Office text, or the image)."
+    },
+    {
+      "name": "sharepoint_get_shared_folder_item",
+      "group": "Library sharing links",
+      "access": "read",
+      "curated": false,
+      "summary": "One item inside a folder that a sharing link shares."
+    },
+    {
+      "name": "sharepoint_get_shared_folder_item_content",
+      "group": "Library sharing links",
+      "access": "read",
+      "curated": false,
+      "summary": "Download a file inside a shared folder, read like sharepoint_read_file."
+    },
+    {
+      "name": "sharepoint_get_shared_item",
+      "group": "Library sharing links",
+      "access": "read",
+      "curated": false,
+      "summary": "What a sharing link points to, in brief: name and owner."
+    },
+    {
+      "name": "sharepoint_get_shared_root",
+      "group": "Library sharing links",
+      "access": "read",
+      "curated": false,
+      "summary": "The top item of what a sharing link shares (the shared folder itself, or the file)."
+    },
+    {
+      "name": "sharepoint_get_sharing_link_permission",
+      "group": "Library sharing links",
+      "access": "read",
+      "curated": false,
+      "summary": "The permission behind a sharing link: its type (view or edit), scope and roles."
+    },
+    {
+      "name": "sharepoint_get_subscription",
+      "group": "Subscriptions",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one subscription."
+    },
+    {
+      "name": "sharepoint_grant_sharing_link_access",
+      "group": "Library sharing links",
+      "access": "write",
+      "curated": false,
+      "summary": "Give specific people access through an existing sharing link."
+    },
+    {
+      "name": "sharepoint_list_list_operations",
+      "group": "Lists",
+      "access": "read",
+      "curated": false,
+      "summary": "List long-running operations on a list."
+    },
+    {
+      "name": "sharepoint_list_list_subscriptions",
+      "group": "Subscriptions",
+      "access": "read",
+      "curated": false,
+      "summary": "List change-notification subscriptions on a list."
+    },
+    {
+      "name": "sharepoint_list_subscriptions",
+      "group": "Subscriptions",
+      "access": "read",
+      "curated": false,
+      "summary": "List this app's active change-notification subscriptions: id, resource, changeType, expiry."
+    },
+    {
+      "name": "sharepoint_open_sharing_link",
+      "group": "Library sharing links",
+      "access": "read",
+      "curated": false,
+      "summary": "Open a SharePoint sharing link (shareId is the link itself): returns the shared file or folder with its id, name, size and parentReference.driveId."
+    },
+    {
+      "name": "sharepoint_reauthorize_subscription",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Reauthorize a subscription after Microsoft sends a reauthorizationRequired lifecycle notice."
+    },
+    {
+      "name": "sharepoint_renew_subscription",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Extend a subscription before it expires."
+    },
+    {
+      "name": "sharepoint_revoke_link_grants",
+      "group": "Library sharing",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove specific people from a sharing link without deleting the link."
+    },
+    {
+      "name": "sharepoint_update_list",
+      "group": "Lists",
+      "access": "write",
+      "curated": false,
+      "summary": "Rename a list or change its description: displayName, description."
+    },
+    {
+      "name": "sharepoint_update_permission",
+      "group": "Library sharing",
+      "access": "write",
+      "curated": false,
+      "summary": "Change what a permission allows: roles [\"read\"] or [\"write\"], or a link's expirationDateTime."
+    },
+    {
+      "name": "sharepoint_check_in_file",
+      "group": "Library collaboration",
+      "access": "write",
+      "curated": false,
+      "summary": "Check in a checked-out file so others see the new version (document libraries that require check-out)."
+    },
+    {
+      "name": "sharepoint_check_out_file",
+      "group": "Library collaboration",
+      "access": "write",
+      "curated": false,
+      "summary": "Check out a file so others cannot edit it until it is checked in again."
+    },
+    {
+      "name": "sharepoint_create_document_set_version",
+      "group": "Document sets",
+      "access": "write",
+      "curated": false,
+      "summary": "Capture a new version of a document set."
+    },
+    {
+      "name": "sharepoint_delete_document_set_version",
+      "group": "Document sets",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a version of a document set."
+    },
+    {
+      "name": "sharepoint_discard_checkout",
+      "group": "Library collaboration",
+      "access": "write",
+      "curated": false,
+      "summary": "Undo a check-out: changes made since are discarded."
+    },
+    {
+      "name": "sharepoint_follow_item",
+      "group": "Library collaboration",
+      "access": "write",
+      "curated": false,
+      "summary": "Follow (favorite) a file or folder so it shows in the person's followed list."
+    },
+    {
+      "name": "sharepoint_get_document_set_version",
+      "group": "Document sets",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one version of a document set."
+    },
+    {
+      "name": "sharepoint_get_document_set_version_fields",
+      "group": "Document sets",
+      "access": "read",
+      "curated": false,
+      "summary": "Read the column values stored in a document set version."
+    },
+    {
+      "name": "sharepoint_get_preview_url",
+      "group": "Library collaboration",
+      "access": "read",
+      "curated": false,
+      "summary": "A short-lived URL that shows a preview of the file in a browser (getUrl), without changing anything."
+    },
+    {
+      "name": "sharepoint_list_document_set_versions",
+      "group": "Document sets",
+      "access": "read",
+      "curated": false,
+      "summary": "List the versions of a document set."
+    },
+    {
+      "name": "sharepoint_restore_document_set_version",
+      "group": "Document sets",
+      "access": "write",
+      "curated": false,
+      "summary": "Restore a document set to this version."
+    },
+    {
+      "name": "sharepoint_unfollow_item",
+      "group": "Library collaboration",
+      "access": "write",
+      "curated": false,
+      "summary": "Stop following a file or folder."
+    },
+    {
+      "name": "sharepoint_create_upload_session",
+      "group": "Library content",
+      "access": "write",
+      "curated": false,
+      "summary": "Start a resumable upload that replaces an existing file's contents in parts (for programs that upload the bytes themselves: PUT ranges of 320 KiB multiples to the returned uploadUrl, without an Authorization header)."
+    },
+    {
+      "name": "sharepoint_get_activities_by_interval",
+      "group": "Library analytics",
+      "access": "read",
+      "curated": false,
+      "summary": "View and edit counts of a file per day, week or month between two dates (startDateTime, endDateTime as ISO dates; interval day, week or month)."
+    },
+    {
+      "name": "sharepoint_get_file_content",
+      "group": "Library content",
+      "access": "read",
+      "curated": false,
+      "summary": "Download a file."
+    },
+    {
+      "name": "sharepoint_get_item_analytics_all_time",
+      "group": "Library analytics",
+      "access": "read",
+      "curated": false,
+      "summary": "How often a file was viewed, and by how many people, since it was created."
+    },
+    {
+      "name": "sharepoint_get_item_analytics_last_seven_days",
+      "group": "Library analytics",
+      "access": "read",
+      "curated": false,
+      "summary": "How often a file was viewed, and by how many people, in the last seven days."
+    },
+    {
+      "name": "sharepoint_list_drive_activities",
+      "group": "Library analytics",
+      "access": "read",
+      "curated": false,
+      "summary": "Recent activity in the library (who created, edited, renamed, moved, shared or deleted what, and when)."
+    },
+    {
+      "name": "sharepoint_list_item_activities",
+      "group": "Library analytics",
+      "access": "read",
+      "curated": false,
+      "summary": "Recent activity on one file or folder (and inside a folder): who edited, renamed, moved, shared or commented, and when."
+    },
+    {
+      "name": "sharepoint_replace_file_content",
+      "group": "Library content",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace an existing file's contents."
+    },
+    {
+      "name": "sharepoint_extract_sensitivity_labels",
+      "group": "Library labels",
+      "access": "write",
+      "curated": false,
+      "summary": "Read the sensitivity labels applied to a file and refresh the file's label details."
+    },
+    {
+      "name": "sharepoint_get_item_version",
+      "group": "Versions",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one version of a row, with $expand=fields for its values."
+    },
+    {
+      "name": "sharepoint_get_item_version_fields",
+      "group": "Versions",
+      "access": "read",
+      "curated": false,
+      "summary": "Read the column values a row had in one version."
+    },
+    {
+      "name": "sharepoint_get_library_for_list",
+      "group": "Libraries",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the document library behind a list (only document libraries have one): its driveId for the file tools."
+    },
+    {
+      "name": "sharepoint_get_retention_label",
+      "group": "Library labels",
+      "access": "read",
+      "curated": false,
+      "summary": "The retention label on a file or folder (name, whether it is a record and locked, retention settings)."
+    },
+    {
+      "name": "sharepoint_get_site_default_library",
+      "group": "Libraries",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a site's default document library (usually Documents): its driveId, name, webUrl and quota."
+    },
+    {
+      "name": "sharepoint_get_site_library",
+      "group": "Libraries",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one document library of a site by its driveId."
+    },
+    {
+      "name": "sharepoint_get_version",
+      "group": "Library versions",
+      "access": "read",
+      "curated": false,
+      "summary": "One version of a file: when and by whom it was saved, and its size."
+    },
+    {
+      "name": "sharepoint_get_version_content",
+      "group": "Library versions",
+      "access": "read",
+      "curated": false,
+      "summary": "The contents of an earlier version of a file, read like sharepoint_read_file (text, Office text, or the image)."
+    },
+    {
+      "name": "sharepoint_list_item_versions",
+      "group": "Versions",
+      "access": "read",
+      "curated": false,
+      "summary": "List the versions of a row or file: id (the version label like 2.0), who changed it and when."
+    },
+    {
+      "name": "sharepoint_remove_retention_label",
+      "group": "Library labels",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove the retention label from a file or folder."
+    },
+    {
+      "name": "sharepoint_restore_item_version",
+      "group": "Versions",
+      "access": "write",
+      "curated": false,
+      "summary": "Bring back an earlier version of a row or file, as a new version."
+    },
+    {
+      "name": "sharepoint_restore_version",
+      "group": "Library versions",
+      "access": "write",
+      "curated": false,
+      "summary": "Make an earlier version the current one (a new version is added with its contents; nothing is lost)."
+    },
+    {
+      "name": "sharepoint_set_retention_label",
+      "group": "Library labels",
+      "access": "write",
+      "curated": false,
+      "summary": "Apply a retention label (body: name of a label published to the user), or lock or unlock a record (body: retentionSettings: { isRecordLocked: true })."
+    },
+    {
+      "name": "sharepoint_get_thumbnail_content",
+      "group": "Library thumbnails",
+      "access": "read",
+      "curated": false,
+      "summary": "See a file's thumbnail image (photos, videos, Office documents and PDFs have one): returns the image."
+    },
+    {
+      "name": "sharepoint_get_thumbnail_set",
+      "group": "Library thumbnails",
+      "access": "read",
+      "curated": false,
+      "summary": "One thumbnail set of a file (thumbnailSetId 0 is the file's own): small, medium and large with url, width and height."
+    },
+    {
+      "name": "sharepoint_list_thumbnails",
+      "group": "Library thumbnails",
+      "access": "read",
+      "curated": false,
+      "summary": "Thumbnail images of a file (small, medium, large), each with a short-lived url, width and height."
+    },
+    {
+      "name": "sharepoint_get_drive",
+      "group": "Library drives",
+      "access": "read",
+      "curated": false,
+      "summary": "A document library's details: id (the driveId), name, driveType (documentLibrary), owner, quota (total, used, remaining, state) and webUrl."
+    },
+    {
+      "name": "sharepoint_get_group_drive",
+      "group": "Library drives",
+      "access": "read",
+      "curated": false,
+      "summary": "The document library of a Microsoft 365 group or team (its Files tab), by group id: returns the library's id."
+    },
+    {
+      "name": "sharepoint_get_tenant_settings",
+      "group": "Admin",
+      "access": "read",
+      "curated": false,
+      "summary": "Read the organization's SharePoint and OneDrive settings: sharing capability, allowed domains, idle sign-out and more."
+    },
+    {
+      "name": "sharepoint_list_changes",
+      "group": "Library files",
+      "access": "read",
+      "curated": false,
+      "summary": "Track changes in a library: the first call lists every item; keep the @odata.deltaLink (deltaCursor) from the last page and pass it as cursor later to get only what changed since (deleted items carry deleted)."
+    },
+    {
+      "name": "sharepoint_update_tenant_settings",
+      "group": "Admin",
+      "access": "write",
+      "curated": false,
+      "summary": "Change organization-wide SharePoint and OneDrive settings."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "List changed",
+      "description": "A row is added, edited or deleted in a SharePoint list you watch."
+    },
+    {
+      "label": "Row added or edited",
+      "description": "A row in a list you watch is created or changed."
+    },
+    {
+      "label": "Row deleted",
+      "description": "A row is deleted from a list you watch."
+    },
+    {
+      "label": "File added or edited",
+      "description": "A file is uploaded, created or saved with new changes in a document library you watch."
+    },
+    {
+      "label": "New file in a folder",
+      "description": "A new file or folder appears in a library folder you choose."
+    },
+    {
+      "label": "New file matching a search",
+      "description": "A new file whose name or text matches the words you choose appears in a library."
+    },
+    {
+      "label": "Page added",
+      "description": "A new page is created on a site you watch."
+    },
+    {
+      "label": "List added",
+      "description": "A new list or document library is created on a site you watch."
+    },
+    {
+      "label": "Subsite added",
+      "description": "A new subsite appears under a site you watch."
+    },
+    {
+      "label": "Column added to a list",
+      "description": "Someone adds a column to a list you watch."
+    },
+    {
+      "label": "File shared with someone new",
+      "description": "A file or folder you watch gets a new sharing link or a new person with access."
+    },
+    {
+      "label": "New version saved",
+      "description": "A file you watch is saved again and gets a new version."
+    }
+  ],
+  "fields": [
+    {
+      "label": "Application (client) ID",
+      "required": true
+    },
+    {
+      "label": "Client secret Value",
+      "required": true
+    },
+    {
+      "label": "Directory (tenant) ID",
+      "required": false
+    },
+    {
+      "label": "Extra access",
+      "required": false
+    }
+  ],
+  "docsUrl": "https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app",
+  "prompts": [
+    {
+      "prompt": "List the open items in the Marketing team's Project tasks list and who owns each one",
+      "tools": [
+        "search_sites",
+        "describe_list",
+        "list_items"
+      ],
+      "answer": "Seven items are still open in Project tasks. Maya owns three (launch assets, brand review, webinar deck), Tom has two, and Lena and Chris have one each. The oldest, the brand review, was due November 28."
+    },
+    {
+      "prompt": "Find our latest pricing proposal anywhere in SharePoint and tell me what it promises",
+      "tools": [
+        "search",
+        "read_file"
+      ],
+      "answer": "The latest pricing proposal is Pricing Proposal v4 in the Sales Enablement site, edited last Thursday. It promises three tiers from $29 a seat, a 12 month price lock, and onboarding included for teams over 25 users."
+    },
+    {
+      "prompt": "Here is a link to a SharePoint folder: what is in it, and which file changed last?",
+      "tools": [
+        "resolve_url",
+        "list_files"
+      ],
+      "answer": "The folder holds 14 files across contracts, decks and spreadsheets. The most recently changed is Q4 Partner Terms.docx, updated yesterday at 4:12 PM by Jordan Kim. Everything else was last touched in November."
+    },
+    {
+      "prompt": "Add these twelve new clients as rows in the Clients list",
+      "tools": [
+        "describe_list",
+        "create_list_items"
+      ]
+    },
+    {
+      "prompt": "Save these meeting notes in the Documents library of the Sales site, under Meetings",
+      "tools": [
+        "upload_file"
+      ]
+    },
+    {
+      "prompt": "Draft a news post about the office move on the intranet, but do not publish it yet",
+      "tools": [
+        "create_page",
+        "read_page"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for SharePoint?",
+      "a": "Yes. Awwtomation hosts a SharePoint MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect SharePoint to Claude?",
+      "a": "Connect SharePoint in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use SharePoint with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick SharePoint. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in SharePoint?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "How do I connect SharePoint to Awwtomation?",
+      "a": "Sign in with your work or school Microsoft account and approve access on Microsoft's own page, so your password never reaches Awwtomation. Today that sign-in runs through an app you register once in the Microsoft Entra admin center: add Awwtomation's Redirect URI under Authentication as a Web platform, then copy the Application (client) ID and a client secret Value into the connect form. Tokens renew on their own after that, and every Microsoft connector uses the same Redirect URI."
+    },
+    {
+      "q": "Do I need an administrator?",
+      "a": "In most organizations, yes, once. Since 2025 Microsoft's default consent settings stop people approving an app that asks for Sites.Read.All or Sites.ReadWrite.All on their own, and nothing narrower reaches SharePoint sites. An administrator approves it on Microsoft's approval screen, or under API permissions on the app, and after that everyone can connect. The term store, site administration and organization settings are separate boxes under More options, and always need an administrator."
+    },
+    {
+      "q": "Which sites can the AI see?",
+      "a": "The sites you can open yourself, and nothing more. The connection acts as you, so SharePoint's own permissions apply to every call, and a site you cannot open stays closed to the AI too. There is no site to choose when connecting: the AI finds the right one by name, by search, or from a link you give it."
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "slug": "figma",
+  "jaPath": "/jp/figma-mcp/",
+  "seoTitle": "Figma MCPサーバーの使い方：デザインをClaudeで読む",
+  "description": "FigmaのファイルやフレームをClaudeやChatGPTから読み取れるMCPサーバーです。画像の書き出し、デザイントークンの抽出、テキストの校正、コメントへの返信を会話で頼めます。",
+  "h1": "Figma MCPサーバー",
+  "tagline": "ファイルとフレームの読み取り、アセットの書き出し、デザイントークンとテキストの抽出、コメントへの返信、チームのライブラリとフォルダの閲覧、ファイル変更の監視をAIで行えます。",
+  "heroSub": "フレームの見た目を説明させ、PNGやSVGで書き出し、デザインシステムをトークンに変換できます。全テキストレイヤーの校正、コメントへの返信、Dev Modeリンクの追加も、AIクライアントから頼めます。",
+  "answer": "Figma MCPサーバーは、FigmaのデザインファイルをClaudeやChatGPTが読み取り、書き出しやコメントまで行えるようにするものです。AwwtomationにFigmaの個人用アクセストークンを登録し、AIクライアントにhttps://app.awwtomation.com/mcpを追加すると、62のFigmaツールが使えます。最初は読み取り専用です。",
+  "intro": [
+    "ファイル、ノード、画像の書き出しから、コメント、コンポーネント、スタイル、変数、フォルダ、Webhook、組織のログまで、トークンで呼び出せるFigma REST APIを62ツール（読み取り47、書き込み15）にまとめています。リンクを渡すと、質問に必要な部分だけを読み込むツールも含まれます。厳選した34個が最初から読み込まれます。",
+    "デザイナーやエンジニア、マーケターなら、フレームの仕様の書き起こし、デザイントークンの抽出、LPの文言チェックを、Figmaの中を探し回らずに頼めます。ファイルの編集、バージョンの保存、コメントの追加など6種類のイベントも監視できます。"
+  ],
+  "connectStep": "Figmaで「Settings」を開き、「Security」タブの「Personal access tokens」で「Generate new token」をクリックします。有効期限（Expiration）は90日にし、各権限は最も高い選択肢にしてトークンを生成し、Awwtomationに登録します。任意のチームリンクを加えると、AIがチームのファイルを一覧できます。",
+  "boundaryStep": "コメントの投稿と削除、Dev Modeリソースの追加、Webhookの作成、変数の変更は、AIが呼び出した時点で反映されます。新しい接続はオーナーか管理者が書き込みを許可するまで読み取り専用で、どの呼び出しも、あなたのFigmaユーザーが開けるファイルにしか届きません。",
+  "groups": {
+    "Files": "ファイル",
+    "Composite": "複合ツール",
+    "Library analytics": "ライブラリ分析",
+    "Webhooks": "Webhook",
+    "Folders": "フォルダ",
+    "Dev resources": "Devリソース",
+    "Comment reactions": "コメントのリアクション",
+    "Comments": "コメント",
+    "Component sets": "コンポーネントセット",
+    "Components": "コンポーネント",
+    "Styles": "スタイル",
+    "Teams": "チーム"
+  },
+  "prompts": [
+    {
+      "prompt": "このFigmaファイルのページとフレームの構成を教えて、ヒーロー部分をPNGで書き出してください。",
+      "tools": ["get_file_outline", "export_images"],
+      "answer": "Brand Siteファイルは3ページ・24フレームで構成されています。ヒーローのフレーム（Home / Hero、1440×900）を2倍のPNGで書き出しました。"
+    },
+    {
+      "prompt": "実装する人に渡せるように、このフレームのレイアウト、余白、色、フォント、使用コンポーネントを書き出してください。",
+      "tools": ["inspect_node"],
+      "answer": "左右80px・ガター24pxの12カラムグリッドで、見出しはInter Bold 56、本文はInter Regular 18、メインカラーは白地に#1F4BFFです。使用コンポーネントはButton/Primary、Nav/Desktop、Card/Featureです。"
+    },
+    {
+      "prompt": "デザインシステムのファイルから、カラーとテキストスタイルをトークンとして取り出してください。",
+      "tools": ["extract_design_tokens"],
+      "answer": "brand-blue #1F4BFFやink #111827を含むカラー11個と、Display 56からCaption 12までのテキストスタイル7個、計18個のトークンを取り出しました。フォントはすべてInterです。"
+    },
+    {
+      "prompt": "料金ページのテキストレイヤーをすべて校正して、誤字をレイヤー名と一緒に挙げてください。",
+      "tools": ["extract_text"],
+      "answer": "料金ページのテキストレイヤーを読み、誤字や表記ゆれの候補を、レイヤー名と修正案つきで一覧にしました。"
+    }
+  ],
+  "faq": [
+    {
+      "q": "FigmaのMCPサーバーはありますか？",
+      "a": "あります。AwwtomationがFigma MCPサーバーをホストしているため、インストールやサーバーの運用は必要ありません。AIクライアントにAwwtomationを一度追加し、サインインすれば使えます。"
+    },
+    {
+      "q": "FigmaをClaudeに接続する方法は？",
+      "a": "まずAwwtomationでFigmaを接続します。次にClaudeの「カスタマイズ」>「コネクタ」でカスタムコネクタを追加してhttps://app.awwtomation.com/mcpを入力し、OAuthで許可します。Claude Codeなら「claude mcp add --transport http awwtomation https://app.awwtomation.com/mcp」を1回実行するだけです。"
+    },
+    {
+      "q": "ChatGPTでFigmaを使えますか？",
+      "a": "使えます。Web版ChatGPTの「プラグイン」で「カスタム MCP サーバーを追加」を選び、URLを入力して認証をOAuthにします。開発者モードは不要です。読み書きの両方ができるのはBusiness・Enterprise・Eduで、Proは読み取りと取得に限られます。CursorやWindsurf、Codexなど他のMCPクライアントでも使えます。"
+    },
+    {
+      "q": "AIがFigmaのファイルを変更することはありますか？",
+      "a": "許可した場合だけです。Freeプランは読み取り専用です。有料プランでも新しい接続は読み取り専用で始まり、オーナーか管理者が書き込み操作をオンにするまで変更はできません。チームメンバーごと・接続ごとに「アクセスなし」「読み取り」「読み取りと書き込み」も設定できます。"
+    },
+    {
+      "q": "Figmaの接続には何が必要ですか？",
+      "a": "Figmaの個人用アクセストークンです。アカウントメニューから「Settings」を開き、「Security」タブの「Personal access tokens」で「Generate new token」をクリックします。有効期限は最長の90日にし、各権限をRead-onlyかWriteに設定して生成したら、Awwtomationに登録してください。無料のStarterプランを含むすべてのFigmaプランで使えます。"
+    },
+    {
+      "q": "トークンに期限があるのはなぜですか？切れたらどうなりますか？",
+      "a": "Figmaは2025年に無期限のトークンの発行をやめたため、個人用アクセストークンは最長90日で失効します。失効するとFigmaのツールはトークンが受け付けられないと返すので、Figmaで新しいトークンを作って接続し直してください。OrganizationやEnterpriseの管理者は、最長1年使えるplan access tokenを使う方法もあり、アクティビティログや開発者ログ、AIの利用状況にも届きます。"
+    },
+    {
+      "q": "大きなFigmaファイルでも読み込めますか？",
+      "a": "読み込めます。実際のデザインファイルはJSONで数十MBになることもあるため、ツールは質問に必要な部分だけを読みます。get_file_outlineでページとフレームの構成をつかみ、inspect_nodeで1つのフレームのレイアウト、色、フォント、コンポーネントを読みます。get_fileは収まらない回答を切り詰め、次に指定すべきノードIDを示します。ファイルやフレームのリンクを貼れば、IDは自動で読み取られます。"
+    }
+  ]
+}

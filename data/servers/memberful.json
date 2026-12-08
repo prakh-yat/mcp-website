@@ -1,0 +1,323 @@
+{
+  "slug": "memberful",
+  "name": "Memberful",
+  "logo": "/connections/memberful.svg",
+  "category": "content",
+  "categoryLabel": "Content & AI media",
+  "color": "#7b34ce",
+  "seoTitle": "Memberful MCP Server: Connect Memberful to Claude & ChatGPT",
+  "description": "Hosted Memberful MCP server for Claude and ChatGPT. Members and their access, subscriptions and renewals, plans and prices. Read-only to start, free plan.",
+  "h1": "Memberful MCP server",
+  "tagline": "Members and their access, subscriptions and renewals, plans and prices, coupons, orders and everything else in Memberful's API.",
+  "heroSub": "Check whether someone has access, cancel a renewal or give a member more time, add coupon codes, and see active members and recurring revenue per plan.",
+  "answer": "Yes, Memberful works with MCP. Connect Memberful to Awwtomation with the API key or token Memberful issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 25 Memberful tools, read-only until you allow writes.",
+  "intro": [
+    "Named tools for the everyday work, and live tools that read your site's own schema, so every operation Memberful offers is reachable by name with no GraphQL for the AI to write.",
+    "Teams use it to research, create and publish content without switching tabs: the assistant reads Memberful, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "In Memberful open Settings, then Custom applications, and add a new one named Awwtomation. Paste its API key here with your site address, the one ending in .memberful.com. Awwtomation checks the key with one small read before saving it.",
+  "boundaryStep": "Memberful has no test mode, so a change is real as soon as the AI makes it. Cancelling a renewal keeps the access a member paid for, while deleting a subscription ends it at once and cannot be undone. Tick Memberful on the Awwtomation consent screen only for clients that should change data. Teammates start on read-only.",
+  "stats": {
+    "tools": 25,
+    "read": 16,
+    "write": 9,
+    "groups": 6,
+    "triggers": 6
+  },
+  "groups": [
+    "Subscriptions",
+    "API",
+    "Members",
+    "Plans",
+    "Coupons",
+    "Orders"
+  ],
+  "tools": [
+    {
+      "name": "memberful_cancel_subscription_renewal",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": true,
+      "summary": "Cancel a subscription at the end of its paid period: it stops renewing and stops billing, gives no refund, and the member keeps access until it expires."
+    },
+    {
+      "name": "memberful_change_subscription_expiration",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": true,
+      "summary": "Set the date a subscription ends, to give a member more time or shorten their access."
+    },
+    {
+      "name": "memberful_delete_subscription",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": true,
+      "summary": "Remove a subscription from a member, which ends their access to it."
+    },
+    {
+      "name": "memberful_get_subscription",
+      "group": "Subscriptions",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one subscription by id: whether it is active, whether it renews, its dates, its plan and price, its coupon and the member."
+    },
+    {
+      "name": "memberful_list_expiring_subscriptions",
+      "group": "Subscriptions",
+      "access": "read",
+      "curated": true,
+      "summary": "List active subscriptions that reach their end date in the next few days, soonest first, with the member and plan."
+    },
+    {
+      "name": "memberful_list_subscriptions",
+      "group": "Subscriptions",
+      "access": "read",
+      "curated": true,
+      "summary": "List subscriptions across all members, one page at a time, with status, dates, plan, price and member."
+    },
+    {
+      "name": "memberful_membership_overview",
+      "group": "Subscriptions",
+      "access": "read",
+      "curated": true,
+      "summary": "The membership at a glance: active and inactive subscriptions, how many will not renew, how many are in a trial or ending soon, and an estimate of monthly recurring revenue, in total and per plan."
+    },
+    {
+      "name": "memberful_resume_subscription_renewal",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": true,
+      "summary": "Turn renewal back on for a subscription, so the member is billed again when the paid period ends."
+    },
+    {
+      "name": "memberful_check_member_access",
+      "group": "Members",
+      "access": "read",
+      "curated": true,
+      "summary": "Answer whether someone has access right now, from their member id or email: active plans with end dates, ended plans, unrestricted access and downloads."
+    },
+    {
+      "name": "memberful_create_member",
+      "group": "Members",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a member with an email and full name."
+    },
+    {
+      "name": "memberful_describe_api_type",
+      "group": "API",
+      "access": "read",
+      "curated": true,
+      "summary": "Show one Memberful operation or type in full, live from the schema: arguments, fields, allowed values and what is deprecated."
+    },
+    {
+      "name": "memberful_find_member",
+      "group": "Members",
+      "access": "read",
+      "curated": true,
+      "summary": "Find a member by email, or by part of a name or email."
+    },
+    {
+      "name": "memberful_get_member",
+      "group": "Members",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one member by id: contact details, Stripe customer id, whether they have unrestricted access, metadata, address, card expiry month and year, downloads and every subscription with its plan and price."
+    },
+    {
+      "name": "memberful_graphql",
+      "group": "API",
+      "access": "write",
+      "curated": true,
+      "summary": "Run any GraphQL query or mutation on Memberful, when no named tool fits."
+    },
+    {
+      "name": "memberful_graphql_query",
+      "group": "API",
+      "access": "read",
+      "curated": true,
+      "summary": "Run any read-only GraphQL query on Memberful, when no named tool fits."
+    },
+    {
+      "name": "memberful_list_api_operations",
+      "group": "API",
+      "access": "read",
+      "curated": true,
+      "summary": "List every query and mutation this Memberful site offers, live from its schema, with arguments and return types."
+    },
+    {
+      "name": "memberful_list_members",
+      "group": "Members",
+      "access": "read",
+      "curated": true,
+      "summary": "List members, one page at a time, with their contact details and a short list of their subscriptions."
+    },
+    {
+      "name": "memberful_run_api_mutation",
+      "group": "API",
+      "access": "write",
+      "curated": true,
+      "summary": "Run any Memberful change by name, with no GraphQL to write: pass the operation from memberful_list_api_operations and its arguments."
+    },
+    {
+      "name": "memberful_run_api_query",
+      "group": "API",
+      "access": "read",
+      "curated": true,
+      "summary": "Run any Memberful read by name, with no GraphQL to write: pass the operation from memberful_list_api_operations and its arguments, and the fields are chosen for you."
+    },
+    {
+      "name": "memberful_update_member",
+      "group": "Members",
+      "access": "write",
+      "curated": true,
+      "summary": "Change a member's email, name, phone or metadata."
+    },
+    {
+      "name": "memberful_get_pass",
+      "group": "Plans",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one pass by id."
+    },
+    {
+      "name": "memberful_list_passes",
+      "group": "Plans",
+      "access": "read",
+      "curated": true,
+      "summary": "List every pass with its id and name."
+    },
+    {
+      "name": "memberful_list_plans",
+      "group": "Plans",
+      "access": "read",
+      "curated": true,
+      "summary": "List every price option."
+    },
+    {
+      "name": "memberful_create_coupons",
+      "group": "Coupons",
+      "access": "write",
+      "curated": true,
+      "summary": "Add coupon codes to a base coupon."
+    },
+    {
+      "name": "memberful_get_order",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one order by its uuid: every field Memberful holds for it, including currency and the member."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "New member",
+      "description": "Someone new gets a member account on your site."
+    },
+    {
+      "label": "New subscription",
+      "description": "A member gets a new subscription."
+    },
+    {
+      "label": "Subscription ended",
+      "description": "A subscription stops being active because it expired or failed to renew."
+    },
+    {
+      "label": "Renewal turned off",
+      "description": "A subscription is cancelled and will end when its paid period does."
+    },
+    {
+      "label": "New plan",
+      "description": "A new plan is added to your site."
+    },
+    {
+      "label": "New price",
+      "description": "A new price option is added to a plan."
+    }
+  ],
+  "fields": [
+    {
+      "label": "Site address",
+      "required": true
+    },
+    {
+      "label": "API key",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://memberful.com/docs/api-reference/memberful-api",
+  "prompts": [
+    {
+      "prompt": "Does mary@example.com still have access to Gold, and when does it end",
+      "tools": [
+        "check_member_access"
+      ],
+      "answer": "Yes, mary@example.com still has Gold access. Her subscription is active and renews on March 14, so access runs through March 13 unless she cancels before then."
+    },
+    {
+      "prompt": "How many active members do I have on each plan, and what is my monthly recurring revenue",
+      "tools": [
+        "membership_overview"
+      ],
+      "answer": "You have 482 active members: 301 on Basic, 142 on Gold and 39 on Founders. Monthly recurring revenue is $6,870, with Gold contributing the largest share at $2,840."
+    },
+    {
+      "prompt": "Which subscriptions end in the next 14 days without renewing",
+      "tools": [
+        "list_expiring_subscriptions"
+      ],
+      "answer": "9 subscriptions end in the next 14 days without renewing. 6 are Basic and 3 are Gold. The earliest is Leo Park's on Friday, and 4 have a card expiring."
+    },
+    {
+      "prompt": "Cancel Sam's renewal at the end of the paid period, and give Priya one more month",
+      "tools": [
+        "find_member",
+        "cancel_subscription_renewal",
+        "change_subscription_expiration"
+      ]
+    },
+    {
+      "prompt": "Add these 20 single-use codes to my Summer coupon and tell me which ones failed",
+      "tools": [
+        "create_coupons"
+      ]
+    },
+    {
+      "prompt": "What can this API do with downloads, and list mine",
+      "tools": [
+        "list_api_operations",
+        "run_api_query"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Memberful?",
+      "a": "Yes. Awwtomation hosts a Memberful MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Memberful to Claude?",
+      "a": "Connect Memberful in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Memberful with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Memberful. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Memberful?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What does Awwtomation need to connect Memberful?",
+      "a": "Your site address and an API key. In Memberful open Settings, then Custom applications, click Add a new Custom Application, name it Awwtomation, leave the OAuth box unticked and create it, then copy the API Key. Use the address ending in .memberful.com even if members see your own domain. Awwtomation stores the key encrypted and sends it only to that address."
+    },
+    {
+      "q": "Does the AI see the difference between a plan and a price?",
+      "a": "Yes. The Memberful dashboard says Plan and Price, while its API says pass and plan for the same two things. The tools and their descriptions spell this out, so a plan you name is looked up correctly, and access is decided by the plan members subscribe to, not by the price they pay."
+    },
+    {
+      "q": "Can the AI cancel a member's subscription?",
+      "a": "Yes, on a connection with write access. cancel_subscription_renewal stops billing and keeps access until the paid period ends, with no refund, and resume_subscription_renewal undoes it. delete_subscription ends access at once and cannot be undone, and its description tells the AI to confirm with you first."
+    }
+  ]
+}

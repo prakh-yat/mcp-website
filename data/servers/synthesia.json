@@ -1,0 +1,444 @@
+{
+  "slug": "synthesia",
+  "name": "Synthesia",
+  "logo": "/connections/synthesia.svg",
+  "category": "content",
+  "categoryLabel": "Content & AI media",
+  "color": "#3e57da",
+  "seoTitle": "Synthesia MCP Server: Connect Synthesia to Claude & ChatGPT",
+  "description": "Hosted Synthesia MCP server for Claude and ChatGPT. Make AI avatar videos from a script or a template, dub and translate them. Starts read-only. Free plan.",
+  "h1": "Synthesia MCP server",
+  "tagline": "Make AI avatar videos from a script or a template, dub and translate them, and manage your videos, uploads and webhooks.",
+  "heroSub": "Ask for a video and get the download link back. Your AI writes to a presenter, starts the render and waits for it, and it tries a free watermarked version first so nothing is spent by accident.",
+  "answer": "Yes, Synthesia works with MCP. Connect Synthesia to Awwtomation with the API key or token Synthesia issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 42 Synthesia tools, read-only until you allow writes.",
+  "intro": [
+    "Every endpoint in Synthesia's API, plus tools that find avatars and voices by name, check template variables before anything starts, handle the upload for dubbing, and wait for the finished video.",
+    "Teams use it to research, create and publish content without switching tabs: the assistant reads Synthesia, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "Paste an API key from Developers, then API keys, in Synthesia. Tick Legacy (v2) for videos and Localization (write) for dubbing when you make it. Awwtomation tries each part with free reads and tells you if one is missing.",
+  "boundaryStep": "Making and dubbing videos spend your Synthesia credit, so they count as writes, along with uploads, changes and deletes, and wait until an owner or admin allows write actions. New connections start read-only, which still lets your AI list videos and templates and read your balance. Tick Synthesia on the Awwtomation consent screen only for clients that need it.",
+  "stats": {
+    "tools": 42,
+    "read": 23,
+    "write": 19,
+    "groups": 11,
+    "triggers": 4
+  },
+  "groups": [
+    "Videos",
+    "Localization",
+    "Translations",
+    "Webhooks",
+    "Audit logs",
+    "Assets",
+    "Billing",
+    "Interactive avatars",
+    "Templates",
+    "Uploads",
+    "Dubbing"
+  ],
+  "tools": [
+    {
+      "name": "synthesia_create_video",
+      "group": "Videos",
+      "access": "write",
+      "curated": true,
+      "summary": "Start a video with the full set of options, returning at once."
+    },
+    {
+      "name": "synthesia_delete_video",
+      "group": "Videos",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete a video."
+    },
+    {
+      "name": "synthesia_find_stock_avatars",
+      "group": "Videos",
+      "access": "read",
+      "curated": true,
+      "summary": "Find a stock avatar's id for synthesia_render_video, by name or gender."
+    },
+    {
+      "name": "synthesia_find_voices",
+      "group": "Videos",
+      "access": "read",
+      "curated": true,
+      "summary": "Find a voice id for synthesia_render_video, by language (\"fr\", \"fr-CA\" or \"French\"), gender (male or female) and name."
+    },
+    {
+      "name": "synthesia_get_video",
+      "group": "Videos",
+      "access": "read",
+      "curated": true,
+      "summary": "Check one video once: status, duration, a time-limited download link, thumbnail and captions when complete."
+    },
+    {
+      "name": "synthesia_get_video_thumbnail",
+      "group": "Videos",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a finished video's thumbnail so you can see it."
+    },
+    {
+      "name": "synthesia_list_videos",
+      "group": "Videos",
+      "access": "read",
+      "curated": true,
+      "summary": "List videos with id, title, status, visibility, duration, dates and the download link once complete."
+    },
+    {
+      "name": "synthesia_render_video",
+      "group": "Videos",
+      "access": "write",
+      "curated": true,
+      "summary": "The easiest way to make a video: give a title and a script, and this starts it and waits for the download link."
+    },
+    {
+      "name": "synthesia_render_video_from_template",
+      "group": "Videos",
+      "access": "write",
+      "curated": true,
+      "summary": "Make a video from a template: checks your variable names against the template, starts it and waits for the download link."
+    },
+    {
+      "name": "synthesia_update_video",
+      "group": "Videos",
+      "access": "write",
+      "curated": true,
+      "summary": "Change a video's title, description, share setting or call to action."
+    },
+    {
+      "name": "synthesia_wait_for_video",
+      "group": "Videos",
+      "access": "read",
+      "curated": true,
+      "summary": "Wait for a video that is still rendering, then get its download link, thumbnail and captions."
+    },
+    {
+      "name": "synthesia_add_localization_locales",
+      "group": "Localization",
+      "access": "write",
+      "curated": true,
+      "summary": "Add more languages to an existing localization."
+    },
+    {
+      "name": "synthesia_create_localization_from_media_url",
+      "group": "Localization",
+      "access": "write",
+      "curated": true,
+      "summary": "Dub a video that sits behind a presigned S3 link into up to 20 languages."
+    },
+    {
+      "name": "synthesia_dub_video",
+      "group": "Localization",
+      "access": "write",
+      "curated": true,
+      "summary": "Dub a video into up to 20 languages from a public link, a presigned S3 link, a file in base64 (up to 100 MB) or an asset_id."
+    },
+    {
+      "name": "synthesia_get_localization",
+      "group": "Localization",
+      "access": "read",
+      "curated": true,
+      "summary": "Check one localization once: status (queued, processing, completed, failed), done and any error."
+    },
+    {
+      "name": "synthesia_list_localization_languages",
+      "group": "Localization",
+      "access": "read",
+      "curated": true,
+      "summary": "List the languages videos can be dubbed from and into."
+    },
+    {
+      "name": "synthesia_wait_for_localization",
+      "group": "Localization",
+      "access": "read",
+      "curated": true,
+      "summary": "Wait for dubbing to finish, then list each language with its status, video id, download link, thumbnail and captions."
+    },
+    {
+      "name": "synthesia_get_video_translations",
+      "group": "Translations",
+      "access": "read",
+      "curated": true,
+      "summary": "Check the translation of a Studio video, one entry per language: complete, in_progress or error with a code."
+    },
+    {
+      "name": "synthesia_get_video_xliff",
+      "group": "Translations",
+      "access": "read",
+      "curated": true,
+      "summary": "Export a video's text as XLIFF 1.2: script, chapters and text elements, to translate elsewhere."
+    },
+    {
+      "name": "synthesia_list_translation_languages",
+      "group": "Translations",
+      "access": "read",
+      "curated": true,
+      "summary": "List the language codes a Studio video can be translated into with synthesia_start_video_translation."
+    },
+    {
+      "name": "synthesia_start_video_translation",
+      "group": "Translations",
+      "access": "write",
+      "curated": true,
+      "summary": "Translate a Studio video into one or more languages."
+    },
+    {
+      "name": "synthesia_translate_video_from_xliff",
+      "group": "Translations",
+      "access": "write",
+      "curated": true,
+      "summary": "Make a translated copy of a video from translated XLIFF."
+    },
+    {
+      "name": "synthesia_create_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": true,
+      "summary": "Have Synthesia POST to a link when a video finishes or fails, as an alternative to waiting."
+    },
+    {
+      "name": "synthesia_delete_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete a webhook so its link stops getting events."
+    },
+    {
+      "name": "synthesia_list_webhooks",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": true,
+      "summary": "List webhooks with id, link, status and dates."
+    },
+    {
+      "name": "synthesia_list_audit_events",
+      "group": "Audit logs",
+      "access": "read",
+      "curated": true,
+      "summary": "Read who did what and when across a workspace or organization."
+    },
+    {
+      "name": "synthesia_check_key_access",
+      "group": "Billing",
+      "access": "read",
+      "curated": true,
+      "summary": "See which parts of Synthesia this API key can reach: the Video API (Legacy (v2) scope), Localization (read) and the credit balance."
+    },
+    {
+      "name": "synthesia_create_interactive_avatar",
+      "group": "Interactive avatars",
+      "access": "write",
+      "curated": true,
+      "summary": "Turn a Studio avatar into an interactive one."
+    },
+    {
+      "name": "synthesia_get_credit_balance",
+      "group": "Billing",
+      "access": "read",
+      "curated": true,
+      "summary": "Get this workspace's credit balance for the current billing period: total, consumed and available (decimal strings), with the period's start and end."
+    },
+    {
+      "name": "synthesia_get_media_asset",
+      "group": "Assets",
+      "access": "read",
+      "curated": true,
+      "summary": "Check an uploaded asset: awaiting_upload, processing, ready or error, with the language detected."
+    },
+    {
+      "name": "synthesia_get_template",
+      "group": "Templates",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one template with the exact variables it takes: id (the name, which is case sensitive), type and any default value."
+    },
+    {
+      "name": "synthesia_list_templates",
+      "group": "Templates",
+      "access": "read",
+      "curated": true,
+      "summary": "List video templates with their ids, titles and the variables each one takes."
+    },
+    {
+      "name": "synthesia_start_interactive_avatar_session",
+      "group": "Interactive avatars",
+      "access": "write",
+      "curated": true,
+      "summary": "Start a live interactive avatar session in your own LiveKit room."
+    },
+    {
+      "name": "synthesia_upload_asset",
+      "group": "Uploads",
+      "access": "write",
+      "curated": true,
+      "summary": "Upload an image or video to use as a background or scene element."
+    },
+    {
+      "name": "synthesia_upload_script_audio",
+      "group": "Uploads",
+      "access": "write",
+      "curated": true,
+      "summary": "Upload your own narration audio to use in place of a written script."
+    },
+    {
+      "name": "synthesia_create_video_from_template",
+      "group": "Videos",
+      "access": "write",
+      "curated": false,
+      "summary": "Start a video from a template, returning at once."
+    },
+    {
+      "name": "synthesia_list_localization_locales",
+      "group": "Localization",
+      "access": "read",
+      "curated": false,
+      "summary": "List each language of a localization with its status, video id, time-limited download link, thumbnail and captions."
+    },
+    {
+      "name": "synthesia_get_webhook",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one webhook: link, status and dates."
+    },
+    {
+      "name": "synthesia_export_audit_events",
+      "group": "Audit logs",
+      "access": "read",
+      "curated": false,
+      "summary": "Export audit events as CSV text, up to 10,000 rows."
+    },
+    {
+      "name": "synthesia_search_audit_events",
+      "group": "Audit logs",
+      "access": "read",
+      "curated": false,
+      "summary": "The same audit search as synthesia_list_audit_events, for when you filter by more than 50 actions or actors."
+    },
+    {
+      "name": "synthesia_create_media_asset",
+      "group": "Assets",
+      "access": "write",
+      "curated": false,
+      "summary": "Register a video for dubbing and get temporary S3 upload credentials, for files too big for synthesia_dub_video, when you can run an upload yourself."
+    },
+    {
+      "name": "synthesia_create_dubbing_project",
+      "group": "Dubbing",
+      "access": "write",
+      "curated": false,
+      "summary": "Start dubbing an uploaded video asset."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Video finished",
+      "description": "A video finishes rendering and can be downloaded."
+    },
+    {
+      "label": "Video failed",
+      "description": "A video fails to render."
+    },
+    {
+      "label": "Video added or changed",
+      "description": "A video is added, changes status or is removed."
+    },
+    {
+      "label": "Template added or changed",
+      "description": "A video template is added, changed or removed."
+    }
+  ],
+  "fields": [
+    {
+      "label": "API key",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://developers.synthesia.io/docs/scopes",
+  "prompts": [
+    {
+      "prompt": "Make a free test video welcoming new customers, with a French presenter, and give me the link",
+      "tools": [
+        "find_stock_avatars",
+        "find_voices",
+        "render_video",
+        "wait_for_video"
+      ],
+      "answer": "Done. Your free test video welcoming new customers is rendered with a French speaking presenter, Camille, and a warm voice. It runs about 25 seconds. Watch it here: share.synthesia.io/videos/welcome-fr-test."
+    },
+    {
+      "prompt": "Make a video from my onboarding template for Sam at Acme",
+      "tools": [
+        "list_templates",
+        "get_template",
+        "render_video_from_template"
+      ],
+      "answer": "Done. The video from your onboarding template is rendered for Sam at Acme, with their name and company filled in on the title and closing slides. It runs 1 minute 48 seconds and the link is ready to share."
+    },
+    {
+      "prompt": "Dub this product video into French, German and Spanish and give me each download link",
+      "tools": [
+        "list_localization_languages",
+        "dub_video",
+        "wait_for_localization"
+      ],
+      "answer": "Done. Your product video is dubbed into French, German and Spanish, with lip sync on each. All three are ready to download, and the link for each language is below."
+    },
+    {
+      "prompt": "Translate my latest training video into Japanese",
+      "tools": [
+        "list_videos",
+        "list_translation_languages",
+        "start_video_translation",
+        "get_video_translations"
+      ]
+    },
+    {
+      "prompt": "How many credits do I have left, and which videos did I make this week?",
+      "tools": [
+        "get_credit_balance",
+        "list_videos"
+      ]
+    },
+    {
+      "prompt": "Use this picture as the background for a short video announcing our sale",
+      "tools": [
+        "upload_asset",
+        "render_video"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Synthesia?",
+      "a": "Yes. Awwtomation hosts a Synthesia MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Synthesia to Claude?",
+      "a": "Connect Synthesia in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Synthesia with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Synthesia. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Synthesia?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What does the Synthesia MCP server need to connect?",
+      "a": "A Synthesia API key. Make one in Synthesia under Developers, then API keys, and paste it into Awwtomation. There is no app to review and nothing to deploy. The key is only shown once, so copy it when you make it."
+    },
+    {
+      "q": "Which Synthesia plan do I need?",
+      "a": "Making videos through the API needs a Pro plan or above, because that is what can grant the Legacy (v2) scope. Dubbing through the Localization API is on every plan, as long as the workspace has credit. Audit logs and XLIFF are for Enterprise."
+    },
+    {
+      "q": "Will my AI spend my Synthesia credit?",
+      "a": "Only if you let it. New Awwtomation connections start read-only, so nothing can be made until an owner or admin allows write actions. After that the video tools make a free test with a watermark unless told otherwise, and test videos are limited to 30 a day."
+    }
+  ]
+}

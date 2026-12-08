@@ -1,0 +1,1093 @@
+[
+ {
+  "slug": "ecommerce",
+  "name": "Ecommerce",
+  "heading": "Ecommerce",
+  "inline": "ecommerce",
+  "summary": "The store, the retention platform, both ad networks and the analytics property, answering on one endpoint.",
+  "intro": "The orders are in Shopify, the repeat purchase is earned in Klaviyo, and the first visit was bought on Meta or Google. Every question worth asking crosses at least two of them.",
+  "members": [
+   "shopify",
+   "klaviyo",
+   "meta-ads",
+   "google-ads",
+   "google-analytics-4"
+  ],
+  "handoffs": [
+   {
+    "label": "Spend vs revenue",
+    "prompt": "What did we spend on ads last week, and what did the store actually take?",
+    "steps": [
+     {
+      "slug": "meta-ads",
+      "tools": [
+       "get_campaign_insights"
+      ]
+     },
+     {
+      "slug": "google-ads",
+      "tools": [
+       "search_stream"
+      ]
+     },
+     {
+      "slug": "google-analytics-4",
+      "tools": [
+       "batch_run_reports"
+      ]
+     },
+     {
+      "slug": "shopify",
+      "tools": [
+       "count_orders",
+       "get_orders"
+      ]
+     }
+    ],
+    "outcome": "Two ad accounts, one analytics property and the order table reconciled in a single answer, rather than four exports and a spreadsheet."
+   },
+   {
+    "label": "Buyers to audiences",
+    "prompt": "Everyone who bought the merino tee since March goes in a winback segment and a lookalike.",
+    "steps": [
+     {
+      "slug": "shopify",
+      "tools": [
+       "get_orders",
+       "search_customers"
+      ]
+     },
+     {
+      "slug": "klaviyo",
+      "tools": [
+       "get_segments",
+       "add_profiles_to_list"
+      ]
+     },
+     {
+      "slug": "meta-ads",
+      "tools": [
+       "create_custom_audience",
+       "create_adset"
+      ]
+     }
+    ],
+    "outcome": "The buyer list leaves Shopify once and lands in both the retention flow and the ad account, with no CSV in between."
+   },
+   {
+    "label": "Stock guard",
+    "prompt": "The hero SKU is nearly out of stock. Stop paying to sell it.",
+    "steps": [
+     {
+      "slug": "shopify",
+      "tools": [
+       "get_products",
+       "get_inventory_levels"
+      ]
+     },
+     {
+      "slug": "meta-ads",
+      "tools": [
+       "list_adsets",
+       "update_adset"
+      ]
+     },
+     {
+      "slug": "google-ads",
+      "tools": [
+       "search",
+       "mutate_campaign_budgets"
+      ]
+     }
+    ],
+    "outcome": "An inventory read on one connection becomes a budget change on two others, before the spend goes on a product you cannot ship."
+   }
+  ],
+  "faq": [
+   {
+    "question": "Can I connect more than one store or ad account?",
+    "answer": "Yes. Every store, ad account and analytics property is its own connection, and Awwtomation is built for several of the same provider side by side — two Shopify stores and three Meta ad accounts is six connections, not a conflict. Each one is named and authorised separately, so the agent can be told which brand it is working on."
+   },
+   {
+    "question": "Does the agent need every tool in all five catalogs loaded?",
+    "answer": "No, and it should not have them. Each connection loads a curated default set and keeps the rest searchable, so a five-connection stack costs a fraction of the context that loading five full catalogs would. The agent pulls a specialist tool in when a task needs one."
+   },
+   {
+    "question": "Can this change my ad spend or my inventory by accident?",
+    "answer": "It can change them on purpose, which is the same risk. Budget changes, ad set pauses and inventory writes run the moment the AI calls them. Tick only the connections a given client should reach on the Awwtomation consent screen, and keep reporting teammates on read-only so they get the numbers without the writes."
+   }
+  ],
+  "seo": {
+   "title": "Ecommerce MCP Stack for Claude and ChatGPT | Awwtomation",
+   "description": "Connect Shopify, Klaviyo, Meta Ads, Google Ads and GA4 to Claude or ChatGPT through one hosted MCP URL, and read spend against store revenue in one answer.",
+   "keywords": [
+    "ecommerce mcp server",
+    "shopify mcp server",
+    "klaviyo mcp",
+    "ecommerce ai stack",
+    "shopify claude integration",
+    "mcp for online stores"
+   ]
+  }
+ },
+ {
+  "slug": "advertising",
+  "name": "Advertising",
+  "heading": "Advertising",
+  "inline": "advertising",
+  "summary": "Three ad networks, the analytics property they all claim credit in, and the store that settles it.",
+  "intro": "Every ad platform reports on itself, in its own attribution window, and the three of them together always add up to more than the money that actually arrived.",
+  "members": [
+   "meta-ads",
+   "google-ads",
+   "tiktok-ads",
+   "google-analytics-4",
+   "shopify"
+  ],
+  "handoffs": [
+   {
+    "label": "Network by network",
+    "prompt": "Which network actually earned the last $10k of spend?",
+    "steps": [
+     {
+      "slug": "meta-ads",
+      "tools": [
+       "get_campaign_insights"
+      ]
+     },
+     {
+      "slug": "google-ads",
+      "tools": [
+       "search_stream"
+      ]
+     },
+     {
+      "slug": "tiktok-ads",
+      "tools": [
+       "get_report"
+      ]
+     },
+     {
+      "slug": "google-analytics-4",
+      "tools": [
+       "run_report"
+      ]
+     },
+     {
+      "slug": "shopify",
+      "tools": [
+       "get_orders"
+      ]
+     }
+    ],
+    "outcome": "Three platform reports set against one analytics property and the real order total, so the double-counting is visible instead of averaged away."
+   },
+   {
+    "label": "One threshold, three managers",
+    "prompt": "Pause everything over a $40 cost per result and tell me what is left running.",
+    "steps": [
+     {
+      "slug": "meta-ads",
+      "tools": [
+       "list_adsets",
+       "get_adset_insights",
+       "update_adset"
+      ]
+     },
+     {
+      "slug": "google-ads",
+      "tools": [
+       "search",
+       "mutate_campaigns"
+      ]
+     },
+     {
+      "slug": "tiktok-ads",
+      "tools": [
+       "get_campaigns",
+       "update_campaign_status"
+      ]
+     }
+    ],
+    "outcome": "One threshold applied across three ad managers in one instruction, then read back so you can see what survived."
+   },
+   {
+    "label": "What to scale",
+    "prompt": "Which products are worth scaling into this week?",
+    "steps": [
+     {
+      "slug": "shopify",
+      "tools": [
+       "get_products",
+       "get_orders"
+      ]
+     },
+     {
+      "slug": "google-analytics-4",
+      "tools": [
+       "batch_run_reports"
+      ]
+     },
+     {
+      "slug": "meta-ads",
+      "tools": [
+       "list_campaigns",
+       "get_campaign_insights"
+      ]
+     }
+    ],
+    "outcome": "The scaling decision starts from what sold and what margin is left, not from whichever creative the platform is proud of."
+   }
+  ],
+  "faq": [
+   {
+    "question": "Does this replace my ads manager?",
+    "answer": "No. It removes the tab-switching from the questions that cross networks. Building a campaign from scratch is still faster in the native UI; comparing three networks, finding what is burning budget and pushing the same change to all of them is what this is for."
+   },
+   {
+    "question": "Can one connection cover several ad accounts?",
+    "answer": "Google Ads reads across the MCC tree from one connection. Meta Ads and TikTok Ads are connected per ad account, so an agency running twelve clients has twelve connections — which is the point of the workspace and connection limits on each plan."
+   },
+   {
+    "question": "What stops an agent from changing a budget it should not?",
+    "answer": "Two things, both yours to set. A client only reaches the connections you tick on the Awwtomation consent screen, and an owner or admin can hold a teammate to read-only per connection, which hides every write tool including the budget and status mutations."
+   }
+  ],
+  "seo": {
+   "title": "Advertising MCP Stack for Meta, Google, TikTok | Awwtomation",
+   "description": "Connect Meta Ads, Google Ads, TikTok Ads, GA4 and Shopify to your AI through one hosted MCP URL, and compare spend against real revenue in a single answer.",
+   "keywords": [
+    "advertising mcp server",
+    "google ads mcp server",
+    "meta ads mcp",
+    "tiktok ads mcp",
+    "paid media ai agent",
+    "ad spend mcp stack"
+   ]
+  }
+ },
+ {
+  "slug": "analytics-seo",
+  "name": "Analytics & SEO",
+  "heading": "Analytics and SEO",
+  "inline": "analytics and SEO",
+  "summary": "Search performance, two rank and backlink tools, on-site behaviour and the revenue underneath it.",
+  "intro": "Search Console knows the query, Ahrefs and Semrush know the backlink, Clarity knows what the visitor did, and GA4 knows whether any of it made money.",
+  "members": [
+   "google-analytics-4",
+   "google-search-console",
+   "ahrefs",
+   "semrush",
+   "microsoft-clarity"
+  ],
+  "handoffs": [
+   {
+    "label": "Why clicks fell",
+    "prompt": "Which pages lost the most clicks this quarter, and why?",
+    "steps": [
+     {
+      "slug": "google-search-console",
+      "tools": [
+       "query_search_analytics"
+      ]
+     },
+     {
+      "slug": "ahrefs",
+      "tools": [
+       "site_explorer_top_pages",
+       "site_explorer_metrics_history"
+      ]
+     },
+     {
+      "slug": "google-analytics-4",
+      "tools": [
+       "run_report"
+      ]
+     },
+     {
+      "slug": "microsoft-clarity",
+      "tools": [
+       "insights_by_page"
+      ]
+     }
+    ],
+    "outcome": "Position loss, traffic history, on-page behaviour and revenue for one set of URLs — the four exports that usually get keyed together by hand."
+   },
+   {
+    "label": "Brief a new page",
+    "prompt": "Build the brief for a new pricing page.",
+    "steps": [
+     {
+      "slug": "semrush",
+      "tools": [
+       "keyword_overview_one_database",
+       "phrase_questions",
+       "related_keywords"
+      ]
+     },
+     {
+      "slug": "ahrefs",
+      "tools": [
+       "keywords_explorer_matching_terms",
+       "keywords_explorer_overview"
+      ]
+     },
+     {
+      "slug": "google-search-console",
+      "tools": [
+       "query_search_analytics"
+      ]
+     }
+    ],
+    "outcome": "Difficulty and volume from two independent datasets, checked against the queries the site already half-ranks for."
+   },
+   {
+    "label": "Health and index",
+    "prompt": "Is the site healthy, and is Google actually seeing it?",
+    "steps": [
+     {
+      "slug": "semrush",
+      "tools": [
+       "site_audit_info",
+       "site_audit_issues"
+      ]
+     },
+     {
+      "slug": "ahrefs",
+      "tools": [
+       "site_audit_issues",
+       "site_explorer_broken_backlinks"
+      ]
+     },
+     {
+      "slug": "google-search-console",
+      "tools": [
+       "list_sitemaps",
+       "inspect_url",
+       "submit_sitemap"
+      ]
+     }
+    ],
+    "outcome": "Two crawlers' issue lists next to Google's own index status for the same pages, so a crawl error and an indexing problem stop being confused for each other."
+   }
+  ],
+  "faq": [
+   {
+    "question": "Which SEO MCP servers are in this stack?",
+    "answer": "Three of the five are SEO tools. Google Search Console covers search performance, queries, sitemaps and index status. Ahrefs and Semrush cover backlinks, keywords, rank tracking and site audits. Google Analytics 4 and Microsoft Clarity add the revenue and the on-page behaviour for the same URLs. All five answer on one hosted endpoint in Claude, ChatGPT, Claude Code and any other MCP client."
+   },
+   {
+    "question": "Are there other SEO MCP servers on Awwtomation?",
+    "answer": "Yes. DataForSEO, Moz, Similarweb and OtterlyAI are in the catalog as their own connections: DataForSEO for SERP rankings and keyword volume, Moz for Domain Authority and Spam Score, Similarweb for traffic sources on your site or a competitor's, and OtterlyAI for how AI search answers cite you. They are not among these five, but once connected they sit on the same endpoint."
+   },
+   {
+    "question": "Why run Ahrefs and Semrush together?",
+    "answer": "Because their indexes disagree, and the disagreement is informative. Keyword difficulty, backlink counts and traffic estimates are each tool's own model, so a number that both agree on is worth acting on and a number only one reports is worth checking. Connecting both makes that comparison a question rather than a project."
+   },
+   {
+    "question": "Is this stack mostly read-only?",
+    "answer": "Mostly. Four of the five are dominated by read tools — Clarity has no write tools at all. The writes that exist are narrow: submitting a sitemap, launching a site audit, creating a GA4 key event or custom dimension. Nothing here can publish a page."
+   },
+   {
+    "question": "Can it report on more than one site?",
+    "answer": "Yes. Each verified Search Console property, GA4 property, Clarity project and SEO workspace is its own connection, so an agency can hold every client's set side by side and ask the same question across all of them."
+   }
+  ],
+  "guide": {
+   "lead": "Weighing these against the vendors' own servers?",
+   "label": "The best SEO MCP servers compared",
+   "href": "/blog/best-seo-mcp-servers"
+  },
+  "seo": {
+   "title": "Hosted SEO MCP Servers: Search Console, Ahrefs | Awwtomation",
+   "description": "Hosted SEO MCP servers on one URL: Search Console, Ahrefs, Semrush, GA4 and Microsoft Clarity for Claude, ChatGPT and Claude Code, with nothing to run.",
+   "keywords": [
+    "seo mcp servers",
+    "hosted seo mcp server",
+    "seo mcp server",
+    "google search console mcp",
+    "ahrefs mcp server",
+    "semrush mcp",
+    "ga4 mcp server",
+    "seo ai agent stack"
+   ]
+  }
+ },
+ {
+  "slug": "payments-finance",
+  "name": "Payments & Finance",
+  "heading": "Payments and finance",
+  "inline": "payments and finance",
+  "summary": "Card payments, subscription billing, the store's own orders and both ledgers a bookkeeper might be running.",
+  "intro": "Money arrives in one system, is billed in a second, is refunded in a third, and has to be explained in a fourth before anyone can close the month.",
+  "members": [
+   "stripe",
+   "xero",
+   "quickbooks",
+   "chargebee",
+   "shopify"
+  ],
+  "handoffs": [
+   {
+    "label": "Who owes what",
+    "prompt": "What is outstanding right now, and who do I chase first?",
+    "steps": [
+     {
+      "slug": "stripe",
+      "tools": [
+       "list_invoices",
+       "list_payment_intents"
+      ]
+     },
+     {
+      "slug": "chargebee",
+      "tools": [
+       "list_invoices",
+       "retrieve_a_customer"
+      ]
+     },
+     {
+      "slug": "xero",
+      "tools": [
+       "get_invoices",
+       "get_contacts"
+      ]
+     },
+     {
+      "slug": "quickbooks",
+      "tools": [
+       "run_report"
+      ]
+     }
+    ],
+    "outcome": "One receivables list built from every system that can raise an invoice, instead of three partial ones that each look complete."
+   },
+   {
+    "label": "Month-end reconcile",
+    "prompt": "Reconcile last month without an export.",
+    "steps": [
+     {
+      "slug": "stripe",
+      "tools": [
+       "list_charges",
+       "list_payouts",
+       "list_refunds"
+      ]
+     },
+     {
+      "slug": "shopify",
+      "tools": [
+       "get_orders",
+       "get_order_refunds"
+      ]
+     },
+     {
+      "slug": "xero",
+      "tools": [
+       "get_bank_transactions",
+       "get_payments"
+      ]
+     }
+    ],
+    "outcome": "Payouts matched to orders matched to bank lines, with the unmatched rows named — which is the only part of reconciliation that needed a person."
+   },
+   {
+    "label": "Failed payments",
+    "prompt": "Which failed payments actually cost us a subscription?",
+    "steps": [
+     {
+      "slug": "stripe",
+      "tools": [
+       "list_payment_intents",
+       "list_subscriptions"
+      ]
+     },
+     {
+      "slug": "chargebee",
+      "tools": [
+       "list_subscriptions",
+       "list_credit_notes"
+      ]
+     },
+     {
+      "slug": "quickbooks",
+      "tools": [
+       "query",
+       "get_invoice"
+      ]
+     }
+    ],
+    "outcome": "A failed charge, the subscription behind it and the invoice it was meant to settle, joined in one read rather than three lookups."
+   }
+  ],
+  "faq": [
+   {
+    "question": "Do I need both Xero and QuickBooks?",
+    "answer": "Almost nobody does. They are listed together because the rest of the stack is identical either way: connect whichever ledger your books are in. Agencies and bookkeepers are the exception — they connect both because their clients are split across the two."
+   },
+   {
+    "question": "Can an agent move money?",
+    "answer": "Some of these connections expose write tools that create refunds, credit notes and invoices, and they run as soon as the AI calls them. This is the stack to be most deliberate about: connect it only to the clients that need it, and keep every teammate who is only reporting on read-only, which hides the write tools entirely."
+   },
+   {
+    "question": "Does Awwtomation see our card data?",
+    "answer": "No. Awwtomation holds the API credential or OAuth connection you authorise, encrypted at rest, and calls the provider on your behalf. Card numbers live with the processor, exactly as they do when you use its own dashboard. Your AI client never receives the credential either."
+   }
+  ],
+  "seo": {
+   "title": "Payments and Finance MCP Server Stack for AI | Awwtomation",
+   "description": "Connect Stripe, Xero, QuickBooks, Chargebee and Shopify to Claude or ChatGPT through one hosted MCP URL, and reconcile payouts against the ledger.",
+   "keywords": [
+    "stripe mcp server",
+    "xero mcp server",
+    "quickbooks mcp",
+    "chargebee mcp",
+    "finance ai agent",
+    "reconciliation mcp stack"
+   ]
+  }
+ },
+ {
+  "slug": "crm-email-sms",
+  "name": "CRM, Email & SMS",
+  "heading": "CRM, email and SMS",
+  "inline": "CRM, email and SMS",
+  "summary": "The deal pipeline and the four places a customer's contact record is quietly duplicated.",
+  "intro": "Most teams do not have a customer database. They have five, and each one was the right answer at the time nobody had the appetite to consolidate.",
+  "members": [
+   "hubspot",
+   "klaviyo",
+   "activecampaign",
+   "mailchimp",
+   "postscript"
+  ],
+  "handoffs": [
+   {
+    "label": "One person, five databases",
+    "prompt": "One person — every list they are on, everywhere.",
+    "steps": [
+     {
+      "slug": "hubspot",
+      "tools": [
+       "contacts_search"
+      ]
+     },
+     {
+      "slug": "klaviyo",
+      "tools": [
+       "get_profiles",
+       "get_lists_for_profile"
+      ]
+     },
+     {
+      "slug": "activecampaign",
+      "tools": [
+       "list_contacts",
+       "list_tags_for_contact"
+      ]
+     },
+     {
+      "slug": "mailchimp",
+      "tools": [
+       "get_search_members"
+      ]
+     },
+     {
+      "slug": "postscript",
+      "tools": [
+       "get_subscriber"
+      ]
+     }
+    ],
+    "outcome": "Five subscriber databases answering the same question at once — the check nobody does by hand before a send, and the one that catches a double message."
+   },
+   {
+    "label": "Segment once, send everywhere",
+    "prompt": "Segment once, then apply it everywhere we send from.",
+    "steps": [
+     {
+      "slug": "klaviyo",
+      "tools": [
+       "get_segments",
+       "get_profiles_for_segment"
+      ]
+     },
+     {
+      "slug": "mailchimp",
+      "tools": [
+       "get_lists",
+       "post_list_member_tags"
+      ]
+     },
+     {
+      "slug": "postscript",
+      "tools": [
+       "get_subscribers",
+       "update_subscriber"
+      ]
+     }
+    ],
+    "outcome": "The segment is defined in the tool that knows the purchase history, then carried into the tools that will do the sending."
+   },
+   {
+    "label": "Campaigns to deals",
+    "prompt": "Which campaigns are actually producing deals?",
+    "steps": [
+     {
+      "slug": "mailchimp",
+      "tools": [
+       "get_campaigns",
+       "get_reports"
+      ]
+     },
+     {
+      "slug": "hubspot",
+      "tools": [
+       "contacts_search",
+       "deals_search"
+      ]
+     },
+     {
+      "slug": "activecampaign",
+      "tools": [
+       "list_deals",
+       "list_deal_groups"
+      ]
+     }
+    ],
+    "outcome": "Open and click reports joined to the pipeline they were supposed to feed, across both CRMs, without exporting either."
+   }
+  ],
+  "faq": [
+   {
+    "question": "Will this merge or deduplicate my contacts?",
+    "answer": "No, and it deliberately does not try. It reads all five and tells you where the same person appears, what tags and lists they carry in each, and where they have opted out. What you do about it stays a decision, made with the write tools of whichever platform should own the record."
+   },
+   {
+    "question": "Can it send a campaign?",
+    "answer": "It can create and update campaigns, tag members, add profiles to lists and send SMS messages, because those write tools are in the catalogs. A send is irreversible the moment the AI calls it, so this is a stack to keep on read-only for anyone who is only reporting."
+   },
+   {
+    "question": "What about opt-outs and consent?",
+    "answer": "Postscript exposes opt-out and data redaction tools and Klaviyo carries a data privacy module, so a request can be honoured across the stack in one pass. Consent still belongs to you: Awwtomation is the access layer, not the compliance record, and the provider's own rules apply exactly as they do in its dashboard."
+   }
+  ],
+  "seo": {
+   "title": "CRM, Email and SMS MCP Server Stack for Your AI | Awwtomation",
+   "description": "Connect HubSpot, Klaviyo, ActiveCampaign, Mailchimp and Postscript to your AI on one hosted MCP URL, and query every contact database in a single question.",
+   "keywords": [
+    "hubspot mcp server",
+    "klaviyo mcp server",
+    "mailchimp mcp",
+    "activecampaign mcp",
+    "crm ai agent stack",
+    "email marketing mcp"
+   ]
+  }
+ },
+ {
+  "slug": "support",
+  "name": "Support",
+  "heading": "Customer support",
+  "inline": "customer support",
+  "summary": "Every helpdesk the company has accumulated, plus the order record that answers most of the tickets.",
+  "intro": "The store came with one helpdesk, the SaaS side runs another, and the product team lives in a third. The queue is one experience for the customer and four backlogs for you.",
+  "members": [
+   "gorgias",
+   "zendesk",
+   "intercom",
+   "freshdesk",
+   "shopify"
+  ],
+  "handoffs": [
+   {
+    "label": "The whole queue",
+    "prompt": "What is the queue actually saying this week?",
+    "steps": [
+     {
+      "slug": "gorgias",
+      "tools": [
+       "list_views",
+       "list_view_items"
+      ]
+     },
+     {
+      "slug": "zendesk",
+      "tools": [
+       "list_views",
+       "execute_view"
+      ]
+     },
+     {
+      "slug": "intercom",
+      "tools": [
+       "search_conversations"
+      ]
+     },
+     {
+      "slug": "freshdesk",
+      "tools": [
+       "filter_tickets"
+      ]
+     }
+    ],
+    "outcome": "One backlog summary across four helpdesks, so a theme that is building in two of them is visible before it is a pattern in all four."
+   },
+   {
+    "label": "Where is my order",
+    "prompt": "Answer the where-is-my-order tickets with the order already in hand.",
+    "steps": [
+     {
+      "slug": "gorgias",
+      "tools": [
+       "search",
+       "list_customers"
+      ]
+     },
+     {
+      "slug": "shopify",
+      "tools": [
+       "search_customers",
+       "get_customer_orders",
+       "get_fulfillment_orders"
+      ]
+     },
+     {
+      "slug": "gorgias",
+      "tools": [
+       "create_ticket_message",
+       "create_ticket_tags"
+      ]
+     }
+    ],
+    "outcome": "The lookup that agents do by hand, done in the same turn as the reply — and the ticket tagged so the pattern is countable later."
+   },
+   {
+    "label": "Answer once, publish twice",
+    "prompt": "Turn the answer we keep repeating into an article in every help centre.",
+    "steps": [
+     {
+      "slug": "freshdesk",
+      "tools": [
+       "filter_tickets",
+       "list_ticket_conversations"
+      ]
+     },
+     {
+      "slug": "zendesk",
+      "tools": [
+       "list_sections",
+       "create_hc_article"
+      ]
+     },
+     {
+      "slug": "intercom",
+      "tools": [
+       "create_article"
+      ]
+     }
+    ],
+    "outcome": "The recurring resolution is lifted out of the ticket history and published to both knowledge bases, instead of being rewritten twice."
+   }
+  ],
+  "faq": [
+   {
+    "question": "Can an agent reply to a customer directly?",
+    "answer": "Yes, and that is the one to be careful with. Every helpdesk here exposes write tools that create tickets, post messages and update status, and they take effect immediately. Drafting is safe; sending is not reversible. Keep the connections that can send tied to the clients that should, and everyone else on read-only."
+   },
+   {
+    "question": "Do I need all four helpdesks?",
+    "answer": "No. The four are listed because most companies have inherited two of them, and the value of the stack is the combination, not the count. Connect the ones you run and Shopify — the order lookup is what makes the replies better, and it works with one helpdesk just as well as four."
+   },
+   {
+    "question": "Does this see customer personal data?",
+    "answer": "The tools read what the helpdesk holds, which includes customer names, emails and order history, and that data passes through Awwtomation to your AI client on the calls the agent makes. It is not stored or trained on. Your provider agreements and your own policy on what an AI client may read still govern this."
+   }
+  ],
+  "seo": {
+   "title": "Customer Support MCP Stack for AI Clients | Awwtomation",
+   "description": "Connect Gorgias, Zendesk, Intercom, Freshdesk and Shopify to your AI on one hosted MCP URL, and answer tickets with the order record already in hand.",
+   "keywords": [
+    "support mcp server",
+    "zendesk mcp server",
+    "intercom mcp",
+    "gorgias mcp",
+    "freshdesk mcp",
+    "customer support ai agent"
+   ]
+  }
+ },
+ {
+  "slug": "ops-projects",
+  "name": "Ops & Projects",
+  "heading": "Ops and projects",
+  "inline": "ops and projects",
+  "summary": "Where the work is discussed, where it is written down, and the three trackers it is actually recorded in.",
+  "intro": "Work gets decided in Slack, described in Notion, and tracked in whichever system the team that owns it prefers. None of them can see the others.",
+  "members": [
+   "slack",
+   "notion",
+   "linear",
+   "asana",
+   "clickup"
+  ],
+  "handoffs": [
+   {
+    "label": "Thread to ticket",
+    "prompt": "Turn that thread into an issue and post the link back.",
+    "steps": [
+     {
+      "slug": "slack",
+      "tools": [
+       "conversations_history",
+       "conversations_replies",
+       "chat_get_permalink"
+      ]
+     },
+     {
+      "slug": "linear",
+      "tools": [
+       "teams",
+       "workflow_states",
+       "issue_create"
+      ]
+     },
+     {
+      "slug": "slack",
+      "tools": [
+       "chat_post_message"
+      ]
+     }
+    ],
+    "outcome": "The context stays attached to the ticket and the channel learns where it went — the two halves that normally get lost in a copy-paste."
+   },
+   {
+    "label": "One standup, three trackers",
+    "prompt": "Give me one standup across all three trackers.",
+    "steps": [
+     {
+      "slug": "linear",
+      "tools": [
+       "cycles",
+       "issues"
+      ]
+     },
+     {
+      "slug": "asana",
+      "tools": [
+       "search_tasks_for_workspace"
+      ]
+     },
+     {
+      "slug": "clickup",
+      "tools": [
+       "get_filtered_team_tasks"
+      ]
+     },
+     {
+      "slug": "slack",
+      "tools": [
+       "chat_post_message"
+      ]
+     }
+    ],
+    "outcome": "What is overdue, unassigned or blocked, from three systems at once, posted where the team already reads."
+   },
+   {
+    "label": "Weekly update",
+    "prompt": "Write this week's update from what actually moved.",
+    "steps": [
+     {
+      "slug": "linear",
+      "tools": [
+       "issues",
+       "comments"
+      ]
+     },
+     {
+      "slug": "asana",
+      "tools": [
+       "get_tasks_for_project",
+       "get_stories_for_task"
+      ]
+     },
+     {
+      "slug": "clickup",
+      "tools": [
+       "get_time_entries",
+       "get_lists"
+      ]
+     },
+     {
+      "slug": "notion",
+      "tools": [
+       "search",
+       "create_page",
+       "append_block_children"
+      ]
+     }
+    ],
+    "outcome": "The update is assembled from closed issues, task activity and logged time, then filed in the doc where updates live."
+   }
+  ],
+  "faq": [
+   {
+    "question": "Can it read private channels and pages?",
+    "answer": "Only what the credential you connect can already reach. Slack sees the channels its token is in, and Notion sees only the pages and databases you explicitly share with the integration. Awwtomation does not widen a connection's access — it is the same account, reached from a different place."
+   },
+   {
+    "question": "Will it post to Slack without asking?",
+    "answer": "It can post the moment it calls the tool, so treat a connection with posting rights as one. If you want the summaries without the risk, the read tools alone cover history, threads and permalinks; keep teammates on read-only and the posting tools are not in their list at all."
+   },
+   {
+    "question": "Do I need all three trackers?",
+    "answer": "Connect the ones you run. The stack exists because most companies run more than one and cannot consolidate, but Slack plus one tracker plus Notion is already the shape of it — the thread-to-ticket and the written update both work with a single tracker connected."
+   }
+  ],
+  "seo": {
+   "title": "Ops and Projects MCP Server Stack for AI Agents | Awwtomation",
+   "description": "Connect Slack, Notion, Linear, Asana and ClickUp to your AI on one hosted MCP URL, and turn a thread into a tracked issue without leaving the conversation.",
+   "keywords": [
+    "slack mcp server",
+    "notion mcp server",
+    "linear mcp server",
+    "asana mcp",
+    "clickup mcp",
+    "project management ai agent"
+   ]
+  }
+ },
+ {
+  "slug": "content-social",
+  "name": "Content & Social",
+  "heading": "Content and social",
+  "inline": "content and social",
+  "summary": "The blog, the marketing site, the social queue, and the two datasets that say whether any of it worked.",
+  "intro": "The blog, the marketing site and the social queue each have their own login and their own editor, and none of them knows what the others published.",
+  "members": [
+   "wordpress",
+   "webflow",
+   "buffer",
+   "google-search-console",
+   "google-analytics-4"
+  ],
+  "handoffs": [
+   {
+    "label": "Publish everywhere",
+    "prompt": "Publish the announcement and queue it everywhere.",
+    "steps": [
+     {
+      "slug": "wordpress",
+      "tools": [
+       "list_categories",
+       "create_post"
+      ]
+     },
+     {
+      "slug": "webflow",
+      "tools": [
+       "list_collections",
+       "create_item",
+       "publish_items"
+      ]
+     },
+     {
+      "slug": "buffer",
+      "tools": [
+       "list_channels",
+       "create_post"
+      ]
+     }
+    ],
+    "outcome": "One instruction reaches the blog, the site CMS and every social channel, instead of three editors and a scheduling tab."
+   },
+   {
+    "label": "What to refresh",
+    "prompt": "Which posts are worth updating rather than replacing?",
+    "steps": [
+     {
+      "slug": "google-search-console",
+      "tools": [
+       "query_search_analytics"
+      ]
+     },
+     {
+      "slug": "google-analytics-4",
+      "tools": [
+       "run_report"
+      ]
+     },
+     {
+      "slug": "wordpress",
+      "tools": [
+       "list_posts",
+       "search_content"
+      ]
+     },
+     {
+      "slug": "webflow",
+      "tools": [
+       "list_items"
+      ]
+     }
+    ],
+    "outcome": "Declining clicks matched to the actual post or CMS item, across both systems, so the refresh list is a list of URLs you can open."
+   },
+   {
+    "label": "Impressions without clicks",
+    "prompt": "Fix the pages Google shows but nobody clicks.",
+    "steps": [
+     {
+      "slug": "google-search-console",
+      "tools": [
+       "query_search_analytics",
+       "inspect_url"
+      ]
+     },
+     {
+      "slug": "webflow",
+      "tools": [
+       "list_pages",
+       "get_page",
+       "update_page"
+      ]
+     },
+     {
+      "slug": "wordpress",
+      "tools": [
+       "get_post",
+       "update_post"
+      ]
+     }
+    ],
+    "outcome": "High impressions and a low click rate turns into a title and description edit on the right platform, in the same turn as the diagnosis."
+   }
+  ],
+  "faq": [
+   {
+    "question": "Can it publish something live by itself?",
+    "answer": "Yes. Creating a WordPress post, updating a Webflow item and publishing it, and scheduling a Buffer post are all write tools, and they take effect when the AI calls them. Asking for drafts is the safe habit; the publish step is the one worth keeping deliberate."
+   },
+   {
+    "question": "Does it write the content?",
+    "answer": "Your AI client does that, the same way it does anywhere else. What this stack adds is the context — what the page currently ranks for, what it earns, what the existing posts already say — and the ability to put the result where it belongs without copy-paste."
+   },
+   {
+    "question": "Can it manage more than one site?",
+    "answer": "Yes. Each WordPress site, Webflow site, Buffer organization, Search Console property and GA4 property is a separate connection, so an agency can hold every client's publishing stack side by side under its own workspace."
+   }
+  ],
+  "seo": {
+   "title": "Content and Social MCP Stack for AI Tools | Awwtomation",
+   "description": "Connect WordPress, Webflow, Buffer, Search Console and GA4 to your AI on one hosted MCP URL, and publish, measure and update from the same conversation.",
+   "keywords": [
+    "wordpress mcp server",
+    "webflow mcp server",
+    "buffer mcp",
+    "content marketing ai agent",
+    "social media mcp server",
+    "publishing mcp stack"
+   ]
+  }
+ }
+]

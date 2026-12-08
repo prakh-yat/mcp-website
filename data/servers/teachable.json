@@ -1,0 +1,350 @@
+{
+  "slug": "teachable",
+  "name": "Teachable",
+  "logo": "/connections/teachable.webp",
+  "category": "content",
+  "categoryLabel": "Content & AI media",
+  "color": "#8e9d1e",
+  "seoTitle": "Teachable MCP Server: Connect Teachable to Claude & ChatGPT",
+  "description": "Hosted Teachable MCP server for Claude, ChatGPT and Cursor. Courses, lectures, quizzes, students, enrollments, progress, pricing plans. Starts read-only.",
+  "h1": "Teachable MCP server",
+  "tagline": "Courses, lectures, quizzes, students, enrollments, progress, pricing plans, transactions and webhook logs in the Teachable school you connect.",
+  "heroSub": "Ask how a course is selling, see how far a student has got, enroll someone from their email and a course name, check quiz results and read what a lecture says, all in your own school.",
+  "answer": "Yes, Teachable works with MCP. Connect Teachable to Awwtomation with the API key or token Teachable issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 25 Teachable tools, read-only until you allow writes.",
+  "intro": [
+    "Every operation in the Teachable Admin API, all loaded by default, plus four tools that do the common jobs in one call: a student overview, enrolling a student, a course overview and a sales summary.",
+    "Teams use it to research, create and publish content without switching tabs: the assistant reads Teachable, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "The school owner opens Settings, then API, in the Teachable admin, clicks Create API Key, names it Awwtomation and copies the key. Paste it into Awwtomation. The key decides the school, so there is nothing to pick. Teachable offers the API on the Growth plan and above, with no approval to wait for.",
+  "boundaryStep": "Creating users, enrolling, unenrolling and marking lectures complete are writes and wait until an owner or admin allows write actions; new connections start read-only. Teachable has no test mode, so every change lands in the real school. The API cannot edit courses or refund a sale, and those stay in Teachable.",
+  "stats": {
+    "tools": 25,
+    "read": 19,
+    "write": 6,
+    "groups": 8,
+    "triggers": 11
+  },
+  "groups": [
+    "Enrollments",
+    "Users",
+    "Courses",
+    "Lectures",
+    "Quizzes",
+    "Pricing plans",
+    "Transactions",
+    "Webhooks"
+  ],
+  "tools": [
+    {
+      "name": "teachable_create_user",
+      "group": "Users",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a new student in this school."
+    },
+    {
+      "name": "teachable_enroll_student",
+      "group": "Enrollments",
+      "access": "write",
+      "curated": true,
+      "summary": "Give someone access to a course in one call, from their email and the course's name or id."
+    },
+    {
+      "name": "teachable_enroll_user",
+      "group": "Enrollments",
+      "access": "write",
+      "curated": true,
+      "summary": "Give an existing user access to a course, with no payment taken."
+    },
+    {
+      "name": "teachable_get_course_progress",
+      "group": "Enrollments",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one student's progress in one course: percent_complete, enrolled_at, completed_at, certificate, and every section and lecture with whether it is completed."
+    },
+    {
+      "name": "teachable_get_user",
+      "group": "Users",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one user: name, email, role, tags and every course they are or were enrolled in, with percent_complete."
+    },
+    {
+      "name": "teachable_list_course_enrollments",
+      "group": "Enrollments",
+      "access": "read",
+      "curated": true,
+      "summary": "List the students currently enrolled in one course, with enrolled_at, expires_at, completed_at and percent_complete."
+    },
+    {
+      "name": "teachable_list_users",
+      "group": "Users",
+      "access": "read",
+      "curated": true,
+      "summary": "List the users in this school (id, name and email), or find one by email."
+    },
+    {
+      "name": "teachable_student_overview",
+      "group": "Users",
+      "access": "read",
+      "curated": true,
+      "summary": "See everything about one person in one call: profile, role, tags, every course they are or were in with percent_complete, and their transactions with totals by currency."
+    },
+    {
+      "name": "teachable_unenroll_user",
+      "group": "Enrollments",
+      "access": "write",
+      "curated": true,
+      "summary": "Remove an user's access to a course."
+    },
+    {
+      "name": "teachable_update_user",
+      "group": "Users",
+      "access": "write",
+      "curated": true,
+      "summary": "Change an user's name or signup source."
+    },
+    {
+      "name": "teachable_course_overview",
+      "group": "Courses",
+      "access": "read",
+      "curated": true,
+      "summary": "See one course in one call: its sections and lectures with ids, its pricing plans, how many students are active, and how far they have got."
+    },
+    {
+      "name": "teachable_get_course",
+      "group": "Courses",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one course with its sections, the lecture ids in each section, and the author bio."
+    },
+    {
+      "name": "teachable_get_lecture",
+      "group": "Lectures",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the content of one lecture: its name, published state and attachments (text, video, audio, image, PDF, quiz, code and others) with their ids, urls and text."
+    },
+    {
+      "name": "teachable_get_quiz",
+      "group": "Quizzes",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one quiz: every question with its type, possible answers, correct answers and whether it is graded."
+    },
+    {
+      "name": "teachable_get_video",
+      "group": "Lectures",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one lecture video: status, duration in seconds, thumbnail and an M3U8 streaming url."
+    },
+    {
+      "name": "teachable_list_courses",
+      "group": "Courses",
+      "access": "read",
+      "curated": true,
+      "summary": "List the courses in this school, or find one by name."
+    },
+    {
+      "name": "teachable_list_lecture_quizzes",
+      "group": "Quizzes",
+      "access": "read",
+      "curated": true,
+      "summary": "List the ids of the quizzes in one lecture."
+    },
+    {
+      "name": "teachable_list_quiz_responses",
+      "group": "Quizzes",
+      "access": "read",
+      "curated": true,
+      "summary": "List students' results on one quiz: student id, name, email, submitted_at and percent_correct, plus the course and lecture names."
+    },
+    {
+      "name": "teachable_mark_lecture_complete",
+      "group": "Lectures",
+      "access": "write",
+      "curated": true,
+      "summary": "Mark one lecture as completed for one student, which moves their course progress on."
+    },
+    {
+      "name": "teachable_get_pricing_plan",
+      "group": "Pricing plans",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one course pricing plan in full: name, price in the smallest currency unit (cents), currency, course_id, billing type and interval, free trial days and enrollment cap."
+    },
+    {
+      "name": "teachable_list_pricing_plans",
+      "group": "Pricing plans",
+      "access": "read",
+      "curated": true,
+      "summary": "List every pricing plan in this school: id, name, price in the smallest currency unit (cents), currency and course_id."
+    },
+    {
+      "name": "teachable_list_transactions",
+      "group": "Transactions",
+      "access": "read",
+      "curated": true,
+      "summary": "List sales transactions, filtered by date, student, course, pricing plan, affiliate, refund or chargeback."
+    },
+    {
+      "name": "teachable_list_webhook_events",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": true,
+      "summary": "List the deliveries of one webhook, to check whether events are reaching their destination: state, attempt_count, last_attempted_at, response_http_status and the object they were about."
+    },
+    {
+      "name": "teachable_list_webhooks",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": true,
+      "summary": "List the webhooks set up in this school: id, event_trigger (such as Enrollment.created), workflow_state and how many events each has sent."
+    },
+    {
+      "name": "teachable_sales_summary",
+      "group": "Transactions",
+      "access": "read",
+      "curated": true,
+      "summary": "Work out a school's sales over a date range in one call: totals by currency (listed price, tax, charged, revenue, refunds, fees), counts of paid, refunded and chargeback transactions, and the top pricing plans with their names."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "New sale",
+      "description": "A student pays for a course or another product in your school."
+    },
+    {
+      "label": "Sale refunded",
+      "description": "A sale is refunded in full."
+    },
+    {
+      "label": "Chargeback received",
+      "description": "A sale is marked as a chargeback."
+    },
+    {
+      "label": "New student",
+      "description": "A new user signs up or is added to your school."
+    },
+    {
+      "label": "New enrollment",
+      "description": "A student is enrolled in a course."
+    },
+    {
+      "label": "Course completed",
+      "description": "A student reaches 100% of a course."
+    },
+    {
+      "label": "New course",
+      "description": "A new course appears in your school."
+    },
+    {
+      "label": "Course published or unpublished",
+      "description": "A course goes live or is taken down."
+    },
+    {
+      "label": "New pricing plan",
+      "description": "A new pricing plan is added to a course."
+    },
+    {
+      "label": "Pricing plan changed",
+      "description": "A pricing plan's name or price changes."
+    },
+    {
+      "label": "Webhook delivery failing",
+      "description": "A webhook you set up in Teachable stops reaching its destination."
+    }
+  ],
+  "fields": [
+    {
+      "label": "API key",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://docs.teachable.com/docs/authentication",
+  "prompts": [
+    {
+      "prompt": "How much did my Teachable school make last month after refunds, and which pricing plans sold best?",
+      "tools": [
+        "sales_summary"
+      ],
+      "answer": "Last month your school made $12,480 after $640 in refunds. Best selling plans were the Annual All Access plan with 41 sales, then the Photo Basics one time plan with 33 and the monthly Pro plan with 18."
+    },
+    {
+      "prompt": "What has jane@example.com bought, and how far has she got in each course?",
+      "tools": [
+        "student_overview"
+      ],
+      "answer": "Jane bought Photo Basics and Lightroom Essentials. She's 100% through Photo Basics, with a certificate, and about 35% through Lightroom Essentials, with 8 of 23 lectures done. Last activity was Tuesday."
+    },
+    {
+      "prompt": "Enroll sam@example.com in Photo Basics, and create the account if he is new",
+      "tools": [
+        "enroll_student"
+      ],
+      "answer": "Done. Sam is enrolled in Photo Basics. He was new, so his account was created first with sam@example.com. He can sign in and start with Lecture 1."
+    },
+    {
+      "prompt": "Show me the outline of Photo Basics, its pricing plans and how many students are active",
+      "tools": [
+        "course_overview"
+      ]
+    },
+    {
+      "prompt": "Which students enrolled in Photo Basics this month, and who has already finished it?",
+      "tools": [
+        "list_courses",
+        "list_course_enrollments",
+        "get_user"
+      ]
+    },
+    {
+      "prompt": "How did students score on the quiz in lecture three, and which questions does it ask?",
+      "tools": [
+        "get_course",
+        "list_lecture_quizzes",
+        "get_quiz",
+        "list_quiz_responses"
+      ]
+    },
+    {
+      "prompt": "Is my Teachable webhook for new sales still delivering, or has it been failing?",
+      "tools": [
+        "list_webhooks",
+        "list_webhook_events"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Teachable?",
+      "a": "Yes. Awwtomation hosts a Teachable MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Teachable to Claude?",
+      "a": "Connect Teachable in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Teachable with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Teachable. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Teachable?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What does Awwtomation need to connect Teachable?",
+      "a": "One API key. The school owner opens Settings, then API, in the Teachable admin, clicks Create API Key, gives it a name and copies it. Paste it into Awwtomation and it is checked straight away. There is no app to register and no review, and the key is stored encrypted and used only on Awwtomation's servers."
+    },
+    {
+      "q": "Which Teachable plan do I need?",
+      "a": "Growth or higher. Teachable's developer docs say the API needs the Growth plan or above, and its pricing page lists 10,000 API requests a month and 100 a minute on Growth, with higher limits on Custom by contacting sales. On a plan without the API, Awwtomation cannot connect."
+    },
+    {
+      "q": "Can I connect more than one school?",
+      "a": "Yes. A key belongs to one school, so make a key in each school and connect each one separately. The connection is named after one of the school's courses, because the Teachable API has no call that returns the school's own name."
+    }
+  ]
+}

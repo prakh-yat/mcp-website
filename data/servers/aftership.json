@@ -1,0 +1,1108 @@
+{
+  "slug": "aftership",
+  "name": "AfterShip",
+  "logo": "/connections/aftership.webp",
+  "category": "ecom",
+  "categoryLabel": "Ecommerce",
+  "color": "#ff601d",
+  "seoTitle": "AfterShip MCP Server: Connect AfterShip to Claude & ChatGPT",
+  "description": "Hosted AfterShip MCP server for Claude and ChatGPT. Shipment tracking, returns, shipping labels and pickups, Commerce orders. Starts read-only. Free plan.",
+  "h1": "AfterShip MCP server",
+  "tagline": "Shipment tracking, returns, shipping labels and pickups, Commerce orders, Protection coverage and warranty claims.",
+  "heroSub": "Find a stuck parcel and its predicted delivery date, approve and receive a return by RMA, quote rates and buy a label, book a carrier pickup, insure an order and settle a warranty claim.",
+  "answer": "Yes, AfterShip works with MCP. Connect AfterShip to Awwtomation with the API key or token AfterShip issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 134 AfterShip tools, read-only until you allow writes.",
+  "intro": [
+    "AfterShip tracking, returns, shipping, Commerce, Protection and warranty in one catalog, plus the shipment and return events Awwtomation can watch.",
+    "Teams use it to run the store without switching tabs: the assistant reads AfterShip, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "Paste an API key from AfterShip → Settings → API keys. Keep its signature header on API key and tick Read or Write for each product the AI should use. Type sandbox in the optional Environment field to test labels and Protection without charges.",
+  "boundaryStep": "create_label, create_coverage, create_tracking and the returns actions run as soon as the AI calls them, and on a live connection labels and coverages are billed. Tick AfterShip on the Awwtomation consent screen only for clients that need it.",
+  "stats": {
+    "tools": 134,
+    "read": 64,
+    "write": 70,
+    "groups": 10,
+    "triggers": 16
+  },
+  "groups": [
+    "Shipping",
+    "Commerce",
+    "Returns",
+    "Warranty",
+    "Tracking",
+    "Protection",
+    "Organization",
+    "Personalization",
+    "Parser",
+    "Address"
+  ],
+  "tools": [
+    {
+      "name": "aftership_calculate_rates",
+      "group": "Shipping",
+      "access": "read",
+      "curated": true,
+      "summary": "Quote shipping rates before buying a label."
+    },
+    {
+      "name": "aftership_cancel_label",
+      "group": "Shipping",
+      "access": "write",
+      "curated": true,
+      "summary": "Cancel (void) a label so the carrier does not charge for it."
+    },
+    {
+      "name": "aftership_create_label",
+      "group": "Shipping",
+      "access": "write",
+      "curated": true,
+      "summary": "Buy a shipping label."
+    },
+    {
+      "name": "aftership_create_manifest",
+      "group": "Shipping",
+      "access": "write",
+      "curated": true,
+      "summary": "Create an end-of-day manifest (SCAN form) that hands a shipper account's labels to the carrier: shipper_account { id } and optionally label_ids (otherwise all eligible labels are included)."
+    },
+    {
+      "name": "aftership_create_pickup",
+      "group": "Shipping",
+      "access": "write",
+      "curated": true,
+      "summary": "Schedule a carrier pickup (FedEx, UPS, DHL Express, Purolator): pickup_from address, pickup_start_time and pickup_end_time (HH:mm:ss), pickup_date (YYYY-MM-DD), shipper_account { id }, and label_ids or pickup_parcels."
+    },
+    {
+      "name": "aftership_get_label",
+      "group": "Shipping",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one label by id: status, tracking numbers, rate charged, and the label and document file URLs."
+    },
+    {
+      "name": "aftership_list_labels",
+      "group": "Shipping",
+      "access": "read",
+      "curated": true,
+      "summary": "List shipping labels, newest first."
+    },
+    {
+      "name": "aftership_list_shipper_accounts",
+      "group": "Shipping",
+      "access": "read",
+      "curated": true,
+      "summary": "List your carrier (shipper) accounts."
+    },
+    {
+      "name": "aftership_create_fulfillment",
+      "group": "Commerce",
+      "access": "write",
+      "curated": true,
+      "summary": "Record a fulfillment (shipment or pickup) for a Commerce order: order_id, delivery_method, status, line_items, and trackings [{ tracking_number, slug }] so AfterShip starts tracking it."
+    },
+    {
+      "name": "aftership_create_order",
+      "group": "Commerce",
+      "access": "write",
+      "curated": true,
+      "summary": "Sync an order into a Commerce store so AfterShip can track, notify and handle returns for it."
+    },
+    {
+      "name": "aftership_get_order",
+      "group": "Commerce",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one Commerce order by id with its items, customer, addresses, totals and statuses."
+    },
+    {
+      "name": "aftership_list_orders",
+      "group": "Commerce",
+      "access": "read",
+      "curated": true,
+      "summary": "List a Commerce store's orders."
+    },
+    {
+      "name": "aftership_list_stores",
+      "group": "Commerce",
+      "access": "read",
+      "curated": true,
+      "summary": "List the Commerce stores in your AfterShip organization with their ids."
+    },
+    {
+      "name": "aftership_approve_return_by_rma",
+      "group": "Returns",
+      "access": "write",
+      "curated": true,
+      "summary": "Approve a submitted return by RMA number."
+    },
+    {
+      "name": "aftership_attach_return_shipments_by_rma",
+      "group": "Returns",
+      "access": "write",
+      "curated": true,
+      "summary": "Attach a return shipment you created outside AfterShip to a return, by RMA number: shipments [{ tracking_number, slug, label { url, total_charge? } }]."
+    },
+    {
+      "name": "aftership_create_return",
+      "group": "Returns",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a return for an order from a connected store (refund resolution only)."
+    },
+    {
+      "name": "aftership_create_returns_page_link",
+      "group": "Returns",
+      "access": "read",
+      "curated": true,
+      "summary": "Build a deep link to your returns page pre-filled with an order_number (plus customer_email or postal_code) so a shopper can start a return in one click."
+    },
+    {
+      "name": "aftership_get_return_by_rma",
+      "group": "Returns",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a return's full detail by its RMA number, the code shown to the shopper (for example E7VN6G6L): items, reasons, exchange and refund status, shipments and receiving records."
+    },
+    {
+      "name": "aftership_list_returns",
+      "group": "Returns",
+      "access": "read",
+      "curated": true,
+      "summary": "Search returns (RMAs), newest first."
+    },
+    {
+      "name": "aftership_receive_return_items_by_rma",
+      "group": "Returns",
+      "access": "write",
+      "curated": true,
+      "summary": "Record returned items as received at your warehouse, by RMA number."
+    },
+    {
+      "name": "aftership_reject_return_by_rma",
+      "group": "Returns",
+      "access": "write",
+      "curated": true,
+      "summary": "Reject a submitted return by RMA number."
+    },
+    {
+      "name": "aftership_resolve_return_by_rma",
+      "group": "Returns",
+      "access": "write",
+      "curated": true,
+      "summary": "Mark a return resolved (done) by RMA number, normally after the items are received and the refund or exchange is settled."
+    },
+    {
+      "name": "aftership_approve_warranty_claim",
+      "group": "Warranty",
+      "access": "write",
+      "curated": true,
+      "summary": "Approve a warranty claim that is under_review."
+    },
+    {
+      "name": "aftership_get_warranty_claim",
+      "group": "Warranty",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one warranty claim by id: items, order, customer, status, resolution and shipments."
+    },
+    {
+      "name": "aftership_list_warranty_claims",
+      "group": "Warranty",
+      "access": "read",
+      "curated": true,
+      "summary": "Search warranty claims."
+    },
+    {
+      "name": "aftership_reject_warranty_claim",
+      "group": "Warranty",
+      "access": "write",
+      "curated": true,
+      "summary": "Reject a warranty claim that is under_review."
+    },
+    {
+      "name": "aftership_create_tracking",
+      "group": "Tracking",
+      "access": "write",
+      "curated": true,
+      "summary": "Start tracking a shipment."
+    },
+    {
+      "name": "aftership_detect_courier",
+      "group": "Tracking",
+      "access": "read",
+      "curated": true,
+      "summary": "Work out which courier a tracking number belongs to."
+    },
+    {
+      "name": "aftership_get_tracking",
+      "group": "Tracking",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one tracking by its AfterShip tracking id: current tag and subtag, courier, estimated delivery dates, customers, and the full checkpoint history."
+    },
+    {
+      "name": "aftership_list_couriers",
+      "group": "Tracking",
+      "access": "read",
+      "curated": true,
+      "summary": "List couriers and their slugs."
+    },
+    {
+      "name": "aftership_list_trackings",
+      "group": "Tracking",
+      "access": "read",
+      "curated": true,
+      "summary": "Search shipment trackings, newest first."
+    },
+    {
+      "name": "aftership_mark_tracking_completed",
+      "group": "Tracking",
+      "access": "write",
+      "curated": true,
+      "summary": "Close a tracking manually with reason DELIVERED, LOST or RETURNED_TO_SENDER."
+    },
+    {
+      "name": "aftership_predict_delivery_date",
+      "group": "Tracking",
+      "access": "read",
+      "curated": true,
+      "summary": "Predict an AI estimated delivery date (earliest, latest and most likely) for a shipment before it has a tracking number, e.g. for a product page or checkout."
+    },
+    {
+      "name": "aftership_retrack_tracking",
+      "group": "Tracking",
+      "access": "write",
+      "curated": true,
+      "summary": "Reactivate an Expired tracking so AfterShip resumes checking the courier."
+    },
+    {
+      "name": "aftership_update_tracking",
+      "group": "Tracking",
+      "access": "write",
+      "curated": true,
+      "summary": "Update a tracking's details: title, order fields, customers, custom_fields, note, slug, shipment_tags, delivery type and origin/destination info."
+    },
+    {
+      "name": "aftership_calculate_protection_premium",
+      "group": "Protection",
+      "access": "read",
+      "curated": true,
+      "summary": "Quote the protection premium for an order: subtotal { amount, currency } and optional shipping_total."
+    },
+    {
+      "name": "aftership_create_coverage",
+      "group": "Protection",
+      "access": "write",
+      "curated": true,
+      "summary": "Insure an order with AfterShip Protection: order { source_id, items [{ source_id, title, quantity, unit_insured_amount }], shipping_address, sender_address, order_date, subtotal }."
+    },
+    {
+      "name": "aftership_list_coverages",
+      "group": "Protection",
+      "access": "read",
+      "curated": true,
+      "summary": "List shipping-protection coverages (insured orders)."
+    },
+    {
+      "name": "aftership_parse_email",
+      "group": "Parser",
+      "access": "read",
+      "curated": true,
+      "summary": "Extract order and shipment details (order number, items, tracking numbers, carrier, delivery dates) from an order or shipping email."
+    },
+    {
+      "name": "aftership_validate_address",
+      "group": "Address",
+      "access": "read",
+      "curated": true,
+      "summary": "Validate and standardize a postal address (USA, FRA, DEU, ESP, GBR, CHE, BEL) and get suggested corrections."
+    },
+    {
+      "name": "aftership_cancel_pickup",
+      "group": "Shipping",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel a scheduled pickup."
+    },
+    {
+      "name": "aftership_create_fedex_shipper_account",
+      "group": "Shipping",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a FedEx or FedEx Ground Economy account through FedEx's own registration flow: slug, description, account credentials, invoice details and address."
+    },
+    {
+      "name": "aftership_create_shipper_account",
+      "group": "Shipping",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a carrier account for labels: slug, description, timezone, address and the carrier-specific credentials object (each carrier needs different fields)."
+    },
+    {
+      "name": "aftership_delete_shipper_account",
+      "group": "Shipping",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a carrier (shipper) account."
+    },
+    {
+      "name": "aftership_get_cancelled_label",
+      "group": "Shipping",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one label cancellation by id to see whether the void succeeded."
+    },
+    {
+      "name": "aftership_get_cancelled_pickup",
+      "group": "Shipping",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one pickup cancellation by id to see whether it succeeded."
+    },
+    {
+      "name": "aftership_get_manifest",
+      "group": "Shipping",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one manifest by id, including its status, labels and manifest file URL."
+    },
+    {
+      "name": "aftership_get_pickup",
+      "group": "Shipping",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one pickup by id, including its confirmation number and status."
+    },
+    {
+      "name": "aftership_get_rate",
+      "group": "Shipping",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one rate calculation by id, with every quoted service, its charge and transit time."
+    },
+    {
+      "name": "aftership_get_shipper_account",
+      "group": "Shipping",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one carrier (shipper) account by id: carrier slug, status, address and settings."
+    },
+    {
+      "name": "aftership_list_cancelled_labels",
+      "group": "Shipping",
+      "access": "read",
+      "curated": false,
+      "summary": "List label cancellations and their status (cancelling, cancelled, failed)."
+    },
+    {
+      "name": "aftership_list_cancelled_pickups",
+      "group": "Shipping",
+      "access": "read",
+      "curated": false,
+      "summary": "List pickup cancellations and their status."
+    },
+    {
+      "name": "aftership_list_carrier_locations",
+      "group": "Shipping",
+      "access": "read",
+      "curated": false,
+      "summary": "Find carrier drop-off and pickup locations near an address."
+    },
+    {
+      "name": "aftership_list_manifests",
+      "group": "Shipping",
+      "access": "read",
+      "curated": false,
+      "summary": "List end-of-day manifests."
+    },
+    {
+      "name": "aftership_list_pickups",
+      "group": "Shipping",
+      "access": "read",
+      "curated": false,
+      "summary": "List scheduled carrier pickups."
+    },
+    {
+      "name": "aftership_list_rates",
+      "group": "Shipping",
+      "access": "read",
+      "curated": false,
+      "summary": "List previous rate calculations."
+    },
+    {
+      "name": "aftership_list_shipping_couriers",
+      "group": "Shipping",
+      "access": "read",
+      "curated": false,
+      "summary": "List the carriers AfterShip Shipping can buy labels and quote rates with, including their slugs and service types."
+    },
+    {
+      "name": "aftership_update_fedex_shipper_account",
+      "group": "Shipping",
+      "access": "write",
+      "curated": false,
+      "summary": "Upgrade a legacy FedEx account to FedEx's current registration."
+    },
+    {
+      "name": "aftership_update_shipper_account_credentials",
+      "group": "Shipping",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace a carrier account's credentials."
+    },
+    {
+      "name": "aftership_update_shipper_account_info",
+      "group": "Shipping",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a carrier account's description, timezone or address."
+    },
+    {
+      "name": "aftership_update_shipper_account_settings",
+      "group": "Shipping",
+      "access": "write",
+      "curated": false,
+      "summary": "Update carrier account settings (FedEx only today): electronic trade documents, commercial invoice letterhead and signature images."
+    },
+    {
+      "name": "aftership_validate_shipping_address",
+      "group": "Shipping",
+      "access": "read",
+      "curated": false,
+      "summary": "Check a shipping address with the carrier-backed validator (legacy beta endpoint)."
+    },
+    {
+      "name": "aftership_create_location",
+      "group": "Commerce",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a fulfillment location (warehouse or pickup store) for your organization: name and address, plus optional timezone, opening_hours, order_processing and pickup_setting."
+    },
+    {
+      "name": "aftership_create_order_item",
+      "group": "Commerce",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a line item to a Commerce order."
+    },
+    {
+      "name": "aftership_create_product",
+      "group": "Commerce",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a product in a Commerce store: variants [{ id, sku, price, … }] and image_urls are required; add title, slug, description, url, categories, tags and published."
+    },
+    {
+      "name": "aftership_create_product_variant",
+      "group": "Commerce",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a variant to a Commerce product."
+    },
+    {
+      "name": "aftership_create_store",
+      "group": "Commerce",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Commerce store (for a custom or headless shop) so orders, products and fulfillments can be synced into AfterShip."
+    },
+    {
+      "name": "aftership_delete_order_item",
+      "group": "Commerce",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete one line item from a Commerce order."
+    },
+    {
+      "name": "aftership_delete_product_variant",
+      "group": "Commerce",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete one variant from a Commerce product."
+    },
+    {
+      "name": "aftership_get_fulfillment",
+      "group": "Commerce",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one Commerce fulfillment by id, with its line items, trackings and locations."
+    },
+    {
+      "name": "aftership_get_location",
+      "group": "Commerce",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one fulfillment location by id."
+    },
+    {
+      "name": "aftership_get_order_item",
+      "group": "Commerce",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one line item of a Commerce order."
+    },
+    {
+      "name": "aftership_get_product",
+      "group": "Commerce",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one Commerce product by id, with its variants."
+    },
+    {
+      "name": "aftership_get_product_variant",
+      "group": "Commerce",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one variant of a Commerce product."
+    },
+    {
+      "name": "aftership_get_store",
+      "group": "Commerce",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one Commerce store by id."
+    },
+    {
+      "name": "aftership_list_fulfillments",
+      "group": "Commerce",
+      "access": "read",
+      "curated": false,
+      "summary": "List Commerce fulfillments."
+    },
+    {
+      "name": "aftership_list_locations",
+      "group": "Commerce",
+      "access": "read",
+      "curated": false,
+      "summary": "List your organization's fulfillment locations."
+    },
+    {
+      "name": "aftership_list_products",
+      "group": "Commerce",
+      "access": "read",
+      "curated": false,
+      "summary": "List a Commerce store's products."
+    },
+    {
+      "name": "aftership_update_fulfillment",
+      "group": "Commerce",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a Commerce fulfillment's trackings, pickup info or locations."
+    },
+    {
+      "name": "aftership_update_fulfillment_status",
+      "group": "Commerce",
+      "access": "write",
+      "curated": false,
+      "summary": "Move a Commerce fulfillment to its next status with occurred_at (ISO 8601)."
+    },
+    {
+      "name": "aftership_update_location",
+      "group": "Commerce",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a fulfillment location."
+    },
+    {
+      "name": "aftership_update_order",
+      "group": "Commerce",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a Commerce order: status, financial_status, fulfillment_status, totals, customer, addresses, tags, note or custom_fields."
+    },
+    {
+      "name": "aftership_update_order_item",
+      "group": "Commerce",
+      "access": "write",
+      "curated": false,
+      "summary": "Update one line item of a Commerce order."
+    },
+    {
+      "name": "aftership_update_product",
+      "group": "Commerce",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a Commerce product."
+    },
+    {
+      "name": "aftership_update_product_variant",
+      "group": "Commerce",
+      "access": "write",
+      "curated": false,
+      "summary": "Update one variant of a Commerce product: price, sku, title, available_quantity, images, weight, options or backorder setting."
+    },
+    {
+      "name": "aftership_update_store",
+      "group": "Commerce",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a Commerce store's name, contact emails, timezone, weight unit, phone or address."
+    },
+    {
+      "name": "aftership_approve_return_by_id",
+      "group": "Returns",
+      "access": "write",
+      "curated": false,
+      "summary": "Approve a submitted return by its internal return id."
+    },
+    {
+      "name": "aftership_attach_return_shipments_by_id",
+      "group": "Returns",
+      "access": "write",
+      "curated": false,
+      "summary": "Attach a return shipment you created outside AfterShip, by internal return id: shipments [{ tracking_number, slug, label { url } }]."
+    },
+    {
+      "name": "aftership_get_return_by_id",
+      "group": "Returns",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a return's full detail by its internal return id (the id field from list_returns): items with reasons and prices, exchange items, approval and refund status, shipments, receiving records and timestamps."
+    },
+    {
+      "name": "aftership_list_return_item_tags",
+      "group": "Returns",
+      "access": "read",
+      "curated": false,
+      "summary": "List the item tags available for return items (created in the Returns admin)."
+    },
+    {
+      "name": "aftership_receive_return_items_by_id",
+      "group": "Returns",
+      "access": "write",
+      "curated": false,
+      "summary": "Record returned items as received, by internal return id."
+    },
+    {
+      "name": "aftership_record_return_dropoff",
+      "group": "Returns",
+      "access": "write",
+      "curated": false,
+      "summary": "Record return items dropped off at a QR-code drop-off point: rma_number and dropoff_id come from the scanned QR code, body items [{ external_order_item_id, quantity }] and dropped_at."
+    },
+    {
+      "name": "aftership_reject_return_by_id",
+      "group": "Returns",
+      "access": "write",
+      "curated": false,
+      "summary": "Reject a submitted return by its internal return id."
+    },
+    {
+      "name": "aftership_remove_return_items_by_id",
+      "group": "Returns",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove items the shopper no longer wants to return from an existing return, by internal return id."
+    },
+    {
+      "name": "aftership_remove_return_items_by_rma",
+      "group": "Returns",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove items the shopper no longer wants to return from an existing return, by RMA number."
+    },
+    {
+      "name": "aftership_resolve_return_by_id",
+      "group": "Returns",
+      "access": "write",
+      "curated": false,
+      "summary": "Mark a return resolved (done) by its internal return id."
+    },
+    {
+      "name": "aftership_update_return_item_by_id",
+      "group": "Returns",
+      "access": "write",
+      "curated": false,
+      "summary": "Update one item on a return (by internal return id): either set its item_tags [{ id }] (ids from list_return_item_tags) or attach merchant_uploaded_image_urls."
+    },
+    {
+      "name": "aftership_update_return_item_by_rma",
+      "group": "Returns",
+      "access": "write",
+      "curated": false,
+      "summary": "Update one item on a return (by RMA number): either set its item_tags [{ id }] (ids from list_return_item_tags) or attach merchant_uploaded_image_urls."
+    },
+    {
+      "name": "aftership_cancel_warranty_claim",
+      "group": "Warranty",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel an approved or in-process warranty claim."
+    },
+    {
+      "name": "aftership_check_warranty_claim_resolution",
+      "group": "Warranty",
+      "access": "read",
+      "curated": false,
+      "summary": "Check which resolution methods a warranty claim supports and which stores can fulfill a replacement or store credit."
+    },
+    {
+      "name": "aftership_create_warranty_claim_shipment",
+      "group": "Warranty",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a shipment to a warranty claim: label_source aftership (AfterShip generates an inbound label asynchronously) or merchant."
+    },
+    {
+      "name": "aftership_get_warranty_claim_shipment",
+      "group": "Warranty",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one shipment of a warranty claim, including label generation status and tracking."
+    },
+    {
+      "name": "aftership_invalidate_warranty_registration",
+      "group": "Warranty",
+      "access": "write",
+      "curated": false,
+      "summary": "Mark a warranty registration invalid so it no longer counts toward benefits."
+    },
+    {
+      "name": "aftership_list_order_warranty_registrations",
+      "group": "Warranty",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the warranty registration history for every item of an order."
+    },
+    {
+      "name": "aftership_list_warranty_item_tags",
+      "group": "Warranty",
+      "access": "read",
+      "curated": false,
+      "summary": "List the item tags that can be applied to warranty claim items."
+    },
+    {
+      "name": "aftership_process_warranty_claim",
+      "group": "Warranty",
+      "access": "write",
+      "curated": false,
+      "summary": "Process an approved warranty claim: per item choose resolution_method (repair_item, replace_item, send_repair_kit, issue_store_credit, other) with its replacement_order or store_credit details."
+    },
+    {
+      "name": "aftership_receive_warranty_claim",
+      "group": "Warranty",
+      "access": "write",
+      "curated": false,
+      "summary": "Mark a warranty claim's returned items as received (approved or in-process claims)."
+    },
+    {
+      "name": "aftership_resolve_warranty_claim",
+      "group": "Warranty",
+      "access": "write",
+      "curated": false,
+      "summary": "Mark an in-process warranty claim resolved (completed)."
+    },
+    {
+      "name": "aftership_update_warranty_claim",
+      "group": "Warranty",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a warranty claim's merchant note, contact_email or shipping_address."
+    },
+    {
+      "name": "aftership_update_warranty_claim_item",
+      "group": "Warranty",
+      "access": "write",
+      "curated": false,
+      "summary": "Update one warranty claim item: set item_tags [{ id }] or merchant_image_urls (one of the two per call; an empty array clears it)."
+    },
+    {
+      "name": "aftership_update_warranty_registration",
+      "group": "Warranty",
+      "access": "write",
+      "curated": false,
+      "summary": "Correct a warranty registration's plan_name, expired_at or benefit totals."
+    },
+    {
+      "name": "aftership_create_courier_connection",
+      "group": "Tracking",
+      "access": "write",
+      "curated": false,
+      "summary": "Connect a carrier account for tracking: courier_slug plus that carrier's credentials object (the API keys, usernames or account numbers the carrier requires)."
+    },
+    {
+      "name": "aftership_delete_courier_connection",
+      "group": "Tracking",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a courier connection."
+    },
+    {
+      "name": "aftership_delete_tracking",
+      "group": "Tracking",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a tracking permanently."
+    },
+    {
+      "name": "aftership_get_courier_connection",
+      "group": "Tracking",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one courier connection by id."
+    },
+    {
+      "name": "aftership_list_courier_connections",
+      "group": "Tracking",
+      "access": "read",
+      "curated": false,
+      "summary": "List the carrier account connections set up for tracking (couriers that need your own carrier credentials to fetch tracking)."
+    },
+    {
+      "name": "aftership_predict_delivery_dates",
+      "group": "Tracking",
+      "access": "read",
+      "curated": false,
+      "summary": "Predict estimated delivery dates for several shipments in one call: estimated_delivery_dates is an array of the same objects predict_delivery_date takes."
+    },
+    {
+      "name": "aftership_update_courier_connection",
+      "group": "Tracking",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace the credentials of an existing courier connection."
+    },
+    {
+      "name": "aftership_get_coverage",
+      "group": "Protection",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one coverage by id: status, premium, insured items, policy details and effective dates."
+    },
+    {
+      "name": "aftership_get_protection_claim",
+      "group": "Protection",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one shipping-protection claim by id: issue type, status and resolution."
+    },
+    {
+      "name": "aftership_list_protection_claims",
+      "group": "Protection",
+      "access": "read",
+      "curated": false,
+      "summary": "List shipping-protection claims."
+    },
+    {
+      "name": "aftership_update_coverage_tracking",
+      "group": "Protection",
+      "access": "write",
+      "curated": false,
+      "summary": "Add or update the tracking info on a coverage, which activates it so claims can be filed."
+    },
+    {
+      "name": "aftership_void_coverage",
+      "group": "Protection",
+      "access": "write",
+      "curated": false,
+      "summary": "Void an inactive coverage so it is never charged."
+    },
+    {
+      "name": "aftership_create_membership",
+      "group": "Organization",
+      "access": "write",
+      "curated": false,
+      "summary": "Invite someone to your AfterShip organization: account { email } and role { code }."
+    },
+    {
+      "name": "aftership_delete_membership",
+      "group": "Organization",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a member from your AfterShip organization."
+    },
+    {
+      "name": "aftership_get_membership",
+      "group": "Organization",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one organization membership by id."
+    },
+    {
+      "name": "aftership_list_memberships",
+      "group": "Organization",
+      "access": "read",
+      "curated": false,
+      "summary": "List the members of your AfterShip organization with their roles."
+    },
+    {
+      "name": "aftership_list_roles",
+      "group": "Organization",
+      "access": "read",
+      "curated": false,
+      "summary": "List the roles available in your AfterShip organization and their codes."
+    },
+    {
+      "name": "aftership_update_membership",
+      "group": "Organization",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a member's role: role { code }."
+    },
+    {
+      "name": "aftership_predict_product_tags",
+      "group": "Personalization",
+      "access": "read",
+      "curated": false,
+      "summary": "Predict a product's category and tags for a target platform (TTS for TikTok Shop, Walmart or AfterShip) from a partial product object."
+    },
+    {
+      "name": "aftership_recommend_products",
+      "group": "Personalization",
+      "access": "read",
+      "curated": false,
+      "summary": "Get product recommendations from AfterShip Personalization: type BEST_SELLERS, NEW_ARRIVAL, RANDOM, BOUGHT_TOGETHER, COMPLEMENTS, SIMILAR or STRATEGY."
+    },
+    {
+      "name": "aftership_search_products",
+      "group": "Personalization",
+      "access": "read",
+      "curated": false,
+      "summary": "Search a store's products semantically (query) or visually (image_url or image_base64), with optional include/exclude filters, faceting, sort, page and limit."
+    },
+    {
+      "name": "aftership_suggest_search_queries",
+      "group": "Personalization",
+      "access": "read",
+      "curated": false,
+      "summary": "Autocomplete a shopper's search: returns suggested product queries for a partial query."
+    },
+    {
+      "name": "aftership_parse_email_v1",
+      "group": "Parser",
+      "access": "read",
+      "curated": false,
+      "summary": "Legacy email parser: subject, from and content { html or text }."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Shipment added",
+      "description": "A new shipment starts being tracked, imported from a store or added by hand."
+    },
+    {
+      "label": "Shipment status changed",
+      "description": "A tracked shipment gets a new status or carrier checkpoint."
+    },
+    {
+      "label": "Out for delivery",
+      "description": "A shipment is on the carrier's vehicle for delivery today."
+    },
+    {
+      "label": "Shipment delivered",
+      "description": "The carrier marks a shipment as delivered."
+    },
+    {
+      "label": "Delivery exception",
+      "description": "A shipment hits a problem such as a failed delivery attempt, damage or a customs hold."
+    },
+    {
+      "label": "Tracking went quiet",
+      "description": "A shipment stops getting carrier updates before it was delivered."
+    },
+    {
+      "label": "Return requested",
+      "description": "A shopper submits a new return request."
+    },
+    {
+      "label": "Return status changed",
+      "description": "A return is approved, received, resolved, rejected or expires."
+    },
+    {
+      "label": "Shipping label created",
+      "description": "A shipping label is bought through AfterShip Shipping."
+    },
+    {
+      "label": "Shipping label cancelled",
+      "description": "A label is voided so the carrier will not charge for it."
+    },
+    {
+      "label": "Manifest created",
+      "description": "An end-of-day manifest is created for a carrier account."
+    },
+    {
+      "label": "Pickup scheduled",
+      "description": "A carrier pickup is booked."
+    }
+  ],
+  "fields": [
+    {
+      "label": "API key",
+      "required": true
+    },
+    {
+      "label": "Environment (optional)",
+      "required": false
+    }
+  ],
+  "docsUrl": "https://www.aftership.com/docs/tracking/quickstart/authentication",
+  "prompts": [
+    {
+      "prompt": "Which parcels hit a delivery exception this week, and what did the carrier say",
+      "tools": [
+        "list_trackings",
+        "get_tracking"
+      ],
+      "answer": "6 parcels hit a delivery exception this week. 4 were address not found, per UPS. 1 was a damaged package with FedEx, and 1 was a failed attempt with DHL because nobody was home. The oldest is TRK-20318."
+    },
+    {
+      "prompt": "Approve return E7VN6G6L and mark its items received at the warehouse",
+      "tools": [
+        "get_return_by_rma",
+        "approve_return_by_rma",
+        "receive_return_items_by_rma"
+      ],
+      "answer": "Done. Return E7VN6G6L is approved, and all 3 of its items are marked received at the warehouse. The return now shows as completed, with a refund of $84.00 pending."
+    },
+    {
+      "prompt": "Quote UPS and FedEx for this 2 kg box to Denver, buy the cheaper label and book a pickup for tomorrow afternoon",
+      "tools": [
+        "list_shipper_accounts",
+        "calculate_rates",
+        "create_label",
+        "create_pickup"
+      ],
+      "answer": "Done. FedEx Ground at $14.20 beat UPS Ground at $16.85 for the 2 kg box to Denver. The FedEx label is bought, and a pickup is booked for tomorrow between 1 and 5pm."
+    },
+    {
+      "prompt": "Pull the tracking numbers out of this supplier's shipping email and start tracking them",
+      "tools": [
+        "parse_email",
+        "detect_courier",
+        "list_trackings",
+        "create_tracking"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for AfterShip?",
+      "a": "Yes. Awwtomation hosts an AfterShip MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect AfterShip to Claude?",
+      "a": "Connect AfterShip in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use AfterShip with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick AfterShip. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in AfterShip?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What permissions does an AfterShip API key need for the MCP server?",
+      "a": "Read or Write for each AfterShip product you want the AI to use. Create the key under Settings → API keys, keep the signature header on API key (AES and RSA keys need every request signed, which this connection doesn't do), and tick Tracking, Returns, Shipping, Protection, Parser, Commerce and Organization as needed. When you connect, Awwtomation test-reads Tracking, Returns, Shipping, Commerce, Protection, Warranty and Organization and records which ones the key reaches, so the AI knows up front which products will answer."
+    },
+    {
+      "q": "Can I test AfterShip shipping labels without paying for them?",
+      "a": "Yes. Type sandbox in the optional Environment field and Shipping and Protection calls go to AfterShip's test environment, with free test labels and no coverage charges, using the same API key. Sandbox shipper accounts are separate from live ones, and every other product, such as Tracking, Returns and Commerce, still uses live data. Left blank, the connection is live and labels and coverages are real and billed."
+    },
+    {
+      "q": "Does the AI need the AfterShip tracking ID or the carrier's tracking number?",
+      "a": "The tracking number is enough to start. list_trackings filters by tracking_numbers (up to 50 at once), order_id or delivery status and returns each shipment's status and checkpoints, plus the AfterShip tracking id that get_tracking, update_tracking and retrack_tracking take. detect_courier works out the carrier slug for an unknown number. create_tracking uses plan quota, so the tool tells the AI to check list_trackings first rather than create a duplicate."
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "slug": "hubspot",
+  "jaPath": "/jp/hubspot-mcp/",
+  "seoTitle": "HubSpot MCPサーバー：ClaudeやChatGPTでCRMを動かす",
+  "description": "HubSpotのコンタクト、会社、取引、チケット、リスト、マーケティングメールをClaudeやChatGPTから扱えるMCPサーバーです。停滞した取引の確認やリストへの追加を会話で頼めます。",
+  "h1": "HubSpot MCPサーバー",
+  "tagline": "1つのHubSpotポータルのコンタクト、会社、取引、チケット、リスト、パイプライン、マーケティングメールにAIが届きます。",
+  "heroSub": "CRMを検索して取引のステージを進め、条件で絞ったレコードをリストに追加できます。マーケティングメールやブログ記事の下書きも頼め、書き込みの前にはプロパティの定義を確かめます。",
+  "answer": "HubSpot MCPサーバーは、HubSpotのCRMやマーケティング機能をClaudeやChatGPTから呼び出せるようにするものです。AwwtomationにHubSpotのService Keyを登録し、AIクライアントにhttps://app.awwtomation.com/mcpを追加すれば使えます。接続は読み取り専用で始まり、書き込みは許可した場合だけ有効です。",
+  "intro": [
+    "CRM、マーケティング、CMS、会話、自動化のAPIを広く収録しています。操作の内訳は読み取り429、書き込み622の計1,051で、よく使う55個が最初から読み込まれ、残りは必要なときに検索して呼び出します。コンタクトや取引、チケットの作成など24種類の新規レコードも監視できます。",
+    "営業やマーケティングの担当者なら、停滞している取引の洗い出し、データ整理用リストの作成、新規取引の登録をチャットで済ませられます。ShopifyやGmailの接続と組み合わせれば、購入履歴やメールのやり取りをCRMの情報と並べて確認できます。"
+  ],
+  "connectStep": "使いたいHubSpotポータルで「Development」→「Keys」→「Service keys」からService Keyを作り、AIに必要なスコープを付けて貼り付けます。従来のPrivate Appトークンでも接続できます。キーが届くのは発行したポータルだけなので、1つの接続は1つのアカウントに対応します。",
+  "boundaryStep": "レポートを見るだけのチームメンバーは読み取り専用で十分です。書き込みを許可すると、プロパティの一括上書きやブログ記事の公開も、AIが呼び出した時点で反映されます。Awwtomationの同意画面でHubSpotを選ぶのは、書き込みを任せるAIクライアントだけにしてください。",
+  "groups": {
+    "Lists": "リスト",
+    "Blog posts": "ブログ記事",
+    "Campaigns": "キャンペーン",
+    "Marketing emails": "マーケティングメール",
+    "Actions": "自動化アクション",
+    "Conversations": "会話",
+    "Files": "ファイル",
+    "Hubdb": "HubDB",
+    "Marketing events": "マーケティングイベント",
+    "Media bridge": "メディアブリッジ",
+    "Pages": "ページ",
+    "Webhooks journal": "Webhookジャーナル"
+  },
+  "prompts": [
+    {
+      "prompt": "同じステージで30日以上止まっている取引を、パイプラインごとに見せてください。",
+      "tools": ["pipelines_list", "pipelines_stages_list", "deals_search"],
+      "answer": "該当する取引は11件、合計$128,000です。Salesパイプラインが7件で多くは提案書送付の段階、Partnersが交渉中で3件、Renewalsが1件です。"
+    },
+    {
+      "prompt": "会社が紐づいていないコンタクトを、データ整理用のリストにすべて追加してください。",
+      "tools": ["contacts_search", "associations_list", "lists_search_create", "lists_memberships_add_update"],
+      "answer": "会社の関連付けがないコンタクト34件をデータ整理用リストに追加しました。大半はウェビナー登録とインポートから入ったものです。"
+    },
+    {
+      "prompt": "みなと運輸を会社として登録し、新規ビジネスのパイプラインに取引を作ってください。",
+      "tools": ["companies_create", "pipelines_list", "deals_create", "associations_default_create"],
+      "answer": "みなと運輸を会社として作成し、New BusinessパイプラインのQualifiedステージに取引「みなと運輸 導入」を作りました。会社と取引は関連付け済みです。"
+    },
+    {
+      "prompt": "今月クローズ予定の取引がある会社について、未対応のチケットを一覧にしてください。",
+      "tools": ["tickets_search", "associations_list", "deals_search", "companies_get"],
+      "answer": "今月クローズ予定の取引を持つ会社を特定し、それぞれに紐づく未対応チケットを会社ごとにまとめました。取引額の大きい会社から順に並べています。"
+    }
+  ],
+  "faq": [
+    {
+      "q": "HubSpotのMCPサーバーはありますか？",
+      "a": "あります。AwwtomationがHubSpot MCPサーバーをホストしているため、インストールやサーバーの運用は必要ありません。AIクライアントにAwwtomationを一度追加し、サインインすれば使えます。"
+    },
+    {
+      "q": "HubSpotをClaudeに接続する方法は？",
+      "a": "まずAwwtomationでHubSpotを接続します。次にClaudeの「カスタマイズ」>「コネクタ」でカスタムコネクタを追加してhttps://app.awwtomation.com/mcpを入力し、OAuthで許可します。Claude Codeなら「claude mcp add --transport http awwtomation https://app.awwtomation.com/mcp」を1回実行するだけです。"
+    },
+    {
+      "q": "ChatGPTでHubSpotを使えますか？",
+      "a": "使えます。Web版ChatGPTの「プラグイン」で「カスタム MCP サーバーを追加」を選び、URLを入力して認証をOAuthにします。開発者モードは不要です。読み書きの両方ができるのはBusiness・Enterprise・Eduで、Proは読み取りと取得に限られます。CursorやWindsurf、Codexなど他のMCPクライアントでも使えます。"
+    },
+    {
+      "q": "AIがHubSpotのデータを変更することはありますか？",
+      "a": "許可した場合だけです。Freeプランは読み取り専用です。有料プランでも新しい接続は読み取り専用で始まり、オーナーか管理者が書き込み操作をオンにするまで変更はできません。チームメンバーごと・接続ごとに「アクセスなし」「読み取り」「読み取りと書き込み」も設定できます。"
+    },
+    {
+      "q": "CRMのレコード以外に、マーケティングやCMSにも届きますか？",
+      "a": "届きます。Service KeyはHubSpotのパブリックAPI全体を開くため、コンタクト、会社、取引、チケット、カスタムオブジェクトに加えて、リスト、キャンペーン、マーケティングメール、ブログ記事、HubDB、ファイル、会話、予約、自動化アクション、Webhookも扱えます。マーケターとRevOps担当が同じURLから作業できます。"
+    },
+    {
+      "q": "AIが触れられるHubSpotのデータは何で決まりますか？",
+      "a": "2つの設定が重なって決まります。1つはService Keyに付けたスコープで、キーは作成時に許可した範囲を超えられません。もう1つはAwwtomation側の設定で、同意画面でHubSpotを選んだAIクライアントと、オーナーか管理者が接続ごとに決めるチームメンバーの権限です。キーは発行したポータルに固定されるため、ほかのアカウントには届きません。"
+    },
+    {
+      "q": "AIクライアントに最初から読み込まれるツールはいくつですか？",
+      "a": "最初から読み込まれるのは、1,051ある操作のうちの55個です。モデルが扱いやすい長さにツール一覧を抑えるためで、残りは100のAPIモジュールから検索し、依頼に必要になったときに呼び出します。内訳は読み取り429、書き込み622です。"
+    }
+  ]
+}

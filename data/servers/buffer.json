@@ -1,0 +1,430 @@
+{
+  "slug": "buffer",
+  "name": "Buffer",
+  "logo": "/connections/buffer.webp",
+  "category": "content",
+  "categoryLabel": "Content & AI media",
+  "color": "#7b34ce",
+  "seoTitle": "Buffer MCP Server: Connect Buffer to Claude & ChatGPT",
+  "description": "Hosted Buffer MCP server for Claude, ChatGPT and Cursor. Posts, multi-channel content, queues, Ideas, tags. Read-only to start, free plan.",
+  "h1": "Buffer MCP server",
+  "tagline": "Posts, multi-channel content, queues, Ideas, tags, templates and post metrics across every channel you publish to.",
+  "heroSub": "Draft, schedule and publish to one channel or several in a single call, check each network's posting rules before you queue, reorder the queue, and pull engagement metrics per post, per channel or across a date range.",
+  "answer": "Yes, Buffer works with MCP. Connect Buffer to Awwtomation with the API key or token Buffer issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 39 Buffer tools, read-only until you allow writes.",
+  "intro": [
+    "Every post, content item, template, Ideas, channel and metrics operation, plus the triggers that fire when a post publishes, fails or a channel hits its limit.",
+    "Teams use it to research, create and publish content without switching tabs: the assistant reads Buffer, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "Generate a key in Buffer under Settings → API → Personal Keys → + New Key, pick its permissions, and paste it into Personal API key. No OAuth app or redirect URL. The MCP is locked to the one account that owns it.",
+  "boundaryStep": "A post to a live channel, or a deletion, goes out as soon as the AI calls it, before you see it. Tick Buffer on the Awwtomation consent screen only for clients that should publish, and keep reporting teammates on read-only.",
+  "stats": {
+    "tools": 39,
+    "read": 22,
+    "write": 17,
+    "groups": 10,
+    "triggers": 10
+  },
+  "groups": [
+    "Content items",
+    "Posts",
+    "Templates",
+    "Channels",
+    "Ideas",
+    "Metrics",
+    "Account",
+    "Instagram",
+    "Other",
+    "Tags"
+  ],
+  "tools": [
+    {
+      "name": "buffer_create_multichannel_post",
+      "group": "Content items",
+      "access": "write",
+      "curated": true,
+      "summary": "Create ONE piece of content published to SEVERAL channels in a single call: Buffer's content item, holding one channel-specific post variant per channel (e.g. the same announcement tailored for LinkedIn, X and Instagram)."
+    },
+    {
+      "name": "buffer_create_post",
+      "group": "Posts",
+      "access": "write",
+      "curated": true,
+      "summary": "Create, schedule, queue or publish a post to ONE channel."
+    },
+    {
+      "name": "buffer_delete_post",
+      "group": "Posts",
+      "access": "write",
+      "curated": true,
+      "summary": "Permanently delete a post by id."
+    },
+    {
+      "name": "buffer_edit_post",
+      "group": "Posts",
+      "access": "write",
+      "curated": true,
+      "summary": "Edit a draft or scheduled post by id (Buffer's mutation is editPost, not updatePost)."
+    },
+    {
+      "name": "buffer_get_post",
+      "group": "Posts",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one post by id (the `id` from buffer_list_posts), including its assets, tags, metrics and any publishing error."
+    },
+    {
+      "name": "buffer_list_posts",
+      "group": "Posts",
+      "access": "read",
+      "curated": true,
+      "summary": "List posts for an organization, filtered and sorted, with cursor pagination."
+    },
+    {
+      "name": "buffer_move_post_in_queue",
+      "group": "Posts",
+      "access": "write",
+      "curated": true,
+      "summary": "Move a QUEUED post to the top (next available slot) or bottom (last slot) of its channel's queue."
+    },
+    {
+      "name": "buffer_list_post_templates",
+      "group": "Templates",
+      "access": "read",
+      "curated": true,
+      "summary": "List the post templates you can use: Buffer's public templates, your organization's internal ones and your own private ones."
+    },
+    {
+      "name": "buffer_get_channel",
+      "group": "Channels",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one channel by id (the `id` from buffer_list_channels): its posting schedule (per-day times), posting goal progress, queue status, timezone, allowed actions, and service-specific metadata."
+    },
+    {
+      "name": "buffer_get_publishing_rules",
+      "group": "Channels",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the publishing rules and permissions for every connected channel in one call: which content types each channel can publish (post, story, reel, comment), which properties they support (text, image, video, document, thread, firstComment, linkAttachment, ...), and the validation rules behind them (maximum text length, image/video counts, allowed media formats, maximum file size, maximum video duration, properties that conflict or require each other), plus whether posting, insights, comments and mentions are authorized on the channel's token or need a reconnect."
+    },
+    {
+      "name": "buffer_list_channels",
+      "group": "Channels",
+      "access": "read",
+      "curated": true,
+      "summary": "List the connected social channels for an organization."
+    },
+    {
+      "name": "buffer_create_idea",
+      "group": "Ideas",
+      "access": "write",
+      "curated": true,
+      "summary": "Create an Idea, a content note in the backlog, not yet scheduled to a channel/time."
+    },
+    {
+      "name": "buffer_get_post_metrics",
+      "group": "Metrics",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the performance metrics for one post (likes, comments, shares, reach, impressions, clicks, engagementRate, …)."
+    },
+    {
+      "name": "buffer_list_ideas",
+      "group": "Ideas",
+      "access": "read",
+      "curated": true,
+      "summary": "List Ideas (the content backlog / drafts not yet assigned to a channel or time) for an organization, with cursor pagination."
+    },
+    {
+      "name": "buffer_get_account",
+      "group": "Account",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the authenticated Buffer account and the organizations it belongs to."
+    },
+    {
+      "name": "buffer_graphql",
+      "group": "Other",
+      "access": "write",
+      "curated": true,
+      "summary": "Escape hatch: run ANY Buffer GraphQL query or mutation directly, so nothing in Buffer's schema is ever out of reach."
+    },
+    {
+      "name": "buffer_graphql_query",
+      "group": "Other",
+      "access": "read",
+      "curated": true,
+      "summary": "Read-only escape hatch: run any Buffer GraphQL QUERY directly (custom field selections, fields the named tools do not select, schema introspection of one type)."
+    },
+    {
+      "name": "buffer_list_organizations",
+      "group": "Account",
+      "access": "read",
+      "curated": true,
+      "summary": "List the organizations on this account with each one's plan limits (channels, members, scheduled posts, ideas, idea groups, tags, post templates, per-channel story/thread caps) and member count."
+    },
+    {
+      "name": "buffer_list_tags",
+      "group": "Tags",
+      "access": "read",
+      "curated": true,
+      "summary": "List the organization's tags (sorted by name) with their ids, colors and lock state."
+    },
+    {
+      "name": "buffer_add_post_to_content_item",
+      "group": "Content items",
+      "access": "write",
+      "curated": false,
+      "summary": "Attach an EXISTING post to a content item so it is grouped with the item's other channel posts."
+    },
+    {
+      "name": "buffer_create_content_draft",
+      "group": "Content items",
+      "access": "write",
+      "curated": false,
+      "summary": "Start a channel-less DRAFT: write the content first and pick channels later."
+    },
+    {
+      "name": "buffer_delete_content_item",
+      "group": "Content items",
+      "access": "write",
+      "curated": false,
+      "summary": "Permanently delete a content item AND every post created from it."
+    },
+    {
+      "name": "buffer_get_content_item",
+      "group": "Content items",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one content item by id: its title, target date, tags, author, allowedActions, and either the channel-less draft or every channel post created from it (status, schedule, errors)."
+    },
+    {
+      "name": "buffer_list_content_items",
+      "group": "Content items",
+      "access": "read",
+      "curated": false,
+      "summary": "List the organization's content items (multi-channel content groups and channel-less drafts), newest first by default, each with its title, target date, tags, author and either its draft or its per-channel posts with status."
+    },
+    {
+      "name": "buffer_promote_content_draft",
+      "group": "Content items",
+      "access": "write",
+      "curated": false,
+      "summary": "Turn a channel-less draft into real channel-specific posts (one per channel) and schedule them."
+    },
+    {
+      "name": "buffer_remove_post_from_content_item",
+      "group": "Content items",
+      "access": "write",
+      "curated": false,
+      "summary": "Detach a post from its content item."
+    },
+    {
+      "name": "buffer_update_content_draft",
+      "group": "Content items",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace a channel-less draft's content IN FULL (and optionally its tags or target date)."
+    },
+    {
+      "name": "buffer_update_content_item",
+      "group": "Content items",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a content item's title or target date."
+    },
+    {
+      "name": "buffer_create_post_template",
+      "group": "Templates",
+      "access": "write",
+      "curated": false,
+      "summary": "Save a reusable post template, private to you (default) or shared with the whole organization (internal)."
+    },
+    {
+      "name": "buffer_delete_post_template",
+      "group": "Templates",
+      "access": "write",
+      "curated": false,
+      "summary": "Permanently delete a post template (your own, or an internal one if you are an organization admin or owner)."
+    },
+    {
+      "name": "buffer_get_post_template",
+      "group": "Templates",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one post template by id: its full body (with any {{placeholders}}), title, description, emoji and visibility."
+    },
+    {
+      "name": "buffer_update_post_template",
+      "group": "Templates",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a post template."
+    },
+    {
+      "name": "buffer_daily_posting_limits",
+      "group": "Channels",
+      "access": "read",
+      "curated": false,
+      "summary": "Check how many posts are already sent/scheduled against each channel's daily posting quota, for a given day."
+    },
+    {
+      "name": "buffer_aggregated_post_metrics",
+      "group": "Metrics",
+      "access": "read",
+      "curated": false,
+      "summary": "Get post metrics AGGREGATED across an organization over a date range (optionally filtered to channels/tags), the basis for a performance report."
+    },
+    {
+      "name": "buffer_list_idea_groups",
+      "group": "Ideas",
+      "access": "read",
+      "curated": false,
+      "summary": "List the Idea groups (columns/buckets that organize Ideas) for an organization."
+    },
+    {
+      "name": "buffer_list_posts_with_metrics",
+      "group": "Metrics",
+      "access": "read",
+      "curated": false,
+      "summary": "Per-post performance for many SENT posts at once: each post's text, channel, sent time, link and its metrics (reactions, comments, shares, reach, impressions, clicks, engagement rate, ..."
+    },
+    {
+      "name": "buffer_get_tag",
+      "group": "Tags",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one tag by id (name, hex color, palette color name and whether it is locked)."
+    },
+    {
+      "name": "buffer_search_instagram_audio",
+      "group": "Instagram",
+      "access": "read",
+      "curated": false,
+      "summary": "Search Instagram's audio catalog (licensed music or original sounds) through one Instagram channel, for planning Reels: returns each track's id, title, artist or creator, duration and a temporary preview link."
+    },
+    {
+      "name": "buffer_trending_instagram_audio",
+      "group": "Instagram",
+      "access": "read",
+      "curated": false,
+      "summary": "List the audio currently TRENDING on Instagram (Meta's trending list) through one Instagram channel, for picking a Reel sound: id, title, artist or creator, duration and a temporary preview link."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Post published",
+      "description": "A scheduled post goes out to one of the connected social channels."
+    },
+    {
+      "label": "Post failed to publish",
+      "description": "A post could not be delivered to its channel and is marked failed."
+    },
+    {
+      "label": "Post scheduled",
+      "description": "A new post is added to the queue or scheduled for a set time."
+    },
+    {
+      "label": "Draft created",
+      "description": "Someone saves a new draft post instead of scheduling it."
+    },
+    {
+      "label": "Idea added",
+      "description": "A new idea is added to the content backlog."
+    },
+    {
+      "label": "Idea column added",
+      "description": "A new column or bucket is added to the ideas board."
+    },
+    {
+      "label": "Channel connected",
+      "description": "A new social channel is connected to the Buffer organization."
+    },
+    {
+      "label": "Channel disconnected",
+      "description": "A channel is removed or stops being usable for publishing."
+    },
+    {
+      "label": "Channel hit its daily limit",
+      "description": "A channel uses up the number of posts it is allowed to send in one day."
+    },
+    {
+      "label": "Engagement crossed a target",
+      "description": "Total engagement across posts rises above or falls below a set number."
+    }
+  ],
+  "fields": [
+    {
+      "label": "Personal API key",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://developers.buffer.com",
+  "prompts": [
+    {
+      "prompt": "Show me engagement across all channels for the last 30 days",
+      "tools": [
+        "get_account",
+        "list_channels",
+        "aggregated_post_metrics"
+      ],
+      "answer": "Over the last 30 days you posted 86 times across 5 channels, with 41,200 impressions and 2,310 engagements. LinkedIn has the best engagement rate at 5.4%, then Instagram at 4.1%. X trails at 1.2%."
+    },
+    {
+      "prompt": "Rank last month's LinkedIn posts by clicks and save the best one as a reusable template",
+      "tools": [
+        "list_channels",
+        "list_posts_with_metrics",
+        "create_post_template"
+      ],
+      "answer": "Done. Last month's LinkedIn posts are ranked by clicks. The top one, the pricing update announcement, got 412 clicks, and it is now saved as a reusable template named LinkedIn Top Performer."
+    },
+    {
+      "prompt": "Announce our pricing update on LinkedIn, X and Instagram, with copy that fits each network's limits",
+      "tools": [
+        "list_channels",
+        "get_publishing_rules",
+        "create_multichannel_post"
+      ],
+      "answer": "Done. The pricing update announcement is queued on LinkedIn, X and Instagram. The X version is 258 characters, LinkedIn's has a longer intro, and Instagram's has hashtags. All three publish Tuesday at 9am."
+    },
+    {
+      "prompt": "Which ideas in the backlog haven't been turned into scheduled posts?",
+      "tools": [
+        "list_idea_groups",
+        "list_ideas",
+        "list_posts"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Buffer?",
+      "a": "Yes. Awwtomation hosts a Buffer MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Buffer to Claude?",
+      "a": "Connect Buffer in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Buffer with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Buffer. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Buffer?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Do I need a Buffer OAuth app or developer credentials to connect?",
+      "a": "No. Buffer connects with a personal API key, so there is no OAuth app, client secret, or redirect URL to set up. Generate one in the Buffer app under Settings → API → Personal Keys → + New Key, which is available on every plan, then paste it into the Personal API key field. Whatever permissions you give the key are the permissions the agent inherits, so a read-only key stays read-only no matter what you ask for."
+    },
+    {
+      "q": "Which social channels can the agent actually publish to?",
+      "a": "Every channel already connected to the Buffer account that owns the key: Twitter/X, Instagram, Facebook, LinkedIn, TikTok, YouTube, Pinterest, Threads, Bluesky, Mastodon, Google Business and the others Buffer supports. list_channels enumerates them for an organization, and get_channel returns a single channel's per-day posting schedule along with the actions it allows. Connecting a brand new channel is still done in Buffer itself, though a Channel connected trigger fires when it happens."
+    },
+    {
+      "q": "Can one call publish the same post to every channel?",
+      "a": "Yes. create_multichannel_post creates one Buffer content item holding a separate post for each channel, so LinkedIn, X and Instagram can each get their own text, media and timing from a single call. Validation is all-or-nothing: if any variant breaks a channel's rules, nothing is created and every problem comes back with the channel that caused it. Run get_publishing_rules first to see each channel's text length, media count, format and file size limits. Buffer marks content items as experimental in its API."
+    }
+  ]
+}

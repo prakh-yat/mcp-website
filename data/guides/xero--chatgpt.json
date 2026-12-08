@@ -1,0 +1,115 @@
+{
+  "server": "xero",
+  "serverName": "Xero",
+  "logo": "/connections/xero.svg",
+  "color": "#179dbc",
+  "client": "chatgpt",
+  "clientName": "ChatGPT",
+  "seoTitle": "Connect Xero to ChatGPT: MCP Connector Setup | Awwtomation",
+  "description": "Connect Xero to ChatGPT with one hosted MCP URL: read-only access, the full Xero tool catalogue and tested prompts. Start free.",
+  "h1": "Connect Xero to ChatGPT",
+  "keyword": "how to connect xero to chatgpt?",
+  "answer": "Connect Xero in Awwtomation, add https://app.awwtomation.com/mcp to ChatGPT as a remote MCP server with OAuth, approve the consent screen, then ask a read-only question. No local install; Xero credentials stay on Awwtomation's server.",
+  "connectStep": "Register your own Xero OAuth app, paste its Client ID and Client Secret, authorize once in the browser, then pick which organizations the connection covers and the workspace each belongs to.",
+  "steps": [
+    {
+      "title": "Open Plugins",
+      "text": "In ChatGPT on the web, go to Plugins, select + and choose Add custom MCP server. There is no Developer mode to switch on first."
+    },
+    {
+      "title": "Add the Awwtomation URL",
+      "text": "Name it Awwtomation, add a description if you want one, and paste the server URL under Connection.",
+      "code": {
+        "label": "Server URL",
+        "value": "https://app.awwtomation.com/mcp"
+      }
+    },
+    {
+      "title": "Choose OAuth and create it",
+      "text": "Set authentication to OAuth. Read the risk warning, tick I understand and want to continue, then select Create as a plugin."
+    },
+    {
+      "title": "Install and sign in",
+      "text": "Review the tools, install the plugin and sign in to Awwtomation when asked. Tick only the connectors ChatGPT should reach."
+    },
+    {
+      "title": "Use it in a chat",
+      "text": "Start a new chat, type @, select Awwtomation and ask the first-check prompt below."
+    }
+  ],
+  "prompts": [
+    {
+      "role": "first_check",
+      "text": "Which invoices are more than 30 days overdue, and who do I chase?",
+      "tools": [
+        "xero_get_invoices",
+        "xero_get_contacts"
+      ]
+    },
+    {
+      "role": "prompt",
+      "text": "Show aged receivables by contact.",
+      "tools": [
+        "xero_get_report_aged_receivables_by_contact"
+      ]
+    },
+    {
+      "role": "prompt",
+      "text": "Profit and loss this month against last month, with the biggest movers explained.",
+      "tools": [
+        "xero_get_report_profit_and_loss"
+      ]
+    },
+    {
+      "role": "prompt",
+      "text": "Do any payments logged this month not match an invoice or credit note?",
+      "tools": [
+        "xero_get_payments",
+        "xero_get_invoices",
+        "xero_get_credit_notes"
+      ]
+    }
+  ],
+  "nativePrompt": {
+    "text": "Show aged receivables by contact. Summarize the answer as a weekly update for my team.",
+    "why": "ChatGPT is where the numbers become the update your team reads.",
+    "tools": [
+      "xero_get_report_aged_receivables_by_contact"
+    ]
+  },
+  "writeExample": {
+    "text": "Email invoice INV-0042 to the customer.",
+    "tools": [
+      "xero_get_invoice",
+      "xero_email_invoice"
+    ]
+  },
+  "multiAccount": "One Xero connection can cover several organizations; you pick them when you authorize.",
+  "troubleshooting": [
+    "Xero tools are missing: the Awwtomation consent screen was approved without Xero ticked. Sign in again from ChatGPT and tick Xero.",
+    "Answers come from the wrong Xero account: the connection was authorized against another one. Ask ChatGPT to run list_connections to see which Xero account it reached.",
+    "ChatGPT says it has no tool for the job: the tool sits outside the curated default set. Ask ChatGPT to use xero_search_tools to find it."
+  ],
+  "faq": [
+    {
+      "q": "Is there an official Xero connector for ChatGPT?",
+      "a": "Xero's official MCP server exist. Awwtomation adds several Xero accounts behind one URL, read-only teammates, and Xero next to every other tool you connect."
+    },
+    {
+      "q": "Can ChatGPT change my Xero data?",
+      "a": "Only if you allow it. Connections start read-only; write tools are switched on per client on the consent screen."
+    },
+    {
+      "q": "Can I connect more than one Xero account?",
+      "a": "One Xero connection can cover several organizations; you pick them when you authorize. Every connection appears under one Awwtomation URL, so the assistant can compare accounts in one answer."
+    },
+    {
+      "q": "What does it cost?",
+      "a": "The Free plan covers read-only tools and two connections. Paid plans add workspaces, connections and write actions."
+    },
+    {
+      "q": "Which ChatGPT plan do I need?",
+      "a": "OpenAI lists custom MCP servers with reads and writes for Business, Enterprise and Edu on the web, and with read and fetch only for Pro. Free, Go and Plus are not listed. On Business, only admins and owners create and publish the plugin, and members use it once it is published."
+    }
+  ]
+}

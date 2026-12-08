@@ -1,0 +1,1068 @@
+{
+  "slug": "outlook-mail",
+  "name": "Outlook Mail",
+  "logo": "/connections/outlook-mail.svg",
+  "category": "ops",
+  "categoryLabel": "Operations",
+  "color": "#1848b7",
+  "seoTitle": "Outlook Mail MCP Server: Connect to Claude & ChatGPT",
+  "description": "Hosted Outlook Mail MCP server for Claude and ChatGPT. Outlook email end to end: search, read, send and reply with attachments of any size. Free plan.",
+  "h1": "Outlook Mail MCP server",
+  "tagline": "Outlook email end to end: search, read, send and reply with attachments of any size, folders and Inbox rules, categories, out of office replies, contacts and shared mailboxes.",
+  "heroSub": "Find the emails that still need an answer, reply in the thread with the file attached, move a client's mail into its folder, and switch on your out of office before a trip.",
+  "answer": "Yes, Outlook Mail works with MCP. Connect Outlook Mail to Awwtomation with a browser sign-in (OAuth), then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 126 Outlook Mail tools, read-only until you allow writes.",
+  "intro": [
+    "All of Outlook mail in Microsoft Graph for a signed-in mailbox, from messages, drafts and attachments to folders, rules, categories and contacts, plus the mailbox events Awwtomation can watch.",
+    "Teams use it to keep projects, people and schedules moving without switching tabs: the assistant reads Outlook Mail, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "Register an app in the Microsoft Entra admin center with Any Entra ID Tenant + Personal Microsoft accounts, add Awwtomation's Redirect URI under Authentication as a Web platform, copy the Application (client) ID and a client secret Value into Awwtomation, then click Sign in with Microsoft and approve access on Microsoft's own page.",
+  "boundaryStep": "send_email, reply_to_message, forward_message and delete_message act the moment the AI calls them. New connections start read-only, only clients ticked on the Awwtomation consent screen reach your mailbox, and other mailboxes stay out of reach unless you allow shared mailboxes.",
+  "stats": {
+    "tools": 126,
+    "read": 62,
+    "write": 64,
+    "groups": 13,
+    "triggers": 16
+  },
+  "groups": [
+    "Messages",
+    "Contact folders",
+    "Mail folders",
+    "Extensions",
+    "Contacts",
+    "Attachments",
+    "Categories",
+    "Focused inbox",
+    "Mailbox settings",
+    "Message rules",
+    "Subscriptions",
+    "Profile"
+  ],
+  "tools": [
+    {
+      "name": "outlook_mail_batch_read",
+      "group": "Messages",
+      "access": "read",
+      "curated": true,
+      "summary": "Run up to 20 read (GET) requests in one Microsoft Graph $batch, e.g. several messages by id: [{ \"url\": \"/me/messages/ID1?$select=subject,from,bodyPreview\" }, ...]."
+    },
+    {
+      "name": "outlook_mail_create_draft",
+      "group": "Messages",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a draft message (nothing is sent)."
+    },
+    {
+      "name": "outlook_mail_create_reply_draft",
+      "group": "Messages",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a reply draft to the sender (nothing is sent), already threaded with the original."
+    },
+    {
+      "name": "outlook_mail_delete_message",
+      "group": "Messages",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete a message: it moves to Deleted Items (it can be recovered there)."
+    },
+    {
+      "name": "outlook_mail_forward_message",
+      "group": "Messages",
+      "access": "write",
+      "curated": true,
+      "summary": "Forward a message now."
+    },
+    {
+      "name": "outlook_mail_forward_with_attachments",
+      "group": "Messages",
+      "access": "write",
+      "curated": true,
+      "summary": "Forward a message with extra files attached: creates the forward draft (the original's attachments come along), adds the files, then sends it, or leaves it as a draft with draftOnly."
+    },
+    {
+      "name": "outlook_mail_get_conversation",
+      "group": "Messages",
+      "access": "read",
+      "curated": true,
+      "summary": "Read a whole email thread, oldest first: each message's sender, recipients, date and its own new text (without the quoted history)."
+    },
+    {
+      "name": "outlook_mail_get_message",
+      "group": "Messages",
+      "access": "read",
+      "curated": true,
+      "summary": "Read one message: sender, recipients, subject, the body (as plain text by default; bodyFormat html for HTML), dates, flags and the list of its attachments."
+    },
+    {
+      "name": "outlook_mail_inbox_overview",
+      "group": "Messages",
+      "access": "read",
+      "curated": true,
+      "summary": "A quick look at the mailbox: Inbox unread and total counts, how many messages are flagged, the newest unread messages (compact), and whether automatic replies (out of office) are on."
+    },
+    {
+      "name": "outlook_mail_list_folder_messages",
+      "group": "Messages",
+      "access": "read",
+      "curated": true,
+      "summary": "List the messages in one folder."
+    },
+    {
+      "name": "outlook_mail_list_messages",
+      "group": "Messages",
+      "access": "read",
+      "curated": true,
+      "summary": "List messages across the whole mailbox (every folder, newest first)."
+    },
+    {
+      "name": "outlook_mail_move_message",
+      "group": "Messages",
+      "access": "write",
+      "curated": true,
+      "summary": "Move a message to another folder (archive it, file it, or move it out of Junk)."
+    },
+    {
+      "name": "outlook_mail_move_messages",
+      "group": "Messages",
+      "access": "write",
+      "curated": true,
+      "summary": "Move up to 50 messages to a folder in one call (archive them, file them, move them out of Junk)."
+    },
+    {
+      "name": "outlook_mail_reply_all_to_message",
+      "group": "Messages",
+      "access": "write",
+      "curated": true,
+      "summary": "Reply to the sender and every recipient now."
+    },
+    {
+      "name": "outlook_mail_reply_to_message",
+      "group": "Messages",
+      "access": "write",
+      "curated": true,
+      "summary": "Reply to the sender now (threaded with the original, saved in Sent Items)."
+    },
+    {
+      "name": "outlook_mail_reply_with_attachments",
+      "group": "Messages",
+      "access": "write",
+      "curated": true,
+      "summary": "Reply (or reply all) to a message with files attached: creates the threaded reply draft, adds the files (any size up to 150 MB each), then sends it, or leaves it as a draft with draftOnly."
+    },
+    {
+      "name": "outlook_mail_search_messages",
+      "group": "Messages",
+      "access": "read",
+      "curated": true,
+      "summary": "Find messages: by words (sender, subject and body), sender, recipient, subject, folder (name or path), date range, unread, flagged, attachments or importance."
+    },
+    {
+      "name": "outlook_mail_send_draft",
+      "group": "Messages",
+      "access": "write",
+      "curated": true,
+      "summary": "Send a draft."
+    },
+    {
+      "name": "outlook_mail_send_email",
+      "group": "Messages",
+      "access": "write",
+      "curated": true,
+      "summary": "Send a new email (or save it as a draft with draftOnly: true), with attachments of any size up to 150 MB each: small ones go with the message, large ones are uploaded in parts."
+    },
+    {
+      "name": "outlook_mail_update_message",
+      "group": "Messages",
+      "access": "write",
+      "curated": true,
+      "summary": "Change a message: mark read or unread, flag it, set categories or importance, or edit a draft's subject, body and recipients."
+    },
+    {
+      "name": "outlook_mail_update_messages",
+      "group": "Messages",
+      "access": "write",
+      "curated": true,
+      "summary": "Change up to 50 messages at once: mark read or unread, flag or complete, set or add categories (names from outlook_mail_list_categories), set importance."
+    },
+    {
+      "name": "outlook_mail_create_folder",
+      "group": "Mail folders",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a top-level mail folder."
+    },
+    {
+      "name": "outlook_mail_find_folder",
+      "group": "Mail folders",
+      "access": "read",
+      "curated": true,
+      "summary": "Find a mail folder by name or path and get its id, path, unread and total counts."
+    },
+    {
+      "name": "outlook_mail_get_folder",
+      "group": "Mail folders",
+      "access": "read",
+      "curated": true,
+      "summary": "One mail folder with its unreadItemCount, totalItemCount and childFolderCount."
+    },
+    {
+      "name": "outlook_mail_list_child_folders",
+      "group": "Mail folders",
+      "access": "read",
+      "curated": true,
+      "summary": "List the subfolders of a mail folder."
+    },
+    {
+      "name": "outlook_mail_list_folders",
+      "group": "Mail folders",
+      "access": "read",
+      "curated": true,
+      "summary": "List the top-level mail folders (Inbox, Drafts, Sent Items, Deleted Items, Archive, Junk Email and your own) with unreadItemCount and totalItemCount."
+    },
+    {
+      "name": "outlook_mail_create_contact",
+      "group": "Contacts",
+      "access": "write",
+      "curated": true,
+      "summary": "Create an Outlook contact."
+    },
+    {
+      "name": "outlook_mail_get_contact",
+      "group": "Contacts",
+      "access": "read",
+      "curated": true,
+      "summary": "One contact with every detail."
+    },
+    {
+      "name": "outlook_mail_list_contacts",
+      "group": "Contacts",
+      "access": "read",
+      "curated": true,
+      "summary": "List the user's Outlook contacts (default contact folder): names, email addresses, phones, company."
+    },
+    {
+      "name": "outlook_mail_update_contact",
+      "group": "Contacts",
+      "access": "write",
+      "curated": true,
+      "summary": "Change a contact: send only the fields that change."
+    },
+    {
+      "name": "outlook_mail_add_attachment",
+      "group": "Attachments",
+      "access": "write",
+      "curated": true,
+      "summary": "Attach a file under 3 MB (or another Outlook item, or a link) to a draft."
+    },
+    {
+      "name": "outlook_mail_get_attachment",
+      "group": "Attachments",
+      "access": "read",
+      "curated": true,
+      "summary": "One attachment with its content: a file's contentBytes (base64), an attached message or event (with $expand=microsoft.graph.itemattachment/item), or a link."
+    },
+    {
+      "name": "outlook_mail_list_attachments",
+      "group": "Attachments",
+      "access": "read",
+      "curated": true,
+      "summary": "List a message's attachments: id, name, contentType, size, isInline (file contents are left out)."
+    },
+    {
+      "name": "outlook_mail_read_attachment",
+      "group": "Attachments",
+      "access": "read",
+      "curated": true,
+      "summary": "Read an attachment: the text of documents (Word .docx, PowerPoint .pptx, Excel .xlsx, .txt, .csv, .html, .json, .ics), an attached email (its sender, subject and body), or an image (returned as the image)."
+    },
+    {
+      "name": "outlook_mail_create_message_rule",
+      "group": "Message rules",
+      "access": "write",
+      "curated": true,
+      "summary": "Create an Inbox rule that files, flags, categorizes, deletes or forwards incoming mail."
+    },
+    {
+      "name": "outlook_mail_get_mailbox_settings",
+      "group": "Mailbox settings",
+      "access": "read",
+      "curated": true,
+      "summary": "Mailbox settings: automatic replies (out of office), time zone, language, date and time format, working hours, and the mailbox purpose (user or shared)."
+    },
+    {
+      "name": "outlook_mail_list_categories",
+      "group": "Categories",
+      "access": "read",
+      "curated": true,
+      "summary": "List the user's Outlook categories (name and color)."
+    },
+    {
+      "name": "outlook_mail_list_message_rules",
+      "group": "Message rules",
+      "access": "read",
+      "curated": true,
+      "summary": "List the Inbox rules (what each one matches and does, in the order they run)."
+    },
+    {
+      "name": "outlook_mail_set_automatic_replies",
+      "group": "Mailbox settings",
+      "access": "write",
+      "curated": true,
+      "summary": "Turn automatic replies (out of office) on, off, or on for a period, with the reply text."
+    },
+    {
+      "name": "outlook_mail_update_mailbox_settings",
+      "group": "Mailbox settings",
+      "access": "write",
+      "curated": true,
+      "summary": "Change mailbox settings: automatic replies, time zone, language, date and time format, working hours."
+    },
+    {
+      "name": "outlook_mail_get_profile",
+      "group": "Profile",
+      "access": "read",
+      "curated": true,
+      "summary": "The signed-in user's profile: displayName, mail, userPrincipalName, id, jobTitle, preferredLanguage."
+    },
+    {
+      "name": "outlook_mail_find_people",
+      "group": "People",
+      "access": "read",
+      "curated": true,
+      "summary": "Find people the user works or corresponds with, ranked by relevance: colleagues, frequent contacts and saved contacts."
+    },
+    {
+      "name": "outlook_mail_copy_message",
+      "group": "Messages",
+      "access": "write",
+      "curated": false,
+      "summary": "Copy a message to another folder; returns the copy."
+    },
+    {
+      "name": "outlook_mail_count_folder_messages",
+      "group": "Messages",
+      "access": "read",
+      "curated": false,
+      "summary": "Count the messages in a folder; with $filter=isRead eq false, the unread ones."
+    },
+    {
+      "name": "outlook_mail_count_messages",
+      "group": "Messages",
+      "access": "read",
+      "curated": false,
+      "summary": "Count messages across the mailbox; with $filter (e.g. isRead eq false) counts only matching ones."
+    },
+    {
+      "name": "outlook_mail_create_draft_from_mime",
+      "group": "Messages",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a draft from a complete MIME message (an .eml), base64-encoded."
+    },
+    {
+      "name": "outlook_mail_create_draft_in_folder",
+      "group": "Messages",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a message in a specific folder (a draft unless the folder is not Drafts, which files a copy there)."
+    },
+    {
+      "name": "outlook_mail_create_forward_draft",
+      "group": "Messages",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a draft that forwards the message (nothing is sent)."
+    },
+    {
+      "name": "outlook_mail_create_reply_all_draft",
+      "group": "Messages",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a reply-all draft (nothing is sent)."
+    },
+    {
+      "name": "outlook_mail_get_mail_tips",
+      "group": "Messages",
+      "access": "read",
+      "curated": false,
+      "summary": "Before sending, check recipients: automatic replies (out of office), full mailboxes, external recipients, moderation, delivery restrictions, maximum message size."
+    },
+    {
+      "name": "outlook_mail_get_message_mime",
+      "group": "Messages",
+      "access": "read",
+      "curated": false,
+      "summary": "The message as raw MIME (RFC 822 text, the .eml format), with every header."
+    },
+    {
+      "name": "outlook_mail_list_folder_message_changes",
+      "group": "Messages",
+      "access": "read",
+      "curated": false,
+      "summary": "Messages added, changed or deleted in one folder since the last call (change tracking)."
+    },
+    {
+      "name": "outlook_mail_permanently_delete_message",
+      "group": "Messages",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a message for good (it skips Deleted Items and cannot be restored by the user)."
+    },
+    {
+      "name": "outlook_mail_send_mail",
+      "group": "Messages",
+      "access": "write",
+      "curated": false,
+      "summary": "Send a new message in Graph's own shape { message, saveToSentItems }."
+    },
+    {
+      "name": "outlook_mail_send_mime_message",
+      "group": "Messages",
+      "access": "write",
+      "curated": false,
+      "summary": "Send a complete MIME message (an .eml), base64-encoded."
+    },
+    {
+      "name": "outlook_mail_count_contact_child_folders",
+      "group": "Contact folders",
+      "access": "read",
+      "curated": false,
+      "summary": "Count the folders inside a contact folder."
+    },
+    {
+      "name": "outlook_mail_count_contact_folders",
+      "group": "Contact folders",
+      "access": "read",
+      "curated": false,
+      "summary": "Count the contact folders."
+    },
+    {
+      "name": "outlook_mail_count_folder_contacts",
+      "group": "Contact folders",
+      "access": "read",
+      "curated": false,
+      "summary": "Count the contacts in one contact folder."
+    },
+    {
+      "name": "outlook_mail_create_contact_child_folder",
+      "group": "Contact folders",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a folder inside a contact folder."
+    },
+    {
+      "name": "outlook_mail_create_contact_folder",
+      "group": "Contact folders",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a contact folder."
+    },
+    {
+      "name": "outlook_mail_create_contact_in_folder",
+      "group": "Contact folders",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a contact in a specific contact folder."
+    },
+    {
+      "name": "outlook_mail_delete_contact_folder",
+      "group": "Contact folders",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a contact folder and its contacts."
+    },
+    {
+      "name": "outlook_mail_get_contact_folder",
+      "group": "Contact folders",
+      "access": "read",
+      "curated": false,
+      "summary": "One contact folder."
+    },
+    {
+      "name": "outlook_mail_list_contact_child_folders",
+      "group": "Contact folders",
+      "access": "read",
+      "curated": false,
+      "summary": "List the folders inside a contact folder."
+    },
+    {
+      "name": "outlook_mail_list_contact_folder_changes",
+      "group": "Contact folders",
+      "access": "read",
+      "curated": false,
+      "summary": "Contact folders added, changed or removed since the last call; pass the @odata.deltaLink as cursor next time."
+    },
+    {
+      "name": "outlook_mail_list_contact_folders",
+      "group": "Contact folders",
+      "access": "read",
+      "curated": false,
+      "summary": "List the contact folders."
+    },
+    {
+      "name": "outlook_mail_list_folder_contact_changes",
+      "group": "Contact folders",
+      "access": "read",
+      "curated": false,
+      "summary": "Contacts added, changed or removed in one contact folder since the last call; pass the @odata.deltaLink as cursor next time."
+    },
+    {
+      "name": "outlook_mail_list_folder_contacts",
+      "group": "Contact folders",
+      "access": "read",
+      "curated": false,
+      "summary": "List the contacts in one contact folder."
+    },
+    {
+      "name": "outlook_mail_permanently_delete_contact_folder",
+      "group": "Contact folders",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a contact folder and its contacts for good."
+    },
+    {
+      "name": "outlook_mail_update_contact_folder",
+      "group": "Contact folders",
+      "access": "write",
+      "curated": false,
+      "summary": "Rename a contact folder."
+    },
+    {
+      "name": "outlook_mail_copy_folder",
+      "group": "Mail folders",
+      "access": "write",
+      "curated": false,
+      "summary": "Copy a folder (with its contents) into another folder."
+    },
+    {
+      "name": "outlook_mail_count_child_folders",
+      "group": "Mail folders",
+      "access": "read",
+      "curated": false,
+      "summary": "Count the subfolders of a mail folder."
+    },
+    {
+      "name": "outlook_mail_count_folders",
+      "group": "Mail folders",
+      "access": "read",
+      "curated": false,
+      "summary": "Count the top-level mail folders."
+    },
+    {
+      "name": "outlook_mail_create_child_folder",
+      "group": "Mail folders",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a folder inside another folder, or a search folder."
+    },
+    {
+      "name": "outlook_mail_delete_folder",
+      "group": "Mail folders",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a mail folder and everything in it (it moves to Deleted Items)."
+    },
+    {
+      "name": "outlook_mail_list_folder_changes",
+      "group": "Mail folders",
+      "access": "read",
+      "curated": false,
+      "summary": "Folders added, changed or removed since the last call (change tracking)."
+    },
+    {
+      "name": "outlook_mail_move_folder",
+      "group": "Mail folders",
+      "access": "write",
+      "curated": false,
+      "summary": "Move a folder (with its contents) into another folder."
+    },
+    {
+      "name": "outlook_mail_permanently_delete_folder",
+      "group": "Mail folders",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a folder and its contents for good (they skip Deleted Items)."
+    },
+    {
+      "name": "outlook_mail_update_folder",
+      "group": "Mail folders",
+      "access": "write",
+      "curated": false,
+      "summary": "Rename a mail folder."
+    },
+    {
+      "name": "outlook_mail_count_contact_extensions",
+      "group": "Extensions",
+      "access": "read",
+      "curated": false,
+      "summary": "Count the open extensions on a contact."
+    },
+    {
+      "name": "outlook_mail_count_message_extensions",
+      "group": "Extensions",
+      "access": "read",
+      "curated": false,
+      "summary": "Count the open extensions on a message."
+    },
+    {
+      "name": "outlook_mail_create_contact_extension",
+      "group": "Extensions",
+      "access": "write",
+      "curated": false,
+      "summary": "Store custom app data on a contact as an open extension."
+    },
+    {
+      "name": "outlook_mail_create_message_extension",
+      "group": "Extensions",
+      "access": "write",
+      "curated": false,
+      "summary": "Store custom app data on a message as an open extension."
+    },
+    {
+      "name": "outlook_mail_delete_contact_extension",
+      "group": "Extensions",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove an open extension from a contact."
+    },
+    {
+      "name": "outlook_mail_delete_message_extension",
+      "group": "Extensions",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove an open extension from a message."
+    },
+    {
+      "name": "outlook_mail_get_contact_extension",
+      "group": "Extensions",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one open extension on a contact."
+    },
+    {
+      "name": "outlook_mail_get_message_extension",
+      "group": "Extensions",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one open extension on a message."
+    },
+    {
+      "name": "outlook_mail_list_contact_extensions",
+      "group": "Extensions",
+      "access": "read",
+      "curated": false,
+      "summary": "List the open extensions (custom app data) on a contact."
+    },
+    {
+      "name": "outlook_mail_list_message_extensions",
+      "group": "Extensions",
+      "access": "read",
+      "curated": false,
+      "summary": "List the open extensions (custom app data) stored on a message."
+    },
+    {
+      "name": "outlook_mail_update_contact_extension",
+      "group": "Extensions",
+      "access": "write",
+      "curated": false,
+      "summary": "Change the data of an open extension on a contact."
+    },
+    {
+      "name": "outlook_mail_update_message_extension",
+      "group": "Extensions",
+      "access": "write",
+      "curated": false,
+      "summary": "Change the data of an open extension on a message."
+    },
+    {
+      "name": "outlook_mail_count_contacts",
+      "group": "Contacts",
+      "access": "read",
+      "curated": false,
+      "summary": "Count the contacts in the default contact folder."
+    },
+    {
+      "name": "outlook_mail_delete_contact",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a contact (it moves to Deleted Items)."
+    },
+    {
+      "name": "outlook_mail_get_contact_photo",
+      "group": "Contacts",
+      "access": "read",
+      "curated": false,
+      "summary": "A contact's photo, returned as an image."
+    },
+    {
+      "name": "outlook_mail_get_contact_photo_info",
+      "group": "Contacts",
+      "access": "read",
+      "curated": false,
+      "summary": "A contact photo's size and type."
+    },
+    {
+      "name": "outlook_mail_permanently_delete_contact",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a contact for good."
+    },
+    {
+      "name": "outlook_mail_set_contact_photo",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Upload a contact's photo (JPEG or PNG, base64)."
+    },
+    {
+      "name": "outlook_mail_count_attachments",
+      "group": "Attachments",
+      "access": "read",
+      "curated": false,
+      "summary": "Count a message's attachments (inline images included)."
+    },
+    {
+      "name": "outlook_mail_create_attachment_upload_session",
+      "group": "Attachments",
+      "access": "write",
+      "curated": false,
+      "summary": "Start uploading a file of 3 MB to 150 MB to a draft."
+    },
+    {
+      "name": "outlook_mail_delete_attachment",
+      "group": "Attachments",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove an attachment from a draft."
+    },
+    {
+      "name": "outlook_mail_get_attachment_raw",
+      "group": "Attachments",
+      "access": "read",
+      "curated": false,
+      "summary": "The raw content of an attachment: a file's bytes, or an attached message as MIME (.eml) text."
+    },
+    {
+      "name": "outlook_mail_count_categories",
+      "group": "Categories",
+      "access": "read",
+      "curated": false,
+      "summary": "Count the user's Outlook categories."
+    },
+    {
+      "name": "outlook_mail_count_focused_inbox_overrides",
+      "group": "Focused inbox",
+      "access": "read",
+      "curated": false,
+      "summary": "Count the Focused Inbox sender overrides."
+    },
+    {
+      "name": "outlook_mail_count_message_rules",
+      "group": "Message rules",
+      "access": "read",
+      "curated": false,
+      "summary": "Count the Inbox rules."
+    },
+    {
+      "name": "outlook_mail_create_category",
+      "group": "Categories",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an Outlook category with a color."
+    },
+    {
+      "name": "outlook_mail_create_focused_inbox_override",
+      "group": "Focused inbox",
+      "access": "write",
+      "curated": false,
+      "summary": "Always put a sender's mail in Focused (or in Other)."
+    },
+    {
+      "name": "outlook_mail_create_subscription",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Ask Microsoft to call an HTTPS webhook when mail or contacts change (new message in the Inbox, for example)."
+    },
+    {
+      "name": "outlook_mail_delete_category",
+      "group": "Categories",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an Outlook category from the list (messages keep the name as plain text)."
+    },
+    {
+      "name": "outlook_mail_delete_focused_inbox_override",
+      "group": "Focused inbox",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a sender override (Outlook goes back to sorting that sender itself)."
+    },
+    {
+      "name": "outlook_mail_delete_message_rule",
+      "group": "Message rules",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an Inbox rule."
+    },
+    {
+      "name": "outlook_mail_delete_subscription",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Stop a change-notification subscription."
+    },
+    {
+      "name": "outlook_mail_get_category",
+      "group": "Categories",
+      "access": "read",
+      "curated": false,
+      "summary": "One Outlook category."
+    },
+    {
+      "name": "outlook_mail_get_focused_inbox_override",
+      "group": "Focused inbox",
+      "access": "read",
+      "curated": false,
+      "summary": "One Focused Inbox sender override."
+    },
+    {
+      "name": "outlook_mail_get_message_rule",
+      "group": "Message rules",
+      "access": "read",
+      "curated": false,
+      "summary": "One Inbox rule."
+    },
+    {
+      "name": "outlook_mail_get_subscription",
+      "group": "Subscriptions",
+      "access": "read",
+      "curated": false,
+      "summary": "One change-notification subscription."
+    },
+    {
+      "name": "outlook_mail_list_focused_inbox_overrides",
+      "group": "Focused inbox",
+      "access": "read",
+      "curated": false,
+      "summary": "List the senders whose mail always goes to Focused or to Other in the Focused Inbox."
+    },
+    {
+      "name": "outlook_mail_list_subscriptions",
+      "group": "Subscriptions",
+      "access": "read",
+      "curated": false,
+      "summary": "List the change-notification subscriptions this app holds for the signed-in user."
+    },
+    {
+      "name": "outlook_mail_list_supported_languages",
+      "group": "Mailbox settings",
+      "access": "read",
+      "curated": false,
+      "summary": "The languages the mailbox supports (locale codes for mailbox settings)."
+    },
+    {
+      "name": "outlook_mail_list_supported_time_zones",
+      "group": "Mailbox settings",
+      "access": "read",
+      "curated": false,
+      "summary": "The time zones the mailbox supports (Windows names), for mailbox settings and automatic replies."
+    },
+    {
+      "name": "outlook_mail_list_supported_time_zones_in_standard",
+      "group": "Mailbox settings",
+      "access": "read",
+      "curated": false,
+      "summary": "The supported time zones in one naming standard: timeZoneStandard Windows or Iana."
+    },
+    {
+      "name": "outlook_mail_reauthorize_subscription",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Reauthorize a subscription after Microsoft sent a reauthorizationRequired lifecycle notification."
+    },
+    {
+      "name": "outlook_mail_renew_subscription",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Extend a subscription (new expirationDateTime, at most 10,080 minutes ahead for Outlook) or change its notificationUrl."
+    },
+    {
+      "name": "outlook_mail_update_category",
+      "group": "Categories",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a category's color (its name cannot be changed)."
+    },
+    {
+      "name": "outlook_mail_update_focused_inbox_override",
+      "group": "Focused inbox",
+      "access": "write",
+      "curated": false,
+      "summary": "Switch a sender override between Focused and Other."
+    },
+    {
+      "name": "outlook_mail_update_message_rule",
+      "group": "Message rules",
+      "access": "write",
+      "curated": false,
+      "summary": "Change an Inbox rule: rename it, turn it on or off, change its order, conditions or actions."
+    },
+    {
+      "name": "outlook_mail_translate_ids",
+      "group": "Profile",
+      "access": "read",
+      "curated": false,
+      "summary": "Convert Outlook item ids between formats (Graph REST ids, immutable ids, EWS ids, entry ids), up to 1000 at once."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Email received",
+      "description": "A new message lands in the connected mailbox's Inbox."
+    },
+    {
+      "label": "Email changed",
+      "description": "A message is marked read or unread, flagged, categorized or edited."
+    },
+    {
+      "label": "Email deleted",
+      "description": "A message is deleted from the connected mailbox."
+    },
+    {
+      "label": "Email sent",
+      "description": "A message is sent from the connected mailbox and saved in Sent Items."
+    },
+    {
+      "label": "Contact created",
+      "description": "A new Outlook contact is saved in the mailbox."
+    },
+    {
+      "label": "Email received from a watched sender",
+      "description": "A message arrives from an address or domain you are watching."
+    },
+    {
+      "label": "Email with an attachment received",
+      "description": "A message carrying a file attachment arrives."
+    },
+    {
+      "label": "High importance email received",
+      "description": "A message marked high importance arrives."
+    },
+    {
+      "label": "Email flagged",
+      "description": "A message is flagged for follow-up."
+    },
+    {
+      "label": "Draft created",
+      "description": "A new draft is saved in the Drafts folder."
+    },
+    {
+      "label": "Folder created",
+      "description": "A new mail folder is added to the mailbox."
+    },
+    {
+      "label": "Inbox rule created",
+      "description": "A new Inbox rule is set up to sort, forward or flag mail."
+    }
+  ],
+  "fields": [
+    {
+      "label": "Application (client) ID",
+      "required": true
+    },
+    {
+      "label": "Client secret Value",
+      "required": true
+    },
+    {
+      "label": "Directory (tenant) ID",
+      "required": false
+    },
+    {
+      "label": "Shared mailbox",
+      "required": false
+    },
+    {
+      "label": "Extra access",
+      "required": false
+    }
+  ],
+  "docsUrl": "https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app",
+  "prompts": [
+    {
+      "prompt": "Which emails from this week are still unread, and which of them need a reply from me?",
+      "tools": [
+        "search_messages",
+        "get_conversation"
+      ],
+      "answer": "You have 23 unread emails from this week. 5 need a reply from you, including Priya's contract question, a vendor quote from Sam, and a meeting request from Acme that is waiting since Tuesday."
+    },
+    {
+      "prompt": "Reply to Priya's contract email with the signed PDF attached",
+      "tools": [
+        "search_messages",
+        "reply_with_attachments"
+      ],
+      "answer": "Done. Your reply to Priya's contract email went out with Signed Contract.pdf attached, and it is in the same thread."
+    },
+    {
+      "prompt": "What does the contract attached to Acme's latest email say about payment terms?",
+      "tools": [
+        "search_messages",
+        "read_attachment"
+      ],
+      "answer": "Acme's latest email attaches a services agreement. Payment is net 30 from invoice date, with a 1.5% monthly late fee, and invoices are due in full unless disputed within 10 days."
+    },
+    {
+      "prompt": "File every newsletter in my inbox older than a month into Archive and mark them read",
+      "tools": [
+        "search_messages",
+        "move_messages",
+        "update_messages"
+      ]
+    },
+    {
+      "prompt": "Turn on my out of office from Friday until next Monday and point people to Sam",
+      "tools": [
+        "set_automatic_replies"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Outlook Mail?",
+      "a": "Yes. Awwtomation hosts an Outlook Mail MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Outlook Mail to Claude?",
+      "a": "Connect Outlook Mail in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Outlook Mail with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Outlook Mail. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Outlook Mail?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "How do I connect Outlook Mail to Awwtomation?",
+      "a": "Sign in with Microsoft and approve access on Microsoft's own page, so your password never reaches Awwtomation. Today that sign-in runs through an app you register once in the Microsoft Entra admin center: pick Any Entra ID Tenant + Personal Microsoft accounts, add Awwtomation's Redirect URI under Authentication as a Web platform, then copy the Application (client) ID and a client secret Value into the connect form. Tokens renew on their own after that."
+    },
+    {
+      "q": "Does it work with personal Outlook.com accounts?",
+      "a": "Yes. Work or school accounts on Microsoft 365 and personal Microsoft accounts (Outlook.com, Hotmail, Live) both connect, as long as the app allows personal accounts. The mailbox has to live in Exchange Online: a mailbox on an on-premises Exchange server, or an account with no mailbox, is refused at connect time with a sentence that says so. Shared mailboxes need a work or school account."
+    },
+    {
+      "q": "Can the AI work in a shared mailbox like support@?",
+      "a": "Yes, two ways, both under More options and both for work or school accounts. Enter the shared mailbox's address and the whole connection becomes that mailbox, refusing any other. Or tick Shared and delegated mailboxes, and tools take a mailbox input for any mailbox your account can open. Either way an Exchange admin must have given your account Full Access to read and Send As to send."
+    }
+  ]
+}

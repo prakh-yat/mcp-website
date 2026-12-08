@@ -1,0 +1,1014 @@
+{
+  "slug": "constant-contact",
+  "name": "Constant Contact",
+  "logo": "/connections/constant-contact.svg",
+  "category": "crm",
+  "categoryLabel": "CRM & messaging",
+  "color": "#1856ed",
+  "seoTitle": "Constant Contact MCP Server: Connect to Claude & ChatGPT",
+  "description": "Hosted Constant Contact MCP server for Claude and ChatGPT. Contacts, lists, tags and segments, email campaigns with test sends and scheduling. Free plan.",
+  "h1": "Constant Contact MCP server",
+  "tagline": "Contacts, lists, tags and segments, email campaigns with test sends and scheduling, bulk imports and exports, events and reports.",
+  "heroSub": "Import a trade-show list and tag it, draft a campaign and send yourself a test, schedule it for Tuesday morning, and compare opens and clicks across last month's sends.",
+  "answer": "Yes, Constant Contact works with MCP. Connect Constant Contact to Awwtomation with a browser sign-in (OAuth), then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 122 Constant Contact tools, read-only until you allow writes.",
+  "intro": [
+    "Every Constant Contact V3 call for your own account, from contacts and campaigns to bulk activities and reports, plus the account events Awwtomation can watch.",
+    "Teams use it to work the pipeline and the inbox without switching tabs: the assistant reads Constant Contact, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "In Constant Contact's developer portal click New Application, choose Authorization Code Flow and Implicit Flow, add Awwtomation's Redirect URI, copy the app's client ID and a generated client secret into Awwtomation, then sign in with the account that made the app.",
+  "boundaryStep": "schedule_email_campaign, import_contacts_json and delete_list run the moment the AI calls them, and a send scheduled for now goes out at once. Connections start read-only; tick Constant Contact on the Awwtomation consent screen only for clients that send.",
+  "stats": {
+    "tools": 122,
+    "read": 67,
+    "write": 55,
+    "groups": 17,
+    "triggers": 10
+  },
+  "groups": [
+    "Bulk activities",
+    "Email reporting",
+    "Email campaigns",
+    "Events",
+    "Account services",
+    "Contacts",
+    "Contact lists",
+    "Email scheduling",
+    "Landing pages reporting",
+    "Segments",
+    "Contact tags",
+    "Contacts custom fields"
+  ],
+  "tools": [
+    {
+      "name": "constant_contact_add_contacts_to_lists",
+      "group": "Bulk activities",
+      "access": "write",
+      "curated": true,
+      "summary": "Add Contacts to Lists."
+    },
+    {
+      "name": "constant_contact_add_tags_to_contacts",
+      "group": "Bulk activities",
+      "access": "write",
+      "curated": true,
+      "summary": "Add Tags to Contacts."
+    },
+    {
+      "name": "constant_contact_export_contacts",
+      "group": "Bulk activities",
+      "access": "read",
+      "curated": true,
+      "summary": "Export Contacts to a File."
+    },
+    {
+      "name": "constant_contact_export_contacts_csv",
+      "group": "Bulk activities",
+      "access": "read",
+      "curated": true,
+      "summary": "Export contacts as CSV text in one call: starts the export (everyone, or only list_ids, or one segment_id), waits up to 40 seconds for it and returns the file (cut at 150,000 characters)."
+    },
+    {
+      "name": "constant_contact_get_activity",
+      "group": "Bulk activities",
+      "access": "read",
+      "curated": true,
+      "summary": "Get an Activity Status."
+    },
+    {
+      "name": "constant_contact_import_contacts_json",
+      "group": "Bulk activities",
+      "access": "write",
+      "curated": true,
+      "summary": "Import Contacts using a JSON Payload."
+    },
+    {
+      "name": "constant_contact_list_activities",
+      "group": "Bulk activities",
+      "access": "read",
+      "curated": true,
+      "summary": "Get Activity Status Collection."
+    },
+    {
+      "name": "constant_contact_remove_contacts_from_lists",
+      "group": "Bulk activities",
+      "access": "write",
+      "curated": true,
+      "summary": "Remove Contacts from Lists."
+    },
+    {
+      "name": "constant_contact_remove_tags_from_contacts",
+      "group": "Bulk activities",
+      "access": "write",
+      "curated": true,
+      "summary": "Remove Tags from Contacts."
+    },
+    {
+      "name": "constant_contact_wait_for_activity",
+      "group": "Bulk activities",
+      "access": "read",
+      "curated": true,
+      "summary": "Wait for a bulk activity (an import, export, list or tag change, or bulk delete) to finish, checking every 3 seconds for up to timeout_seconds (default 30, at most 50)."
+    },
+    {
+      "name": "constant_contact_campaign_report",
+      "group": "Email reporting",
+      "access": "read",
+      "curated": true,
+      "summary": "Email campaign performance in one table: for each campaign its name, sent date, sends, delivered, opens and open rate, clicks and click rate, bounces and opt-outs, plus totals over all of them."
+    },
+    {
+      "name": "constant_contact_get_email_campaign_stats",
+      "group": "Email reporting",
+      "access": "read",
+      "curated": true,
+      "summary": "Get an Email Campaign Stats Report."
+    },
+    {
+      "name": "constant_contact_get_email_clicks_report",
+      "group": "Email reporting",
+      "access": "read",
+      "curated": true,
+      "summary": "Get an Email Clicks Report."
+    },
+    {
+      "name": "constant_contact_get_email_opens_report",
+      "group": "Email reporting",
+      "access": "read",
+      "curated": true,
+      "summary": "Get an Email Opens Report."
+    },
+    {
+      "name": "constant_contact_list_email_campaign_summaries",
+      "group": "Email reporting",
+      "access": "read",
+      "curated": true,
+      "summary": "Get an Email Campaigns Summary Report."
+    },
+    {
+      "name": "constant_contact_create_email_campaign",
+      "group": "Email campaigns",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a New Email Campaign."
+    },
+    {
+      "name": "constant_contact_create_email_draft",
+      "group": "Email campaigns",
+      "access": "write",
+      "curated": true,
+      "summary": "Create an email campaign draft ready to review in one call: creates it from a subject and HTML (open tracking added; the sender defaults to the account's confirmed address and organization name), sets its recipients (contact_list_ids or one segment_id) and, when test_emails are given, sends a test to them."
+    },
+    {
+      "name": "constant_contact_get_email_campaign",
+      "group": "Email campaigns",
+      "access": "read",
+      "curated": true,
+      "summary": "Get Details About a Single Email Campaign."
+    },
+    {
+      "name": "constant_contact_get_email_campaign_activity",
+      "group": "Email campaigns",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a Single Email Campaign Activity."
+    },
+    {
+      "name": "constant_contact_list_email_campaigns",
+      "group": "Email campaigns",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a Collection of Email Campaigns."
+    },
+    {
+      "name": "constant_contact_update_email_campaign_activity",
+      "group": "Email campaigns",
+      "access": "write",
+      "curated": true,
+      "summary": "Update An Email Campaign Activity."
+    },
+    {
+      "name": "constant_contact_list_events",
+      "group": "Events",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a collection of events."
+    },
+    {
+      "name": "constant_contact_create_contact",
+      "group": "Contacts",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a Contact."
+    },
+    {
+      "name": "constant_contact_create_or_update_contact",
+      "group": "Contacts",
+      "access": "write",
+      "curated": true,
+      "summary": "Create or Update a Contact."
+    },
+    {
+      "name": "constant_contact_delete_contact",
+      "group": "Contacts",
+      "access": "write",
+      "curated": true,
+      "summary": "A Contact."
+    },
+    {
+      "name": "constant_contact_get_account_summary",
+      "group": "Account services",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a Summary of Account Details."
+    },
+    {
+      "name": "constant_contact_get_contact",
+      "group": "Contacts",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a Contact."
+    },
+    {
+      "name": "constant_contact_get_contact_counts",
+      "group": "Contacts",
+      "access": "read",
+      "curated": true,
+      "summary": "Get Contact Consent Counts."
+    },
+    {
+      "name": "constant_contact_get_user_privileges",
+      "group": "Account services",
+      "access": "read",
+      "curated": true,
+      "summary": "Get User Privileges."
+    },
+    {
+      "name": "constant_contact_list_account_emails",
+      "group": "Account services",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a Collection of Account Email Addresses."
+    },
+    {
+      "name": "constant_contact_list_contacts",
+      "group": "Contacts",
+      "access": "read",
+      "curated": true,
+      "summary": "Get Contacts Collection."
+    },
+    {
+      "name": "constant_contact_update_contact",
+      "group": "Contacts",
+      "access": "write",
+      "curated": true,
+      "summary": "Update a Contact."
+    },
+    {
+      "name": "constant_contact_create_list",
+      "group": "Contact lists",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a List."
+    },
+    {
+      "name": "constant_contact_create_segment",
+      "group": "Segments",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a Segment."
+    },
+    {
+      "name": "constant_contact_delete_list",
+      "group": "Contact lists",
+      "access": "write",
+      "curated": true,
+      "summary": "A List."
+    },
+    {
+      "name": "constant_contact_get_email_campaign_preview",
+      "group": "Email scheduling",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the HTML Preview of an Email Campaign Activity."
+    },
+    {
+      "name": "constant_contact_get_list",
+      "group": "Contact lists",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a List."
+    },
+    {
+      "name": "constant_contact_get_segment",
+      "group": "Segments",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a Segment's Details."
+    },
+    {
+      "name": "constant_contact_list_lists",
+      "group": "Contact lists",
+      "access": "read",
+      "curated": true,
+      "summary": "Get Lists Collection."
+    },
+    {
+      "name": "constant_contact_list_segments",
+      "group": "Segments",
+      "access": "read",
+      "curated": true,
+      "summary": "Get all Segments."
+    },
+    {
+      "name": "constant_contact_schedule_email_campaign",
+      "group": "Email scheduling",
+      "access": "write",
+      "curated": true,
+      "summary": "Create an Email Campaign Activity Schedule."
+    },
+    {
+      "name": "constant_contact_send_test_email",
+      "group": "Email scheduling",
+      "access": "write",
+      "curated": true,
+      "summary": "Test Send an Email Campaign Activity."
+    },
+    {
+      "name": "constant_contact_unschedule_email_campaign",
+      "group": "Email scheduling",
+      "access": "write",
+      "curated": true,
+      "summary": "An Email Campaign Activity Schedule."
+    },
+    {
+      "name": "constant_contact_update_list",
+      "group": "Contact lists",
+      "access": "write",
+      "curated": true,
+      "summary": "Update a List."
+    },
+    {
+      "name": "constant_contact_create_custom_field",
+      "group": "Contacts custom fields",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a custom_field."
+    },
+    {
+      "name": "constant_contact_create_tag",
+      "group": "Contact tags",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a Tag."
+    },
+    {
+      "name": "constant_contact_list_custom_fields",
+      "group": "Contacts custom fields",
+      "access": "read",
+      "curated": true,
+      "summary": "Get custom_fields Collection."
+    },
+    {
+      "name": "constant_contact_list_tags",
+      "group": "Contact tags",
+      "access": "read",
+      "curated": true,
+      "summary": "Get Details for All Tags."
+    },
+    {
+      "name": "constant_contact_get_contact_activity_summary",
+      "group": "Contacts reporting",
+      "access": "read",
+      "curated": true,
+      "summary": "Get Contact Action Summary."
+    },
+    {
+      "name": "constant_contact_list_automations",
+      "group": "Automations",
+      "access": "read",
+      "curated": true,
+      "summary": "List All Automations."
+    },
+    {
+      "name": "constant_contact_bulk_delete_contacts",
+      "group": "Bulk activities",
+      "access": "write",
+      "curated": false,
+      "summary": "Contacts in Bulk."
+    },
+    {
+      "name": "constant_contact_bulk_delete_custom_fields",
+      "group": "Bulk activities",
+      "access": "write",
+      "curated": false,
+      "summary": "Custom Fields."
+    },
+    {
+      "name": "constant_contact_bulk_delete_lists",
+      "group": "Bulk activities",
+      "access": "write",
+      "curated": false,
+      "summary": "Contact Lists."
+    },
+    {
+      "name": "constant_contact_bulk_delete_tags",
+      "group": "Bulk activities",
+      "access": "write",
+      "curated": false,
+      "summary": "Tags."
+    },
+    {
+      "name": "constant_contact_get_contacts_export_file",
+      "group": "Bulk activities",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve Exported Contacts File."
+    },
+    {
+      "name": "constant_contact_import_contacts_csv",
+      "group": "Bulk activities",
+      "access": "write",
+      "curated": false,
+      "summary": "Import Contacts using a CSV File."
+    },
+    {
+      "name": "constant_contact_get_email_bounces_report",
+      "group": "Email reporting",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an Email Bounces Report."
+    },
+    {
+      "name": "constant_contact_get_email_campaign_activity_stats",
+      "group": "Email reporting",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an Email Campaign Activity Stats Report."
+    },
+    {
+      "name": "constant_contact_get_email_did_not_opens_report",
+      "group": "Email reporting",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an Email Did Not Opens Report."
+    },
+    {
+      "name": "constant_contact_get_email_forwards_report",
+      "group": "Email reporting",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an Email Forwards Report."
+    },
+    {
+      "name": "constant_contact_get_email_links_report",
+      "group": "Email reporting",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an Email Links Report."
+    },
+    {
+      "name": "constant_contact_get_email_optouts_report",
+      "group": "Email reporting",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an Email Opt-outs Report."
+    },
+    {
+      "name": "constant_contact_get_email_sends_report",
+      "group": "Email reporting",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an Email Sends Report."
+    },
+    {
+      "name": "constant_contact_get_email_unique_opens_report",
+      "group": "Email reporting",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an Email Unique Opens Report."
+    },
+    {
+      "name": "constant_contact_create_resend_to_non_openers",
+      "group": "Email campaigns",
+      "access": "write",
+      "curated": false,
+      "summary": "A Resend to Non-openers Campaign Activity."
+    },
+    {
+      "name": "constant_contact_delete_email_campaign",
+      "group": "Email campaigns",
+      "access": "write",
+      "curated": false,
+      "summary": "An Email Campaign."
+    },
+    {
+      "name": "constant_contact_delete_resend_to_non_openers",
+      "group": "Email campaigns",
+      "access": "write",
+      "curated": false,
+      "summary": "A Resend to Non Openers Activity."
+    },
+    {
+      "name": "constant_contact_get_resend_to_non_openers",
+      "group": "Email campaigns",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Details for a Resend to Non-openers Campaign Activity."
+    },
+    {
+      "name": "constant_contact_list_email_campaign_id_xrefs",
+      "group": "Email campaigns",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a Collection of V2 and V3 API Email Campaign Identifiers."
+    },
+    {
+      "name": "constant_contact_rename_email_campaign",
+      "group": "Email campaigns",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an Email Campaign Name."
+    },
+    {
+      "name": "constant_contact_check_in_event_tickets",
+      "group": "Events",
+      "access": "write",
+      "curated": false,
+      "summary": "Check in event tickets."
+    },
+    {
+      "name": "constant_contact_copy_event",
+      "group": "Events",
+      "access": "write",
+      "curated": false,
+      "summary": "Copy an existing event."
+    },
+    {
+      "name": "constant_contact_create_event",
+      "group": "Events",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new event."
+    },
+    {
+      "name": "constant_contact_get_event",
+      "group": "Events",
+      "access": "read",
+      "curated": false,
+      "summary": "Get details for a single event."
+    },
+    {
+      "name": "constant_contact_get_event_registration",
+      "group": "Events",
+      "access": "read",
+      "curated": false,
+      "summary": "Get registration details for an event."
+    },
+    {
+      "name": "constant_contact_list_event_registrations",
+      "group": "Events",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a list of registrations for an event."
+    },
+    {
+      "name": "constant_contact_undo_event_ticket_check_in",
+      "group": "Events",
+      "access": "write",
+      "curated": false,
+      "summary": "Undo event ticket check-in."
+    },
+    {
+      "name": "constant_contact_update_event",
+      "group": "Events",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an event."
+    },
+    {
+      "name": "constant_contact_update_event_registration_payment_status",
+      "group": "Events",
+      "access": "write",
+      "curated": false,
+      "summary": "Update payment status for event registrations."
+    },
+    {
+      "name": "constant_contact_update_event_registration_status",
+      "group": "Events",
+      "access": "write",
+      "curated": false,
+      "summary": "Update status for event registrations."
+    },
+    {
+      "name": "constant_contact_add_account_email",
+      "group": "Account services",
+      "access": "write",
+      "curated": false,
+      "summary": "Add an Account Email Address."
+    },
+    {
+      "name": "constant_contact_add_physical_address",
+      "group": "Account services",
+      "access": "write",
+      "curated": false,
+      "summary": "The Physical Address for the Account."
+    },
+    {
+      "name": "constant_contact_get_company_logo",
+      "group": "Account services",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the Company Logo for the Account."
+    },
+    {
+      "name": "constant_contact_get_contact_sms_engagement_history",
+      "group": "Contacts",
+      "access": "read",
+      "curated": false,
+      "summary": "Get SMS Engagement History for a Contact."
+    },
+    {
+      "name": "constant_contact_get_physical_address",
+      "group": "Account services",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the Physical Address for the Account."
+    },
+    {
+      "name": "constant_contact_list_contact_id_xrefs",
+      "group": "Contacts",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a collection of V2 and V3 API contact IDs."
+    },
+    {
+      "name": "constant_contact_resubscribe_contact",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Resubscribe a Contact."
+    },
+    {
+      "name": "constant_contact_update_account_summary",
+      "group": "Account services",
+      "access": "write",
+      "curated": false,
+      "summary": "Update Account Details."
+    },
+    {
+      "name": "constant_contact_update_company_logo",
+      "group": "Account services",
+      "access": "write",
+      "curated": false,
+      "summary": "Update the Company Logo for the Account."
+    },
+    {
+      "name": "constant_contact_update_physical_address",
+      "group": "Account services",
+      "access": "write",
+      "curated": false,
+      "summary": "Update the Physical Address for an Account."
+    },
+    {
+      "name": "constant_contact_delete_segment",
+      "group": "Segments",
+      "access": "write",
+      "curated": false,
+      "summary": "A Segment."
+    },
+    {
+      "name": "constant_contact_get_email_campaign_schedule",
+      "group": "Email scheduling",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an Email Campaign Activity Schedule."
+    },
+    {
+      "name": "constant_contact_get_email_campaign_send_history",
+      "group": "Email scheduling",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the Send History of an Email Campaign Activity."
+    },
+    {
+      "name": "constant_contact_get_landing_page_opens_report",
+      "group": "Landing pages reporting",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a Contacts Opens Landing Page Report."
+    },
+    {
+      "name": "constant_contact_get_landing_page_sms_optins_report",
+      "group": "Landing pages reporting",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a Unique Contacts SMS Opt-In Landing Page Report."
+    },
+    {
+      "name": "constant_contact_get_landing_page_unique_adds_report",
+      "group": "Landing pages reporting",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a Unique Contacts Adds Landing Page Report."
+    },
+    {
+      "name": "constant_contact_get_landing_page_unique_clicks_report",
+      "group": "Landing pages reporting",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a Unique Contacts Clicks Landing Page Report."
+    },
+    {
+      "name": "constant_contact_get_landing_page_unique_opens_report",
+      "group": "Landing pages reporting",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a Unique Contacts Opens Landing Page Report."
+    },
+    {
+      "name": "constant_contact_get_landing_page_unique_updates_report",
+      "group": "Landing pages reporting",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a Unique Contacts Updates Landing Page Report."
+    },
+    {
+      "name": "constant_contact_list_list_id_xrefs",
+      "group": "Contact lists",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a collection of V2 and V3 API List IDs."
+    },
+    {
+      "name": "constant_contact_rename_segment",
+      "group": "Segments",
+      "access": "write",
+      "curated": false,
+      "summary": "Rename a Segment."
+    },
+    {
+      "name": "constant_contact_update_segment",
+      "group": "Segments",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a Segment."
+    },
+    {
+      "name": "constant_contact_delete_custom_field",
+      "group": "Contacts custom fields",
+      "access": "write",
+      "curated": false,
+      "summary": "A custom_field."
+    },
+    {
+      "name": "constant_contact_delete_tag",
+      "group": "Contact tags",
+      "access": "write",
+      "curated": false,
+      "summary": "A Tag."
+    },
+    {
+      "name": "constant_contact_get_custom_field",
+      "group": "Contacts custom fields",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a custom_field."
+    },
+    {
+      "name": "constant_contact_get_tag",
+      "group": "Contact tags",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Tag Details."
+    },
+    {
+      "name": "constant_contact_update_custom_field",
+      "group": "Contacts custom fields",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a custom field."
+    },
+    {
+      "name": "constant_contact_update_tag",
+      "group": "Contact tags",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a Tag."
+    },
+    {
+      "name": "constant_contact_create_automation",
+      "group": "Automations",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an Automation."
+    },
+    {
+      "name": "constant_contact_create_social_post",
+      "group": "Social",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a social media post."
+    },
+    {
+      "name": "constant_contact_get_automation",
+      "group": "Automations",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve an Automation."
+    },
+    {
+      "name": "constant_contact_get_campaign_performance",
+      "group": "Contacts reporting",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Campaign Performance Statistics."
+    },
+    {
+      "name": "constant_contact_get_contact_activity_details",
+      "group": "Contacts reporting",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Contact Activity Details."
+    },
+    {
+      "name": "constant_contact_get_contact_open_click_rates",
+      "group": "Contacts reporting",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Average Open and Click Rates."
+    },
+    {
+      "name": "constant_contact_list_social_connections",
+      "group": "Social",
+      "access": "read",
+      "curated": false,
+      "summary": "Get social network connections."
+    },
+    {
+      "name": "constant_contact_list_social_hashtag_groups",
+      "group": "Social",
+      "access": "read",
+      "curated": false,
+      "summary": "Get hashtag groups."
+    },
+    {
+      "name": "constant_contact_list_social_profiles",
+      "group": "Social",
+      "access": "read",
+      "curated": false,
+      "summary": "Get social media profiles."
+    },
+    {
+      "name": "constant_contact_update_automation",
+      "group": "Automations",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an Automation."
+    },
+    {
+      "name": "constant_contact_create_ab_test",
+      "group": "Email campaigns ab tests",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an A/B Test for an Email Campaign Activity."
+    },
+    {
+      "name": "constant_contact_delete_ab_test",
+      "group": "Email campaigns ab tests",
+      "access": "write",
+      "curated": false,
+      "summary": "An A/B Test for an Email Campaign Activity."
+    },
+    {
+      "name": "constant_contact_get_ab_test",
+      "group": "Email campaigns ab tests",
+      "access": "read",
+      "curated": false,
+      "summary": "Get A/B Test Details for an Email Campaign Activity."
+    },
+    {
+      "name": "constant_contact_list_sms_campaign_summaries",
+      "group": "SMS reporting",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an SMS Campaigns Summary Report."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Contact added",
+      "description": "A new contact joins from a sign-up form, an import or by hand."
+    },
+    {
+      "label": "Contact updated",
+      "description": "A contact's details or list memberships change."
+    },
+    {
+      "label": "Contact unsubscribed",
+      "description": "A contact opts out of your emails."
+    },
+    {
+      "label": "Email campaign changed",
+      "description": "An email campaign is created, edited, scheduled or sent."
+    },
+    {
+      "label": "Email campaign sent",
+      "description": "An email campaign goes out and its results start coming in."
+    },
+    {
+      "label": "SMS campaign sent",
+      "description": "A text message campaign is sent."
+    },
+    {
+      "label": "Bulk job finished",
+      "description": "An import, export or bulk list or tag change completes or fails."
+    },
+    {
+      "label": "Contact list created",
+      "description": "A new contact list is added to the account."
+    },
+    {
+      "label": "Sender address confirmed",
+      "description": "An account email address is confirmed and can send campaigns."
+    },
+    {
+      "label": "Active contacts dropped",
+      "description": "The number of contacts you can email falls below the level you set."
+    }
+  ],
+  "fields": [
+    {
+      "label": "API key (client ID)",
+      "required": true
+    },
+    {
+      "label": "Client secret",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://developer.constantcontact.com/api_guide/oauth2-authorization/server-flow",
+  "prompts": [
+    {
+      "prompt": "Import these 300 trade-show leads into a new Expo 2026 list and tag them Expo",
+      "tools": [
+        "create_list",
+        "import_contacts_json",
+        "wait_for_activity",
+        "add_tags_to_contacts"
+      ],
+      "answer": "Done. A new list called Expo 2026 now holds all 300 trade-show leads, each tagged Expo. The import finished with 296 added and 4 skipped because of invalid emails."
+    },
+    {
+      "prompt": "Draft our October newsletter for the Customers list and send a test to me and sam@northwind.co",
+      "tools": [
+        "list_lists",
+        "create_email_draft"
+      ],
+      "answer": "Your October newsletter draft for the Customers list is ready, with a subject line, intro and three sections. A test went to you and sam@northwind.co, so you can check how it looks."
+    },
+    {
+      "prompt": "How did every campaign we sent in September do on opens, clicks and opt-outs?",
+      "tools": [
+        "campaign_report"
+      ],
+      "answer": "The September campaigns had a 27% average open rate, 3.4% click rate and 0.2% opt-outs. The best was the Harvest Offer with 34% opens, and the Monthly Digest had the most clicks, 412."
+    },
+    {
+      "prompt": "Export everyone in the Lapsed Customers segment as a CSV",
+      "tools": [
+        "list_segments",
+        "export_contacts_csv"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Constant Contact?",
+      "a": "Yes. Awwtomation hosts a Constant Contact MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Constant Contact to Claude?",
+      "a": "Connect Constant Contact in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Constant Contact with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Constant Contact. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Constant Contact?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What Constant Contact credentials does the MCP server need?",
+      "a": "The API Key (client ID) and client secret of an app you create in Constant Contact's V3 developer portal. V3 accepts OAuth sign-ins only, so after pasting both you click Sign in with Constant Contact and approve access on Constant Contact's own page. Awwtomation asks for account_read, account_update, contact_data, campaign_data and offline_access, the last one so the connection keeps working without signing in again. Constant Contact shows the client secret once, and Awwtomation stores it encrypted."
+    },
+    {
+      "q": "Why can my app only connect the Constant Contact account that created it?",
+      "a": "New Constant Contact apps are private: only the user who created the app can authorize it until Constant Contact approves it, which you start by calling their support on 866-289-2101. For your own account that changes nothing, because you create the app and connect in the same session. An agency connecting client accounts either asks for approval or has each client create an app. Each connection is locked to the account that signed in."
+    },
+    {
+      "q": "How many API calls can the AI make in Constant Contact?",
+      "a": "Constant Contact allows 10,000 requests per day and 4 per second for each API key, and the daily count resets at midnight UTC. The limit belongs to your app, so every account connected through it shares one budget. Over it, calls return 429 with quota_exceeded or throttled. Bulk tools save calls: import_contacts_json loads many contacts at once, add_tags_to_contacts tags a whole list, and export_contacts_csv exports a list or segment in one request."
+    }
+  ]
+}

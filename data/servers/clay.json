@@ -1,0 +1,234 @@
+{
+  "slug": "clay",
+  "name": "Clay",
+  "logo": "/connections/clay.webp",
+  "category": "crm",
+  "categoryLabel": "CRM & messaging",
+  "color": "#039ecb",
+  "seoTitle": "Clay MCP Server: Connect Clay to Claude & ChatGPT",
+  "description": "Hosted Clay MCP server for Claude and ChatGPT. Clay's people and company search, your Clay functions and workflows on one row or thousands. Free plan.",
+  "h1": "Clay MCP server",
+  "tagline": "Clay's people and company search, your Clay functions and workflows on one row or thousands, table queries and credit balances.",
+  "heroSub": "Find people or companies in Clay's database, run your own Clay function or workflow on a single row or a whole list, pull the results back, query a Clay table, and check credits before a big run.",
+  "answer": "Yes, Clay works with MCP. Connect Clay to Awwtomation with the API key or token Clay issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 17 Clay tools, read-only until you allow writes.",
+  "intro": [
+    "Every Clay Public API operation, plus one-call helpers that search the database, run functions and workflows, and read back batch results.",
+    "Teams use it to work the pipeline and the inbox without switching tabs: the assistant reads Clay, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "In Clay, open API and CLI, then the API keys tab. Create a key, copy it (Clay shows it only once) and paste it into the API key field. The key works in the workspace it was created in. No OAuth app or redirect URL.",
+  "boundaryStep": "run_routine_and_wait and run_routine_batch start Clay runs that spend credits as soon as the AI calls them; searches do not. Tick Clay on the Awwtomation consent screen only for clients that should spend credits, and keep reporting teammates read-only.",
+  "stats": {
+    "tools": 17,
+    "read": 12,
+    "write": 5,
+    "groups": 6,
+    "triggers": 1
+  },
+  "groups": [
+    "Routines",
+    "Helpers",
+    "Search",
+    "Account",
+    "Workflows",
+    "Tables"
+  ],
+  "tools": [
+    {
+      "name": "clay_get_batch_run_results",
+      "group": "Routines",
+      "access": "read",
+      "curated": true,
+      "summary": "Fetch progress and results for a batch run."
+    },
+    {
+      "name": "clay_get_routine_run_results",
+      "group": "Routines",
+      "access": "read",
+      "curated": true,
+      "summary": "Fetch progress and results for a routine run."
+    },
+    {
+      "name": "clay_run_routine",
+      "group": "Routines",
+      "access": "write",
+      "curated": true,
+      "summary": "Execute a routine against 1-100 items."
+    },
+    {
+      "name": "clay_get_batch_run_rows",
+      "group": "Helpers",
+      "access": "read",
+      "curated": true,
+      "summary": "Check a batch run and, once it is complete, download and return its result rows (Clay only gives a short-lived file link; this reads it for you)."
+    },
+    {
+      "name": "clay_run_routine_and_wait",
+      "group": "Helpers",
+      "access": "write",
+      "curated": true,
+      "summary": "Run a Clay function or workflow (a routine) on 1-100 rows and wait for the results in ONE call: starts the run, polls it, and returns every row's result."
+    },
+    {
+      "name": "clay_run_routine_batch",
+      "group": "Helpers",
+      "access": "write",
+      "curated": true,
+      "summary": "Run a Clay function or workflow on a large list (up to 20,000 rows) in ONE call: builds the JSONL input file, uploads it, and starts a batch run."
+    },
+    {
+      "name": "clay_search_database",
+      "group": "Helpers",
+      "access": "read",
+      "curated": true,
+      "summary": "Find people or companies in Clay's database in ONE call: creates the search and returns its first page."
+    },
+    {
+      "name": "clay_create_search",
+      "group": "Search",
+      "access": "read",
+      "curated": true,
+      "summary": "Create a search from a Clay search query."
+    },
+    {
+      "name": "clay_get_search_query_reference",
+      "group": "Search",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the Clay search query reference."
+    },
+    {
+      "name": "clay_get_search_results",
+      "group": "Search",
+      "access": "read",
+      "curated": true,
+      "summary": "Run the query-mode iterator and return the next page of results."
+    },
+    {
+      "name": "clay_get_credit_balance",
+      "group": "Account",
+      "access": "read",
+      "curated": true,
+      "summary": "Get workspace credit balances."
+    },
+    {
+      "name": "clay_get_me",
+      "group": "Account",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the authenticated user."
+    },
+    {
+      "name": "clay_get_workflow_runs_query_reference",
+      "group": "Workflows",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the runs search query reference (beta)."
+    },
+    {
+      "name": "clay_query_workflow_runs",
+      "group": "Workflows",
+      "access": "read",
+      "curated": true,
+      "summary": "Search runs by query (beta)."
+    },
+    {
+      "name": "clay_query_tables",
+      "group": "Tables",
+      "access": "read",
+      "curated": true,
+      "summary": "Run a structured query across one or more tables."
+    },
+    {
+      "name": "clay_create_batch_upload_url",
+      "group": "Routines",
+      "access": "write",
+      "curated": false,
+      "summary": "Issue a presigned PUT URL for uploading a batch input JSONL."
+    },
+    {
+      "name": "clay_start_batch_run",
+      "group": "Routines",
+      "access": "write",
+      "curated": false,
+      "summary": "Start an async routine run-batch over an uploaded JSONL file."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Credits running low",
+      "description": "The workspace's remaining Clay credits or actions fall below the level you set."
+    }
+  ],
+  "fields": [
+    {
+      "label": "API key",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://developers.clay.com/public-api/authentication",
+  "prompts": [
+    {
+      "prompt": "Find VPs of Sales at software companies with 500+ employees that use Salesforce",
+      "tools": [
+        "get_search_query_reference",
+        "search_database",
+        "get_search_results"
+      ],
+      "answer": "I found 312 VPs of Sales at software companies with 500+ employees that use Salesforce. The top matches are at companies like Beacon Cloud and Lumen Software. The first 25 results are below, with titles and company sizes."
+    },
+    {
+      "prompt": "Run our Score Account function (link below) on these 40 domains and list the Tier 1 accounts",
+      "tools": [
+        "run_routine_and_wait",
+        "get_routine_run_results"
+      ],
+      "answer": "Done. Score Account ran on all 40 domains. 9 came back as Tier 1, including orbitlogistics.com, kestrelsystems.com and brightline.io. 18 are Tier 2 and 13 are Tier 3."
+    },
+    {
+      "prompt": "Check we have enough credits, then run our firmographics workflow on the 8,000 companies from the trade show export",
+      "tools": [
+        "get_credit_balance",
+        "run_routine_batch",
+        "get_batch_run_rows"
+      ],
+      "answer": "You have 41,200 credits, enough for this. Done: the firmographics workflow is running on all 8,000 companies. 6,420 rows are enriched so far, and 38 have failed and can be retried."
+    },
+    {
+      "prompt": "How many runs of our inbound routing workflow failed this week, and how many credits did they use",
+      "tools": [
+        "get_workflow_runs_query_reference",
+        "query_workflow_runs"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Clay?",
+      "a": "Yes. Awwtomation hosts a Clay MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Clay to Claude?",
+      "a": "Connect Clay in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Clay with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Clay. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Clay?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What API key does the Clay MCP server need?",
+      "a": "One personal Clay API key. Create it in Clay under Settings, then Account, then API keys, and copy it straight away because Clay shows it only once. It is the only credential Clay's Public API accepts, and it works in the workspace you created it in, so the connection is locked to that workspace. Awwtomation checks it by reading the key's user and workspace, stores it encrypted, and sends it from the server as the clay-api-key header."
+    },
+    {
+      "q": "Does running a Clay function through AI spend Clay credits?",
+      "a": "Yes. Running a function or workflow spends Clay data credits, and on newer Clay plans action executions too; a batch run counts one run per row. Searching Clay's database spends no credits but counts toward your plan's result limits, and Free and Trial plans cap a search at 50 results. get_credit_balance reads both balances without spending anything, and Awwtomation's Credits running low trigger fires when either drops below the level you set."
+    },
+    {
+      "q": "How does the AI know which Clay function to run?",
+      "a": "You tell it. Clay's Public API has no endpoint that lists functions or tables, so give the AI the function's Clay URL or its t_ id (workflows use wf_ ids). Awwtomation accepts function:t_..., a bare id or the full URL and adds the prefix itself. The function needs API access turned on in Clay under Functions, Details, API, otherwise runs return 404, and the input names come from the function's inputs in Clay."
+    }
+  ]
+}

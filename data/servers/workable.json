@@ -1,0 +1,970 @@
+{
+  "slug": "workable",
+  "name": "Workable",
+  "logo": "/connections/workable.svg",
+  "category": "ops",
+  "categoryLabel": "Operations",
+  "color": "#073836",
+  "seoTitle": "Workable MCP Server: Connect Workable to Claude & ChatGPT",
+  "description": "Workable MCP server for Claude and ChatGPT. Jobs, candidates, comments, ratings, requisitions and offers in the Workable account you connect. Free plan.",
+  "h1": "Workable MCP server",
+  "tagline": "Jobs, candidates, comments, ratings, requisitions and offers in the Workable account you connect, plus employees, time off and reviews if you use its HR product.",
+  "heroSub": "Ask where a candidate stands, see how each job's pipeline is moving and who has gone quiet, move people between stages, leave comments and ratings, and check who is off next week, all in the Workable account your team already uses.",
+  "answer": "Yes, Workable works with MCP. Connect Workable to Awwtomation with a browser sign-in (OAuth), then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 112 Workable tools, read-only until you allow writes.",
+  "intro": [
+    "Every documented operation in Workable's API, with the everyday hiring tools loaded by default and the rest, from departments and member access to time tracking, performance reviews and surveys, one search away. A few more do what the API cannot in one call, such as finding a job by title or a candidate by name.",
+    "Teams use it to keep projects, people and schedules moving without switching tabs: the assistant reads Workable, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "Open Workable in Awwtomation, click Connect Workable, sign in and approve. If your login has several Workable accounts, choose the one this connection is for. There is no developer app or callback URL to set up, and no subdomain to look up. If you would rather use an access token, an Admin makes one in Workable under Settings, Integrations, Apps, and it goes under More options.",
+  "boundaryStep": "Reading changes nothing, and a sign-in sees what your role in Workable allows. Moving and disqualifying candidates, comments, ratings and every other change wait until an owner or admin allows write actions in Awwtomation, and new connections start read-only. Each connection is locked to the one Workable account you chose.",
+  "stats": {
+    "tools": 112,
+    "read": 66,
+    "write": 46,
+    "groups": 14,
+    "triggers": 13
+  },
+  "groups": [
+    "Candidates",
+    "Account",
+    "Performance reviews",
+    "Employees",
+    "Jobs",
+    "Requisitions",
+    "Surveys",
+    "Composites",
+    "Time off",
+    "Time tracking",
+    "Offers",
+    "Public job board"
+  ],
+  "tools": [
+    {
+      "name": "workable_comment_on_candidate",
+      "group": "Candidates",
+      "access": "write",
+      "curated": true,
+      "summary": "Add a comment to a candidate's timeline."
+    },
+    {
+      "name": "workable_copy_candidate_to_job",
+      "group": "Candidates",
+      "access": "write",
+      "curated": true,
+      "summary": "Copy a candidate to another job and KEEP them on this one, so two records exist."
+    },
+    {
+      "name": "workable_create_candidate",
+      "group": "Candidates",
+      "access": "write",
+      "curated": true,
+      "summary": "Add a candidate to a job."
+    },
+    {
+      "name": "workable_disqualify_candidate",
+      "group": "Candidates",
+      "access": "write",
+      "curated": true,
+      "summary": "Disqualify a candidate."
+    },
+    {
+      "name": "workable_get_candidate",
+      "group": "Candidates",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a candidate's full profile: contact details, stage, job, education, experience, answers, skills, tags."
+    },
+    {
+      "name": "workable_get_candidate_offer",
+      "group": "Candidates",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the offer data on one candidate."
+    },
+    {
+      "name": "workable_list_candidate_activities",
+      "group": "Candidates",
+      "access": "read",
+      "curated": true,
+      "summary": "List a candidate's timeline: stage moves, comments, ratings, messages, interviews."
+    },
+    {
+      "name": "workable_list_candidate_files",
+      "group": "Candidates",
+      "access": "read",
+      "curated": true,
+      "summary": "List the files on a candidate's Files tab by name."
+    },
+    {
+      "name": "workable_list_candidates",
+      "group": "Candidates",
+      "access": "read",
+      "curated": true,
+      "summary": "List candidates, oldest first."
+    },
+    {
+      "name": "workable_move_candidate_to_stage",
+      "group": "Candidates",
+      "access": "write",
+      "curated": true,
+      "summary": "Move a candidate to another stage of their job."
+    },
+    {
+      "name": "workable_relocate_candidate_to_job",
+      "group": "Candidates",
+      "access": "write",
+      "curated": true,
+      "summary": "Move a candidate to another job, REMOVING them from this one."
+    },
+    {
+      "name": "workable_revert_candidate_disqualification",
+      "group": "Candidates",
+      "access": "write",
+      "curated": true,
+      "summary": "Undo a disqualification, returning the candidate to active on the job."
+    },
+    {
+      "name": "workable_update_candidate",
+      "group": "Candidates",
+      "access": "write",
+      "curated": true,
+      "summary": "Update a candidate."
+    },
+    {
+      "name": "workable_update_candidate_tags",
+      "group": "Candidates",
+      "access": "write",
+      "curated": true,
+      "summary": "Replace a candidate's tags."
+    },
+    {
+      "name": "workable_upsert_candidate_rating",
+      "group": "Candidates",
+      "access": "write",
+      "curated": true,
+      "summary": "Create or update a member's evaluation of a candidate on a stage."
+    },
+    {
+      "name": "workable_list_disqualification_reasons",
+      "group": "Account",
+      "access": "read",
+      "curated": true,
+      "summary": "List the account's disqualification reasons."
+    },
+    {
+      "name": "workable_list_members",
+      "group": "Account",
+      "access": "read",
+      "curated": true,
+      "summary": "List the people who use this Workable account."
+    },
+    {
+      "name": "workable_list_stages",
+      "group": "Account",
+      "access": "read",
+      "curated": true,
+      "summary": "List the account's recruiting pipeline stages: slug, name, kind, position."
+    },
+    {
+      "name": "workable_get_employee",
+      "group": "Employees",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one employee in full."
+    },
+    {
+      "name": "workable_get_job",
+      "group": "Jobs",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one job in full by shortcode."
+    },
+    {
+      "name": "workable_get_job_application_form",
+      "group": "Jobs",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a job's application form: which fields are required, and its questions."
+    },
+    {
+      "name": "workable_list_employees",
+      "group": "Employees",
+      "access": "read",
+      "curated": true,
+      "summary": "List employees."
+    },
+    {
+      "name": "workable_list_job_questions",
+      "group": "Jobs",
+      "access": "read",
+      "curated": true,
+      "summary": "List a job's application questions."
+    },
+    {
+      "name": "workable_list_job_stages",
+      "group": "Jobs",
+      "access": "read",
+      "curated": true,
+      "summary": "List the pipeline stages of one job: slug, name, kind, position."
+    },
+    {
+      "name": "workable_list_jobs",
+      "group": "Jobs",
+      "access": "read",
+      "curated": true,
+      "summary": "List jobs, oldest first."
+    },
+    {
+      "name": "workable_get_requisition",
+      "group": "Requisitions",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one requisition by its code, such as REQ-1234."
+    },
+    {
+      "name": "workable_list_requisitions",
+      "group": "Requisitions",
+      "access": "read",
+      "curated": true,
+      "summary": "List headcount requisitions."
+    },
+    {
+      "name": "workable_advance_candidate",
+      "group": "Composites",
+      "access": "write",
+      "curated": true,
+      "summary": "Move a candidate to a stage by its name, or to the next stage of their job when you pass none."
+    },
+    {
+      "name": "workable_candidate_overview",
+      "group": "Composites",
+      "access": "read",
+      "curated": true,
+      "summary": "Everything about one candidate in one call: profile, stage, job, recent timeline, file names and offer."
+    },
+    {
+      "name": "workable_download_file",
+      "group": "Composites",
+      "access": "read",
+      "curated": true,
+      "summary": "Read a file on a candidate or an employee: a resume, attachment, offer document or employee document."
+    },
+    {
+      "name": "workable_find_candidate",
+      "group": "Composites",
+      "access": "read",
+      "curated": true,
+      "summary": "Find a candidate by email or name, since Workable's API has no name search."
+    },
+    {
+      "name": "workable_find_job",
+      "group": "Composites",
+      "access": "read",
+      "curated": true,
+      "summary": "Find a job by its title, since Workable's API cannot search jobs."
+    },
+    {
+      "name": "workable_job_pipeline",
+      "group": "Composites",
+      "access": "read",
+      "curated": true,
+      "summary": "How one job's hiring is going: its stages with how many active candidates are in each, how many are disqualified, and who has had no update for the longest."
+    },
+    {
+      "name": "workable_list_timeoff_balances",
+      "group": "Time off",
+      "access": "read",
+      "curated": true,
+      "summary": "List time off balances across every category."
+    },
+    {
+      "name": "workable_list_timeoff_requests",
+      "group": "Time off",
+      "access": "read",
+      "curated": true,
+      "summary": "List time off requests from from_date (required, YYYY-MM-DD)."
+    },
+    {
+      "name": "workable_create_subscription",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": true,
+      "summary": "Have Workable POST to a URL when something happens."
+    },
+    {
+      "name": "workable_list_subscriptions",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": true,
+      "summary": "List this connection's active webhook subscriptions."
+    },
+    {
+      "name": "workable_list_events",
+      "group": "Events",
+      "access": "read",
+      "curated": true,
+      "summary": "List scheduled calls, interviews and meetings."
+    },
+    {
+      "name": "workable_create_talent_pool_candidate",
+      "group": "Candidates",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a candidate to the talent pool, with no job."
+    },
+    {
+      "name": "workable_list_custom_attributes",
+      "group": "Candidates",
+      "access": "read",
+      "curated": false,
+      "summary": "List the account's custom attributes for candidates."
+    },
+    {
+      "name": "workable_rate_candidate",
+      "group": "Candidates",
+      "access": "write",
+      "curated": false,
+      "summary": "Add an evaluation of a candidate."
+    },
+    {
+      "name": "workable_update_candidate_custom_attribute",
+      "group": "Candidates",
+      "access": "write",
+      "curated": false,
+      "summary": "Set a custom attribute on a candidate."
+    },
+    {
+      "name": "workable_create_department",
+      "group": "Account",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a department, optionally under parent_id."
+    },
+    {
+      "name": "workable_deactivate_member",
+      "group": "Account",
+      "access": "write",
+      "curated": false,
+      "summary": "Deactivate a member, taking their access away."
+    },
+    {
+      "name": "workable_delete_department",
+      "group": "Account",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a department."
+    },
+    {
+      "name": "workable_enable_member",
+      "group": "Account",
+      "access": "write",
+      "curated": false,
+      "summary": "Restore a deactivated member."
+    },
+    {
+      "name": "workable_get_account",
+      "group": "Account",
+      "access": "read",
+      "curated": false,
+      "summary": "Get this connection's Workable account: id, name, subdomain, description, summary, website_url."
+    },
+    {
+      "name": "workable_get_collaboration_permissions",
+      "group": "Account",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the effective collaboration permissions configuration for the account."
+    },
+    {
+      "name": "workable_invite_member",
+      "group": "Account",
+      "access": "write",
+      "curated": false,
+      "summary": "Invite someone to the Workable account by email with roles such as ats.simple or hris.employee, or names from workable_list_permission_sets."
+    },
+    {
+      "name": "workable_list_accounts",
+      "group": "Account",
+      "access": "read",
+      "curated": false,
+      "summary": "Show the Workable account this connection is for."
+    },
+    {
+      "name": "workable_list_departments",
+      "group": "Account",
+      "access": "read",
+      "curated": false,
+      "summary": "List the account's departments: id, name, parent_id."
+    },
+    {
+      "name": "workable_list_legal_entities",
+      "group": "Account",
+      "access": "read",
+      "curated": false,
+      "summary": "List the account's legal entities."
+    },
+    {
+      "name": "workable_list_permission_sets",
+      "group": "Account",
+      "access": "read",
+      "curated": false,
+      "summary": "List the account's custom permission sets."
+    },
+    {
+      "name": "workable_list_recruiters",
+      "group": "Account",
+      "access": "read",
+      "curated": false,
+      "summary": "List the account's external recruiters."
+    },
+    {
+      "name": "workable_merge_department",
+      "group": "Account",
+      "access": "write",
+      "curated": false,
+      "summary": "Merge a department into target_department_id, moving everything in it."
+    },
+    {
+      "name": "workable_update_department",
+      "group": "Account",
+      "access": "write",
+      "curated": false,
+      "summary": "Rename or move a department."
+    },
+    {
+      "name": "workable_update_member",
+      "group": "Account",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a member's roles or collaboration rules."
+    },
+    {
+      "name": "workable_create_review_template",
+      "group": "Performance reviews",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a performance review template from a title and a questionnaire of sections and questions."
+    },
+    {
+      "name": "workable_get_employee_review_aggregate",
+      "group": "Performance reviews",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one employee's review task in a cycle, with every review the caller may see."
+    },
+    {
+      "name": "workable_get_review",
+      "group": "Performance reviews",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one review with its questionnaire and saved answers."
+    },
+    {
+      "name": "workable_get_review_cycle",
+      "group": "Performance reviews",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one review cycle with its dates and review types."
+    },
+    {
+      "name": "workable_get_review_form",
+      "group": "Performance reviews",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a task's form of one review type (self, manager, peer, upwards) with its questionnaire."
+    },
+    {
+      "name": "workable_get_review_template",
+      "group": "Performance reviews",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one performance review template with its sections and questions."
+    },
+    {
+      "name": "workable_list_review_cycle_answers",
+      "group": "Performance reviews",
+      "access": "read",
+      "curated": false,
+      "summary": "Pull the question answers of a cycle for reporting."
+    },
+    {
+      "name": "workable_list_review_cycles",
+      "group": "Performance reviews",
+      "access": "read",
+      "curated": false,
+      "summary": "List performance review cycles."
+    },
+    {
+      "name": "workable_list_review_tasks",
+      "group": "Performance reviews",
+      "access": "read",
+      "curated": false,
+      "summary": "List the caller's own review tasks in a cycle: preparation tasks, and active tasks to write, view, share or sign."
+    },
+    {
+      "name": "workable_list_review_templates",
+      "group": "Performance reviews",
+      "access": "read",
+      "curated": false,
+      "summary": "List performance review master templates."
+    },
+    {
+      "name": "workable_mark_review_task_ready",
+      "group": "Performance reviews",
+      "access": "write",
+      "curated": false,
+      "summary": "Mark a preparation task ready, locking its forms."
+    },
+    {
+      "name": "workable_share_review",
+      "group": "Performance reviews",
+      "access": "write",
+      "curated": false,
+      "summary": "Share an employee's reviews with them and notify them."
+    },
+    {
+      "name": "workable_sign_review",
+      "group": "Performance reviews",
+      "access": "write",
+      "curated": false,
+      "summary": "Sign a shared review as the reviewee or the manager."
+    },
+    {
+      "name": "workable_submit_review",
+      "group": "Performance reviews",
+      "access": "write",
+      "curated": false,
+      "summary": "Save or submit answers to a review."
+    },
+    {
+      "name": "workable_update_review_form",
+      "group": "Performance reviews",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace the form of one review type on a preparation task."
+    },
+    {
+      "name": "workable_create_employee",
+      "group": "Employees",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an employee."
+    },
+    {
+      "name": "workable_get_employee_orgchart",
+      "group": "Employees",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the org chart: each node holds an employee, parent_id (their manager) and direct reports."
+    },
+    {
+      "name": "workable_list_employee_documents",
+      "group": "Employees",
+      "access": "read",
+      "curated": false,
+      "summary": "List an employee's documents by name."
+    },
+    {
+      "name": "workable_list_employee_fields",
+      "group": "Employees",
+      "access": "read",
+      "curated": false,
+      "summary": "List the employee fields configured on the account: which keys workable_create_employee and workable_update_employee take."
+    },
+    {
+      "name": "workable_list_job_activities",
+      "group": "Jobs",
+      "access": "read",
+      "curated": false,
+      "summary": "List a job's activity stream."
+    },
+    {
+      "name": "workable_list_job_custom_attributes",
+      "group": "Jobs",
+      "access": "read",
+      "curated": false,
+      "summary": "List the custom attributes that apply to one job."
+    },
+    {
+      "name": "workable_list_job_members",
+      "group": "Jobs",
+      "access": "read",
+      "curated": false,
+      "summary": "List the members collaborating on one job."
+    },
+    {
+      "name": "workable_list_job_recruiters",
+      "group": "Jobs",
+      "access": "read",
+      "curated": false,
+      "summary": "List the external recruiters on one job."
+    },
+    {
+      "name": "workable_list_work_schedules",
+      "group": "Employees",
+      "access": "read",
+      "curated": false,
+      "summary": "List the account's work schedules."
+    },
+    {
+      "name": "workable_update_employee",
+      "group": "Employees",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an employee."
+    },
+    {
+      "name": "workable_upload_employee_documents",
+      "group": "Employees",
+      "access": "write",
+      "curated": false,
+      "summary": "Attach documents to an employee from links Workable downloads."
+    },
+    {
+      "name": "workable_approve_requisition",
+      "group": "Requisitions",
+      "access": "write",
+      "curated": false,
+      "summary": "Approve a requisition awaiting approval."
+    },
+    {
+      "name": "workable_create_requisition",
+      "group": "Requisitions",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a requisition."
+    },
+    {
+      "name": "workable_list_requisition_attribute_choices",
+      "group": "Requisitions",
+      "access": "read",
+      "curated": false,
+      "summary": "List the allowed choices of a dropdown or multiple choice requisition custom attribute."
+    },
+    {
+      "name": "workable_list_requisition_custom_attributes",
+      "group": "Requisitions",
+      "access": "read",
+      "curated": false,
+      "summary": "List the fields of the account's requisition custom attributes."
+    },
+    {
+      "name": "workable_reject_requisition",
+      "group": "Requisitions",
+      "access": "write",
+      "curated": false,
+      "summary": "Reject a requisition awaiting approval, with an optional rejection_reason."
+    },
+    {
+      "name": "workable_update_requisition",
+      "group": "Requisitions",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a requisition."
+    },
+    {
+      "name": "workable_create_survey_template",
+      "group": "Surveys",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a survey template from a title and a questionnaire of sections and questions."
+    },
+    {
+      "name": "workable_get_survey",
+      "group": "Surveys",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one survey cycle."
+    },
+    {
+      "name": "workable_get_survey_outcomes",
+      "group": "Surveys",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a survey's aggregated results: response overview and per-question statistics."
+    },
+    {
+      "name": "workable_get_survey_template",
+      "group": "Surveys",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one survey template with its questionnaire."
+    },
+    {
+      "name": "workable_list_survey_answers",
+      "group": "Surveys",
+      "access": "read",
+      "curated": false,
+      "summary": "List a survey's individual submitted answers."
+    },
+    {
+      "name": "workable_list_survey_templates",
+      "group": "Surveys",
+      "access": "read",
+      "curated": false,
+      "summary": "List survey master templates."
+    },
+    {
+      "name": "workable_list_surveys",
+      "group": "Surveys",
+      "access": "read",
+      "curated": false,
+      "summary": "List survey cycles."
+    },
+    {
+      "name": "workable_archive_time_entry",
+      "group": "Time tracking",
+      "access": "write",
+      "curated": false,
+      "summary": "Archive a time entry."
+    },
+    {
+      "name": "workable_bulk_create_time_entries",
+      "group": "Time tracking",
+      "access": "write",
+      "curated": false,
+      "summary": "Create complete time entries for several employees in one call, at most 500."
+    },
+    {
+      "name": "workable_create_time_entry",
+      "group": "Time tracking",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a time entry for an employee."
+    },
+    {
+      "name": "workable_create_timeoff_request",
+      "group": "Time off",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a time off request."
+    },
+    {
+      "name": "workable_decide_timeoff_approval",
+      "group": "Time off",
+      "access": "write",
+      "curated": false,
+      "summary": "Approve or reject a pending time off approval."
+    },
+    {
+      "name": "workable_list_time_entries",
+      "group": "Time tracking",
+      "access": "read",
+      "curated": false,
+      "summary": "List time entries."
+    },
+    {
+      "name": "workable_list_timeoff_categories",
+      "group": "Time off",
+      "access": "read",
+      "curated": false,
+      "summary": "List the time off categories."
+    },
+    {
+      "name": "workable_update_time_entry",
+      "group": "Time tracking",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a time entry's clock_in_time, clock_out_time or note."
+    },
+    {
+      "name": "workable_approve_offer",
+      "group": "Offers",
+      "access": "write",
+      "curated": false,
+      "summary": "Approve an offer awaiting approval."
+    },
+    {
+      "name": "workable_delete_subscription",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Stop a webhook subscription."
+    },
+    {
+      "name": "workable_get_offer",
+      "group": "Offers",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an offer by id."
+    },
+    {
+      "name": "workable_list_public_departments",
+      "group": "Public job board",
+      "access": "read",
+      "curated": false,
+      "summary": "List the departments with public jobs, with counts."
+    },
+    {
+      "name": "workable_list_public_jobs",
+      "group": "Public job board",
+      "access": "read",
+      "curated": false,
+      "summary": "Read a company's public careers page: its published jobs."
+    },
+    {
+      "name": "workable_list_public_locations",
+      "group": "Public job board",
+      "access": "read",
+      "curated": false,
+      "summary": "List the locations with public jobs, with counts."
+    },
+    {
+      "name": "workable_reject_offer",
+      "group": "Offers",
+      "access": "write",
+      "curated": false,
+      "summary": "Reject an offer awaiting approval, with an optional rejection_reason."
+    },
+    {
+      "name": "workable_get_event",
+      "group": "Events",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one scheduled event."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Candidate added",
+      "description": "A candidate applies to a job or is added to one."
+    },
+    {
+      "label": "Candidate moved to a stage",
+      "description": "A candidate moves to another stage of the pipeline."
+    },
+    {
+      "label": "Candidate deleted",
+      "description": "A candidate is removed from Workable."
+    },
+    {
+      "label": "Job deleted",
+      "description": "A job is removed from Workable."
+    },
+    {
+      "label": "Employee created",
+      "description": "A new employee record is created."
+    },
+    {
+      "label": "Employee updated",
+      "description": "An employee's record changes."
+    },
+    {
+      "label": "Employee published",
+      "description": "A draft employee record is published."
+    },
+    {
+      "label": "Onboarding completed",
+      "description": "An employee finishes onboarding."
+    },
+    {
+      "label": "Time off updated",
+      "description": "A time off request is created or changes state."
+    },
+    {
+      "label": "Candidate updated",
+      "description": "A candidate's record changes."
+    },
+    {
+      "label": "Job created",
+      "description": "A new job is created."
+    },
+    {
+      "label": "Job updated",
+      "description": "A job changes, including when it is published or closed."
+    }
+  ],
+  "fields": [
+    {
+      "label": "How you connect",
+      "required": false
+    },
+    {
+      "label": "Your Workable email",
+      "required": false
+    },
+    {
+      "label": "Access token (instead of signing in)",
+      "required": false
+    }
+  ],
+  "docsUrl": "https://workable.readme.io/reference/generate-an-access-token",
+  "prompts": [
+    {
+      "prompt": "Where is Ada Byron in our hiring process, and what has the team said about her?",
+      "tools": [
+        "find_candidate",
+        "candidate_overview"
+      ],
+      "answer": "Ada Byron is in the Technical Interview stage for Senior Engineer. She passed the recruiter screen with a 4 out of 5 rating. Two teammates left comments: strong systems design, but one wants a deeper look at testing."
+    },
+    {
+      "prompt": "How is the Senior Engineer job going? Who has had no update for the longest?",
+      "tools": [
+        "find_job",
+        "job_pipeline"
+      ],
+      "answer": "The Senior Engineer job has 46 active candidates: 18 in Applied, 12 in Phone Screen, 9 in Technical and 7 in Offer or Onsite. Marcus Lee has waited longest with no update, 19 days in Phone Screen."
+    },
+    {
+      "prompt": "Move Ada to the Phone Screen stage and leave a comment that the referral checked out",
+      "tools": [
+        "advance_candidate",
+        "comment_on_candidate"
+      ],
+      "answer": "Done. Ada is moved to the Phone Screen stage, and your comment saying her referral checked out is added to her profile. The team can see both."
+    },
+    {
+      "prompt": "Read this candidate's resume and sum up their last two roles",
+      "tools": [
+        "find_candidate",
+        "download_file"
+      ]
+    },
+    {
+      "prompt": "Add Jane Doe to the Office Manager job from these details, without emailing her",
+      "tools": [
+        "find_job",
+        "list_candidates",
+        "create_candidate"
+      ]
+    },
+    {
+      "prompt": "Who is off next week, and how many days does the team have left?",
+      "tools": [
+        "list_timeoff_requests",
+        "list_timeoff_balances"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Workable?",
+      "a": "Yes. Awwtomation hosts a Workable MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Workable to Claude?",
+      "a": "Connect Workable in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Workable with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Workable. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Workable?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What does Awwtomation need to connect Workable?",
+      "a": "Nothing typed in. Click Connect Workable, sign in to Workable and approve. Awwtomation is already registered with Workable, so there is no developer app, and it finds your account's subdomain by itself. Under More options, an access token made by an Admin works instead."
+    },
+    {
+      "q": "Should I sign in or use an access token?",
+      "a": "Sign in if you can. It acts with your role, renews by itself, and is the only way to read and approve offers. An access token is made by an Admin, reaches the whole account within the scopes ticked on it, ends on the expiry date chosen for it, and is limited to 10 requests every 10 seconds."
+    },
+    {
+      "q": "Whose name do comments and stage moves appear under?",
+      "a": "Workable records a member on each of these. Add your Workable email under More options when you connect and they show under your name. Without it they show under the account's Admin when there is only one, and otherwise the AI asks who to record."
+    }
+  ]
+}

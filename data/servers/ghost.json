@@ -1,0 +1,1677 @@
+{
+  "slug": "ghost",
+  "name": "Ghost",
+  "logo": "/connections/ghost.webp",
+  "category": "content",
+  "categoryLabel": "Content & AI media",
+  "color": "#7b34ce",
+  "seoTitle": "Ghost MCP Server: Connect Ghost to Claude & ChatGPT",
+  "description": "Hosted Ghost MCP server for Claude, ChatGPT and Cursor. Posts and pages, newsletters, members, tiers and offers, tags, comments, uploads. Starts read-only.",
+  "h1": "Ghost MCP server",
+  "tagline": "Posts and pages, newsletters, members, tiers and offers, tags, comments, uploads, webhooks and site analytics.",
+  "heroSub": "Draft a post from Markdown, publish it and email it to your newsletter, find a member by email and change their labels, set up an offer, and see which posts brought in new subscribers.",
+  "answer": "Yes, Ghost works with MCP. Connect Ghost to Awwtomation with the API key or token Ghost issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 215 Ghost tools, read-only until you allow writes.",
+  "intro": [
+    "Every Ghost Admin and Content API endpoint a key can call, with posts written in Markdown or HTML, Ghost's edit checks handled for you, and site secrets kept out of view.",
+    "Teams use it to research, create and publish content without switching tabs: the assistant reads Ghost, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "In Ghost Admin open Settings, then Integrations, and add a custom integration. Paste its API URL and Admin API key; the Content API key is optional. A staff access token from your profile under Settings, then Staff, works in the same field and also unlocks analytics and email reports.",
+  "boundaryStep": "Publishing a post with a newsletter emails your members at once and cannot be recalled, and deletes are permanent, all as soon as the AI calls them. Tick Ghost on the Awwtomation consent screen only for clients that should edit the site. Teammates start on read-only.",
+  "stats": {
+    "tools": 215,
+    "read": 120,
+    "write": 95,
+    "groups": 29,
+    "triggers": 31
+  },
+  "groups": [
+    "Members",
+    "Content API",
+    "Stats",
+    "Posts",
+    "Emails",
+    "Users",
+    "Automated emails",
+    "Comments",
+    "Pages",
+    "Recommendations",
+    "Settings",
+    "Themes"
+  ],
+  "tools": [
+    {
+      "name": "ghost_create_member",
+      "group": "Members",
+      "access": "write",
+      "curated": true,
+      "summary": "Add a member: email (required), name, note, labels, newsletters."
+    },
+    {
+      "name": "ghost_delete_member",
+      "group": "Members",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete a member permanently."
+    },
+    {
+      "name": "ghost_find_member",
+      "group": "Members",
+      "access": "read",
+      "curated": true,
+      "summary": "Find a member by exact email, or search names and emails."
+    },
+    {
+      "name": "ghost_get_member",
+      "group": "Members",
+      "access": "read",
+      "curated": true,
+      "summary": "One member by id with newsletters, labels, tiers, subscriptions and email stats."
+    },
+    {
+      "name": "ghost_list_labels",
+      "group": "Members",
+      "access": "read",
+      "curated": true,
+      "summary": "List member labels (used to group and target members)."
+    },
+    {
+      "name": "ghost_list_member_events",
+      "group": "Members",
+      "access": "read",
+      "curated": true,
+      "summary": "The member activity feed: sign-ups, logins, newsletter subscriptions, payments, email opens and clicks, comments."
+    },
+    {
+      "name": "ghost_list_members",
+      "group": "Members",
+      "access": "read",
+      "curated": true,
+      "summary": "List members (subscribers), newest first."
+    },
+    {
+      "name": "ghost_update_member",
+      "group": "Members",
+      "access": "write",
+      "curated": true,
+      "summary": "Update a member: name, email, note, labels (the full list to keep), newsletters (the full list they stay subscribed to), comped tier access."
+    },
+    {
+      "name": "ghost_copy_post",
+      "group": "Posts",
+      "access": "write",
+      "curated": true,
+      "summary": "Duplicate a post as a new draft titled '<title> (Copy)'."
+    },
+    {
+      "name": "ghost_create_post",
+      "group": "Posts",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a post."
+    },
+    {
+      "name": "ghost_delete_post",
+      "group": "Posts",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete a post permanently."
+    },
+    {
+      "name": "ghost_find_posts",
+      "group": "Posts",
+      "access": "read",
+      "curated": true,
+      "summary": "Find posts (or pages) by words in the title, status and tag, newest edits first."
+    },
+    {
+      "name": "ghost_get_post",
+      "group": "Posts",
+      "access": "read",
+      "curated": true,
+      "summary": "One post by id, with its HTML (formats=html by default here), tags, authors, status, visibility, newsletter and email state."
+    },
+    {
+      "name": "ghost_list_posts",
+      "group": "Posts",
+      "access": "read",
+      "curated": true,
+      "summary": "List posts of every status (draft, scheduled, published, sent)."
+    },
+    {
+      "name": "ghost_publish_post",
+      "group": "Posts",
+      "access": "write",
+      "curated": true,
+      "summary": "Publish a draft now, or schedule it (published_at in the future), in one step; optionally email it to a newsletter's members."
+    },
+    {
+      "name": "ghost_update_post",
+      "group": "Posts",
+      "access": "write",
+      "curated": true,
+      "summary": "Update a post: title, html or markdown body, status (draft, published, scheduled), tags, authors, feature image, excerpt, visibility, meta fields."
+    },
+    {
+      "name": "ghost_list_users",
+      "group": "Users",
+      "access": "read",
+      "curated": true,
+      "summary": "List staff users (authors, editors, administrators) with roles and post counts."
+    },
+    {
+      "name": "ghost_create_page",
+      "group": "Pages",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a page."
+    },
+    {
+      "name": "ghost_get_page",
+      "group": "Pages",
+      "access": "read",
+      "curated": true,
+      "summary": "One page by id, with its HTML, tags and authors."
+    },
+    {
+      "name": "ghost_list_comments",
+      "group": "Comments",
+      "access": "read",
+      "curated": true,
+      "summary": "List comments across the site, newest first, with the member and post."
+    },
+    {
+      "name": "ghost_list_pages",
+      "group": "Pages",
+      "access": "read",
+      "curated": true,
+      "summary": "List pages (static pages such as About or Contact) of every status."
+    },
+    {
+      "name": "ghost_list_settings",
+      "group": "Settings",
+      "access": "read",
+      "curated": true,
+      "summary": "Every site setting as key/value pairs: title, description, navigation, social accounts, members and newsletter options, code injection, meta fields."
+    },
+    {
+      "name": "ghost_update_comment",
+      "group": "Comments",
+      "access": "write",
+      "curated": true,
+      "summary": "Moderate a comment: status hidden, published or deleted."
+    },
+    {
+      "name": "ghost_update_page",
+      "group": "Pages",
+      "access": "write",
+      "curated": true,
+      "summary": "Update a page: title, html or markdown body, status, tags, feature image, meta fields."
+    },
+    {
+      "name": "ghost_site_overview",
+      "group": "Site",
+      "access": "read",
+      "curated": true,
+      "summary": "One look at the site: title, URL and Ghost version, published, draft and scheduled post counts, page count, total and paid members, active newsletters (with slugs) and active tiers with prices in cents."
+    },
+    {
+      "name": "ghost_create_tag",
+      "group": "Tags",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a tag: name (required), slug, description, feature image, accent colour, meta fields."
+    },
+    {
+      "name": "ghost_list_tags",
+      "group": "Tags",
+      "access": "read",
+      "curated": true,
+      "summary": "List tags, including internal tags (names starting with #)."
+    },
+    {
+      "name": "ghost_update_tag",
+      "group": "Tags",
+      "access": "write",
+      "curated": true,
+      "summary": "Update a tag's name, slug, description, image or meta fields."
+    },
+    {
+      "name": "ghost_list_newsletters",
+      "group": "Newsletters",
+      "access": "read",
+      "curated": true,
+      "summary": "List newsletters with their slug, status, sender and design settings."
+    },
+    {
+      "name": "ghost_create_offer",
+      "group": "Offers",
+      "access": "write",
+      "curated": true,
+      "summary": "Create an offer: name, code, display_title, type (percent, fixed or trial), amount, duration (once, repeating, forever, trial), cadence (month or year), tier { id }."
+    },
+    {
+      "name": "ghost_list_offers",
+      "group": "Offers",
+      "access": "read",
+      "curated": true,
+      "summary": "List offers (discounts and free trials on paid tiers) with their codes, redemptions and status."
+    },
+    {
+      "name": "ghost_list_tiers",
+      "group": "Tiers",
+      "access": "read",
+      "curated": true,
+      "summary": "List membership tiers (Free and paid) with prices, benefits, visibility and trial days."
+    },
+    {
+      "name": "ghost_create_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a webhook: event (e.g. post.published, member.added) and target_url (https)."
+    },
+    {
+      "name": "ghost_delete_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete a webhook."
+    },
+    {
+      "name": "ghost_upload_image",
+      "group": "Images",
+      "access": "write",
+      "curated": true,
+      "summary": "Upload an image (jpg, png, gif, webp, svg, ico): file { url } or { base64, filename }."
+    },
+    {
+      "name": "ghost_bulk_delete_members",
+      "group": "Members",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete every member matching filter or search."
+    },
+    {
+      "name": "ghost_bulk_update_members",
+      "group": "Members",
+      "access": "write",
+      "curated": false,
+      "summary": "Change many members at once, chosen by filter or search (or all=true): add or remove a label, unsubscribe from newsletters."
+    },
+    {
+      "name": "ghost_create_label",
+      "group": "Members",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a member label: { name }."
+    },
+    {
+      "name": "ghost_create_member_subscription",
+      "group": "Members",
+      "access": "write",
+      "curated": false,
+      "summary": "Give a member a paid subscription from an existing Stripe price or customer."
+    },
+    {
+      "name": "ghost_delete_label",
+      "group": "Members",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a member label."
+    },
+    {
+      "name": "ghost_disable_member_commenting",
+      "group": "Members",
+      "access": "write",
+      "curated": false,
+      "summary": "Stop a member from commenting."
+    },
+    {
+      "name": "ghost_enable_member_commenting",
+      "group": "Members",
+      "access": "write",
+      "curated": false,
+      "summary": "Let a member comment again."
+    },
+    {
+      "name": "ghost_export_members_csv",
+      "group": "Members",
+      "access": "read",
+      "curated": false,
+      "summary": "Download members as CSV text (email, name, labels, tiers, subscription state)."
+    },
+    {
+      "name": "ghost_get_label",
+      "group": "Members",
+      "access": "read",
+      "curated": false,
+      "summary": "One member label by id."
+    },
+    {
+      "name": "ghost_get_label_by_slug",
+      "group": "Members",
+      "access": "read",
+      "curated": false,
+      "summary": "One member label by slug."
+    },
+    {
+      "name": "ghost_get_member_count_stats",
+      "group": "Members",
+      "access": "read",
+      "curated": false,
+      "summary": "Member counts over time: total, paid, free and comped per day."
+    },
+    {
+      "name": "ghost_get_member_mrr_stats",
+      "group": "Members",
+      "access": "read",
+      "curated": false,
+      "summary": "Monthly recurring revenue over time, per currency (amounts in cents)."
+    },
+    {
+      "name": "ghost_get_member_signin_url",
+      "group": "Members",
+      "access": "write",
+      "curated": false,
+      "summary": "A one-time magic sign-in link for a member (for support)."
+    },
+    {
+      "name": "ghost_import_members_csv",
+      "group": "Members",
+      "access": "write",
+      "curated": false,
+      "summary": "Import members from a CSV."
+    },
+    {
+      "name": "ghost_remove_member_email_suppression",
+      "group": "Members",
+      "access": "write",
+      "curated": false,
+      "summary": "Clear a member's email suppression (after a bounce or spam complaint) so newsletters reach them again."
+    },
+    {
+      "name": "ghost_sign_out_member",
+      "group": "Members",
+      "access": "write",
+      "curated": false,
+      "summary": "Sign a member out of every device."
+    },
+    {
+      "name": "ghost_update_label",
+      "group": "Members",
+      "access": "write",
+      "curated": false,
+      "summary": "Rename a member label."
+    },
+    {
+      "name": "ghost_update_member_subscription",
+      "group": "Members",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a member's Stripe subscription, e.g. cancel at period end ({ cancel_at_period_end: true }) or resume."
+    },
+    {
+      "name": "ghost_content_get_author",
+      "group": "Content API",
+      "access": "read",
+      "curated": false,
+      "summary": "Content API: one author by id."
+    },
+    {
+      "name": "ghost_content_get_author_by_slug",
+      "group": "Content API",
+      "access": "read",
+      "curated": false,
+      "summary": "Content API: one author by slug."
+    },
+    {
+      "name": "ghost_content_get_offer",
+      "group": "Content API",
+      "access": "read",
+      "curated": false,
+      "summary": "Content API: one public offer by id."
+    },
+    {
+      "name": "ghost_content_get_page",
+      "group": "Content API",
+      "access": "read",
+      "curated": false,
+      "summary": "Content API: one published page by id."
+    },
+    {
+      "name": "ghost_content_get_page_by_slug",
+      "group": "Content API",
+      "access": "read",
+      "curated": false,
+      "summary": "Content API: one published page by slug."
+    },
+    {
+      "name": "ghost_content_get_post",
+      "group": "Content API",
+      "access": "read",
+      "curated": false,
+      "summary": "Content API: one published post by id, as the public sees it."
+    },
+    {
+      "name": "ghost_content_get_post_by_slug",
+      "group": "Content API",
+      "access": "read",
+      "curated": false,
+      "summary": "Content API: one published post by slug."
+    },
+    {
+      "name": "ghost_content_get_settings",
+      "group": "Content API",
+      "access": "read",
+      "curated": false,
+      "summary": "Content API: the public settings themes use (title, description, logo, navigation, social accounts, locale)."
+    },
+    {
+      "name": "ghost_content_get_tag",
+      "group": "Content API",
+      "access": "read",
+      "curated": false,
+      "summary": "Content API: one public tag by id."
+    },
+    {
+      "name": "ghost_content_get_tag_by_slug",
+      "group": "Content API",
+      "access": "read",
+      "curated": false,
+      "summary": "Content API: one public tag by slug."
+    },
+    {
+      "name": "ghost_content_list_authors",
+      "group": "Content API",
+      "access": "read",
+      "curated": false,
+      "summary": "Content API: public author profiles (staff with published posts)."
+    },
+    {
+      "name": "ghost_content_list_newsletters",
+      "group": "Content API",
+      "access": "read",
+      "curated": false,
+      "summary": "Content API: the newsletters readers can subscribe to."
+    },
+    {
+      "name": "ghost_content_list_pages",
+      "group": "Content API",
+      "access": "read",
+      "curated": false,
+      "summary": "Content API: published pages as the public sees them."
+    },
+    {
+      "name": "ghost_content_list_posts",
+      "group": "Content API",
+      "access": "read",
+      "curated": false,
+      "summary": "Content API: published posts exactly as the public sees them (member-only content is cut at the paywall)."
+    },
+    {
+      "name": "ghost_content_list_recommendations",
+      "group": "Content API",
+      "access": "read",
+      "curated": false,
+      "summary": "Content API: the sites this publication recommends."
+    },
+    {
+      "name": "ghost_content_list_tags",
+      "group": "Content API",
+      "access": "read",
+      "curated": false,
+      "summary": "Content API: public tags."
+    },
+    {
+      "name": "ghost_content_list_tiers",
+      "group": "Content API",
+      "access": "read",
+      "curated": false,
+      "summary": "Content API: public membership tiers and prices."
+    },
+    {
+      "name": "ghost_content_search_index_authors",
+      "group": "Content API",
+      "access": "read",
+      "curated": false,
+      "summary": "Content API: compact list of authors for search."
+    },
+    {
+      "name": "ghost_content_search_index_posts",
+      "group": "Content API",
+      "access": "read",
+      "curated": false,
+      "summary": "Content API: compact list of published posts for search."
+    },
+    {
+      "name": "ghost_content_search_index_tags",
+      "group": "Content API",
+      "access": "read",
+      "curated": false,
+      "summary": "Content API: compact list of public tags for search."
+    },
+    {
+      "name": "ghost_get_member_count_history",
+      "group": "Stats",
+      "access": "read",
+      "curated": false,
+      "summary": "Daily member counts (paid, free, comped) from date_from (YYYY-MM-DD)."
+    },
+    {
+      "name": "ghost_get_mrr_history",
+      "group": "Stats",
+      "access": "read",
+      "curated": false,
+      "summary": "Daily monthly recurring revenue per currency from date_from (YYYY-MM-DD)."
+    },
+    {
+      "name": "ghost_get_newsletter_basic_stats",
+      "group": "Stats",
+      "access": "read",
+      "curated": false,
+      "summary": "Lighter per-post newsletter results (sent and opens) for a newsletter_id."
+    },
+    {
+      "name": "ghost_get_newsletter_click_stats",
+      "group": "Stats",
+      "access": "read",
+      "curated": false,
+      "summary": "Click counts for newsletter posts: newsletter_id plus post_ids (comma separated)."
+    },
+    {
+      "name": "ghost_get_newsletter_stats",
+      "group": "Stats",
+      "access": "read",
+      "curated": false,
+      "summary": "Per-post newsletter results (sent, opened, clicked, open and click rates) for a newsletter_id between date_from and date_to."
+    },
+    {
+      "name": "ghost_get_post_growth_stats",
+      "group": "Stats",
+      "access": "read",
+      "curated": false,
+      "summary": "Members and revenue one post brought in."
+    },
+    {
+      "name": "ghost_get_post_stats",
+      "group": "Stats",
+      "access": "read",
+      "curated": false,
+      "summary": "One post's performance: views, visitors, free sign-ups, paid conversions, MRR and email engagement."
+    },
+    {
+      "name": "ghost_get_post_top_referrers",
+      "group": "Stats",
+      "access": "read",
+      "curated": false,
+      "summary": "Top traffic sources of one post with sign-ups and conversions."
+    },
+    {
+      "name": "ghost_get_posts_member_counts",
+      "group": "Stats",
+      "access": "read",
+      "curated": false,
+      "summary": "Free and paid sign-ups attributed to several posts at once: body { postIds: ['<post id>', ...] }."
+    },
+    {
+      "name": "ghost_get_posts_visitor_counts",
+      "group": "Stats",
+      "access": "read",
+      "curated": false,
+      "summary": "Web visitor counts for several posts at once: body { postUuids: ['<post uuid>', ...] }."
+    },
+    {
+      "name": "ghost_get_referrer_history",
+      "group": "Stats",
+      "access": "read",
+      "curated": false,
+      "summary": "Where members came from over time: sign-ups and paid conversions per referrer source."
+    },
+    {
+      "name": "ghost_get_subscriber_count_history",
+      "group": "Stats",
+      "access": "read",
+      "curated": false,
+      "summary": "Newsletter subscriber counts over time, for one newsletter_id or all."
+    },
+    {
+      "name": "ghost_get_subscription_stats",
+      "group": "Stats",
+      "access": "read",
+      "curated": false,
+      "summary": "Paid subscription counts over time per tier and cadence, with sign-ups and cancellations."
+    },
+    {
+      "name": "ghost_get_top_content",
+      "group": "Stats",
+      "access": "read",
+      "curated": false,
+      "summary": "Most viewed pages and posts from web analytics between date_from and date_to; narrow by member_status, post_type, device, location or source."
+    },
+    {
+      "name": "ghost_get_top_posts",
+      "group": "Stats",
+      "access": "read",
+      "curated": false,
+      "summary": "Posts ranked by sign-ups, paid conversions or MRR between date_from and date_to (YYYY-MM-DD)."
+    },
+    {
+      "name": "ghost_get_top_posts_by_views",
+      "group": "Stats",
+      "access": "read",
+      "curated": false,
+      "summary": "Posts ranked by web views between date_from and date_to, with sign-ups and conversions."
+    },
+    {
+      "name": "ghost_get_top_sources_growth",
+      "group": "Stats",
+      "access": "read",
+      "curated": false,
+      "summary": "Traffic sources ranked by the members and revenue they brought in."
+    },
+    {
+      "name": "ghost_bulk_delete_posts",
+      "group": "Posts",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete every post matching an NQL filter (required)."
+    },
+    {
+      "name": "ghost_bulk_update_posts",
+      "group": "Posts",
+      "access": "write",
+      "curated": false,
+      "summary": "Change many posts at once, chosen by an NQL filter: feature or unfeature, make public or members-only, add or remove tags, unpublish."
+    },
+    {
+      "name": "ghost_export_posts_csv",
+      "group": "Posts",
+      "access": "read",
+      "curated": false,
+      "summary": "Download posts with their analytics (views, sign-ups, conversions, email opens and clicks) as CSV text."
+    },
+    {
+      "name": "ghost_get_post_by_slug",
+      "group": "Posts",
+      "access": "read",
+      "curated": false,
+      "summary": "One post by its URL slug (the last part of the post URL), with its HTML, tags and authors."
+    },
+    {
+      "name": "ghost_cancel_email_analytics",
+      "group": "Emails",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel scheduled email analytics fetching."
+    },
+    {
+      "name": "ghost_create_invite",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Invite someone to the staff: { email, role_id }."
+    },
+    {
+      "name": "ghost_delete_invite",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Revoke a pending staff invitation."
+    },
+    {
+      "name": "ghost_delete_user",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a staff user; their posts move to the site owner."
+    },
+    {
+      "name": "ghost_get_email",
+      "group": "Emails",
+      "access": "read",
+      "curated": false,
+      "summary": "One newsletter email: subject, recipient filter, counts (delivered, opened, failed) and status."
+    },
+    {
+      "name": "ghost_get_email_analytics_status",
+      "group": "Emails",
+      "access": "read",
+      "curated": false,
+      "summary": "Whether open and click analytics are being fetched for a newsletter email."
+    },
+    {
+      "name": "ghost_get_email_preview",
+      "group": "Emails",
+      "access": "read",
+      "curated": false,
+      "summary": "Render a post as the newsletter email: subject and html."
+    },
+    {
+      "name": "ghost_get_email_sending_status",
+      "group": "Emails",
+      "access": "read",
+      "curated": false,
+      "summary": "Where a newsletter send is up to: pending, submitting, submitted or failed, with batch progress."
+    },
+    {
+      "name": "ghost_get_invite",
+      "group": "Users",
+      "access": "read",
+      "curated": false,
+      "summary": "One staff invitation by id."
+    },
+    {
+      "name": "ghost_get_user",
+      "group": "Users",
+      "access": "read",
+      "curated": false,
+      "summary": "One staff user by id."
+    },
+    {
+      "name": "ghost_get_user_by_email",
+      "group": "Users",
+      "access": "read",
+      "curated": false,
+      "summary": "One staff user by email address."
+    },
+    {
+      "name": "ghost_get_user_by_slug",
+      "group": "Users",
+      "access": "read",
+      "curated": false,
+      "summary": "One staff user by slug."
+    },
+    {
+      "name": "ghost_list_email_batches",
+      "group": "Emails",
+      "access": "read",
+      "curated": false,
+      "summary": "The delivery batches of a newsletter send with their status and errors."
+    },
+    {
+      "name": "ghost_list_email_recipient_failures",
+      "group": "Emails",
+      "access": "read",
+      "curated": false,
+      "summary": "Recipients a newsletter could not be delivered to, with the reason."
+    },
+    {
+      "name": "ghost_list_emails",
+      "group": "Emails",
+      "access": "read",
+      "curated": false,
+      "summary": "List sent newsletter emails (one per post emailed) with recipients, opens, clicks and status."
+    },
+    {
+      "name": "ghost_list_invites",
+      "group": "Users",
+      "access": "read",
+      "curated": false,
+      "summary": "List pending staff invitations."
+    },
+    {
+      "name": "ghost_list_roles",
+      "group": "Users",
+      "access": "read",
+      "curated": false,
+      "summary": "List staff roles (Administrator, Editor, Author, Contributor, Super Editor)."
+    },
+    {
+      "name": "ghost_retry_email",
+      "group": "Emails",
+      "access": "write",
+      "curated": false,
+      "summary": "Retry a failed newsletter send."
+    },
+    {
+      "name": "ghost_schedule_email_analytics",
+      "group": "Emails",
+      "access": "write",
+      "curated": false,
+      "summary": "Ask Ghost to fetch open and click analytics for an email now (optionally between begin and end)."
+    },
+    {
+      "name": "ghost_send_test_email",
+      "group": "Emails",
+      "access": "write",
+      "curated": false,
+      "summary": "Send a test newsletter email of a post: { emails: ['you@example.com'], newsletter, memberSegment }."
+    },
+    {
+      "name": "ghost_update_user",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a staff user's profile: name, slug, bio, website, location, social links, profile and cover image, role."
+    },
+    {
+      "name": "ghost_create_automated_email",
+      "group": "Automated emails",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an automated email: name, slug (member-welcome-email-free or member-welcome-email-paid), subject, lexical, status."
+    },
+    {
+      "name": "ghost_get_automated_email",
+      "group": "Automated emails",
+      "access": "read",
+      "curated": false,
+      "summary": "One automated email with its lexical content."
+    },
+    {
+      "name": "ghost_get_automated_email_design",
+      "group": "Automated emails",
+      "access": "read",
+      "curated": false,
+      "summary": "The shared design of automated emails (colours, fonts, header image)."
+    },
+    {
+      "name": "ghost_list_automated_emails",
+      "group": "Automated emails",
+      "access": "read",
+      "curated": false,
+      "summary": "List automated member emails (welcome emails for free and paid sign-ups) with status and subject."
+    },
+    {
+      "name": "ghost_preview_automated_email",
+      "group": "Automated emails",
+      "access": "read",
+      "curated": false,
+      "summary": "Render an automated email to subject and html."
+    },
+    {
+      "name": "ghost_send_automated_email_test",
+      "group": "Automated emails",
+      "access": "write",
+      "curated": false,
+      "summary": "Send a test of an automated email: { email }."
+    },
+    {
+      "name": "ghost_update_automated_email",
+      "group": "Automated emails",
+      "access": "write",
+      "curated": false,
+      "summary": "Change an automated email's subject, content or status (active or inactive)."
+    },
+    {
+      "name": "ghost_update_automated_email_design",
+      "group": "Automated emails",
+      "access": "write",
+      "curated": false,
+      "summary": "Change the shared design of automated emails."
+    },
+    {
+      "name": "ghost_update_automated_email_senders",
+      "group": "Automated emails",
+      "access": "write",
+      "curated": false,
+      "summary": "Set the sender name, sender email and reply-to of automated emails."
+    },
+    {
+      "name": "ghost_verify_automated_email_sender_update",
+      "group": "Automated emails",
+      "access": "write",
+      "curated": false,
+      "summary": "Confirm an automated email sender change with the token from the verification email: { token }."
+    },
+    {
+      "name": "ghost_bulk_delete_pages",
+      "group": "Pages",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete every page matching an NQL filter (required)."
+    },
+    {
+      "name": "ghost_bulk_update_pages",
+      "group": "Pages",
+      "access": "write",
+      "curated": false,
+      "summary": "Change many pages at once, chosen by an NQL filter."
+    },
+    {
+      "name": "ghost_check_recommendation_url",
+      "group": "Recommendations",
+      "access": "write",
+      "curated": false,
+      "summary": "Fetch a site's title, favicon and one-click-subscribe support before recommending it."
+    },
+    {
+      "name": "ghost_copy_page",
+      "group": "Pages",
+      "access": "write",
+      "curated": false,
+      "summary": "Duplicate a page as a new draft."
+    },
+    {
+      "name": "ghost_create_comment",
+      "group": "Comments",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment as a member: post_id, member_id, html, and parent_id for a reply."
+    },
+    {
+      "name": "ghost_create_recommendation",
+      "group": "Recommendations",
+      "access": "write",
+      "curated": false,
+      "summary": "Recommend a site: { url, title, description, excerpt, featured_image, favicon, one_click_subscribe }."
+    },
+    {
+      "name": "ghost_delete_page",
+      "group": "Pages",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a page permanently."
+    },
+    {
+      "name": "ghost_delete_recommendation",
+      "group": "Recommendations",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a recommendation."
+    },
+    {
+      "name": "ghost_disconnect_stripe",
+      "group": "Settings",
+      "access": "write",
+      "curated": false,
+      "summary": "Disconnect Stripe."
+    },
+    {
+      "name": "ghost_get_comment",
+      "group": "Comments",
+      "access": "read",
+      "curated": false,
+      "summary": "One comment by id."
+    },
+    {
+      "name": "ghost_get_page_by_slug",
+      "group": "Pages",
+      "access": "read",
+      "curated": false,
+      "summary": "One page by its URL slug."
+    },
+    {
+      "name": "ghost_get_recommendation",
+      "group": "Recommendations",
+      "access": "read",
+      "curated": false,
+      "summary": "One recommendation by id."
+    },
+    {
+      "name": "ghost_get_redirects",
+      "group": "Settings",
+      "access": "read",
+      "curated": false,
+      "summary": "Download the site's redirects file (redirects.yaml or redirects.json)."
+    },
+    {
+      "name": "ghost_get_routes_yaml",
+      "group": "Settings",
+      "access": "read",
+      "curated": false,
+      "summary": "Download the site's routes.yaml (custom routes, collections and taxonomies)."
+    },
+    {
+      "name": "ghost_list_comment_dislikes",
+      "group": "Comments",
+      "access": "read",
+      "curated": false,
+      "summary": "Members who disliked a comment."
+    },
+    {
+      "name": "ghost_list_comment_likes",
+      "group": "Comments",
+      "access": "read",
+      "curated": false,
+      "summary": "Members who liked a comment."
+    },
+    {
+      "name": "ghost_list_comment_replies",
+      "group": "Comments",
+      "access": "read",
+      "curated": false,
+      "summary": "Replies to a comment."
+    },
+    {
+      "name": "ghost_list_comment_reports",
+      "group": "Comments",
+      "access": "read",
+      "curated": false,
+      "summary": "Reports members filed against a comment."
+    },
+    {
+      "name": "ghost_list_incoming_recommendations",
+      "group": "Recommendations",
+      "access": "read",
+      "curated": false,
+      "summary": "Other sites that recommend this publication."
+    },
+    {
+      "name": "ghost_list_mentions",
+      "group": "Recommendations",
+      "access": "read",
+      "curated": false,
+      "summary": "Webmentions: other sites that linked to this site's posts."
+    },
+    {
+      "name": "ghost_list_post_comments",
+      "group": "Comments",
+      "access": "read",
+      "curated": false,
+      "summary": "Comments on one post."
+    },
+    {
+      "name": "ghost_list_post_feedback",
+      "group": "Recommendations",
+      "access": "read",
+      "curated": false,
+      "summary": "Member feedback (more like this / less like this) on a post's newsletter."
+    },
+    {
+      "name": "ghost_list_recommendations",
+      "group": "Recommendations",
+      "access": "read",
+      "curated": false,
+      "summary": "Sites this publication recommends to its readers, with click and subscriber counts."
+    },
+    {
+      "name": "ghost_regenerate_private_site_access_code",
+      "group": "Settings",
+      "access": "write",
+      "curated": false,
+      "summary": "Make a new access code for a private (password-protected) site."
+    },
+    {
+      "name": "ghost_update_recommendation",
+      "group": "Recommendations",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a recommendation's title, description or image."
+    },
+    {
+      "name": "ghost_update_settings",
+      "group": "Settings",
+      "access": "write",
+      "curated": false,
+      "summary": "Change site settings: body { settings: [ { key, value } ] }, e.g. title, description, navigation, secondary_navigation, codeinjection_head, accent_color, members_signup_access."
+    },
+    {
+      "name": "ghost_upload_redirects",
+      "group": "Settings",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace the site's redirects."
+    },
+    {
+      "name": "ghost_upload_routes_yaml",
+      "group": "Settings",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace routes.yaml."
+    },
+    {
+      "name": "ghost_verify_settings_email_update",
+      "group": "Settings",
+      "access": "write",
+      "curated": false,
+      "summary": "Confirm a support or sender email change with the token from the verification email: { token }."
+    },
+    {
+      "name": "ghost_activate_theme",
+      "group": "Themes",
+      "access": "write",
+      "curated": false,
+      "summary": "Make an installed theme the live theme."
+    },
+    {
+      "name": "ghost_delete_theme",
+      "group": "Themes",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an installed theme that is not active."
+    },
+    {
+      "name": "ghost_get_active_theme",
+      "group": "Themes",
+      "access": "read",
+      "curated": false,
+      "summary": "The active theme with its validation errors and warnings."
+    },
+    {
+      "name": "ghost_install_theme",
+      "group": "Themes",
+      "access": "write",
+      "curated": false,
+      "summary": "Install a theme straight from GitHub: query source=github and ref=Owner/Repo, e.g. TryGhost/Edition."
+    },
+    {
+      "name": "ghost_list_custom_theme_settings",
+      "group": "Themes",
+      "access": "read",
+      "curated": false,
+      "summary": "The active theme's custom settings (the options in Ghost Admin > Design) with their types and current values."
+    },
+    {
+      "name": "ghost_list_themes",
+      "group": "Themes",
+      "access": "read",
+      "curated": false,
+      "summary": "List installed themes and which one is active, with any theme errors and warnings."
+    },
+    {
+      "name": "ghost_update_custom_theme_settings",
+      "group": "Themes",
+      "access": "write",
+      "curated": false,
+      "summary": "Change the active theme's custom settings: body { custom_theme_settings: [ { key, value } ] }."
+    },
+    {
+      "name": "ghost_upload_theme",
+      "group": "Themes",
+      "access": "write",
+      "curated": false,
+      "summary": "Upload a theme zip: file { url } or { base64 }."
+    },
+    {
+      "name": "ghost_create_page_gift_link",
+      "group": "Gift links",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new gift link for a page."
+    },
+    {
+      "name": "ghost_create_post_gift_link",
+      "group": "Gift links",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new gift link for a post (a fresh shareable URL that unlocks it)."
+    },
+    {
+      "name": "ghost_ensure_page_gift_link",
+      "group": "Gift links",
+      "access": "write",
+      "curated": false,
+      "summary": "Get the page's gift link, creating one when it has none."
+    },
+    {
+      "name": "ghost_ensure_post_gift_link",
+      "group": "Gift links",
+      "access": "write",
+      "curated": false,
+      "summary": "Get the post's gift link, creating one when it has none."
+    },
+    {
+      "name": "ghost_generate_slug",
+      "group": "Site",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a free URL slug for a title."
+    },
+    {
+      "name": "ghost_generate_slug_for_resource",
+      "group": "Site",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a free slug for an existing post, tag or user (its own current slug counts as free)."
+    },
+    {
+      "name": "ghost_get_config",
+      "group": "Site",
+      "access": "read",
+      "curated": false,
+      "summary": "The site's server configuration as Ghost Admin sees it: Ghost version, environment, enabled Labs features, mail and Stripe setup flags and upload limits."
+    },
+    {
+      "name": "ghost_get_oembed",
+      "group": "Site",
+      "access": "write",
+      "curated": false,
+      "summary": "Turn a URL (YouTube, X, Spotify, any page) into embed or bookmark card data: query url and type (embed or bookmark)."
+    },
+    {
+      "name": "ghost_get_site",
+      "group": "Site",
+      "access": "read",
+      "curated": false,
+      "summary": "Basic facts about the site: title, description, logo, icon, accent colour, public URL, locale and the Ghost version."
+    },
+    {
+      "name": "ghost_list_page_gift_links",
+      "group": "Gift links",
+      "access": "read",
+      "curated": false,
+      "summary": "The gift links of a members-only page."
+    },
+    {
+      "name": "ghost_list_post_gift_links",
+      "group": "Gift links",
+      "access": "read",
+      "curated": false,
+      "summary": "The gift links of a paid or members-only post: shareable links that let anyone read it without signing in."
+    },
+    {
+      "name": "ghost_remove_all_gift_links",
+      "group": "Gift links",
+      "access": "write",
+      "curated": false,
+      "summary": "Revoke every gift link on the site."
+    },
+    {
+      "name": "ghost_send_slack_test_message",
+      "group": "Site",
+      "access": "write",
+      "curated": false,
+      "summary": "Send a test message to the Slack webhook set in Ghost's integrations."
+    },
+    {
+      "name": "ghost_delete_tag",
+      "group": "Tags",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a tag."
+    },
+    {
+      "name": "ghost_get_tag",
+      "group": "Tags",
+      "access": "read",
+      "curated": false,
+      "summary": "One tag by id."
+    },
+    {
+      "name": "ghost_get_tag_by_slug",
+      "group": "Tags",
+      "access": "read",
+      "curated": false,
+      "summary": "One tag by slug."
+    },
+    {
+      "name": "ghost_create_integration",
+      "group": "Integrations",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a custom integration: { name, description }."
+    },
+    {
+      "name": "ghost_create_newsletter",
+      "group": "Newsletters",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a newsletter: name, description, sender_name, sender_reply_to, subscribe_on_signup, design options."
+    },
+    {
+      "name": "ghost_create_snippet",
+      "group": "Snippets",
+      "access": "write",
+      "curated": false,
+      "summary": "Save a snippet: name plus lexical (Ghost's editor JSON)."
+    },
+    {
+      "name": "ghost_delete_integration",
+      "group": "Integrations",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a custom integration."
+    },
+    {
+      "name": "ghost_delete_snippet",
+      "group": "Snippets",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a snippet."
+    },
+    {
+      "name": "ghost_get_integration",
+      "group": "Integrations",
+      "access": "read",
+      "curated": false,
+      "summary": "One integration with its webhooks."
+    },
+    {
+      "name": "ghost_get_newsletter",
+      "group": "Newsletters",
+      "access": "read",
+      "curated": false,
+      "summary": "One newsletter by id."
+    },
+    {
+      "name": "ghost_get_snippet",
+      "group": "Snippets",
+      "access": "read",
+      "curated": false,
+      "summary": "One snippet by id."
+    },
+    {
+      "name": "ghost_list_integrations",
+      "group": "Integrations",
+      "access": "read",
+      "curated": false,
+      "summary": "List the site's integrations (custom and built-in) with their webhooks."
+    },
+    {
+      "name": "ghost_list_snippets",
+      "group": "Snippets",
+      "access": "read",
+      "curated": false,
+      "summary": "List reusable content snippets (saved blocks of editor content)."
+    },
+    {
+      "name": "ghost_update_integration",
+      "group": "Integrations",
+      "access": "write",
+      "curated": false,
+      "summary": "Rename a custom integration or change its description or icon."
+    },
+    {
+      "name": "ghost_update_newsletter",
+      "group": "Newsletters",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a newsletter's name, description, sender, design or status (archive with status: archived)."
+    },
+    {
+      "name": "ghost_update_snippet",
+      "group": "Snippets",
+      "access": "write",
+      "curated": false,
+      "summary": "Rename or change a snippet."
+    },
+    {
+      "name": "ghost_verify_newsletter_email_update",
+      "group": "Newsletters",
+      "access": "write",
+      "curated": false,
+      "summary": "Confirm a newsletter sender-address change with the token from the verification email: { token }."
+    },
+    {
+      "name": "ghost_create_tier",
+      "group": "Tiers",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a paid tier: name, monthly_price and yearly_price in cents, currency (e.g. usd), benefits, description, visibility, trial_days."
+    },
+    {
+      "name": "ghost_get_offer",
+      "group": "Offers",
+      "access": "read",
+      "curated": false,
+      "summary": "One offer by id."
+    },
+    {
+      "name": "ghost_get_stripe_checkout_branding",
+      "group": "Stripe",
+      "access": "read",
+      "curated": false,
+      "summary": "The branding Stripe Checkout takes from the site (icon, colours, fonts)."
+    },
+    {
+      "name": "ghost_get_stripe_checkout_config",
+      "group": "Stripe",
+      "access": "read",
+      "curated": false,
+      "summary": "How Stripe Checkout looks for paid sign-ups (colours, shapes, logo, fields)."
+    },
+    {
+      "name": "ghost_get_tier",
+      "group": "Tiers",
+      "access": "read",
+      "curated": false,
+      "summary": "One tier by id."
+    },
+    {
+      "name": "ghost_preview_stripe_checkout",
+      "group": "Stripe",
+      "access": "write",
+      "curated": false,
+      "summary": "Open a preview Stripe Checkout session with the current design."
+    },
+    {
+      "name": "ghost_search_index_pages",
+      "group": "Search index",
+      "access": "read",
+      "curated": false,
+      "summary": "A compact list of every page for quick local search."
+    },
+    {
+      "name": "ghost_search_index_posts",
+      "group": "Search index",
+      "access": "read",
+      "curated": false,
+      "summary": "A compact list of every published post (id, title, url, excerpt, tags) for quick local search."
+    },
+    {
+      "name": "ghost_search_index_tags",
+      "group": "Search index",
+      "access": "read",
+      "curated": false,
+      "summary": "A compact list of every public tag."
+    },
+    {
+      "name": "ghost_search_index_users",
+      "group": "Search index",
+      "access": "read",
+      "curated": false,
+      "summary": "A compact list of every staff user with published posts."
+    },
+    {
+      "name": "ghost_update_offer",
+      "group": "Offers",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an offer's name, code, display text or status (archive with status: archived)."
+    },
+    {
+      "name": "ghost_update_stripe_checkout_config",
+      "group": "Stripe",
+      "access": "write",
+      "curated": false,
+      "summary": "Change the Stripe Checkout design for paid sign-ups."
+    },
+    {
+      "name": "ghost_update_tier",
+      "group": "Tiers",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a tier's name, prices (cents), benefits, description, visibility or trial days."
+    },
+    {
+      "name": "ghost_create_notification",
+      "group": "Notifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a notice to Ghost Admin: { type: info|warn|error, message, dismissible }."
+    },
+    {
+      "name": "ghost_dismiss_notification",
+      "group": "Notifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Dismiss a Ghost Admin notice."
+    },
+    {
+      "name": "ghost_list_notifications",
+      "group": "Notifications",
+      "access": "read",
+      "curated": false,
+      "summary": "Notices Ghost shows in its Admin (update available, warnings)."
+    },
+    {
+      "name": "ghost_update_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a webhook's event, target_url, name or secret."
+    },
+    {
+      "name": "ghost_bulk_update_links",
+      "group": "Links",
+      "access": "write",
+      "curated": false,
+      "summary": "Change where a tracked newsletter link points, for every email that contains it."
+    },
+    {
+      "name": "ghost_list_links",
+      "group": "Links",
+      "access": "read",
+      "curated": false,
+      "summary": "Links found in sent newsletter emails with their click counts."
+    },
+    {
+      "name": "ghost_upload_media",
+      "group": "Media",
+      "access": "write",
+      "curated": false,
+      "summary": "Upload a video or audio file (mp4, webm, ogg, mp3, wav, m4a): file { url } or { base64, filename }, optional thumbnail."
+    },
+    {
+      "name": "ghost_upload_media_thumbnail",
+      "group": "Media",
+      "access": "write",
+      "curated": false,
+      "summary": "Upload or replace the thumbnail image of an uploaded video: file plus ref (the media URL)."
+    },
+    {
+      "name": "ghost_list_actions",
+      "group": "Actions",
+      "access": "read",
+      "curated": false,
+      "summary": "The staff activity log (who created, edited or deleted which post, page, tag or setting, and when)."
+    },
+    {
+      "name": "ghost_upload_file",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Upload any file (pdf, zip, docx and more) for a file card or download link: file { url } or { base64, filename } or { content, filename }."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Site changed",
+      "description": "Anything on the site changes: a post, page, tag or setting."
+    },
+    {
+      "label": "Post created",
+      "description": "A new post is created, as a draft or published."
+    },
+    {
+      "label": "Post edited",
+      "description": "A post is changed, whatever its status."
+    },
+    {
+      "label": "Post deleted",
+      "description": "A post is deleted."
+    },
+    {
+      "label": "Post published",
+      "description": "A post goes live on the site."
+    },
+    {
+      "label": "Published post updated",
+      "description": "A post that is already live is changed."
+    },
+    {
+      "label": "Post unpublished",
+      "description": "A live post is taken back to draft."
+    },
+    {
+      "label": "Post scheduled",
+      "description": "A post is scheduled to publish later."
+    },
+    {
+      "label": "Post unscheduled",
+      "description": "A scheduled post goes back to draft."
+    },
+    {
+      "label": "Post rescheduled",
+      "description": "A scheduled post gets a new publish time."
+    },
+    {
+      "label": "Page created",
+      "description": "A new page is created."
+    },
+    {
+      "label": "Page edited",
+      "description": "A page is changed, whatever its status."
+    }
+  ],
+  "fields": [
+    {
+      "label": "API URL",
+      "required": true
+    },
+    {
+      "label": "Admin API key",
+      "required": true
+    },
+    {
+      "label": "Content API key",
+      "required": false
+    }
+  ],
+  "docsUrl": "https://docs.ghost.org/admin-api",
+  "prompts": [
+    {
+      "prompt": "Turn these notes into a post tagged News, then publish it and email it to the Weekly newsletter",
+      "tools": [
+        "create_post",
+        "list_newsletters",
+        "publish_post"
+      ],
+      "answer": "Done. Your notes are now a post tagged News, titled Spring Product Update. It is published and was emailed to the Weekly newsletter's 3,420 subscribers."
+    },
+    {
+      "prompt": "Find ann@example.com, add the VIP label and tell me which newsletters she gets",
+      "tools": [
+        "find_member",
+        "update_member"
+      ],
+      "answer": "Ann is a free member, now labeled VIP. She gets two newsletters: Weekly and Product Updates. She joined in March and opened 8 of the last 10 emails."
+    },
+    {
+      "prompt": "Which posts did I publish this month, and which drafts has nobody touched in two weeks",
+      "tools": [
+        "list_posts",
+        "find_posts"
+      ],
+      "answer": "You published 6 posts this month, most recently Spring Product Update on Tuesday. 3 drafts have sat untouched for over two weeks, including Remote Team Playbook from the 14th."
+    },
+    {
+      "prompt": "Create a 30 percent Black Friday offer on the yearly Gold tier and give me its code",
+      "tools": [
+        "list_tiers",
+        "create_offer"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Ghost?",
+      "a": "Yes. Awwtomation hosts a Ghost MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Ghost to Claude?",
+      "a": "Connect Ghost in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Ghost with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Ghost. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Ghost?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What does the Ghost MCP server need to connect?",
+      "a": "Your site's API URL and an Admin API key. In Ghost Admin open Settings, then Integrations, choose Add custom integration and copy both values; the Content API key on the same screen is optional. Ghost(Pro) Starter does not include custom integrations, so you need Publisher or higher, or a self-hosted site. Awwtomation stores the key encrypted and signs a fresh five-minute token from it for every request, so the key itself never leaves the server."
+    },
+    {
+      "q": "Can the AI publish posts and send newsletters?",
+      "a": "Yes. create_post and update_post take Markdown or HTML, and publish_post publishes a draft now or schedules it, optionally emailing it to one newsletter's members. Sending an email cannot be undone, so the tools say to confirm first, and send_test_email can mail a test to you beforehand. Ghost's rule that every edit carries the post's latest update time is handled for you."
+    },
+    {
+      "q": "Why do some tools ask for a staff access token?",
+      "a": "Ghost limits custom integration keys to posts, pages, tags, members, newsletters, tiers, offers, comments, uploads, webhooks and reading settings. Analytics, newsletter email reports, snippets, settings changes, the theme list and staff management need a staff access token, which acts as you with your role. Find it in Ghost Admin under Settings, then Staff, on your own profile, and paste it in the Admin API key field instead."
+    }
+  ]
+}

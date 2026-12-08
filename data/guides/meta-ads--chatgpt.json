@@ -1,0 +1,119 @@
+{
+  "server": "meta-ads",
+  "serverName": "Meta Ads",
+  "logo": "/connections/meta-ads.webp",
+  "color": "#007ef8",
+  "client": "chatgpt",
+  "clientName": "ChatGPT",
+  "seoTitle": "Connect Meta Ads to ChatGPT: MCP Connector Setup | Awwtomation",
+  "description": "Connect Meta Ads to ChatGPT with one hosted MCP URL: read-only access, the full Meta Ads tool catalogue and tested prompts. Start free.",
+  "h1": "Connect Meta Ads to ChatGPT",
+  "keyword": "connect meta ads to chatgpt",
+  "answer": "Connect Meta Ads in Awwtomation, add https://app.awwtomation.com/mcp to ChatGPT as a remote MCP server with OAuth, approve the consent screen, then ask a read-only question. No local install; Meta Ads credentials stay on Awwtomation's server.",
+  "connectStep": "Paste a System User access token generated in your own Meta Business portfolio (App Secret optional), then pick the ad accounts the connection covers and the workspace each belongs to.",
+  "steps": [
+    {
+      "title": "Open Plugins",
+      "text": "In ChatGPT on the web, go to Plugins, select + and choose Add custom MCP server. There is no Developer mode to switch on first."
+    },
+    {
+      "title": "Add the Awwtomation URL",
+      "text": "Name it Awwtomation, add a description if you want one, and paste the server URL under Connection.",
+      "code": {
+        "label": "Server URL",
+        "value": "https://app.awwtomation.com/mcp"
+      }
+    },
+    {
+      "title": "Choose OAuth and create it",
+      "text": "Set authentication to OAuth. Read the risk warning, tick I understand and want to continue, then select Create as a plugin."
+    },
+    {
+      "title": "Install and sign in",
+      "text": "Review the tools, install the plugin and sign in to Awwtomation when asked. Tick only the connectors ChatGPT should reach."
+    },
+    {
+      "title": "Use it in a chat",
+      "text": "Start a new chat, type @, select Awwtomation and ask the first-check prompt below."
+    }
+  ],
+  "prompts": [
+    {
+      "role": "first_check",
+      "text": "List my ad accounts and show last 7 days spend, results and cost per result by campaign.",
+      "tools": [
+        "meta_ads_get_ad_account",
+        "meta_ads_list_campaigns",
+        "meta_ads_get_campaign_insights"
+      ]
+    },
+    {
+      "role": "prompt",
+      "text": "Which ads have frequency above 3 and a falling CTR over the last 14 days?",
+      "tools": [
+        "meta_ads_list_ads",
+        "meta_ads_get_ad_insights"
+      ]
+    },
+    {
+      "role": "prompt",
+      "text": "Break down last month's spend and purchases by placement and age for the Prospecting campaign.",
+      "tools": [
+        "meta_ads_get_campaign_insights"
+      ]
+    },
+    {
+      "role": "prompt",
+      "text": "How many leads did each lead form bring in this month, and what did those ads cost?",
+      "tools": [
+        "meta_ads_list_page_leadgen_forms",
+        "meta_ads_list_form_leads",
+        "meta_ads_get_ad_insights"
+      ]
+    }
+  ],
+  "nativePrompt": {
+    "text": "Which ads have frequency above 3 and a falling CTR over the last 14 days? Summarize the answer as a weekly update for my team.",
+    "why": "ChatGPT is where the numbers become the update your team reads.",
+    "tools": [
+      "meta_ads_list_ads",
+      "meta_ads_get_ad_insights"
+    ]
+  },
+  "writeExample": {
+    "text": "Pause every ad set in the Q4 Prospecting campaign with cost per result over $40.",
+    "tools": [
+      "meta_ads_list_adsets",
+      "meta_ads_get_adset_insights",
+      "meta_ads_update_adset"
+    ]
+  },
+  "multiAccount": "One Meta Ads connection can cover several ad accounts; you pick them when you authorize.",
+  "troubleshooting": [
+    "Meta Ads tools are missing: the Awwtomation consent screen was approved without Meta Ads ticked. Sign in again from ChatGPT and tick Meta Ads.",
+    "Answers come from the wrong Meta Ads account: the connection was authorized against another one. Ask ChatGPT to run list_connections to see which Meta Ads account it reached.",
+    "ChatGPT says it has no tool for the job: the tool sits outside the curated default set. Ask ChatGPT to use meta_ads_search_tools to find it."
+  ],
+  "faq": [
+    {
+      "q": "Is there an official Meta Ads connector for ChatGPT?",
+      "a": "Meta's own AI options exist. Awwtomation adds several Meta Ads accounts behind one URL, read-only teammates, and Meta Ads next to every other tool you connect."
+    },
+    {
+      "q": "Can ChatGPT change my Meta Ads data?",
+      "a": "Only if you allow it. Connections start read-only; write tools are switched on per client on the consent screen."
+    },
+    {
+      "q": "Can I connect more than one Meta Ads account?",
+      "a": "One Meta Ads connection can cover several ad accounts; you pick them when you authorize. Every connection appears under one Awwtomation URL, so the assistant can compare accounts in one answer."
+    },
+    {
+      "q": "What does it cost?",
+      "a": "The Free plan covers read-only tools and two connections. Paid plans add workspaces, connections and write actions."
+    },
+    {
+      "q": "Which ChatGPT plan do I need?",
+      "a": "OpenAI lists custom MCP servers with reads and writes for Business, Enterprise and Edu on the web, and with read and fetch only for Pro. Free, Go and Plus are not listed. On Business, only admins and owners create and publish the plugin, and members use it once it is published."
+    }
+  ]
+}

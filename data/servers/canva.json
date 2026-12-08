@@ -1,0 +1,596 @@
+{
+  "slug": "canva",
+  "name": "Canva",
+  "logo": "/connections/canva.svg",
+  "category": "content",
+  "categoryLabel": "Content & AI media",
+  "color": "#079fb1",
+  "seoTitle": "Canva MCP Server: Connect Canva to Claude & ChatGPT",
+  "description": "Hosted Canva MCP server for Claude and ChatGPT. Find, create and export designs, upload images and videos, turn files into editable designs. Free plan.",
+  "h1": "Canva MCP server",
+  "tagline": "Find, create and export designs, upload images and videos, turn files into editable designs, fill brand templates with data, resize and comment.",
+  "heroSub": "Find a design by name and export it as a PDF or PNG, turn a PowerPoint into an editable Canva design, fill your brand template with this week's numbers, and resize the result for Instagram, all from your AI client.",
+  "answer": "Yes, Canva works with MCP. Connect Canva to Awwtomation with a browser sign-in (OAuth), then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 64 Canva tools, read-only until you allow writes.",
+  "intro": [
+    "Every Canva REST API call a signed-in user can make, from designs and exports to folders, uploads, imports, brand templates, autofill and comments, plus the design changes Awwtomation can watch.",
+    "Teams use it to research, create and publish content without switching tabs: the assistant reads Canva, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "In the Canva Developer Portal create a public app, turn on Canva REST APIs under Outside Canva, tick the scopes Awwtomation lists and add its redirect URL. Enter the app's Client ID and secret in Awwtomation and sign in with Canva. Your Canva account needs multi-factor authentication first.",
+  "boundaryStep": "Creating, uploading, importing, resizing, autofilling, moving and deleting happen the moment the AI calls them, and deleting a folder sends what is in it to Canva's Trash. Connections start read-only; exports stay available because they change nothing in Canva.",
+  "stats": {
+    "tools": 64,
+    "read": 38,
+    "write": 26,
+    "groups": 15,
+    "triggers": 5
+  },
+  "groups": [
+    "Asset",
+    "Design",
+    "Design import",
+    "Folder",
+    "Analytics",
+    "Comment",
+    "Brand template",
+    "Autofill",
+    "Design generation",
+    "Export",
+    "Resize",
+    "User"
+  ],
+  "tools": [
+    {
+      "name": "canva_create_design",
+      "group": "Design",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a new Canva design."
+    },
+    {
+      "name": "canva_delete_asset",
+      "group": "Asset",
+      "access": "write",
+      "curated": true,
+      "summary": "You can delete an asset by specifying its assetId."
+    },
+    {
+      "name": "canva_describe_design",
+      "group": "Design",
+      "access": "read",
+      "curated": true,
+      "summary": "Everything about one Canva design in one call: title, owner, page count, type, edit and view links, the export formats it supports (with the pages each one covers), its autofill data fields if it has any, and its pages with their sizes."
+    },
+    {
+      "name": "canva_get_asset",
+      "group": "Asset",
+      "access": "read",
+      "curated": true,
+      "summary": "You can retrieve the metadata of an asset by specifying its assetId."
+    },
+    {
+      "name": "canva_get_design",
+      "group": "Design",
+      "access": "read",
+      "curated": true,
+      "summary": "Gets the metadata for a design."
+    },
+    {
+      "name": "canva_get_design_dataset",
+      "group": "Design",
+      "access": "read",
+      "curated": true,
+      "summary": "Gets the dataset definition of a design."
+    },
+    {
+      "name": "canva_get_design_export_formats",
+      "group": "Design",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists the available file formats for exporting a design."
+    },
+    {
+      "name": "canva_list_design_pages",
+      "group": "Design",
+      "access": "read",
+      "curated": true,
+      "summary": "Preview at Canva: Lists metadata for pages in a design, such as page-specific thumbnails."
+    },
+    {
+      "name": "canva_list_designs",
+      "group": "Design",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists metadata for all the designs in a Canva user's projects."
+    },
+    {
+      "name": "canva_update_asset",
+      "group": "Asset",
+      "access": "write",
+      "curated": true,
+      "summary": "You can update the name and tags of an asset by specifying its assetId."
+    },
+    {
+      "name": "canva_upload_asset",
+      "group": "Asset",
+      "access": "write",
+      "curated": true,
+      "summary": "Upload an image or video to the user's Canva uploads in one call, from a public URL or from base64 content, and wait for it to be ready."
+    },
+    {
+      "name": "canva_wait_for_job",
+      "group": "Design",
+      "access": "read",
+      "curated": true,
+      "summary": "Wait for a Canva job started earlier (an export, upload, import, autofill, resize, merge or generation) and return its result: download links for an export, the asset for an upload, the design for the others."
+    },
+    {
+      "name": "canva_import_design",
+      "group": "Design import",
+      "access": "write",
+      "curated": true,
+      "summary": "Turn a file made elsewhere into an editable Canva design in one call, from a public URL or base64 content: PDF, PowerPoint (ppt, pptx), Word (doc, docx), Excel (xls, xlsx), Keynote, Pages, Numbers, Illustrator (ai), Photoshop (psd), Affinity or OpenOffice."
+    },
+    {
+      "name": "canva_create_folder",
+      "group": "Folder",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a folder in one of the following locations: - The top level of a Canva user's projects (using the ID root), - The user's Uploads folder (using the ID uploads), - Another folder (using the parent folder's ID)."
+    },
+    {
+      "name": "canva_delete_folder",
+      "group": "Folder",
+      "access": "write",
+      "curated": true,
+      "summary": "Deletes a folder with the specified folderID."
+    },
+    {
+      "name": "canva_get_folder",
+      "group": "Folder",
+      "access": "read",
+      "curated": true,
+      "summary": "Gets the name and other details of a folder using a folder's folderID."
+    },
+    {
+      "name": "canva_list_folder_items",
+      "group": "Folder",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists the items in a folder, including each item's type."
+    },
+    {
+      "name": "canva_move_folder_item",
+      "group": "Folder",
+      "access": "write",
+      "curated": true,
+      "summary": "Moves an item to another folder."
+    },
+    {
+      "name": "canva_update_folder",
+      "group": "Folder",
+      "access": "write",
+      "curated": true,
+      "summary": "Updates a folder's details using its folderID."
+    },
+    {
+      "name": "canva_create_comment_reply",
+      "group": "Comment",
+      "access": "write",
+      "curated": true,
+      "summary": "Preview at Canva: Creates a reply to a comment or suggestion thread on a design."
+    },
+    {
+      "name": "canva_create_comment_thread",
+      "group": "Comment",
+      "access": "write",
+      "curated": true,
+      "summary": "Preview at Canva: Creates a new comment thread on a design."
+    },
+    {
+      "name": "canva_list_comment_replies",
+      "group": "Comment",
+      "access": "read",
+      "curated": true,
+      "summary": "Preview at Canva: Retrieves a list of replies for a comment or suggestion thread on a design."
+    },
+    {
+      "name": "canva_get_brand_template",
+      "group": "Brand template",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves the metadata for a brand template."
+    },
+    {
+      "name": "canva_get_brand_template_dataset",
+      "group": "Brand template",
+      "access": "read",
+      "curated": true,
+      "summary": "Gets the dataset definition of a brand template."
+    },
+    {
+      "name": "canva_list_brand_templates",
+      "group": "Brand template",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a list of the brand templates the user has access to."
+    },
+    {
+      "name": "canva_autofill_design",
+      "group": "Autofill",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a design from a brand template (or from a design with data fields) filled with your text, images and chart data, in one call."
+    },
+    {
+      "name": "canva_export_design",
+      "group": "Export",
+      "access": "read",
+      "curated": true,
+      "summary": "Export a Canva design as a file and return its download links in one call: PDF, PNG, JPG, GIF, PowerPoint (pptx), MP4 video, HTML (email designs) or CSV (Canva Sheets)."
+    },
+    {
+      "name": "canva_generate_design",
+      "group": "Design generation",
+      "access": "write",
+      "curated": true,
+      "summary": "Have Canva's AI generate a presentation or a Canva Doc from a brief, saved in the user's Canva account, and return it with its edit link."
+    },
+    {
+      "name": "canva_get_user_capabilities",
+      "group": "User",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists the API capabilities for the user account associated with the provided access token."
+    },
+    {
+      "name": "canva_get_user_profile",
+      "group": "User",
+      "access": "read",
+      "curated": true,
+      "summary": "Currently, this returns the display name of the user account associated with the provided access token."
+    },
+    {
+      "name": "canva_resize_design",
+      "group": "Resize",
+      "access": "write",
+      "curated": true,
+      "summary": "Make a resized copy of a Canva design in one call (the original is not changed) and return the new design with its edit link."
+    },
+    {
+      "name": "canva_create_asset_upload_job",
+      "group": "Asset",
+      "access": "write",
+      "curated": false,
+      "summary": "Starts a new asynchronous job to upload an asset to the user's content library."
+    },
+    {
+      "name": "canva_create_url_asset_upload_job",
+      "group": "Asset",
+      "access": "write",
+      "curated": false,
+      "summary": "Starts a new asynchronous job to upload an asset from a URL to the user's content library."
+    },
+    {
+      "name": "canva_get_asset_upload_job",
+      "group": "Asset",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the result of an asset upload job that was created using the Create asset upload job API."
+    },
+    {
+      "name": "canva_get_url_asset_upload_job",
+      "group": "Asset",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the result of an asset upload job that was created using the Create asset upload job via URL API."
+    },
+    {
+      "name": "canva_create_design_import_job",
+      "group": "Design import",
+      "access": "write",
+      "curated": false,
+      "summary": "Starts a new asynchronous job to import an external file as a new design in Canva."
+    },
+    {
+      "name": "canva_create_image_to_design_job",
+      "group": "Design import",
+      "access": "write",
+      "curated": false,
+      "summary": "Preview at Canva: Starts a new asynchronous job to convert an image into an editable design in Canva, using Magic Layers."
+    },
+    {
+      "name": "canva_create_url_import_job",
+      "group": "Design import",
+      "access": "write",
+      "curated": false,
+      "summary": "Starts a new asynchronous job to import an external file from a URL as a new design in Canva."
+    },
+    {
+      "name": "canva_get_design_import_job",
+      "group": "Design import",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets the result of a design import job created using the Create design import job API."
+    },
+    {
+      "name": "canva_get_image_to_design_job",
+      "group": "Design import",
+      "access": "read",
+      "curated": false,
+      "summary": "Preview at Canva: Gets the result of an image-to-design import job created using the Create image-to-design import job API."
+    },
+    {
+      "name": "canva_get_url_import_job",
+      "group": "Design import",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets the result of a URL import job created using the Create URL import job API."
+    },
+    {
+      "name": "canva_get_comment_reply",
+      "group": "Comment",
+      "access": "read",
+      "curated": false,
+      "summary": "Preview at Canva: Gets a reply to a comment or suggestion thread on a design."
+    },
+    {
+      "name": "canva_get_comment_thread",
+      "group": "Comment",
+      "access": "read",
+      "curated": false,
+      "summary": "Preview at Canva: Gets a comment or suggestion thread on a design."
+    },
+    {
+      "name": "canva_get_design_analytics",
+      "group": "Analytics",
+      "access": "read",
+      "curated": false,
+      "summary": "Preview at Canva: Gets the aggregated analytics for a design."
+    },
+    {
+      "name": "canva_get_design_page_views",
+      "group": "Analytics",
+      "access": "read",
+      "curated": false,
+      "summary": "Preview at Canva: Lists the page-level view duration data for a design."
+    },
+    {
+      "name": "canva_get_design_views_over_time",
+      "group": "Analytics",
+      "access": "read",
+      "curated": false,
+      "summary": "Preview at Canva: Lists the view counts over time for a design."
+    },
+    {
+      "name": "canva_list_design_trackable_links",
+      "group": "Analytics",
+      "access": "read",
+      "curated": false,
+      "summary": "Preview at Canva: Lists trackable links and their metrics for a design."
+    },
+    {
+      "name": "canva_list_design_viewers",
+      "group": "Analytics",
+      "access": "read",
+      "curated": false,
+      "summary": "Preview at Canva: Lists viewers for a design, ordered by most recent view first."
+    },
+    {
+      "name": "canva_publish_brand_template",
+      "group": "Brand template",
+      "access": "write",
+      "curated": false,
+      "summary": "Preview at Canva: Publishes a design as a brand template."
+    },
+    {
+      "name": "canva_create_design_autofill_job",
+      "group": "Autofill",
+      "access": "write",
+      "curated": false,
+      "summary": "Starts a new asynchronous job to autofill a Canva design using input data."
+    },
+    {
+      "name": "canva_create_design_export_job",
+      "group": "Export",
+      "access": "read",
+      "curated": false,
+      "summary": "Starts a new asynchronous job to export a file from Canva."
+    },
+    {
+      "name": "canva_create_design_generation_job",
+      "group": "Design generation",
+      "access": "write",
+      "curated": false,
+      "summary": "Preview at Canva: Starts a new asynchronous job to generate a Canva design from a text brief."
+    },
+    {
+      "name": "canva_create_design_resize_job",
+      "group": "Resize",
+      "access": "write",
+      "curated": false,
+      "summary": "Starts a new asynchronous job to create a resized copy of a design."
+    },
+    {
+      "name": "canva_get_current_user",
+      "group": "User",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns the User ID and Team ID of the user account associated with the provided access token."
+    },
+    {
+      "name": "canva_get_design_autofill_job",
+      "group": "Autofill",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the result of a design autofill job that was created using the Create design autofill job API."
+    },
+    {
+      "name": "canva_get_design_export_job",
+      "group": "Export",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets the result of a design export job that was created using the Create design export job API."
+    },
+    {
+      "name": "canva_get_design_generation_job",
+      "group": "Design generation",
+      "access": "read",
+      "curated": false,
+      "summary": "Preview at Canva: Gets the status and result of a design generation job created using the Create design generation job API."
+    },
+    {
+      "name": "canva_get_design_resize_job",
+      "group": "Resize",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets the result of a design resize job that was created using the Create design resize job API."
+    },
+    {
+      "name": "canva_create_design_merge_job",
+      "group": "Merge",
+      "access": "write",
+      "curated": false,
+      "summary": "Preview at Canva: Starts a new asynchronous job to merge design pages by applying page operations (such as insert, move, or delete) to produce a new design or modify an existing one."
+    },
+    {
+      "name": "canva_create_image_generation_job",
+      "group": "Image generation",
+      "access": "write",
+      "curated": false,
+      "summary": "Preview at Canva: Starts a new asynchronous job to generate an image from a plain-text prompt."
+    },
+    {
+      "name": "canva_create_image_transformation_job",
+      "group": "Image transformation",
+      "access": "write",
+      "curated": false,
+      "summary": "Preview at Canva: Starts a new asynchronous job to apply one or more transformations to an image asset."
+    },
+    {
+      "name": "canva_get_design_merge_job",
+      "group": "Merge",
+      "access": "read",
+      "curated": false,
+      "summary": "Preview at Canva: Gets the result of a design merge job that was created using the Create design merge job API."
+    },
+    {
+      "name": "canva_get_image_generation_job",
+      "group": "Image generation",
+      "access": "read",
+      "curated": false,
+      "summary": "Preview at Canva: Gets the result of an image generation job that was created using the Create image generation job API."
+    },
+    {
+      "name": "canva_get_image_transformation_job",
+      "group": "Image transformation",
+      "access": "read",
+      "curated": false,
+      "summary": "Preview at Canva: Gets the result of an image transformation job that was created using the Create image transformation job API."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Design created",
+      "description": "A new design appears in your Canva projects, or one is shared with you."
+    },
+    {
+      "label": "Design edited",
+      "description": "A design is edited or renamed."
+    },
+    {
+      "label": "Design removed",
+      "description": "A design is deleted, or is no longer shared with you."
+    },
+    {
+      "label": "Brand template published",
+      "description": "A new brand template is published to your brand."
+    },
+    {
+      "label": "Brand template updated",
+      "description": "A brand template is republished or renamed."
+    }
+  ],
+  "fields": [
+    {
+      "label": "Client ID",
+      "required": true
+    },
+    {
+      "label": "Client secret",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://www.canva.dev/docs/apps/rest-apis/authentication/",
+  "prompts": [
+    {
+      "prompt": "Find our Q3 sales deck and export it as a PDF I can send to the board",
+      "tools": [
+        "list_designs",
+        "export_design"
+      ],
+      "answer": "Found it: \"Q3 Sales Deck\", 24 slides, edited last Thursday. It is exported as a PDF, 3.2 MB, and ready for the board: canva.example/export/q3-sales-deck.pdf. The link stays valid for a few hours."
+    },
+    {
+      "prompt": "Turn the PowerPoint at this link into an editable Canva design",
+      "tools": [
+        "import_design"
+      ],
+      "answer": "Done. Your PowerPoint is now an editable Canva design called \"Partner Briefing\", with 18 slides. Fonts and layouts carried over, and one chart image came across flattened."
+    },
+    {
+      "prompt": "Fill our weekly promo template with this headline and product photo, then make an Instagram Story version",
+      "tools": [
+        "list_brand_templates",
+        "upload_asset",
+        "autofill_design",
+        "resize_design"
+      ],
+      "answer": "Done. The weekly promo template is filled in with your headline and product photo, and an Instagram Story version at 1080 by 1920 is made too. Both are saved in your Canva account."
+    },
+    {
+      "prompt": "Make a Spring Campaign folder and move every design with spring in the title into it",
+      "tools": [
+        "create_folder",
+        "list_designs",
+        "move_folder_item"
+      ]
+    },
+    {
+      "prompt": "Which file types can I export the onboarding guide as, and does it have autofill fields?",
+      "tools": [
+        "list_designs",
+        "describe_design"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Canva?",
+      "a": "Yes. Awwtomation hosts a Canva MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Canva to Claude?",
+      "a": "Connect Canva in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Canva with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Canva. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Canva?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What do I need to connect Canva?",
+      "a": "A Canva app of your own until Awwtomation's Canva app is approved. In the Canva Developer Portal choose Create an app and pick Public, open Outside Canva and click Start integrating, turn on Canva REST APIs, tick the scopes Awwtomation lists and add Awwtomation's redirect URL. Enter the Client ID and a generated client secret in Awwtomation, click Sign in with Canva and approve access. The app works for your own account straight away, with no review."
+    },
+    {
+      "q": "Does my Canva plan matter?",
+      "a": "Most of it works on every plan, Free included: designs, exports, folders, uploads, imports and comments. Resizing, autofill and brand templates need Canva Pro, Teams or Enterprise, and free accounts get a small trial of resize and autofill. Design analytics needs Canva Enterprise, and AI generation uses your Canva AI credits. The connection shows which of these features your account has."
+    },
+    {
+      "q": "How do exports work, and how long do the links last?",
+      "a": "export_design starts the export, waits for Canva to finish and returns the download links: one file for a PDF or PowerPoint, one image per page for PNG and JPG. The links expire after 24 hours, so download or share them soon. Canva allows each user 75 exports every five minutes and 500 a day."
+    }
+  ]
+}

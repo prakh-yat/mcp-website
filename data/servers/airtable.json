@@ -1,0 +1,577 @@
+{
+  "slug": "airtable",
+  "name": "Airtable",
+  "logo": "/connections/airtable.webp",
+  "category": "ops",
+  "categoryLabel": "Operations",
+  "color": "#019dd7",
+  "seoTitle": "Airtable MCP Server: Connect Airtable to Claude & ChatGPT",
+  "description": "Hosted Airtable MCP server for Claude and ChatGPT. Records, fields, views, base schemas, comments and attachments across every base your token can reach.",
+  "h1": "Airtable MCP server",
+  "tagline": "Records, fields, views, base schemas, comments and attachments across every base your token can reach.",
+  "heroSub": "Pull a base's full schema, filter and update records in batches, add tables and fields, comment on rows, and upload attachments, all through one hosted URL your AI client calls.",
+  "answer": "Yes, Airtable works with MCP. Connect Airtable to Awwtomation with the API key or token Airtable issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 59 Airtable tools, read-only until you allow writes.",
+  "intro": [
+    "Every call the connector exposes, records, schema, bases, webhooks, comments, attachments and enterprise admin, plus every trigger you can watch.",
+    "Teams use it to keep projects, people and schedules moving without switching tabs: the assistant reads Airtable, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "Paste your token into the Personal access token field. The connection is scoped to every base and workspace that token grants, so start with list_bases and get_base_schema to find the base and table ids you need.",
+  "boundaryStep": "Writes run the moment the AI calls them. That matters for replace_record, which clears any field you omit, and for record deletions. Tick Airtable on the Awwtomation consent screen only for clients that should write to your bases, and keep reporting teammates on read-only.",
+  "stats": {
+    "tools": 59,
+    "read": 19,
+    "write": 40,
+    "groups": 9,
+    "triggers": 14
+  },
+  "groups": [
+    "Enterprise",
+    "Records",
+    "Bases",
+    "Schema",
+    "Workspaces",
+    "Webhooks",
+    "Comments",
+    "Attachments",
+    "User"
+  ],
+  "tools": [
+    {
+      "name": "airtable_create_records",
+      "group": "Records",
+      "access": "write",
+      "curated": true,
+      "summary": "Create up to 10 records in one call."
+    },
+    {
+      "name": "airtable_delete_record",
+      "group": "Records",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete a single record by id."
+    },
+    {
+      "name": "airtable_get_record",
+      "group": "Records",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve a single record by id, including all of its cell values."
+    },
+    {
+      "name": "airtable_list_records",
+      "group": "Records",
+      "access": "read",
+      "curated": true,
+      "summary": "List records in a table."
+    },
+    {
+      "name": "airtable_list_records_post",
+      "group": "Records",
+      "access": "read",
+      "curated": true,
+      "summary": "List records via POST, the robust read tool."
+    },
+    {
+      "name": "airtable_update_record",
+      "group": "Records",
+      "access": "write",
+      "curated": true,
+      "summary": "Update a single record by id (only the supplied fields change)."
+    },
+    {
+      "name": "airtable_update_records",
+      "group": "Records",
+      "access": "write",
+      "curated": true,
+      "summary": "Update up to 10 records."
+    },
+    {
+      "name": "airtable_create_base",
+      "group": "Schema",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a new base in a workspace, with an initial set of tables."
+    },
+    {
+      "name": "airtable_create_field",
+      "group": "Schema",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a field (column) in a table."
+    },
+    {
+      "name": "airtable_create_table",
+      "group": "Schema",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a new table in a base."
+    },
+    {
+      "name": "airtable_get_base_schema",
+      "group": "Schema",
+      "access": "read",
+      "curated": true,
+      "summary": "Return the full schema of a base: every table with its id, name, primary field, fields (id/name/type/options), and views."
+    },
+    {
+      "name": "airtable_list_bases",
+      "group": "Schema",
+      "access": "read",
+      "curated": true,
+      "summary": "List every base the token can access, with each base's id, name, and permission level."
+    },
+    {
+      "name": "airtable_update_field",
+      "group": "Schema",
+      "access": "write",
+      "curated": true,
+      "summary": "Update a field's name and/or description (the field type cannot be changed via the API)."
+    },
+    {
+      "name": "airtable_update_table",
+      "group": "Schema",
+      "access": "write",
+      "curated": true,
+      "summary": "Update a table's name and/or description."
+    },
+    {
+      "name": "airtable_create_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a webhook on a base."
+    },
+    {
+      "name": "airtable_list_webhook_payloads",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": true,
+      "summary": "List a webhook's change payloads (the actual diffs)."
+    },
+    {
+      "name": "airtable_list_webhooks",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": true,
+      "summary": "List the webhooks registered on a base, with their specifications and expiry."
+    },
+    {
+      "name": "airtable_create_comment",
+      "group": "Comments",
+      "access": "write",
+      "curated": true,
+      "summary": "Add a comment to a record."
+    },
+    {
+      "name": "airtable_delete_comment",
+      "group": "Comments",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete a comment from a record."
+    },
+    {
+      "name": "airtable_list_comments",
+      "group": "Comments",
+      "access": "read",
+      "curated": true,
+      "summary": "List comments on a record, newest first."
+    },
+    {
+      "name": "airtable_update_comment",
+      "group": "Comments",
+      "access": "write",
+      "curated": true,
+      "summary": "Edit the text of a comment you authored."
+    },
+    {
+      "name": "airtable_upload_attachment",
+      "group": "Attachments",
+      "access": "write",
+      "curated": true,
+      "summary": "Upload a base64-encoded file directly into an attachment field of a record (max 5 MB)."
+    },
+    {
+      "name": "airtable_whoami",
+      "group": "User",
+      "access": "read",
+      "curated": true,
+      "summary": "Return the authenticated user's id (and email if the token has user.email:read, and granted scopes for OAuth tokens)."
+    },
+    {
+      "name": "airtable_create_descendant_enterprise",
+      "group": "Enterprise",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a descendant (child) enterprise account under an Enterprise Hub org unit."
+    },
+    {
+      "name": "airtable_delete_users_by_email",
+      "group": "Enterprise",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete managed users by email (deletes the user account itself, not just enterprise membership)."
+    },
+    {
+      "name": "airtable_get_audit_log_events",
+      "group": "Enterprise",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve audit log events (admin + member actions) for an enterprise account."
+    },
+    {
+      "name": "airtable_get_enterprise_account",
+      "group": "Enterprise",
+      "access": "read",
+      "curated": false,
+      "summary": "Return an enterprise account's metadata: its workspace ids, group ids, email-domain config, and aggregated user count."
+    },
+    {
+      "name": "airtable_get_enterprise_user",
+      "group": "Enterprise",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a single enterprise user's detail (internal + external collaborations)."
+    },
+    {
+      "name": "airtable_get_enterprise_users",
+      "group": "Enterprise",
+      "access": "read",
+      "curated": false,
+      "summary": "Look up enterprise users by id and/or email (batch)."
+    },
+    {
+      "name": "airtable_get_user_group",
+      "group": "Enterprise",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an user group's detail: members, collaborations, and managing enterprise account."
+    },
+    {
+      "name": "airtable_grant_admin_access",
+      "group": "Enterprise",
+      "access": "write",
+      "curated": false,
+      "summary": "Grant enterprise-admin privileges to one or more users."
+    },
+    {
+      "name": "airtable_manage_enterprise_user",
+      "group": "Enterprise",
+      "access": "write",
+      "curated": false,
+      "summary": "Manage an user: update email, first/last name, or SSO/state."
+    },
+    {
+      "name": "airtable_manage_user_membership",
+      "group": "Enterprise",
+      "access": "write",
+      "curated": false,
+      "summary": "Claim (onboard) or update users into the enterprise account in bulk by email."
+    },
+    {
+      "name": "airtable_move_user_groups",
+      "group": "Enterprise",
+      "access": "write",
+      "curated": false,
+      "summary": "Move user groups between enterprise accounts in an Enterprise Hub."
+    },
+    {
+      "name": "airtable_move_workspaces",
+      "group": "Enterprise",
+      "access": "write",
+      "curated": false,
+      "summary": "Move workspaces between enterprise accounts in an Enterprise Hub."
+    },
+    {
+      "name": "airtable_remove_user_from_enterprise",
+      "group": "Enterprise",
+      "access": "write",
+      "curated": false,
+      "summary": "Offboard an user from the enterprise account, optionally reassigning their owned resources."
+    },
+    {
+      "name": "airtable_revoke_admin_access",
+      "group": "Enterprise",
+      "access": "write",
+      "curated": false,
+      "summary": "Revoke enterprise-admin privileges from one or more users."
+    },
+    {
+      "name": "airtable_delete_records",
+      "group": "Records",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete up to 10 records in one call."
+    },
+    {
+      "name": "airtable_replace_record",
+      "group": "Records",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace a single record by id (fields omitted from the payload are CLEARED)."
+    },
+    {
+      "name": "airtable_replace_records",
+      "group": "Records",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace up to 10 records."
+    },
+    {
+      "name": "airtable_add_base_collaborator",
+      "group": "Bases",
+      "access": "write",
+      "curated": false,
+      "summary": "Add an user or group as a collaborator on a base."
+    },
+    {
+      "name": "airtable_delete_base",
+      "group": "Bases",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a base."
+    },
+    {
+      "name": "airtable_delete_base_collaborator",
+      "group": "Bases",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a collaborator (user or group id) from a base."
+    },
+    {
+      "name": "airtable_delete_view",
+      "group": "Schema",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a view from a base."
+    },
+    {
+      "name": "airtable_get_base_collaborators",
+      "group": "Bases",
+      "access": "read",
+      "curated": false,
+      "summary": "Return a base's metadata together with its individual + group collaborators and invite links."
+    },
+    {
+      "name": "airtable_get_base_interface",
+      "group": "Bases",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a single interface's metadata and pages."
+    },
+    {
+      "name": "airtable_list_base_interfaces",
+      "group": "Bases",
+      "access": "read",
+      "curated": false,
+      "summary": "List the interfaces (Interface Designer apps) in a base."
+    },
+    {
+      "name": "airtable_list_base_shares",
+      "group": "Bases",
+      "access": "read",
+      "curated": false,
+      "summary": "List a base's share links (published views/forms)."
+    },
+    {
+      "name": "airtable_update_base_collaborator",
+      "group": "Bases",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a collaborator's permission level on a base."
+    },
+    {
+      "name": "airtable_add_workspace_collaborator",
+      "group": "Workspaces",
+      "access": "write",
+      "curated": false,
+      "summary": "Add an user or group as a collaborator on a workspace."
+    },
+    {
+      "name": "airtable_create_workspace",
+      "group": "Workspaces",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new workspace."
+    },
+    {
+      "name": "airtable_delete_workspace",
+      "group": "Workspaces",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a workspace (and all its bases)."
+    },
+    {
+      "name": "airtable_delete_workspace_collaborator",
+      "group": "Workspaces",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a collaborator (user or group id) from a workspace."
+    },
+    {
+      "name": "airtable_get_workspace",
+      "group": "Workspaces",
+      "access": "read",
+      "curated": false,
+      "summary": "Return a workspace's metadata, its base ids, and its individual + group collaborators."
+    },
+    {
+      "name": "airtable_move_base",
+      "group": "Workspaces",
+      "access": "write",
+      "curated": false,
+      "summary": "Move a base into this workspace."
+    },
+    {
+      "name": "airtable_update_workspace_collaborator",
+      "group": "Workspaces",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a collaborator's permission level on a workspace."
+    },
+    {
+      "name": "airtable_delete_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a webhook from a base."
+    },
+    {
+      "name": "airtable_manage_webhook_notifications",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Enable or disable a webhook's notification pings to its notificationUrl."
+    },
+    {
+      "name": "airtable_refresh_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Extend a webhook's expiration (webhooks expire after 7 days of inactivity)."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Record created",
+      "description": "A new row is added to a table in one of your bases."
+    },
+    {
+      "label": "Record updated",
+      "description": "A cell value changes on an existing row."
+    },
+    {
+      "label": "Record deleted",
+      "description": "A row is deleted from a table."
+    },
+    {
+      "label": "Field added",
+      "description": "A new column is added to a table."
+    },
+    {
+      "label": "Field changed",
+      "description": "A column is renamed, or its type or options are changed."
+    },
+    {
+      "label": "Field removed",
+      "description": "A column is deleted from a table."
+    },
+    {
+      "label": "Table settings changed",
+      "description": "A table or one of its views is renamed or reconfigured."
+    },
+    {
+      "label": "Base created",
+      "description": "A new base shows up in a workspace you can see."
+    },
+    {
+      "label": "Base removed",
+      "description": "A base you could previously see is deleted or moved out of reach."
+    },
+    {
+      "label": "Collaborator added",
+      "description": "Someone new is given access to a base."
+    },
+    {
+      "label": "Collaborator removed",
+      "description": "Someone loses access to a base."
+    },
+    {
+      "label": "Share link created",
+      "description": "A new public share link is published from a base."
+    }
+  ],
+  "fields": [
+    {
+      "label": "Personal access token",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://airtable.com/developers/web/api/authentication",
+  "prompts": [
+    {
+      "prompt": "Pull every Stalled deal in the Sales CRM base and tell me which have no owner",
+      "tools": [
+        "list_bases",
+        "get_base_schema",
+        "list_records_post"
+      ],
+      "answer": "There are 9 Stalled deals in the Sales CRM base, worth $214,000 combined. Three have no owner: Brightline renewal, Okafor Group and Delta Freight. All three have been stalled for more than 45 days."
+    },
+    {
+      "prompt": "Set every onboarding task that shipped last week to Complete in the Ops base",
+      "tools": [
+        "get_base_schema",
+        "list_records_post",
+        "update_records"
+      ],
+      "answer": "Done. 14 onboarding tasks that shipped last week are now marked Complete in the Ops base. Two tasks had no ship date, so they were left untouched."
+    },
+    {
+      "prompt": "Add a Renewal date field to Accounts and create rows for these five customers",
+      "tools": [
+        "get_base_schema",
+        "create_field",
+        "create_records"
+      ],
+      "answer": "Done. Accounts now has a Renewal date field, and five new rows were added: Northwind, Lumen Labs, Brightside, Orchard & Co and Kestrel. Each has its renewal date filled in."
+    },
+    {
+      "prompt": "Find bugs with a support comment this week that still have no assignee",
+      "tools": [
+        "get_base_schema",
+        "list_records_post",
+        "list_comments"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Airtable?",
+      "a": "Yes. Awwtomation hosts an Airtable MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Airtable to Claude?",
+      "a": "Connect Airtable in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Airtable with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Airtable. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Airtable?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Which bases and workspaces can the agent actually reach?",
+      "a": "Whatever the personal access token grants. The token can reach every base and workspace you give it access to, and the connector works across all of them, bases, tables, records, fields, views, comments, attachments and webhooks. Run list_bases to see each base's id, name and permission level, or whoami to confirm which user the token belongs to."
+    },
+    {
+      "q": "How does the agent find the right base and table?",
+      "a": "By id, not by name, calls need a base id and a table id. Start with list_bases for the base ids, then get_base_schema for the full picture of a base: every table with its id, name, primary field, each field's type and options, and its views. Skipping that discovery step is the most common reason a first prompt comes back with nothing."
+    },
+    {
+      "q": "Are there limits on how much it can write in one call?",
+      "a": "Yes. create_records, update_records, replace_records and delete_records each handle up to 10 records per call, so a larger change becomes a sequence of calls rather than one. Attachments go in through upload_attachment as a base64-encoded file, capped at 5 MB, written directly into an attachment field on a record."
+    }
+  ]
+}

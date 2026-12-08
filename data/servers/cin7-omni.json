@@ -1,0 +1,695 @@
+{
+  "slug": "cin7-omni",
+  "name": "Cin7 Omni",
+  "logo": "/connections/cin7.webp",
+  "category": "ecom",
+  "categoryLabel": "Ecommerce",
+  "color": "#0d306a",
+  "seoTitle": "Cin7 Omni MCP Server: Connect Cin7 Omni to Claude & ChatGPT",
+  "description": "Hosted Cin7 Omni MCP server for Claude and ChatGPT. Sales orders, quotes, stock levels, purchase orders and production jobs across every branch you run.",
+  "h1": "Cin7 Omni MCP server",
+  "tagline": "Sales orders, quotes, stock levels, purchase orders and production jobs across every branch you run.",
+  "heroSub": "Pull an order with its carton detail, update a batch of quotes, record a payment against an order or reconcile a stocktake, all against your live account.",
+  "answer": "Yes, Cin7 Omni works with MCP. Connect Cin7 Omni to Awwtomation with the API key or token Cin7 Omni issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 75 Cin7 Omni tools, read-only until you allow writes.",
+  "intro": [
+    "Every sales, purchasing, stock, manufacturing and payment operation the agent can call, plus the order and stock events it can watch.",
+    "Teams use it to run the store without switching tabs: the assistant reads Cin7 Omni, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "Copy the API Username and API Key from your Cin7 Omni API connection and paste both into the connect form. It authenticates server-side over HTTPS with no ongoing re-authentication.",
+  "boundaryStep": "A stock adjustment, a sales order edit or a payment deletion applies the moment the AI calls it. Tick Cin7 Omni on the Awwtomation consent screen only for clients that should touch inventory, and keep reporting teammates on read-only. Rarer modules stay searchable.",
+  "stats": {
+    "tools": 75,
+    "read": 43,
+    "write": 32,
+    "groups": 14,
+    "triggers": 19
+  },
+  "groups": [
+    "Sales",
+    "Manufacturing",
+    "Payments",
+    "Contacts",
+    "Products",
+    "Reference",
+    "Adjustments",
+    "Branch transfers",
+    "Branches",
+    "Fulfilment",
+    "Product categories",
+    "Product options"
+  ],
+  "tools": [
+    {
+      "name": "cin7_create_sales_orders",
+      "group": "Sales",
+      "access": "write",
+      "curated": true,
+      "summary": "Create sales orders."
+    },
+    {
+      "name": "cin7_get_sales_order",
+      "group": "Sales",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve a single sales order by id."
+    },
+    {
+      "name": "cin7_list_sales_orders",
+      "group": "Sales",
+      "access": "read",
+      "curated": true,
+      "summary": "List sales orders."
+    },
+    {
+      "name": "cin7_create_contacts",
+      "group": "Contacts",
+      "access": "write",
+      "curated": true,
+      "summary": "Create contacts (customers or suppliers)."
+    },
+    {
+      "name": "cin7_get_contact",
+      "group": "Contacts",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve a single contact by id (customer or supplier, distinguished by the type field)."
+    },
+    {
+      "name": "cin7_get_product",
+      "group": "Products",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve a single product (with its product options) by id."
+    },
+    {
+      "name": "cin7_list_contacts",
+      "group": "Contacts",
+      "access": "read",
+      "curated": true,
+      "summary": "List contacts."
+    },
+    {
+      "name": "cin7_list_products",
+      "group": "Products",
+      "access": "read",
+      "curated": true,
+      "summary": "List products."
+    },
+    {
+      "name": "cin7_create_adjustments",
+      "group": "Adjustments",
+      "access": "write",
+      "curated": true,
+      "summary": "Create stock adjustments (also how stocktakes are reconciled, there is no separate StockTake resource)."
+    },
+    {
+      "name": "cin7_get_product_option",
+      "group": "Product options",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve a single product option (variant/SKU) by id, including price tiers and stock fields."
+    },
+    {
+      "name": "cin7_get_purchase_order",
+      "group": "Purchasing",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve a single purchase order by id."
+    },
+    {
+      "name": "cin7_list_branches",
+      "group": "Branches",
+      "access": "read",
+      "curated": true,
+      "summary": "List branches (warehouses/locations)."
+    },
+    {
+      "name": "cin7_list_product_options",
+      "group": "Product options",
+      "access": "read",
+      "curated": true,
+      "summary": "List product options (variants)."
+    },
+    {
+      "name": "cin7_list_purchase_orders",
+      "group": "Purchasing",
+      "access": "read",
+      "curated": true,
+      "summary": "List purchase orders."
+    },
+    {
+      "name": "cin7_list_stock",
+      "group": "Stock",
+      "access": "read",
+      "curated": true,
+      "summary": "Read-only stock-level snapshot per product option / branch."
+    },
+    {
+      "name": "cin7_create_credit_notes",
+      "group": "Sales",
+      "access": "write",
+      "curated": false,
+      "summary": "Create credit notes."
+    },
+    {
+      "name": "cin7_create_quotes",
+      "group": "Sales",
+      "access": "write",
+      "curated": false,
+      "summary": "Create sales quotes (same shape as sales orders plus probability, expectedOrderDate, acceptanceDate)."
+    },
+    {
+      "name": "cin7_get_credit_note",
+      "group": "Sales",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a single credit note by id."
+    },
+    {
+      "name": "cin7_get_quote",
+      "group": "Sales",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a single sales quote by id."
+    },
+    {
+      "name": "cin7_get_sales_order_with_cartons",
+      "group": "Sales",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a sales order with its carton (packing) detail by id."
+    },
+    {
+      "name": "cin7_list_credit_notes",
+      "group": "Sales",
+      "access": "read",
+      "curated": false,
+      "summary": "List credit notes."
+    },
+    {
+      "name": "cin7_list_quotes",
+      "group": "Sales",
+      "access": "read",
+      "curated": false,
+      "summary": "List sales quotes."
+    },
+    {
+      "name": "cin7_list_sales_orders_with_cartons",
+      "group": "Sales",
+      "access": "read",
+      "curated": false,
+      "summary": "List sales orders including carton (packing) detail."
+    },
+    {
+      "name": "cin7_update_credit_notes",
+      "group": "Sales",
+      "access": "write",
+      "curated": false,
+      "summary": "Update credit notes by id."
+    },
+    {
+      "name": "cin7_update_quotes",
+      "group": "Sales",
+      "access": "write",
+      "curated": false,
+      "summary": "Update sales quotes by id."
+    },
+    {
+      "name": "cin7_update_sales_orders",
+      "group": "Sales",
+      "access": "write",
+      "curated": false,
+      "summary": "Update sales orders by id."
+    },
+    {
+      "name": "cin7_create_bom_masters",
+      "group": "Manufacturing",
+      "access": "write",
+      "curated": false,
+      "summary": "Create bill-of-materials masters."
+    },
+    {
+      "name": "cin7_create_production_jobs",
+      "group": "Manufacturing",
+      "access": "write",
+      "curated": false,
+      "summary": "Create production jobs."
+    },
+    {
+      "name": "cin7_get_bom_master",
+      "group": "Manufacturing",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a single bill-of-materials master by id (v1)."
+    },
+    {
+      "name": "cin7_get_bom_master_v2",
+      "group": "Manufacturing",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a bill-of-materials master by id (v2 read model)."
+    },
+    {
+      "name": "cin7_get_production_job",
+      "group": "Manufacturing",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a single production job by id."
+    },
+    {
+      "name": "cin7_list_bom_masters",
+      "group": "Manufacturing",
+      "access": "read",
+      "curated": false,
+      "summary": "List bill-of-materials masters (v1)."
+    },
+    {
+      "name": "cin7_list_bom_masters_v2",
+      "group": "Manufacturing",
+      "access": "read",
+      "curated": false,
+      "summary": "List bill-of-materials masters (v2 read model)."
+    },
+    {
+      "name": "cin7_list_production_jobs",
+      "group": "Manufacturing",
+      "access": "read",
+      "curated": false,
+      "summary": "List production jobs."
+    },
+    {
+      "name": "cin7_update_bom_masters",
+      "group": "Manufacturing",
+      "access": "write",
+      "curated": false,
+      "summary": "Update bill-of-materials masters by id."
+    },
+    {
+      "name": "cin7_update_production_jobs",
+      "group": "Manufacturing",
+      "access": "write",
+      "curated": false,
+      "summary": "Update production jobs by id."
+    },
+    {
+      "name": "cin7_create_payments",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Record payments against orders."
+    },
+    {
+      "name": "cin7_delete_payment",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a payment by id."
+    },
+    {
+      "name": "cin7_get_payment",
+      "group": "Payments",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a single payment by id."
+    },
+    {
+      "name": "cin7_list_payment_fees",
+      "group": "Payments",
+      "access": "read",
+      "curated": false,
+      "summary": "Read-only list of payment processing fees."
+    },
+    {
+      "name": "cin7_list_payment_payouts",
+      "group": "Payments",
+      "access": "read",
+      "curated": false,
+      "summary": "Read-only list of payment payouts."
+    },
+    {
+      "name": "cin7_list_payments",
+      "group": "Payments",
+      "access": "read",
+      "curated": false,
+      "summary": "List payments against sales/purchase orders."
+    },
+    {
+      "name": "cin7_update_payments",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Update payments by id."
+    },
+    {
+      "name": "cin7_create_product_image",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Upload a product image."
+    },
+    {
+      "name": "cin7_create_products",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Create products."
+    },
+    {
+      "name": "cin7_delete_contact",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a contact by id."
+    },
+    {
+      "name": "cin7_get_size_range",
+      "group": "Reference",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a single size range by id (read-only)."
+    },
+    {
+      "name": "cin7_get_user",
+      "group": "Reference",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a single org user by id (read-only)."
+    },
+    {
+      "name": "cin7_get_voucher",
+      "group": "Reference",
+      "access": "read",
+      "curated": false,
+      "summary": "Gift-voucher lookup (read-only)."
+    },
+    {
+      "name": "cin7_list_size_ranges",
+      "group": "Reference",
+      "access": "read",
+      "curated": false,
+      "summary": "List size ranges (read-only)."
+    },
+    {
+      "name": "cin7_list_users",
+      "group": "Reference",
+      "access": "read",
+      "curated": false,
+      "summary": "List org users (read-only; closest thing to a whoami)."
+    },
+    {
+      "name": "cin7_update_contacts",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Update contacts by id."
+    },
+    {
+      "name": "cin7_update_products",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Update products by id."
+    },
+    {
+      "name": "cin7_create_branch_transfers",
+      "group": "Branch transfers",
+      "access": "write",
+      "curated": false,
+      "summary": "Create branch (warehouse) stock transfers."
+    },
+    {
+      "name": "cin7_create_branches",
+      "group": "Branches",
+      "access": "write",
+      "curated": false,
+      "summary": "Create branches (warehouses)."
+    },
+    {
+      "name": "cin7_create_product_categories",
+      "group": "Product categories",
+      "access": "write",
+      "curated": false,
+      "summary": "Create product categories."
+    },
+    {
+      "name": "cin7_create_product_options",
+      "group": "Product options",
+      "access": "write",
+      "curated": false,
+      "summary": "Add product options (variants) to existing products."
+    },
+    {
+      "name": "cin7_create_purchase_orders",
+      "group": "Purchasing",
+      "access": "write",
+      "curated": false,
+      "summary": "Create purchase orders."
+    },
+    {
+      "name": "cin7_get_adjustment",
+      "group": "Adjustments",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a single stock adjustment by id."
+    },
+    {
+      "name": "cin7_get_branch",
+      "group": "Branches",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a single branch (warehouse)."
+    },
+    {
+      "name": "cin7_get_branch_transfer",
+      "group": "Branch transfers",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a single branch (warehouse) stock transfer by id."
+    },
+    {
+      "name": "cin7_get_carton",
+      "group": "Fulfilment",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a single carton by id."
+    },
+    {
+      "name": "cin7_get_product_category",
+      "group": "Product categories",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a single product category by id."
+    },
+    {
+      "name": "cin7_get_serial_number",
+      "group": "Fulfilment",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a single serial number record by id (read-only)."
+    },
+    {
+      "name": "cin7_list_adjustments",
+      "group": "Adjustments",
+      "access": "read",
+      "curated": false,
+      "summary": "List stock adjustments."
+    },
+    {
+      "name": "cin7_list_branch_transfers",
+      "group": "Branch transfers",
+      "access": "read",
+      "curated": false,
+      "summary": "List branch transfers."
+    },
+    {
+      "name": "cin7_list_product_categories",
+      "group": "Product categories",
+      "access": "read",
+      "curated": false,
+      "summary": "List product categories."
+    },
+    {
+      "name": "cin7_list_serial_numbers",
+      "group": "Fulfilment",
+      "access": "read",
+      "curated": false,
+      "summary": "List serial number records (read-only)."
+    },
+    {
+      "name": "cin7_update_adjustments",
+      "group": "Adjustments",
+      "access": "write",
+      "curated": false,
+      "summary": "Update stock adjustments by id."
+    },
+    {
+      "name": "cin7_update_branch_transfers",
+      "group": "Branch transfers",
+      "access": "write",
+      "curated": false,
+      "summary": "Update branch transfers by id."
+    },
+    {
+      "name": "cin7_update_branches",
+      "group": "Branches",
+      "access": "write",
+      "curated": false,
+      "summary": "Update branches by id."
+    },
+    {
+      "name": "cin7_update_carton",
+      "group": "Fulfilment",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a single carton by id."
+    },
+    {
+      "name": "cin7_update_product_categories",
+      "group": "Product categories",
+      "access": "write",
+      "curated": false,
+      "summary": "Update product categories by id."
+    },
+    {
+      "name": "cin7_update_product_options",
+      "group": "Product options",
+      "access": "write",
+      "curated": false,
+      "summary": "Update product options (e.g. prices, barcodes) by id."
+    },
+    {
+      "name": "cin7_update_purchase_orders",
+      "group": "Purchasing",
+      "access": "write",
+      "curated": false,
+      "summary": "Update purchase orders by id."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Sales order created",
+      "description": "A new sales order appears in Cin7."
+    },
+    {
+      "label": "Sales order stage changed",
+      "description": "A sales order moves between stages such as New, Approved, Dispatched or Fully Shipped."
+    },
+    {
+      "label": "Sales order dispatched",
+      "description": "A sales order is marked as dispatched and leaves the warehouse."
+    },
+    {
+      "label": "Sales order voided",
+      "description": "A sales order is voided and no longer counts towards revenue."
+    },
+    {
+      "label": "Payment recorded",
+      "description": "A payment is recorded against a sales or purchase order."
+    },
+    {
+      "label": "Payout received",
+      "description": "A payment processor payout is posted to the account."
+    },
+    {
+      "label": "Credit note issued",
+      "description": "A credit note is raised against a customer, usually a return or refund."
+    },
+    {
+      "label": "Quote created",
+      "description": "A new sales quote is raised for a customer."
+    },
+    {
+      "label": "Quote accepted",
+      "description": "A quote gets an acceptance date, meaning the customer said yes."
+    },
+    {
+      "label": "Purchase order created",
+      "description": "A new purchase order is raised with a supplier."
+    },
+    {
+      "label": "Purchase order received",
+      "description": "A purchase order is marked fully received into stock."
+    },
+    {
+      "label": "Customer or supplier added",
+      "description": "A new contact is created, either a customer or a supplier."
+    }
+  ],
+  "fields": [
+    {
+      "label": "API Username",
+      "required": true
+    },
+    {
+      "label": "API Key",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://help.omni.cin7.com/hc/en-us/articles/10015165519503-Set-up-a-Cin7-Omni-API-connection",
+  "prompts": [
+    {
+      "prompt": "Show me every sales order sitting at Approved but not yet dispatched",
+      "tools": [
+        "list_sales_orders",
+        "get_sales_order"
+      ],
+      "answer": "11 sales orders are at Approved but not dispatched, worth $27,400. The oldest is SO-10442 for Harbor Retail, approved 9 days ago. Six are for the Sydney warehouse and 5 for Melbourne."
+    },
+    {
+      "prompt": "Push the expected order date out a week on every quote still unaccepted",
+      "tools": [
+        "list_quotes",
+        "get_quote",
+        "update_quotes"
+      ],
+      "answer": "Done. 7 unaccepted quotes now have their expected order dates moved out by a week, including QU-2081 and QU-2090. Everything else on the quotes is unchanged."
+    },
+    {
+      "prompt": "Raise a stock adjustment for the 12 units we found in the Sydney stocktake",
+      "tools": [
+        "list_branches",
+        "list_product_options",
+        "create_adjustments"
+      ],
+      "answer": "Done. A stock adjustment is raised at the Sydney branch for the 12 units found in the stocktake. Stock on hand rose from 34 to 46, and the adjustment is recorded as ADJ-0188."
+    },
+    {
+      "prompt": "Which product options are low on stock but already on an open purchase order?",
+      "tools": [
+        "list_stock",
+        "list_product_options",
+        "list_purchase_orders"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Cin7 Omni?",
+      "a": "Yes. Awwtomation hosts a Cin7 Omni MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Cin7 Omni to Claude?",
+      "a": "Connect Cin7 Omni in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Cin7 Omni with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Cin7 Omni. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Cin7 Omni?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What do I need to connect my Cin7 Omni account?",
+      "a": "Two values from Cin7 Omni: an API Username and an API Key. You paste both into the connect form and the connection authenticates server-side over HTTPS. There is no ongoing re-authentication to keep alive."
+    },
+    {
+      "q": "How many Cin7 Omni operations does the agent get, and how many of them write?",
+      "a": "75 operations across 14 API modules, split 43 read and 32 write. 15 load into your AI client by default and the rest stay searchable, so the tool list does not swamp the client. Stock itself is read-only: list_stock returns a snapshot per product option and branch rather than letting you set a number, and delete_payment is the only delete among the tools listed on this page."
+    },
+    {
+      "q": "How do I run a stocktake through the agent?",
+      "a": "Cin7 Omni has no separate StockTake resource, which is the thing that trips most people up. Stocktakes are reconciled as stock adjustments, so the agent reads the current position with list_stock and list_branches, then posts the counted difference with create_adjustments. That adjustment lands as soon as the AI calls it, so ask the agent to show you the difference before it posts."
+    }
+  ]
+}

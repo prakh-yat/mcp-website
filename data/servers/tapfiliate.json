@@ -1,0 +1,790 @@
+{
+  "slug": "tapfiliate",
+  "name": "Tapfiliate",
+  "logo": "/connections/tapfiliate.svg",
+  "category": "ads",
+  "categoryLabel": "Advertising",
+  "color": "#0070f0",
+  "seoTitle": "Tapfiliate MCP Server: Connect to Claude & ChatGPT",
+  "description": "Hosted Tapfiliate MCP server for Claude, ChatGPT and Cursor. Programs, affiliates, conversions, commissions, customers. Read-only to start, free plan.",
+  "h1": "Tapfiliate MCP server",
+  "tagline": "Programs, affiliates, conversions, commissions, customers, payments and clicks in the Tapfiliate account you connect.",
+  "heroSub": "Ask who your best affiliates are, see which commissions are waiting for approval, check who is owed what and record a sale your checkout missed, all in the Tapfiliate account that already runs your program.",
+  "answer": "Yes, Tapfiliate works with MCP. Connect Tapfiliate to Awwtomation with the API key or token Tapfiliate issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 89 Tapfiliate tools, read-only until you allow writes.",
+  "intro": [
+    "Every documented endpoint in Tapfiliate's REST API and its server-to-server postbacks, with the everyday program tools loaded by default, plus one-call answers for how the program is doing, who is on top and who is owed money.",
+    "Teams use it to review and tune campaigns without switching tabs: the assistant reads Tapfiliate, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "Open Profile settings in Tapfiliate, scroll down to API Key, copy it, and paste it into Awwtomation. Copy the key rather than the Account ID shown on the same page, which is only for the tracking script. If there is no key yet, click Generate API key.",
+  "boundaryStep": "Recording conversions and payments, approving commissions and changing payout details are writes and wait until an owner or admin allows write actions; new connections start read-only. Tapfiliate's API key has no narrower kind, so this switch in Awwtomation is the limit that counts. The AI is told to ask before anything that changes money records.",
+  "stats": {
+    "tools": 89,
+    "read": 42,
+    "write": 47,
+    "groups": 10,
+    "triggers": 7
+  },
+  "groups": [
+    "Affiliates",
+    "Customers",
+    "Conversions",
+    "Programs",
+    "Composites",
+    "Commissions",
+    "Payments",
+    "Affiliate prospects",
+    "Affiliate groups",
+    "Clicks"
+  ],
+  "tools": [
+    {
+      "name": "tapfiliate_create_affiliate",
+      "group": "Affiliates",
+      "access": "write",
+      "curated": true,
+      "summary": "Create an affiliate account."
+    },
+    {
+      "name": "tapfiliate_get_affiliate",
+      "group": "Affiliates",
+      "access": "read",
+      "curated": true,
+      "summary": "Read one affiliate in full: name, email, company, address, meta data, parent, group and custom fields."
+    },
+    {
+      "name": "tapfiliate_get_affiliate_balances",
+      "group": "Affiliates",
+      "access": "read",
+      "curated": true,
+      "summary": "Read what one affiliate is owed, by currency, such as {\"USD\": 5, \"EUR\": 35}."
+    },
+    {
+      "name": "tapfiliate_list_affiliate_payments",
+      "group": "Affiliates",
+      "access": "read",
+      "curated": true,
+      "summary": "List the payments recorded for one affiliate."
+    },
+    {
+      "name": "tapfiliate_list_affiliate_programs",
+      "group": "Affiliates",
+      "access": "read",
+      "curated": true,
+      "summary": "List the programs one affiliate belongs to, with their referral link, coupon and approval in each."
+    },
+    {
+      "name": "tapfiliate_list_affiliates",
+      "group": "Affiliates",
+      "access": "read",
+      "curated": true,
+      "summary": "List affiliates across the account: id, name, email, company, parent and group."
+    },
+    {
+      "name": "tapfiliate_set_affiliate_group",
+      "group": "Affiliates",
+      "access": "write",
+      "curated": true,
+      "summary": "Put an affiliate in a group, replacing any group they are in."
+    },
+    {
+      "name": "tapfiliate_create_customer",
+      "group": "Customers",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a customer when someone referred signs up, so later conversions with the same customer_id go to the same affiliate."
+    },
+    {
+      "name": "tapfiliate_get_customer",
+      "group": "Customers",
+      "access": "read",
+      "curated": true,
+      "summary": "Read one customer by Tapfiliate's id: status, click, program, affiliate and meta data."
+    },
+    {
+      "name": "tapfiliate_list_customers",
+      "group": "Customers",
+      "access": "read",
+      "curated": true,
+      "summary": "List customers, the people an affiliate referred: Tapfiliate id (cu_), your customer_id, status, program and affiliate."
+    },
+    {
+      "name": "tapfiliate_create_conversion",
+      "group": "Conversions",
+      "access": "write",
+      "curated": true,
+      "summary": "Record a sale and create its commissions."
+    },
+    {
+      "name": "tapfiliate_get_conversion",
+      "group": "Conversions",
+      "access": "read",
+      "curated": true,
+      "summary": "Read one conversion by Tapfiliate's id, with its commissions, click, customer and meta data."
+    },
+    {
+      "name": "tapfiliate_list_conversions",
+      "group": "Conversions",
+      "access": "read",
+      "curated": true,
+      "summary": "List conversions, newest first as Tapfiliate returns them: id, external_id, amount, commissions, program, affiliate and customer."
+    },
+    {
+      "name": "tapfiliate_update_conversion",
+      "group": "Conversions",
+      "access": "write",
+      "curated": true,
+      "summary": "Change a conversion's amount, external_id or meta data."
+    },
+    {
+      "name": "tapfiliate_add_program_affiliate",
+      "group": "Programs",
+      "access": "write",
+      "curated": true,
+      "summary": "Add an existing affiliate to a program, with an optional coupon and approval."
+    },
+    {
+      "name": "tapfiliate_approve_program_affiliate",
+      "group": "Programs",
+      "access": "write",
+      "curated": true,
+      "summary": "Approve an affiliate for a program so they can earn in it."
+    },
+    {
+      "name": "tapfiliate_disapprove_program_affiliate",
+      "group": "Programs",
+      "access": "write",
+      "curated": true,
+      "summary": "Disapprove an affiliate for a program, so they cannot earn in it."
+    },
+    {
+      "name": "tapfiliate_get_program",
+      "group": "Programs",
+      "access": "read",
+      "curated": true,
+      "summary": "Read one program: currency, cookie time, default landing page, recurring settings and status."
+    },
+    {
+      "name": "tapfiliate_list_program_affiliates",
+      "group": "Programs",
+      "access": "read",
+      "curated": true,
+      "summary": "List the affiliates in one program with their referral link, coupon and approval: approved is true, false, or null for waiting."
+    },
+    {
+      "name": "tapfiliate_list_programs",
+      "group": "Programs",
+      "access": "read",
+      "curated": true,
+      "summary": "List the affiliate programs in this account: id, title, currency, cookie time, recurring settings, status."
+    },
+    {
+      "name": "tapfiliate_affiliate_overview",
+      "group": "Composites",
+      "access": "read",
+      "curated": true,
+      "summary": "Get everything on one affiliate in one call: their record, the programs they are in with referral links and coupons, balances, and their latest conversions, commissions and payments."
+    },
+    {
+      "name": "tapfiliate_approve_commissions",
+      "group": "Composites",
+      "access": "write",
+      "curated": true,
+      "summary": "Approve or disapprove up to 25 commissions in one call, and get a result for each."
+    },
+    {
+      "name": "tapfiliate_find_affiliate",
+      "group": "Composites",
+      "access": "read",
+      "curated": true,
+      "summary": "Find an affiliate by email, referral code or name and get their id, which most other tools need."
+    },
+    {
+      "name": "tapfiliate_payouts_due",
+      "group": "Composites",
+      "access": "read",
+      "curated": true,
+      "summary": "See who is owed what, biggest first, with totals by currency, and anyone with a negative balance."
+    },
+    {
+      "name": "tapfiliate_pending_commissions",
+      "group": "Composites",
+      "access": "read",
+      "curated": true,
+      "summary": "See what is waiting for approval: commission ids, totals by currency and totals per affiliate."
+    },
+    {
+      "name": "tapfiliate_program_overview",
+      "group": "Composites",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the state of the affiliate program in one call: each program with its affiliate count and commission types, conversions in the last 30 days, commissions waiting for approval, and what is owed by currency."
+    },
+    {
+      "name": "tapfiliate_top_affiliates",
+      "group": "Composites",
+      "access": "read",
+      "curated": true,
+      "summary": "Rank affiliates over a period by revenue, commission or number of conversions, added up from the period's conversions."
+    },
+    {
+      "name": "tapfiliate_approve_commission",
+      "group": "Commissions",
+      "access": "write",
+      "curated": true,
+      "summary": "Approve one commission so it can be paid."
+    },
+    {
+      "name": "tapfiliate_create_payment",
+      "group": "Payments",
+      "access": "write",
+      "curated": true,
+      "summary": "Record that an affiliate has been paid, which takes it off their balance."
+    },
+    {
+      "name": "tapfiliate_disapprove_commission",
+      "group": "Commissions",
+      "access": "write",
+      "curated": true,
+      "summary": "Disapprove one commission so it will not be paid."
+    },
+    {
+      "name": "tapfiliate_get_commission",
+      "group": "Commissions",
+      "access": "read",
+      "curated": true,
+      "summary": "Read one commission."
+    },
+    {
+      "name": "tapfiliate_list_balances",
+      "group": "Payments",
+      "access": "read",
+      "curated": true,
+      "summary": "List every affiliate with a non-zero balance, by currency."
+    },
+    {
+      "name": "tapfiliate_list_commissions",
+      "group": "Commissions",
+      "access": "read",
+      "curated": true,
+      "summary": "List commissions: id, amount, currency, approved, kind, payout, conversion and affiliate."
+    },
+    {
+      "name": "tapfiliate_list_payments",
+      "group": "Payments",
+      "access": "read",
+      "curated": true,
+      "summary": "List recorded payments: id, affiliate, amount, currency and date."
+    },
+    {
+      "name": "tapfiliate_update_commission",
+      "group": "Commissions",
+      "access": "write",
+      "curated": true,
+      "summary": "Change a commission's amount or comment, or approve or disapprove it."
+    },
+    {
+      "name": "tapfiliate_create_affiliate_prospect",
+      "group": "Affiliate prospects",
+      "access": "write",
+      "curated": true,
+      "summary": "Create an affiliate prospect."
+    },
+    {
+      "name": "tapfiliate_list_affiliate_prospects",
+      "group": "Affiliate prospects",
+      "access": "read",
+      "curated": true,
+      "summary": "List affiliate prospects, people recruited but not yet affiliates."
+    },
+    {
+      "name": "tapfiliate_list_affiliate_groups",
+      "group": "Affiliate groups",
+      "access": "read",
+      "curated": true,
+      "summary": "List affiliate groups: id, title and how many affiliates."
+    },
+    {
+      "name": "tapfiliate_list_clicks",
+      "group": "Clicks",
+      "access": "read",
+      "curated": true,
+      "summary": "List clicks: id, date, browser, referrer, landing page, country and meta data."
+    },
+    {
+      "name": "tapfiliate_create_affiliate_note",
+      "group": "Affiliates",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a private note to an affiliate."
+    },
+    {
+      "name": "tapfiliate_delete_affiliate",
+      "group": "Affiliates",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an affiliate."
+    },
+    {
+      "name": "tapfiliate_delete_affiliate_metadata_key",
+      "group": "Affiliates",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete one meta data key on an affiliate."
+    },
+    {
+      "name": "tapfiliate_delete_affiliate_note",
+      "group": "Affiliates",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a note on an affiliate."
+    },
+    {
+      "name": "tapfiliate_get_affiliate_metadata",
+      "group": "Affiliates",
+      "access": "read",
+      "curated": false,
+      "summary": "Read all of an affiliate's meta data as key and value pairs."
+    },
+    {
+      "name": "tapfiliate_get_affiliate_metadata_key",
+      "group": "Affiliates",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one meta data key on an affiliate."
+    },
+    {
+      "name": "tapfiliate_get_affiliate_payout_method",
+      "group": "Affiliates",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one of an affiliate's payout methods with its details."
+    },
+    {
+      "name": "tapfiliate_list_affiliate_custom_fields",
+      "group": "Affiliates",
+      "access": "read",
+      "curated": false,
+      "summary": "List the custom fields the account has for affiliates: id, title and choices."
+    },
+    {
+      "name": "tapfiliate_list_affiliate_notes",
+      "group": "Affiliates",
+      "access": "read",
+      "curated": false,
+      "summary": "List the private notes on an affiliate."
+    },
+    {
+      "name": "tapfiliate_list_affiliate_payout_methods",
+      "group": "Affiliates",
+      "access": "read",
+      "curated": false,
+      "summary": "List how an affiliate gets paid: each method's id, details and which is primary."
+    },
+    {
+      "name": "tapfiliate_remove_affiliate_group",
+      "group": "Affiliates",
+      "access": "write",
+      "curated": false,
+      "summary": "Take an affiliate out of their group."
+    },
+    {
+      "name": "tapfiliate_remove_affiliate_parent",
+      "group": "Affiliates",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove an affiliate's parent."
+    },
+    {
+      "name": "tapfiliate_replace_affiliate_metadata",
+      "group": "Affiliates",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace ALL of an affiliate's meta data."
+    },
+    {
+      "name": "tapfiliate_set_affiliate_metadata_key",
+      "group": "Affiliates",
+      "access": "write",
+      "curated": false,
+      "summary": "Set one meta data key on an affiliate, leaving the others alone."
+    },
+    {
+      "name": "tapfiliate_set_affiliate_parent",
+      "group": "Affiliates",
+      "access": "write",
+      "curated": false,
+      "summary": "Make another affiliate the parent of this one, for multi-level commissions."
+    },
+    {
+      "name": "tapfiliate_set_affiliate_payout_method",
+      "group": "Affiliates",
+      "access": "write",
+      "curated": false,
+      "summary": "Set an affiliate's payout details for one method."
+    },
+    {
+      "name": "tapfiliate_update_affiliate_note",
+      "group": "Affiliates",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace the text of a note on an affiliate."
+    },
+    {
+      "name": "tapfiliate_cancel_customer",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel a customer, which stops their recurring commissions."
+    },
+    {
+      "name": "tapfiliate_delete_customer",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a customer."
+    },
+    {
+      "name": "tapfiliate_delete_customer_metadata_key",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete one meta data key on a customer."
+    },
+    {
+      "name": "tapfiliate_get_customer_metadata",
+      "group": "Customers",
+      "access": "read",
+      "curated": false,
+      "summary": "Read all of a customer's meta data as key and value pairs."
+    },
+    {
+      "name": "tapfiliate_get_customer_metadata_key",
+      "group": "Customers",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one meta data key on a customer."
+    },
+    {
+      "name": "tapfiliate_postback_create_customer",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Record a sign-up through Tapfiliate's server-to-server postback."
+    },
+    {
+      "name": "tapfiliate_replace_customer_metadata",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace ALL of a customer's meta data."
+    },
+    {
+      "name": "tapfiliate_set_customer_metadata_key",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Set one meta data key on a customer, leaving the others alone."
+    },
+    {
+      "name": "tapfiliate_uncancel_customer",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Undo a cancellation."
+    },
+    {
+      "name": "tapfiliate_update_customer",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a customer's customer_id or meta data."
+    },
+    {
+      "name": "tapfiliate_update_customer_by_customer_id",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a customer's meta data using your own customer_id rather than Tapfiliate's id."
+    },
+    {
+      "name": "tapfiliate_add_conversion_commissions",
+      "group": "Conversions",
+      "access": "write",
+      "curated": false,
+      "summary": "Add commissions to an existing conversion, creating more money owed."
+    },
+    {
+      "name": "tapfiliate_delete_conversion",
+      "group": "Conversions",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a conversion and its commissions."
+    },
+    {
+      "name": "tapfiliate_delete_conversion_metadata_key",
+      "group": "Conversions",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete one meta data key on a conversion."
+    },
+    {
+      "name": "tapfiliate_get_conversion_metadata",
+      "group": "Conversions",
+      "access": "read",
+      "curated": false,
+      "summary": "Read all of a conversion's meta data as key and value pairs."
+    },
+    {
+      "name": "tapfiliate_get_conversion_metadata_key",
+      "group": "Conversions",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one meta data key on a conversion."
+    },
+    {
+      "name": "tapfiliate_postback_create_conversion",
+      "group": "Conversions",
+      "access": "write",
+      "curated": false,
+      "summary": "Record a sale through Tapfiliate's server-to-server postback."
+    },
+    {
+      "name": "tapfiliate_replace_conversion_metadata",
+      "group": "Conversions",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace ALL of a conversion's meta data."
+    },
+    {
+      "name": "tapfiliate_set_conversion_metadata_key",
+      "group": "Conversions",
+      "access": "write",
+      "curated": false,
+      "summary": "Set one meta data key on a conversion, leaving the others alone."
+    },
+    {
+      "name": "tapfiliate_update_conversion_by_external_id",
+      "group": "Conversions",
+      "access": "write",
+      "curated": false,
+      "summary": "Approve or disapprove a conversion, or correct its amount, using your own external_id rather than Tapfiliate's id."
+    },
+    {
+      "name": "tapfiliate_get_program_affiliate",
+      "group": "Programs",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one affiliate in one program: referral link, coupon, approval and when they applied."
+    },
+    {
+      "name": "tapfiliate_list_program_bonuses",
+      "group": "Programs",
+      "access": "read",
+      "curated": false,
+      "summary": "List a program's bonuses."
+    },
+    {
+      "name": "tapfiliate_list_program_commission_types",
+      "group": "Programs",
+      "access": "read",
+      "curated": false,
+      "summary": "List a program's commission types."
+    },
+    {
+      "name": "tapfiliate_list_program_mlm_levels",
+      "group": "Programs",
+      "access": "read",
+      "curated": false,
+      "summary": "List a program's multi-level commission levels."
+    },
+    {
+      "name": "tapfiliate_update_program_affiliate",
+      "group": "Programs",
+      "access": "write",
+      "curated": false,
+      "summary": "Change an affiliate's coupon code in one program."
+    },
+    {
+      "name": "tapfiliate_cancel_payment",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel a recorded payment, which puts the amount back on the affiliate's balance."
+    },
+    {
+      "name": "tapfiliate_get_payment",
+      "group": "Payments",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one recorded payment."
+    },
+    {
+      "name": "tapfiliate_delete_affiliate_prospect",
+      "group": "Affiliate prospects",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an affiliate prospect."
+    },
+    {
+      "name": "tapfiliate_get_affiliate_prospect",
+      "group": "Affiliate prospects",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one affiliate prospect."
+    },
+    {
+      "name": "tapfiliate_create_affiliate_group",
+      "group": "Affiliate groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an affiliate group."
+    },
+    {
+      "name": "tapfiliate_create_click",
+      "group": "Clicks",
+      "access": "write",
+      "curated": false,
+      "summary": "Record a click from a server and get back a click id to pass to tapfiliate_create_conversion."
+    },
+    {
+      "name": "tapfiliate_get_click",
+      "group": "Clicks",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one click in full, with its affiliate, program and link."
+    },
+    {
+      "name": "tapfiliate_update_affiliate_group",
+      "group": "Affiliate groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Rename an affiliate group."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "New conversion",
+      "description": "An affiliate brings in a sale or other conversion."
+    },
+    {
+      "label": "New customer",
+      "description": "Someone referred by an affiliate signs up as a customer."
+    },
+    {
+      "label": "Affiliate added or changed",
+      "description": "An affiliate signs up, is edited or is deleted."
+    },
+    {
+      "label": "Commission added or changed",
+      "description": "A commission is created, edited, approved or disapproved."
+    },
+    {
+      "label": "Payment recorded or cancelled",
+      "description": "A payment to an affiliate is recorded or cancelled."
+    },
+    {
+      "label": "Affiliate prospect added or changed",
+      "description": "A prospect is recruited, edited or deleted."
+    },
+    {
+      "label": "Program added or changed",
+      "description": "A program is created, edited or archived."
+    }
+  ],
+  "fields": [
+    {
+      "label": "API key",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://developers.tapfiliate.com/authentication",
+  "prompts": [
+    {
+      "prompt": "How is our affiliate program doing, and how much do we owe right now?",
+      "tools": [
+        "program_overview"
+      ],
+      "answer": "The program has 62 active affiliates and drove 318 conversions this month for $41,200 in revenue. You currently owe $5,870 in unpaid commissions, of which $2,140 is already approved and ready to pay."
+    },
+    {
+      "prompt": "Who were our top ten affiliates by revenue last month, and what did they earn?",
+      "tools": [
+        "top_affiliates"
+      ],
+      "answer": "Last month's top affiliate was Greenleaf Media with $9,420 in revenue and $942 in commission. Then Tom Becker ($7,110), Nina Park ($6,480) and Studio Nine ($5,900). The top ten drove 71% of revenue."
+    },
+    {
+      "prompt": "Show me everything on Jane Jameson: her programs, balance and latest conversions",
+      "tools": [
+        "find_affiliate",
+        "affiliate_overview"
+      ],
+      "answer": "Jane Jameson is in 2 programs, Main Program and Holiday Push. Her balance is $312.40 and she has 24 conversions this quarter. The latest was $89 yesterday and $140 on Sunday."
+    },
+    {
+      "prompt": "Which commissions are waiting for approval? Approve the ones for Jane",
+      "tools": [
+        "pending_commissions",
+        "approve_commissions"
+      ]
+    },
+    {
+      "prompt": "Who is owed a payout, and how does each of them get paid?",
+      "tools": [
+        "payouts_due"
+      ]
+    },
+    {
+      "prompt": "Find the conversion for order ORD123 and change its amount to 89.50, recalculating the commission",
+      "tools": [
+        "list_conversions",
+        "update_conversion"
+      ]
+    },
+    {
+      "prompt": "Add Priya Shah as an affiliate and put her in our main program with the coupon PRIYA10",
+      "tools": [
+        "create_affiliate",
+        "list_programs",
+        "add_program_affiliate"
+      ]
+    },
+    {
+      "prompt": "We paid Jane 50 dollars by bank transfer. Record that in Tapfiliate",
+      "tools": [
+        "find_affiliate",
+        "create_payment"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Tapfiliate?",
+      "a": "Yes. Awwtomation hosts a Tapfiliate MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Tapfiliate to Claude?",
+      "a": "Connect Tapfiliate in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Tapfiliate with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Tapfiliate. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Tapfiliate?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What does Awwtomation need to connect Tapfiliate?",
+      "a": "Your API key, from Profile settings in Tapfiliate. It is one field. Awwtomation stores it encrypted and checks it against Tapfiliate when you connect. The key never reaches your AI client."
+    },
+    {
+      "q": "Which value do I copy, the Account ID or the API key?",
+      "a": "The API key. Profile settings shows both, and the Account ID, which looks like 48313:747ca7, is only for the tracking script on your website. If you paste the Account ID, Awwtomation tells you to copy the key instead."
+    },
+    {
+      "q": "Should I click Generate new API key?",
+      "a": "Only if you have no key yet or the old one has leaked. Tapfiliate stops the old key the moment a new one is made, so anything else using it stops working until you update it."
+    }
+  ]
+}

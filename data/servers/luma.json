@@ -1,0 +1,724 @@
+{
+  "slug": "luma",
+  "name": "Luma",
+  "logo": "/connections/luma.webp",
+  "category": "ops",
+  "categoryLabel": "Operations",
+  "color": "#2a1a53",
+  "seoTitle": "Luma MCP Server: Connect Luma to Claude & ChatGPT",
+  "description": "Hosted Luma MCP server for Claude, ChatGPT and Cursor. Events, guests, ticket types, coupons, invites, email blasts, hosts. Read-only to start, free plan.",
+  "h1": "Luma MCP server",
+  "tagline": "Events, guests, ticket types, coupons, invites, email blasts, hosts, contacts, tags and memberships for the Luma calendars you manage.",
+  "heroSub": "Create an event, see who is going, approve the waitlist, invite your contacts, make a discount code or email your guests, all by asking.",
+  "answer": "Yes, Luma works with MCP. Connect Luma to Awwtomation with a browser sign-in (OAuth), then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 78 Luma tools, read-only until you allow writes.",
+  "intro": [
+    "Sign in and your AI gets the tools Luma offers signed-in accounts, on any Luma account. An API key from a calendar on Luma Plus gives it every endpoint of Luma's API instead, which is the list on this page, including webhooks, cancelling events and organization tools. A few tools do a whole job at once: finding an event by name, one event at a glance, and everyone on a guest list.",
+    "Teams use it to keep projects, people and schedules moving without switching tabs: the assistant reads Luma, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "Open Luma in Awwtomation, click Authorize with Luma, sign in to Luma and approve. There is no developer app and no callback URL to set up, and any Luma account works. For webhooks, cancelling events and organization tools, add an API key from a calendar on Luma Plus under More options instead of signing in.",
+  "boundaryStep": "Reading changes nothing in Luma. Creating events, changing guests, sending invites and emailing guests wait until an owner or admin allows write actions in Awwtomation, and new connections start read-only. A sign-in sees what that person can see in Luma, and an API key reaches its own calendar.",
+  "stats": {
+    "tools": 78,
+    "read": 29,
+    "write": 49,
+    "groups": 13,
+    "triggers": 11
+  },
+  "groups": [
+    "Tags",
+    "Calendar",
+    "Events",
+    "Guests",
+    "Coupons",
+    "Lookups",
+    "Blasts",
+    "Contacts",
+    "Organization",
+    "Tickets",
+    "Webhooks",
+    "Hosts"
+  ],
+  "tools": [
+    {
+      "name": "luma_apply_contact_tag",
+      "group": "Tags",
+      "access": "write",
+      "curated": true,
+      "summary": "Tag existing contacts."
+    },
+    {
+      "name": "luma_apply_event_tag",
+      "group": "Tags",
+      "access": "write",
+      "curated": true,
+      "summary": "Tag events on the calendar."
+    },
+    {
+      "name": "luma_list_contact_tags",
+      "group": "Tags",
+      "access": "read",
+      "curated": true,
+      "summary": "List the calendar's contact tags, with their ids."
+    },
+    {
+      "name": "luma_list_event_tags",
+      "group": "Tags",
+      "access": "read",
+      "curated": true,
+      "summary": "List the calendar's event tags, with their ids."
+    },
+    {
+      "name": "luma_approve_calendar_event",
+      "group": "Calendar",
+      "access": "write",
+      "curated": true,
+      "summary": "Approve an event waiting on this calendar, from luma_list_events with status=pending."
+    },
+    {
+      "name": "luma_get_calendar",
+      "group": "Calendar",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the connected calendar's name, url, status, location, social links and event defaults."
+    },
+    {
+      "name": "luma_list_events",
+      "group": "Calendar",
+      "access": "read",
+      "curated": true,
+      "summary": "List the events on the connected Luma calendar, soonest or latest first."
+    },
+    {
+      "name": "luma_add_guests",
+      "group": "Guests",
+      "access": "write",
+      "curated": true,
+      "summary": "Register people on an event straight away, as going unless approval_status says otherwise."
+    },
+    {
+      "name": "luma_cancel_event",
+      "group": "Events",
+      "access": "write",
+      "curated": true,
+      "summary": "Step 2 of cancelling an event."
+    },
+    {
+      "name": "luma_create_event",
+      "group": "Events",
+      "access": "write",
+      "curated": true,
+      "summary": "Create an event on the connected calendar."
+    },
+    {
+      "name": "luma_event_overview",
+      "group": "Events",
+      "access": "read",
+      "curated": true,
+      "summary": "One event with its ticket types, coupons and guest counts by status."
+    },
+    {
+      "name": "luma_export_guests",
+      "group": "Guests",
+      "access": "read",
+      "curated": true,
+      "summary": "Everyone on an event, across pages, with counts by status."
+    },
+    {
+      "name": "luma_find_events",
+      "group": "Events",
+      "access": "read",
+      "curated": true,
+      "summary": "Find events on the calendar by part of their name."
+    },
+    {
+      "name": "luma_get_event",
+      "group": "Events",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one event in full: time, location, description, capacity, registration questions, hosts."
+    },
+    {
+      "name": "luma_get_guest",
+      "group": "Guests",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one guest with their answers, tickets and orders."
+    },
+    {
+      "name": "luma_list_guests",
+      "group": "Guests",
+      "access": "read",
+      "curated": true,
+      "summary": "List an event's guests with name, email, status and tickets, one page at a time."
+    },
+    {
+      "name": "luma_request_event_cancellation",
+      "group": "Events",
+      "access": "write",
+      "curated": true,
+      "summary": "Step 1 of cancelling an event."
+    },
+    {
+      "name": "luma_send_invites",
+      "group": "Guests",
+      "access": "write",
+      "curated": true,
+      "summary": "Email an invitation to an event, and an SMS when their phone is linked."
+    },
+    {
+      "name": "luma_update_event",
+      "group": "Events",
+      "access": "write",
+      "curated": true,
+      "summary": "Change an event."
+    },
+    {
+      "name": "luma_update_guest_status",
+      "group": "Guests",
+      "access": "write",
+      "curated": true,
+      "summary": "Approve, decline, waitlist or set a guest back to pending."
+    },
+    {
+      "name": "luma_update_guest_tickets",
+      "group": "Guests",
+      "access": "write",
+      "curated": true,
+      "summary": "Give a guest complimentary tickets or invalidate some they hold, with no charge."
+    },
+    {
+      "name": "luma_create_event_coupon",
+      "group": "Coupons",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a discount code for one event."
+    },
+    {
+      "name": "luma_list_event_coupons",
+      "group": "Coupons",
+      "access": "read",
+      "curated": true,
+      "summary": "List all coupons that have been created for an event."
+    },
+    {
+      "name": "luma_lookup_entity",
+      "group": "Lookups",
+      "access": "read",
+      "curated": true,
+      "summary": "Turn a Luma URL or slug into an event or calendar."
+    },
+    {
+      "name": "luma_search_cover_images",
+      "group": "Lookups",
+      "access": "read",
+      "curated": true,
+      "summary": "Search Luma's stock cover images by keyword."
+    },
+    {
+      "name": "luma_search_places",
+      "group": "Lookups",
+      "access": "read",
+      "curated": true,
+      "summary": "Search Google Maps for a place, up to 5 candidates."
+    },
+    {
+      "name": "luma_upload_image",
+      "group": "Lookups",
+      "access": "write",
+      "curated": true,
+      "summary": "Put a picture on Luma's image host, ready to use as an event cover."
+    },
+    {
+      "name": "luma_create_blast",
+      "group": "Blasts",
+      "access": "write",
+      "curated": true,
+      "summary": "Email a message to an event's guests, now or at scheduled_for."
+    },
+    {
+      "name": "luma_create_ticket_type",
+      "group": "Tickets",
+      "access": "write",
+      "curated": true,
+      "summary": "Add a ticket type to an event."
+    },
+    {
+      "name": "luma_create_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": true,
+      "summary": "Have Luma call a URL when something happens on this calendar."
+    },
+    {
+      "name": "luma_import_contacts",
+      "group": "Contacts",
+      "access": "write",
+      "curated": true,
+      "summary": "Add people to the calendar's contacts."
+    },
+    {
+      "name": "luma_list_blasts",
+      "group": "Blasts",
+      "access": "read",
+      "curated": true,
+      "summary": "List the blasts (emails to guests) on an event, newest first."
+    },
+    {
+      "name": "luma_list_contacts",
+      "group": "Contacts",
+      "access": "read",
+      "curated": true,
+      "summary": "List or search the calendar's contacts."
+    },
+    {
+      "name": "luma_list_ticket_types",
+      "group": "Tickets",
+      "access": "read",
+      "curated": true,
+      "summary": "List all ticket types for an event"
+    },
+    {
+      "name": "luma_list_webhooks",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": true,
+      "summary": "List this calendar's webhooks."
+    },
+    {
+      "name": "luma_update_ticket_type",
+      "group": "Tickets",
+      "access": "write",
+      "curated": true,
+      "summary": "Update an existing ticket type configuration"
+    },
+    {
+      "name": "luma_add_host",
+      "group": "Hosts",
+      "access": "write",
+      "curated": true,
+      "summary": "Add a host or check-in staff member to an event by email."
+    },
+    {
+      "name": "luma_list_membership_tiers",
+      "group": "Memberships",
+      "access": "read",
+      "curated": true,
+      "summary": "List the calendar's membership tiers, including hidden ones."
+    },
+    {
+      "name": "luma_create_contact_tag",
+      "group": "Tags",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a contact tag."
+    },
+    {
+      "name": "luma_create_event_tag",
+      "group": "Tags",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an event tag."
+    },
+    {
+      "name": "luma_delete_contact_tag",
+      "group": "Tags",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a contact tag."
+    },
+    {
+      "name": "luma_delete_event_tag",
+      "group": "Tags",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an event tag."
+    },
+    {
+      "name": "luma_unapply_contact_tag",
+      "group": "Tags",
+      "access": "write",
+      "curated": false,
+      "summary": "Take a tag off contacts."
+    },
+    {
+      "name": "luma_unapply_event_tag",
+      "group": "Tags",
+      "access": "write",
+      "curated": false,
+      "summary": "Unapply a tag from events on the calendar."
+    },
+    {
+      "name": "luma_update_contact_tag",
+      "group": "Tags",
+      "access": "write",
+      "curated": false,
+      "summary": "Rename or recolor a contact tag."
+    },
+    {
+      "name": "luma_update_event_tag",
+      "group": "Tags",
+      "access": "write",
+      "curated": false,
+      "summary": "Rename or recolor an event tag."
+    },
+    {
+      "name": "luma_add_calendar_admins",
+      "group": "Calendar",
+      "access": "write",
+      "curated": false,
+      "summary": "Give people admin access to the calendar by email, at most 20 at a time."
+    },
+    {
+      "name": "luma_add_calendar_event",
+      "group": "Calendar",
+      "access": "write",
+      "curated": false,
+      "summary": "Put an existing event on this calendar."
+    },
+    {
+      "name": "luma_list_calendar_admins",
+      "group": "Calendar",
+      "access": "read",
+      "curated": false,
+      "summary": "List all admins for the calendar."
+    },
+    {
+      "name": "luma_lookup_calendar_event",
+      "group": "Calendar",
+      "access": "read",
+      "curated": false,
+      "summary": "See if an event already exists on the calendar."
+    },
+    {
+      "name": "luma_reject_calendar_event",
+      "group": "Calendar",
+      "access": "write",
+      "curated": false,
+      "summary": "Reject an event waiting on this calendar."
+    },
+    {
+      "name": "luma_update_calendar",
+      "group": "Calendar",
+      "access": "write",
+      "curated": false,
+      "summary": "Change the connected calendar's settings."
+    },
+    {
+      "name": "luma_create_calendar_coupon",
+      "group": "Coupons",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a discount code usable on every event this calendar manages."
+    },
+    {
+      "name": "luma_create_image_upload_url",
+      "group": "Lookups",
+      "access": "write",
+      "curated": false,
+      "summary": "Get an one-time upload URL for an image (image/jpeg or image/png)."
+    },
+    {
+      "name": "luma_get_self",
+      "group": "Lookups",
+      "access": "read",
+      "curated": false,
+      "summary": "Say who owns this connection: their user id, name and email."
+    },
+    {
+      "name": "luma_list_calendar_coupons",
+      "group": "Coupons",
+      "access": "read",
+      "curated": false,
+      "summary": "List all coupons that have been created for a calendar."
+    },
+    {
+      "name": "luma_update_calendar_coupon",
+      "group": "Coupons",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a calendar coupon's remaining uses or valid dates."
+    },
+    {
+      "name": "luma_update_event_coupon",
+      "group": "Coupons",
+      "access": "write",
+      "curated": false,
+      "summary": "Change an event coupon's remaining uses or valid dates."
+    },
+    {
+      "name": "luma_block_contact",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Block a contact so they can't follow your calendar or join its events."
+    },
+    {
+      "name": "luma_create_organization_calendar",
+      "group": "Organization",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a calendar in the organization."
+    },
+    {
+      "name": "luma_delete_blast",
+      "group": "Blasts",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a blast."
+    },
+    {
+      "name": "luma_delete_ticket_type",
+      "group": "Tickets",
+      "access": "write",
+      "curated": false,
+      "summary": "Soft delete a ticket type."
+    },
+    {
+      "name": "luma_delete_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a webhook endpoint."
+    },
+    {
+      "name": "luma_get_blast",
+      "group": "Blasts",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a blast by ID."
+    },
+    {
+      "name": "luma_get_ticket_type",
+      "group": "Tickets",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a single ticket type by ID"
+    },
+    {
+      "name": "luma_get_webhook",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one webhook by id, from luma_list_webhooks."
+    },
+    {
+      "name": "luma_list_organization_admins",
+      "group": "Organization",
+      "access": "read",
+      "curated": false,
+      "summary": "List the organization's admins."
+    },
+    {
+      "name": "luma_list_organization_calendars",
+      "group": "Organization",
+      "access": "read",
+      "curated": false,
+      "summary": "List every calendar in the organization."
+    },
+    {
+      "name": "luma_list_organization_events",
+      "group": "Organization",
+      "access": "read",
+      "curated": false,
+      "summary": "List events across every calendar in the organization, without duplicates."
+    },
+    {
+      "name": "luma_remove_contact",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a contact from your calendar."
+    },
+    {
+      "name": "luma_restore_contact",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Restore a blocked or removed contact, returning them to your active contacts."
+    },
+    {
+      "name": "luma_transfer_event_calendar",
+      "group": "Organization",
+      "access": "write",
+      "curated": false,
+      "summary": "Move an event to another calendar in the same organization."
+    },
+    {
+      "name": "luma_update_blast",
+      "group": "Blasts",
+      "access": "write",
+      "curated": false,
+      "summary": "Edit a blast."
+    },
+    {
+      "name": "luma_update_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a webhook endpoint's event types or status (active/paused)."
+    },
+    {
+      "name": "luma_add_member_to_tier",
+      "group": "Memberships",
+      "access": "write",
+      "curated": false,
+      "summary": "Add an user to a membership tier."
+    },
+    {
+      "name": "luma_remove_host",
+      "group": "Hosts",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a host from an event."
+    },
+    {
+      "name": "luma_update_host",
+      "group": "Hosts",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a host's permissions or visibility on an event."
+    },
+    {
+      "name": "luma_update_member_status",
+      "group": "Memberships",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a member's membership status."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Event created",
+      "description": "A new event is created on your calendar."
+    },
+    {
+      "label": "Event changed",
+      "description": "An event's details change, such as its name, time or location, or a ticket type is added."
+    },
+    {
+      "label": "Event canceled",
+      "description": "An event is canceled."
+    },
+    {
+      "label": "Guest registered",
+      "description": "Someone registers for an event, including registering again after canceling."
+    },
+    {
+      "label": "Guest changed",
+      "description": "A guest's registration changes, such as their approval status or answers."
+    },
+    {
+      "label": "Guest refunded",
+      "description": "A host refunds a guest's payment through Luma, including a partial refund."
+    },
+    {
+      "label": "Ticket registered",
+      "description": "A ticket is bought or registered."
+    },
+    {
+      "label": "New calendar follower",
+      "description": "Someone subscribes to your calendar."
+    },
+    {
+      "label": "Calendar follower left",
+      "description": "Someone on your calendar opts out of hearing from you."
+    },
+    {
+      "label": "Event added to calendar",
+      "description": "An event is added to your calendar, by being created on it, approved or transferred."
+    },
+    {
+      "label": "Event submitted for approval",
+      "description": "An event is submitted to your calendar and is waiting for approval."
+    }
+  ],
+  "fields": [
+    {
+      "label": "How you connect",
+      "required": false
+    },
+    {
+      "label": "API key (for webhooks, cancelling events and organizations)",
+      "required": false
+    }
+  ],
+  "docsUrl": "https://help.luma.com/p/mcp",
+  "prompts": [
+    {
+      "prompt": "Who is going to my next event, and who is still waiting for approval?",
+      "tools": [
+        "list_events",
+        "export_guests"
+      ],
+      "answer": "Your next event, the Founders Mixer, has 64 going and 9 still waiting for approval. Of those waiting, the earliest requested was Priya Nair on Monday."
+    },
+    {
+      "prompt": "Create a founders dinner on December 4 at 6pm New York time at Soho House, with 40 spots and approval required",
+      "tools": [
+        "search_places",
+        "create_event",
+        "create_ticket_type"
+      ],
+      "answer": "Done. The founders dinner is created for December 4 at 6:00 pm New York time at Soho House, with 40 spots and approval required for each guest."
+    },
+    {
+      "prompt": "Invite everyone tagged VIP to the founders dinner, and show me the list before anything goes out",
+      "tools": [
+        "list_contacts",
+        "find_events",
+        "send_invites"
+      ],
+      "answer": "I found 22 contacts tagged VIP for the founders dinner. The list is ready to review, including Dana Reid and Leo Park. No invites have gone out."
+    },
+    {
+      "prompt": "Make a 20% discount code for this event that the first 50 people can use",
+      "tools": [
+        "find_events",
+        "create_event_coupon"
+      ]
+    },
+    {
+      "prompt": "Email everyone going to tomorrow's event with the parking details, once I have read the message",
+      "tools": [
+        "find_events",
+        "create_blast"
+      ]
+    },
+    {
+      "prompt": "How did this event do? Tickets, guest counts and how many people actually checked in",
+      "tools": [
+        "event_overview"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Luma?",
+      "a": "Yes. Awwtomation hosts a Luma MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Luma to Claude?",
+      "a": "Connect Luma in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Luma with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Luma. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Luma?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Do I need Luma Plus?",
+      "a": "Not to sign in. Luma says any Luma account can connect this way. Luma's API keys do need Luma Plus on the calendar, and a few features, such as custom event URLs, depend on the calendar's plan whichever way you connect."
+    },
+    {
+      "q": "Should I sign in or use an API key?",
+      "a": "Sign in unless you need something only the API offers: webhooks, cancelling events, or organization tools. Signing in acts as you, across what you manage in Luma. An API key reaches one calendar, or a whole organization with an organization key."
+    },
+    {
+      "q": "Why does Luma call Awwtomation an unverified app?",
+      "a": "Luma shows that notice on its approval page for apps it has not reviewed. Check that the address on the page is Awwtomation's, then approve."
+    }
+  ]
+}

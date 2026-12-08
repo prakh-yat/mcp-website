@@ -1,0 +1,381 @@
+{
+  "slug": "expensify",
+  "name": "Expensify",
+  "logo": "/connections/expensify.svg",
+  "category": "pay",
+  "categoryLabel": "Payments & finance",
+  "color": "#02a661",
+  "seoTitle": "Expensify MCP Server: Connect Expensify to Claude & ChatGPT",
+  "description": "Hosted Expensify MCP server for Claude, ChatGPT and Cursor. Expense reports, expenses, card transactions, workspaces, categories, tags. Starts read-only.",
+  "h1": "Expensify MCP server",
+  "tagline": "Expense reports, expenses, card transactions, workspaces, categories, tags, tax rates, members and exports in the Expensify account you connect.",
+  "heroSub": "Ask which reports are waiting on approval, reconcile the month's card spend, add expenses, and keep workspace categories, tags and members up to date, from your AI client.",
+  "answer": "Yes, Expensify works with MCP. Connect Expensify to Awwtomation with the API key or token Expensify issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 32 Expensify tools, read-only until you allow writes.",
+  "intro": [
+    "Every job in the Expensify Integration Server, from report and card exports to creating expenses and provisioning members, with the export templates and file downloads handled for you.",
+    "Teams use it to reconcile money in and money out without switching tabs: the assistant reads Expensify, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "Sign in to Expensify, open expensify.com/tools/integrations and copy the partnerUserID and partnerUserSecret the page shows you, then paste both into Awwtomation. The secret is shown only once. There is no app to register. The connection acts as the account you signed in with, so sign in as someone with the access the AI should have.",
+  "boundaryStep": "Creating reports and expenses, changing workspaces, updating members, marking reports reimbursed, and emailing or uploading an export are writes and wait until an owner or admin allows write actions; new connections start read-only. Expensify's credentials cannot be limited on their side, so read-only in Awwtomation is what keeps them from changing anything.",
+  "stats": {
+    "tools": 32,
+    "read": 14,
+    "write": 18,
+    "groups": 5,
+    "triggers": 7
+  },
+  "groups": [
+    "Workspaces",
+    "Reports",
+    "Cards",
+    "Members",
+    "Expenses"
+  ],
+  "tools": [
+    {
+      "name": "expensify_create_expense_rule",
+      "group": "Workspaces",
+      "access": "write",
+      "curated": true,
+      "summary": "Create an expense rule for one workspace member: a tag, or whether expenses are billable by default."
+    },
+    {
+      "name": "expensify_create_policy",
+      "group": "Workspaces",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a new workspace and get back its id."
+    },
+    {
+      "name": "expensify_get_policy",
+      "group": "Workspaces",
+      "access": "read",
+      "curated": true,
+      "summary": "Read one or more workspaces in full: categories, tags, tax rates, report fields and members."
+    },
+    {
+      "name": "expensify_list_policies",
+      "group": "Workspaces",
+      "access": "read",
+      "curated": true,
+      "summary": "List the workspaces (Expensify calls them policies) this account belongs to, with id, name, type, role, owner and currency."
+    },
+    {
+      "name": "expensify_list_policy_categories",
+      "group": "Workspaces",
+      "access": "read",
+      "curated": true,
+      "summary": "List a workspace's expense categories with enabled flag and GL codes."
+    },
+    {
+      "name": "expensify_list_policy_members",
+      "group": "Workspaces",
+      "access": "read",
+      "curated": true,
+      "summary": "List a workspace's members with email, role, who they submit to, employeeID and custom fields."
+    },
+    {
+      "name": "expensify_list_policy_report_fields",
+      "group": "Workspaces",
+      "access": "read",
+      "curated": true,
+      "summary": "List a workspace's report fields with type and dropdown values."
+    },
+    {
+      "name": "expensify_list_policy_tags",
+      "group": "Workspaces",
+      "access": "read",
+      "curated": true,
+      "summary": "List a workspace's tags and tag levels."
+    },
+    {
+      "name": "expensify_list_policy_tax_rates",
+      "group": "Workspaces",
+      "access": "read",
+      "curated": true,
+      "summary": "List a workspace's tax rates with rateID, name, percentage and the default."
+    },
+    {
+      "name": "expensify_update_expense_rule",
+      "group": "Workspaces",
+      "access": "write",
+      "curated": true,
+      "summary": "Change an existing expense rule for one workspace member."
+    },
+    {
+      "name": "expensify_update_policy_categories",
+      "group": "Workspaces",
+      "access": "write",
+      "curated": true,
+      "summary": "Add or update a workspace's categories."
+    },
+    {
+      "name": "expensify_update_policy_report_fields",
+      "group": "Workspaces",
+      "access": "write",
+      "curated": true,
+      "summary": "Add or update a workspace's report fields."
+    },
+    {
+      "name": "expensify_update_policy_tags",
+      "group": "Workspaces",
+      "access": "write",
+      "curated": true,
+      "summary": "Set a workspace's tags with independent levels."
+    },
+    {
+      "name": "expensify_update_tag_approvers",
+      "group": "Workspaces",
+      "access": "write",
+      "curated": true,
+      "summary": "Choose who approves expenses with a given tag."
+    },
+    {
+      "name": "expensify_create_report",
+      "group": "Reports",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a report with its expenses in someone's account."
+    },
+    {
+      "name": "expensify_download_export_file",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Read a file made by expensify_export_reports or expensify_export_card_reconciliation."
+    },
+    {
+      "name": "expensify_export_reports",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Make an export file of reports in the format you choose and get its name back."
+    },
+    {
+      "name": "expensify_export_reports_with_actions",
+      "group": "Reports",
+      "access": "write",
+      "curated": true,
+      "summary": "Make an export file and then act on it: label the reports as exported so later exports skip them, email a link to people, or upload the file to an SFTP server."
+    },
+    {
+      "name": "expensify_get_report",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Read one expense report with every expense on it, receipt links and approvers."
+    },
+    {
+      "name": "expensify_list_reports",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Find expense reports and read them straight away, with their expenses."
+    },
+    {
+      "name": "expensify_mark_reports_reimbursed",
+      "group": "Reports",
+      "access": "write",
+      "curated": true,
+      "summary": "Mark Approved reports as Reimbursed, for payments made outside Expensify."
+    },
+    {
+      "name": "expensify_export_card_reconciliation",
+      "group": "Cards",
+      "access": "read",
+      "curated": true,
+      "summary": "Make a card reconciliation file for a domain and get its name back."
+    },
+    {
+      "name": "expensify_list_card_transactions",
+      "group": "Cards",
+      "access": "read",
+      "curated": true,
+      "summary": "Read card transactions on a domain straight away, with card, cardholder, merchant, dates, amounts in cents and the report each is on (none for unreported)."
+    },
+    {
+      "name": "expensify_list_domain_cards",
+      "group": "Cards",
+      "access": "read",
+      "curated": true,
+      "summary": "List the cards assigned on a domain, with cardholder email, masked number, bank and last import."
+    },
+    {
+      "name": "expensify_remove_policy_member",
+      "group": "Members",
+      "access": "write",
+      "curated": true,
+      "summary": "Remove one person from one workspace by email."
+    },
+    {
+      "name": "expensify_update_employees",
+      "group": "Members",
+      "access": "write",
+      "curated": true,
+      "summary": "Add or update workspace members, or remove them with isTerminated."
+    },
+    {
+      "name": "expensify_create_expenses",
+      "group": "Expenses",
+      "access": "write",
+      "curated": true,
+      "summary": "Create one or more expenses in an account and get back each transactionID."
+    },
+    {
+      "name": "expensify_update_policy",
+      "group": "Workspaces",
+      "access": "write",
+      "curated": false,
+      "summary": "Change categories, tags and report fields of one or more workspaces in a single call."
+    },
+    {
+      "name": "expensify_update_policy_tags_from_csv",
+      "group": "Workspaces",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace a workspace's tags from CSV or TSV text."
+    },
+    {
+      "name": "expensify_export_card_reconciliation_with_email",
+      "group": "Cards",
+      "access": "write",
+      "curated": false,
+      "summary": "Make a card reconciliation file and email a link to people."
+    },
+    {
+      "name": "expensify_update_employees_from_sftp",
+      "group": "Members",
+      "access": "write",
+      "curated": false,
+      "summary": "Update workspace members from a JSON employee file that Expensify reads from an SFTP server."
+    },
+    {
+      "name": "expensify_update_employees_from_url",
+      "group": "Members",
+      "access": "write",
+      "curated": false,
+      "summary": "Update workspace members from a JSON employee feed that Expensify downloads from an https address."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Report approved",
+      "description": "An expense report is approved."
+    },
+    {
+      "label": "Report submitted or created",
+      "description": "An expense report is created or submitted."
+    },
+    {
+      "label": "Workspace added or changed",
+      "description": "This account joins a workspace, or its name, plan or role on one changes."
+    },
+    {
+      "label": "Workspace member changed",
+      "description": "Someone joins or leaves a workspace, or their role or approver changes."
+    },
+    {
+      "label": "Category changed",
+      "description": "A workspace's expense categories change."
+    },
+    {
+      "label": "Tag changed",
+      "description": "A workspace's tags change."
+    },
+    {
+      "label": "Card added or changed",
+      "description": "A card is assigned on the domain, or its holder changes. Needs a domain admin."
+    }
+  ],
+  "fields": [
+    {
+      "label": "partnerUserID",
+      "required": true
+    },
+    {
+      "label": "partnerUserSecret",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://integrations.expensify.com/Integration-Server/doc/",
+  "prompts": [
+    {
+      "prompt": "Which expense reports from the last 30 days are still waiting on approval, and who submitted them?",
+      "tools": [
+        "list_reports"
+      ],
+      "answer": "6 reports from the last 30 days are waiting on approval, totaling $4,180. Dana submitted 2, Marcus 2, and Priya and Tom one each. The oldest is Marcus's October travel report, from 19 days ago."
+    },
+    {
+      "prompt": "Show me every expense on this report and flag any without a receipt",
+      "tools": [
+        "get_report"
+      ],
+      "answer": "This report has 9 expenses totaling $1,260. Two have no receipt: a $48 taxi and a $212 dinner. The other 7 are all documented."
+    },
+    {
+      "prompt": "Which card transactions from last month are not on a report yet?",
+      "tools": [
+        "list_card_transactions"
+      ],
+      "answer": "14 card transactions from last month are not on any report, totaling $2,340. The largest is a $640 software subscription. Eight belong to the company card and 6 to Marcus's card."
+    },
+    {
+      "prompt": "Export last quarter's approved reports to a CSV for the bookkeeper",
+      "tools": [
+        "export_reports",
+        "download_export_file"
+      ]
+    },
+    {
+      "prompt": "Add a 42.50 USD lunch at Cafe Rio from yesterday to my account under Meals",
+      "tools": [
+        "list_policy_categories",
+        "create_expenses"
+      ]
+    },
+    {
+      "prompt": "Preview adding our new hire to the Sales workspace, reporting to Dana",
+      "tools": [
+        "list_policies",
+        "update_employees"
+      ]
+    },
+    {
+      "prompt": "Mark these approved reports as reimbursed, paid through our payroll run",
+      "tools": [
+        "mark_reports_reimbursed"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Expensify?",
+      "a": "Yes. Awwtomation hosts an Expensify MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Expensify to Claude?",
+      "a": "Connect Expensify in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Expensify with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Expensify. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Expensify?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What does Awwtomation need to connect Expensify?",
+      "a": "Two values, the partnerUserID and partnerUserSecret. Sign in to Expensify and open expensify.com/tools/integrations, which shows them. Copy both straight away, because the secret is shown only once. Paste them into Awwtomation, which stores them encrypted and checks them by reading your workspace list. They never reach your AI client."
+    },
+    {
+      "q": "Whose access does the AI get?",
+      "a": "The access of the person who was signed in when the credentials were made. Changing a workspace takes a workspace admin, and card tools take a domain admin. Expensify refuses anything beyond that person's role. To stop any changes at all, leave the connection read-only in Awwtomation, since Expensify's credentials cannot be limited on their side."
+    },
+    {
+      "q": "Do I have to write export templates?",
+      "a": "No. Expensify's exports normally need a template written in its FreeMarker language. Awwtomation supplies one, so you get a file with the usual columns, or the records directly in chat. Anyone who wants their own columns can still pass a template."
+    }
+  ]
+}

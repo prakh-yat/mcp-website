@@ -1,0 +1,2975 @@
+{
+  "slug": "wix",
+  "name": "Wix",
+  "logo": "/connections/wix.webp",
+  "category": "content",
+  "categoryLabel": "Content & AI media",
+  "color": "#7b34ce",
+  "seoTitle": "Wix MCP Server: Connect Wix to Claude & ChatGPT",
+  "description": "Hosted Wix MCP server for Claude and ChatGPT. Store orders, bookings, event guests, members, blog posts and CMS collections for one Wix site. Free plan.",
+  "h1": "Wix MCP server",
+  "tagline": "Store orders, bookings, event guests, members, blog posts and CMS collections for one Wix site.",
+  "heroSub": "Search orders and log fulfillments, book appointments against real availability, publish draft blog posts, and update CMS collection items on the single site you connect.",
+  "answer": "Yes, Wix works with MCP. Connect Wix to Awwtomation with the API key or token Wix issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 600 Wix tools, read-only until you allow writes.",
+  "intro": [
+    "Every catalog, order, booking, event, member, blog and CMS operation this connection exposes, plus the site events it can watch as triggers.",
+    "Teams use it to research, create and publish content without switching tabs: the assistant reads Wix, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "Paste an API key, Account ID and Site ID. Create the key at manage.wix.com/account/api-keys with the permissions you want the MCP to have, no OAuth app, client secret or redirect URL. It is locked to that one site.",
+  "boundaryStep": "Product deletes, order and booking cancellations and full-overwrite CMS updates run the moment the AI calls them. Tick Wix on the Awwtomation consent screen only for clients that need it. By default 59 tools load; the rest are searchable.",
+  "stats": {
+    "tools": 600,
+    "read": 284,
+    "write": 451,
+    "groups": 20,
+    "triggers": 25
+  },
+  "groups": [
+    "Stores",
+    "Bookings",
+    "Events",
+    "E-commerce",
+    "Loyalty",
+    "Marketing",
+    "Restaurants",
+    "Members",
+    "Blog",
+    "Data",
+    "Contacts",
+    "Discounts"
+  ],
+  "tools": [
+    {
+      "name": "wix_create_store_category",
+      "group": "Stores",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a Wix Stores catalog category."
+    },
+    {
+      "name": "wix_create_store_product",
+      "group": "Stores",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a single Wix Stores Catalog V3 product."
+    },
+    {
+      "name": "wix_delete_store_product",
+      "group": "Stores",
+      "access": "write",
+      "curated": true,
+      "summary": "Permanently deletes a single product by its GUID."
+    },
+    {
+      "name": "wix_get_store_product",
+      "group": "Stores",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves a single product by its GUID."
+    },
+    {
+      "name": "wix_query_store_categories",
+      "group": "Stores",
+      "access": "read",
+      "curated": true,
+      "summary": "Query categories with mongo-style filter, sort, and cursor paging."
+    },
+    {
+      "name": "wix_query_store_products",
+      "group": "Stores",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves up to 100 products via structured filter/sort with cursor paging (writeAccess false despite POST)."
+    },
+    {
+      "name": "wix_update_store_product",
+      "group": "Stores",
+      "access": "write",
+      "curated": true,
+      "summary": "Updates a product (partial patch)."
+    },
+    {
+      "name": "wix_cancel_booking",
+      "group": "Bookings",
+      "access": "write",
+      "curated": true,
+      "summary": "Cancel a booking (sets status to CANCELED)."
+    },
+    {
+      "name": "wix_create_booking",
+      "group": "Bookings",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a single-service Wix Bookings booking."
+    },
+    {
+      "name": "wix_get_availability_time_slots",
+      "group": "Bookings",
+      "access": "read",
+      "curated": true,
+      "summary": "List bookable appointment time slots for an APPOINTMENT-based service within a local date range."
+    },
+    {
+      "name": "wix_get_service",
+      "group": "Bookings",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve a single Wix Bookings service by GUID."
+    },
+    {
+      "name": "wix_query_extended_bookings",
+      "group": "Bookings",
+      "access": "read",
+      "curated": true,
+      "summary": "Query extended bookings (booking + attendance, allowed-actions, policy, fee, and eCommerce order info) with filtering, sorting and CURSOR paging."
+    },
+    {
+      "name": "wix_query_services",
+      "group": "Bookings",
+      "access": "read",
+      "curated": true,
+      "summary": "Query Wix Bookings services (up to 100 per page) with Mongo-style filtering, sorting, and OFFSET paging."
+    },
+    {
+      "name": "wix_create_event",
+      "group": "Events",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a Wix Event."
+    },
+    {
+      "name": "wix_get_event",
+      "group": "Events",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve a single event by its GUID."
+    },
+    {
+      "name": "wix_query_event_guests",
+      "group": "Events",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve the unified guest list (RSVP guests, ticket buyers, and ticket holders) with filtering/sorting and CURSOR paging (a read)."
+    },
+    {
+      "name": "wix_query_events",
+      "group": "Events",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve events with filtering, sorting, and OFFSET paging (a read, writeAccess false)."
+    },
+    {
+      "name": "wix_query_ticket_definitions",
+      "group": "Events",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve ticket definitions with filtering/sorting and CURSOR paging (a read)."
+    },
+    {
+      "name": "wix_get_loyalty_program",
+      "group": "Loyalty",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves the site's loyalty program (name, pointDefinition {customName,icon}, status DRAFT|ACTIVE|PAUSED, pointsExpiration {status,monthsOfInactivity,expiringPointsPercentage}, premiumFeatures)."
+    },
+    {
+      "name": "wix_query_loyalty_accounts",
+      "group": "Loyalty",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves loyalty accounts matching a filter/sort/paging query."
+    },
+    {
+      "name": "wix_cancel_order",
+      "group": "E-commerce",
+      "access": "write",
+      "curated": true,
+      "summary": "Cancel an order (sets status to CANCELED)."
+    },
+    {
+      "name": "wix_create_fulfillment",
+      "group": "E-commerce",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a fulfillment for an order (order must be approved)."
+    },
+    {
+      "name": "wix_get_cart",
+      "group": "E-commerce",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve a cart by its GUID, including lineItems, buyerInfo, appliedDiscounts and currency."
+    },
+    {
+      "name": "wix_get_order",
+      "group": "E-commerce",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve a single eCommerce order by its GUID, including line items, priceSummary, buyer/billing/recipient info, payment and fulfillment status, discounts and activities."
+    },
+    {
+      "name": "wix_search_orders",
+      "group": "E-commerce",
+      "access": "read",
+      "curated": true,
+      "summary": "Search eCommerce orders with a filter/sort/cursor body."
+    },
+    {
+      "name": "wix_update_order",
+      "group": "E-commerce",
+      "access": "write",
+      "curated": true,
+      "summary": "Update a limited set of order fields, body wrapped in \"order\"."
+    },
+    {
+      "name": "wix_create_member",
+      "group": "Members",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a site member."
+    },
+    {
+      "name": "wix_get_member",
+      "group": "Members",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve one member by member ID (a GUID; note member ID and contactId are distinct entities, don't assume they match)."
+    },
+    {
+      "name": "wix_query_members",
+      "group": "Members",
+      "access": "read",
+      "curated": true,
+      "summary": "Search/list site members with filtering, sorting, paging, and free-text search."
+    },
+    {
+      "name": "wix_update_member",
+      "group": "Members",
+      "access": "write",
+      "curated": true,
+      "summary": "Update a member's mutable properties."
+    },
+    {
+      "name": "wix_create_draft_post",
+      "group": "Blog",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a blog draft post."
+    },
+    {
+      "name": "wix_get_post",
+      "group": "Blog",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve a single published blog post by its GUID."
+    },
+    {
+      "name": "wix_publish_draft_post",
+      "group": "Blog",
+      "access": "write",
+      "curated": true,
+      "summary": "Publish a draft post by GUID, creating a new published post (or updating the existing published post if already published)."
+    },
+    {
+      "name": "wix_query_posts",
+      "group": "Blog",
+      "access": "read",
+      "curated": true,
+      "summary": "Query published blog posts with a mongo-style filter, sort, and CURSOR paging."
+    },
+    {
+      "name": "wix_get_data_item",
+      "group": "Data",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve a single data item by id from a collection."
+    },
+    {
+      "name": "wix_insert_data_item",
+      "group": "Data",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a single item in a Wix Data (CMS) collection; create-only."
+    },
+    {
+      "name": "wix_list_data_collections",
+      "group": "Data",
+      "access": "read",
+      "curated": true,
+      "summary": "List all data collections on the site/project (native + Wix app collections)."
+    },
+    {
+      "name": "wix_query_data_items",
+      "group": "Data",
+      "access": "read",
+      "curated": true,
+      "summary": "Query items in a collection with filtering, sorting, projection and paging."
+    },
+    {
+      "name": "wix_update_data_item",
+      "group": "Data",
+      "access": "write",
+      "curated": true,
+      "summary": "Replace (full-overwrite) an existing data item."
+    },
+    {
+      "name": "wix_create_contact",
+      "group": "Contacts",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a new contact."
+    },
+    {
+      "name": "wix_delete_contact",
+      "group": "Contacts",
+      "access": "write",
+      "curated": true,
+      "summary": "Permanently deletes a contact by ID."
+    },
+    {
+      "name": "wix_get_contact",
+      "group": "Contacts",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves a single contact by ID, returning the full contact object."
+    },
+    {
+      "name": "wix_label_contact",
+      "group": "Contacts",
+      "access": "write",
+      "curated": true,
+      "summary": "Adds one or more labels to a contact."
+    },
+    {
+      "name": "wix_list_contact_labels",
+      "group": "Contacts",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists contact labels."
+    },
+    {
+      "name": "wix_query_contacts",
+      "group": "Contacts",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves a list of contacts matching a query."
+    },
+    {
+      "name": "wix_update_contact",
+      "group": "Contacts",
+      "access": "write",
+      "curated": true,
+      "summary": "Updates an existing contact."
+    },
+    {
+      "name": "wix_create_coupon",
+      "group": "Discounts",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a Wix coupon."
+    },
+    {
+      "name": "wix_query_coupons",
+      "group": "Discounts",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves up to 100 coupons per page."
+    },
+    {
+      "name": "wix_get_site_properties",
+      "group": "Site",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve a snapshot of the current site's business/config properties: locale, language, paymentCurrency, timeZone, email/phone/fax, address, businessName, siteDisplayName, logo, description, categories, businessSchedule, multilingual, consentPolicy, businessConfig, companyId."
+    },
+    {
+      "name": "wix_list_business_locations",
+      "group": "Site",
+      "access": "read",
+      "curated": true,
+      "summary": "List the site's physical business locations."
+    },
+    {
+      "name": "wix_query_sites",
+      "group": "Site",
+      "access": "read",
+      "curated": true,
+      "summary": "ACCOUNT-LEVEL: query the sites owned by the Wix account (up to 100 per page, max 1000 total)."
+    },
+    {
+      "name": "wix_import_media_file",
+      "group": "Media",
+      "access": "write",
+      "curated": true,
+      "summary": "Import a single file into the Media Manager from a publicly accessible external URL."
+    },
+    {
+      "name": "wix_query_media_files",
+      "group": "Media",
+      "access": "read",
+      "curated": true,
+      "summary": "Query up to 200 files with mongo-style filtering, sorting, and cursor paging."
+    },
+    {
+      "name": "wix_query_pricing_plans",
+      "group": "Pricing plans",
+      "access": "read",
+      "curated": true,
+      "summary": "Query pricing plans (Plans V3) with filter/sort/paging."
+    },
+    {
+      "name": "wix_query_inventory_items",
+      "group": "Inventory",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves up to 1,000 inventory items via structured filter/sort/cursor paging."
+    },
+    {
+      "name": "wix_update_inventory_item",
+      "group": "Inventory",
+      "access": "write",
+      "curated": true,
+      "summary": "Updates an inventory item (optimistic concurrency)."
+    },
+    {
+      "name": "wix_query_form_submissions",
+      "group": "Forms",
+      "access": "read",
+      "curated": true,
+      "summary": "Query submissions within a single namespace (returns up to 100)."
+    },
+    {
+      "name": "wix_query_reviews",
+      "group": "Reviews",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves a filtered/sorted/paged list of reviews (max 100 per request; this is a READ despite being POST)."
+    },
+    {
+      "name": "wix_notify_site_owner",
+      "group": "Notifications",
+      "access": "write",
+      "curated": true,
+      "summary": "Triggers sending a dashboard/mobile notification to the site owner or all contributors, based on a pre-defined notification template."
+    },
+    {
+      "name": "wix_bulk_create_menu_item_modifier_groups",
+      "group": "Restaurants",
+      "access": "write",
+      "curated": false,
+      "summary": "Create up to 100 modifier groups at once."
+    },
+    {
+      "name": "wix_add_store_customization_choices",
+      "group": "Stores",
+      "access": "write",
+      "curated": false,
+      "summary": "Adds 1-100 choices to a single customization."
+    },
+    {
+      "name": "wix_assign_staff_working_hours_schedule",
+      "group": "Bookings",
+      "access": "write",
+      "curated": false,
+      "summary": "Give a staff member custom working hours by assigning a working-hours schedule (or reset to business default by passing the business schedule GUID)."
+    },
+    {
+      "name": "wix_activate_referral_program",
+      "group": "Marketing",
+      "access": "write",
+      "curated": false,
+      "summary": "Activate the referral program, changing its status to ACTIVE."
+    },
+    {
+      "name": "wix_add_event_form_control",
+      "group": "Events",
+      "access": "write",
+      "curated": false,
+      "summary": "Add one input control to an event's registration form (auto-publishes the form)."
+    },
+    {
+      "name": "wix_activate_loyalty_program",
+      "group": "Loyalty",
+      "access": "write",
+      "curated": false,
+      "summary": "Activates the loyalty program, setting status from DRAFT to ACTIVE so customers can earn and redeem points."
+    },
+    {
+      "name": "wix_add_order_activities",
+      "group": "E-commerce",
+      "access": "write",
+      "curated": false,
+      "summary": "Append one or more activities to an order's timeline."
+    },
+    {
+      "name": "wix_approve_member",
+      "group": "Members",
+      "access": "write",
+      "curated": false,
+      "summary": "Approve a member: sets status to APPROVED and grants members-only access."
+    },
+    {
+      "name": "wix_bulk_create_draft_posts",
+      "group": "Blog",
+      "access": "write",
+      "curated": false,
+      "summary": "Create 1-20 draft posts in one call."
+    },
+    {
+      "name": "wix_aggregate_data_items",
+      "group": "Data",
+      "access": "read",
+      "curated": false,
+      "summary": "Run a grouping aggregation (sum/avg/min/max/count) over a collection and return summarized rows."
+    },
+    {
+      "name": "wix_bulk_create_coupons",
+      "group": "Discounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates up to 100 coupons in one call."
+    },
+    {
+      "name": "wix_bulk_update_pricing_plans",
+      "group": "Pricing plans",
+      "access": "write",
+      "curated": false,
+      "summary": "Bulk-update up to 100 pricing plans (Plans V3) in one call."
+    },
+    {
+      "name": "wix_archive_business_location",
+      "group": "Site",
+      "access": "write",
+      "curated": false,
+      "summary": "Archive a location."
+    },
+    {
+      "name": "wix_bulk_delete_contacts",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Asynchronously deletes every contact matching the criteria."
+    },
+    {
+      "name": "wix_bulk_delete_media_files",
+      "group": "Media",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete up to 1000 files (they can be from different folders)."
+    },
+    {
+      "name": "wix_bulk_delete_comments",
+      "group": "Comments",
+      "access": "write",
+      "curated": false,
+      "summary": "Asynchronously delete all comments matching a filter."
+    },
+    {
+      "name": "wix_bulk_create_inventory_items",
+      "group": "Inventory",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates up to 1,000 inventory items in one call."
+    },
+    {
+      "name": "wix_bulk_clone_forms",
+      "group": "Forms",
+      "access": "write",
+      "curated": false,
+      "summary": "Clone up to 30 form schemas in one call."
+    },
+    {
+      "name": "wix_bulk_create_reviews",
+      "group": "Reviews",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates up to 100 reviews in one call."
+    },
+    {
+      "name": "wix_bulk_create_menu_item_modifiers",
+      "group": "Restaurants",
+      "access": "write",
+      "curated": false,
+      "summary": "Create up to 100 item modifiers at once."
+    },
+    {
+      "name": "wix_bulk_add_info_sections_to_store_products",
+      "group": "Stores",
+      "access": "write",
+      "curated": false,
+      "summary": "Adds up to 10 info sections to up to 100 specified products (by productId + revision) in one call."
+    },
+    {
+      "name": "wix_bulk_create_resources",
+      "group": "Bookings",
+      "access": "write",
+      "curated": false,
+      "summary": "Create up to 50 Wix Bookings resources at once."
+    },
+    {
+      "name": "wix_authenticate_sending_domain",
+      "group": "Marketing",
+      "access": "write",
+      "curated": false,
+      "summary": "Authenticate (verify) a sending domain by GUID by checking its required DNS records."
+    },
+    {
+      "name": "wix_add_schedule_item",
+      "group": "Events",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a schedule (agenda) item to an event's DRAFT schedule (not public until published)."
+    },
+    {
+      "name": "wix_adjust_loyalty_points",
+      "group": "Loyalty",
+      "access": "write",
+      "curated": false,
+      "summary": "Adjusts an account's point balance either by setting the total (balance, 0-999999999, transaction type ADJUST) OR by a signed non-zero delta (amount, -9999999..9999999, transaction type GIVE), if both are sent, balance wins and amount is ignored."
+    },
+    {
+      "name": "wix_add_order_payments",
+      "group": "E-commerce",
+      "access": "write",
+      "curated": false,
+      "summary": "Add up to 50 payment RECORDS to an order (this does NOT actually charge the customer, it only records payments, e.g. offline/cash/bank-transfer)."
+    },
+    {
+      "name": "wix_assign_badge",
+      "group": "Members",
+      "access": "write",
+      "curated": false,
+      "summary": "Assign one badge to one member (Badge Assignments V4)."
+    },
+    {
+      "name": "wix_bulk_delete_draft_posts",
+      "group": "Blog",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete 1-100 draft posts in one call."
+    },
+    {
+      "name": "wix_bulk_insert_data_items",
+      "group": "Data",
+      "access": "write",
+      "curated": false,
+      "summary": "Insert up to 1000 items into a collection in one call."
+    },
+    {
+      "name": "wix_bulk_delete_coupons",
+      "group": "Discounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes up to 100 coupons by GUID in one call."
+    },
+    {
+      "name": "wix_cancel_pricing_plan_order",
+      "group": "Pricing plans",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel a pricing plan order (Orders V2) as the site owner/app."
+    },
+    {
+      "name": "wix_bulk_delete_sites",
+      "group": "Site",
+      "access": "write",
+      "curated": false,
+      "summary": "ACCOUNT-LEVEL: soft-delete up to 20 sites (moved to trash, restorable by collaborators)."
+    },
+    {
+      "name": "wix_bulk_label_unlabel_contacts",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Asynchronously adds and/or removes labels on every contact matching `filter`/`search`."
+    },
+    {
+      "name": "wix_bulk_delete_media_folders",
+      "group": "Media",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete up to 100 folders (they can have different parents)."
+    },
+    {
+      "name": "wix_bulk_hide_comments",
+      "group": "Comments",
+      "access": "write",
+      "curated": false,
+      "summary": "Asynchronously hide all comments matching a filter (status becomes HIDDEN)."
+    },
+    {
+      "name": "wix_bulk_decrement_inventory_by_variant_location",
+      "group": "Inventory",
+      "access": "write",
+      "curated": false,
+      "summary": "Decrements quantities of up to 300 tracked inventory items, addressed by variantId (+ optional locationId; omit for default location)."
+    },
+    {
+      "name": "wix_bulk_mark_submissions_as_seen",
+      "group": "Forms",
+      "access": "write",
+      "curated": false,
+      "summary": "Bulk-mark submissions of one form as seen by the site owner."
+    },
+    {
+      "name": "wix_bulk_delete_reviews",
+      "group": "Reviews",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes every review matching a filter."
+    },
+    {
+      "name": "wix_bulk_create_menu_item_variants",
+      "group": "Restaurants",
+      "access": "write",
+      "curated": false,
+      "summary": "Create up to 100 item price variants at once."
+    },
+    {
+      "name": "wix_bulk_add_info_sections_to_store_products_by_filter",
+      "group": "Stores",
+      "access": "write",
+      "curated": false,
+      "summary": "Adds up to 10 info sections to all products matching a filter/search (async job, returns { jobId })."
+    },
+    {
+      "name": "wix_bulk_create_services",
+      "group": "Bookings",
+      "access": "write",
+      "curated": false,
+      "summary": "Create up to 100 Wix Bookings services in one call."
+    },
+    {
+      "name": "wix_bulk_publish_social_items",
+      "group": "Marketing",
+      "access": "write",
+      "curated": false,
+      "summary": "Create-and-publish multiple social posts in one call."
+    },
+    {
+      "name": "wix_assign_events_to_category",
+      "group": "Events",
+      "access": "write",
+      "curated": false,
+      "summary": "Assign one or more events to a single category."
+    },
+    {
+      "name": "wix_bulk_adjust_loyalty_points",
+      "group": "Loyalty",
+      "access": "write",
+      "curated": false,
+      "summary": "Adjusts the point balance of MANY accounts at once (selected by a search filter/expression), setting an absolute balance OR a signed delta amount for all matched accounts."
+    },
+    {
+      "name": "wix_add_to_cart",
+      "group": "E-commerce",
+      "access": "write",
+      "curated": false,
+      "summary": "Add catalog or custom line items to an existing cart."
+    },
+    {
+      "name": "wix_block_member",
+      "group": "Members",
+      "access": "write",
+      "curated": false,
+      "summary": "Block a member (status BLOCKED) so they can't log in to members-only pages."
+    },
+    {
+      "name": "wix_bulk_update_draft_posts",
+      "group": "Blog",
+      "access": "write",
+      "curated": false,
+      "summary": "Update 1-20 draft posts in one call."
+    },
+    {
+      "name": "wix_bulk_patch_data_items",
+      "group": "Data",
+      "access": "write",
+      "curated": false,
+      "summary": "Partially modify up to 100 items in one call, each keeping its unlisted fields."
+    },
+    {
+      "name": "wix_count_gift_cards",
+      "group": "Discounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Counts gift cards matching a filter."
+    },
+    {
+      "name": "wix_count_pricing_plans",
+      "group": "Pricing plans",
+      "access": "read",
+      "curated": false,
+      "summary": "Count pricing plans (Plans V3) matching a filter."
+    },
+    {
+      "name": "wix_count_sites",
+      "group": "Site",
+      "access": "read",
+      "curated": false,
+      "summary": "ACCOUNT-LEVEL: count sites in the Wix account matching a filter."
+    },
+    {
+      "name": "wix_bulk_update_contacts",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Asynchronously updates every contact matching `filter`/`search` with the values in `info`."
+    },
+    {
+      "name": "wix_bulk_import_media_files",
+      "group": "Media",
+      "access": "write",
+      "curated": false,
+      "summary": "Import up to 100 files at once into the Media Manager from public external URLs."
+    },
+    {
+      "name": "wix_bulk_moderate_comment_draft_content",
+      "group": "Comments",
+      "access": "write",
+      "curated": false,
+      "summary": "Asynchronously APPROVE or REJECT the draft content of all comments matching a filter (same action applied to every match)."
+    },
+    {
+      "name": "wix_bulk_increment_inventory_by_variant_location",
+      "group": "Inventory",
+      "access": "write",
+      "curated": false,
+      "summary": "Increments quantities of up to 300 tracked inventory items, addressed by variantId (+ optional locationId; omit locationId to target the default location)."
+    },
+    {
+      "name": "wix_confirm_form_submission",
+      "group": "Forms",
+      "access": "write",
+      "curated": false,
+      "summary": "Confirm a PENDING submission, moving it to CONFIRMED and recording it in the Wix Forms collection."
+    },
+    {
+      "name": "wix_bulk_update_review_moderation_status",
+      "group": "Reviews",
+      "access": "write",
+      "curated": false,
+      "summary": "Moderates many reviews at once, setting them all to the same status."
+    },
+    {
+      "name": "wix_bulk_create_menu_items",
+      "group": "Restaurants",
+      "access": "write",
+      "curated": false,
+      "summary": "Create up to 100 menu items at once."
+    },
+    {
+      "name": "wix_bulk_add_item_to_store_categories",
+      "group": "Stores",
+      "access": "write",
+      "curated": false,
+      "summary": "Add ONE catalog item (product) to MULTIPLE categories."
+    },
+    {
+      "name": "wix_bulk_delete_resources",
+      "group": "Bookings",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete multiple Wix Bookings resources by GUID at once."
+    },
+    {
+      "name": "wix_bulk_upsert_email_subscription",
+      "group": "Marketing",
+      "access": "write",
+      "curated": false,
+      "summary": "Update or create multiple email subscriptions in one call (1-100 items)."
+    },
+    {
+      "name": "wix_bulk_assign_events_to_categories",
+      "group": "Events",
+      "access": "write",
+      "curated": false,
+      "summary": "Assign events to multiple categories at once."
+    },
+    {
+      "name": "wix_bulk_create_loyalty_earning_rules",
+      "group": "Loyalty",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates multiple non-automated earning rules in one call."
+    },
+    {
+      "name": "wix_add_to_checkout",
+      "group": "E-commerce",
+      "access": "write",
+      "curated": false,
+      "summary": "Add line items to an existing checkout."
+    },
+    {
+      "name": "wix_bulk_approve_members",
+      "group": "Members",
+      "access": "write",
+      "curated": false,
+      "summary": "Approve (and thereby unblock) all members matching a mongo-style filter, asynchronously."
+    },
+    {
+      "name": "wix_create_blog_category",
+      "group": "Blog",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a blog category."
+    },
+    {
+      "name": "wix_bulk_remove_data_items",
+      "group": "Data",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete up to 1000 items by id in one call."
+    },
+    {
+      "name": "wix_create_discount_rule",
+      "group": "Discounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates an eCommerce discount rule (item-level, cart-wide not yet supported)."
+    },
+    {
+      "name": "wix_create_offline_pricing_plan_order",
+      "group": "Pricing plans",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an OFFLINE pricing plan order (Orders V2) for a buyer who paid outside the site."
+    },
+    {
+      "name": "wix_create_business_location",
+      "group": "Site",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a business location."
+    },
+    {
+      "name": "wix_delete_contact_extended_field",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a custom extended field by key, removing its data from all contacts."
+    },
+    {
+      "name": "wix_bulk_restore_media_files",
+      "group": "Media",
+      "access": "write",
+      "curated": false,
+      "summary": "Restore up to 1000 files from the Media Manager's Trash bin back to their original locations."
+    },
+    {
+      "name": "wix_bulk_move_comments_by_filter",
+      "group": "Comments",
+      "access": "write",
+      "curated": false,
+      "summary": "Asynchronously move all comments matching a filter to another resource."
+    },
+    {
+      "name": "wix_bulk_update_inventory_items",
+      "group": "Inventory",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates up to 1,000 inventory items in one call (optimistic concurrency)."
+    },
+    {
+      "name": "wix_count_form_submissions",
+      "group": "Forms",
+      "access": "read",
+      "curated": false,
+      "summary": "Count submissions for up to 100 forms."
+    },
+    {
+      "name": "wix_count_reviews",
+      "group": "Reviews",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns the number of reviews matching an optional filter (READ despite being POST)."
+    },
+    {
+      "name": "wix_bulk_create_menu_sections",
+      "group": "Restaurants",
+      "access": "write",
+      "curated": false,
+      "summary": "Create up to 100 sections at once."
+    },
+    {
+      "name": "wix_bulk_add_items_to_store_category",
+      "group": "Stores",
+      "access": "write",
+      "curated": false,
+      "summary": "Add multiple catalog items (products) to ONE category."
+    },
+    {
+      "name": "wix_bulk_delete_services",
+      "group": "Bookings",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete multiple Wix Bookings services by GUID in one call."
+    },
+    {
+      "name": "wix_bulk_upsert_marketing_consent",
+      "group": "Marketing",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or update up to 500 marketing consents in one call."
+    },
+    {
+      "name": "wix_bulk_cancel_events_by_filter",
+      "group": "Events",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel every event matching a filter in one call."
+    },
+    {
+      "name": "wix_bulk_create_loyalty_rewards",
+      "group": "Loyalty",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates up to 10 loyalty rewards in one call."
+    },
+    {
+      "name": "wix_bulk_create_fulfillments",
+      "group": "E-commerce",
+      "access": "write",
+      "curated": false,
+      "summary": "Create fulfillments for one or more orders (up to 100 orders) in a single call."
+    },
+    {
+      "name": "wix_bulk_assign_badges",
+      "group": "Members",
+      "access": "write",
+      "curated": false,
+      "summary": "Assign multiple badge-to-member pairs in one call (up to 100)."
+    },
+    {
+      "name": "wix_create_blog_tag",
+      "group": "Blog",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a blog tag with the given label if one with that label doesn't already exist (labels must be unique per blog)."
+    },
+    {
+      "name": "wix_bulk_save_data_items",
+      "group": "Data",
+      "access": "write",
+      "curated": false,
+      "summary": "Upsert up to 1000 items in one call: items without an id (or with a non-existent id) are inserted, items whose id already exists are fully replaced."
+    },
+    {
+      "name": "wix_create_gift_card",
+      "group": "Discounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a gift card (requires the Wix Gift Card app installed)."
+    },
+    {
+      "name": "wix_create_online_pricing_plan_order",
+      "group": "Pricing plans",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an ONLINE pricing plan order (Orders V2)."
+    },
+    {
+      "name": "wix_create_site_folder",
+      "group": "Site",
+      "access": "write",
+      "curated": false,
+      "summary": "ACCOUNT-LEVEL: create a folder for organizing sites."
+    },
+    {
+      "name": "wix_delete_contact_label",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a label by key, removing it from all contacts it was applied to."
+    },
+    {
+      "name": "wix_bulk_restore_media_folders",
+      "group": "Media",
+      "access": "write",
+      "curated": false,
+      "summary": "Restore up to 100 folders (and their contents) from the Media Manager's Trash bin back to their original locations."
+    },
+    {
+      "name": "wix_bulk_publish_comments",
+      "group": "Comments",
+      "access": "write",
+      "curated": false,
+      "summary": "Asynchronously publish all HIDDEN comments matching a filter (status becomes PUBLISHED)."
+    },
+    {
+      "name": "wix_bulk_update_inventory_items_by_filter",
+      "group": "Inventory",
+      "access": "write",
+      "curated": false,
+      "summary": "Applies the same field update to every inventory item matching a filter, asynchronously."
+    },
+    {
+      "name": "wix_create_form",
+      "group": "Forms",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a form schema."
+    },
+    {
+      "name": "wix_create_review",
+      "group": "Reviews",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a single product/entity review tied to an existing contact."
+    },
+    {
+      "name": "wix_bulk_create_menus",
+      "group": "Restaurants",
+      "access": "write",
+      "curated": false,
+      "summary": "Create up to 100 menus in one call."
+    },
+    {
+      "name": "wix_bulk_add_store_customization_choices",
+      "group": "Stores",
+      "access": "write",
+      "curated": false,
+      "summary": "Adds choices to multiple customizations in one call (up to 100 entries)."
+    },
+    {
+      "name": "wix_bulk_delete_services_by_filter",
+      "group": "Bookings",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete all Wix Bookings services matching a filter in one call."
+    },
+    {
+      "name": "wix_cancel_scheduled_social_item",
+      "group": "Marketing",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel the scheduling of a SCHEDULED social item so it is no longer auto-published at its scheduled time."
+    },
+    {
+      "name": "wix_bulk_create_event_category",
+      "group": "Events",
+      "access": "write",
+      "curated": false,
+      "summary": "Create multiple event categories in one call."
+    },
+    {
+      "name": "wix_bulk_create_loyalty_tiers",
+      "group": "Loyalty",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates up to 20 loyalty tiers in one call."
+    },
+    {
+      "name": "wix_bulk_update_orders",
+      "group": "E-commerce",
+      "access": "write",
+      "curated": false,
+      "summary": "Update multiple orders in one call."
+    },
+    {
+      "name": "wix_bulk_block_members",
+      "group": "Members",
+      "access": "write",
+      "curated": false,
+      "summary": "Block all members matching a mongo-style filter, asynchronously."
+    },
+    {
+      "name": "wix_delete_blog_category",
+      "group": "Blog",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a blog category by GUID."
+    },
+    {
+      "name": "wix_bulk_update_data_items",
+      "group": "Data",
+      "access": "write",
+      "curated": false,
+      "summary": "Full-replace up to 1000 existing items in one call."
+    },
+    {
+      "name": "wix_create_gift_card_product",
+      "group": "Discounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a gift card product (a purchasable template of denominations)."
+    },
+    {
+      "name": "wix_create_pricing_plan",
+      "group": "Pricing plans",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a pricing plan (Plans V3) with billing terms and a flat-rate pricing strategy."
+    },
+    {
+      "name": "wix_delete_site_folder",
+      "group": "Site",
+      "access": "write",
+      "curated": false,
+      "summary": "ACCOUNT-LEVEL: delete a folder; its contained sites/subfolders move up to the parent folder (or root if none)."
+    },
+    {
+      "name": "wix_find_or_create_contact_extended_field",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Finds an extended (custom) field by display name (exact match) or creates it if none matches, returning { field, newField }."
+    },
+    {
+      "name": "wix_create_media_folder",
+      "group": "Media",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new folder in the Media Manager."
+    },
+    {
+      "name": "wix_count_comments",
+      "group": "Comments",
+      "access": "read",
+      "curated": false,
+      "summary": "Count comments matching a filter."
+    },
+    {
+      "name": "wix_convert_currency",
+      "group": "Inventory",
+      "access": "read",
+      "curated": false,
+      "summary": "Converts a list of amounts from the {from} currency to the {to} currency (ISO-4217 codes in the path) using Wix daily exchange rates."
+    },
+    {
+      "name": "wix_create_form_submission",
+      "group": "Forms",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new Wix Forms submission."
+    },
+    {
+      "name": "wix_delete_review",
+      "group": "Reviews",
+      "access": "write",
+      "curated": false,
+      "summary": "Permanently deletes a single review by its GUID."
+    },
+    {
+      "name": "wix_bulk_delete_menu_item_modifiers",
+      "group": "Restaurants",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete multiple item modifiers at once."
+    },
+    {
+      "name": "wix_bulk_add_store_products_to_categories_by_filter",
+      "group": "Stores",
+      "access": "write",
+      "curated": false,
+      "summary": "Adds all products matching a filter/search to up to 5 categories (async job, returns { jobId })."
+    },
+    {
+      "name": "wix_bulk_update_resources",
+      "group": "Bookings",
+      "access": "write",
+      "curated": false,
+      "summary": "Update multiple Wix Bookings resources at once."
+    },
+    {
+      "name": "wix_create_draft_social_item",
+      "group": "Marketing",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a draft social post item (status DRAFT; not published)."
+    },
+    {
+      "name": "wix_bulk_delete_events_by_filter",
+      "group": "Events",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete every event matching a filter in one call."
+    },
+    {
+      "name": "wix_count_loyalty_accounts",
+      "group": "Loyalty",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns the total number of loyalty accounts matching an optional free-text search expression and/or filter."
+    },
+    {
+      "name": "wix_commit_draft_order",
+      "group": "E-commerce",
+      "access": "write",
+      "curated": false,
+      "summary": "Commit (finalize) a draft order, either creating a new order or updating the source order it was based on."
+    },
+    {
+      "name": "wix_bulk_delete_members",
+      "group": "Members",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete up to 100 members by ID in one call."
+    },
+    {
+      "name": "wix_delete_draft_post",
+      "group": "Blog",
+      "access": "write",
+      "curated": false,
+      "summary": "Move a draft post to the trash bin (soft delete) by GUID."
+    },
+    {
+      "name": "wix_count_data_items",
+      "group": "Data",
+      "access": "read",
+      "curated": false,
+      "summary": "Count the items in a collection matching an optional filter."
+    },
+    {
+      "name": "wix_delete_coupon",
+      "group": "Discounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Permanently deletes a coupon by GUID."
+    },
+    {
+      "name": "wix_delete_pricing_plan",
+      "group": "Pricing plans",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a pricing plan (Plans V3) by GUID."
+    },
+    {
+      "name": "wix_duplicate_site",
+      "group": "Site",
+      "access": "write",
+      "curated": false,
+      "summary": "ACCOUNT-LEVEL: duplicate a site under a new display name."
+    },
+    {
+      "name": "wix_find_or_create_contact_label",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Finds a label by display name (exact match) or creates it if none matches, returning { label, newLabel }."
+    },
+    {
+      "name": "wix_generate_media_file_download_url",
+      "group": "Media",
+      "access": "write",
+      "curated": false,
+      "summary": "Generate one or more TEMPORARY download URLs for a single file (use this for private files)."
+    },
+    {
+      "name": "wix_create_comment",
+      "group": "Comments",
+      "access": "write",
+      "curated": false,
+      "summary": "Create and publish a comment on a resource."
+    },
+    {
+      "name": "wix_create_inventory_item",
+      "group": "Inventory",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates an inventory item for a product variant at a location."
+    },
+    {
+      "name": "wix_delete_form",
+      "group": "Forms",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a form schema by GUID."
+    },
+    {
+      "name": "wix_get_review",
+      "group": "Reviews",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a single review by its GUID."
+    },
+    {
+      "name": "wix_bulk_delete_menu_item_variants",
+      "group": "Restaurants",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete multiple item price variants at once."
+    },
+    {
+      "name": "wix_bulk_adjust_store_product_variants_by_filter",
+      "group": "Stores",
+      "access": "write",
+      "curated": false,
+      "summary": "Adjusts variant prices/costs by a relative amount or percentage (not explicit values) for all products matching a filter (async job, returns { jobId })."
+    },
+    {
+      "name": "wix_bulk_update_services",
+      "group": "Bookings",
+      "access": "write",
+      "curated": false,
+      "summary": "Update multiple Wix Bookings services in one call."
+    },
+    {
+      "name": "wix_create_marketing_consent",
+      "group": "Marketing",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a CONFIRMED marketing consent (state becomes CONFIRMED)."
+    },
+    {
+      "name": "wix_bulk_delete_rsvps_by_filter",
+      "group": "Events",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete all RSVPs matching a filter (async)."
+    },
+    {
+      "name": "wix_create_loyalty_account",
+      "group": "Loyalty",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a loyalty account for an existing site contact."
+    },
+    {
+      "name": "wix_create_cart",
+      "group": "E-commerce",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a cart."
+    },
+    {
+      "name": "wix_bulk_delete_members_by_filter",
+      "group": "Members",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete all members matching a mongo-style filter (asynchronous)."
+    },
+    {
+      "name": "wix_get_blog_category",
+      "group": "Blog",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a single blog category by GUID."
+    },
+    {
+      "name": "wix_create_data_collection",
+      "group": "Data",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new data collection (schema)."
+    },
+    {
+      "name": "wix_delete_discount_rule",
+      "group": "Discounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Permanently deletes a discount rule by GUID."
+    },
+    {
+      "name": "wix_get_offline_pricing_plan_order_preview",
+      "group": "Pricing plans",
+      "access": "read",
+      "curated": false,
+      "summary": "Preview an OFFLINE pricing plan order (Orders V2) for a specific buyer without creating it (dry run; POST but a READ)."
+    },
+    {
+      "name": "wix_get_business_location",
+      "group": "Site",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a single business location by GUID."
+    },
+    {
+      "name": "wix_get_bulk_contacts_job",
+      "group": "Contacts",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves the status and per-item results of a contacts bulk job (created by bulk_update_contacts, bulk_delete_contacts, or bulk_label_unlabel_contacts), using the jobId returned by those calls."
+    },
+    {
+      "name": "wix_generate_media_file_upload_url",
+      "group": "Media",
+      "access": "write",
+      "curated": false,
+      "summary": "Generate a temporary upload URL so an external client can PUT a binary file into the Media Manager."
+    },
+    {
+      "name": "wix_delete_comment",
+      "group": "Comments",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a comment by GUID."
+    },
+    {
+      "name": "wix_delete_inventory_item",
+      "group": "Inventory",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes an inventory item by its GUID."
+    },
+    {
+      "name": "wix_delete_form_submission",
+      "group": "Forms",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a form submission by GUID."
+    },
+    {
+      "name": "wix_remove_review_reply",
+      "group": "Reviews",
+      "access": "write",
+      "curated": false,
+      "summary": "Removes the site owner's reply from a review identified by reviewId."
+    },
+    {
+      "name": "wix_bulk_delete_menu_items",
+      "group": "Restaurants",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete multiple menu items at once."
+    },
+    {
+      "name": "wix_bulk_create_store_brands",
+      "group": "Stores",
+      "access": "write",
+      "curated": false,
+      "summary": "Create up to 100 brands in one call."
+    },
+    {
+      "name": "wix_bulk_update_services_by_filter",
+      "group": "Bookings",
+      "access": "write",
+      "curated": false,
+      "summary": "Apply the same partial update to all Wix Bookings services matching a filter."
+    },
+    {
+      "name": "wix_create_sender_details",
+      "group": "Marketing",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an email campaign sender."
+    },
+    {
+      "name": "wix_bulk_delete_ticket_definitions_by_filter",
+      "group": "Events",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete all ticket definitions matching a filter (e.g. all for one event)."
+    },
+    {
+      "name": "wix_create_loyalty_earning_rule",
+      "group": "Loyalty",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a non-automated loyalty earning rule (from Wix's supported service list)."
+    },
+    {
+      "name": "wix_create_checkout",
+      "group": "E-commerce",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a checkout directly (not from a cart)."
+    },
+    {
+      "name": "wix_bulk_unassign_badges",
+      "group": "Members",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove multiple badge assignments in one call (up to 100), by their assignment IDs."
+    },
+    {
+      "name": "wix_get_blog_category_by_slug",
+      "group": "Blog",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a blog category by its case-sensitive slug (trailing segment of the category URL, e.g. `summer-slug`)."
+    },
+    {
+      "name": "wix_create_data_collection_field",
+      "group": "Data",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a new field to an existing collection's structure."
+    },
+    {
+      "name": "wix_delete_gift_card_product",
+      "group": "Discounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a gift card product by GUID."
+    },
+    {
+      "name": "wix_get_online_pricing_plan_order_preview",
+      "group": "Pricing plans",
+      "access": "read",
+      "curated": false,
+      "summary": "Preview an ONLINE pricing plan order (Orders V2) for the current site member without creating it (dry run; POST but a READ)."
+    },
+    {
+      "name": "wix_get_folder_by_site",
+      "group": "Site",
+      "access": "read",
+      "curated": false,
+      "summary": "ACCOUNT-LEVEL: return the folder that contains the given site GUID."
+    },
+    {
+      "name": "wix_get_contact_extended_field",
+      "group": "Contacts",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a single contact extended field by its key (e.g. custom.nickname)."
+    },
+    {
+      "name": "wix_generate_media_files_download_url",
+      "group": "Media",
+      "access": "write",
+      "curated": false,
+      "summary": "Generate a single PERMANENT URL to download a compressed zip containing up to 1000 specified files."
+    },
+    {
+      "name": "wix_get_comment",
+      "group": "Comments",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a single comment by its GUID."
+    },
+    {
+      "name": "wix_get_conversion_rate",
+      "group": "Inventory",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns the conversion rate between two currencies ({from} and {to} as ISO-4217 codes in the path), using Wix daily rates."
+    },
+    {
+      "name": "wix_get_form",
+      "group": "Forms",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a form schema (the form's structural blueprint) by GUID."
+    },
+    {
+      "name": "wix_set_review_reply",
+      "group": "Reviews",
+      "access": "write",
+      "curated": false,
+      "summary": "Sets (or overwrites) the site owner's public reply on a review."
+    },
+    {
+      "name": "wix_bulk_delete_menu_sections",
+      "group": "Restaurants",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete multiple sections at once."
+    },
+    {
+      "name": "wix_bulk_create_store_customizations",
+      "group": "Stores",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates up to 100 customizations in one call."
+    },
+    {
+      "name": "wix_clone_service",
+      "group": "Bookings",
+      "access": "write",
+      "curated": false,
+      "summary": "Clone an existing Wix Bookings service into a new one."
+    },
+    {
+      "name": "wix_delete_marketing_consent",
+      "group": "Marketing",
+      "access": "write",
+      "curated": false,
+      "summary": "Permanently delete a marketing consent by GUID."
+    },
+    {
+      "name": "wix_bulk_unassign_events_from_categories",
+      "group": "Events",
+      "access": "write",
+      "curated": false,
+      "summary": "Unassign events from multiple categories at once."
+    },
+    {
+      "name": "wix_create_loyalty_reward",
+      "group": "Loyalty",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a loyalty reward customers can redeem points for."
+    },
+    {
+      "name": "wix_create_checkout_from_cart",
+      "group": "E-commerce",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a checkout from a cart (if a checkout already exists for the cart it is updated)."
+    },
+    {
+      "name": "wix_create_badge",
+      "group": "Members",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a member badge (a label shown on member profiles)."
+    },
+    {
+      "name": "wix_get_blog_tag",
+      "group": "Blog",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a single blog tag by GUID."
+    },
+    {
+      "name": "wix_create_data_index",
+      "group": "Data",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an index on a collection to speed up queries."
+    },
+    {
+      "name": "wix_disable_gift_card",
+      "group": "Discounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Disables a gift card (fraud/policy/customer-service), preventing further use and making its balance inaccessible."
+    },
+    {
+      "name": "wix_get_pricing_plan",
+      "group": "Pricing plans",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a single pricing plan (Plans V3) by its GUID."
+    },
+    {
+      "name": "wix_move_site_folders",
+      "group": "Site",
+      "access": "write",
+      "curated": false,
+      "summary": "ACCOUNT-LEVEL: move up to 1000 folders under a new parent folder (or to root)."
+    },
+    {
+      "name": "wix_get_contact_label",
+      "group": "Contacts",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a single contact label by its key (e.g. custom.active-customer)."
+    },
+    {
+      "name": "wix_generate_media_folder_download_url",
+      "group": "Media",
+      "access": "write",
+      "curated": false,
+      "summary": "Generate a URL to download a compressed zip of a specific folder (including sub-folders, up to 1000 files)."
+    },
+    {
+      "name": "wix_get_comment_thread",
+      "group": "Comments",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a comment and its full reply thread."
+    },
+    {
+      "name": "wix_get_inventory_item",
+      "group": "Inventory",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a single Wix Stores V3 inventory item by its GUID."
+    },
+    {
+      "name": "wix_get_form_submission",
+      "group": "Forms",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a single form submission by its GUID."
+    },
+    {
+      "name": "wix_update_review",
+      "group": "Reviews",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a review's content (title, body, media, rating) and/or author.authorName and namespace/entityId/reviewDate."
+    },
+    {
+      "name": "wix_bulk_update_menu",
+      "group": "Restaurants",
+      "access": "write",
+      "curated": false,
+      "summary": "Update multiple menus at once."
+    },
+    {
+      "name": "wix_bulk_create_store_info_sections",
+      "group": "Stores",
+      "access": "write",
+      "curated": false,
+      "summary": "Create up to 100 info sections in one call."
+    },
+    {
+      "name": "wix_confirm_booking",
+      "group": "Bookings",
+      "access": "write",
+      "curated": false,
+      "summary": "Confirm a booking (status -> CONFIRMED) without checking slot/schedule availability; only bookings in PENDING, CREATED, or WAITING_LIST can be confirmed."
+    },
+    {
+      "name": "wix_delete_marketing_tag",
+      "group": "Marketing",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a marketing tag by its TYPE."
+    },
+    {
+      "name": "wix_cancel_event",
+      "group": "Events",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel a single event, closing registration and (if enabled) triggering cancellation emails/push to registered guests."
+    },
+    {
+      "name": "wix_create_loyalty_tier",
+      "group": "Loyalty",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a loyalty tier (requires a paid Business/Plus plan)."
+    },
+    {
+      "name": "wix_create_draft_order",
+      "group": "E-commerce",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a draft order, an editable temporary order used to modify line items, discounts, fees, and shipping before committing."
+    },
+    {
+      "name": "wix_delete_badge",
+      "group": "Members",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a badge by ID."
+    },
+    {
+      "name": "wix_get_blog_tag_by_label",
+      "group": "Blog",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a blog tag by its exact label (e.g. `vacation`)."
+    },
+    {
+      "name": "wix_delete_data_collection",
+      "group": "Data",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an entire data collection by id."
+    },
+    {
+      "name": "wix_get_coupon",
+      "group": "Discounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a single coupon by its GUID."
+    },
+    {
+      "name": "wix_get_pricing_plan_order",
+      "group": "Pricing plans",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a single pricing plan order (Orders V2) by GUID."
+    },
+    {
+      "name": "wix_move_sites_to_folder",
+      "group": "Site",
+      "access": "write",
+      "curated": false,
+      "summary": "ACCOUNT-LEVEL: move up to 500 sites into a folder (or to root)."
+    },
+    {
+      "name": "wix_list_bulk_contacts_jobs",
+      "group": "Contacts",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists recent contacts bulk jobs and their statuses (up to 100 per request)."
+    },
+    {
+      "name": "wix_get_media_file",
+      "group": "Media",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a single file's descriptor (metadata, URLs, media info) by its ID."
+    },
+    {
+      "name": "wix_hide_comment",
+      "group": "Comments",
+      "access": "write",
+      "curated": false,
+      "summary": "Hide a comment for moderation, setting its status to HIDDEN (removes it from public listings/counts but keeps content)."
+    },
+    {
+      "name": "wix_get_site_currencies",
+      "group": "Inventory",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves the list of currencies currently enabled for display on the site (the currencies visitors can view prices in)."
+    },
+    {
+      "name": "wix_get_submission_media_upload_url",
+      "group": "Forms",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a Media-Manager-generated URL for uploading a file to attach to a form submission."
+    },
+    {
+      "name": "wix_update_review_moderation_status",
+      "group": "Reviews",
+      "access": "write",
+      "curated": false,
+      "summary": "Approves or rejects a single review, changing its moderation status."
+    },
+    {
+      "name": "wix_bulk_update_menu_item",
+      "group": "Restaurants",
+      "access": "write",
+      "curated": false,
+      "summary": "Update multiple menu items at once."
+    },
+    {
+      "name": "wix_bulk_create_store_products",
+      "group": "Stores",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates up to 100 products in one call."
+    },
+    {
+      "name": "wix_confirm_or_decline_booking",
+      "group": "Bookings",
+      "access": "write",
+      "curated": false,
+      "summary": "Set a booking's status to CONFIRMED, PENDING, or DECLINED based on the `paymentStatus` you supply (plus double-booking conflicts and whether the service requires approval)."
+    },
+    {
+      "name": "wix_delete_referring_customer",
+      "group": "Marketing",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a referring customer by GUID."
+    },
+    {
+      "name": "wix_cancel_rsvp_guests_check_in",
+      "group": "Events",
+      "access": "write",
+      "curated": false,
+      "summary": "Undo check-in for RSVP guests (up to 11 per request)."
+    },
+    {
+      "name": "wix_create_loyalty_tiers_program_settings",
+      "group": "Loyalty",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates the global tiers program settings (apply to all tiers): status ACTIVE|PAUSED|DRAFT|DISABLED, baseTierDefinition {name,description,icon}, and the required rollingWindow.durationInMonths (12-36)."
+    },
+    {
+      "name": "wix_create_order",
+      "group": "E-commerce",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an order record (for external/POS/marketplace/phone sales), body wrapped in \"order\" (an optional sibling \"settings\" object may also be passed at the top level)."
+    },
+    {
+      "name": "wix_delete_member",
+      "group": "Members",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a member by ID."
+    },
+    {
+      "name": "wix_get_blog_tag_by_slug",
+      "group": "Blog",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a blog tag by its case-sensitive slug (trailing segment of the tag URL)."
+    },
+    {
+      "name": "wix_delete_data_collection_field",
+      "group": "Data",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a field from a collection's structure."
+    },
+    {
+      "name": "wix_get_discount_rule",
+      "group": "Discounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a single discount rule by GUID."
+    },
+    {
+      "name": "wix_get_pricing_plan_price_preview",
+      "group": "Pricing plans",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a non-buyer-specific price preview for a plan (Orders V2 checkout; POST but a READ)."
+    },
+    {
+      "name": "wix_publish_site",
+      "group": "Site",
+      "access": "write",
+      "curated": false,
+      "summary": "Publish a site, making previously-saved changes live."
+    },
+    {
+      "name": "wix_list_contact_extended_fields",
+      "group": "Contacts",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists contact extended (custom + system) fields."
+    },
+    {
+      "name": "wix_get_media_folder",
+      "group": "Media",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a single folder's information (displayName, parentFolderId, state, dates) by its GUID."
+    },
+    {
+      "name": "wix_list_comments_by_resource",
+      "group": "Comments",
+      "access": "read",
+      "curated": false,
+      "summary": "List a resource's comments (with nested replies) via GET query params, a lighter alternative to query_comments for a single resource."
+    },
+    {
+      "name": "wix_get_store_location",
+      "group": "Inventory",
+      "access": "read",
+      "curated": false,
+      "summary": "Read-only: retrieves a single Stores inventory location by its GUID."
+    },
+    {
+      "name": "wix_list_forms",
+      "group": "Forms",
+      "access": "read",
+      "curated": false,
+      "summary": "List form schemas (GET, up to 100) filtered by the REQUIRED `namespace` query param."
+    },
+    {
+      "name": "wix_bulk_update_menu_item_modifier_groups",
+      "group": "Restaurants",
+      "access": "write",
+      "curated": false,
+      "summary": "Update multiple modifier groups at once."
+    },
+    {
+      "name": "wix_bulk_create_store_products_with_inventory",
+      "group": "Stores",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates up to 100 products together with their inventory items in one call."
+    },
+    {
+      "name": "wix_connect_staff_member_to_user",
+      "group": "Bookings",
+      "access": "write",
+      "curated": false,
+      "summary": "Connect a staff member to a Wix user account so that user can manage their own working hours in the dashboard."
+    },
+    {
+      "name": "wix_delete_sender_details",
+      "group": "Marketing",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an email campaign sender by GUID."
+    },
+    {
+      "name": "wix_check_in_rsvp_guests",
+      "group": "Events",
+      "access": "read",
+      "curated": false,
+      "summary": "Check in guests on an RSVP (up to 11 per request)."
+    },
+    {
+      "name": "wix_delete_loyalty_automation_earning_rule",
+      "group": "Loyalty",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a custom AUTOMATED earning rule (pre-installed automated rules can only be paused via update, not deleted)."
+    },
+    {
+      "name": "wix_create_order_from_checkout",
+      "group": "E-commerce",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an order (or subscription) from a checkout."
+    },
+    {
+      "name": "wix_delete_member_addresses",
+      "group": "Members",
+      "access": "write",
+      "curated": false,
+      "summary": "Clear ALL of a member's street addresses (contact.addresses)."
+    },
+    {
+      "name": "wix_get_draft_post",
+      "group": "Blog",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a single draft post by GUID."
+    },
+    {
+      "name": "wix_get_data_collection",
+      "group": "Data",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a single data collection's schema by id (fields, permissions, plugins, revision)."
+    },
+    {
+      "name": "wix_get_gift_card",
+      "group": "Discounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a gift card by GUID with current balance, status and metadata."
+    },
+    {
+      "name": "wix_list_pricing_plan_orders",
+      "group": "Pricing plans",
+      "access": "read",
+      "curated": false,
+      "summary": "List pricing plan orders (Orders V2), up to 50 per page, sorted by createdDate DESC by default."
+    },
+    {
+      "name": "wix_query_site_folders",
+      "group": "Site",
+      "access": "read",
+      "curated": false,
+      "summary": "ACCOUNT-LEVEL: query folders in the account (up to 1000)."
+    },
+    {
+      "name": "wix_merge_contacts",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Merges up to 5 source contacts into a target contact (arrays like emails/phones/addresses/labels are appended, no target data overwritten, duplicates deduped)."
+    },
+    {
+      "name": "wix_list_media_files",
+      "group": "Media",
+      "access": "read",
+      "curated": false,
+      "summary": "List files in the Media Manager, optionally scoped to a folder."
+    },
+    {
+      "name": "wix_mark_comment",
+      "group": "Comments",
+      "access": "write",
+      "curated": false,
+      "summary": "Mark a comment (e.g. pin/highlight), setting its marked field to TRUE."
+    },
+    {
+      "name": "wix_list_supported_currencies",
+      "group": "Inventory",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all currencies supported by Wix for conversion (superset of the site-enabled currencies)."
+    },
+    {
+      "name": "wix_query_forms",
+      "group": "Forms",
+      "access": "read",
+      "curated": false,
+      "summary": "Query form schemas (returns up to 100) with cursor paging."
+    },
+    {
+      "name": "wix_bulk_update_menu_item_modifiers",
+      "group": "Restaurants",
+      "access": "write",
+      "curated": false,
+      "summary": "Update multiple item modifiers at once."
+    },
+    {
+      "name": "wix_bulk_create_store_ribbons",
+      "group": "Stores",
+      "access": "write",
+      "curated": false,
+      "summary": "Create up to 100 ribbons in one call."
+    },
+    {
+      "name": "wix_count_attendance",
+      "group": "Bookings",
+      "access": "read",
+      "curated": false,
+      "summary": "Count attendance records matching a filter."
+    },
+    {
+      "name": "wix_delete_social_item",
+      "group": "Marketing",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a social post item by GUID."
+    },
+    {
+      "name": "wix_clone_event",
+      "group": "Events",
+      "access": "write",
+      "curated": false,
+      "summary": "Clone an existing event into a new event (new GUID; the clone's date defaults to 14 days from the original)."
+    },
+    {
+      "name": "wix_delete_loyalty_coupon",
+      "group": "Loyalty",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a loyalty coupon (the corresponding reference/checkout coupon keeps working)."
+    },
+    {
+      "name": "wix_delete_cart",
+      "group": "E-commerce",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a cart by its GUID."
+    },
+    {
+      "name": "wix_delete_member_emails",
+      "group": "Members",
+      "access": "write",
+      "curated": false,
+      "summary": "Clear ALL of a member's contact email addresses (contact.emails)."
+    },
+    {
+      "name": "wix_get_post_by_slug",
+      "group": "Blog",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a published blog post by its slug (the case-sensitive trailing segment of the post URL, e.g. `my-vacation`)."
+    },
+    {
+      "name": "wix_list_data_indexes",
+      "group": "Data",
+      "access": "read",
+      "curated": false,
+      "summary": "List all indexes defined for a collection, with their build/drop status and source."
+    },
+    {
+      "name": "wix_get_gift_card_product",
+      "group": "Discounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a gift card product by GUID."
+    },
+    {
+      "name": "wix_mark_pricing_plan_order_as_paid",
+      "group": "Pricing plans",
+      "access": "write",
+      "curated": false,
+      "summary": "Mark an OFFLINE pricing plan order (Orders V2) as paid."
+    },
+    {
+      "name": "wix_set_default_business_location",
+      "group": "Site",
+      "access": "write",
+      "curated": false,
+      "summary": "Set the given location as the site's single default location (reflected in site properties / used on invoices)."
+    },
+    {
+      "name": "wix_preview_merge_contacts",
+      "group": "Contacts",
+      "access": "read",
+      "curated": false,
+      "summary": "Dry-run of a merge: returns a preview of what the target contact would look like after merging the given source contacts, WITHOUT changing any data (writeAccess false)."
+    },
+    {
+      "name": "wix_list_media_folders",
+      "group": "Media",
+      "access": "read",
+      "curated": false,
+      "summary": "List folders in the Media Manager, optionally scoped to a parent folder."
+    },
+    {
+      "name": "wix_moderate_comment_draft_content",
+      "group": "Comments",
+      "access": "write",
+      "curated": false,
+      "summary": "Moderate (APPROVE or REJECT) a comment's pending draft content."
+    },
+    {
+      "name": "wix_query_store_location",
+      "group": "Inventory",
+      "access": "read",
+      "curated": false,
+      "summary": "Read-only: retrieves up to 100 Stores inventory locations via filter/sort/cursor paging."
+    },
+    {
+      "name": "wix_update_form",
+      "group": "Forms",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a form schema."
+    },
+    {
+      "name": "wix_bulk_update_menu_item_variants",
+      "group": "Restaurants",
+      "access": "write",
+      "curated": false,
+      "summary": "Update multiple item price variants at once."
+    },
+    {
+      "name": "wix_bulk_delete_store_brands",
+      "group": "Stores",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete up to 100 brands in one call."
+    },
+    {
+      "name": "wix_count_booking_categories",
+      "group": "Bookings",
+      "access": "read",
+      "curated": false,
+      "summary": "Count Wix Bookings service categories matching a filter."
+    },
+    {
+      "name": "wix_disconnect_social_channel",
+      "group": "Marketing",
+      "access": "write",
+      "curated": false,
+      "summary": "Disconnect a connected social channel."
+    },
+    {
+      "name": "wix_confirm_event_order",
+      "group": "Events",
+      "access": "write",
+      "curated": false,
+      "summary": "Confirm one or more orders for an event, moving status from INITIATED/PENDING/OFFLINE_PENDING to PAID and emailing tickets to buyers."
+    },
+    {
+      "name": "wix_delete_loyalty_earning_rule",
+      "group": "Loyalty",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a non-automated earning rule."
+    },
+    {
+      "name": "wix_delete_draft_order",
+      "group": "E-commerce",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a draft order by its GUID."
+    },
+    {
+      "name": "wix_delete_member_phones",
+      "group": "Members",
+      "access": "write",
+      "curated": false,
+      "summary": "Clear ALL of a member's phone numbers (contact.phones)."
+    },
+    {
+      "name": "wix_get_post_metrics",
+      "group": "Blog",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve engagement metrics for a single published post: total comments, likes, and views."
+    },
+    {
+      "name": "wix_patch_data_collection",
+      "group": "Data",
+      "access": "write",
+      "curated": false,
+      "summary": "Partially update a collection: only the properties you send change."
+    },
+    {
+      "name": "wix_query_discount_rules",
+      "group": "Discounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Queries discount rules with WQL."
+    },
+    {
+      "name": "wix_pause_pricing_plan_order",
+      "group": "Pricing plans",
+      "access": "write",
+      "curated": false,
+      "summary": "Pause a pricing plan order (Orders V2)."
+    },
+    {
+      "name": "wix_update_business_location",
+      "group": "Site",
+      "access": "write",
+      "curated": false,
+      "summary": "Fully OVERRIDE an existing location (no partial update, pass the complete location object)."
+    },
+    {
+      "name": "wix_query_contact_extended_fields",
+      "group": "Contacts",
+      "access": "read",
+      "curated": false,
+      "summary": "Queries contact extended fields with filtering, sorting and OFFSET paging."
+    },
+    {
+      "name": "wix_query_media_folders",
+      "group": "Media",
+      "access": "read",
+      "curated": false,
+      "summary": "Query up to 200 folders with mongo-style filtering, sorting, and cursor paging."
+    },
+    {
+      "name": "wix_publish_comment",
+      "group": "Comments",
+      "access": "write",
+      "curated": false,
+      "summary": "Publish a HIDDEN comment, restoring its status to PUBLISHED."
+    },
+    {
+      "name": "wix_query_variants",
+      "group": "Inventory",
+      "access": "read",
+      "curated": false,
+      "summary": "Read-only Variants V3: retrieves up to 1,000 product variants directly (Products query/search do NOT return variants) via structured filter/sort/cursor paging."
+    },
+    {
+      "name": "wix_update_form_submission",
+      "group": "Forms",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a form submission (e.g. mark seen, change status, edit field values)."
+    },
+    {
+      "name": "wix_bulk_update_menu_section",
+      "group": "Restaurants",
+      "access": "write",
+      "curated": false,
+      "summary": "Update multiple sections at once."
+    },
+    {
+      "name": "wix_bulk_delete_store_info_sections",
+      "group": "Stores",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete up to 100 info sections in one call."
+    },
+    {
+      "name": "wix_count_booking_policies",
+      "group": "Bookings",
+      "access": "read",
+      "curated": false,
+      "summary": "Count Wix Bookings booking policies matching a filter."
+    },
+    {
+      "name": "wix_generate_ai_social_media_posts_suggestions_referral",
+      "group": "Marketing",
+      "access": "write",
+      "curated": false,
+      "summary": "Generate NEW AI-generated social-media post suggestions promoting the referral program."
+    },
+    {
+      "name": "wix_count_events_by_status",
+      "group": "Events",
+      "access": "read",
+      "curated": false,
+      "summary": "Count events grouped by status (a read)."
+    },
+    {
+      "name": "wix_delete_loyalty_reward",
+      "group": "Loyalty",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a loyalty reward."
+    },
+    {
+      "name": "wix_delete_fulfillment",
+      "group": "E-commerce",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a fulfillment from an order."
+    },
+    {
+      "name": "wix_delete_my_member",
+      "group": "Members",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete the current (calling) member; requires visitor/member auth."
+    },
+    {
+      "name": "wix_list_blog_categories",
+      "group": "Blog",
+      "access": "read",
+      "curated": false,
+      "summary": "List up to 100 blog categories via GET query params (no body), sorted by displayPosition descending."
+    },
+    {
+      "name": "wix_patch_data_item",
+      "group": "Data",
+      "access": "write",
+      "curated": false,
+      "summary": "Partially modify a single data item; only the listed fields change, everything else is preserved."
+    },
+    {
+      "name": "wix_query_gift_card_products",
+      "group": "Discounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves up to 1000 gift card products with filtering/sorting/paging."
+    },
+    {
+      "name": "wix_postpone_pricing_plan_order_end_date",
+      "group": "Pricing plans",
+      "access": "write",
+      "curated": false,
+      "summary": "Extend a pricing plan order's duration (Orders V2) by postponing its endDate."
+    },
+    {
+      "name": "wix_update_site_business_contact",
+      "group": "Site",
+      "access": "write",
+      "curated": false,
+      "summary": "Update the site's publicly-available business contact info: email, phone, fax, and address (street, city, country ISO-3166 alpha-2, state, zip, streetNumber, apartmentNumber, coordinates{latitude,longitude}, hint{text,placement}, isPhysical, googleFormattedAddress)."
+    },
+    {
+      "name": "wix_query_contact_labels",
+      "group": "Contacts",
+      "access": "read",
+      "curated": false,
+      "summary": "Queries contact labels with filtering, sorting and OFFSET paging (up to 1000 per request)."
+    },
+    {
+      "name": "wix_search_media_files",
+      "group": "Media",
+      "access": "read",
+      "curated": false,
+      "summary": "Search up to 200 files by free text plus filters, sorting, and cursor paging."
+    },
+    {
+      "name": "wix_query_comments",
+      "group": "Comments",
+      "access": "read",
+      "curated": false,
+      "summary": "Query comments with filtering, sorting, and cursor paging."
+    },
+    {
+      "name": "wix_search_inventory_items",
+      "group": "Inventory",
+      "access": "read",
+      "curated": false,
+      "summary": "Searches inventory items with filter, sort, cursor paging, and aggregations (faceted search)."
+    },
+    {
+      "name": "wix_cancel_reservation",
+      "group": "Restaurants",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel a reservation (sets status to CANCELED)."
+    },
+    {
+      "name": "wix_bulk_delete_store_products",
+      "group": "Stores",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes up to 100 products by GUID in one call."
+    },
+    {
+      "name": "wix_count_bookings",
+      "group": "Bookings",
+      "access": "read",
+      "curated": false,
+      "summary": "Count bookings matching a filter."
+    },
+    {
+      "name": "wix_generate_referring_customer_for_contact",
+      "group": "Marketing",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a referring customer (with a fresh referral code) for a contact, or return the existing one."
+    },
+    {
+      "name": "wix_count_rsvps",
+      "group": "Events",
+      "access": "read",
+      "curated": false,
+      "summary": "Count RSVPs matching a filter and/or full-text search (a read)."
+    },
+    {
+      "name": "wix_delete_loyalty_tier",
+      "group": "Loyalty",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a loyalty tier."
+    },
+    {
+      "name": "wix_estimate_cart_totals",
+      "group": "E-commerce",
+      "access": "read",
+      "curated": false,
+      "summary": "Estimate a cart's price totals (subtotal, shipping, tax, discounts, total) for preview before checkout."
+    },
+    {
+      "name": "wix_disconnect_member",
+      "group": "Members",
+      "access": "write",
+      "curated": false,
+      "summary": "Disconnect a member: sets status OFFLINE, removes members-only access, and hides them from the dashboard while keeping their data."
+    },
+    {
+      "name": "wix_list_draft_posts",
+      "group": "Blog",
+      "access": "read",
+      "curated": false,
+      "summary": "List draft posts using simple GET query params (no body)."
+    },
+    {
+      "name": "wix_query_distinct_data_values",
+      "group": "Data",
+      "access": "read",
+      "curated": false,
+      "summary": "Return the distinct (deduplicated) values of one field across items matching an optional filter."
+    },
+    {
+      "name": "wix_query_gift_cards",
+      "group": "Discounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves gift cards with filtering/sorting/paging."
+    },
+    {
+      "name": "wix_request_cancellation_pricing_plan_order",
+      "group": "Pricing plans",
+      "access": "write",
+      "curated": false,
+      "summary": "Request cancellation of the CURRENT logged-in member's own pricing plan order (Orders V2)."
+    },
+    {
+      "name": "wix_update_site_business_profile",
+      "group": "Site",
+      "access": "write",
+      "curated": false,
+      "summary": "Update the site's business profile: siteDisplayName, businessName, logo (Wix Media path without base URL), description, companyId."
+    },
+    {
+      "name": "wix_unlabel_contact",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Removes one or more labels from a contact."
+    },
+    {
+      "name": "wix_search_media_folders",
+      "group": "Media",
+      "access": "read",
+      "curated": false,
+      "summary": "Search up to 200 folders by free text with sorting and cursor paging."
+    },
+    {
+      "name": "wix_unmark_comment",
+      "group": "Comments",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove the mark from a comment, setting marked to FALSE."
+    },
+    {
+      "name": "wix_search_variants",
+      "group": "Inventory",
+      "access": "read",
+      "curated": false,
+      "summary": "Read-only Variants V3: searches product variants with free-text search, filter, sort, cursor paging, and aggregations."
+    },
+    {
+      "name": "wix_check_reservation_time_slot",
+      "group": "Restaurants",
+      "access": "read",
+      "curated": false,
+      "summary": "Get reservation time slots and their availability for a location, date, and party size (POST, read-only)."
+    },
+    {
+      "name": "wix_bulk_delete_store_products_by_filter",
+      "group": "Stores",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes all products matching a filter and/or free-text search (async job, returns { jobId })."
+    },
+    {
+      "name": "wix_count_resource_types",
+      "group": "Bookings",
+      "access": "read",
+      "curated": false,
+      "summary": "Count Wix Bookings resource types matching a filter."
+    },
+    {
+      "name": "wix_generate_social_image",
+      "group": "Marketing",
+      "access": "write",
+      "curated": false,
+      "summary": "Start async AI image generation from a text prompt + a source image (for social posts)."
+    },
+    {
+      "name": "wix_count_ticket_definitions",
+      "group": "Events",
+      "access": "read",
+      "curated": false,
+      "summary": "Count ticket definitions grouped by saleStatus (a read), including hidden ones."
+    },
+    {
+      "name": "wix_disable_loyalty_points_expiration",
+      "group": "Loyalty",
+      "access": "write",
+      "curated": false,
+      "summary": "Turns OFF the points-expiration feature (sets pointsExpiration.status to DISABLED)."
+    },
+    {
+      "name": "wix_get_checkout",
+      "group": "E-commerce",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a checkout by its GUID, including lineItems, priceSummary, shippingInfo, billingInfo, appliedDiscounts, and calculationErrors."
+    },
+    {
+      "name": "wix_get_badge",
+      "group": "Members",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve one badge by badge ID (GUID)."
+    },
+    {
+      "name": "wix_list_posts",
+      "group": "Blog",
+      "access": "read",
+      "curated": false,
+      "summary": "List up to 100 published posts using simple GET query params (no request body), sorted with pinned posts first."
+    },
+    {
+      "name": "wix_remove_data_index",
+      "group": "Data",
+      "access": "write",
+      "curated": false,
+      "summary": "Drop (remove) an user-created index from a collection by name."
+    },
+    {
+      "name": "wix_search_gift_cards",
+      "group": "Discounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Full-text search over gift cards with filtering, sorting, aggregations and cursor paging."
+    },
+    {
+      "name": "wix_resume_pricing_plan_order",
+      "group": "Pricing plans",
+      "access": "write",
+      "curated": false,
+      "summary": "Resume a PAUSED pricing plan order (Orders V2)."
+    },
+    {
+      "name": "wix_update_site_business_schedule",
+      "group": "Site",
+      "access": "write",
+      "curated": false,
+      "summary": "Overwrite the site's business schedule (regular weekly hours + special-hour exceptions)."
+    },
+    {
+      "name": "wix_update_contact_extended_field",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Renames an extended field (changes displayName only; key and dataType are immutable)."
+    },
+    {
+      "name": "wix_update_media_file",
+      "group": "Media",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a file's editable fields: displayName, labels[], and parentFolderId (set parentFolderId to move the file to another folder)."
+    },
+    {
+      "name": "wix_update_comment",
+      "group": "Comments",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a comment's content or other mutable fields."
+    },
+    {
+      "name": "wix_set_site_currencies",
+      "group": "Inventory",
+      "access": "write",
+      "curated": false,
+      "summary": "Sets (fully replaces) the list of currencies visitors can view prices in; prices are auto-converted using current exchange rates."
+    },
+    {
+      "name": "wix_count_menu_item_modifier_groups",
+      "group": "Restaurants",
+      "access": "read",
+      "curated": false,
+      "summary": "Count modifier groups matching an optional filter (POST, read-only)."
+    },
+    {
+      "name": "wix_bulk_delete_store_ribbons",
+      "group": "Stores",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete up to 100 ribbons in one call."
+    },
+    {
+      "name": "wix_count_resources",
+      "group": "Bookings",
+      "access": "read",
+      "curated": false,
+      "summary": "Count Wix Bookings resources matching a filter."
+    },
+    {
+      "name": "wix_generate_social_post_data",
+      "group": "Marketing",
+      "access": "write",
+      "curated": false,
+      "summary": "Generate per-channel social post payloads (caption + media) from a prompt, media, and/or site assets, ready to feed into create/publish."
+    },
+    {
+      "name": "wix_create_event_category",
+      "group": "Events",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an event category (used to group events across pages/widgets)."
+    },
+    {
+      "name": "wix_earn_loyalty_points",
+      "group": "Loyalty",
+      "access": "write",
+      "curated": false,
+      "summary": "Adds a positive number of points to a loyalty account."
+    },
+    {
+      "name": "wix_get_checkout_by_cart_id",
+      "group": "E-commerce",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve the checkout associated with a given cart GUID."
+    },
+    {
+      "name": "wix_get_my_member",
+      "group": "Members",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve the current (calling) member; requires visitor or member authentication."
+    },
+    {
+      "name": "wix_query_blog_categories",
+      "group": "Blog",
+      "access": "read",
+      "curated": false,
+      "summary": "Query up to 100 blog categories with a mongo-style filter, sort, and OFFSET paging."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Order placed",
+      "description": "A shopper completes checkout and a new store order is created."
+    },
+    {
+      "label": "Order fulfilled",
+      "description": "An order is marked as shipped or fulfilled."
+    },
+    {
+      "label": "Order canceled or refunded",
+      "description": "An order is cancelled or money is refunded to the shopper."
+    },
+    {
+      "label": "Draft order created",
+      "description": "A draft order is created, for example a quote or a manual order in progress."
+    },
+    {
+      "label": "Contact created",
+      "description": "A new contact is added to the site's contact list."
+    },
+    {
+      "label": "Member signed up",
+      "description": "Someone creates a site member account."
+    },
+    {
+      "label": "Booking created",
+      "description": "A customer books an appointment, class or course session."
+    },
+    {
+      "label": "Booking canceled",
+      "description": "An existing booking is cancelled or rescheduled."
+    },
+    {
+      "label": "Form submitted",
+      "description": "Someone submits a form on the site, such as a contact or enquiry form."
+    },
+    {
+      "label": "Review posted",
+      "description": "A customer leaves a new product or site review."
+    },
+    {
+      "label": "Blog post published",
+      "description": "A new blog post goes live on the site."
+    },
+    {
+      "label": "Comment posted",
+      "description": "Someone comments on a blog post or other piece of site content."
+    }
+  ],
+  "fields": [
+    {
+      "label": "API key",
+      "required": true
+    },
+    {
+      "label": "Account ID",
+      "required": true
+    },
+    {
+      "label": "Site ID",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://dev.wix.com/docs/rest/articles/getting-started/api-keys",
+  "prompts": [
+    {
+      "prompt": "How many guests are on the list for our launch event, split by ticket type",
+      "tools": [
+        "query_events",
+        "query_event_guests",
+        "query_ticket_definitions"
+      ],
+      "answer": "The launch event has 214 guests: 120 General Admission, 64 VIP and 30 Early Bird. 38 guests have not yet been checked in. VIP tickets are nearly full at 64 of 70."
+    },
+    {
+      "prompt": "Mark everything in the Summer Sale category as out of stock",
+      "tools": [
+        "query_store_categories",
+        "query_store_products",
+        "update_store_product"
+      ],
+      "answer": "Done. All 17 products in the Summer Sale category are now marked out of stock. Their prices and descriptions were left unchanged, so you can restock them later."
+    },
+    {
+      "prompt": "Book Priya into the first free consultation slot on Thursday",
+      "tools": [
+        "query_services",
+        "get_availability_time_slots",
+        "create_booking"
+      ],
+      "answer": "Done. Priya is booked into the first free consultation slot on Thursday, 10:30 AM, with 30 minutes available. A confirmation was added to the calendar."
+    },
+    {
+      "prompt": "Which loyalty members have an order that still isn't fulfilled",
+      "tools": [
+        "query_loyalty_accounts",
+        "query_members",
+        "search_orders"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Wix?",
+      "a": "Yes. Awwtomation hosts a Wix MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Wix to Claude?",
+      "a": "Connect Wix in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Wix with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Wix. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Wix?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Does connecting Wix need an OAuth app or a client secret?",
+      "a": "No. The connect form asks for three values you copy out of Wix: an API key, your Account ID and your Site ID. You create the key yourself at manage.wix.com/account/api-keys and give it the permissions you want the MCP to have, so the permissions you grant the key are the ceiling on what any tool can do. There is no OAuth app, client secret or redirect URL anywhere in the flow, and the connection is locked to the one site whose Site ID you enter."
+    },
+    {
+      "q": "How many records come back from a single query?",
+      "a": "Up to 100 per page on the big list tools: query_store_products returns at most 100 products, query_services at most 100 services, so pulling a whole catalog or service list means walking pages. Most queries page with a cursor, including query_store_products, query_store_categories, query_extended_bookings, query_event_guests, query_ticket_definitions and query_posts, while query_services and query_events use offset paging instead. Worth knowing: query_store_products is a POST request that still counts as a read, and query_events counts as a read too, so both run fine with read-only access."
+    },
+    {
+      "q": "How many Wix operations and triggers does this cover?",
+      "a": "735 operations across 20 API modules, split 284 read and 451 write. The 20 modules run from Stores, Restaurants, Bookings and Events through Marketing, Loyalty, Members, Blog, Contacts and the Data/CMS collections to Media and site settings. 59 tools load into your AI client by default so the tool list stays workable, and the rest are searchable on demand. Awwtomation can also watch 25 triggers on the connected site."
+    }
+  ]
+}

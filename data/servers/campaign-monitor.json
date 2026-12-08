@@ -1,0 +1,977 @@
+{
+  "slug": "campaign-monitor",
+  "name": "Campaign Monitor",
+  "logo": "/connections/campaignmonitor.webp",
+  "category": "crm",
+  "categoryLabel": "CRM & messaging",
+  "color": "#7856fd",
+  "seoTitle": "Campaign Monitor MCP Server: Connect to Claude & ChatGPT",
+  "description": "Hosted Campaign Monitor MCP server for Claude and ChatGPT. Lists, subscribers, segments, campaigns and reports, journeys. Read-only to start, free plan.",
+  "h1": "Campaign Monitor MCP server",
+  "tagline": "Lists, subscribers, segments, campaigns and reports, journeys, transactional email and suppression for a Campaign Monitor client.",
+  "heroSub": "Import subscribers, trace why someone stopped getting email, build a segment, draft a campaign from a template, send a test, schedule it in the client's time zone, then read opens, clicks and bounces.",
+  "answer": "Yes, Campaign Monitor works with MCP. Connect Campaign Monitor to Awwtomation with the API key or token Campaign Monitor issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 115 Campaign Monitor tools, read-only until you allow writes.",
+  "intro": [
+    "Every Campaign Monitor operation the agent can call, from subscribers and segments to campaign reports and transactional email, plus the events Awwtomation can watch.",
+    "Teams use it to work the pipeline and the inbox without switching tabs: the assistant reads Campaign Monitor, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "Paste your account API key from profile picture → Account settings → API keys → Show API key, then pick the client. Using one client's own API key instead? Add its Client ID from the same page. No app to register, and the key doesn't expire.",
+  "boundaryStep": "send_campaign, send_smart_email, import_subscribers and unsubscribe_subscriber run as soon as the AI calls them. Tick Campaign Monitor on the Awwtomation consent screen only for clients that need it; keep reporting teammates read-only.",
+  "stats": {
+    "tools": 115,
+    "read": 58,
+    "write": 57,
+    "groups": 15,
+    "triggers": 23
+  },
+  "groups": [
+    "Account",
+    "Subscribers",
+    "Clients",
+    "Campaigns",
+    "Segments",
+    "Transactional",
+    "Campaign reports",
+    "Journeys",
+    "Lists",
+    "Templates",
+    "Webhooks",
+    "Custom fields"
+  ],
+  "tools": [
+    {
+      "name": "campaignmonitor_add_subscriber",
+      "group": "Subscribers",
+      "access": "write",
+      "curated": true,
+      "summary": "Add a subscriber to a list, or update them if they're already on it."
+    },
+    {
+      "name": "campaignmonitor_get_lists_for_email",
+      "group": "Subscribers",
+      "access": "read",
+      "curated": true,
+      "summary": "Every list an email address is on, with its state there: [{ ListID, ListName, SubscriberState (Active | Unconfirmed | Unsubscribed | Bounced | Deleted), DateSubscriberAdded }]."
+    },
+    {
+      "name": "campaignmonitor_get_subscriber",
+      "group": "Subscribers",
+      "access": "read",
+      "curated": true,
+      "summary": "One subscriber on a list: { EmailAddress, Name, MobileNumber, ListJoinedDate, Date, State (Active | Unconfirmed | Unsubscribed | Bounced | Deleted), CustomFields, ReadsEmailWith, ConsentToTrack, ConsentToSendSms }."
+    },
+    {
+      "name": "campaignmonitor_get_subscriber_history",
+      "group": "Subscribers",
+      "access": "read",
+      "curated": true,
+      "summary": "Everything a subscriber did with the campaigns and journey emails sent to them: [{ ID, Type (Campaign | Automation), Name, Actions [{ Event (Open | Click | Bounce …), Date, IPAddress, Detail }] }]."
+    },
+    {
+      "name": "campaignmonitor_import_subscribers",
+      "group": "Subscribers",
+      "access": "write",
+      "curated": true,
+      "summary": "Add or update up to 1,000 subscribers in one call."
+    },
+    {
+      "name": "campaignmonitor_list_active_subscribers",
+      "group": "Subscribers",
+      "access": "read",
+      "curated": true,
+      "summary": "Active (subscribed) subscribers on a list: Results [{ EmailAddress, Name, MobileNumber, ListJoinedDate, Date, State, CustomFields [{ Key, Value }], ReadsEmailWith, ConsentToTrack?, ConsentToSendSms? }]."
+    },
+    {
+      "name": "campaignmonitor_unsubscribe_subscriber",
+      "group": "Subscribers",
+      "access": "write",
+      "curated": true,
+      "summary": "Unsubscribe someone from a list (and from all the client's lists when the list's UnsubscribeSetting is AllClientLists)."
+    },
+    {
+      "name": "campaignmonitor_update_subscriber",
+      "group": "Subscribers",
+      "access": "write",
+      "curated": true,
+      "summary": "Update a subscriber's email address, name, mobile number, custom fields or consent."
+    },
+    {
+      "name": "campaignmonitor_get_client",
+      "group": "Clients",
+      "access": "read",
+      "curated": true,
+      "summary": "The connected client's details: BasicDetails { ClientID, CompanyName, Country, TimeZone, PrimaryContactName, PrimaryContactEmail } and BillingDetails."
+    },
+    {
+      "name": "campaignmonitor_create_campaign",
+      "group": "Campaigns",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a DRAFT campaign from HTML hosted at a public URL."
+    },
+    {
+      "name": "campaignmonitor_create_campaign_from_template",
+      "group": "Campaigns",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a DRAFT campaign by filling a template's editable regions."
+    },
+    {
+      "name": "campaignmonitor_list_draft_campaigns",
+      "group": "Campaigns",
+      "access": "read",
+      "curated": true,
+      "summary": "Draft (unsent) campaigns: [{ CampaignID, Name, Subject, FromName, FromEmail, ReplyTo, DateCreated, PreviewURL, PreviewTextURL, Tags }]."
+    },
+    {
+      "name": "campaignmonitor_list_sent_campaigns",
+      "group": "Campaigns",
+      "access": "read",
+      "curated": true,
+      "summary": "Sent campaigns, newest first: Results [{ CampaignID, Name, Subject, FromName, FromEmail, ReplyTo, SentDate, TotalRecipients, WebVersionURL, WebVersionTextURL, Tags }]."
+    },
+    {
+      "name": "campaignmonitor_send_campaign",
+      "group": "Campaigns",
+      "access": "write",
+      "curated": true,
+      "summary": "Send or schedule a DRAFT campaign to its lists/segments."
+    },
+    {
+      "name": "campaignmonitor_send_campaign_preview",
+      "group": "Campaigns",
+      "access": "write",
+      "curated": true,
+      "summary": "Send a test copy of a draft campaign to up to 15 addresses (240 preview addresses per 24 hours)."
+    },
+    {
+      "name": "campaignmonitor_create_segment",
+      "group": "Segments",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a segment (a saved filter) on a list."
+    },
+    {
+      "name": "campaignmonitor_list_segments",
+      "group": "Segments",
+      "access": "read",
+      "curated": true,
+      "summary": "Every segment across the client's lists: [{ ListID, SegmentID, Title }]."
+    },
+    {
+      "name": "campaignmonitor_list_smart_emails",
+      "group": "Transactional",
+      "access": "read",
+      "curated": true,
+      "summary": "The client's smart transactional emails (templates designed in Campaign Monitor for receipts, password resets…): [{ ID, Name, CreatedAt, Status }]."
+    },
+    {
+      "name": "campaignmonitor_list_transactional_messages",
+      "group": "Transactional",
+      "access": "read",
+      "curated": true,
+      "summary": "Recently sent transactional messages, newest first: [{ MessageID, Status, SentAt, Recipient, From, Subject, TotalOpens, TotalClicks, CanBeResent, Group | SmartEmailID, BounceType?, BounceCategory? }]."
+    },
+    {
+      "name": "campaignmonitor_send_classic_email",
+      "group": "Transactional",
+      "access": "write",
+      "curated": true,
+      "summary": "Send an one-off transactional email with your own subject and HTML (no template)."
+    },
+    {
+      "name": "campaignmonitor_send_smart_email",
+      "group": "Transactional",
+      "access": "write",
+      "curated": true,
+      "summary": "Send a smart transactional email to specific people, filling its variables from Data."
+    },
+    {
+      "name": "campaignmonitor_get_campaign_summary",
+      "group": "Campaign reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Headline results of a sent campaign: { Name, Recipients, TotalOpened, UniqueOpened, Clicks, Unsubscribed, Bounced, SpamComplaints, Forwards, Likes, Mentions, WebVersionURL, WebVersionTextURL, WorldviewURL }."
+    },
+    {
+      "name": "campaignmonitor_get_journey",
+      "group": "Journeys",
+      "access": "read",
+      "curated": true,
+      "summary": "A journey's summary and per-email results: { JourneyID, Name, TriggerType, Status, Emails [{ EmailID, Name, Sent, Opened, UniqueOpened, Clicked, Unsubscribed, Bounced }] }."
+    },
+    {
+      "name": "campaignmonitor_list_campaign_bounces",
+      "group": "Campaign reports",
+      "access": "read",
+      "curated": true,
+      "summary": "A campaign's bounces: Results [{ EmailAddress, ListID, BounceType (Hard | Soft), Date, Reason }]."
+    },
+    {
+      "name": "campaignmonitor_list_campaign_clicks",
+      "group": "Campaign reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Every link click in a campaign: Results [{ EmailAddress, URL, ListID, Date, IPAddress, Latitude, Longitude, City, Region, CountryCode, CountryName }]."
+    },
+    {
+      "name": "campaignmonitor_list_campaign_opens",
+      "group": "Campaign reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Every open of a campaign (one row per open): Results [{ EmailAddress, ListID, Date, IPAddress, Latitude, Longitude, City, Region, CountryCode, CountryName }]."
+    },
+    {
+      "name": "campaignmonitor_list_journeys",
+      "group": "Journeys",
+      "access": "read",
+      "curated": true,
+      "summary": "The client's journeys (automations): [{ JourneyID, ListID, Name, Status }]."
+    },
+    {
+      "name": "campaignmonitor_create_list",
+      "group": "Lists",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a subscriber list."
+    },
+    {
+      "name": "campaignmonitor_get_list_stats",
+      "group": "Lists",
+      "access": "read",
+      "curated": true,
+      "summary": "A list's size and growth: TotalActiveSubscribers, TotalUnsubscribes, TotalDeleted, TotalBounces, plus New/Unsubscribes/Deleted/Bounces for Today, Yesterday, ThisWeek, ThisMonth and ThisYear."
+    },
+    {
+      "name": "campaignmonitor_list_lists",
+      "group": "Lists",
+      "access": "read",
+      "curated": true,
+      "summary": "Every subscriber list in the client: [{ ListID, Name }]."
+    },
+    {
+      "name": "campaignmonitor_list_templates",
+      "group": "Templates",
+      "access": "read",
+      "curated": true,
+      "summary": "The client's email templates: [{ TemplateID, Name, PreviewURL, ScreenshotURL }]."
+    },
+    {
+      "name": "campaignmonitor_list_custom_fields",
+      "group": "Custom fields",
+      "access": "read",
+      "curated": true,
+      "summary": "A list's custom fields: [{ FieldName, Key (e.g. \"[City]\"), DataType, FieldOptions, VisibleInPreferenceCenter }]."
+    },
+    {
+      "name": "campaignmonitor_list_suppressions",
+      "group": "Suppression",
+      "access": "read",
+      "curated": true,
+      "summary": "The client's suppression list (addresses nothing will be sent to): Results [{ EmailAddress, Date, State, SuppressionReason }]."
+    },
+    {
+      "name": "campaignmonitor_add_administrator",
+      "group": "Account",
+      "access": "write",
+      "curated": false,
+      "summary": "Invite a new account administrator (they get an email invitation)."
+    },
+    {
+      "name": "campaignmonitor_create_client",
+      "group": "Account",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new client (agency accounts only; 403 Code 403 otherwise)."
+    },
+    {
+      "name": "campaignmonitor_create_embedded_session",
+      "group": "Account",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a single-use login URL that opens Campaign Monitor (e.g. in an iframe) as a given user: { SessionUrl }."
+    },
+    {
+      "name": "campaignmonitor_delete_administrator",
+      "group": "Account",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove an administrator from the account."
+    },
+    {
+      "name": "campaignmonitor_delete_subscriber",
+      "group": "Subscribers",
+      "access": "write",
+      "curated": false,
+      "summary": "Move a subscriber to the list's Deleted state."
+    },
+    {
+      "name": "campaignmonitor_get_billing_details",
+      "group": "Account",
+      "access": "read",
+      "curated": false,
+      "summary": "The account's remaining credits: { Credits }."
+    },
+    {
+      "name": "campaignmonitor_get_primary_contact",
+      "group": "Account",
+      "access": "read",
+      "curated": false,
+      "summary": "The account's primary contact: { EmailAddress }."
+    },
+    {
+      "name": "campaignmonitor_get_system_date",
+      "group": "Account",
+      "access": "read",
+      "curated": false,
+      "summary": "Campaign Monitor's current server date and time: { SystemDate: \"YYYY-MM-DD HH:MM:SS\" }."
+    },
+    {
+      "name": "campaignmonitor_list_administrators",
+      "group": "Account",
+      "access": "read",
+      "curated": false,
+      "summary": "Account administrators: [{ EmailAddress, Name, Status }]."
+    },
+    {
+      "name": "campaignmonitor_list_bounced_subscribers",
+      "group": "Subscribers",
+      "access": "read",
+      "curated": false,
+      "summary": "Subscribers removed after bouncing on a list: Results [{ EmailAddress, Name, MobileNumber, ListJoinedDate, Date, State, CustomFields [{ Key, Value }], ReadsEmailWith, ConsentToTrack?, ConsentToSendSms? }]."
+    },
+    {
+      "name": "campaignmonitor_list_clients",
+      "group": "Account",
+      "access": "read",
+      "curated": false,
+      "summary": "Every client in the Campaign Monitor account: [{ ClientID, Name }]."
+    },
+    {
+      "name": "campaignmonitor_list_countries",
+      "group": "Account",
+      "access": "read",
+      "curated": false,
+      "summary": "Every country name Campaign Monitor accepts (for clients' Country field and Country custom fields)."
+    },
+    {
+      "name": "campaignmonitor_list_deleted_subscribers",
+      "group": "Subscribers",
+      "access": "read",
+      "curated": false,
+      "summary": "Subscribers deleted from the list on a list: Results [{ EmailAddress, Name, MobileNumber, ListJoinedDate, Date, State, CustomFields [{ Key, Value }], ReadsEmailWith, ConsentToTrack?, ConsentToSendSms? }]."
+    },
+    {
+      "name": "campaignmonitor_list_timezones",
+      "group": "Account",
+      "access": "read",
+      "curated": false,
+      "summary": "Every time zone string Campaign Monitor accepts, e.g. \"(GMT+10:00) Canberra, Melbourne, Sydney\"."
+    },
+    {
+      "name": "campaignmonitor_list_unconfirmed_subscribers",
+      "group": "Subscribers",
+      "access": "read",
+      "curated": false,
+      "summary": "Subscribers who haven't confirmed yet (double opt-in lists) on a list: Results [{ EmailAddress, Name, MobileNumber, ListJoinedDate, Date, State, CustomFields [{ Key, Value }], ReadsEmailWith, ConsentToTrack?, ConsentToSendSms? }]."
+    },
+    {
+      "name": "campaignmonitor_list_unsubscribed_subscribers",
+      "group": "Subscribers",
+      "access": "read",
+      "curated": false,
+      "summary": "Subscribers who unsubscribed on a list: Results [{ EmailAddress, Name, MobileNumber, ListJoinedDate, Date, State, CustomFields [{ Key, Value }], ReadsEmailWith, ConsentToTrack?, ConsentToSendSms? }]."
+    },
+    {
+      "name": "campaignmonitor_set_primary_contact",
+      "group": "Account",
+      "access": "write",
+      "curated": false,
+      "summary": "Make an existing administrator the account's primary contact."
+    },
+    {
+      "name": "campaignmonitor_update_administrator",
+      "group": "Account",
+      "access": "write",
+      "curated": false,
+      "summary": "Change an administrator's email address or name."
+    },
+    {
+      "name": "campaignmonitor_add_person",
+      "group": "Clients",
+      "access": "write",
+      "curated": false,
+      "summary": "Give someone access to the client."
+    },
+    {
+      "name": "campaignmonitor_delete_client",
+      "group": "Clients",
+      "access": "write",
+      "curated": false,
+      "summary": "Permanently delete the connected client and ALL its lists, subscribers, campaigns and reports."
+    },
+    {
+      "name": "campaignmonitor_delete_person",
+      "group": "Clients",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a person's access to the client."
+    },
+    {
+      "name": "campaignmonitor_get_client_primary_contact",
+      "group": "Clients",
+      "access": "read",
+      "curated": false,
+      "summary": "The client's primary contact: { EmailAddress }."
+    },
+    {
+      "name": "campaignmonitor_list_people",
+      "group": "Clients",
+      "access": "read",
+      "curated": false,
+      "summary": "People (users) with access to the client: [{ EmailAddress, Name, AccessLevel, Status }]."
+    },
+    {
+      "name": "campaignmonitor_set_client_basics",
+      "group": "Clients",
+      "access": "write",
+      "curated": false,
+      "summary": "Update the client's company name, country and time zone."
+    },
+    {
+      "name": "campaignmonitor_set_client_monthly_billing",
+      "group": "Clients",
+      "access": "write",
+      "curated": false,
+      "summary": "Put the client on monthly billing."
+    },
+    {
+      "name": "campaignmonitor_set_client_payg_billing",
+      "group": "Clients",
+      "access": "write",
+      "curated": false,
+      "summary": "Put the client on pay-as-you-go billing with your markup."
+    },
+    {
+      "name": "campaignmonitor_set_client_primary_contact",
+      "group": "Clients",
+      "access": "write",
+      "curated": false,
+      "summary": "Make an existing person (campaignmonitor_list_people) the client's primary contact."
+    },
+    {
+      "name": "campaignmonitor_transfer_client_credits",
+      "group": "Clients",
+      "access": "write",
+      "curated": false,
+      "summary": "Move email credits between the account and the client (positive Credits gives the client credits, negative takes them back)."
+    },
+    {
+      "name": "campaignmonitor_update_person",
+      "group": "Clients",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a person's email, name, access level or password."
+    },
+    {
+      "name": "campaignmonitor_delete_campaign",
+      "group": "Campaigns",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a campaign (a draft or scheduled one will never send; a sent one loses its reports)."
+    },
+    {
+      "name": "campaignmonitor_get_campaign_lists_and_segments",
+      "group": "Campaigns",
+      "access": "read",
+      "curated": false,
+      "summary": "The lists and segments a campaign was (or will be) sent to: { Lists: [{ ListID, Name }], Segments: [{ ListID, SegmentID, Title }] }."
+    },
+    {
+      "name": "campaignmonitor_list_scheduled_campaigns",
+      "group": "Campaigns",
+      "access": "read",
+      "curated": false,
+      "summary": "Campaigns scheduled to send: [{ CampaignID, Name, Subject, DateScheduled, ScheduledTimeZone, FromName, FromEmail, ReplyTo, DateCreated, PreviewURL, PreviewTextURL, Tags }]."
+    },
+    {
+      "name": "campaignmonitor_list_tags",
+      "group": "Campaigns",
+      "access": "read",
+      "curated": false,
+      "summary": "Campaign tags in use: [{ Name, NumberOfCampaigns }]."
+    },
+    {
+      "name": "campaignmonitor_unschedule_campaign",
+      "group": "Campaigns",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel a scheduled send; the campaign goes back to being a draft (Code 341 if it isn't scheduled)."
+    },
+    {
+      "name": "campaignmonitor_add_segment_rule_group",
+      "group": "Segments",
+      "access": "write",
+      "curated": false,
+      "summary": "Add one more rule group to a segment (AND-ed with the existing groups)."
+    },
+    {
+      "name": "campaignmonitor_clear_segment_rules",
+      "group": "Segments",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove every rule from a segment (it then matches the whole list)."
+    },
+    {
+      "name": "campaignmonitor_delete_segment",
+      "group": "Segments",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a segment (subscribers are not affected)."
+    },
+    {
+      "name": "campaignmonitor_get_segment",
+      "group": "Segments",
+      "access": "read",
+      "curated": false,
+      "summary": "A segment's definition and size: { SegmentID, ListID, Title, ActiveSubscribers, RuleGroups }."
+    },
+    {
+      "name": "campaignmonitor_get_smart_email",
+      "group": "Transactional",
+      "access": "read",
+      "curated": false,
+      "summary": "A smart email's details, including Properties.Content.EmailVariables: the variable names to pass as Data when sending it."
+    },
+    {
+      "name": "campaignmonitor_get_transactional_message",
+      "group": "Transactional",
+      "access": "read",
+      "curated": false,
+      "summary": "One transactional message: status, recipient, the message itself (From, Subject, To, CC, BCC, Body, Data, attachment names) and, with statistics=true, every open and click."
+    },
+    {
+      "name": "campaignmonitor_get_transactional_statistics",
+      "group": "Transactional",
+      "access": "read",
+      "curated": false,
+      "summary": "Delivery totals for transactional email: { Sent, Bounces, Delivered, Opened, Clicked, Query }."
+    },
+    {
+      "name": "campaignmonitor_list_classic_email_groups",
+      "group": "Transactional",
+      "access": "read",
+      "curated": false,
+      "summary": "The Group labels used on classic transactional emails: [{ Group, CreatedAt }]."
+    },
+    {
+      "name": "campaignmonitor_list_list_segments",
+      "group": "Segments",
+      "access": "read",
+      "curated": false,
+      "summary": "The segments defined on one list: [{ ListID, SegmentID, Title }]."
+    },
+    {
+      "name": "campaignmonitor_list_segment_subscribers",
+      "group": "Segments",
+      "access": "read",
+      "curated": false,
+      "summary": "Active subscribers matching a segment: Results [{ EmailAddress, Name, ListJoinedDate, Date, State, CustomFields, ReadsEmailWith }]."
+    },
+    {
+      "name": "campaignmonitor_resend_transactional_message",
+      "group": "Transactional",
+      "access": "write",
+      "curated": false,
+      "summary": "Send a transactional message again (only when its CanBeResent is true)."
+    },
+    {
+      "name": "campaignmonitor_update_segment",
+      "group": "Segments",
+      "access": "write",
+      "curated": false,
+      "summary": "Rename a segment and/or replace ALL its rules (RuleGroups, when given, replaces every existing group)."
+    },
+    {
+      "name": "campaignmonitor_copy_journey",
+      "group": "Journeys",
+      "access": "write",
+      "curated": false,
+      "summary": "Copy a journey to a list in another (or the same) client."
+    },
+    {
+      "name": "campaignmonitor_get_campaign_email_client_usage",
+      "group": "Campaign reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Which email clients opened a sent campaign: [{ Client, Version, Percentage, Subscribers }]."
+    },
+    {
+      "name": "campaignmonitor_list_campaign_recipients",
+      "group": "Campaign reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Everyone a campaign was sent to: Results [{ EmailAddress, ListID }]."
+    },
+    {
+      "name": "campaignmonitor_list_campaign_spam_complaints",
+      "group": "Campaign reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Who marked a campaign as spam: Results [{ EmailAddress, ListID, Date }]."
+    },
+    {
+      "name": "campaignmonitor_list_campaign_unsubscribes",
+      "group": "Campaign reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Who unsubscribed from a campaign: Results [{ EmailAddress, ListID, Date, IPAddress }]."
+    },
+    {
+      "name": "campaignmonitor_list_journey_email_bounces",
+      "group": "Journeys",
+      "access": "read",
+      "curated": false,
+      "summary": "Bounces of a journey email: Results [{ EmailAddress, BounceType (Hard | Soft), Date, Reason }]."
+    },
+    {
+      "name": "campaignmonitor_list_journey_email_clicks",
+      "group": "Journeys",
+      "access": "read",
+      "curated": false,
+      "summary": "Clicks in a journey email: Results [{ EmailAddress, URL, Date, IPAddress, Latitude, Longitude, City, Region, CountryCode, CountryName }]."
+    },
+    {
+      "name": "campaignmonitor_list_journey_email_opens",
+      "group": "Journeys",
+      "access": "read",
+      "curated": false,
+      "summary": "Opens of a journey email: Results [{ EmailAddress, Date, IPAddress, Latitude, Longitude, City, Region, CountryCode, CountryName }]."
+    },
+    {
+      "name": "campaignmonitor_list_journey_email_recipients",
+      "group": "Journeys",
+      "access": "read",
+      "curated": false,
+      "summary": "Who a journey email was sent to, by send date: Results [{ EmailAddress, SentDate }]."
+    },
+    {
+      "name": "campaignmonitor_list_journey_email_unsubscribes",
+      "group": "Journeys",
+      "access": "read",
+      "curated": false,
+      "summary": "Unsubscribes from a journey email: Results [{ EmailAddress, Date, IPAddress }]."
+    },
+    {
+      "name": "campaignmonitor_activate_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Turn a deactivated webhook back on (webhooks are deactivated automatically after a week of failures)."
+    },
+    {
+      "name": "campaignmonitor_copy_template",
+      "group": "Templates",
+      "access": "write",
+      "curated": false,
+      "summary": "Copy a template to another client in the account."
+    },
+    {
+      "name": "campaignmonitor_create_template",
+      "group": "Templates",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an email template from hosted HTML."
+    },
+    {
+      "name": "campaignmonitor_create_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Have Campaign Monitor POST subscriber changes on a list to a URL."
+    },
+    {
+      "name": "campaignmonitor_deactivate_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Pause a webhook without deleting it."
+    },
+    {
+      "name": "campaignmonitor_delete_list",
+      "group": "Lists",
+      "access": "write",
+      "curated": false,
+      "summary": "Permanently delete a list and all its subscribers, segments and custom fields."
+    },
+    {
+      "name": "campaignmonitor_delete_template",
+      "group": "Templates",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a template."
+    },
+    {
+      "name": "campaignmonitor_delete_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a list webhook."
+    },
+    {
+      "name": "campaignmonitor_get_list",
+      "group": "Lists",
+      "access": "read",
+      "curated": false,
+      "summary": "A list's settings: { ListID, Title, ConfirmedOptIn, UnsubscribeSetting, UnsubscribePage, ConfirmationSuccessPage }."
+    },
+    {
+      "name": "campaignmonitor_get_template",
+      "group": "Templates",
+      "access": "read",
+      "curated": false,
+      "summary": "A template: { TemplateID, Name, PreviewURL, ScreenshotURL }."
+    },
+    {
+      "name": "campaignmonitor_list_webhooks",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "A list's webhooks: [{ WebhookID, Events, Url, Status, PayloadFormat }]."
+    },
+    {
+      "name": "campaignmonitor_test_webhook",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Send a sample payload to a webhook's URL to check it responds (an error here means the URL failed)."
+    },
+    {
+      "name": "campaignmonitor_update_list",
+      "group": "Lists",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a list's settings."
+    },
+    {
+      "name": "campaignmonitor_update_template",
+      "group": "Templates",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace a template's name and HTML."
+    },
+    {
+      "name": "campaignmonitor_add_sending_domain",
+      "group": "Sending domains",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a domain to send from."
+    },
+    {
+      "name": "campaignmonitor_copy_sending_domain",
+      "group": "Sending domains",
+      "access": "write",
+      "curated": false,
+      "summary": "Copy a VERIFIED sending domain from the connected client to another client in the same account."
+    },
+    {
+      "name": "campaignmonitor_create_custom_field",
+      "group": "Custom fields",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a custom field to a list."
+    },
+    {
+      "name": "campaignmonitor_delete_custom_field",
+      "group": "Custom fields",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a custom field, its values on every subscriber, and segment rules that use it."
+    },
+    {
+      "name": "campaignmonitor_delete_sending_domain",
+      "group": "Sending domains",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a sending domain + DKIM selector from the client."
+    },
+    {
+      "name": "campaignmonitor_list_sending_domains",
+      "group": "Sending domains",
+      "access": "read",
+      "curated": false,
+      "summary": "The client's sending domains and their DNS authentication status: [{ SendingDomain, Selector, PublicKey, DNSRecords { DKIM, DMARC, SPF } } where each record has { Validation, Key, Value } to add at the DNS host]."
+    },
+    {
+      "name": "campaignmonitor_update_custom_field",
+      "group": "Custom fields",
+      "access": "write",
+      "curated": false,
+      "summary": "Rename a custom field and/or change its preference-center visibility."
+    },
+    {
+      "name": "campaignmonitor_update_custom_field_options",
+      "group": "Custom fields",
+      "access": "write",
+      "curated": false,
+      "summary": "Set the options of a MultiSelectOne / MultiSelectMany custom field."
+    },
+    {
+      "name": "campaignmonitor_verify_sending_domain",
+      "group": "Sending domains",
+      "access": "write",
+      "curated": false,
+      "summary": "Re-check a sending domain's DNS records now and update its verification status."
+    },
+    {
+      "name": "campaignmonitor_suppress_emails",
+      "group": "Suppression",
+      "access": "write",
+      "curated": false,
+      "summary": "Add email addresses to the client's suppression list so no campaign or journey email reaches them."
+    },
+    {
+      "name": "campaignmonitor_unsuppress_email",
+      "group": "Suppression",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove one address from the client's suppression list (it does NOT resubscribe them to any list)."
+    },
+    {
+      "name": "campaignmonitor_publish_event",
+      "group": "Events",
+      "access": "write",
+      "curated": false,
+      "summary": "Fire a custom event for a subscriber (e.g. \"Purchased\") to start journeys whose trigger is \"Subscriber activity\" with that event name."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Subscriber joined",
+      "description": "Someone joins a list through a form, an import, the API or a confirmation click."
+    },
+    {
+      "label": "Subscriber updated",
+      "description": "A subscriber's name, email address or custom fields change."
+    },
+    {
+      "label": "Subscriber deactivated",
+      "description": "A subscriber unsubscribes, hard bounces, marks an email as spam or is deleted."
+    },
+    {
+      "label": "Subscriber unsubscribed",
+      "description": "Someone opts out of a list."
+    },
+    {
+      "label": "Subscriber bounced",
+      "description": "A subscriber is removed from a list after their address bounces."
+    },
+    {
+      "label": "Subscriber awaiting confirmation",
+      "description": "Someone signs up to a double opt-in list but hasn't confirmed yet."
+    },
+    {
+      "label": "Campaign sent",
+      "description": "A campaign finishes going out to its lists and segments."
+    },
+    {
+      "label": "Campaign opened",
+      "description": "A recipient opens a sent campaign."
+    },
+    {
+      "label": "Campaign link clicked",
+      "description": "A recipient clicks a link in a sent campaign."
+    },
+    {
+      "label": "Campaign email bounced",
+      "description": "A campaign email bounces, hard or soft."
+    },
+    {
+      "label": "Unsubscribed from a campaign",
+      "description": "A recipient uses the unsubscribe link in a campaign."
+    },
+    {
+      "label": "Campaign marked as spam",
+      "description": "A recipient reports a campaign as spam."
+    }
+  ],
+  "fields": [
+    {
+      "label": "Campaign Monitor API key",
+      "required": true
+    },
+    {
+      "label": "Client ID (only for a client API key)",
+      "required": false
+    }
+  ],
+  "docsUrl": "https://help.campaignmonitor.com/s/article/api-keys",
+  "prompts": [
+    {
+      "prompt": "Why has priya@lumenlabs.io stopped getting our newsletter",
+      "tools": [
+        "get_lists_for_email",
+        "get_subscriber_history",
+        "list_suppressions"
+      ],
+      "answer": "Priya's address is on your suppression list after a hard bounce on October 9, so the newsletter stopped reaching her. She is still subscribed to the Newsletter list, so no emails have been sent since."
+    },
+    {
+      "prompt": "Import these 800 webinar attendees into the Events list with their company as a custom field",
+      "tools": [
+        "list_lists",
+        "list_custom_fields",
+        "import_subscribers"
+      ],
+      "answer": "Done. 800 webinar attendees were imported into the Events list, each with a Company custom field filled in. 12 rows were already subscribed and got updated, and the other 788 are new."
+    },
+    {
+      "prompt": "How did Tuesday's spring sale campaign do, and which links got the most clicks",
+      "tools": [
+        "list_sent_campaigns",
+        "get_campaign_summary",
+        "list_campaign_clicks"
+      ],
+      "answer": "Tuesday's spring sale campaign went to 14,200 people: 31% opened it and 4.6% clicked. The top link was the Shop the Sale button with 412 clicks. The size guide link got 138."
+    },
+    {
+      "prompt": "Draft the October newsletter from our Monthly template for the VIP segment and send me a test",
+      "tools": [
+        "list_templates",
+        "list_segments",
+        "create_campaign_from_template",
+        "send_campaign_preview"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Campaign Monitor?",
+      "a": "Yes. Awwtomation hosts a Campaign Monitor MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Campaign Monitor to Claude?",
+      "a": "Connect Campaign Monitor in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Campaign Monitor with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Campaign Monitor. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Campaign Monitor?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Where do I find the Campaign Monitor API key Awwtomation asks for?",
+      "a": "Under Account settings → API keys. In Campaign Monitor, click your profile picture (top right), choose Account settings, then API keys, then Show API key (or Generate API key if none exists yet); you need full access to see it. The key doesn't expire, there is no app or redirect URL to set up, and Awwtomation stores it encrypted server-side so your AI client never sees it."
+    },
+    {
+      "q": "Can I connect a Campaign Monitor client API key instead of the account key?",
+      "a": "Yes, with its Client ID. A client's own API key reaches only that client and can't list clients, so fill in the optional Client ID field as well; the ID is on the same API keys page. On a client key the account-level tools (listing or creating clients, administrators, billing details, the primary contact and embedded sessions) are not available."
+    },
+    {
+      "q": "How does Awwtomation handle a Campaign Monitor agency account with several clients?",
+      "a": "One client per Awwtomation workspace. An account API key lists every client in the account, and in the same connect step an agency can pick several clients and assign each one to its own Awwtomation workspace. Each connection is pinned to its client: the ClientID is filled in from the connection on every call, so a workspace can't reach another client's lists, subscribers or campaigns."
+    }
+  ]
+}

@@ -1,0 +1,1323 @@
+{
+  "slug": "todoist",
+  "name": "Todoist",
+  "logo": "/connections/todoist.svg",
+  "category": "ops",
+  "categoryLabel": "Operations",
+  "color": "#e44232",
+  "seoTitle": "Todoist MCP Server: Connect Todoist to Claude & ChatGPT",
+  "description": "Hosted Todoist MCP server for Claude, ChatGPT and Cursor. Tasks, projects, sections, comments, labels, filters. Read-only to start, free plan.",
+  "h1": "Todoist MCP server",
+  "tagline": "Tasks, projects, sections, comments, labels, filters, reminders and team workspaces in the Todoist account you connect.",
+  "heroSub": "Ask what is due today, add a week of tasks from one message, push what slipped to next week, file tasks into the right project and section, and review what got done, in the Todoist account you already use.",
+  "answer": "Yes, Todoist works with MCP. Connect Todoist to Awwtomation with the API key or token Todoist issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 164 Todoist tools, read-only until you allow writes.",
+  "intro": [
+    "Every operation in the Todoist API, REST and Sync alike, with the everyday task tools loaded by default and the rest, from workspaces and sharing to templates, backups and insights, one search away.",
+    "Teams use it to keep projects, people and schedules moving without switching tabs: the assistant reads Todoist, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "In Todoist open Settings, then Integrations, then the Developer tab, click Copy API token and paste it into Awwtomation. It works on every Todoist plan and needs no app or approval. Awwtomation checks whose account it is and locks the connection to it.",
+  "boundaryStep": "Adding, completing, moving and deleting tasks, projects and labels are writes and wait until an owner or admin allows write actions; new connections start read-only. Deleting a task or project in Todoist is permanent, so keep teammates who only plan on read-only.",
+  "stats": {
+    "tools": 164,
+    "read": 72,
+    "write": 92,
+    "groups": 23,
+    "triggers": 14
+  },
+  "groups": [
+    "Workspaces",
+    "Projects",
+    "Tasks",
+    "Reminders",
+    "Labels",
+    "Sections",
+    "User",
+    "Filters",
+    "Sharing",
+    "Comments",
+    "Views",
+    "Insights"
+  ],
+  "tools": [
+    {
+      "name": "todoist_archive_project",
+      "group": "Projects",
+      "access": "write",
+      "curated": true,
+      "summary": "Marks a project as archived."
+    },
+    {
+      "name": "todoist_close_task",
+      "group": "Tasks",
+      "access": "write",
+      "curated": true,
+      "summary": "Complete a task the way the Todoist apps do: a normal task is marked done (with its subtasks); a recurring task moves to its next date instead."
+    },
+    {
+      "name": "todoist_create_project",
+      "group": "Projects",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a new project and returns it"
+    },
+    {
+      "name": "todoist_create_task",
+      "group": "Tasks",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a new task."
+    },
+    {
+      "name": "todoist_delete_task",
+      "group": "Tasks",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete a task and all of its subtasks."
+    },
+    {
+      "name": "todoist_filter_tasks",
+      "group": "Tasks",
+      "access": "read",
+      "curated": true,
+      "summary": "Active tasks matching a Todoist filter query, the same syntax as the apps' filters: today, overdue, tomorrow, 7 days, no date, p1, #Project, ##Project (with sub-projects), /Section, @label, assigned to: me, search: word, combined with & (and), | (or), ! (not) and parentheses."
+    },
+    {
+      "name": "todoist_get_project",
+      "group": "Projects",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns a project object related to the given ID"
+    },
+    {
+      "name": "todoist_get_project_full",
+      "group": "Projects",
+      "access": "read",
+      "curated": true,
+      "summary": "A project with everything in it in one call: the project, its sections, its active tasks, its collaborators and its comment count."
+    },
+    {
+      "name": "todoist_get_task",
+      "group": "Tasks",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns a single active (non-completed) task by ID"
+    },
+    {
+      "name": "todoist_list_completed_tasks",
+      "group": "Tasks",
+      "access": "read",
+      "curated": true,
+      "summary": "Completed tasks whose completion time falls between since and until (at most 3 months apart), newest first, optionally only in one project, section, parent task or workspace, or matching filter_query."
+    },
+    {
+      "name": "todoist_list_project_collaborators",
+      "group": "Projects",
+      "access": "read",
+      "curated": true,
+      "summary": "Get all collaborators for a given project."
+    },
+    {
+      "name": "todoist_list_projects",
+      "group": "Projects",
+      "access": "read",
+      "curated": true,
+      "summary": "Get all active user projects, optionally filtered by folder or workspace."
+    },
+    {
+      "name": "todoist_list_tasks",
+      "group": "Tasks",
+      "access": "read",
+      "curated": true,
+      "summary": "Get all active tasks for the user."
+    },
+    {
+      "name": "todoist_move_task",
+      "group": "Tasks",
+      "access": "write",
+      "curated": true,
+      "summary": "Moves task to another project, section or parent."
+    },
+    {
+      "name": "todoist_quick_add_task",
+      "group": "Tasks",
+      "access": "write",
+      "curated": true,
+      "summary": "Add a task from one line of natural language, parsed exactly like the Todoist apps' Quick Add: dates (today, tomorrow at 5pm, every monday), #Project, /Section, @label, p1 to p4, +assignee, {deadline} and // description."
+    },
+    {
+      "name": "todoist_reopen_task",
+      "group": "Tasks",
+      "access": "write",
+      "curated": true,
+      "summary": "Reopens a task."
+    },
+    {
+      "name": "todoist_search_completed_tasks",
+      "group": "Tasks",
+      "access": "read",
+      "curated": true,
+      "summary": "Full-text search over the user's completed tasks."
+    },
+    {
+      "name": "todoist_update_project",
+      "group": "Projects",
+      "access": "write",
+      "curated": true,
+      "summary": "Updates a project and returns it."
+    },
+    {
+      "name": "todoist_update_task",
+      "group": "Tasks",
+      "access": "write",
+      "curated": true,
+      "summary": "Updates an existing task."
+    },
+    {
+      "name": "todoist_create_reminder",
+      "group": "Reminders",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a new reminder for a task."
+    },
+    {
+      "name": "todoist_create_label",
+      "group": "Labels",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a personal label."
+    },
+    {
+      "name": "todoist_create_section",
+      "group": "Sections",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a new section"
+    },
+    {
+      "name": "todoist_get_productivity_stats",
+      "group": "User",
+      "access": "read",
+      "curated": true,
+      "summary": "Get comprehensive productivity statistics for the authenticated user."
+    },
+    {
+      "name": "todoist_get_user",
+      "group": "User",
+      "access": "read",
+      "curated": true,
+      "summary": "Get information about the currently authenticated user."
+    },
+    {
+      "name": "todoist_list_labels",
+      "group": "Labels",
+      "access": "read",
+      "curated": true,
+      "summary": "Get all user labels."
+    },
+    {
+      "name": "todoist_list_sections",
+      "group": "Sections",
+      "access": "read",
+      "curated": true,
+      "summary": "Get all active sections for the user, optionally filtered by project or workspace."
+    },
+    {
+      "name": "todoist_list_filters",
+      "group": "Filters",
+      "access": "read",
+      "curated": true,
+      "summary": "The user's saved personal filters: id, name, query (Todoist filter syntax), color, order and whether each is a favorite."
+    },
+    {
+      "name": "todoist_create_comment",
+      "group": "Comments",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a new comment on a project or task and returns it."
+    },
+    {
+      "name": "todoist_list_comments",
+      "group": "Comments",
+      "access": "read",
+      "curated": true,
+      "summary": "Get all comments for a given task or project."
+    },
+    {
+      "name": "todoist_add_tasks",
+      "group": "Composites",
+      "access": "write",
+      "curated": true,
+      "summary": "Add up to 50 tasks in one call (one Todoist request): each with its own content, project, section, parent, due date in words (due_string: \"tomorrow at 5pm\"), deadline, priority (\"p1\" most urgent) and labels."
+    },
+    {
+      "name": "todoist_complete_tasks",
+      "group": "Composites",
+      "access": "write",
+      "curated": true,
+      "summary": "Complete up to 100 tasks in one call (one Todoist request), the way the apps do: a normal task is marked done with its subtasks, a recurring task moves to its next date."
+    },
+    {
+      "name": "todoist_get_overview",
+      "group": "Composites",
+      "access": "read",
+      "curated": true,
+      "summary": "What is on the user's plate now: overdue tasks and today's tasks (Todoist's own today | overdue filter), grouped by project with project names, plus how many active projects there are."
+    },
+    {
+      "name": "todoist_sync_commands",
+      "group": "Sync",
+      "access": "write",
+      "curated": true,
+      "summary": "Run up to 100 Sync commands in one request, in order: for example create a project and add tasks to it in one go, using temp_id to refer to the new project."
+    },
+    {
+      "name": "todoist_list_activities",
+      "group": "Activity",
+      "access": "read",
+      "curated": true,
+      "summary": "Get activity logs."
+    },
+    {
+      "name": "todoist_accept_workspace_invitation",
+      "group": "Workspaces",
+      "access": "write",
+      "curated": false,
+      "summary": "Accept a workspace invitation."
+    },
+    {
+      "name": "todoist_create_workspace",
+      "group": "Workspaces",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new workspace and returns it."
+    },
+    {
+      "name": "todoist_delete_workspace",
+      "group": "Workspaces",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a workspace."
+    },
+    {
+      "name": "todoist_delete_workspace_invitation",
+      "group": "Workspaces",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a workspace invitation."
+    },
+    {
+      "name": "todoist_get_workspace",
+      "group": "Workspaces",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a workspace by ID."
+    },
+    {
+      "name": "todoist_get_workspace_members_activity",
+      "group": "Workspaces",
+      "access": "read",
+      "curated": false,
+      "summary": "Each workspace member with their task activity (active, completed and overdue counts)."
+    },
+    {
+      "name": "todoist_get_workspace_plan_details",
+      "group": "Workspaces",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists details of the workspace's current plan and usage"
+    },
+    {
+      "name": "todoist_invite_workspace_users",
+      "group": "Workspaces",
+      "access": "write",
+      "curated": false,
+      "summary": "Invites users to a workspace by email."
+    },
+    {
+      "name": "todoist_join_workspace",
+      "group": "Workspaces",
+      "access": "write",
+      "curated": false,
+      "summary": "Join a workspace via link or via workspace ID, if the user can auto-join the workspace by domain."
+    },
+    {
+      "name": "todoist_leave_workspace",
+      "group": "Workspaces",
+      "access": "write",
+      "curated": false,
+      "summary": "Leave a workspace."
+    },
+    {
+      "name": "todoist_list_all_workspace_invitations",
+      "group": "Workspaces",
+      "access": "read",
+      "curated": false,
+      "summary": "Return a list containing details of all pending invitation to a workspace."
+    },
+    {
+      "name": "todoist_list_workspace_active_projects",
+      "group": "Workspaces",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all active workspace projects, including those visible but not joined by the user."
+    },
+    {
+      "name": "todoist_list_workspace_archived_projects",
+      "group": "Workspaces",
+      "access": "read",
+      "curated": false,
+      "summary": "Return archived projects in a workspace."
+    },
+    {
+      "name": "todoist_list_workspace_invitations",
+      "group": "Workspaces",
+      "access": "read",
+      "curated": false,
+      "summary": "Return a list of user emails who have a pending invitation to a workspace."
+    },
+    {
+      "name": "todoist_list_workspace_user_tasks",
+      "group": "Workspaces",
+      "access": "read",
+      "curated": false,
+      "summary": "The tasks assigned to one member of a workspace."
+    },
+    {
+      "name": "todoist_list_workspace_users",
+      "group": "Workspaces",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all workspace_users for a given workspace if workspace_id is provided."
+    },
+    {
+      "name": "todoist_list_workspaces",
+      "group": "Workspaces",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all workspaces where the user is a member."
+    },
+    {
+      "name": "todoist_reject_workspace_invitation",
+      "group": "Workspaces",
+      "access": "write",
+      "curated": false,
+      "summary": "Reject a workspace invitation."
+    },
+    {
+      "name": "todoist_remove_workspace_user",
+      "group": "Workspaces",
+      "access": "write",
+      "curated": false,
+      "summary": "Removes an user from a workspace."
+    },
+    {
+      "name": "todoist_resend_workspace_invitation",
+      "group": "Workspaces",
+      "access": "write",
+      "curated": false,
+      "summary": "Resend a Workspace Invitation."
+    },
+    {
+      "name": "todoist_update_workspace",
+      "group": "Workspaces",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an existing workspace and returns it."
+    },
+    {
+      "name": "todoist_update_workspace_logo",
+      "group": "Workspaces",
+      "access": "write",
+      "curated": false,
+      "summary": "Set a workspace's logo image, or remove it with delete true."
+    },
+    {
+      "name": "todoist_update_workspace_sidebar_preference",
+      "group": "Workspaces",
+      "access": "write",
+      "curated": false,
+      "summary": "Update user sidebar preference."
+    },
+    {
+      "name": "todoist_update_workspace_user_role",
+      "group": "Workspaces",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a workspace user's role."
+    },
+    {
+      "name": "todoist_complete_recurring_task",
+      "group": "Tasks",
+      "access": "write",
+      "curated": false,
+      "summary": "Complete a recurring task."
+    },
+    {
+      "name": "todoist_complete_task_fully",
+      "group": "Tasks",
+      "access": "write",
+      "curated": false,
+      "summary": "Complete task."
+    },
+    {
+      "name": "todoist_count_archived_projects",
+      "group": "Projects",
+      "access": "read",
+      "curated": false,
+      "summary": "How many archived projects the user has, optionally only in one workspace or only the ones the user joined."
+    },
+    {
+      "name": "todoist_delete_project",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a project and all of its sections and tasks."
+    },
+    {
+      "name": "todoist_get_completed_counts",
+      "group": "Tasks",
+      "access": "read",
+      "curated": false,
+      "summary": "How many completed tasks each active project, section and parent task holds (and archived sections per project)."
+    },
+    {
+      "name": "todoist_get_project_permissions",
+      "group": "Projects",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of all the available roles and the associated actions they can perform in a project."
+    },
+    {
+      "name": "todoist_join_project",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "_Only used for workspaces_ This endpoint is used to join a workspace project by a workspace_user and is only usable by the workspace user."
+    },
+    {
+      "name": "todoist_leave_project",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Leave a project."
+    },
+    {
+      "name": "todoist_list_archived_projects",
+      "group": "Projects",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the user's archived projects."
+    },
+    {
+      "name": "todoist_list_completed_tasks_by_due_date",
+      "group": "Tasks",
+      "access": "read",
+      "curated": false,
+      "summary": "Completed tasks whose DUE date falls between since and until (at most 6 weeks apart), optionally only in one project, section, parent task or workspace, or matching filter_query."
+    },
+    {
+      "name": "todoist_move_project",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Move a project."
+    },
+    {
+      "name": "todoist_search_projects",
+      "group": "Projects",
+      "access": "read",
+      "curated": false,
+      "summary": "Search active user projects by name."
+    },
+    {
+      "name": "todoist_unarchive_project",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Marks a previously archived project as active again."
+    },
+    {
+      "name": "todoist_clear_reminder_locations",
+      "group": "Reminders",
+      "access": "write",
+      "curated": false,
+      "summary": "Clear locations."
+    },
+    {
+      "name": "todoist_create_location_reminder",
+      "group": "Reminders",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new location reminder for a task."
+    },
+    {
+      "name": "todoist_delete_location_reminder",
+      "group": "Reminders",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a location reminder by ID."
+    },
+    {
+      "name": "todoist_delete_reminder",
+      "group": "Reminders",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a reminder by ID."
+    },
+    {
+      "name": "todoist_get_location_reminder",
+      "group": "Reminders",
+      "access": "read",
+      "curated": false,
+      "summary": "Return a single location reminder by ID."
+    },
+    {
+      "name": "todoist_get_reminder",
+      "group": "Reminders",
+      "access": "read",
+      "curated": false,
+      "summary": "Return a single reminder by ID."
+    },
+    {
+      "name": "todoist_list_location_reminders",
+      "group": "Reminders",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all active location reminders."
+    },
+    {
+      "name": "todoist_list_reminder_locations",
+      "group": "Reminders",
+      "access": "read",
+      "curated": false,
+      "summary": "The saved places location reminders can use (name, latitude, longitude)."
+    },
+    {
+      "name": "todoist_list_reminders",
+      "group": "Reminders",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all active reminders."
+    },
+    {
+      "name": "todoist_update_location_reminder",
+      "group": "Reminders",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an existing location reminder."
+    },
+    {
+      "name": "todoist_update_reminder",
+      "group": "Reminders",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an existing reminder."
+    },
+    {
+      "name": "todoist_archive_section",
+      "group": "Sections",
+      "access": "write",
+      "curated": false,
+      "summary": "Marks a section as archived."
+    },
+    {
+      "name": "todoist_delete_label",
+      "group": "Labels",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a personal label."
+    },
+    {
+      "name": "todoist_delete_section",
+      "group": "Sections",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete the section and all of its tasks"
+    },
+    {
+      "name": "todoist_get_label",
+      "group": "Labels",
+      "access": "read",
+      "curated": false,
+      "summary": "Return a personal label by ID."
+    },
+    {
+      "name": "todoist_get_notification_settings",
+      "group": "User",
+      "access": "read",
+      "curated": false,
+      "summary": "Which notification types the user gets by email and push."
+    },
+    {
+      "name": "todoist_get_section",
+      "group": "Sections",
+      "access": "read",
+      "curated": false,
+      "summary": "Return the section for the given section ID"
+    },
+    {
+      "name": "todoist_get_user_plan_limits",
+      "group": "User",
+      "access": "read",
+      "curated": false,
+      "summary": "What the user's plan allows now and on the next plan: max projects, sections, tasks per project, labels, filters, collaborators, upload size, reminders, comments, activity log and more."
+    },
+    {
+      "name": "todoist_get_user_settings",
+      "group": "User",
+      "access": "read",
+      "curated": false,
+      "summary": "The user's reminder and completion-sound settings."
+    },
+    {
+      "name": "todoist_list_shared_labels",
+      "group": "Labels",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a set of unique strings containing shared labels from active tasks."
+    },
+    {
+      "name": "todoist_move_section",
+      "group": "Sections",
+      "access": "write",
+      "curated": false,
+      "summary": "Move a section."
+    },
+    {
+      "name": "todoist_remove_shared_label",
+      "group": "Labels",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove the given shared label from all active tasks"
+    },
+    {
+      "name": "todoist_rename_shared_label",
+      "group": "Labels",
+      "access": "write",
+      "curated": false,
+      "summary": "Rename the given shared label from all active tasks"
+    },
+    {
+      "name": "todoist_search_labels",
+      "group": "Labels",
+      "access": "read",
+      "curated": false,
+      "summary": "Search user labels by name."
+    },
+    {
+      "name": "todoist_search_sections",
+      "group": "Sections",
+      "access": "read",
+      "curated": false,
+      "summary": "Search active sections by name, optionally filtered by project or workspace."
+    },
+    {
+      "name": "todoist_unarchive_section",
+      "group": "Sections",
+      "access": "write",
+      "curated": false,
+      "summary": "Marks a section as active again."
+    },
+    {
+      "name": "todoist_update_karma_goals",
+      "group": "User",
+      "access": "write",
+      "curated": false,
+      "summary": "Update karma goals."
+    },
+    {
+      "name": "todoist_update_label",
+      "group": "Labels",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a personal label."
+    },
+    {
+      "name": "todoist_update_notification_setting",
+      "group": "User",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a notification delivery preference."
+    },
+    {
+      "name": "todoist_update_section",
+      "group": "Sections",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a section."
+    },
+    {
+      "name": "todoist_update_user",
+      "group": "User",
+      "access": "write",
+      "curated": false,
+      "summary": "Update user's properties."
+    },
+    {
+      "name": "todoist_update_user_settings",
+      "group": "User",
+      "access": "write",
+      "curated": false,
+      "summary": "Update user settings."
+    },
+    {
+      "name": "todoist_accept_project_invitation",
+      "group": "Sharing",
+      "access": "write",
+      "curated": false,
+      "summary": "Accept an invitation to join a shared project."
+    },
+    {
+      "name": "todoist_change_project_collaborator_role",
+      "group": "Sharing",
+      "access": "write",
+      "curated": false,
+      "summary": "Change project role."
+    },
+    {
+      "name": "todoist_create_filter",
+      "group": "Filters",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a filter."
+    },
+    {
+      "name": "todoist_create_workspace_filter",
+      "group": "Filters",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a workspace filter."
+    },
+    {
+      "name": "todoist_delete_filter",
+      "group": "Filters",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a personal filter."
+    },
+    {
+      "name": "todoist_delete_project_invitation",
+      "group": "Sharing",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an invitation to join a shared project."
+    },
+    {
+      "name": "todoist_delete_workspace_filter",
+      "group": "Filters",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a workspace filter."
+    },
+    {
+      "name": "todoist_get_role_actions",
+      "group": "Sharing",
+      "access": "read",
+      "curated": false,
+      "summary": "Which actions each project role (creator, admin, read_write, edit_only, complete_only, read_only) may perform."
+    },
+    {
+      "name": "todoist_list_shared_project_collaborators",
+      "group": "Sharing",
+      "access": "read",
+      "curated": false,
+      "summary": "Everyone the user shares projects with (id, name, email) and, per project, each collaborator's state (active, invited...) and role."
+    },
+    {
+      "name": "todoist_list_workspace_filters",
+      "group": "Filters",
+      "access": "read",
+      "curated": false,
+      "summary": "Filters shared in the user's workspaces (team filters): id, workspace_id, name, query, color, order."
+    },
+    {
+      "name": "todoist_reject_project_invitation",
+      "group": "Sharing",
+      "access": "write",
+      "curated": false,
+      "summary": "Reject an invitation to join a shared project."
+    },
+    {
+      "name": "todoist_remove_project_collaborator",
+      "group": "Sharing",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a collaborator."
+    },
+    {
+      "name": "todoist_share_project",
+      "group": "Sharing",
+      "access": "write",
+      "curated": false,
+      "summary": "Share a project with another user."
+    },
+    {
+      "name": "todoist_update_filter",
+      "group": "Filters",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a filter."
+    },
+    {
+      "name": "todoist_update_workspace_filter",
+      "group": "Filters",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a workspace filter."
+    },
+    {
+      "name": "todoist_add_comment_reaction",
+      "group": "Comments",
+      "access": "write",
+      "curated": false,
+      "summary": "Adds the authenticated user's reaction to a task or project comment and returns the updated comment."
+    },
+    {
+      "name": "todoist_delete_comment",
+      "group": "Comments",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a comment by ID"
+    },
+    {
+      "name": "todoist_delete_view_options",
+      "group": "Views",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete view option."
+    },
+    {
+      "name": "todoist_get_comment",
+      "group": "Comments",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a single comment by ID"
+    },
+    {
+      "name": "todoist_list_project_view_defaults",
+      "group": "Views",
+      "access": "read",
+      "curated": false,
+      "summary": "Each project's default view (mode, grouping, sorting) that new viewers see."
+    },
+    {
+      "name": "todoist_list_user_item_orders",
+      "group": "Views",
+      "access": "read",
+      "curated": false,
+      "summary": "The user's own task orderings (for example the Today and Upcoming order): one entry per task with its order_key."
+    },
+    {
+      "name": "todoist_list_view_options",
+      "group": "Views",
+      "access": "read",
+      "curated": false,
+      "summary": "Saved view customizations (grouping, sorting, filtering, list/board/calendar mode) for Today, Upcoming, projects, labels and filters."
+    },
+    {
+      "name": "todoist_remove_comment_reaction",
+      "group": "Comments",
+      "access": "write",
+      "curated": false,
+      "summary": "Removes the authenticated user's reaction from a task or project comment."
+    },
+    {
+      "name": "todoist_set_project_view_defaults",
+      "group": "Views",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the default view options for a project."
+    },
+    {
+      "name": "todoist_set_view_options",
+      "group": "Views",
+      "access": "write",
+      "curated": false,
+      "summary": "Set a view option."
+    },
+    {
+      "name": "todoist_update_comment",
+      "group": "Comments",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a comment by ID and returns its content"
+    },
+    {
+      "name": "todoist_update_user_item_order",
+      "group": "Views",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an user item order."
+    },
+    {
+      "name": "todoist_analyze_project_health",
+      "group": "Insights",
+      "access": "write",
+      "curated": false,
+      "summary": "Ask Todoist to assess a project's health again now."
+    },
+    {
+      "name": "todoist_get_project_activity_stats",
+      "group": "Insights",
+      "access": "read",
+      "curated": false,
+      "summary": "Daily (and optionally weekly) counts of one kind of event in a project, for example completed tasks over the last weeks."
+    },
+    {
+      "name": "todoist_get_project_health",
+      "group": "Insights",
+      "access": "read",
+      "curated": false,
+      "summary": "Todoist's health assessment of a project (status such as on track or at risk, with the reasons), from the last analysis."
+    },
+    {
+      "name": "todoist_get_project_health_context",
+      "group": "Insights",
+      "access": "read",
+      "curated": false,
+      "summary": "The data a project health assessment is based on: task counts, overdue and recent activity."
+    },
+    {
+      "name": "todoist_get_project_progress",
+      "group": "Insights",
+      "access": "read",
+      "curated": false,
+      "summary": "How far along a project is: completed and active task counts and the share done."
+    },
+    {
+      "name": "todoist_get_workspace_insights",
+      "group": "Insights",
+      "access": "read",
+      "curated": false,
+      "summary": "Progress and health for the projects in a workspace."
+    },
+    {
+      "name": "todoist_create_folder",
+      "group": "Folders",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new folder in the given workspace."
+    },
+    {
+      "name": "todoist_create_project_from_template_file",
+      "group": "Templates",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new project from a template file."
+    },
+    {
+      "name": "todoist_delete_folder",
+      "group": "Folders",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a folder."
+    },
+    {
+      "name": "todoist_export_project_template_file",
+      "group": "Templates",
+      "access": "read",
+      "curated": false,
+      "summary": "A project as a Todoist template CSV (its sections and tasks), returned as text."
+    },
+    {
+      "name": "todoist_export_project_template_url",
+      "group": "Templates",
+      "access": "read",
+      "curated": false,
+      "summary": "A link to download a project as a Todoist template file."
+    },
+    {
+      "name": "todoist_get_folder",
+      "group": "Folders",
+      "access": "read",
+      "curated": false,
+      "summary": "Return the folder for the given folder ID."
+    },
+    {
+      "name": "todoist_import_template_file_into_project",
+      "group": "Templates",
+      "access": "write",
+      "curated": false,
+      "summary": "Import a template file (a Todoist template CSV, for example one from export_project_template_file) into an existing project: its sections and tasks are added."
+    },
+    {
+      "name": "todoist_import_template_into_project",
+      "group": "Templates",
+      "access": "write",
+      "curated": false,
+      "summary": "Import a saved template into an existing project."
+    },
+    {
+      "name": "todoist_list_folders",
+      "group": "Folders",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all folders for a workspace."
+    },
+    {
+      "name": "todoist_list_notifications",
+      "group": "Notifications",
+      "access": "read",
+      "curated": false,
+      "summary": "The user's in-app notifications (shares, assignments, comments, completions, invitations...), newest first, with live_notifications_last_read_id: the last one marked read."
+    },
+    {
+      "name": "todoist_mark_all_notifications_read",
+      "group": "Notifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Mark all as read."
+    },
+    {
+      "name": "todoist_mark_notifications_read",
+      "group": "Notifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Mark as read."
+    },
+    {
+      "name": "todoist_mark_notifications_unread",
+      "group": "Notifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Mark as unread."
+    },
+    {
+      "name": "todoist_set_last_read_notification",
+      "group": "Notifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Set last known."
+    },
+    {
+      "name": "todoist_update_folder",
+      "group": "Folders",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an existing folder."
+    },
+    {
+      "name": "todoist_get_subscription_info",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "Return the current user's subscription state."
+    },
+    {
+      "name": "todoist_get_usage_billing_state",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "Read the caller's usage-billing credit state for a product."
+    },
+    {
+      "name": "todoist_get_usage_billing_summary",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "Total the caller's settled usage over a window."
+    },
+    {
+      "name": "todoist_list_usage_billing_history",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "List the caller's usage-billing ledger entries, newest first."
+    },
+    {
+      "name": "todoist_delete_upload",
+      "group": "Uploads",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an uploaded file."
+    },
+    {
+      "name": "todoist_disable_forwarding_email",
+      "group": "Emails",
+      "access": "write",
+      "curated": false,
+      "summary": "Disable the current email to a Todoist object"
+    },
+    {
+      "name": "todoist_get_backup_download_link",
+      "group": "Backups",
+      "access": "read",
+      "curated": false,
+      "summary": "A download link for one backup archive (a zip of the account's data)."
+    },
+    {
+      "name": "todoist_get_id_mappings",
+      "group": "IDs",
+      "access": "read",
+      "curated": false,
+      "summary": "Translates IDs from v1 to v2 or vice versa."
+    },
+    {
+      "name": "todoist_get_moved_ids",
+      "group": "IDs",
+      "access": "read",
+      "curated": false,
+      "summary": "New ids for objects that were moved."
+    },
+    {
+      "name": "todoist_get_or_create_forwarding_email",
+      "group": "Emails",
+      "access": "write",
+      "curated": false,
+      "summary": "Get or create an email to a Todoist object, currently only projects and tasks are supported."
+    },
+    {
+      "name": "todoist_list_backups",
+      "group": "Backups",
+      "access": "read",
+      "curated": false,
+      "summary": "The automatic backups Todoist keeps of the account (version and url per backup, newest first)."
+    },
+    {
+      "name": "todoist_sync_read",
+      "group": "Sync",
+      "access": "read",
+      "curated": false,
+      "summary": "Read any Todoist data in one call through the Sync endpoint: pass resource_types, for example [\"projects\", \"items\", \"sections\", \"labels\"], or [\"all\"]."
+    },
+    {
+      "name": "todoist_upload_file",
+      "group": "Uploads",
+      "access": "write",
+      "curated": false,
+      "summary": "Upload a file (image, PDF, document, up to the plan's upload_limit_mb) to attach to a comment."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Task added",
+      "description": "A task is added to one of your projects, by you or a collaborator."
+    },
+    {
+      "label": "Task completed",
+      "description": "A task is checked off, including each occurrence of a recurring task."
+    },
+    {
+      "label": "Task updated",
+      "description": "A task's name, due date, priority, labels or description changes."
+    },
+    {
+      "label": "Task reopened",
+      "description": "A completed task is reopened."
+    },
+    {
+      "label": "Task deleted",
+      "description": "A task is deleted."
+    },
+    {
+      "label": "Task overdue",
+      "description": "A task passes its due date without being completed."
+    },
+    {
+      "label": "Comment added",
+      "description": "Someone comments on a task or a project."
+    },
+    {
+      "label": "Project added",
+      "description": "A new project is created or shared with you."
+    },
+    {
+      "label": "Project archived",
+      "description": "A project is archived."
+    },
+    {
+      "label": "Section added",
+      "description": "A new section is added to a project."
+    },
+    {
+      "label": "Label created",
+      "description": "A new personal label is created."
+    },
+    {
+      "label": "Filter created",
+      "description": "A new saved filter is created."
+    }
+  ],
+  "fields": [
+    {
+      "label": "API token",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://www.todoist.com/help/articles/find-your-api-token-Jpzx9IIlB",
+  "prompts": [
+    {
+      "prompt": "What is overdue or due today in Todoist? Group it by project and tell me what to do first",
+      "tools": [
+        "get_overview"
+      ],
+      "answer": "You have 4 overdue tasks and 3 due today. Work holds most of it: send invoice (3 days late) and review contract. Personal has the dentist booking. Start with the invoice, since it's been waiting longest."
+    },
+    {
+      "prompt": "Add milk, eggs and coffee beans to my Groceries project, all due tomorrow",
+      "tools": [
+        "list_projects",
+        "add_tasks"
+      ],
+      "answer": "Done. Milk, eggs and coffee beans are added to your Groceries project, each due tomorrow. The project now has 6 open tasks."
+    },
+    {
+      "prompt": "Move everything overdue in my Work project to next Monday",
+      "tools": [
+        "filter_tasks",
+        "update_task"
+      ],
+      "answer": "Done. The 7 overdue tasks in your Work project are rescheduled to next Monday. They include the budget review, Q4 report and client follow up. Tasks already due later were not touched."
+    },
+    {
+      "prompt": "Mark the three tasks about the launch email as done",
+      "tools": [
+        "filter_tasks",
+        "complete_tasks"
+      ]
+    },
+    {
+      "prompt": "What did I finish last week, and which projects did most of it come from?",
+      "tools": [
+        "list_completed_tasks",
+        "list_projects"
+      ]
+    },
+    {
+      "prompt": "Create a saved filter called Urgent this week for p1 tasks due in the next seven days",
+      "tools": [
+        "create_filter"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Todoist?",
+      "a": "Yes. Awwtomation hosts a Todoist MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Todoist to Claude?",
+      "a": "Connect Todoist in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Todoist with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Todoist. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Todoist?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What does Awwtomation need to connect a Todoist account?",
+      "a": "Your Todoist API token. In Todoist on the web or desktop, open Settings, then Integrations, then the Developer tab, and click Copy API token. Paste it into Awwtomation, which checks whose account it is, stores it encrypted and locks the connection to that account. Tokens work on every plan, Todoist reviews nothing, and the token never reaches your AI client. If you later issue a new token in Todoist, paste the new one."
+    },
+    {
+      "q": "Will the AI get task priorities right?",
+      "a": "Todoist's API counts priority the other way round from its apps: p1, the red and most urgent, is 4 in the API, and p4 is 1. Awwtomation accepts p1 to p4 in every tool and converts them, and every tool description says which way round it is, so a request for a p1 task lands as urgent and not as the lowest priority."
+    },
+    {
+      "q": "Can it add or complete many tasks at once?",
+      "a": "Yes. add_tasks adds up to 50 tasks in one call, each with its own project, section, due date in words such as tomorrow at 5pm, priority and labels, and answers with every new id. complete_tasks checks off up to 100 tasks the same way. For bigger or mixed changes, sync_commands runs up to 100 Todoist commands in one request, so a whole plan counts as a single call against Todoist's limits."
+    }
+  ]
+}

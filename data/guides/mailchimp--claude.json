@@ -1,0 +1,119 @@
+{
+  "server": "mailchimp",
+  "serverName": "Mailchimp",
+  "logo": "/connections/mailchimp.webp",
+  "color": "#a79100",
+  "client": "claude",
+  "clientName": "Claude",
+  "seoTitle": "Connect Mailchimp to Claude (MCP): Setup, Tools & Prompts",
+  "description": "Connect Mailchimp to Claude with one hosted MCP URL: read-only access, the full Mailchimp tool catalogue and tested prompts. Start free.",
+  "h1": "Connect Mailchimp to Claude",
+  "keyword": "how to connect mailchimp to claude",
+  "answer": "Connect Mailchimp in Awwtomation, add https://app.awwtomation.com/mcp to Claude as a remote MCP server with OAuth, approve the consent screen, then ask a read-only question. No local install; Mailchimp credentials stay on Awwtomation's server.",
+  "connectStep": "Paste your Mailchimp API key. No OAuth app is needed.",
+  "steps": [
+    {
+      "title": "Open Connectors",
+      "text": "In Claude (desktop app or claude.ai) go to Customize, then Connectors, click + and choose Add custom connector."
+    },
+    {
+      "title": "Paste the Awwtomation URL",
+      "text": "Paste the server URL exactly as shown and click Continue. Check the name Claude fills in. There is no token to create or paste.",
+      "code": {
+        "label": "Server URL",
+        "value": "https://app.awwtomation.com/mcp"
+      }
+    },
+    {
+      "title": "Pick automatic registration",
+      "text": "Leave the sign-in method on OAuth and pick Automatic registration (DCR) for the OAuth client. On some forms that option reads Register automatically. Then click Add. Awwtomation supports DCR, not CIMD."
+    },
+    {
+      "title": "Sign in and pick tools",
+      "text": "Claude opens the Awwtomation consent screen. Sign in and tick only the connectors this client should reach."
+    },
+    {
+      "title": "Ask a read-only question",
+      "text": "Start a chat, enable the connector from the tools menu and ask the first-check prompt below."
+    }
+  ],
+  "prompts": [
+    {
+      "role": "first_check",
+      "text": "How did last month's newsletter do compared with the one before?",
+      "tools": [
+        "mailchimp_get_campaigns",
+        "mailchimp_get_reports",
+        "mailchimp_get_reports_id"
+      ]
+    },
+    {
+      "role": "prompt",
+      "text": "List my audiences with member counts.",
+      "tools": [
+        "mailchimp_get_lists",
+        "mailchimp_get_lists_id"
+      ]
+    },
+    {
+      "role": "prompt",
+      "text": "Which store orders this quarter came from buyers not on the main audience?",
+      "tools": [
+        "mailchimp_get_ecommerce_stores",
+        "mailchimp_get_ecommerce_stores_id_orders",
+        "mailchimp_get_lists_id_members"
+      ]
+    },
+    {
+      "role": "prompt",
+      "text": "Which automations are running?",
+      "tools": [
+        "mailchimp_get_automations"
+      ]
+    }
+  ],
+  "nativePrompt": {
+    "text": "List my audiences with member counts. Turn the answer into a short brief I can paste into Slack.",
+    "why": "Claude is where a report becomes a brief for the team.",
+    "tools": [
+      "mailchimp_get_lists",
+      "mailchimp_get_lists_id"
+    ]
+  },
+  "writeExample": {
+    "text": "Tag every member of the Founders list who signed up this year as VIP.",
+    "tools": [
+      "mailchimp_get_lists",
+      "mailchimp_get_lists_id_members",
+      "mailchimp_post_list_member_tags"
+    ]
+  },
+  "multiAccount": "Each Mailchimp account needs its own connection.",
+  "troubleshooting": [
+    "Mailchimp tools are missing: the Awwtomation consent screen was approved without Mailchimp ticked. Sign in again from Claude and tick Mailchimp.",
+    "Answers come from the wrong Mailchimp account: the connection was authorized against another one. Ask Claude to run list_connections to see which Mailchimp account it reached.",
+    "Claude says it has no tool for the job: the tool sits outside the curated default set. Ask Claude to use mailchimp_search_tools to find it."
+  ],
+  "faq": [
+    {
+      "q": "Is there an official Mailchimp connector for Claude?",
+      "a": "Mailchimp's own AI options exist. Awwtomation adds several Mailchimp accounts behind one URL, read-only teammates, and Mailchimp next to every other tool you connect."
+    },
+    {
+      "q": "Can Claude change my Mailchimp data?",
+      "a": "Only if you allow it. Connections start read-only; write tools are switched on per client on the consent screen."
+    },
+    {
+      "q": "Can I connect more than one Mailchimp account?",
+      "a": "Each Mailchimp account needs its own connection. Every connection appears under one Awwtomation URL, so the assistant can compare accounts in one answer."
+    },
+    {
+      "q": "What does it cost?",
+      "a": "The Free plan covers read-only tools and two connections. Paid plans add workspaces, connections and write actions."
+    },
+    {
+      "q": "Which Claude plan do I need?",
+      "a": "Any Claude plan. Anthropic lists custom connectors on Free, Pro, Max, Ultra, Team and Enterprise. Free allows one, and Awwtomation only needs one. On Team and Enterprise, an Owner adds it under Organization settings, then Connectors, before members connect."
+    }
+  ]
+}

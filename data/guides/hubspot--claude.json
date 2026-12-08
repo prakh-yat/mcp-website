@@ -1,0 +1,121 @@
+{
+  "server": "hubspot",
+  "serverName": "HubSpot",
+  "logo": "/connections/hubspot.webp",
+  "color": "#ff5c35",
+  "client": "claude",
+  "clientName": "Claude",
+  "seoTitle": "Connect HubSpot to Claude (MCP): Setup, Tools & Prompts",
+  "description": "Connect HubSpot to Claude with one hosted MCP URL: read-only access, the full HubSpot tool catalogue and tested prompts. Start free.",
+  "h1": "Connect HubSpot to Claude",
+  "keyword": "claude hubspot integration",
+  "answer": "Connect HubSpot in Awwtomation, add https://app.awwtomation.com/mcp to Claude as a remote MCP server with OAuth, approve the consent screen, then ask a read-only question. No local install; HubSpot credentials stay on Awwtomation's server.",
+  "connectStep": "Create a Service Key in the HubSpot portal (Development > Keys > Service keys) with the scopes the agent needs and paste it in; a legacy Private App token also works. One connection reaches one portal.",
+  "steps": [
+    {
+      "title": "Open Connectors",
+      "text": "In Claude (desktop app or claude.ai) go to Customize, then Connectors, click + and choose Add custom connector."
+    },
+    {
+      "title": "Paste the Awwtomation URL",
+      "text": "Paste the server URL exactly as shown and click Continue. Check the name Claude fills in. There is no token to create or paste.",
+      "code": {
+        "label": "Server URL",
+        "value": "https://app.awwtomation.com/mcp"
+      }
+    },
+    {
+      "title": "Pick automatic registration",
+      "text": "Leave the sign-in method on OAuth and pick Automatic registration (DCR) for the OAuth client. On some forms that option reads Register automatically. Then click Add. Awwtomation supports DCR, not CIMD."
+    },
+    {
+      "title": "Sign in and pick tools",
+      "text": "Claude opens the Awwtomation consent screen. Sign in and tick only the connectors this client should reach."
+    },
+    {
+      "title": "Ask a read-only question",
+      "text": "Start a chat, enable the connector from the tools menu and ask the first-check prompt below."
+    }
+  ],
+  "prompts": [
+    {
+      "role": "first_check",
+      "text": "List my pipelines and stages, then show open deals by stage with total value.",
+      "tools": [
+        "hubspot_pipelines_list",
+        "hubspot_pipelines_stages_list",
+        "hubspot_deals_search"
+      ]
+    },
+    {
+      "role": "prompt",
+      "text": "Show deals stuck in the same stage for 30+ days, grouped by owner.",
+      "tools": [
+        "hubspot_deals_search",
+        "hubspot_owners_list"
+      ]
+    },
+    {
+      "role": "prompt",
+      "text": "How many contacts created this quarter came from each original source, and how many became deals?",
+      "tools": [
+        "hubspot_contacts_search",
+        "hubspot_deals_search"
+      ]
+    },
+    {
+      "role": "prompt",
+      "text": "Which open tickets belong to companies with a deal closing this month?",
+      "tools": [
+        "hubspot_tickets_search",
+        "hubspot_associations_list",
+        "hubspot_deals_search"
+      ]
+    }
+  ],
+  "nativePrompt": {
+    "text": "Show deals stuck in the same stage for 30+ days, grouped by owner. Turn the answer into a short brief I can paste into Slack.",
+    "why": "Claude is where a report becomes a brief for the team.",
+    "tools": [
+      "hubspot_deals_search",
+      "hubspot_owners_list"
+    ]
+  },
+  "writeExample": {
+    "text": "Create a data-hygiene list and add every contact with no associated company to it.",
+    "tools": [
+      "hubspot_contacts_search",
+      "hubspot_associations_list",
+      "hubspot_lists_create",
+      "hubspot_lists_memberships_add_update"
+    ]
+  },
+  "multiAccount": "Each HubSpot portal needs its own connection.",
+  "troubleshooting": [
+    "HubSpot tools are missing: the Awwtomation consent screen was approved without HubSpot ticked. Sign in again from Claude and tick HubSpot.",
+    "Answers come from the wrong HubSpot account: the connection was authorized against another one. Ask Claude to run list_connections to see which HubSpot account it reached.",
+    "Claude says it has no tool for the job: the tool sits outside the curated default set. Ask Claude to use hubspot_search_tools to find it."
+  ],
+  "faq": [
+    {
+      "q": "Is there an official HubSpot connector for Claude?",
+      "a": "HubSpot's own AI options exist. Awwtomation adds several HubSpot accounts behind one URL, read-only teammates, and HubSpot next to every other tool you connect."
+    },
+    {
+      "q": "Can Claude change my HubSpot data?",
+      "a": "Only if you allow it. Connections start read-only; write tools are switched on per client on the consent screen."
+    },
+    {
+      "q": "Can I connect more than one HubSpot account?",
+      "a": "Each HubSpot portal needs its own connection. Every connection appears under one Awwtomation URL, so the assistant can compare accounts in one answer."
+    },
+    {
+      "q": "What does it cost?",
+      "a": "The Free plan covers read-only tools and two connections. Paid plans add workspaces, connections and write actions."
+    },
+    {
+      "q": "Which Claude plan do I need?",
+      "a": "Any Claude plan. Anthropic lists custom connectors on Free, Pro, Max, Ultra, Team and Enterprise. Free allows one, and Awwtomation only needs one. On Team and Enterprise, an Owner adds it under Organization settings, then Connectors, before members connect."
+    }
+  ]
+}

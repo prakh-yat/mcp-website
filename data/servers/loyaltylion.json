@@ -1,0 +1,640 @@
+{
+  "slug": "loyaltylion",
+  "name": "LoyaltyLion",
+  "logo": "/connections/loyaltylion.webp",
+  "category": "ecom",
+  "categoryLabel": "Ecommerce",
+  "color": "#7533f2",
+  "seoTitle": "LoyaltyLion MCP Server: Connect to Claude & ChatGPT",
+  "description": "Hosted LoyaltyLion MCP server for Claude, ChatGPT and Cursor. Loyalty customers, points balances, rewards, orders, activities, referrals. Starts read-only.",
+  "h1": "LoyaltyLion MCP server",
+  "tagline": "Loyalty customers, points balances, rewards, orders, activities, referrals, webhooks, program setup and analytics for one LoyaltyLion program.",
+  "heroSub": "Look up what a customer has earned, give or remove points, redeem a reward and get the voucher code, see how your program is set up, and chart new members, points and loyalty revenue over time.",
+  "answer": "Yes, LoyaltyLion works with MCP. Connect LoyaltyLion to Awwtomation with the API key or token LoyaltyLion issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 67 LoyaltyLion tools, read-only until you allow writes.",
+  "intro": [
+    "Every Admin API and Headless API endpoint is here, from customers and transactions to reward redemption, referrals and exports, alongside LoyaltyLion's own read-only program setup and analytics. Jobs like a full customer overview by email and a points change with the balance before and after take one call.",
+    "Teams use it to run the store without switching tabs: the assistant reads LoyaltyLion, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "In LoyaltyLion, go to Manage, then API keys, and click Create API key. Tick the permissions you want the AI to have and copy the token, which is shown only once. Paste it here. There is no app to register and nothing to approve.",
+  "boundaryStep": "Changing a balance, redeeming a reward and approving an activity take effect the moment the AI calls them, and shoppers can see the result. To keep a connection to reading, tick only read permissions on the key or choose read-only access in Awwtomation. Each connection reaches one loyalty program.",
+  "stats": {
+    "tools": 67,
+    "read": 23,
+    "write": 44,
+    "groups": 12,
+    "triggers": 29
+  },
+  "groups": [
+    "Rewards",
+    "Customers",
+    "Program",
+    "Rules",
+    "Activities",
+    "Customer exports",
+    "Orders",
+    "Webhooks",
+    "Referrals",
+    "Reviews",
+    "Emails",
+    "Transactions"
+  ],
+  "tools": [
+    {
+      "name": "loyaltylion_disable_reward",
+      "group": "Rewards",
+      "access": "write",
+      "curated": true,
+      "summary": "Stops customers redeeming a reward across the program, right away."
+    },
+    {
+      "name": "loyaltylion_enable_reward",
+      "group": "Rewards",
+      "access": "write",
+      "curated": true,
+      "summary": "Makes a reward redeemable again across the program."
+    },
+    {
+      "name": "loyaltylion_list_available_rewards",
+      "group": "Rewards",
+      "access": "read",
+      "curated": true,
+      "summary": "The rewards one customer can redeem now, with id, title, point_cost and kind."
+    },
+    {
+      "name": "loyaltylion_redeem_reward",
+      "group": "Rewards",
+      "access": "write",
+      "curated": true,
+      "summary": "Redeems a reward for a customer and spends their points; the answer holds what they got, such as a voucher code."
+    },
+    {
+      "name": "loyaltylion_redeem_reward_for_customer",
+      "group": "Rewards",
+      "access": "write",
+      "curated": true,
+      "summary": "Redeem a reward for a customer by email or store id, and by the reward's id or title."
+    },
+    {
+      "name": "loyaltylion_refund_reward",
+      "group": "Rewards",
+      "access": "write",
+      "curated": true,
+      "summary": "Cancels a redeemed reward and gives the points back."
+    },
+    {
+      "name": "loyaltylion_add_customer_points",
+      "group": "Customers",
+      "access": "write",
+      "curated": true,
+      "summary": "Gives a customer points, approved at once."
+    },
+    {
+      "name": "loyaltylion_adjust_customer_points",
+      "group": "Customers",
+      "access": "write",
+      "curated": true,
+      "summary": "Add or remove a customer's points by email or store id."
+    },
+    {
+      "name": "loyaltylion_enroll_customer",
+      "group": "Customers",
+      "access": "write",
+      "curated": true,
+      "summary": "Joins an existing customer to the loyalty program."
+    },
+    {
+      "name": "loyaltylion_get_customer",
+      "group": "Customers",
+      "access": "read",
+      "curated": true,
+      "summary": "One customer in full by their store id: points, tier progress, claimed rewards, available rewards and rules, recent history, referral links and marketing consent."
+    },
+    {
+      "name": "loyaltylion_get_customer_overview",
+      "group": "Customers",
+      "access": "read",
+      "curated": true,
+      "summary": "Everything about one customer in one call, by email or store id: points balance, tier, enrollment, referral link, the rewards they can redeem now and their last transactions."
+    },
+    {
+      "name": "loyaltylion_initialize_customer_session",
+      "group": "Customers",
+      "access": "write",
+      "curated": true,
+      "summary": "Starts a shopper session and CREATES the customer if they do not exist yet, with the email given."
+    },
+    {
+      "name": "loyaltylion_list_customer_transactions",
+      "group": "Customers",
+      "access": "read",
+      "curated": true,
+      "summary": "One customer's points history: what they earned, spent, lost or had refunded."
+    },
+    {
+      "name": "loyaltylion_list_customers",
+      "group": "Customers",
+      "access": "read",
+      "curated": true,
+      "summary": "Find customers and read their points (points_approved, points_pending, points_spent), tier (loyalty_tier_membership), enrollment and referral link."
+    },
+    {
+      "name": "loyaltylion_remove_customer_points",
+      "group": "Customers",
+      "access": "write",
+      "curated": true,
+      "summary": "Takes points from a customer."
+    },
+    {
+      "name": "loyaltylion_update_customer",
+      "group": "Customers",
+      "access": "write",
+      "curated": true,
+      "summary": "Sets a customer's birthday (YYYY-MM-DD) or blocked (true stops them earning and redeeming)."
+    },
+    {
+      "name": "loyaltylion_get_analytics_metric",
+      "group": "Program",
+      "access": "read",
+      "curated": true,
+      "summary": "A time series for one analytics metric, by day, week or month."
+    },
+    {
+      "name": "loyaltylion_get_identity",
+      "group": "Program",
+      "access": "read",
+      "curated": true,
+      "summary": "Which LoyaltyLion program this connection reaches and which scopes it has."
+    },
+    {
+      "name": "loyaltylion_get_program_setup",
+      "group": "Program",
+      "access": "read",
+      "curated": true,
+      "summary": "How the loyalty program is set up: rules, rewards, tiers, points expiry and referral incentive."
+    },
+    {
+      "name": "loyaltylion_get_site_configuration",
+      "group": "Program",
+      "access": "read",
+      "curated": true,
+      "summary": "One site's program as shoppers see it: earning rules, rewards with their ids and costs, tiers and the referral incentive."
+    },
+    {
+      "name": "loyaltylion_list_official_tools",
+      "group": "Program",
+      "access": "read",
+      "curated": true,
+      "summary": "List the tools on LoyaltyLion's own AI server, with their inputs."
+    },
+    {
+      "name": "loyaltylion_list_sites",
+      "group": "Program",
+      "access": "read",
+      "curated": true,
+      "summary": "The sites (stores) in the program, with id, name, URL, platform, currencies and languages."
+    },
+    {
+      "name": "loyaltylion_read_official_tool",
+      "group": "Program",
+      "access": "read",
+      "curated": true,
+      "summary": "Call a read-only tool on LoyaltyLion's own AI server."
+    },
+    {
+      "name": "loyaltylion_create_activity",
+      "group": "Activities",
+      "access": "write",
+      "curated": true,
+      "summary": "Tells LoyaltyLion a customer did something, so a matching rule can award points."
+    },
+    {
+      "name": "loyaltylion_create_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Reports an order from a custom store so it can earn points."
+    },
+    {
+      "name": "loyaltylion_create_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": true,
+      "summary": "Subscribes a URL to an event."
+    },
+    {
+      "name": "loyaltylion_delete_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": true,
+      "summary": "Stops a webhook subscription."
+    },
+    {
+      "name": "loyaltylion_export_customers",
+      "group": "Customer exports",
+      "access": "read",
+      "curated": true,
+      "summary": "Export every customer, or those matching the date filters, to a file: use this instead of paging for a whole list."
+    },
+    {
+      "name": "loyaltylion_get_customer_export",
+      "group": "Customer exports",
+      "access": "read",
+      "curated": true,
+      "summary": "An export's status: pending, processing (progress shows rows so far), completed (download_url, a JSON Lines file, the link lasting six hours; read again for a new one), expired (seven days after completion) or failed."
+    },
+    {
+      "name": "loyaltylion_get_order",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "One order's payment, refund and cancellation status, with its payments and refunds."
+    },
+    {
+      "name": "loyaltylion_list_activities",
+      "group": "Activities",
+      "access": "read",
+      "curated": true,
+      "summary": "Things customers did that can earn points, across the program: rule, customer, value, state (pending, approved, declined, void, expired)."
+    },
+    {
+      "name": "loyaltylion_list_customer_exports",
+      "group": "Customer exports",
+      "access": "read",
+      "curated": true,
+      "summary": "Past and current customer exports with their status."
+    },
+    {
+      "name": "loyaltylion_list_orders",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "Orders LoyaltyLion knows about, with totals, payment, fulfillment, refund and cancellation status, and the customer."
+    },
+    {
+      "name": "loyaltylion_list_webhooks",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": true,
+      "summary": "Webhook subscriptions this credential created."
+    },
+    {
+      "name": "loyaltylion_update_activity",
+      "group": "Activities",
+      "access": "write",
+      "curated": true,
+      "summary": "Approves, declines or voids an activity, which awards or takes back its points."
+    },
+    {
+      "name": "loyaltylion_update_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Tells LoyaltyLion an order was paid, refunded or cancelled, which awards or takes back its points."
+    },
+    {
+      "name": "loyaltylion_create_unsubscribe",
+      "group": "Emails",
+      "access": "write",
+      "curated": true,
+      "summary": "Stops LoyaltyLion's loyalty emails to an address."
+    },
+    {
+      "name": "loyaltylion_list_unsubscribes",
+      "group": "Emails",
+      "access": "read",
+      "curated": true,
+      "summary": "Email addresses that opted out of loyalty emails."
+    },
+    {
+      "name": "loyaltylion_list_transactions",
+      "group": "Transactions",
+      "access": "read",
+      "curated": true,
+      "summary": "The points ledger for the whole program, newest first: every earn, spend, expiry and refund."
+    },
+    {
+      "name": "loyaltylion_redeem_cart_discount_voucher",
+      "group": "Rewards",
+      "access": "write",
+      "curated": false,
+      "summary": "Turns points into a voucher for money or percent off the cart."
+    },
+    {
+      "name": "loyaltylion_redeem_collection_discount_voucher",
+      "group": "Rewards",
+      "access": "write",
+      "curated": false,
+      "summary": "Turns points into a voucher for one collection."
+    },
+    {
+      "name": "loyaltylion_redeem_custom_reward",
+      "group": "Rewards",
+      "access": "write",
+      "curated": false,
+      "summary": "Redeems a custom reward your team fulfils."
+    },
+    {
+      "name": "loyaltylion_redeem_free_product",
+      "group": "Rewards",
+      "access": "write",
+      "curated": false,
+      "summary": "Adds a free product reward to a Shopify cart for points."
+    },
+    {
+      "name": "loyaltylion_redeem_free_shipping_voucher",
+      "group": "Rewards",
+      "access": "write",
+      "curated": false,
+      "summary": "Turns points into a free shipping voucher."
+    },
+    {
+      "name": "loyaltylion_redeem_gift_card",
+      "group": "Rewards",
+      "access": "write",
+      "curated": false,
+      "summary": "Turns points into a gift card."
+    },
+    {
+      "name": "loyaltylion_redeem_product_discount_voucher",
+      "group": "Rewards",
+      "access": "write",
+      "curated": false,
+      "summary": "Turns points into a voucher for one product."
+    },
+    {
+      "name": "loyaltylion_redeem_subscription_discount_voucher",
+      "group": "Rewards",
+      "access": "write",
+      "curated": false,
+      "summary": "Turns points into a discount on the customer's active subscription."
+    },
+    {
+      "name": "loyaltylion_redeem_subscription_product",
+      "group": "Rewards",
+      "access": "write",
+      "curated": false,
+      "summary": "Turns points into a product added to the customer's active subscription."
+    },
+    {
+      "name": "loyaltylion_refund_free_product",
+      "group": "Rewards",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancels a free product reward and gives the points back."
+    },
+    {
+      "name": "loyaltylion_set_customer_birthday",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Sets a customer's birthday, which can trigger a birthday rule."
+    },
+    {
+      "name": "loyaltylion_subscribe_customer_to_email_marketing",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Records that a customer agreed to marketing emails and syncs it to the store."
+    },
+    {
+      "name": "loyaltylion_create_webview_session",
+      "group": "Program",
+      "access": "write",
+      "curated": false,
+      "summary": "Makes a short-lived URL that shows the loyalty page, for embedding in a mobile app."
+    },
+    {
+      "name": "loyaltylion_complete_clickthrough_rule",
+      "group": "Rules",
+      "access": "write",
+      "curated": false,
+      "summary": "For a customer who followed a link."
+    },
+    {
+      "name": "loyaltylion_complete_custom_rule",
+      "group": "Rules",
+      "access": "write",
+      "curated": false,
+      "summary": "For a customer who did what a custom rule asks."
+    },
+    {
+      "name": "loyaltylion_complete_facebook_like_rule",
+      "group": "Rules",
+      "access": "write",
+      "curated": false,
+      "summary": "For a customer who liked your Facebook page."
+    },
+    {
+      "name": "loyaltylion_complete_instagram_follow_rule",
+      "group": "Rules",
+      "access": "write",
+      "curated": false,
+      "summary": "For a customer who followed you on Instagram."
+    },
+    {
+      "name": "loyaltylion_complete_tiktok_follow_rule",
+      "group": "Rules",
+      "access": "write",
+      "curated": false,
+      "summary": "For a customer who followed you on TikTok."
+    },
+    {
+      "name": "loyaltylion_complete_twitter_follow_rule",
+      "group": "Rules",
+      "access": "write",
+      "curated": false,
+      "summary": "For a customer who followed you on Twitter or X."
+    },
+    {
+      "name": "loyaltylion_create_customer_export",
+      "group": "Customer exports",
+      "access": "read",
+      "curated": false,
+      "summary": "Starts a background file of every customer, or those matching the date filters: use it instead of paging when you need them all."
+    },
+    {
+      "name": "loyaltylion_get_webhook",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "One webhook subscription."
+    },
+    {
+      "name": "loyaltylion_update_activity_by_merchant_id",
+      "group": "Activities",
+      "access": "write",
+      "curated": false,
+      "summary": "Approves, declines or voids an activity by the name and merchant_id it was tracked with."
+    },
+    {
+      "name": "loyaltylion_claim_referee_incentive",
+      "group": "Referrals",
+      "access": "write",
+      "curated": false,
+      "summary": "Gives a referred shopper their voucher."
+    },
+    {
+      "name": "loyaltylion_create_review",
+      "group": "Reviews",
+      "access": "write",
+      "curated": false,
+      "summary": "Reports a customer review from your own reviews app so review rules can award points."
+    },
+    {
+      "name": "loyaltylion_delete_review",
+      "group": "Reviews",
+      "access": "write",
+      "curated": false,
+      "summary": "Removes a reported review from LoyaltyLion."
+    },
+    {
+      "name": "loyaltylion_register_guest_referrer",
+      "group": "Referrals",
+      "access": "write",
+      "curated": false,
+      "summary": "Gives a shopper who is not a member their referral links, creating them as a guest."
+    },
+    {
+      "name": "loyaltylion_track_referral_share",
+      "group": "Referrals",
+      "access": "write",
+      "curated": false,
+      "summary": "Records that a customer shared their referral link, which can earn points."
+    },
+    {
+      "name": "loyaltylion_update_review",
+      "group": "Reviews",
+      "access": "write",
+      "curated": false,
+      "summary": "Changes a reported review."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Customer updated",
+      "description": "A customer's loyalty details change."
+    },
+    {
+      "label": "Customer joined the program",
+      "description": "A customer enrolls in the loyalty program."
+    },
+    {
+      "label": "Points earned",
+      "description": "A customer earns points."
+    },
+    {
+      "label": "Reward redeemed",
+      "description": "A customer redeems a reward."
+    },
+    {
+      "label": "Reward now within reach",
+      "description": "A customer has enough points for a reward."
+    },
+    {
+      "label": "Reward reminder due",
+      "description": "A customer who can redeem a reward is due a reminder."
+    },
+    {
+      "label": "Tier upgraded",
+      "description": "A customer moves up a tier."
+    },
+    {
+      "label": "Tier downgraded",
+      "description": "A customer moves down a tier."
+    },
+    {
+      "label": "Close to the next tier",
+      "description": "A customer nears a tier upgrade."
+    },
+    {
+      "label": "Referral completed",
+      "description": "A referral a customer made goes through."
+    },
+    {
+      "label": "Earning rule completed",
+      "description": "A customer completes an earning rule."
+    },
+    {
+      "label": "Customer now at risk",
+      "description": "A customer moves into the At Risk segment."
+    }
+  ],
+  "fields": [
+    {
+      "label": "API key",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://developers.loyaltylion.com/api-reference/authentication/api-keys",
+  "prompts": [
+    {
+      "prompt": "What's jane@example.com's points balance and tier, and what can she redeem right now?",
+      "tools": [
+        "get_customer_overview"
+      ],
+      "answer": "Jane has 1,240 points and sits in the Gold tier. She can redeem a $10 voucher for 500 points, free shipping for 300, or a $25 voucher for 1,000."
+    },
+    {
+      "prompt": "How is our loyalty program set up: earning rules, rewards, tiers and points expiry?",
+      "tools": [
+        "get_program_setup"
+      ],
+      "answer": "Customers earn 1 point per dollar and 100 for signing up. Rewards run from $5 off at 250 points to $25 at 1,000. There are 3 tiers, Bronze, Silver and Gold, and points expire after 12 months."
+    },
+    {
+      "prompt": "How many new members and how much loyalty revenue did we get each month this year?",
+      "tools": [
+        "get_analytics_metric"
+      ],
+      "answer": "This year you added 1,860 members, ranging from 110 in January to 240 in October. Loyalty revenue totals $286,000, with the best month October at $34,200."
+    },
+    {
+      "prompt": "Add 500 points to jane@example.com as an apology for her late order",
+      "tools": [
+        "adjust_customer_points"
+      ]
+    },
+    {
+      "prompt": "Redeem the $5 off reward for Jane and give me the voucher code",
+      "tools": [
+        "redeem_reward_for_customer"
+      ]
+    },
+    {
+      "prompt": "Export everyone whose loyalty record changed since September 1 and give me the file",
+      "tools": [
+        "export_customers"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for LoyaltyLion?",
+      "a": "Yes. Awwtomation hosts a LoyaltyLion MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect LoyaltyLion to Claude?",
+      "a": "Connect LoyaltyLion in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use LoyaltyLion with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick LoyaltyLion. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in LoyaltyLion?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What do I need to connect LoyaltyLion?",
+      "a": "One API key. In LoyaltyLion go to Manage, then API keys, click Create API key, tick the permissions and copy the token straight away, since LoyaltyLion shows it only once. Paste it into Awwtomation. There is no app to register and nothing to approve. Do not use the older token and secret from Settings: LoyaltyLion ends support for them on January 10, 2027, and they reach only part of the API."
+    },
+    {
+      "q": "Which permissions should I tick on the key?",
+      "a": "Tick every read and write permission if the AI should be able to change points, redeem rewards and report orders. Tick only the read ones for a key that can look but not touch. Add write_configuration only if the AI may turn rewards on and off. You can change a key's permissions at any time in LoyaltyLion without reconnecting, and a tool that needs a missing one says which."
+    },
+    {
+      "q": "Can the AI see my program setup and analytics?",
+      "a": "Yes, on LoyaltyLion's Classic plan and above. Program setup covers earning rules, rewards, tiers, points expiry and the referral incentive. Analytics gives a time series by day, week or month for members, points, orders, revenue, rewards and customer lifetime value. Both come from LoyaltyLion's own read-only AI server through the same key. On the Plus plan the AI can also read your audit log."
+    }
+  ]
+}

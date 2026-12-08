@@ -1,0 +1,982 @@
+{
+  "slug": "facebook",
+  "name": "Facebook",
+  "logo": "/connections/facebook.svg",
+  "category": "content",
+  "categoryLabel": "Content & AI media",
+  "color": "#0866ff",
+  "seoTitle": "Facebook MCP Server: Connect Facebook to Claude & ChatGPT",
+  "description": "Hosted Facebook MCP server for Claude and ChatGPT. Posts, Reels, Stories, the Messenger inbox, comments, reviews and lead form submissions from your Page.",
+  "h1": "Facebook MCP server",
+  "tagline": "Posts, Reels, Stories, the Messenger inbox, comments, reviews and lead form submissions from your Page.",
+  "heroSub": "Publish and schedule posts, photos and videos, reply to comments as the Page, work the Messenger inbox, pull lead form submissions, and track how each post performed.",
+  "answer": "Yes, Facebook works with MCP. Connect Facebook to Awwtomation with a browser sign-in (OAuth), then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 116 Facebook tools, read-only until you allow writes.",
+  "intro": [
+    "Every publishing, messaging, moderation, insights and lead tool the connection exposes, plus the webhooks and polled checks you can trigger workflows on.",
+    "Teams use it to research, create and publish content without switching tabs: the assistant reads Facebook, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "Create an app at developers.facebook.com/apps, add Facebook Login, and add the callback URL to its Valid OAuth Redirect URIs. Paste the App ID and App Secret, authorize in-browser, then pick your Pages and workspace.",
+  "boundaryStep": "When a client signs in, tick Facebook on the Awwtomation consent screen only if it should publish. Deleting a post, banning a commenter or replying in Messenger happens as soon as the AI calls it. Keep reporting teammates on read-only; the long tail stays searchable.",
+  "stats": {
+    "tools": 116,
+    "read": 70,
+    "write": 46,
+    "groups": 13,
+    "triggers": 21
+  },
+  "groups": [
+    "Messaging",
+    "Page",
+    "Posts",
+    "Videos",
+    "Photos",
+    "Comments",
+    "Leads",
+    "Stories",
+    "Account",
+    "Insights",
+    "Reels",
+    "Events"
+  ],
+  "tools": [
+    {
+      "name": "facebook_get_messenger_user_profile",
+      "group": "Messaging",
+      "access": "read",
+      "curated": true,
+      "summary": "Look up the public profile of someone who has messaged the Page, by their PSID."
+    },
+    {
+      "name": "facebook_list_conversation_messages",
+      "group": "Messaging",
+      "access": "read",
+      "curated": true,
+      "summary": "List the messages inside one Messenger thread, newest first."
+    },
+    {
+      "name": "facebook_list_conversations",
+      "group": "Messaging",
+      "access": "read",
+      "curated": true,
+      "summary": "List the Page's Messenger inbox threads, most recently updated first."
+    },
+    {
+      "name": "facebook_send_message",
+      "group": "Messaging",
+      "access": "write",
+      "curated": true,
+      "summary": "Send a Messenger message from the Page to one person."
+    },
+    {
+      "name": "facebook_block_users",
+      "group": "Page",
+      "access": "write",
+      "curated": true,
+      "summary": "Ban one or more people from commenting on or messaging this Page."
+    },
+    {
+      "name": "facebook_get_page",
+      "group": "Page",
+      "access": "read",
+      "curated": true,
+      "summary": "Read the connected Facebook Page's own profile: name, username, vanity link, about/description, category, follower and fan counts, star rating, contact details, address, opening hours, publish state, verification, profile picture, cover photo, and the linked Instagram professional account (if any)."
+    },
+    {
+      "name": "facebook_get_page_settings",
+      "group": "Page",
+      "access": "read",
+      "curated": true,
+      "summary": "List the Page's controllable settings as { setting, value } rows, for example USERS_CAN_POST, USERS_CAN_COMMENT, USERS_CAN_MESSAGE, MODERATE_CONTENT and the profanity filter."
+    },
+    {
+      "name": "facebook_list_page_roles",
+      "group": "Page",
+      "access": "read",
+      "curated": true,
+      "summary": "List the people who have a role on this Page, with the role name (ADMINISTRATOR, EDITOR, MODERATOR, ADVERTISER, ANALYST) and the New Page Experience task list."
+    },
+    {
+      "name": "facebook_update_page",
+      "group": "Page",
+      "access": "write",
+      "curated": true,
+      "summary": "Update the connected Page's profile."
+    },
+    {
+      "name": "facebook_update_page_setting",
+      "group": "Page",
+      "access": "write",
+      "curated": true,
+      "summary": "Turn one Page setting on or off."
+    },
+    {
+      "name": "facebook_create_post",
+      "group": "Posts",
+      "access": "write",
+      "curated": true,
+      "summary": "Publish a post to the Page's timeline: plain text, a link, a multi-photo post, or a scheduled/draft post."
+    },
+    {
+      "name": "facebook_delete_post",
+      "group": "Posts",
+      "access": "write",
+      "curated": true,
+      "summary": "Permanently delete a post from the Page."
+    },
+    {
+      "name": "facebook_get_post",
+      "group": "Posts",
+      "access": "read",
+      "curated": true,
+      "summary": "Read one post in full, including its attachments and its comment/reaction totals."
+    },
+    {
+      "name": "facebook_like_object",
+      "group": "Posts",
+      "access": "write",
+      "curated": true,
+      "summary": "Like a post, photo, video or comment AS THE PAGE."
+    },
+    {
+      "name": "facebook_list_page_feed",
+      "group": "Posts",
+      "access": "read",
+      "curated": true,
+      "summary": "Read the Page's feed: everything that appears on the Page's timeline, including posts made by the Page and (where allowed) visitor posts."
+    },
+    {
+      "name": "facebook_list_post_attachments",
+      "group": "Posts",
+      "access": "read",
+      "curated": true,
+      "summary": "Read a post's attachments, the image, video, shared link or album behind it, including the source URL of each media item and the sub-attachments of a multi-photo post."
+    },
+    {
+      "name": "facebook_list_post_reactions",
+      "group": "Posts",
+      "access": "read",
+      "curated": true,
+      "summary": "List who reacted to a post and with which reaction."
+    },
+    {
+      "name": "facebook_list_post_shares",
+      "group": "Posts",
+      "access": "read",
+      "curated": true,
+      "summary": "List the posts that re-shared this post."
+    },
+    {
+      "name": "facebook_list_published_posts",
+      "group": "Posts",
+      "access": "read",
+      "curated": true,
+      "summary": "Only the posts the Page has actually PUBLISHED, no drafts, no scheduled posts, no visitor posts."
+    },
+    {
+      "name": "facebook_list_scheduled_posts",
+      "group": "Posts",
+      "access": "read",
+      "curated": true,
+      "summary": "List posts that are queued to publish later."
+    },
+    {
+      "name": "facebook_list_tagged_posts",
+      "group": "Posts",
+      "access": "read",
+      "curated": true,
+      "summary": "Posts by other people or Pages that @-mention this Page."
+    },
+    {
+      "name": "facebook_list_visitor_posts",
+      "group": "Posts",
+      "access": "read",
+      "curated": true,
+      "summary": "Posts other people have written ON this Page's timeline (only present when the Page allows visitor posts)."
+    },
+    {
+      "name": "facebook_update_post",
+      "group": "Posts",
+      "access": "write",
+      "curated": true,
+      "summary": "Edit a post the Page owns: change its text, hide or unhide it, reschedule it, or publish a scheduled post immediately."
+    },
+    {
+      "name": "facebook_delete_video",
+      "group": "Videos",
+      "access": "write",
+      "curated": true,
+      "summary": "Permanently delete a video and its timeline post."
+    },
+    {
+      "name": "facebook_get_video",
+      "group": "Videos",
+      "access": "read",
+      "curated": true,
+      "summary": "Read one video, including its processing `status` (check status.video_status == \"ready\" before sharing a link), its permalink and its view counts."
+    },
+    {
+      "name": "facebook_list_live_videos",
+      "group": "Videos",
+      "access": "read",
+      "curated": true,
+      "summary": "List the Page's live broadcasts, past and present."
+    },
+    {
+      "name": "facebook_list_page_videos",
+      "group": "Videos",
+      "access": "read",
+      "curated": true,
+      "summary": "List the Page's videos."
+    },
+    {
+      "name": "facebook_update_video",
+      "group": "Videos",
+      "access": "write",
+      "curated": true,
+      "summary": "Edit a video's title, description, thumbnail or embeddability."
+    },
+    {
+      "name": "facebook_upload_video",
+      "group": "Videos",
+      "access": "write",
+      "curated": true,
+      "summary": "Post a video to the Page from a PUBLIC VIDEO URL, Facebook downloads the file itself, so there is no upload step."
+    },
+    {
+      "name": "facebook_add_photo_to_album",
+      "group": "Photos",
+      "access": "write",
+      "curated": true,
+      "summary": "Add a photo to an existing album from a public image URL."
+    },
+    {
+      "name": "facebook_create_album",
+      "group": "Photos",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a new photo album on the Page."
+    },
+    {
+      "name": "facebook_delete_photo",
+      "group": "Photos",
+      "access": "write",
+      "curated": true,
+      "summary": "Permanently delete a photo and the timeline post that carries it."
+    },
+    {
+      "name": "facebook_get_photo",
+      "group": "Photos",
+      "access": "read",
+      "curated": true,
+      "summary": "Read one photo, including every stored resolution in `images` and the id of the timeline post it produced."
+    },
+    {
+      "name": "facebook_list_albums",
+      "group": "Photos",
+      "access": "read",
+      "curated": true,
+      "summary": "List the Page's photo albums (including the automatic ones such as Timeline Photos, Profile Pictures and Cover Photos)."
+    },
+    {
+      "name": "facebook_list_page_photos",
+      "group": "Photos",
+      "access": "read",
+      "curated": true,
+      "summary": "List photos on the Page."
+    },
+    {
+      "name": "facebook_update_photo",
+      "group": "Photos",
+      "access": "write",
+      "curated": true,
+      "summary": "Edit a photo's caption or its accessibility alt text."
+    },
+    {
+      "name": "facebook_upload_photo",
+      "group": "Photos",
+      "access": "write",
+      "curated": true,
+      "summary": "Post a photo to the Page from a PUBLIC IMAGE URL, Facebook downloads the file itself, so there is no upload step and no file handling."
+    },
+    {
+      "name": "facebook_create_comment",
+      "group": "Comments",
+      "access": "write",
+      "curated": true,
+      "summary": "Comment AS THE PAGE on a post, photo, video or live video, or REPLY to a comment by passing that comment's id as object_id."
+    },
+    {
+      "name": "facebook_delete_comment",
+      "group": "Comments",
+      "access": "write",
+      "curated": true,
+      "summary": "Permanently delete a comment (and its replies)."
+    },
+    {
+      "name": "facebook_get_comment",
+      "group": "Comments",
+      "access": "read",
+      "curated": true,
+      "summary": "Read one comment in full, including whether the Page may hide it or reply privately to it."
+    },
+    {
+      "name": "facebook_list_comments",
+      "group": "Comments",
+      "access": "read",
+      "curated": true,
+      "summary": "Read the comments on any object, a post, photo, video, live video, or ANOTHER COMMENT."
+    },
+    {
+      "name": "facebook_send_private_reply",
+      "group": "Comments",
+      "access": "write",
+      "curated": true,
+      "summary": "Reply to a public COMMENT with a PRIVATE Messenger message from the Page, the standard way to move a complaint or an order question out of the comment thread."
+    },
+    {
+      "name": "facebook_update_comment",
+      "group": "Comments",
+      "access": "write",
+      "curated": true,
+      "summary": "Edit or MODERATE a comment."
+    },
+    {
+      "name": "facebook_get_lead",
+      "group": "Leads",
+      "access": "read",
+      "curated": true,
+      "summary": "Read a single lead by id, the shape a leadgen webhook hands you."
+    },
+    {
+      "name": "facebook_list_form_leads",
+      "group": "Leads",
+      "access": "read",
+      "curated": true,
+      "summary": "Download the leads submitted through one lead form, newest first."
+    },
+    {
+      "name": "facebook_list_leadgen_forms",
+      "group": "Leads",
+      "access": "read",
+      "curated": true,
+      "summary": "List the lead ad forms attached to this Page, with each form's question set and how many leads it has collected."
+    },
+    {
+      "name": "facebook_list_page_stories",
+      "group": "Stories",
+      "access": "read",
+      "curated": true,
+      "summary": "List the Page's Stories from the last 24 hours (Facebook deletes them after that)."
+    },
+    {
+      "name": "facebook_publish_photo_story",
+      "group": "Stories",
+      "access": "write",
+      "curated": true,
+      "summary": "Publish a PHOTO Story to the Page."
+    },
+    {
+      "name": "facebook_get_page_insights",
+      "group": "Insights",
+      "access": "read",
+      "curated": true,
+      "summary": "Page-level analytics: reach, impressions, engagement, follows, views and audience demographics."
+    },
+    {
+      "name": "facebook_get_post_insights",
+      "group": "Insights",
+      "access": "read",
+      "curated": true,
+      "summary": "Per-post analytics: impressions, engagement, clicks, reactions and video performance for a single post."
+    },
+    {
+      "name": "facebook_get_video_insights",
+      "group": "Insights",
+      "access": "read",
+      "curated": true,
+      "summary": "Per-video performance: views, minutes viewed, average watch time, retention and reactions."
+    },
+    {
+      "name": "facebook_list_granted_permissions",
+      "group": "Account",
+      "access": "read",
+      "curated": true,
+      "summary": "List every permission the user granted or declined at login, as { permission, status } rows with status \"granted\" or \"declined\"."
+    },
+    {
+      "name": "facebook_list_my_pages",
+      "group": "Account",
+      "access": "read",
+      "curated": true,
+      "summary": "List every Facebook Page the authorizing user manages, with the tasks they hold on each."
+    },
+    {
+      "name": "facebook_list_reels",
+      "group": "Reels",
+      "access": "read",
+      "curated": true,
+      "summary": "List the Page's Reels (vertical short-form videos)."
+    },
+    {
+      "name": "facebook_list_page_events",
+      "group": "Events",
+      "access": "read",
+      "curated": true,
+      "summary": "List the events hosted by this Page, past and upcoming."
+    },
+    {
+      "name": "facebook_list_page_ratings",
+      "group": "Ratings",
+      "access": "read",
+      "curated": true,
+      "summary": "Read the recommendations (reviews) left on this Page."
+    },
+    {
+      "name": "facebook_add_label_to_user",
+      "group": "Messaging",
+      "access": "write",
+      "curated": false,
+      "summary": "Apply a Messenger custom label to one person, identified by their PSID."
+    },
+    {
+      "name": "facebook_create_custom_label",
+      "group": "Messaging",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Messenger custom label."
+    },
+    {
+      "name": "facebook_create_persona",
+      "group": "Messaging",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Messenger persona."
+    },
+    {
+      "name": "facebook_delete_custom_label",
+      "group": "Messaging",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a Messenger custom label and remove it from everyone it was applied to."
+    },
+    {
+      "name": "facebook_delete_messenger_profile",
+      "group": "Messaging",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove one or more Messenger profile properties, reverting them to Facebook's defaults."
+    },
+    {
+      "name": "facebook_delete_persona",
+      "group": "Messaging",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a Messenger persona."
+    },
+    {
+      "name": "facebook_get_conversation",
+      "group": "Messaging",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one Messenger thread's metadata, including who is in it and whether the Page may still reply."
+    },
+    {
+      "name": "facebook_get_message",
+      "group": "Messaging",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one Messenger message in full, including its attachments."
+    },
+    {
+      "name": "facebook_get_messaging_feature_review",
+      "group": "Messaging",
+      "access": "read",
+      "curated": false,
+      "summary": "Check which Messenger features this Page is APPROVED to use, as { feature, status } rows with status \"approved\", \"pending\" or \"rejected\"."
+    },
+    {
+      "name": "facebook_get_messenger_profile",
+      "group": "Messaging",
+      "access": "read",
+      "curated": false,
+      "summary": "Read the Page's Messenger experience settings: the greeting text new users see, the Get Started button, the persistent menu, the ice-breaker questions and the whitelisted domains."
+    },
+    {
+      "name": "facebook_get_persona",
+      "group": "Messaging",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one Messenger persona."
+    },
+    {
+      "name": "facebook_get_thread_owner",
+      "group": "Messaging",
+      "access": "read",
+      "curated": false,
+      "summary": "Ask which app currently owns a Messenger thread under the handover protocol."
+    },
+    {
+      "name": "facebook_list_custom_labels",
+      "group": "Messaging",
+      "access": "read",
+      "curated": false,
+      "summary": "List the Messenger custom labels (inbox tags) defined for this Page."
+    },
+    {
+      "name": "facebook_list_label_users",
+      "group": "Messaging",
+      "access": "read",
+      "curated": false,
+      "summary": "List the people a Messenger custom label has been applied to."
+    },
+    {
+      "name": "facebook_list_messenger_lead_forms",
+      "group": "Messaging",
+      "access": "read",
+      "curated": false,
+      "summary": "List the lead-generation forms that run inside Messenger conversations for this Page."
+    },
+    {
+      "name": "facebook_list_personas",
+      "group": "Messaging",
+      "access": "read",
+      "curated": false,
+      "summary": "List the Messenger personas configured for this Page."
+    },
+    {
+      "name": "facebook_list_secondary_receivers",
+      "group": "Messaging",
+      "access": "read",
+      "curated": false,
+      "summary": "List the other apps that may receive this Page's Messenger threads under the handover protocol."
+    },
+    {
+      "name": "facebook_pass_thread_control",
+      "group": "Messaging",
+      "access": "write",
+      "curated": false,
+      "summary": "Hand a Messenger thread over to another app, most often to the Page Inbox so a human can take over."
+    },
+    {
+      "name": "facebook_request_thread_control",
+      "group": "Messaging",
+      "access": "write",
+      "curated": false,
+      "summary": "Ask the app that currently owns a Messenger thread to hand it over."
+    },
+    {
+      "name": "facebook_send_sender_action",
+      "group": "Messaging",
+      "access": "write",
+      "curated": false,
+      "summary": "Show a typing indicator or mark a thread as read, without sending any text."
+    },
+    {
+      "name": "facebook_set_messenger_profile",
+      "group": "Messaging",
+      "access": "write",
+      "curated": false,
+      "summary": "Set the Page's Messenger experience: greeting, Get Started button, persistent menu, ice breakers and whitelisted domains."
+    },
+    {
+      "name": "facebook_set_nlp_config",
+      "group": "Messaging",
+      "access": "write",
+      "curated": false,
+      "summary": "Turn Facebook's built-in natural-language detection on or off for this Page's Messenger threads."
+    },
+    {
+      "name": "facebook_take_thread_control",
+      "group": "Messaging",
+      "access": "write",
+      "curated": false,
+      "summary": "Take a Messenger thread back from a secondary receiver app."
+    },
+    {
+      "name": "facebook_upload_message_attachment",
+      "group": "Messaging",
+      "access": "write",
+      "curated": false,
+      "summary": "Upload a reusable Messenger attachment from a public URL and get back an `attachment_id` you can send to many people without re-uploading."
+    },
+    {
+      "name": "facebook_get_page_business",
+      "group": "Page",
+      "access": "read",
+      "curated": false,
+      "summary": "Read the business portfolio (Business Manager) that owns this Page, if any."
+    },
+    {
+      "name": "facebook_get_page_picture",
+      "group": "Page",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the Page's profile picture as JSON ({ data: { url, width, height, is_silhouette } }) rather than a redirect to the image bytes."
+    },
+    {
+      "name": "facebook_list_agencies",
+      "group": "Page",
+      "access": "read",
+      "curated": false,
+      "summary": "List the partner businesses (agencies) that have been granted access to this Page, and which tasks each may perform."
+    },
+    {
+      "name": "facebook_list_assigned_users",
+      "group": "Page",
+      "access": "read",
+      "curated": false,
+      "summary": "List the Business Manager users assigned to this Page and the tasks each one holds."
+    },
+    {
+      "name": "facebook_list_blocked_users",
+      "group": "Page",
+      "access": "read",
+      "curated": false,
+      "summary": "List the users currently banned from interacting with this Page."
+    },
+    {
+      "name": "facebook_list_call_to_actions",
+      "group": "Page",
+      "access": "read",
+      "curated": false,
+      "summary": "Read the Page's call-to-action button (Book Now, Shop Now, Contact Us, Sign Up, Call Now and so on) with its destination."
+    },
+    {
+      "name": "facebook_list_canvases",
+      "group": "Page",
+      "access": "read",
+      "curated": false,
+      "summary": "List the Instant Experiences (Canvas documents) owned by this Page, the full-screen mobile experiences used as ad landing destinations."
+    },
+    {
+      "name": "facebook_list_page_likes",
+      "group": "Page",
+      "access": "read",
+      "curated": false,
+      "summary": "List the other Pages that this Page has liked (its 'Pages liked by this Page' list), not the people who like it."
+    },
+    {
+      "name": "facebook_list_page_locations",
+      "group": "Page",
+      "access": "read",
+      "curated": false,
+      "summary": "List the child location Pages under this Page, for brands that run a store-locator structure."
+    },
+    {
+      "name": "facebook_list_page_tabs",
+      "group": "Page",
+      "access": "read",
+      "curated": false,
+      "summary": "List the tabs installed on the Page (Home, Photos, Videos, Shop, Events, plus any app tabs) with their order."
+    },
+    {
+      "name": "facebook_list_product_catalogs",
+      "group": "Page",
+      "access": "read",
+      "curated": false,
+      "summary": "List the commerce product catalogs owned by or shared with this Page (used by Shops, dynamic ads and Messenger product templates)."
+    },
+    {
+      "name": "facebook_list_subscribed_apps",
+      "group": "Page",
+      "access": "read",
+      "curated": false,
+      "summary": "List the apps subscribed to this Page's webhooks and the fields each one receives."
+    },
+    {
+      "name": "facebook_subscribe_app",
+      "group": "Page",
+      "access": "write",
+      "curated": false,
+      "summary": "Subscribe this app to the Page's webhooks."
+    },
+    {
+      "name": "facebook_unblock_users",
+      "group": "Page",
+      "access": "write",
+      "curated": false,
+      "summary": "Lift a ban and let the person interact with the Page again."
+    },
+    {
+      "name": "facebook_unsubscribe_app",
+      "group": "Page",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove this app's webhook subscription from the Page."
+    },
+    {
+      "name": "facebook_list_page_posts",
+      "group": "Posts",
+      "access": "read",
+      "curated": false,
+      "summary": "The Page's OWN posts only."
+    },
+    {
+      "name": "facebook_list_post_likes",
+      "group": "Posts",
+      "access": "read",
+      "curated": false,
+      "summary": "List the people and Pages that liked a post."
+    },
+    {
+      "name": "facebook_list_promotable_posts",
+      "group": "Posts",
+      "access": "read",
+      "curated": false,
+      "summary": "List posts that can be boosted or used as an ad creative, INCLUDING unpublished 'dark' posts created with published:false."
+    },
+    {
+      "name": "facebook_unlike_object",
+      "group": "Posts",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove the Page's like from a post, photo, video or comment."
+    },
+    {
+      "name": "facebook_create_live_video",
+      "group": "Videos",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a live broadcast and get back the RTMP `stream_url` an encoder should publish to, plus the `id` of the broadcast."
+    },
+    {
+      "name": "facebook_delete_live_video",
+      "group": "Videos",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a live broadcast and its recording."
+    },
+    {
+      "name": "facebook_get_live_video",
+      "group": "Videos",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one live broadcast: its current status, viewer count, permalink and the resulting VOD video id."
+    },
+    {
+      "name": "facebook_list_video_captions",
+      "group": "Videos",
+      "access": "read",
+      "curated": false,
+      "summary": "List the caption/subtitle tracks attached to a video, with their locales."
+    },
+    {
+      "name": "facebook_list_video_thumbnails",
+      "group": "Videos",
+      "access": "read",
+      "curated": false,
+      "summary": "List the auto-generated thumbnail frames for a video."
+    },
+    {
+      "name": "facebook_update_live_video",
+      "group": "Videos",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a live broadcast, or END it."
+    },
+    {
+      "name": "facebook_get_album",
+      "group": "Photos",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one album's details."
+    },
+    {
+      "name": "facebook_list_album_photos",
+      "group": "Photos",
+      "access": "read",
+      "curated": false,
+      "summary": "List the photos inside one album."
+    },
+    {
+      "name": "facebook_list_photo_tags",
+      "group": "Photos",
+      "access": "read",
+      "curated": false,
+      "summary": "List the people and Pages tagged in a photo, with the tag's x/y position as a percentage of the image."
+    },
+    {
+      "name": "facebook_create_test_lead",
+      "group": "Leads",
+      "access": "write",
+      "curated": false,
+      "summary": "Generate a fake lead against a form so you can test an end-to-end lead workflow without spending ad budget."
+    },
+    {
+      "name": "facebook_get_leadgen_form",
+      "group": "Leads",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one lead form's full definition, including every question and its `key`, the keys are what appear in each lead's field_data."
+    },
+    {
+      "name": "facebook_finish_video_story_upload",
+      "group": "Stories",
+      "access": "write",
+      "curated": false,
+      "summary": "Step 3 of the raw 3-step video Story flow: publish a video Story whose bytes have already been uploaded."
+    },
+    {
+      "name": "facebook_start_video_story_upload",
+      "group": "Stories",
+      "access": "write",
+      "curated": false,
+      "summary": "Step 1 of the raw 3-step video Story flow: open an upload session and get back { video_id, upload_url }."
+    },
+    {
+      "name": "facebook_finish_reel_upload",
+      "group": "Reels",
+      "access": "write",
+      "curated": false,
+      "summary": "Step 3 of the raw 3-step Reel flow: publish (or schedule) a Reel whose bytes have already been uploaded."
+    },
+    {
+      "name": "facebook_get_my_user",
+      "group": "Account",
+      "access": "read",
+      "curated": false,
+      "summary": "Read the Facebook USER who authorized this connection (not the Page)."
+    },
+    {
+      "name": "facebook_start_reel_upload",
+      "group": "Reels",
+      "access": "write",
+      "curated": false,
+      "summary": "Step 1 of the raw 3-step Reel flow: open an upload session and get back { video_id, upload_url }."
+    },
+    {
+      "name": "facebook_get_event",
+      "group": "Events",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one event's full details including RSVP counts."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Activity on the Page feed",
+      "description": "Someone posts, comments, likes or shares on the Page's feed."
+    },
+    {
+      "label": "Page mentioned",
+      "description": "Someone tags or mentions the Page in their own post or comment."
+    },
+    {
+      "label": "New Messenger message",
+      "description": "Someone sends the Page a message on Messenger."
+    },
+    {
+      "label": "Messenger button tapped",
+      "description": "Someone taps a button or quick reply in a Messenger conversation."
+    },
+    {
+      "label": "Reaction on a Messenger message",
+      "description": "Someone reacts to a message in a Messenger thread."
+    },
+    {
+      "label": "New lead from a lead ad",
+      "description": "Someone submits one of the Page's lead ad forms."
+    },
+    {
+      "label": "New Page recommendation",
+      "description": "Someone leaves a recommendation or review on the Page."
+    },
+    {
+      "label": "Live video status changed",
+      "description": "A Page live video starts, ends or changes status."
+    },
+    {
+      "label": "Video published or changed",
+      "description": "A Page video is published or its details change."
+    },
+    {
+      "label": "Page post published",
+      "description": "The Page publishes a new post."
+    },
+    {
+      "label": "New lead captured",
+      "description": "A new lead lands in one of the Page's lead forms."
+    },
+    {
+      "label": "Page event created",
+      "description": "A new event is scheduled on the Page."
+    }
+  ],
+  "fields": [
+    {
+      "label": "App ID",
+      "required": true
+    },
+    {
+      "label": "App Secret",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://developers.facebook.com/docs/pages-api/getting-started",
+  "prompts": [
+    {
+      "prompt": "Give me a rundown of last week's Page posts and which ones got shared most",
+      "tools": [
+        "list_published_posts",
+        "list_post_shares",
+        "get_post"
+      ],
+      "answer": "Last week the Page had 6 posts. The most shared was the Saturday behind-the-scenes video with 84 shares and 412 reactions. The product announcement got 31 shares, and the others had under 15."
+    },
+    {
+      "prompt": "Push all our scheduled posts for Friday back to next Monday morning",
+      "tools": [
+        "list_scheduled_posts",
+        "update_post"
+      ],
+      "answer": "Done. 4 scheduled posts for Friday were moved to next Monday morning at 9:00. The remaining posts on your calendar are unchanged."
+    },
+    {
+      "prompt": "Post the hero image at this URL to the Page and drop the launch link in a comment",
+      "tools": [
+        "upload_photo",
+        "create_comment"
+      ],
+      "answer": "Done. The hero image is posted to the Page, and the launch link is added as the first comment. The post is live now."
+    },
+    {
+      "prompt": "Who reacted to our top post this week, and have any of them messaged the Page?",
+      "tools": [
+        "list_published_posts",
+        "list_post_reactions",
+        "list_conversations",
+        "get_messenger_user_profile"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Facebook?",
+      "a": "Yes. Awwtomation hosts a Facebook MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Facebook to Claude?",
+      "a": "Connect Facebook in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Facebook with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Facebook. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Facebook?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Do I need my own Facebook app, or does Awwtomation provide one?",
+      "a": "You bring your own. Create an app at developers.facebook.com/apps, add Facebook Login, then add the callback URL shown on the connect form to that app's Valid OAuth Redirect URIs. Paste the App ID and App Secret into the connect form and authorize in your browser from there, your Facebook password is never shared with us."
+    },
+    {
+      "q": "Which Pages does a connection cover, and will it stop working later?",
+      "a": "After you authorize, you choose which Pages to connect and which workspace each one belongs in, so a connection is scoped to the Pages you picked rather than your whole account. Facebook then issues each Page its own access token, and that token does not expire. The connection keeps working without you re-authorizing on a schedule."
+    },
+    {
+      "q": "Can the agent upload a photo or video from my computer?",
+      "a": "No, media goes in by URL. upload_photo and upload_video take a public image or video URL and Facebook downloads the file itself, so there is no upload step and no file handling; add_photo_to_album works the same way. For video, read get_video and wait for status.video_status to say \"ready\" before you share the permalink, because Facebook is still processing until then."
+    }
+  ]
+}

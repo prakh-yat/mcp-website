@@ -1,0 +1,100 @@
+{
+  "slug": "cursor",
+  "name": "Cursor",
+  "logo": "https://cdn.simpleicons.org/cursor/191919",
+  "group": "editor",
+  "seoTitle": "Cursor MCP Servers: Add 320+ Business Tools",
+  "description": "Add Awwtomation MCP to Cursor with one url entry in mcp.json and an OAuth sign-in. Its agent can then read live Shopify, Stripe and HubSpot data. No API keys.",
+  "h1": "Cursor MCP servers for business tools",
+  "heroSub": "Add one url to mcp.json and sign in. Cursor's agent can then read real orders, payments, tickets and analytics while it works in your project. No API keys and no server to run.",
+  "quickAnswer": "To add a remote MCP server to Cursor, put \"awwtomation\": { \"url\": \"https://app.awwtomation.com/mcp\" } under mcpServers in ~/.cursor/mcp.json, or in .cursor/mcp.json for one project. Then open Customize, click MCPs and follow the sign-in prompts.",
+  "surfaces": [
+    {
+      "name": "Every project",
+      "where": "~/.cursor/mcp.json",
+      "status": "supported",
+      "auth": "OAuth sign-in, with dynamic client registration"
+    },
+    {
+      "name": "One project",
+      "where": ".cursor/mcp.json in the repository",
+      "status": "supported",
+      "auth": "Each person signs in with their own Awwtomation account"
+    }
+  ],
+  "steps": [
+    {
+      "title": "Connect your tools in Awwtomation",
+      "text": "Sign in at app.awwtomation.com and connect the tools you want, for example Shopify, HubSpot or Stripe. Connections start read-only."
+    },
+    {
+      "title": "Add Awwtomation to mcp.json",
+      "text": "Add it to ~/.cursor/mcp.json to use it in every project, or to .cursor/mcp.json in one project. A remote server needs only its url.",
+      "code": {
+        "label": "mcp.json",
+        "value": "{\n  \"mcpServers\": {\n    \"awwtomation\": { \"url\": \"https://app.awwtomation.com/mcp\" }\n  }\n}"
+      }
+    },
+    {
+      "title": "Open MCPs and sign in",
+      "text": "Open Customize in Cursor's sidebar, click MCPs, find awwtomation and follow the authentication prompts. Cursor registers itself automatically, so there is no client secret."
+    },
+    {
+      "title": "Sign in and approve",
+      "text": "Sign in to Awwtomation when Cursor opens the consent screen. Tick only the connectors Cursor should reach, then approve."
+    },
+    {
+      "title": "Try a read in the agent",
+      "text": "Cursor asks for approval before it uses an MCP tool by default. Ask the agent to run list_connections, then start with a read-only request."
+    }
+  ],
+  "highlights": [
+    {
+      "title": "Approval before tools",
+      "text": "Cursor asks for approval before it uses an MCP tool by default. Leave that on until you trust what the agent asks for."
+    },
+    {
+      "title": "Global or per project",
+      "text": "~/.cursor/mcp.json covers every project. .cursor/mcp.json covers one and can be committed so the team gets the same entry."
+    },
+    {
+      "title": "Admin controls on Enterprise",
+      "text": "Cursor names no plan requirement for adding a server. Its Enterprise plan adds controls over which MCP servers people may use."
+    }
+  ],
+  "prompts": [
+    "Pull three recent Shopify orders so I can see the real field shapes.",
+    "List the HubSpot deal properties we use, so I can type them.",
+    "Show failed Stripe payments from the last 24 hours with their error codes.",
+    "Find Zendesk tickets that mention this error message.",
+    "Run a GA4 report of last week's sessions by landing page.",
+    "Total last month's Shopify refunds by product."
+  ],
+  "faq": [
+    {
+      "q": "How do I add a remote MCP server to Cursor?",
+      "a": "Add \"awwtomation\": { \"url\": \"https://app.awwtomation.com/mcp\" } under mcpServers in ~/.cursor/mcp.json, or in .cursor/mcp.json for one project. Then open Customize, click MCPs and follow the sign-in prompts."
+    },
+    {
+      "q": "Does Cursor support OAuth for MCP servers?",
+      "a": "Yes, for remote servers over Streamable HTTP and SSE. Cursor registers itself as a public client with no secret, so nothing needs to be pasted."
+    },
+    {
+      "q": "Which Cursor plan do I need?",
+      "a": "Cursor's MCP pages name no plan requirement for adding a remote server. Its Enterprise plan adds admin controls over which MCP servers people may use."
+    },
+    {
+      "q": "Will Cursor change data in my tools without asking?",
+      "a": "Cursor asks before it uses an MCP tool by default. In Awwtomation, connections start read-only and write tools are opt-in per client."
+    },
+    {
+      "q": "Can my team share the Awwtomation entry?",
+      "a": "Commit .cursor/mcp.json with the awwtomation entry. Each person still signs in with their own account, so each gets their own access."
+    }
+  ],
+  "related": [
+    "claude-code",
+    "windsurf",
+    "codex"
+  ]
+}

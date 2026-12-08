@@ -1,0 +1,116 @@
+{
+  "server": "google-analytics-4",
+  "serverName": "Google Analytics 4",
+  "logo": "/connections/google-analytics.webp",
+  "color": "#c38600",
+  "client": "claude",
+  "clientName": "Claude",
+  "seoTitle": "Connect Google Analytics 4 to Claude: MCP Setup and Prompts",
+  "description": "Connect Google Analytics 4 to Claude with one hosted MCP URL: read-only access, the full Google Analytics 4 tool catalogue and tested prompts. Start free.",
+  "h1": "Connect Google Analytics 4 to Claude",
+  "keyword": "connect claude to google analytics",
+  "answer": "Connect Google Analytics 4 in Awwtomation, add https://app.awwtomation.com/mcp to Claude as a remote MCP server with OAuth, approve the consent screen, then ask a read-only question. No local install; Google Analytics 4 credentials stay on Awwtomation's server.",
+  "connectStep": "Enable the Analytics Admin API and Analytics Data API in Google Cloud, add your OAuth Client ID and Secret, authorize with a Google account that has property access, then pick the properties.",
+  "steps": [
+    {
+      "title": "Open Connectors",
+      "text": "In Claude (desktop app or claude.ai) go to Customize, then Connectors, click + and choose Add custom connector."
+    },
+    {
+      "title": "Paste the Awwtomation URL",
+      "text": "Paste the server URL exactly as shown and click Continue. Check the name Claude fills in. There is no token to create or paste.",
+      "code": {
+        "label": "Server URL",
+        "value": "https://app.awwtomation.com/mcp"
+      }
+    },
+    {
+      "title": "Pick automatic registration",
+      "text": "Leave the sign-in method on OAuth and pick Automatic registration (DCR) for the OAuth client. On some forms that option reads Register automatically. Then click Add. Awwtomation supports DCR, not CIMD."
+    },
+    {
+      "title": "Sign in and pick tools",
+      "text": "Claude opens the Awwtomation consent screen. Sign in and tick only the connectors this client should reach."
+    },
+    {
+      "title": "Ask a read-only question",
+      "text": "Start a chat, enable the connector from the tools menu and ask the first-check prompt below."
+    }
+  ],
+  "prompts": [
+    {
+      "role": "first_check",
+      "text": "Show sessions, key events and revenue by channel for last month against the month before.",
+      "tools": [
+        "ga4_get_property",
+        "ga4_batch_run_reports"
+      ]
+    },
+    {
+      "role": "prompt",
+      "text": "Top 20 landing pages by sessions and key events for the last 30 days.",
+      "tools": [
+        "ga4_run_report"
+      ]
+    },
+    {
+      "role": "prompt",
+      "text": "Audit this property: data retention, key events, data streams and Google Ads links.",
+      "tools": [
+        "ga4_get_data_retention_settings",
+        "ga4_list_key_events",
+        "ga4_list_data_streams",
+        "ga4_list_google_ads_links"
+      ]
+    },
+    {
+      "role": "prompt",
+      "text": "Who is on the site right now, and on which pages?",
+      "tools": [
+        "ga4_run_realtime_report"
+      ]
+    }
+  ],
+  "nativePrompt": {
+    "text": "Top 20 landing pages by sessions and key events for the last 30 days. Turn the answer into a short brief I can paste into Slack.",
+    "why": "Claude is where a report becomes a brief for the team.",
+    "tools": [
+      "ga4_run_report"
+    ]
+  },
+  "writeExample": {
+    "text": "Mark purchase and sign_up as key events if they are not already.",
+    "tools": [
+      "ga4_list_key_events",
+      "ga4_create_key_event"
+    ]
+  },
+  "multiAccount": "One Google Analytics 4 connection can cover several properties; you pick them when you authorize.",
+  "troubleshooting": [
+    "Google Analytics 4 tools are missing: the Awwtomation consent screen was approved without Google Analytics 4 ticked. Sign in again from Claude and tick Google Analytics 4.",
+    "Answers come from the wrong Google Analytics 4 account: the connection was authorized against another one. Ask Claude to run list_connections to see which Google Analytics 4 account it reached.",
+    "Claude says it has no tool for the job: the tool sits outside the curated default set. Ask Claude to use ga4_search_tools to find it."
+  ],
+  "faq": [
+    {
+      "q": "Is there an official Google Analytics 4 connector for Claude?",
+      "a": "Google's official MCP server exist. Awwtomation adds several Google Analytics 4 accounts behind one URL, read-only teammates, and Google Analytics 4 next to every other tool you connect."
+    },
+    {
+      "q": "Can Claude change my Google Analytics 4 data?",
+      "a": "Only if you allow it. Connections start read-only; write tools are switched on per client on the consent screen."
+    },
+    {
+      "q": "Can I connect more than one Google Analytics 4 account?",
+      "a": "One Google Analytics 4 connection can cover several properties; you pick them when you authorize. Every connection appears under one Awwtomation URL, so the assistant can compare accounts in one answer."
+    },
+    {
+      "q": "What does it cost?",
+      "a": "The Free plan covers read-only tools and two connections. Paid plans add workspaces, connections and write actions."
+    },
+    {
+      "q": "Which Claude plan do I need?",
+      "a": "Any Claude plan. Anthropic lists custom connectors on Free, Pro, Max, Ultra, Team and Enterprise. Free allows one, and Awwtomation only needs one. On Team and Enterprise, an Owner adds it under Organization settings, then Connectors, before members connect."
+    }
+  ]
+}

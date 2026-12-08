@@ -1,0 +1,2811 @@
+{
+  "slug": "box",
+  "name": "Box",
+  "logo": "/connections/box.svg",
+  "category": "ops",
+  "categoryLabel": "Operations",
+  "color": "#0061d5",
+  "seoTitle": "Box MCP Server: Connect Box to Claude & ChatGPT",
+  "description": "Hosted Box MCP server for Claude, ChatGPT and Cursor. Find, read and upload files, organize folders, share links, manage who has access. Starts read-only.",
+  "h1": "Box MCP server",
+  "tagline": "Find, read and upload files, organize folders, share links, manage who has access, ask Box AI about your documents and send them for signature.",
+  "heroSub": "Find the latest contract and summarize what it commits you to, save a report to the right client folder, send a link that expires at the end of the month, and bring back what someone deleted, all from your AI client.",
+  "answer": "Yes, Box works with MCP. Connect Box to Awwtomation with a browser sign-in (OAuth), then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 374 Box tools, read-only until you allow writes.",
+  "intro": [
+    "Every Box API call a signed-in user can make, from files, search, versions and shared links to collaboration, comments, tasks, metadata, Box AI, Box Sign, Doc Gen and Hubs, plus the admin tools for users, groups and policies.",
+    "Teams use it to keep projects, people and schedules moving without switching tabs: the assistant reads Box, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "In the Box Developer Console click New App, choose User and click Create. On the Configuration tab add Awwtomation's redirect URI, tick the application scopes Awwtomation lists and save. Your Box account needs multi-factor authentication on before Box shows the Client Secret. Enter the Client ID and Client Secret in Awwtomation and sign in with Box.",
+  "boundaryStep": "Uploads, moves, renames, deletions, new shared links and invitations happen the moment the AI calls them. Deleted items go to the Box trash, where they can be restored. New connections start read-only until an owner or admin allows writes; reading, searching and downloading stay available because they change nothing.",
+  "stats": {
+    "tools": 374,
+    "read": 173,
+    "write": 201,
+    "groups": 41,
+    "triggers": 15
+  },
+  "groups": [
+    "Shuttle",
+    "Metadata taxonomies",
+    "Folders",
+    "Integration mappings",
+    "Metadata templates",
+    "Uploads (chunked)",
+    "Box hubs",
+    "Box doc gen templates",
+    "Group memberships",
+    "Legal hold policy assignments",
+    "Retention policy assignments",
+    "Users"
+  ],
+  "tools": [
+    {
+      "name": "box_copy_folder",
+      "group": "Folders",
+      "access": "write",
+      "curated": true,
+      "summary": "Copy folder."
+    },
+    {
+      "name": "box_create_folder",
+      "group": "Folders",
+      "access": "write",
+      "curated": true,
+      "summary": "Create folder."
+    },
+    {
+      "name": "box_delete_folder",
+      "group": "Folders",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete folder."
+    },
+    {
+      "name": "box_find_by_path",
+      "group": "Folders",
+      "access": "read",
+      "curated": true,
+      "summary": "Find a file or folder by its path, e.g. \"Clients/Acme/brief.docx\", and get its id."
+    },
+    {
+      "name": "box_get_folder",
+      "group": "Folders",
+      "access": "read",
+      "curated": true,
+      "summary": "Get folder information."
+    },
+    {
+      "name": "box_list_folder_all",
+      "group": "Folders",
+      "access": "read",
+      "curated": true,
+      "summary": "List everything in a folder, following every page (up to 10,000 items)."
+    },
+    {
+      "name": "box_list_folder_items",
+      "group": "Folders",
+      "access": "read",
+      "curated": true,
+      "summary": "List items in folder."
+    },
+    {
+      "name": "box_update_folder",
+      "group": "Folders",
+      "access": "write",
+      "curated": true,
+      "summary": "Update folder."
+    },
+    {
+      "name": "box_get_current_user",
+      "group": "Users",
+      "access": "read",
+      "curated": true,
+      "summary": "Get current user."
+    },
+    {
+      "name": "box_add_file_shared_link",
+      "group": "Shared links (files)",
+      "access": "write",
+      "curated": true,
+      "summary": "Add shared link to file."
+    },
+    {
+      "name": "box_ask_box_ai",
+      "group": "AI",
+      "access": "read",
+      "curated": true,
+      "summary": "Ask question."
+    },
+    {
+      "name": "box_check_upload",
+      "group": "Uploads",
+      "access": "read",
+      "curated": true,
+      "summary": "Ask Box whether an upload would be accepted, without sending the file: is the name free in that folder, does the size fit."
+    },
+    {
+      "name": "box_copy_file",
+      "group": "Files",
+      "access": "write",
+      "curated": true,
+      "summary": "Copy file."
+    },
+    {
+      "name": "box_create_box_sign_request",
+      "group": "Box sign requests",
+      "access": "write",
+      "curated": true,
+      "summary": "Create Box Sign request."
+    },
+    {
+      "name": "box_create_comment",
+      "group": "Comments",
+      "access": "write",
+      "curated": true,
+      "summary": "Create comment."
+    },
+    {
+      "name": "box_create_task",
+      "group": "Tasks",
+      "access": "write",
+      "curated": true,
+      "summary": "Create task."
+    },
+    {
+      "name": "box_delete_file",
+      "group": "Files",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete file."
+    },
+    {
+      "name": "box_find_shared_item",
+      "group": "Shared links (files)",
+      "access": "read",
+      "curated": true,
+      "summary": "Find file for shared link."
+    },
+    {
+      "name": "box_get_file",
+      "group": "Files",
+      "access": "read",
+      "curated": true,
+      "summary": "Get file information."
+    },
+    {
+      "name": "box_get_file_thumbnail",
+      "group": "Files",
+      "access": "read",
+      "curated": true,
+      "summary": "Get file thumbnail."
+    },
+    {
+      "name": "box_list_box_sign_requests",
+      "group": "Box sign requests",
+      "access": "read",
+      "curated": true,
+      "summary": "List Box Sign requests."
+    },
+    {
+      "name": "box_list_file_comments",
+      "group": "Comments",
+      "access": "read",
+      "curated": true,
+      "summary": "List file comments."
+    },
+    {
+      "name": "box_list_file_metadata",
+      "group": "Metadata instances (files)",
+      "access": "read",
+      "curated": true,
+      "summary": "List metadata instances on file."
+    },
+    {
+      "name": "box_list_file_tasks",
+      "group": "Tasks",
+      "access": "read",
+      "curated": true,
+      "summary": "List tasks on file."
+    },
+    {
+      "name": "box_list_file_versions",
+      "group": "File versions",
+      "access": "read",
+      "curated": true,
+      "summary": "List all file versions."
+    },
+    {
+      "name": "box_remove_file_shared_link",
+      "group": "Shared links (files)",
+      "access": "write",
+      "curated": true,
+      "summary": "Remove shared link from file."
+    },
+    {
+      "name": "box_save_file",
+      "group": "Uploads",
+      "access": "write",
+      "curated": true,
+      "summary": "Save a file to Box in one step: create it, or add a new version if the name is taken."
+    },
+    {
+      "name": "box_update_file",
+      "group": "Files",
+      "access": "write",
+      "curated": true,
+      "summary": "Update file."
+    },
+    {
+      "name": "box_upload_file",
+      "group": "Uploads",
+      "access": "write",
+      "curated": true,
+      "summary": "Upload file."
+    },
+    {
+      "name": "box_upload_file_version",
+      "group": "Uploads",
+      "access": "write",
+      "curated": true,
+      "summary": "Upload file version."
+    },
+    {
+      "name": "box_upload_from_url",
+      "group": "Uploads",
+      "access": "write",
+      "curated": true,
+      "summary": "Copy a file from a public web address into Box, up to 500 MB."
+    },
+    {
+      "name": "box_create_collaboration",
+      "group": "Collaborations",
+      "access": "write",
+      "curated": true,
+      "summary": "Create collaboration."
+    },
+    {
+      "name": "box_list_file_collaborations",
+      "group": "Collaborations (list)",
+      "access": "read",
+      "curated": true,
+      "summary": "List file collaborations."
+    },
+    {
+      "name": "box_list_folder_collaborations",
+      "group": "Collaborations (list)",
+      "access": "read",
+      "curated": true,
+      "summary": "List folder collaborations."
+    },
+    {
+      "name": "box_remove_collaboration",
+      "group": "Collaborations",
+      "access": "write",
+      "curated": true,
+      "summary": "Remove collaboration."
+    },
+    {
+      "name": "box_update_collaboration",
+      "group": "Collaborations",
+      "access": "write",
+      "curated": true,
+      "summary": "Update collaboration."
+    },
+    {
+      "name": "box_add_folder_shared_link",
+      "group": "Everything else",
+      "access": "write",
+      "curated": true,
+      "summary": "Add shared link to folder."
+    },
+    {
+      "name": "box_download_file",
+      "group": "Everything else",
+      "access": "read",
+      "curated": true,
+      "summary": "Download file."
+    },
+    {
+      "name": "box_list_recent_items",
+      "group": "Everything else",
+      "access": "read",
+      "curated": true,
+      "summary": "List recently accessed items."
+    },
+    {
+      "name": "box_list_trashed_items",
+      "group": "Everything else",
+      "access": "read",
+      "curated": true,
+      "summary": "List trashed items."
+    },
+    {
+      "name": "box_query_by_metadata",
+      "group": "Everything else",
+      "access": "read",
+      "curated": true,
+      "summary": "Query files/folders by metadata."
+    },
+    {
+      "name": "box_read_file_text",
+      "group": "Everything else",
+      "access": "read",
+      "curated": true,
+      "summary": "Read a document as plain text: PDF, Word, PowerPoint, Excel, Google Docs, text and code files."
+    },
+    {
+      "name": "box_restore_file",
+      "group": "Everything else",
+      "access": "write",
+      "curated": true,
+      "summary": "Restore file."
+    },
+    {
+      "name": "box_restore_folder",
+      "group": "Everything else",
+      "access": "write",
+      "curated": true,
+      "summary": "Restore folder."
+    },
+    {
+      "name": "box_search_content",
+      "group": "Everything else",
+      "access": "read",
+      "curated": true,
+      "summary": "Search for content."
+    },
+    {
+      "name": "box_create_shuttle_job",
+      "group": "Shuttle",
+      "access": "write",
+      "curated": false,
+      "summary": "Create shuttle job."
+    },
+    {
+      "name": "box_create_shuttle_job_schedule",
+      "group": "Shuttle",
+      "access": "write",
+      "curated": false,
+      "summary": "Create shuttle job schedule."
+    },
+    {
+      "name": "box_create_shuttle_path_mapping",
+      "group": "Shuttle",
+      "access": "write",
+      "curated": false,
+      "summary": "Create shuttle path mapping."
+    },
+    {
+      "name": "box_create_shuttle_path_mapping_import",
+      "group": "Shuttle",
+      "access": "write",
+      "curated": false,
+      "summary": "Create shuttle path mapping import."
+    },
+    {
+      "name": "box_create_shuttle_report",
+      "group": "Shuttle",
+      "access": "write",
+      "curated": false,
+      "summary": "Create shuttle report."
+    },
+    {
+      "name": "box_create_shuttle_subject_mapping",
+      "group": "Shuttle",
+      "access": "write",
+      "curated": false,
+      "summary": "Create shuttle subject mapping."
+    },
+    {
+      "name": "box_create_shuttle_subject_mapping_import",
+      "group": "Shuttle",
+      "access": "write",
+      "curated": false,
+      "summary": "Create shuttle subject mapping import."
+    },
+    {
+      "name": "box_create_shuttle_system",
+      "group": "Shuttle",
+      "access": "write",
+      "curated": false,
+      "summary": "Create shuttle system."
+    },
+    {
+      "name": "box_delete_shuttle_job",
+      "group": "Shuttle",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete shuttle job."
+    },
+    {
+      "name": "box_delete_shuttle_job_schedule",
+      "group": "Shuttle",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete shuttle job schedule."
+    },
+    {
+      "name": "box_delete_shuttle_path_mapping",
+      "group": "Shuttle",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete shuttle path mapping."
+    },
+    {
+      "name": "box_delete_shuttle_subject_mapping",
+      "group": "Shuttle",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete shuttle subject mapping."
+    },
+    {
+      "name": "box_delete_shuttle_system",
+      "group": "Shuttle",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete shuttle system."
+    },
+    {
+      "name": "box_get_shuttle_job",
+      "group": "Shuttle",
+      "access": "read",
+      "curated": false,
+      "summary": "Get shuttle job by ID."
+    },
+    {
+      "name": "box_get_shuttle_job_schedule",
+      "group": "Shuttle",
+      "access": "read",
+      "curated": false,
+      "summary": "Get shuttle job schedule."
+    },
+    {
+      "name": "box_get_shuttle_path_mapping",
+      "group": "Shuttle",
+      "access": "read",
+      "curated": false,
+      "summary": "Get shuttle path mapping by ID."
+    },
+    {
+      "name": "box_get_shuttle_report",
+      "group": "Shuttle",
+      "access": "read",
+      "curated": false,
+      "summary": "Get shuttle report by ID."
+    },
+    {
+      "name": "box_get_shuttle_run",
+      "group": "Shuttle",
+      "access": "read",
+      "curated": false,
+      "summary": "Get shuttle run by ID."
+    },
+    {
+      "name": "box_get_shuttle_subject_mapping",
+      "group": "Shuttle",
+      "access": "read",
+      "curated": false,
+      "summary": "Get shuttle subject mapping by ID."
+    },
+    {
+      "name": "box_get_shuttle_system",
+      "group": "Shuttle",
+      "access": "read",
+      "curated": false,
+      "summary": "Get shuttle system by ID."
+    },
+    {
+      "name": "box_issue_shuttle_registration_token",
+      "group": "Shuttle",
+      "access": "write",
+      "curated": false,
+      "summary": "Issue registration token for Windows system."
+    },
+    {
+      "name": "box_list_shuttle_discovered_subjects",
+      "group": "Shuttle",
+      "access": "read",
+      "curated": false,
+      "summary": "List shuttle discovered subjects."
+    },
+    {
+      "name": "box_list_shuttle_job_schedules",
+      "group": "Shuttle",
+      "access": "read",
+      "curated": false,
+      "summary": "List shuttle job schedules."
+    },
+    {
+      "name": "box_list_shuttle_jobs",
+      "group": "Shuttle",
+      "access": "read",
+      "curated": false,
+      "summary": "List shuttle jobs."
+    },
+    {
+      "name": "box_list_shuttle_mapping_errors",
+      "group": "Shuttle",
+      "access": "read",
+      "curated": false,
+      "summary": "List shuttle mapping errors."
+    },
+    {
+      "name": "box_list_shuttle_path_entries",
+      "group": "Shuttle",
+      "access": "read",
+      "curated": false,
+      "summary": "List shuttle path entries."
+    },
+    {
+      "name": "box_list_shuttle_path_mappings",
+      "group": "Shuttle",
+      "access": "read",
+      "curated": false,
+      "summary": "List shuttle path mappings."
+    },
+    {
+      "name": "box_list_shuttle_reports",
+      "group": "Shuttle",
+      "access": "read",
+      "curated": false,
+      "summary": "List shuttle reports."
+    },
+    {
+      "name": "box_list_shuttle_runs",
+      "group": "Shuttle",
+      "access": "read",
+      "curated": false,
+      "summary": "List shuttle runs."
+    },
+    {
+      "name": "box_list_shuttle_subject_mappings",
+      "group": "Shuttle",
+      "access": "read",
+      "curated": false,
+      "summary": "List shuttle subject mappings."
+    },
+    {
+      "name": "box_list_shuttle_systems",
+      "group": "Shuttle",
+      "access": "read",
+      "curated": false,
+      "summary": "List shuttle systems."
+    },
+    {
+      "name": "box_prepare_shuttle_migration",
+      "group": "Shuttle",
+      "access": "write",
+      "curated": false,
+      "summary": "Prepare migration."
+    },
+    {
+      "name": "box_start_shuttle_job",
+      "group": "Shuttle",
+      "access": "write",
+      "curated": false,
+      "summary": "Start shuttle job."
+    },
+    {
+      "name": "box_stop_shuttle_job",
+      "group": "Shuttle",
+      "access": "write",
+      "curated": false,
+      "summary": "Stop shuttle job."
+    },
+    {
+      "name": "box_update_shuttle_job",
+      "group": "Shuttle",
+      "access": "write",
+      "curated": false,
+      "summary": "Update shuttle job."
+    },
+    {
+      "name": "box_update_shuttle_job_schedule",
+      "group": "Shuttle",
+      "access": "write",
+      "curated": false,
+      "summary": "Update shuttle job schedule."
+    },
+    {
+      "name": "box_update_shuttle_path_mapping",
+      "group": "Shuttle",
+      "access": "write",
+      "curated": false,
+      "summary": "Update shuttle path mapping."
+    },
+    {
+      "name": "box_update_shuttle_subject_mapping",
+      "group": "Shuttle",
+      "access": "write",
+      "curated": false,
+      "summary": "Update shuttle subject mapping."
+    },
+    {
+      "name": "box_update_shuttle_system",
+      "group": "Shuttle",
+      "access": "write",
+      "curated": false,
+      "summary": "Update shuttle system."
+    },
+    {
+      "name": "box_append_metadata_taxonomy_level",
+      "group": "Metadata taxonomies",
+      "access": "write",
+      "curated": false,
+      "summary": "Add metadata taxonomy level."
+    },
+    {
+      "name": "box_create_metadata_taxonomy",
+      "group": "Metadata taxonomies",
+      "access": "write",
+      "curated": false,
+      "summary": "Create metadata taxonomy."
+    },
+    {
+      "name": "box_create_metadata_taxonomy_levels",
+      "group": "Metadata taxonomies",
+      "access": "write",
+      "curated": false,
+      "summary": "Create metadata taxonomy levels."
+    },
+    {
+      "name": "box_create_metadata_taxonomy_node",
+      "group": "Metadata taxonomies",
+      "access": "write",
+      "curated": false,
+      "summary": "Create metadata taxonomy node."
+    },
+    {
+      "name": "box_get_metadata_taxonomy",
+      "group": "Metadata taxonomies",
+      "access": "read",
+      "curated": false,
+      "summary": "Get metadata taxonomy by taxonomy key."
+    },
+    {
+      "name": "box_get_metadata_taxonomy_node",
+      "group": "Metadata taxonomies",
+      "access": "read",
+      "curated": false,
+      "summary": "Get metadata taxonomy node by ID."
+    },
+    {
+      "name": "box_list_metadata_taxonomies",
+      "group": "Metadata taxonomies",
+      "access": "read",
+      "curated": false,
+      "summary": "Get metadata taxonomies for namespace."
+    },
+    {
+      "name": "box_list_metadata_taxonomy_nodes",
+      "group": "Metadata taxonomies",
+      "access": "read",
+      "curated": false,
+      "summary": "List metadata taxonomy nodes."
+    },
+    {
+      "name": "box_list_metadata_template_field_options",
+      "group": "Metadata taxonomies",
+      "access": "read",
+      "curated": false,
+      "summary": "List metadata template's options for taxonomy field."
+    },
+    {
+      "name": "box_remove_metadata_taxonomy",
+      "group": "Metadata taxonomies",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove metadata taxonomy."
+    },
+    {
+      "name": "box_remove_metadata_taxonomy_node",
+      "group": "Metadata taxonomies",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove metadata taxonomy node."
+    },
+    {
+      "name": "box_trim_metadata_taxonomy_level",
+      "group": "Metadata taxonomies",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete metadata taxonomy level."
+    },
+    {
+      "name": "box_update_metadata_taxonomy",
+      "group": "Metadata taxonomies",
+      "access": "write",
+      "curated": false,
+      "summary": "Update metadata taxonomy."
+    },
+    {
+      "name": "box_update_metadata_taxonomy_level",
+      "group": "Metadata taxonomies",
+      "access": "write",
+      "curated": false,
+      "summary": "Update metadata taxonomy level."
+    },
+    {
+      "name": "box_update_metadata_taxonomy_node",
+      "group": "Metadata taxonomies",
+      "access": "write",
+      "curated": false,
+      "summary": "Update metadata taxonomy node."
+    },
+    {
+      "name": "box_commit_upload_session",
+      "group": "Uploads (chunked)",
+      "access": "write",
+      "curated": false,
+      "summary": "Commit upload session."
+    },
+    {
+      "name": "box_create_file_version_upload_session",
+      "group": "Uploads (chunked)",
+      "access": "write",
+      "curated": false,
+      "summary": "Create upload session for existing file."
+    },
+    {
+      "name": "box_create_metadata_template",
+      "group": "Metadata templates",
+      "access": "write",
+      "curated": false,
+      "summary": "Create metadata template."
+    },
+    {
+      "name": "box_create_slack_integration_mapping",
+      "group": "Integration mappings",
+      "access": "write",
+      "curated": false,
+      "summary": "Create Slack integration mapping."
+    },
+    {
+      "name": "box_create_teams_integration_mapping",
+      "group": "Integration mappings",
+      "access": "write",
+      "curated": false,
+      "summary": "Create Teams integration mapping."
+    },
+    {
+      "name": "box_create_upload_session",
+      "group": "Uploads (chunked)",
+      "access": "write",
+      "curated": false,
+      "summary": "Create upload session."
+    },
+    {
+      "name": "box_delete_slack_integration_mapping",
+      "group": "Integration mappings",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete Slack integration mapping."
+    },
+    {
+      "name": "box_delete_teams_integration_mapping",
+      "group": "Integration mappings",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete Teams integration mapping."
+    },
+    {
+      "name": "box_find_metadata_template_by_instance",
+      "group": "Metadata templates",
+      "access": "read",
+      "curated": false,
+      "summary": "Find metadata template by instance ID."
+    },
+    {
+      "name": "box_get_metadata_template",
+      "group": "Metadata templates",
+      "access": "read",
+      "curated": false,
+      "summary": "Get metadata template by name."
+    },
+    {
+      "name": "box_get_metadata_template_by_id",
+      "group": "Metadata templates",
+      "access": "read",
+      "curated": false,
+      "summary": "Get metadata template by ID."
+    },
+    {
+      "name": "box_get_upload_session",
+      "group": "Uploads (chunked)",
+      "access": "read",
+      "curated": false,
+      "summary": "Get upload session."
+    },
+    {
+      "name": "box_list_enterprise_metadata_templates",
+      "group": "Metadata templates",
+      "access": "read",
+      "curated": false,
+      "summary": "List all metadata templates for enterprise."
+    },
+    {
+      "name": "box_list_global_metadata_templates",
+      "group": "Metadata templates",
+      "access": "read",
+      "curated": false,
+      "summary": "List all global metadata templates."
+    },
+    {
+      "name": "box_list_slack_integration_mappings",
+      "group": "Integration mappings",
+      "access": "read",
+      "curated": false,
+      "summary": "List Slack integration mappings."
+    },
+    {
+      "name": "box_list_teams_integration_mappings",
+      "group": "Integration mappings",
+      "access": "read",
+      "curated": false,
+      "summary": "List Teams integration mappings."
+    },
+    {
+      "name": "box_list_upload_session_parts",
+      "group": "Uploads (chunked)",
+      "access": "read",
+      "curated": false,
+      "summary": "List parts."
+    },
+    {
+      "name": "box_plan_upload_session",
+      "group": "Uploads (chunked)",
+      "access": "write",
+      "curated": false,
+      "summary": "Plan upload session."
+    },
+    {
+      "name": "box_remove_metadata_template",
+      "group": "Metadata templates",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove metadata template."
+    },
+    {
+      "name": "box_remove_upload_session",
+      "group": "Uploads (chunked)",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove upload session."
+    },
+    {
+      "name": "box_update_metadata_template",
+      "group": "Metadata templates",
+      "access": "write",
+      "curated": false,
+      "summary": "Update metadata template."
+    },
+    {
+      "name": "box_update_slack_integration_mapping",
+      "group": "Integration mappings",
+      "access": "write",
+      "curated": false,
+      "summary": "Update Slack integration mapping."
+    },
+    {
+      "name": "box_update_teams_integration_mapping",
+      "group": "Integration mappings",
+      "access": "write",
+      "curated": false,
+      "summary": "Update Teams integration mapping."
+    },
+    {
+      "name": "box_upload_file_part",
+      "group": "Uploads (chunked)",
+      "access": "write",
+      "curated": false,
+      "summary": "Upload part of file."
+    },
+    {
+      "name": "box_copy_hub",
+      "group": "Box hubs",
+      "access": "write",
+      "curated": false,
+      "summary": "Copy Box Hub."
+    },
+    {
+      "name": "box_create_hub",
+      "group": "Box hubs",
+      "access": "write",
+      "curated": false,
+      "summary": "Create Box Hub."
+    },
+    {
+      "name": "box_delete_hub",
+      "group": "Box hubs",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete Box Hub."
+    },
+    {
+      "name": "box_get_hub",
+      "group": "Box hubs",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Box Hub information by ID."
+    },
+    {
+      "name": "box_list_enterprise_hubs",
+      "group": "Box hubs",
+      "access": "read",
+      "curated": false,
+      "summary": "List all Box Hubs for requesting enterprise."
+    },
+    {
+      "name": "box_list_hubs",
+      "group": "Box hubs",
+      "access": "read",
+      "curated": false,
+      "summary": "List all Box Hubs."
+    },
+    {
+      "name": "box_update_hub",
+      "group": "Box hubs",
+      "access": "write",
+      "curated": false,
+      "summary": "Update Box Hub information by ID."
+    },
+    {
+      "name": "box_add_user_to_group",
+      "group": "Group memberships",
+      "access": "write",
+      "curated": false,
+      "summary": "Add user to group."
+    },
+    {
+      "name": "box_assign_legal_hold_policy",
+      "group": "Legal hold policy assignments",
+      "access": "write",
+      "curated": false,
+      "summary": "Assign legal hold policy."
+    },
+    {
+      "name": "box_assign_retention_policy",
+      "group": "Retention policy assignments",
+      "access": "write",
+      "curated": false,
+      "summary": "Assign retention policy."
+    },
+    {
+      "name": "box_create_docgen_template",
+      "group": "Box doc gen templates",
+      "access": "write",
+      "curated": false,
+      "summary": "Create Box Doc Gen template."
+    },
+    {
+      "name": "box_create_user",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Create user."
+    },
+    {
+      "name": "box_delete_docgen_template",
+      "group": "Box doc gen templates",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete Box Doc Gen template."
+    },
+    {
+      "name": "box_delete_user",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete user."
+    },
+    {
+      "name": "box_get_docgen_template",
+      "group": "Box doc gen templates",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Box Doc Gen template by ID."
+    },
+    {
+      "name": "box_get_group_membership",
+      "group": "Group memberships",
+      "access": "read",
+      "curated": false,
+      "summary": "Get group membership."
+    },
+    {
+      "name": "box_get_legal_hold_policy_assignment",
+      "group": "Legal hold policy assignments",
+      "access": "read",
+      "curated": false,
+      "summary": "Get legal hold policy assignment."
+    },
+    {
+      "name": "box_get_retention_policy_assignment",
+      "group": "Retention policy assignments",
+      "access": "read",
+      "curated": false,
+      "summary": "Get retention policy assignment."
+    },
+    {
+      "name": "box_get_user",
+      "group": "Users",
+      "access": "read",
+      "curated": false,
+      "summary": "Get user."
+    },
+    {
+      "name": "box_list_docgen_template_jobs",
+      "group": "Box doc gen templates",
+      "access": "read",
+      "curated": false,
+      "summary": "Get list of all Box Doc Gen jobs for template."
+    },
+    {
+      "name": "box_list_docgen_template_tags",
+      "group": "Box doc gen templates",
+      "access": "read",
+      "curated": false,
+      "summary": "List all Box Doc Gen template tags in template."
+    },
+    {
+      "name": "box_list_docgen_templates",
+      "group": "Box doc gen templates",
+      "access": "read",
+      "curated": false,
+      "summary": "List Box Doc Gen templates."
+    },
+    {
+      "name": "box_list_enterprise_users",
+      "group": "Users",
+      "access": "read",
+      "curated": false,
+      "summary": "List enterprise users."
+    },
+    {
+      "name": "box_list_file_versions_under_retention",
+      "group": "Retention policy assignments",
+      "access": "read",
+      "curated": false,
+      "summary": "Get file versions under retention."
+    },
+    {
+      "name": "box_list_files_under_retention",
+      "group": "Retention policy assignments",
+      "access": "read",
+      "curated": false,
+      "summary": "Get files under retention."
+    },
+    {
+      "name": "box_list_group_members",
+      "group": "Group memberships",
+      "access": "read",
+      "curated": false,
+      "summary": "List members of group."
+    },
+    {
+      "name": "box_list_legal_hold_file_versions",
+      "group": "Legal hold policy assignments",
+      "access": "read",
+      "curated": false,
+      "summary": "List previous file versions for legal hold policy assignment."
+    },
+    {
+      "name": "box_list_legal_hold_files",
+      "group": "Legal hold policy assignments",
+      "access": "read",
+      "curated": false,
+      "summary": "List files with current file versions for legal hold policy assignment."
+    },
+    {
+      "name": "box_list_legal_hold_policy_assignments",
+      "group": "Legal hold policy assignments",
+      "access": "read",
+      "curated": false,
+      "summary": "List legal hold policy assignments."
+    },
+    {
+      "name": "box_list_retention_policy_assignments",
+      "group": "Retention policy assignments",
+      "access": "read",
+      "curated": false,
+      "summary": "List retention policy assignments."
+    },
+    {
+      "name": "box_list_user_groups",
+      "group": "Group memberships",
+      "access": "read",
+      "curated": false,
+      "summary": "List user's groups."
+    },
+    {
+      "name": "box_remove_retention_policy_assignment",
+      "group": "Retention policy assignments",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove retention policy assignment."
+    },
+    {
+      "name": "box_remove_user_from_group",
+      "group": "Group memberships",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove user from group."
+    },
+    {
+      "name": "box_unassign_legal_hold_policy",
+      "group": "Legal hold policy assignments",
+      "access": "write",
+      "curated": false,
+      "summary": "Unassign legal hold policy."
+    },
+    {
+      "name": "box_update_group_membership",
+      "group": "Group memberships",
+      "access": "write",
+      "curated": false,
+      "summary": "Update group membership."
+    },
+    {
+      "name": "box_update_user",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Update user."
+    },
+    {
+      "name": "box_assign_storage_policy",
+      "group": "Standard and zones storage policy assignments",
+      "access": "write",
+      "curated": false,
+      "summary": "Assign storage policy."
+    },
+    {
+      "name": "box_assign_task",
+      "group": "Task assignments",
+      "access": "write",
+      "curated": false,
+      "summary": "Assign task."
+    },
+    {
+      "name": "box_cancel_box_sign_request",
+      "group": "Box sign requests",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel Box Sign request."
+    },
+    {
+      "name": "box_create_ai_agent",
+      "group": "AI studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Create AI agent."
+    },
+    {
+      "name": "box_create_file_metadata",
+      "group": "Metadata instances (files)",
+      "access": "write",
+      "curated": false,
+      "summary": "Create metadata instance on file."
+    },
+    {
+      "name": "box_create_folder_metadata",
+      "group": "Metadata instances (folders)",
+      "access": "write",
+      "curated": false,
+      "summary": "Create metadata instance on folder."
+    },
+    {
+      "name": "box_create_group",
+      "group": "Groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Create group."
+    },
+    {
+      "name": "box_create_hub_collaboration",
+      "group": "Box hub collaborations",
+      "access": "write",
+      "curated": false,
+      "summary": "Create Box Hub collaboration."
+    },
+    {
+      "name": "box_create_legal_hold_policy",
+      "group": "Legal hold policies",
+      "access": "write",
+      "curated": false,
+      "summary": "Create legal hold policy."
+    },
+    {
+      "name": "box_create_metadata_cascade_policy",
+      "group": "Metadata cascade policies",
+      "access": "write",
+      "curated": false,
+      "summary": "Create metadata cascade policy."
+    },
+    {
+      "name": "box_create_retention_policy",
+      "group": "Retention policies",
+      "access": "write",
+      "curated": false,
+      "summary": "Create retention policy."
+    },
+    {
+      "name": "box_create_shield_barrier_segment",
+      "group": "Shield information barrier segments",
+      "access": "write",
+      "curated": false,
+      "summary": "Create shield information barrier segment."
+    },
+    {
+      "name": "box_create_shield_list",
+      "group": "Shield lists",
+      "access": "write",
+      "curated": false,
+      "summary": "Create shield list."
+    },
+    {
+      "name": "box_create_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Create webhook."
+    },
+    {
+      "name": "box_delete_ai_agent",
+      "group": "AI studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete AI agent."
+    },
+    {
+      "name": "box_delete_retention_policy",
+      "group": "Retention policies",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete retention policy."
+    },
+    {
+      "name": "box_delete_shield_barrier_segment",
+      "group": "Shield information barrier segments",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete shield information barrier segment."
+    },
+    {
+      "name": "box_delete_shield_list",
+      "group": "Shield lists",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete single shield list by shield list id."
+    },
+    {
+      "name": "box_extract_metadata_freeform",
+      "group": "AI",
+      "access": "read",
+      "curated": false,
+      "summary": "Extract metadata (freeform)."
+    },
+    {
+      "name": "box_extract_metadata_structured",
+      "group": "AI",
+      "access": "read",
+      "curated": false,
+      "summary": "Extract metadata (structured)."
+    },
+    {
+      "name": "box_force_apply_metadata_cascade_policy",
+      "group": "Metadata cascade policies",
+      "access": "write",
+      "curated": false,
+      "summary": "Force-apply metadata cascade policy to folder."
+    },
+    {
+      "name": "box_generate_text_with_box_ai",
+      "group": "AI",
+      "access": "read",
+      "curated": false,
+      "summary": "Generate text."
+    },
+    {
+      "name": "box_get_ai_agent",
+      "group": "AI studio",
+      "access": "read",
+      "curated": false,
+      "summary": "Get AI agent by agent ID."
+    },
+    {
+      "name": "box_get_ai_agent_default_config",
+      "group": "AI",
+      "access": "read",
+      "curated": false,
+      "summary": "Get AI agent default configuration."
+    },
+    {
+      "name": "box_get_box_sign_request",
+      "group": "Box sign requests",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Box Sign request by ID."
+    },
+    {
+      "name": "box_get_comment",
+      "group": "Comments",
+      "access": "read",
+      "curated": false,
+      "summary": "Get comment."
+    },
+    {
+      "name": "box_get_file_metadata",
+      "group": "Metadata instances (files)",
+      "access": "read",
+      "curated": false,
+      "summary": "Get metadata instance on file."
+    },
+    {
+      "name": "box_get_file_shared_link",
+      "group": "Shared links (files)",
+      "access": "read",
+      "curated": false,
+      "summary": "Get shared link for file."
+    },
+    {
+      "name": "box_get_file_version",
+      "group": "File versions",
+      "access": "read",
+      "curated": false,
+      "summary": "Get file version."
+    },
+    {
+      "name": "box_get_folder_metadata",
+      "group": "Metadata instances (folders)",
+      "access": "read",
+      "curated": false,
+      "summary": "Get metadata instance on folder."
+    },
+    {
+      "name": "box_get_group",
+      "group": "Groups",
+      "access": "read",
+      "curated": false,
+      "summary": "Get group."
+    },
+    {
+      "name": "box_get_hub_collaboration",
+      "group": "Box hub collaborations",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Box Hub collaboration by collaboration ID."
+    },
+    {
+      "name": "box_get_legal_hold_policy",
+      "group": "Legal hold policies",
+      "access": "read",
+      "curated": false,
+      "summary": "Get legal hold policy."
+    },
+    {
+      "name": "box_get_metadata_cascade_policy",
+      "group": "Metadata cascade policies",
+      "access": "read",
+      "curated": false,
+      "summary": "Get metadata cascade policy."
+    },
+    {
+      "name": "box_get_retention_policy",
+      "group": "Retention policies",
+      "access": "read",
+      "curated": false,
+      "summary": "Get retention policy."
+    },
+    {
+      "name": "box_get_shield_barrier_segment",
+      "group": "Shield information barrier segments",
+      "access": "read",
+      "curated": false,
+      "summary": "Get shield information barrier segment with specified ID."
+    },
+    {
+      "name": "box_get_shield_list",
+      "group": "Shield lists",
+      "access": "read",
+      "curated": false,
+      "summary": "Get single shield list by shield list id."
+    },
+    {
+      "name": "box_get_storage_policy_assignment",
+      "group": "Standard and zones storage policy assignments",
+      "access": "read",
+      "curated": false,
+      "summary": "Get storage policy assignment."
+    },
+    {
+      "name": "box_get_task",
+      "group": "Tasks",
+      "access": "read",
+      "curated": false,
+      "summary": "Get task."
+    },
+    {
+      "name": "box_get_task_assignment",
+      "group": "Task assignments",
+      "access": "read",
+      "curated": false,
+      "summary": "Get task assignment."
+    },
+    {
+      "name": "box_get_webhook",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Get webhook."
+    },
+    {
+      "name": "box_list_ai_agents",
+      "group": "AI studio",
+      "access": "read",
+      "curated": false,
+      "summary": "List AI agents."
+    },
+    {
+      "name": "box_list_folder_metadata",
+      "group": "Metadata instances (folders)",
+      "access": "read",
+      "curated": false,
+      "summary": "List metadata instances on folder."
+    },
+    {
+      "name": "box_list_groups",
+      "group": "Groups",
+      "access": "read",
+      "curated": false,
+      "summary": "List groups for enterprise."
+    },
+    {
+      "name": "box_list_hub_collaborations",
+      "group": "Box hub collaborations",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Box Hub collaborations."
+    },
+    {
+      "name": "box_list_legal_hold_policies",
+      "group": "Legal hold policies",
+      "access": "read",
+      "curated": false,
+      "summary": "List all legal hold policies."
+    },
+    {
+      "name": "box_list_metadata_cascade_policies",
+      "group": "Metadata cascade policies",
+      "access": "read",
+      "curated": false,
+      "summary": "List metadata cascade policies."
+    },
+    {
+      "name": "box_list_retention_policies",
+      "group": "Retention policies",
+      "access": "read",
+      "curated": false,
+      "summary": "List retention policies."
+    },
+    {
+      "name": "box_list_shield_barrier_segments",
+      "group": "Shield information barrier segments",
+      "access": "read",
+      "curated": false,
+      "summary": "List shield information barrier segments."
+    },
+    {
+      "name": "box_list_shield_lists",
+      "group": "Shield lists",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all shield lists in enterprise."
+    },
+    {
+      "name": "box_list_storage_policy_assignments",
+      "group": "Standard and zones storage policy assignments",
+      "access": "read",
+      "curated": false,
+      "summary": "List storage policy assignments."
+    },
+    {
+      "name": "box_list_task_assignments",
+      "group": "Task assignments",
+      "access": "read",
+      "curated": false,
+      "summary": "List task assignments."
+    },
+    {
+      "name": "box_list_webhooks",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "List all webhooks."
+    },
+    {
+      "name": "box_promote_file_version",
+      "group": "File versions",
+      "access": "write",
+      "curated": false,
+      "summary": "Promote file version."
+    },
+    {
+      "name": "box_remove_comment",
+      "group": "Comments",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove comment."
+    },
+    {
+      "name": "box_remove_file_metadata",
+      "group": "Metadata instances (files)",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove metadata instance from file."
+    },
+    {
+      "name": "box_remove_file_version",
+      "group": "File versions",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove file version."
+    },
+    {
+      "name": "box_remove_folder_metadata",
+      "group": "Metadata instances (folders)",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove metadata instance from folder."
+    },
+    {
+      "name": "box_remove_group",
+      "group": "Groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove group."
+    },
+    {
+      "name": "box_remove_hub_collaboration",
+      "group": "Box hub collaborations",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove Box Hub collaboration."
+    },
+    {
+      "name": "box_remove_legal_hold_policy",
+      "group": "Legal hold policies",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove legal hold policy."
+    },
+    {
+      "name": "box_remove_metadata_cascade_policy",
+      "group": "Metadata cascade policies",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove metadata cascade policy."
+    },
+    {
+      "name": "box_remove_task",
+      "group": "Tasks",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove task."
+    },
+    {
+      "name": "box_remove_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove webhook."
+    },
+    {
+      "name": "box_resend_box_sign_request",
+      "group": "Box sign requests",
+      "access": "write",
+      "curated": false,
+      "summary": "Resend Box Sign request."
+    },
+    {
+      "name": "box_restore_file_version",
+      "group": "File versions",
+      "access": "write",
+      "curated": false,
+      "summary": "Restore file version."
+    },
+    {
+      "name": "box_unassign_storage_policy",
+      "group": "Standard and zones storage policy assignments",
+      "access": "write",
+      "curated": false,
+      "summary": "Unassign storage policy."
+    },
+    {
+      "name": "box_unassign_task",
+      "group": "Task assignments",
+      "access": "write",
+      "curated": false,
+      "summary": "Unassign task."
+    },
+    {
+      "name": "box_update_ai_agent",
+      "group": "AI studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Update AI agent."
+    },
+    {
+      "name": "box_update_comment",
+      "group": "Comments",
+      "access": "write",
+      "curated": false,
+      "summary": "Update comment."
+    },
+    {
+      "name": "box_update_file_metadata",
+      "group": "Metadata instances (files)",
+      "access": "write",
+      "curated": false,
+      "summary": "Update metadata instance on file."
+    },
+    {
+      "name": "box_update_file_shared_link",
+      "group": "Shared links (files)",
+      "access": "write",
+      "curated": false,
+      "summary": "Update shared link on file."
+    },
+    {
+      "name": "box_update_folder_metadata",
+      "group": "Metadata instances (folders)",
+      "access": "write",
+      "curated": false,
+      "summary": "Update metadata instance on folder."
+    },
+    {
+      "name": "box_update_group",
+      "group": "Groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Update group."
+    },
+    {
+      "name": "box_update_hub_collaboration",
+      "group": "Box hub collaborations",
+      "access": "write",
+      "curated": false,
+      "summary": "Update Box Hub collaboration."
+    },
+    {
+      "name": "box_update_legal_hold_policy",
+      "group": "Legal hold policies",
+      "access": "write",
+      "curated": false,
+      "summary": "Update legal hold policy."
+    },
+    {
+      "name": "box_update_retention_policy",
+      "group": "Retention policies",
+      "access": "write",
+      "curated": false,
+      "summary": "Update retention policy."
+    },
+    {
+      "name": "box_update_shield_barrier_segment",
+      "group": "Shield information barrier segments",
+      "access": "write",
+      "curated": false,
+      "summary": "Update shield information barrier segment with specified ID."
+    },
+    {
+      "name": "box_update_shield_list",
+      "group": "Shield lists",
+      "access": "write",
+      "curated": false,
+      "summary": "Update shield list."
+    },
+    {
+      "name": "box_update_storage_policy_assignment",
+      "group": "Standard and zones storage policy assignments",
+      "access": "write",
+      "curated": false,
+      "summary": "Update storage policy assignment."
+    },
+    {
+      "name": "box_update_task",
+      "group": "Tasks",
+      "access": "write",
+      "curated": false,
+      "summary": "Update task."
+    },
+    {
+      "name": "box_update_task_assignment",
+      "group": "Task assignments",
+      "access": "write",
+      "curated": false,
+      "summary": "Update task assignment."
+    },
+    {
+      "name": "box_update_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Update webhook."
+    },
+    {
+      "name": "box_add_classification",
+      "group": "Classifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Add classification."
+    },
+    {
+      "name": "box_add_file_classification",
+      "group": "Classifications on files",
+      "access": "write",
+      "curated": false,
+      "summary": "Add classification to file."
+    },
+    {
+      "name": "box_add_folder_classification",
+      "group": "Classifications on folders",
+      "access": "write",
+      "curated": false,
+      "summary": "Add classification to folder."
+    },
+    {
+      "name": "box_add_initial_classifications",
+      "group": "Classifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Add initial classifications."
+    },
+    {
+      "name": "box_create_archive",
+      "group": "Archives",
+      "access": "write",
+      "curated": false,
+      "summary": "Create archive."
+    },
+    {
+      "name": "box_delete_archive",
+      "group": "Archives",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete archive."
+    },
+    {
+      "name": "box_generate_docgen_document",
+      "group": "Box doc gen",
+      "access": "write",
+      "curated": false,
+      "summary": "Generate document using Box Doc Gen template."
+    },
+    {
+      "name": "box_get_collaboration",
+      "group": "Collaborations",
+      "access": "read",
+      "curated": false,
+      "summary": "Get collaboration."
+    },
+    {
+      "name": "box_get_docgen_job",
+      "group": "Box doc gen",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Box Doc Gen job by ID."
+    },
+    {
+      "name": "box_get_file_classification",
+      "group": "Classifications on files",
+      "access": "read",
+      "curated": false,
+      "summary": "Get classification on file."
+    },
+    {
+      "name": "box_get_folder_classification",
+      "group": "Classifications on folders",
+      "access": "read",
+      "curated": false,
+      "summary": "Get classification on folder."
+    },
+    {
+      "name": "box_list_archives",
+      "group": "Archives",
+      "access": "read",
+      "curated": false,
+      "summary": "List archives."
+    },
+    {
+      "name": "box_list_classifications",
+      "group": "Classifications",
+      "access": "read",
+      "curated": false,
+      "summary": "List all classifications."
+    },
+    {
+      "name": "box_list_docgen_batch_jobs",
+      "group": "Box doc gen",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Box Doc Gen jobs by batch ID."
+    },
+    {
+      "name": "box_list_docgen_jobs",
+      "group": "Box doc gen",
+      "access": "read",
+      "curated": false,
+      "summary": "List all Box Doc Gen jobs."
+    },
+    {
+      "name": "box_list_group_collaborations",
+      "group": "Collaborations (list)",
+      "access": "read",
+      "curated": false,
+      "summary": "List group collaborations."
+    },
+    {
+      "name": "box_list_pending_collaborations",
+      "group": "Collaborations (list)",
+      "access": "read",
+      "curated": false,
+      "summary": "List pending collaborations."
+    },
+    {
+      "name": "box_remove_file_classification",
+      "group": "Classifications on files",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove classification from file."
+    },
+    {
+      "name": "box_remove_folder_classification",
+      "group": "Classifications on folders",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove classification from folder."
+    },
+    {
+      "name": "box_update_archive",
+      "group": "Archives",
+      "access": "write",
+      "curated": false,
+      "summary": "Update archive."
+    },
+    {
+      "name": "box_update_classification",
+      "group": "Classifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Update classification."
+    },
+    {
+      "name": "box_update_file_classification",
+      "group": "Classifications on files",
+      "access": "write",
+      "curated": false,
+      "summary": "Update classification on file."
+    },
+    {
+      "name": "box_update_folder_classification",
+      "group": "Classifications on folders",
+      "access": "write",
+      "curated": false,
+      "summary": "Update classification on folder."
+    },
+    {
+      "name": "box_add_allowed_collaboration_domain",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Add domain to list of allowed collaboration domains."
+    },
+    {
+      "name": "box_add_or_update_user_avatar",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Add or update user avatar."
+    },
+    {
+      "name": "box_add_web_link_shared_link",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Add shared link to web link."
+    },
+    {
+      "name": "box_apply_file_watermark",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Apply watermark to file."
+    },
+    {
+      "name": "box_apply_folder_watermark",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Apply watermark to folder."
+    },
+    {
+      "name": "box_change_shield_information_barrier_status",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Add changed status of shield information barrier with specified ID."
+    },
+    {
+      "name": "box_convert_to_box_note",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Convert content to Box Note."
+    },
+    {
+      "name": "box_copy_file_request",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Copy file request."
+    },
+    {
+      "name": "box_create_collaboration_domain_exemption",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Create user exemption from collaboration domain restrictions."
+    },
+    {
+      "name": "box_create_document_split_job",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Create Document Split job."
+    },
+    {
+      "name": "box_create_email_alias",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Create email alias."
+    },
+    {
+      "name": "box_create_file_skill_cards",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Create Box Skill cards on file."
+    },
+    {
+      "name": "box_create_folder_lock",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Create folder lock."
+    },
+    {
+      "name": "box_create_shield_barrier_segment_member",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Create shield information barrier segment member."
+    },
+    {
+      "name": "box_create_shield_barrier_segment_restriction",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Create shield information barrier segment restriction."
+    },
+    {
+      "name": "box_create_shield_information_barrier",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Create shield information barrier."
+    },
+    {
+      "name": "box_create_shield_information_barrier_report",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Create shield information barrier report."
+    },
+    {
+      "name": "box_create_terms_of_service",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Create terms of service."
+    },
+    {
+      "name": "box_create_terms_of_service_user_status",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Create terms of service status for new user."
+    },
+    {
+      "name": "box_create_user_invite",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Create user invite."
+    },
+    {
+      "name": "box_create_web_link",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Create web link."
+    },
+    {
+      "name": "box_create_zip_download",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Create zip download."
+    },
+    {
+      "name": "box_delete_file_request",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete file request."
+    },
+    {
+      "name": "box_delete_folder_lock",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete folder lock."
+    },
+    {
+      "name": "box_delete_shield_barrier_segment_member",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete shield information barrier segment member by ID."
+    },
+    {
+      "name": "box_delete_shield_barrier_segment_restriction",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete shield information barrier segment restriction by ID."
+    },
+    {
+      "name": "box_delete_user_avatar",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete user avatar."
+    },
+    {
+      "name": "box_download_zip_archive",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Download zip archive."
+    },
+    {
+      "name": "box_get_allowed_collaboration_domain",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Get allowed collaboration domain."
+    },
+    {
+      "name": "box_get_box_sign_template",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Box Sign template by ID."
+    },
+    {
+      "name": "box_get_collaboration_domain_exemption",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Get user exempt from collaboration domain restrictions."
+    },
+    {
+      "name": "box_get_collection",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Get collection by ID."
+    },
+    {
+      "name": "box_get_device_pin",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Get device pin."
+    },
+    {
+      "name": "box_get_document_split_job",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Document Split job by ID."
+    },
+    {
+      "name": "box_get_enterprise_configuration",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Get enterprise configuration."
+    },
+    {
+      "name": "box_get_file_request",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Get file request."
+    },
+    {
+      "name": "box_get_file_version_legal_hold",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Get file version legal hold."
+    },
+    {
+      "name": "box_get_file_watermark",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Get watermark on file."
+    },
+    {
+      "name": "box_get_folder_shared_link",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Get shared link for folder."
+    },
+    {
+      "name": "box_get_folder_watermark",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Get watermark for folder."
+    },
+    {
+      "name": "box_get_shield_barrier_segment_member",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Get shield information barrier segment member by ID."
+    },
+    {
+      "name": "box_get_shield_barrier_segment_restriction",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Get shield information barrier segment restriction by ID."
+    },
+    {
+      "name": "box_get_shield_information_barrier",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Get shield information barrier with specified ID."
+    },
+    {
+      "name": "box_get_shield_information_barrier_report",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Get shield information barrier report by ID."
+    },
+    {
+      "name": "box_get_storage_policy",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Get storage policy."
+    },
+    {
+      "name": "box_get_terms_of_service",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Get terms of service."
+    },
+    {
+      "name": "box_get_trashed_file",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Get trashed file."
+    },
+    {
+      "name": "box_get_trashed_folder",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Get trashed folder."
+    },
+    {
+      "name": "box_get_trashed_web_link",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Get trashed web link."
+    },
+    {
+      "name": "box_get_user_avatar",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Get user avatar."
+    },
+    {
+      "name": "box_get_user_invite_status",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Get user invite status."
+    },
+    {
+      "name": "box_get_web_link",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Get web link."
+    },
+    {
+      "name": "box_get_web_link_shared_link",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Get shared link for web link."
+    },
+    {
+      "name": "box_get_zip_download_status",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Get zip download status."
+    },
+    {
+      "name": "box_list_allowed_collaboration_domains",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "List allowed collaboration domains."
+    },
+    {
+      "name": "box_list_automate_workflows",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "List Automate workflows defined as callable actions."
+    },
+    {
+      "name": "box_list_box_sign_templates",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "List Box Sign templates."
+    },
+    {
+      "name": "box_list_collaboration_domain_exemptions",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "List users exempt from collaboration domain restrictions."
+    },
+    {
+      "name": "box_list_collection_items",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "List collection items."
+    },
+    {
+      "name": "box_list_collections",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "List all collections."
+    },
+    {
+      "name": "box_list_device_pins",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "List enterprise device pins."
+    },
+    {
+      "name": "box_list_document_split_jobs",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "List Document Split jobs."
+    },
+    {
+      "name": "box_list_events",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "List user and enterprise events."
+    },
+    {
+      "name": "box_list_file_app_item_associations",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "List file app item associations."
+    },
+    {
+      "name": "box_list_file_skill_cards",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "List Box Skill cards on file."
+    },
+    {
+      "name": "box_list_folder_app_item_associations",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "List folder app item associations."
+    },
+    {
+      "name": "box_list_folder_locks",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "List folder locks."
+    },
+    {
+      "name": "box_list_hub_document_blocks",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "List Hub Document blocks for page."
+    },
+    {
+      "name": "box_list_hub_document_pages",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "List Hub Document Pages."
+    },
+    {
+      "name": "box_list_hub_items",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Box Hub items."
+    },
+    {
+      "name": "box_list_shield_barrier_segment_members",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "List shield information barrier segment members."
+    },
+    {
+      "name": "box_list_shield_barrier_segment_restrictions",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "List shield information barrier segment restrictions."
+    },
+    {
+      "name": "box_list_shield_information_barrier_reports",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "List shield information barrier reports."
+    },
+    {
+      "name": "box_list_shield_information_barriers",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "List shield information barriers."
+    },
+    {
+      "name": "box_list_storage_policies",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "List storage policies."
+    },
+    {
+      "name": "box_list_terms_of_service_user_statuses",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "List terms of service user statuses."
+    },
+    {
+      "name": "box_list_terms_of_services",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "List terms of services."
+    },
+    {
+      "name": "box_list_user_email_aliases",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "List user's email aliases."
+    },
+    {
+      "name": "box_list_workflows",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "List workflows."
+    },
+    {
+      "name": "box_manage_hub_items",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Manage Box Hub items."
+    },
+    {
+      "name": "box_permanently_remove_file",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Permanently remove file."
+    },
+    {
+      "name": "box_permanently_remove_folder",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Permanently remove folder."
+    },
+    {
+      "name": "box_permanently_remove_web_link",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Permanently remove web link."
+    },
+    {
+      "name": "box_query_item_insights",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Create insights for Box items."
+    },
+    {
+      "name": "box_query_items",
+      "group": "Everything else",
+      "access": "read",
+      "curated": false,
+      "summary": "Box Query."
+    },
+    {
+      "name": "box_remove_allowed_collaboration_domain",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove domain from list of allowed collaboration domains."
+    },
+    {
+      "name": "box_remove_collaboration_domain_exemption",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove user from list of users exempt from domain restrictions."
+    },
+    {
+      "name": "box_remove_device_pin",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove device pin."
+    },
+    {
+      "name": "box_remove_email_alias",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove email alias."
+    },
+    {
+      "name": "box_remove_file_skill_cards",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove Box Skill cards from file."
+    },
+    {
+      "name": "box_remove_file_watermark",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove watermark from file."
+    },
+    {
+      "name": "box_remove_folder_shared_link",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove shared link from folder."
+    },
+    {
+      "name": "box_remove_folder_watermark",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove watermark from folder."
+    },
+    {
+      "name": "box_remove_web_link",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove web link."
+    },
+    {
+      "name": "box_remove_web_link_shared_link",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove shared link from web link."
+    },
+    {
+      "name": "box_restore_web_link",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Restore web link."
+    },
+    {
+      "name": "box_start_automate_workflow",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Start Automate workflow."
+    },
+    {
+      "name": "box_start_workflow",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Starts workflow based on request body."
+    },
+    {
+      "name": "box_submit_external_users_delete_job",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Submit job to delete external users."
+    },
+    {
+      "name": "box_terminate_group_sessions",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Create jobs to terminate user group session."
+    },
+    {
+      "name": "box_terminate_user_sessions",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Create jobs to terminate users session."
+    },
+    {
+      "name": "box_transfer_owned_folders",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Transfer owned folders."
+    },
+    {
+      "name": "box_update_file_request",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Update file request."
+    },
+    {
+      "name": "box_update_file_skill_cards",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Update Box Skill cards on file."
+    },
+    {
+      "name": "box_update_folder_shared_link",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Update shared link on folder."
+    },
+    {
+      "name": "box_update_terms_of_service",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Update terms of service."
+    },
+    {
+      "name": "box_update_terms_of_service_user_status",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Update terms of service status for existing user."
+    },
+    {
+      "name": "box_update_web_link",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Update web link."
+    },
+    {
+      "name": "box_update_web_link_shared_link",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Update shared link on web link."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Something changed in Box",
+      "description": "A file or folder you can see is added, changed, moved, shared, commented on or deleted."
+    },
+    {
+      "label": "File added",
+      "description": "A new file appears in a folder you are watching."
+    },
+    {
+      "label": "File changed",
+      "description": "A file in a folder you are watching gets a new version or a new name."
+    },
+    {
+      "label": "File or folder removed",
+      "description": "A file or folder disappears from a folder you are watching."
+    },
+    {
+      "label": "Folder added",
+      "description": "A new folder is created inside a folder you are watching."
+    },
+    {
+      "label": "New file matches a search",
+      "description": "A file matching a search you are watching shows up in Box."
+    },
+    {
+      "label": "New file version",
+      "description": "A new version of a file you are watching is uploaded."
+    },
+    {
+      "label": "Comment added",
+      "description": "Someone comments on a file you are watching."
+    },
+    {
+      "label": "Task added",
+      "description": "A task is created on a file you are watching."
+    },
+    {
+      "label": "Person given access",
+      "description": "Someone is given access to a folder you are watching."
+    },
+    {
+      "label": "Invited to a folder",
+      "description": "You are invited to collaborate on a folder or file."
+    },
+    {
+      "label": "Item moved to the trash",
+      "description": "A file or folder lands in your Box trash."
+    }
+  ],
+  "fields": [
+    {
+      "label": "Client ID",
+      "required": true
+    },
+    {
+      "label": "Client Secret",
+      "required": true
+    },
+    {
+      "label": "Box admin tools",
+      "required": false
+    }
+  ],
+  "docsUrl": "https://developer.box.com/guides/authentication/oauth2/oauth2-setup",
+  "prompts": [
+    {
+      "prompt": "Find the latest signed contract in Box and summarize what it commits us to",
+      "tools": [
+        "search_content",
+        "read_file_text"
+      ],
+      "answer": "The latest signed contract is the Cloudline Services Agreement, signed October 3. It commits you to a 24 month term at $4,200 monthly, with 99.9% uptime, 30 day termination notice and annual renewal at a 5% cap."
+    },
+    {
+      "prompt": "Save these meeting notes as a text file in Clients/Acme, adding a new version if it already exists",
+      "tools": [
+        "save_file"
+      ],
+      "answer": "Done. Your meeting notes are saved as meeting-notes.txt in Clients/Acme. A file with that name already existed, so this is now version 3 and the earlier versions are kept."
+    },
+    {
+      "prompt": "Make a link to the Q3 report that anyone can open, expiring at the end of the month",
+      "tools": [
+        "find_by_path",
+        "add_file_shared_link"
+      ],
+      "answer": "Done. The Q3 report now has a shared link that anyone can open. It expires on November 30, and the link is box.example/s/q3rpt8f2k, ready to paste into an email."
+    },
+    {
+      "prompt": "Give pat@example.com view access to the Acme folder and tell me who else has access",
+      "tools": [
+        "find_by_path",
+        "create_collaboration",
+        "list_folder_collaborations"
+      ]
+    },
+    {
+      "prompt": "Someone deleted the brand guidelines yesterday. Find them in the trash and bring them back",
+      "tools": [
+        "list_trashed_items",
+        "restore_file"
+      ]
+    },
+    {
+      "prompt": "Ask Box AI which of these three agreements has the shortest notice period",
+      "tools": [
+        "search_content",
+        "ask_box_ai"
+      ]
+    },
+    {
+      "prompt": "Send this contract to pat@example.com for signature and tell me when it is signed",
+      "tools": [
+        "find_by_path",
+        "create_box_sign_request",
+        "list_box_sign_requests"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Box?",
+      "a": "Yes. Awwtomation hosts a Box MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Box to Claude?",
+      "a": "Connect Box in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Box with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Box. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Box?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What do I need to connect Box?",
+      "a": "A Box app of your own until Awwtomation's Box app is switched on. In the Box Developer Console click New App, choose User and click Create. On the Configuration tab add Awwtomation's redirect URI, tick the application scopes Awwtomation lists and save. Copy the Client ID and Client Secret, which Box shows only once your account has multi-factor authentication on. Enter both in Awwtomation, click Sign in with Box and grant access. Box does not review the app before you use it, but a company that turns off unpublished apps needs its Box admin to enable it first."
+    },
+    {
+      "q": "Why does Box ask for read and write access on a read-only connection?",
+      "a": "Box requires its read and write permission to download a file's contents at all, so a sign-in without it could list files but not read them. Awwtomation's read-only switch is what stops changes: a new connection hides every tool that changes Box, and refuses them if called, until an owner or admin allows writes."
+    },
+    {
+      "q": "Can the AI read PDFs, Word files and spreadsheets?",
+      "a": "Yes. read_file_text uses the text Box extracts from documents, including PDF, Word, PowerPoint and Excel files, and waits while Box prepares it. Text files can also be read directly and photos come back as images. ask_box_ai puts a question to Box AI about one document or several, which uses your account's Box AI allowance. Files over 10 MB are not pulled into the chat whole."
+    }
+  ]
+}

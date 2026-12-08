@@ -1,0 +1,119 @@
+{
+  "slug": "zendrop",
+  "name": "Zendrop",
+  "logo": "/connections/zendrop.webp",
+  "category": "ecom",
+  "categoryLabel": "Ecommerce",
+  "color": "#8874ed",
+  "seoTitle": "Zendrop MCP Server: Connect Zendrop to Claude & ChatGPT",
+  "description": "Hosted Zendrop MCP server for Claude, ChatGPT and Cursor. Zendrop's own tool set, mirrored live: catalog search, imported products, orders and fulfilment.",
+  "h1": "Zendrop MCP server",
+  "tagline": "Zendrop's own tool set, mirrored live: catalog search, imported products, orders and fulfilment, stores, billing and reporting.",
+  "heroSub": "Find trending low-cost products, see which orders are still unfulfilled, check last month's revenue, estimate shipping to the US, or import a catalog product into your store.",
+  "answer": "Yes, Zendrop works with MCP. Connect Zendrop to Awwtomation with a browser sign-in (OAuth), then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 3 Zendrop tools, read-only until you allow writes.",
+  "intro": [
+    "The three tools below are always on. Once you connect, every tool Zendrop publishes for your account appears beside them, read live from Zendrop's own server.",
+    "Teams use it to run the store without switching tabs: the assistant reads Zendrop, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "Click Authorize, sign in to Zendrop with the account that owns your store, and approve the access. There is no API key, store id or callback URL to set up. Connect your store inside Zendrop first so the product and order tools have data.",
+  "boundaryStep": "Fulfilling an order or importing a product runs as soon as the AI calls it. New connections are read-only, which hides every Zendrop tool that changes data and call_tool with it, and only clients ticked on the Awwtomation consent screen reach Zendrop.",
+  "stats": {
+    "tools": 3,
+    "read": 2,
+    "write": 1,
+    "groups": 1,
+    "triggers": 0
+  },
+  "groups": [
+    "Discovery"
+  ],
+  "tools": [
+    {
+      "name": "zendrop_call_tool",
+      "group": "Discovery",
+      "access": "write",
+      "curated": true,
+      "summary": "Invoke any Zendrop tool by name (passthrough escape hatch)."
+    },
+    {
+      "name": "zendrop_connection_profile",
+      "group": "Discovery",
+      "access": "read",
+      "curated": true,
+      "summary": "What this connection is and which Zendrop tools it can reach."
+    },
+    {
+      "name": "zendrop_list_tools",
+      "group": "Discovery",
+      "access": "read",
+      "curated": true,
+      "summary": "List Zendrop's live tool set with parameter schemas."
+    }
+  ],
+  "triggers": [],
+  "fields": [],
+  "docsUrl": "https://support.zendrop.com/en/articles/14461568-zendrop-mcp-developer-documentation",
+  "prompts": [
+    {
+      "prompt": "What can my Zendrop connection do right now?",
+      "tools": [
+        "connection_profile",
+        "list_tools"
+      ],
+      "answer": "Your Zendrop connection is active and can search the product catalog, view imported products, check orders and track fulfillment status. It also shows your connection profile and the tools your Zendrop account exposes."
+    },
+    {
+      "prompt": "Find trending products under $15 in the Zendrop catalog",
+      "tools": [
+        "list_tools",
+        "call_tool"
+      ],
+      "answer": "Done. I searched the catalog and found 12 trending products under $15. Top picks are a magnetic phone mount ($6.80), silicone kitchen set ($9.40) and LED desk lamp ($13.90), all with fast shipping."
+    },
+    {
+      "prompt": "Which of my Zendrop orders are still unfulfilled?",
+      "tools": [
+        "list_tools",
+        "call_tool"
+      ],
+      "answer": "You have 7 unfulfilled Zendrop orders. Four are awaiting payment, two are being processed by suppliers, and one is on hold for an address check. The oldest is order #ZD-3382 from three days ago."
+    },
+    {
+      "prompt": "Estimate shipping to the US for this product before I import it",
+      "tools": [
+        "list_tools",
+        "call_tool"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Zendrop?",
+      "a": "Yes. Awwtomation hosts a Zendrop MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Zendrop to Claude?",
+      "a": "Connect Zendrop in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Zendrop with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Zendrop. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Zendrop?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Do I need a Zendrop API key for the MCP server?",
+      "a": "No. Zendrop has no public REST API or API keys; its supported route for software is its own MCP server, protected by OAuth. Awwtomation is registered with Zendrop, so you click Authorize, sign in to Zendrop, approve the access on Zendrop's consent screen and you are connected. Nothing is copied or pasted. Sign in with the account that owns the store, because the connection only sees what that account sees."
+    },
+    {
+      "q": "Which Zendrop tools does the AI get?",
+      "a": "Exactly the ones Zendrop's MCP server publishes for your account. When you connect, Awwtomation reads Zendrop's live tool list and turns each one into its own tool with Zendrop's parameters, covering the catalog, imported products, orders, order issues, stores, billing and reporting. list_tools re-reads the list, and call_tool runs any Zendrop tool by name, including one Zendrop added after you connected, so the coverage never lags behind Zendrop."
+    },
+    {
+      "q": "Can the AI fulfil or change Zendrop orders?",
+      "a": "Only on a connection with writes allowed. Awwtomation treats every Zendrop tool as a write unless Zendrop marks it read-only or its name starts with a read verb, and a read-only connection, the default, hides all of those plus call_tool. An owner or admin turns on writes for the connection when the AI should fulfil orders, import products or change store settings, and those then run as soon as the AI calls them."
+    }
+  ]
+}

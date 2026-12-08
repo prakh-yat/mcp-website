@@ -1,0 +1,407 @@
+{
+  "slug": "perplexity",
+  "name": "Perplexity",
+  "logo": "/connections/perplexity.svg",
+  "category": "content",
+  "categoryLabel": "Content & AI media",
+  "color": "#7b34ce",
+  "seoTitle": "Perplexity MCP Server: Connect to Claude & ChatGPT",
+  "description": "Hosted Perplexity MCP server for Claude, ChatGPT and Cursor. Live web answers with citations, deep research that runs for minutes, ranked search results.",
+  "h1": "Perplexity MCP server",
+  "tagline": "Live web answers with citations, deep research that runs for minutes, ranked search results, and batches of research at a lower price.",
+  "heroSub": "Ask a question and get an answer with its sources, hand off a research task and pick up the report later, or pull ranked web results with the page text, all from the AI you already use.",
+  "answer": "Yes, Perplexity works with MCP. Connect Perplexity to Awwtomation with a browser sign-in (OAuth), then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 38 Perplexity tools, read-only until you allow writes.",
+  "intro": [
+    "Every current Perplexity API is covered: the Agent API, Search, Decisions, Embeddings, Batches and Skills, plus the Enterprise usage and audit endpoints. A few tools do a whole job at once: ask one question, run long research and wait for it, or run a whole batch from a list.",
+    "Teams use it to research, create and publish content without switching tabs: the assistant reads Perplexity, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "Open Perplexity in Awwtomation, click Authorize with Perplexity, sign in, choose the API organization to bill and approve. There is no developer app and no callback URL to set up. You need to be an admin of that organization, and it needs API credits. Prefer an API key? It goes under More options.",
+  "boundaryStep": "Questions and searches change nothing in your account, so they work on a read-only connection, but they do spend your Perplexity credits. Changing skills, files or batches and using connectors wait until an owner or admin allows write actions in Awwtomation, and new connections start read-only. The connection bills one API organization and stays inside Perplexity's own rate limits.",
+  "stats": {
+    "tools": 38,
+    "read": 29,
+    "write": 9,
+    "groups": 8,
+    "triggers": 3
+  },
+  "groups": [
+    "Batches",
+    "Agent",
+    "Skills",
+    "Orchestrator",
+    "Enterprise",
+    "Embeddings",
+    "Decisions",
+    "Search"
+  ],
+  "tools": [
+    {
+      "name": "perplexity_cancel_batch",
+      "group": "Batches",
+      "access": "write",
+      "curated": true,
+      "summary": "Stop a batch."
+    },
+    {
+      "name": "perplexity_create_batch",
+      "group": "Batches",
+      "access": "write",
+      "curated": true,
+      "summary": "Start a batch of Agent API requests from an uploaded file, at batch pricing and finishing within 24 hours."
+    },
+    {
+      "name": "perplexity_delete_file",
+      "group": "Batches",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete a batch file for good."
+    },
+    {
+      "name": "perplexity_download_batch_file",
+      "group": "Batches",
+      "access": "read",
+      "curated": true,
+      "summary": "Read a batch's results or errors in pages of lines."
+    },
+    {
+      "name": "perplexity_get_batch",
+      "group": "Batches",
+      "access": "read",
+      "curated": true,
+      "summary": "Read one batch (batch_...): status, request_counts, and output_file_id and error_file_id once it is done."
+    },
+    {
+      "name": "perplexity_get_file",
+      "group": "Batches",
+      "access": "read",
+      "curated": true,
+      "summary": "Read one batch file's details (file_...): name, size, purpose and when it expires."
+    },
+    {
+      "name": "perplexity_list_batches",
+      "group": "Batches",
+      "access": "read",
+      "curated": true,
+      "summary": "List this organization's batches, newest first, with status and request counts."
+    },
+    {
+      "name": "perplexity_list_files",
+      "group": "Batches",
+      "access": "read",
+      "curated": true,
+      "summary": "List batch input, output and error files."
+    },
+    {
+      "name": "perplexity_run_batch",
+      "group": "Batches",
+      "access": "write",
+      "curated": true,
+      "summary": "Write a batch file, upload it and start the batch."
+    },
+    {
+      "name": "perplexity_upload_batch_file",
+      "group": "Batches",
+      "access": "write",
+      "curated": true,
+      "summary": "Upload a batch input file without starting it."
+    },
+    {
+      "name": "perplexity_ask",
+      "group": "Agent",
+      "access": "read",
+      "curated": true,
+      "summary": "Ask a question and get a written answer from live web research, with citations and the cost."
+    },
+    {
+      "name": "perplexity_cancel_agent_response",
+      "group": "Agent",
+      "access": "write",
+      "curated": true,
+      "summary": "Stop a running Agent API response."
+    },
+    {
+      "name": "perplexity_create_agent_response",
+      "group": "Agent",
+      "access": "read",
+      "curated": true,
+      "summary": "Run one Agent API request with full control: effort or model, instructions, tools, skills, structured output, multi-turn chains."
+    },
+    {
+      "name": "perplexity_download_agent_file",
+      "group": "Agent",
+      "access": "read",
+      "curated": true,
+      "summary": "Read a file an Agent API run produced in its sandbox."
+    },
+    {
+      "name": "perplexity_get_agent_response",
+      "group": "Agent",
+      "access": "read",
+      "curated": true,
+      "summary": "Read one Agent API response by id (resp_...), with its answer, citations, status and cost."
+    },
+    {
+      "name": "perplexity_get_research_result",
+      "group": "Agent",
+      "access": "read",
+      "curated": true,
+      "summary": "Pick up a research run by id, waiting if it is still going."
+    },
+    {
+      "name": "perplexity_list_agent_response_files",
+      "group": "Agent",
+      "access": "read",
+      "curated": true,
+      "summary": "List the files an Agent API run produced in its sandbox."
+    },
+    {
+      "name": "perplexity_list_models",
+      "group": "Agent",
+      "access": "read",
+      "curated": true,
+      "summary": "List the model ids the Agent API accepts, such as openai/gpt-6-luna or anthropic/claude-sonnet-5-5."
+    },
+    {
+      "name": "perplexity_research",
+      "group": "Agent",
+      "access": "read",
+      "curated": true,
+      "summary": "Run a long research task in the background and wait for the report."
+    },
+    {
+      "name": "perplexity_add_skill_revision",
+      "group": "Skills",
+      "access": "write",
+      "curated": true,
+      "summary": "Add a new revision of a custom skill."
+    },
+    {
+      "name": "perplexity_create_skill",
+      "group": "Skills",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a custom skill from the text of SKILL.md or a link to a zip."
+    },
+    {
+      "name": "perplexity_delete_skill",
+      "group": "Skills",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete a custom skill for good."
+    },
+    {
+      "name": "perplexity_get_skill",
+      "group": "Skills",
+      "access": "read",
+      "curated": true,
+      "summary": "Read one custom skill."
+    },
+    {
+      "name": "perplexity_get_skill_download_url",
+      "group": "Skills",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a short-lived link to download a custom skill as a zip."
+    },
+    {
+      "name": "perplexity_list_skill_revisions",
+      "group": "Skills",
+      "access": "read",
+      "curated": true,
+      "summary": "List the revisions of a custom skill, newest first."
+    },
+    {
+      "name": "perplexity_list_skills",
+      "group": "Skills",
+      "access": "read",
+      "curated": true,
+      "summary": "List the custom skills in this Perplexity Project, newest first."
+    },
+    {
+      "name": "perplexity_create_contextualized_embeddings",
+      "group": "Embeddings",
+      "access": "read",
+      "curated": true,
+      "summary": "Embed chunks of documents so each chunk knows its document."
+    },
+    {
+      "name": "perplexity_create_embeddings",
+      "group": "Embeddings",
+      "access": "read",
+      "curated": true,
+      "summary": "Turn texts into embedding vectors for semantic search or clustering."
+    },
+    {
+      "name": "perplexity_evaluate_decisions",
+      "group": "Decisions",
+      "access": "read",
+      "curated": true,
+      "summary": "Ask named questions about some content and get calibrated probabilities instead of prose: yes or no (noul), one of your options (choice), or a level (score)."
+    },
+    {
+      "name": "perplexity_search_web",
+      "group": "Search",
+      "access": "read",
+      "curated": true,
+      "summary": "Ranked web results with extracted page text, and no generated answer."
+    },
+    {
+      "name": "perplexity_orchestrator_create_chat_completion",
+      "group": "Orchestrator",
+      "access": "read",
+      "curated": false,
+      "summary": "Private preview."
+    },
+    {
+      "name": "perplexity_orchestrator_create_message",
+      "group": "Orchestrator",
+      "access": "read",
+      "curated": false,
+      "summary": "Private preview."
+    },
+    {
+      "name": "perplexity_orchestrator_create_response",
+      "group": "Orchestrator",
+      "access": "read",
+      "curated": false,
+      "summary": "Private preview."
+    },
+    {
+      "name": "perplexity_orchestrator_get_model",
+      "group": "Orchestrator",
+      "access": "read",
+      "curated": false,
+      "summary": "Private preview."
+    },
+    {
+      "name": "perplexity_orchestrator_list_models",
+      "group": "Orchestrator",
+      "access": "read",
+      "curated": false,
+      "summary": "Private preview."
+    },
+    {
+      "name": "perplexity_get_usage_analytics",
+      "group": "Enterprise",
+      "access": "read",
+      "curated": false,
+      "summary": "Enterprise only, free: organization usage of Perplexity as a time series for one dataset (credits, queries, active members, connectors and more)."
+    },
+    {
+      "name": "perplexity_get_usage_analytics_per_member",
+      "group": "Enterprise",
+      "access": "read",
+      "curated": false,
+      "summary": "Enterprise only, free: daily usage per member, keyed by email, for credit_usage or query_volume."
+    },
+    {
+      "name": "perplexity_list_audit_events",
+      "group": "Enterprise",
+      "access": "read",
+      "curated": false,
+      "summary": "Enterprise only: the organization's audit events, newest first, at most 30 days per call."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Batch started or finished",
+      "description": "A batch of requests starts, changes status or finishes."
+    },
+    {
+      "label": "Skill added or changed",
+      "description": "A custom skill is added, removed or gets a new revision."
+    },
+    {
+      "label": "Batch file added or removed",
+      "description": "A batch input, output or error file is added or removed."
+    }
+  ],
+  "fields": [
+    {
+      "label": "How you connect",
+      "required": false
+    },
+    {
+      "label": "API key (instead of signing in)",
+      "required": false
+    },
+    {
+      "label": "Analytics API key (Enterprise)",
+      "required": false
+    },
+    {
+      "label": "Audit log API key (Enterprise)",
+      "required": false
+    }
+  ],
+  "docsUrl": "https://docs.perplexity.ai/docs/getting-started/quickstart",
+  "prompts": [
+    {
+      "prompt": "What changed in EU battery regulation this month? Cite every claim and tell me what the answer cost",
+      "tools": [
+        "ask"
+      ],
+      "answer": "This month the EU adopted rules requiring battery passports from 2027, higher recycled content targets, and due diligence checks for raw materials, each backed by Official Journal sources. The answer cost about $0.02."
+    },
+    {
+      "prompt": "Research the top ten competitors in home espresso machines and write me a report with sources",
+      "tools": [
+        "research",
+        "get_research_result"
+      ],
+      "answer": "The report covers the top ten home espresso machine competitors with sources. Breville leads on share, followed by De'Longhi and Gaggia. It compares price, features and reviews, and cites 24 sources."
+    },
+    {
+      "prompt": "Find recent pages on nature.com about solid state batteries and give me the links with the key passage from each",
+      "tools": [
+        "search_web"
+      ],
+      "answer": "I found 6 recent pages on nature.com. Each has a link and a key passage, such as a lithium-metal anode reaching 1,000 cycles, and a sulfide electrolyte study with stable interfaces."
+    },
+    {
+      "prompt": "For each of these 200 companies, find the headquarters city and the CEO, and tell me when the batch is done",
+      "tools": [
+        "list_models",
+        "run_batch",
+        "get_batch",
+        "download_batch_file"
+      ]
+    },
+    {
+      "prompt": "Go through these support tickets and tell me how likely each one is to be a billing problem",
+      "tools": [
+        "evaluate_decisions"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Perplexity?",
+      "a": "Yes. Awwtomation hosts a Perplexity MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Perplexity to Claude?",
+      "a": "Connect Perplexity in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Perplexity with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Perplexity. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Perplexity?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Do I need a Perplexity API key or developer app?",
+      "a": "No. You open Perplexity in Awwtomation, click Authorize with Perplexity, sign in and approve. Perplexity's sign-in works with no app registration, so there is nothing to create first. If you prefer not to sign in, an API key from the API portal works instead, under More options."
+    },
+    {
+      "q": "Does my Perplexity Pro subscription cover this?",
+      "a": "Treat them as separate. The API bills an API organization's credits, which are bought in advance on the Billing page of the API portal. Check that page shows a balance before you start, because keys are blocked when credits run out."
+    },
+    {
+      "q": "What does it cost to use?",
+      "a": "Awwtomation adds nothing to Perplexity's own prices. Each call is billed to your API credits: the Search API costs $5 per 1,000 requests, and Agent API runs bill per token and per tool call. Each answer reports what it cost, so you can ask the AI to tell you."
+    }
+  ]
+}

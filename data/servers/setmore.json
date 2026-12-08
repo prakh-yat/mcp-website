@@ -1,0 +1,230 @@
+{
+  "slug": "setmore",
+  "name": "Setmore",
+  "logo": "/connections/setmore.webp",
+  "category": "ops",
+  "categoryLabel": "Operations",
+  "color": "#1b3d32",
+  "seoTitle": "Setmore MCP Server: Connect Setmore to Claude & ChatGPT",
+  "description": "Setmore MCP server for Claude and ChatGPT. Appointments, bookable services, staff, customer records and the open slots left on any given day. Free plan.",
+  "h1": "Setmore MCP server",
+  "tagline": "Appointments, bookable services, staff, customer records and the open slots left on any given day.",
+  "heroSub": "Pull the week's bookings, check which slots a staff member still has open, book a customer in, and mark an appointment as a no-show, all without opening the booking calendar.",
+  "answer": "Yes, Setmore works with MCP. Connect Setmore to Awwtomation with the API key or token Setmore issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 11 Setmore tools, read-only until you allow writes.",
+  "intro": [
+    "Every appointment, service, customer, staff and slot operation in the connection, plus the calendar changes Awwtomation can watch for.",
+    "Teams use it to keep projects, people and schedules moving without switching tabs: the assistant reads Setmore, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "Paste the Refresh token Setmore issued you, no OAuth popup, client secret or password. We exchange it server-side for a short-lived access token that refreshes itself, and the connection is locked to that one account.",
+  "boundaryStep": "When a client signs in, tick Setmore on the Awwtomation consent screen only if it should book, relabel or cancel. Canceling an appointment happens as soon as the AI calls it. Keep reporting teammates on read-only; every other operation stays searchable.",
+  "stats": {
+    "tools": 11,
+    "read": 7,
+    "write": 4,
+    "groups": 5,
+    "triggers": 9
+  },
+  "groups": [
+    "Appointments",
+    "Services",
+    "Customers",
+    "Slots",
+    "Staff"
+  ],
+  "tools": [
+    {
+      "name": "setmore_create_appointment",
+      "group": "Appointments",
+      "access": "write",
+      "curated": true,
+      "summary": "Book a new appointment (note the path is SINGULAR `appointment/create`, unlike the plural `appointments` list)."
+    },
+    {
+      "name": "setmore_list_appointments",
+      "group": "Appointments",
+      "access": "read",
+      "curated": true,
+      "summary": "List appointments within a date range, optionally filtered to one staff member."
+    },
+    {
+      "name": "setmore_update_appointment_label",
+      "group": "Appointments",
+      "access": "write",
+      "curated": true,
+      "summary": "Set/update an appointment's label (its status text)."
+    },
+    {
+      "name": "setmore_list_category_services",
+      "group": "Services",
+      "access": "read",
+      "curated": true,
+      "summary": "List the services that belong to a single service category, identified by its category `key`."
+    },
+    {
+      "name": "setmore_list_service_categories",
+      "group": "Services",
+      "access": "read",
+      "curated": true,
+      "summary": "List all service categories."
+    },
+    {
+      "name": "setmore_list_services",
+      "group": "Services",
+      "access": "read",
+      "curated": true,
+      "summary": "List all bookable services configured for the company."
+    },
+    {
+      "name": "setmore_create_customer",
+      "group": "Customers",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a new customer."
+    },
+    {
+      "name": "setmore_search_customers",
+      "group": "Customers",
+      "access": "read",
+      "curated": true,
+      "summary": "Search for existing customers by first name, email, and/or phone (all passed as query params)."
+    },
+    {
+      "name": "setmore_get_available_slots",
+      "group": "Slots",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the available booking time-slots for a staff member + service on a given day."
+    },
+    {
+      "name": "setmore_list_staff",
+      "group": "Staff",
+      "access": "read",
+      "curated": true,
+      "summary": "List all staff members (note the path is `staffs`, plural)."
+    },
+    {
+      "name": "setmore_delete_appointment",
+      "group": "Appointments",
+      "access": "write",
+      "curated": false,
+      "summary": "Attempt to delete/cancel an appointment by its `key`."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Appointment booked",
+      "description": "A new appointment is added to the calendar."
+    },
+    {
+      "label": "Appointment rescheduled",
+      "description": "An existing appointment's start or end time is moved."
+    },
+    {
+      "label": "Appointment status changed",
+      "description": "An appointment's label is changed, for example to confirmed or no-show."
+    },
+    {
+      "label": "Appointment cancelled",
+      "description": "A booked appointment disappears from the calendar."
+    },
+    {
+      "label": "Service added",
+      "description": "A new bookable service is set up for the business."
+    },
+    {
+      "label": "Service price or duration changed",
+      "description": "An existing service's cost or length is edited."
+    },
+    {
+      "label": "Staff member added",
+      "description": "A new staff member is added to the booking calendar."
+    },
+    {
+      "label": "Staff member removed",
+      "description": "A staff member is removed from the booking calendar."
+    },
+    {
+      "label": "Day fully booked",
+      "description": "Open slots for a staff member and service drop to none for a day."
+    }
+  ],
+  "fields": [
+    {
+      "label": "Connection type",
+      "required": false
+    },
+    {
+      "label": "Refresh token",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://www.setmore.com/developers",
+  "prompts": [
+    {
+      "prompt": "Break down last week's bookings by staff member and service",
+      "tools": [
+        "list_staff",
+        "list_services",
+        "list_appointments"
+      ],
+      "answer": "Last week had 64 bookings. Priya had 24, mostly Haircuts, Ana 21 with Color and Treatments, and Marco 19, mostly Beard trims. Haircut was the top service at 28 bookings."
+    },
+    {
+      "prompt": "Mark yesterday's appointments with Priya that nobody turned up for as no-show",
+      "tools": [
+        "list_staff",
+        "list_appointments",
+        "update_appointment_label"
+      ],
+      "answer": "Done. 3 of yesterday's appointments with Priya where nobody turned up are labeled no-show. The rest of her day stays as completed."
+    },
+    {
+      "prompt": "Add Marco Ruiz as a customer and book him into Thursday's first free slot with Ana",
+      "tools": [
+        "create_customer",
+        "get_available_slots",
+        "create_appointment"
+      ],
+      "answer": "Done. Marco Ruiz is added as a customer and booked with Ana for Thursday at 9:30 AM, the first free slot."
+    },
+    {
+      "prompt": "Which Hair services still have open slots with Ana on Saturday",
+      "tools": [
+        "list_service_categories",
+        "list_category_services",
+        "list_staff",
+        "get_available_slots"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Setmore?",
+      "a": "Yes. Awwtomation hosts a Setmore MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Setmore to Claude?",
+      "a": "Connect Setmore in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Setmore with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Setmore. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Setmore?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Where do I get the Setmore refresh token?",
+      "a": "Setmore issues it per account, and API access is only available on a paid Setmore Pro plan. If you don't have a token yet, email api@setmore.com from the address your Setmore account is registered under and ask for API access. Paste the value Setmore sends back into the Refresh token field on the connect form."
+    },
+    {
+      "q": "Is there an OAuth popup, redirect URL or client secret to configure?",
+      "a": "No. The connect form asks for a Refresh token plus an optional Connection type label, and that is the whole setup, no redirect URL, no client secret, and never your Setmore password. Awwtomation exchanges the refresh token server-side for a short-lived access token and renews it automatically, so there is nothing to re-paste later."
+    },
+    {
+      "q": "Can the agent cancel or reschedule an appointment?",
+      "a": "Canceling maps to delete_appointment, which attempts to delete an appointment by its key. There is no operation that moves an existing booking's start or end time, so a reschedule is really a cancel followed by a fresh create_appointment. update_appointment_label changes only the appointment's label, its status text, not when it happens."
+    }
+  ]
+}

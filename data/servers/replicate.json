@@ -1,0 +1,441 @@
+{
+  "slug": "replicate",
+  "name": "Replicate",
+  "logo": "/connections/replicate.svg",
+  "category": "content",
+  "categoryLabel": "Content & AI media",
+  "color": "#7b34ce",
+  "seoTitle": "Replicate MCP Server: Connect Replicate to Claude & ChatGPT",
+  "description": "Hosted Replicate MCP server for Claude and ChatGPT. Find and run AI models for images, video, audio and text, and manage your models, trainings. Free plan.",
+  "h1": "Replicate MCP server",
+  "tagline": "Find and run AI models for images, video, audio and text, and manage your models, trainings, deployments and files.",
+  "heroSub": "Ask for a picture or a video and get the link back. Your AI finds a suitable model, reads what it takes, runs it and waits for the result, without you choosing versions or filling in forms.",
+  "answer": "Yes, Replicate works with MCP. Connect Replicate to Awwtomation with the API key or token Replicate issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 42 Replicate tools, read-only until you allow writes.",
+  "intro": [
+    "Every endpoint in Replicate's API, plus tools that list a model's inputs in plain form, check them before any credit is spent, and wait for the finished output, so your AI does not have to guess at each model's settings.",
+    "Teams use it to research, create and publish content without switching tabs: the assistant reads Replicate, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "Paste an API token from replicate.com/account/api-tokens. It starts with r8_. Awwtomation checks it by reading your account name. A token belongs to one user or organization, so there is nothing else to choose.",
+  "boundaryStep": "Running a model spends your Replicate credit, so runs, trainings, uploads, changes and deletes are writes and wait until an owner or admin allows write actions. New connections start read-only, which still lets your AI search models and read past runs. Tick Replicate on the Awwtomation consent screen only for clients that need it.",
+  "stats": {
+    "tools": 42,
+    "read": 23,
+    "write": 19,
+    "groups": 7,
+    "triggers": 5
+  },
+  "groups": [
+    "Models",
+    "Predictions",
+    "Deployments",
+    "Files",
+    "Trainings",
+    "Account",
+    "Webhooks"
+  ],
+  "tools": [
+    {
+      "name": "replicate_create_model",
+      "group": "Models",
+      "access": "write",
+      "curated": true,
+      "summary": "Create an empty model on this account, usually as a training destination."
+    },
+    {
+      "name": "replicate_get_collection",
+      "group": "Models",
+      "access": "read",
+      "curated": true,
+      "summary": "List the models in one curated collection."
+    },
+    {
+      "name": "replicate_get_model",
+      "group": "Models",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one model: description, run_count, whether it is official, its latest version id, and the inputs it takes as a flat list."
+    },
+    {
+      "name": "replicate_get_model_input_schema",
+      "group": "Models",
+      "access": "read",
+      "curated": true,
+      "summary": "See what a model takes before running it, because every model has different inputs."
+    },
+    {
+      "name": "replicate_get_model_readme",
+      "group": "Models",
+      "access": "read",
+      "curated": true,
+      "summary": "Read a model's README as Markdown, for usage advice, limits and licence notes the input list does not explain."
+    },
+    {
+      "name": "replicate_list_collections",
+      "group": "Models",
+      "access": "read",
+      "curated": true,
+      "summary": "List Replicate's curated model collections, like super-resolution or image-to-text."
+    },
+    {
+      "name": "replicate_list_model_examples",
+      "group": "Models",
+      "access": "read",
+      "curated": true,
+      "summary": "List example runs the author saved for a model."
+    },
+    {
+      "name": "replicate_list_model_versions",
+      "group": "Models",
+      "access": "read",
+      "curated": true,
+      "summary": "List a model's versions, newest first, with id and date."
+    },
+    {
+      "name": "replicate_list_models",
+      "group": "Models",
+      "access": "read",
+      "curated": true,
+      "summary": "Browse all public models, newest version first by default."
+    },
+    {
+      "name": "replicate_search_models",
+      "group": "Models",
+      "access": "read",
+      "curated": true,
+      "summary": "The best first step for finding a model: search public models, collections and docs by what you want to do, like \"remove image background\"."
+    },
+    {
+      "name": "replicate_search_public_models",
+      "group": "Models",
+      "access": "read",
+      "curated": true,
+      "summary": "Plain text search over public models, page by page, when you want more results than replicate_search_models gives."
+    },
+    {
+      "name": "replicate_update_model",
+      "group": "Models",
+      "access": "write",
+      "curated": true,
+      "summary": "Change a model's description, readme, or its github, paper, weights or license links."
+    },
+    {
+      "name": "replicate_cancel_prediction",
+      "group": "Predictions",
+      "access": "write",
+      "curated": true,
+      "summary": "Stop a run that is still going."
+    },
+    {
+      "name": "replicate_create_prediction",
+      "group": "Predictions",
+      "access": "write",
+      "curated": true,
+      "summary": "Start a run by version."
+    },
+    {
+      "name": "replicate_get_prediction",
+      "group": "Predictions",
+      "access": "read",
+      "curated": true,
+      "summary": "Check one run once: status (starting, processing, succeeded, failed, canceled, aborted), output, output_urls, error, timings and the last lines of its logs."
+    },
+    {
+      "name": "replicate_list_predictions",
+      "group": "Predictions",
+      "access": "read",
+      "curated": true,
+      "summary": "List this account's runs, newest first, 100 per page, with status, model, times and output."
+    },
+    {
+      "name": "replicate_run_deployment",
+      "group": "Predictions",
+      "access": "write",
+      "curated": true,
+      "summary": "Run a model through one of this account's deployments and get the result."
+    },
+    {
+      "name": "replicate_run_model",
+      "group": "Predictions",
+      "access": "write",
+      "curated": true,
+      "summary": "Run any AI model and get the result: the normal way to generate an image, video, audio or text."
+    },
+    {
+      "name": "replicate_wait_for_prediction",
+      "group": "Predictions",
+      "access": "read",
+      "curated": true,
+      "summary": "Wait for a run that is still going, and get its result when it ends."
+    },
+    {
+      "name": "replicate_create_deployment",
+      "group": "Deployments",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a deployment: a private endpoint for one model version."
+    },
+    {
+      "name": "replicate_get_deployment",
+      "group": "Deployments",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one deployment with its current release: model, version, hardware and instance counts."
+    },
+    {
+      "name": "replicate_list_deployments",
+      "group": "Deployments",
+      "access": "read",
+      "curated": true,
+      "summary": "List this account's deployments (private endpoints with chosen hardware and scaling), newest first, each with its current model, version, hardware and instance counts."
+    },
+    {
+      "name": "replicate_list_hardware",
+      "group": "Deployments",
+      "access": "read",
+      "curated": true,
+      "summary": "List the hardware Replicate offers, as name and sku."
+    },
+    {
+      "name": "replicate_update_deployment",
+      "group": "Deployments",
+      "access": "write",
+      "curated": true,
+      "summary": "Change a deployment's hardware, scaling or model version."
+    },
+    {
+      "name": "replicate_cancel_training",
+      "group": "Trainings",
+      "access": "write",
+      "curated": true,
+      "summary": "Stop a training that is still going."
+    },
+    {
+      "name": "replicate_delete_file",
+      "group": "Files",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete an uploaded file."
+    },
+    {
+      "name": "replicate_download_file",
+      "group": "Files",
+      "access": "read",
+      "curated": true,
+      "summary": "Read a file from a signed Replicate download link, for a link that holds owner, expiry and signature."
+    },
+    {
+      "name": "replicate_get_file",
+      "group": "Files",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one uploaded file: size, type, checksum, metadata, expiry and urls.get, the link to pass as a model input."
+    },
+    {
+      "name": "replicate_get_training",
+      "group": "Trainings",
+      "access": "read",
+      "curated": true,
+      "summary": "Check one training: status, error, timings, the last lines of logs, and output.version and output.weights when done."
+    },
+    {
+      "name": "replicate_list_files",
+      "group": "Files",
+      "access": "read",
+      "curated": true,
+      "summary": "List files uploaded to this account through the API, newest first, with id, size, type, expiry and the link to use as a model input."
+    },
+    {
+      "name": "replicate_list_trainings",
+      "group": "Trainings",
+      "access": "read",
+      "curated": true,
+      "summary": "List this account's trainings, newest first, 100 per page, with status, model, times and the new version when done."
+    },
+    {
+      "name": "replicate_start_training",
+      "group": "Trainings",
+      "access": "write",
+      "curated": true,
+      "summary": "Start training a new version of a model on your own data, usually a fine-tune."
+    },
+    {
+      "name": "replicate_upload_file",
+      "group": "Files",
+      "access": "write",
+      "curated": true,
+      "summary": "Upload a file to Replicate so a model can read it, when it has no public link or is too big for a data URL."
+    },
+    {
+      "name": "replicate_get_account",
+      "group": "Account",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the Replicate account this connection uses: type (user or organization), username, name."
+    },
+    {
+      "name": "replicate_delete_model",
+      "group": "Models",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a model."
+    },
+    {
+      "name": "replicate_delete_model_version",
+      "group": "Models",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a model version and all its runs and output files."
+    },
+    {
+      "name": "replicate_get_model_version",
+      "group": "Models",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one model version with its full OpenAPI schema."
+    },
+    {
+      "name": "replicate_create_deployment_prediction",
+      "group": "Predictions",
+      "access": "write",
+      "curated": false,
+      "summary": "Start a run on one of this account's deployments."
+    },
+    {
+      "name": "replicate_create_official_model_prediction",
+      "group": "Predictions",
+      "access": "write",
+      "curated": false,
+      "summary": "Start a run of an official model, by owner and name with no version id."
+    },
+    {
+      "name": "replicate_delete_deployment",
+      "group": "Deployments",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a deployment."
+    },
+    {
+      "name": "replicate_create_training",
+      "group": "Trainings",
+      "access": "write",
+      "curated": false,
+      "summary": "Start training from a specific model version."
+    },
+    {
+      "name": "replicate_get_default_webhook_secret",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Read the signing secret that proves a webhook really came from Replicate."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Model run started",
+      "description": "A new model run starts on the connected Replicate account, from the API or the website."
+    },
+    {
+      "label": "Model run finished or changed",
+      "description": "A recent model run finishes, fails or changes status."
+    },
+    {
+      "label": "Training started or finished",
+      "description": "A training starts, finishes, fails or is cancelled."
+    },
+    {
+      "label": "Deployment added or changed",
+      "description": "A deployment is added or removed, or gets a new model version, hardware or scaling."
+    },
+    {
+      "label": "File added or removed",
+      "description": "A file is uploaded to the account, or deleted or expires."
+    }
+  ],
+  "fields": [
+    {
+      "label": "API token",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://replicate.com/docs/topics/security/api-tokens",
+  "prompts": [
+    {
+      "prompt": "Find a good model for product photos on a white background and make one of a red ceramic mug",
+      "tools": [
+        "search_models",
+        "get_model_input_schema",
+        "run_model"
+      ],
+      "answer": "I picked a product photo model that outputs clean white backgrounds and generated a red ceramic mug. The 1024 pixel image is ready, and it took 8 seconds."
+    },
+    {
+      "prompt": "Remove the background from this image and give me the link",
+      "tools": [
+        "search_models",
+        "run_model"
+      ],
+      "answer": "Done. The background is removed and you have a transparent PNG. The subject edges look clean, including the fine detail around the handle."
+    },
+    {
+      "prompt": "Make a short video from this prompt and tell me when it is ready",
+      "tools": [
+        "run_model",
+        "wait_for_prediction"
+      ],
+      "answer": "Your video is ready. It is a 6 second clip generated from your prompt, and it finished in about 90 seconds."
+    },
+    {
+      "prompt": "Show my runs from this week, which ones failed, and why",
+      "tools": [
+        "list_predictions",
+        "get_prediction"
+      ]
+    },
+    {
+      "prompt": "Fine-tune an image model on these photos into a new private model",
+      "tools": [
+        "get_account",
+        "create_model",
+        "start_training",
+        "get_training"
+      ]
+    },
+    {
+      "prompt": "Scale my image deployment down to zero idle instances",
+      "tools": [
+        "list_deployments",
+        "update_deployment"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Replicate?",
+      "a": "Yes. Awwtomation hosts a Replicate MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Replicate to Claude?",
+      "a": "Connect Replicate in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Replicate with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Replicate. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Replicate?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What does the Replicate MCP server need to connect?",
+      "a": "A Replicate API token. Replicate makes one when you sign up, and you can add more at replicate.com/account/api-tokens. Paste it into Awwtomation. There is no app to review and nothing to deploy."
+    },
+    {
+      "q": "Will my AI spend my Replicate credit?",
+      "a": "Only if you let it. Replicate charges for runs, trainings and deployments from your prepaid credit. New Awwtomation connections start read-only, so your AI can search models and read past runs but cannot start anything until an owner or admin allows write actions."
+    },
+    {
+      "q": "Do I have to pick a model or a version myself?",
+      "a": "No. Say what you want and your AI can search for a model, read its inputs and run it. Awwtomation finds the right version and checks the inputs first, so a wrong setting is refused before anything is spent. You can still name a model or pin a version."
+    }
+  ]
+}

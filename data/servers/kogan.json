@@ -1,0 +1,288 @@
+{
+  "slug": "kogan",
+  "name": "Kogan",
+  "logo": "/connections/kogan.webp",
+  "category": "ecom",
+  "categoryLabel": "Ecommerce",
+  "color": "#e61635",
+  "seoTitle": "Kogan MCP Server: Connect Kogan to Claude & ChatGPT",
+  "description": "Hosted Kogan MCP server for Claude, ChatGPT and Cursor. Listings, stock, prices, orders, dispatch, cancellations and refunds. Starts read-only. Free plan.",
+  "h1": "Kogan MCP server",
+  "tagline": "Listings, stock, prices, orders, dispatch, cancellations and refunds, for the Kogan Marketplace seller account you connect.",
+  "heroSub": "See what is waiting to be sent, mark orders as dispatched, change stock and prices, list new products and read back what Kogan made of them, all by asking.",
+  "answer": "Yes, Kogan works with MCP. Connect Kogan to Awwtomation with the API key or token Kogan issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 20 Kogan tools, read-only until you allow writes.",
+  "intro": [
+    "Every operation in Kogan's Marketplace API is here, and all of them load by default: products, stock and price updates, orders, dispatch, cancellations, refunds, brands and categories. Product changes run in the background at Kogan, so the AI waits for the result and tells you what was rejected. A few tools do a whole job at once, such as changing a price while keeping the rest of the offer as it is.",
+    "Teams use it to run the store without switching tabs: the assistant reads Kogan, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "Kogan issues API details through your marketplace account manager, not a settings page, so ask yours for your Seller ID and Seller Token. Open Kogan in Awwtomation, paste both and connect. Awwtomation works out whether they are for the live store or Kogan's test system, so there is nothing else to fill in.",
+  "boundaryStep": "Listing changes, dispatch updates, cancellations and refunds take effect the moment the AI calls them, and on live details they reach real customers and return real money, so ask it to confirm first. New connections start read-only until an owner or admin allows writes in Awwtomation, because Kogan's credentials have no read-only setting of their own. Taking a listing down at once only works after Kogan's marketplace team gives you permission.",
+  "stats": {
+    "tools": 20,
+    "read": 10,
+    "write": 10,
+    "groups": 5,
+    "triggers": 4
+  },
+  "groups": [
+    "Orders",
+    "Products",
+    "Catalog",
+    "Tasks",
+    "Overview"
+  ],
+  "tools": [
+    {
+      "name": "kogan_cancel_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Cancel items on an open order that has not been sent: the customer is refunded and told the reason, and this cannot be undone."
+    },
+    {
+      "name": "kogan_cancel_whole_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Cancel everything on an order that has not been sent: the customer is refunded and told the reason, and this cannot be undone."
+    },
+    {
+      "name": "kogan_fulfill_orders",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Tell Kogan orders have been sent, with the carrier and tracking number: the order leaves the open list."
+    },
+    {
+      "name": "kogan_get_order",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one open order by its id: items, buyer address, what has been sent."
+    },
+    {
+      "name": "kogan_list_orders",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "List orders."
+    },
+    {
+      "name": "kogan_order_overview",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "Everything about one order in one call, whether it is waiting to be sent, or shipped or cancelled in the last 15 days: items, buyer address, what was sent and cancelled, and open_lines, what is left to send."
+    },
+    {
+      "name": "kogan_refund_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Refund items that were already sent: the customer gets the item amount plus any shipping back, and is told the reason."
+    },
+    {
+      "name": "kogan_ship_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Mark everything left on an order as sent, under one carrier and tracking number: the order leaves the open list."
+    },
+    {
+      "name": "kogan_create_products",
+      "group": "Products",
+      "access": "write",
+      "curated": true,
+      "summary": "List new products on Kogan.com: this publishes to a real store on live credentials."
+    },
+    {
+      "name": "kogan_list_products",
+      "group": "Products",
+      "access": "read",
+      "curated": true,
+      "summary": "List or search your own Kogan products: SKU, title, stock, price, enabled and the store links."
+    },
+    {
+      "name": "kogan_set_product_status",
+      "group": "Products",
+      "access": "write",
+      "curated": true,
+      "summary": "Take listings off the site at once, or put them back, by SKU."
+    },
+    {
+      "name": "kogan_set_stock_and_price",
+      "group": "Products",
+      "access": "write",
+      "curated": true,
+      "summary": "Set stock, price or both for up to 200 products, then wait for Kogan's result."
+    },
+    {
+      "name": "kogan_update_products",
+      "group": "Products",
+      "access": "write",
+      "curated": true,
+      "summary": "Change existing Kogan products: send product_sku and only the fields that changed, for one product or up to 500."
+    },
+    {
+      "name": "kogan_update_stock_and_price_batch",
+      "group": "Products",
+      "access": "write",
+      "curated": true,
+      "summary": "Send Kogan's stock and price update exactly as it is documented, for warehouse stock, tags and other fields."
+    },
+    {
+      "name": "kogan_find_category",
+      "group": "Catalog",
+      "access": "read",
+      "curated": true,
+      "summary": "Find a Kogan category by name, and get category_value, the text to send as a product's category, such as kogan:7016."
+    },
+    {
+      "name": "kogan_list_brands",
+      "group": "Catalog",
+      "access": "read",
+      "curated": true,
+      "summary": "List the brands on Kogan.com, 'title' being the value to use as a product's brand."
+    },
+    {
+      "name": "kogan_list_categories",
+      "group": "Catalog",
+      "access": "read",
+      "curated": true,
+      "summary": "List Kogan categories for a store."
+    },
+    {
+      "name": "kogan_get_task",
+      "group": "Tasks",
+      "access": "read",
+      "curated": true,
+      "summary": "Check a background job once, by the task_id from a product call."
+    },
+    {
+      "name": "kogan_wait_for_task",
+      "group": "Tasks",
+      "access": "read",
+      "curated": true,
+      "summary": "Wait for a background job from a product call, up to max_wait_seconds, and return each product's errors and warnings."
+    },
+    {
+      "name": "kogan_account_overview",
+      "group": "Overview",
+      "access": "read",
+      "curated": true,
+      "summary": "Start here: which Kogan system this connection is on (live or test), how many orders are waiting to be sent with the first few, and some of your products."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "New order to send",
+      "description": "A paid order is released to you to send."
+    },
+    {
+      "label": "Order changed",
+      "description": "An open order changes, for example when a line is sent or cancelled."
+    },
+    {
+      "label": "New product",
+      "description": "A product is added to your listings."
+    },
+    {
+      "label": "Product changed",
+      "description": "A product's stock, price or details change."
+    }
+  ],
+  "fields": [
+    {
+      "label": "Seller ID",
+      "required": true
+    },
+    {
+      "label": "Seller Token",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://developers.kogan.com/docs/authentication",
+  "prompts": [
+    {
+      "prompt": "Which Kogan orders are waiting to be sent, and which is the oldest?",
+      "tools": [
+        "list_orders"
+      ],
+      "answer": "7 Kogan orders are waiting to be sent. The oldest is order AULZ-3182, placed 4 days ago for a 2-pack of desk lamps. 3 others were placed yesterday."
+    },
+    {
+      "prompt": "Mark order AULZ as sent with this carrier code and tracking number",
+      "tools": [
+        "get_order",
+        "fulfill_orders"
+      ],
+      "answer": "Done. Order AULZ is marked as sent with your carrier code and tracking number. Kogan shows it as shipped, and the customer will see tracking."
+    },
+    {
+      "prompt": "Set stock to 40 on SKU MUG-BLUE and tell me if Kogan rejected it",
+      "tools": [
+        "update_stock_and_price_batch",
+        "get_task"
+      ],
+      "answer": "Done. Stock for MUG-BLUE is set to 40, and Kogan accepted it. The update task completed with no errors."
+    },
+    {
+      "prompt": "List this new product on Kogan and tell me about any errors or warnings",
+      "tools": [
+        "list_categories",
+        "create_products",
+        "get_task"
+      ]
+    },
+    {
+      "prompt": "Which of my products are out of stock?",
+      "tools": [
+        "list_products"
+      ]
+    },
+    {
+      "prompt": "Cancel this order because the item is not available",
+      "tools": [
+        "get_order",
+        "cancel_order"
+      ]
+    },
+    {
+      "prompt": "Refund the faulty item on this shipped order",
+      "tools": [
+        "list_orders",
+        "refund_order"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Kogan?",
+      "a": "Yes. Awwtomation hosts a Kogan MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Kogan to Claude?",
+      "a": "Connect Kogan in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Kogan with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Kogan. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Kogan?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Where do I get my Seller ID and Seller Token?",
+      "a": "From your Kogan marketplace account manager. Kogan's API guide says they set these up and send them to you, so there is no page to make them yourself. The Seller ID is your account name."
+    },
+    {
+      "q": "Do I need to be a Kogan seller?",
+      "a": "Yes. Kogan's guide starts with its Marketplace application form, and API details come once you have been approved. This connects your own seller account: it is not for shopping on Kogan.com."
+    },
+    {
+      "q": "Is this the live store or a test?",
+      "a": "The credentials decide. Kogan gives separate details for its test system and its live store, and Awwtomation tries them on each. The connection profile always says which one the AI is using. Products on the test system are not copied to live."
+    }
+  ]
+}

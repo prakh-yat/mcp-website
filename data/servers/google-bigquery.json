@@ -1,0 +1,1703 @@
+{
+  "slug": "google-bigquery",
+  "name": "Google BigQuery",
+  "logo": "/connections/google-bigquery.svg",
+  "category": "analytics",
+  "categoryLabel": "Analytics & SEO",
+  "color": "#34a853",
+  "seoTitle": "Google BigQuery MCP Server: Connect to Claude & ChatGPT",
+  "description": "Hosted Google BigQuery MCP server for Claude, ChatGPT and Cursor. Datasets, tables, SQL with a cost check, scheduled queries, transfers. Starts read-only.",
+  "h1": "Google BigQuery MCP server",
+  "tagline": "Datasets, tables, SQL with a cost check, scheduled queries, transfers, jobs, routines and ML models in your BigQuery projects.",
+  "heroSub": "Ask what a query will scan before it runs, explore a dataset's tables and schemas, pull last week's numbers with SQL, add rows to a table, and find out which scheduled query failed overnight and why.",
+  "answer": "Yes, Google BigQuery works with MCP. Connect Google BigQuery to Awwtomation with a browser sign-in (OAuth), then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 218 Google BigQuery tools, read-only until you allow writes.",
+  "intro": [
+    "Every tool across BigQuery and its sibling APIs: datasets, tables, jobs, Data Transfer, Reservations, Connections, data policies, Analytics Hub and BigLake, plus Awwtomation's triggers.",
+    "Teams use it to answer questions about traffic and performance without switching tabs: the assistant reads Google BigQuery, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "Make a service account in Google Cloud with BigQuery roles, copy its JSON key file into the connect form, then pick the project queries run and bill in. No consent screen. If your organization blocks these keys, use your own OAuth client under More options.",
+  "boundaryStep": "run_query only runs one SELECT. Once an owner allows writes (off by default), execute_sql, insert_rows and delete_table change data as soon as the AI calls them. Tick BigQuery on the Awwtomation consent screen only for clients that should write; IAM still applies.",
+  "stats": {
+    "tools": 218,
+    "read": 110,
+    "write": 108,
+    "groups": 36,
+    "triggers": 13
+  },
+  "groups": [
+    "Datatransfer transfer configs",
+    "Bigquery jobs",
+    "Analyticshub data exchanges",
+    "Analyticshub data exchanges listings",
+    "Bigquery tables",
+    "Datapolicy data policies",
+    "Datapolicy v1 data policies",
+    "Reservation reservations",
+    "Bigquery routines",
+    "Bigquery row access policies",
+    "Connection connections",
+    "Reservation reservations assignments"
+  ],
+  "tools": [
+    {
+      "name": "bigquery_check_scheduled_queries",
+      "group": "Datatransfer transfer configs",
+      "access": "read",
+      "curated": true,
+      "summary": "A health check of scheduled queries: which ones exist, how each last run went, and for each failing one the error it logged."
+    },
+    {
+      "name": "bigquery_create_scheduled_query",
+      "group": "Datatransfer transfer configs",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a scheduled query: a SQL statement BigQuery runs on a schedule, optionally writing its result to a table."
+    },
+    {
+      "name": "bigquery_delete_transfer_config",
+      "group": "Datatransfer transfer configs",
+      "access": "write",
+      "curated": true,
+      "summary": "Deletes a data transfer configuration, including any associated transfer runs and logs."
+    },
+    {
+      "name": "bigquery_get_transfer_config",
+      "group": "Datatransfer transfer configs",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns information about a data transfer config."
+    },
+    {
+      "name": "bigquery_list_scheduled_queries",
+      "group": "Datatransfer transfer configs",
+      "access": "read",
+      "curated": true,
+      "summary": "List the scheduled queries in a project and location: name, SQL, schedule, destination dataset, state and next run time."
+    },
+    {
+      "name": "bigquery_list_transfer_configs",
+      "group": "Datatransfer transfer configs",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns information about all transfer configs owned by a project in the specified location."
+    },
+    {
+      "name": "bigquery_start_transfer_runs",
+      "group": "Datatransfer transfer configs",
+      "access": "write",
+      "curated": true,
+      "summary": "Manually initiates transfer runs."
+    },
+    {
+      "name": "bigquery_update_transfer_config",
+      "group": "Datatransfer transfer configs",
+      "access": "write",
+      "curated": true,
+      "summary": "Updates a data transfer configuration."
+    },
+    {
+      "name": "bigquery_cancel_job",
+      "group": "Bigquery jobs",
+      "access": "write",
+      "curated": true,
+      "summary": "Requests that a job be cancelled."
+    },
+    {
+      "name": "bigquery_create_job",
+      "group": "Bigquery jobs",
+      "access": "write",
+      "curated": true,
+      "summary": "Starts a new asynchronous job."
+    },
+    {
+      "name": "bigquery_dry_run_query",
+      "group": "Bigquery jobs",
+      "access": "read",
+      "curated": true,
+      "summary": "Validate a SQL statement and estimate what it would cost WITHOUT running it."
+    },
+    {
+      "name": "bigquery_execute_sql",
+      "group": "Bigquery jobs",
+      "access": "write",
+      "curated": true,
+      "summary": "Run any GoogleSQL statement, including the ones that change data or schema: INSERT, UPDATE, DELETE, MERGE, TRUNCATE, CREATE, ALTER, DROP, CALL, EXPORT DATA, LOAD DATA and multi-statement scripts."
+    },
+    {
+      "name": "bigquery_find_columns",
+      "group": "Bigquery jobs",
+      "access": "read",
+      "curated": true,
+      "summary": "Find which tables have a column or a table name containing some text, across a dataset or a whole location: 'where do we keep revenue?'."
+    },
+    {
+      "name": "bigquery_get_job",
+      "group": "Bigquery jobs",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns information about a specific job."
+    },
+    {
+      "name": "bigquery_get_query_results",
+      "group": "Bigquery jobs",
+      "access": "read",
+      "curated": true,
+      "summary": "RPC to get the results of a query job."
+    },
+    {
+      "name": "bigquery_list_jobs",
+      "group": "Bigquery jobs",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists all jobs that you started in the specified project."
+    },
+    {
+      "name": "bigquery_run_query",
+      "group": "Bigquery jobs",
+      "access": "read",
+      "curated": true,
+      "summary": "Runs a BigQuery SQL query synchronously and returns query results if the query completes within a specified timeout."
+    },
+    {
+      "name": "bigquery_wait_for_job",
+      "group": "Bigquery jobs",
+      "access": "read",
+      "curated": true,
+      "summary": "Wait until a job finishes, then report how it ended."
+    },
+    {
+      "name": "bigquery_create_table",
+      "group": "Bigquery tables",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a new, empty table in the dataset."
+    },
+    {
+      "name": "bigquery_delete_table",
+      "group": "Bigquery tables",
+      "access": "write",
+      "curated": true,
+      "summary": "Deletes the table specified by tableId from the dataset."
+    },
+    {
+      "name": "bigquery_describe_dataset",
+      "group": "Bigquery tables",
+      "access": "read",
+      "curated": true,
+      "summary": "Everything about a dataset's tables in one call: for each table its SQL-ready name, type, row count, size, partition column, clustering and columns."
+    },
+    {
+      "name": "bigquery_get_table",
+      "group": "Bigquery tables",
+      "access": "read",
+      "curated": true,
+      "summary": "Gets the specified table resource by table ID."
+    },
+    {
+      "name": "bigquery_list_tables",
+      "group": "Bigquery tables",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists all tables in the specified dataset."
+    },
+    {
+      "name": "bigquery_update_table",
+      "group": "Bigquery tables",
+      "access": "write",
+      "curated": true,
+      "summary": "Updates information in an existing table."
+    },
+    {
+      "name": "bigquery_create_routine",
+      "group": "Bigquery routines",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a new routine in the dataset."
+    },
+    {
+      "name": "bigquery_get_routine",
+      "group": "Bigquery routines",
+      "access": "read",
+      "curated": true,
+      "summary": "Gets the specified routine resource by routine ID."
+    },
+    {
+      "name": "bigquery_list_routines",
+      "group": "Bigquery routines",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists all routines in the specified dataset."
+    },
+    {
+      "name": "bigquery_create_dataset",
+      "group": "Bigquery datasets",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a new empty dataset."
+    },
+    {
+      "name": "bigquery_get_dataset",
+      "group": "Bigquery datasets",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns the dataset specified by datasetID."
+    },
+    {
+      "name": "bigquery_list_datasets",
+      "group": "Bigquery datasets",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists all datasets in the specified project to which the user has been granted the READER dataset role."
+    },
+    {
+      "name": "bigquery_update_dataset",
+      "group": "Bigquery datasets",
+      "access": "write",
+      "curated": true,
+      "summary": "Updates information in an existing dataset."
+    },
+    {
+      "name": "bigquery_get_transfer_run",
+      "group": "Datatransfer transfer configs runs",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns information about the particular transfer run."
+    },
+    {
+      "name": "bigquery_list_transfer_runs",
+      "group": "Datatransfer transfer configs runs",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns information about running and completed transfer runs."
+    },
+    {
+      "name": "bigquery_get_model",
+      "group": "Bigquery models",
+      "access": "read",
+      "curated": true,
+      "summary": "Gets the specified model resource by model ID."
+    },
+    {
+      "name": "bigquery_list_models",
+      "group": "Bigquery models",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists all models in the specified dataset."
+    },
+    {
+      "name": "bigquery_insert_rows",
+      "group": "Bigquery tabledata",
+      "access": "write",
+      "curated": true,
+      "summary": "Streams data into BigQuery one record at a time without needing to run a load job."
+    },
+    {
+      "name": "bigquery_list_projects",
+      "group": "Bigquery projects",
+      "access": "read",
+      "curated": true,
+      "summary": "RPC to list projects to which the user has been granted any project role."
+    },
+    {
+      "name": "bigquery_list_table_rows",
+      "group": "Bigquery tabledata",
+      "access": "read",
+      "curated": true,
+      "summary": "List the content of a table in rows."
+    },
+    {
+      "name": "bigquery_list_transfer_run_logs",
+      "group": "Datatransfer transfer configs runs transfer logs",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns log messages for the transfer run."
+    },
+    {
+      "name": "bigquery_create_transfer_config",
+      "group": "Datatransfer transfer configs",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new data transfer configuration."
+    },
+    {
+      "name": "bigquery_create_transfer_config_regionless",
+      "group": "Datatransfer transfer configs",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new data transfer configuration."
+    },
+    {
+      "name": "bigquery_delete_transfer_config_regionless",
+      "group": "Datatransfer transfer configs",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a data transfer configuration, including any associated transfer runs and logs."
+    },
+    {
+      "name": "bigquery_get_transfer_config_regionless",
+      "group": "Datatransfer transfer configs",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns information about a data transfer config."
+    },
+    {
+      "name": "bigquery_list_transfer_configs_regionless",
+      "group": "Datatransfer transfer configs",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns information about all transfer configs owned by a project in the specified location."
+    },
+    {
+      "name": "bigquery_start_transfer_runs_regionless",
+      "group": "Datatransfer transfer configs",
+      "access": "write",
+      "curated": false,
+      "summary": "Manually initiates transfer runs."
+    },
+    {
+      "name": "bigquery_update_transfer_config_regionless",
+      "group": "Datatransfer transfer configs",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a data transfer configuration."
+    },
+    {
+      "name": "bigquery_delete_job",
+      "group": "Bigquery jobs",
+      "access": "write",
+      "curated": false,
+      "summary": "Requests the deletion of the metadata of a job."
+    },
+    {
+      "name": "bigquery_add_data_policy_grantees",
+      "group": "Datapolicy data policies",
+      "access": "write",
+      "curated": false,
+      "summary": "Adds new grantees to a data policy."
+    },
+    {
+      "name": "bigquery_create_data_exchange",
+      "group": "Analyticshub data exchanges",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new data exchange."
+    },
+    {
+      "name": "bigquery_create_data_policy",
+      "group": "Datapolicy data policies",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new data policy under a project with the given `data_policy_id` (used as the display name), and data policy type."
+    },
+    {
+      "name": "bigquery_create_listing",
+      "group": "Analyticshub data exchanges listings",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new listing."
+    },
+    {
+      "name": "bigquery_delete_data_exchange",
+      "group": "Analyticshub data exchanges",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes an existing data exchange."
+    },
+    {
+      "name": "bigquery_delete_data_policy",
+      "group": "Datapolicy data policies",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes the data policy specified by its resource name."
+    },
+    {
+      "name": "bigquery_delete_listing",
+      "group": "Analyticshub data exchanges listings",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a listing."
+    },
+    {
+      "name": "bigquery_get_data_exchange",
+      "group": "Analyticshub data exchanges",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets the details of a data exchange."
+    },
+    {
+      "name": "bigquery_get_data_exchange_iam_policy",
+      "group": "Analyticshub data exchanges",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets the IAM policy."
+    },
+    {
+      "name": "bigquery_get_data_policy",
+      "group": "Datapolicy data policies",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets the data policy specified by its resource name."
+    },
+    {
+      "name": "bigquery_get_data_policy_iam_policy",
+      "group": "Datapolicy data policies",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets the IAM policy for the specified data policy."
+    },
+    {
+      "name": "bigquery_get_listing",
+      "group": "Analyticshub data exchanges listings",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets the details of a listing."
+    },
+    {
+      "name": "bigquery_get_listing_iam_policy",
+      "group": "Analyticshub data exchanges listings",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets the IAM policy."
+    },
+    {
+      "name": "bigquery_get_table_iam_policy",
+      "group": "Bigquery tables",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets the access control policy for a resource."
+    },
+    {
+      "name": "bigquery_list_data_exchange_subscriptions",
+      "group": "Analyticshub data exchanges",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists all subscriptions on a given Data Exchange or Listing."
+    },
+    {
+      "name": "bigquery_list_data_exchanges",
+      "group": "Analyticshub data exchanges",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists all data exchanges in a given project and location."
+    },
+    {
+      "name": "bigquery_list_data_policies",
+      "group": "Datapolicy data policies",
+      "access": "read",
+      "curated": false,
+      "summary": "List all of the data policies in the specified parent project."
+    },
+    {
+      "name": "bigquery_list_listing_subscriptions",
+      "group": "Analyticshub data exchanges listings",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists all subscriptions on a given Data Exchange or Listing."
+    },
+    {
+      "name": "bigquery_list_listings",
+      "group": "Analyticshub data exchanges listings",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists all listings in a given project and location."
+    },
+    {
+      "name": "bigquery_remove_data_policy_grantees",
+      "group": "Datapolicy data policies",
+      "access": "write",
+      "curated": false,
+      "summary": "Removes grantees from a data policy."
+    },
+    {
+      "name": "bigquery_replace_table",
+      "group": "Bigquery tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates information in an existing table."
+    },
+    {
+      "name": "bigquery_set_data_exchange_iam_policy",
+      "group": "Analyticshub data exchanges",
+      "access": "write",
+      "curated": false,
+      "summary": "Sets the IAM policy."
+    },
+    {
+      "name": "bigquery_set_data_policy_iam_policy",
+      "group": "Datapolicy data policies",
+      "access": "write",
+      "curated": false,
+      "summary": "Sets the IAM policy for the specified data policy."
+    },
+    {
+      "name": "bigquery_set_listing_iam_policy",
+      "group": "Analyticshub data exchanges listings",
+      "access": "write",
+      "curated": false,
+      "summary": "Sets the IAM policy."
+    },
+    {
+      "name": "bigquery_set_table_iam_policy",
+      "group": "Bigquery tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Sets the access control policy on the specified resource."
+    },
+    {
+      "name": "bigquery_subscribe_data_exchange",
+      "group": "Analyticshub data exchanges",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a Subscription to a Data Clean Room."
+    },
+    {
+      "name": "bigquery_subscribe_listing",
+      "group": "Analyticshub data exchanges listings",
+      "access": "write",
+      "curated": false,
+      "summary": "Subscribes to a listing."
+    },
+    {
+      "name": "bigquery_test_data_exchange_iam_permissions",
+      "group": "Analyticshub data exchanges",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns the permissions that a caller has."
+    },
+    {
+      "name": "bigquery_test_data_policy_iam_permissions",
+      "group": "Datapolicy data policies",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns the caller's permission on the specified data policy resource."
+    },
+    {
+      "name": "bigquery_test_listing_iam_permissions",
+      "group": "Analyticshub data exchanges listings",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns the permissions that a caller has."
+    },
+    {
+      "name": "bigquery_test_table_iam_permissions",
+      "group": "Bigquery tables",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns permissions that a caller has on the specified resource."
+    },
+    {
+      "name": "bigquery_update_data_exchange",
+      "group": "Analyticshub data exchanges",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an existing data exchange."
+    },
+    {
+      "name": "bigquery_update_data_policy",
+      "group": "Datapolicy data policies",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the metadata for an existing data policy."
+    },
+    {
+      "name": "bigquery_update_listing",
+      "group": "Analyticshub data exchanges listings",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an existing listing."
+    },
+    {
+      "name": "bigquery_create_data_policy_v1",
+      "group": "Datapolicy v1 data policies",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new data policy under a project with the given `dataPolicyId` (used as the display name), policy tag, and data policy type."
+    },
+    {
+      "name": "bigquery_create_reservation",
+      "group": "Reservation reservations",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new reservation resource."
+    },
+    {
+      "name": "bigquery_delete_data_policy_v1",
+      "group": "Datapolicy v1 data policies",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes the data policy specified by its resource name."
+    },
+    {
+      "name": "bigquery_delete_reservation",
+      "group": "Reservation reservations",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a reservation."
+    },
+    {
+      "name": "bigquery_failover_reservation",
+      "group": "Reservation reservations",
+      "access": "write",
+      "curated": false,
+      "summary": "Fail over a reservation to the secondary location."
+    },
+    {
+      "name": "bigquery_get_data_policy_iam_policy_v1",
+      "group": "Datapolicy v1 data policies",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets the IAM policy for the specified data policy."
+    },
+    {
+      "name": "bigquery_get_data_policy_v1",
+      "group": "Datapolicy v1 data policies",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets the data policy specified by its resource name."
+    },
+    {
+      "name": "bigquery_get_reservation",
+      "group": "Reservation reservations",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns information about the reservation."
+    },
+    {
+      "name": "bigquery_get_reservation_iam_policy",
+      "group": "Reservation reservations",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets the access control policy for a resource."
+    },
+    {
+      "name": "bigquery_list_data_policies_v1",
+      "group": "Datapolicy v1 data policies",
+      "access": "read",
+      "curated": false,
+      "summary": "List all of the data policies in the specified parent project."
+    },
+    {
+      "name": "bigquery_list_reservations",
+      "group": "Reservation reservations",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists all the reservations for the project in the specified location."
+    },
+    {
+      "name": "bigquery_rename_data_policy_v1",
+      "group": "Datapolicy v1 data policies",
+      "access": "write",
+      "curated": false,
+      "summary": "Renames the id (display name) of the specified data policy."
+    },
+    {
+      "name": "bigquery_set_data_policy_iam_policy_v1",
+      "group": "Datapolicy v1 data policies",
+      "access": "write",
+      "curated": false,
+      "summary": "Sets the IAM policy for the specified data policy."
+    },
+    {
+      "name": "bigquery_set_reservation_iam_policy",
+      "group": "Reservation reservations",
+      "access": "write",
+      "curated": false,
+      "summary": "Sets an access control policy for a resource."
+    },
+    {
+      "name": "bigquery_test_data_policy_iam_permissions_v1",
+      "group": "Datapolicy v1 data policies",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns the caller's permission on the specified data policy resource."
+    },
+    {
+      "name": "bigquery_test_reservation_iam_permissions",
+      "group": "Reservation reservations",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets your permissions on a resource."
+    },
+    {
+      "name": "bigquery_update_data_policy_v1",
+      "group": "Datapolicy v1 data policies",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the metadata for an existing data policy."
+    },
+    {
+      "name": "bigquery_update_reservation",
+      "group": "Reservation reservations",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an existing reservation resource."
+    },
+    {
+      "name": "bigquery_batch_delete_row_access_policies",
+      "group": "Bigquery row access policies",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes provided row access policies."
+    },
+    {
+      "name": "bigquery_create_connection",
+      "group": "Connection connections",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new connection."
+    },
+    {
+      "name": "bigquery_create_reservation_assignment",
+      "group": "Reservation reservations assignments",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates an assignment object which allows the given project to submit jobs of a certain type using slots from the specified reservation."
+    },
+    {
+      "name": "bigquery_create_row_access_policy",
+      "group": "Bigquery row access policies",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a row access policy."
+    },
+    {
+      "name": "bigquery_delete_connection",
+      "group": "Connection connections",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes connection and associated credential."
+    },
+    {
+      "name": "bigquery_delete_reservation_assignment",
+      "group": "Reservation reservations assignments",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes an assignment."
+    },
+    {
+      "name": "bigquery_delete_routine",
+      "group": "Bigquery routines",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes the routine specified by routineId from the dataset."
+    },
+    {
+      "name": "bigquery_delete_row_access_policy",
+      "group": "Bigquery row access policies",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a row access policy."
+    },
+    {
+      "name": "bigquery_get_connection",
+      "group": "Connection connections",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns specified connection."
+    },
+    {
+      "name": "bigquery_get_connection_iam_policy",
+      "group": "Connection connections",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets the access control policy for a resource."
+    },
+    {
+      "name": "bigquery_get_reservation_assignment_iam_policy",
+      "group": "Reservation reservations assignments",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets the access control policy for a resource."
+    },
+    {
+      "name": "bigquery_get_routine_iam_policy",
+      "group": "Bigquery routines",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets the access control policy for a resource."
+    },
+    {
+      "name": "bigquery_get_row_access_policy",
+      "group": "Bigquery row access policies",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets the specified row access policy by policy ID."
+    },
+    {
+      "name": "bigquery_get_row_access_policy_iam_policy",
+      "group": "Bigquery row access policies",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets the access control policy for a resource."
+    },
+    {
+      "name": "bigquery_list_connections",
+      "group": "Connection connections",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of connections in the given project."
+    },
+    {
+      "name": "bigquery_list_reservation_assignments",
+      "group": "Reservation reservations assignments",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists assignments."
+    },
+    {
+      "name": "bigquery_list_row_access_policies",
+      "group": "Bigquery row access policies",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists all row access policies on the specified table."
+    },
+    {
+      "name": "bigquery_move_reservation_assignment",
+      "group": "Reservation reservations assignments",
+      "access": "write",
+      "curated": false,
+      "summary": "Moves an assignment under a new reservation."
+    },
+    {
+      "name": "bigquery_replace_routine",
+      "group": "Bigquery routines",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates information in an existing routine."
+    },
+    {
+      "name": "bigquery_replace_row_access_policy",
+      "group": "Bigquery row access policies",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a row access policy."
+    },
+    {
+      "name": "bigquery_set_connection_iam_policy",
+      "group": "Connection connections",
+      "access": "write",
+      "curated": false,
+      "summary": "Sets the access control policy on the specified resource."
+    },
+    {
+      "name": "bigquery_set_reservation_assignment_iam_policy",
+      "group": "Reservation reservations assignments",
+      "access": "write",
+      "curated": false,
+      "summary": "Sets an access control policy for a resource."
+    },
+    {
+      "name": "bigquery_set_routine_iam_policy",
+      "group": "Bigquery routines",
+      "access": "write",
+      "curated": false,
+      "summary": "Sets the access control policy on the specified resource."
+    },
+    {
+      "name": "bigquery_test_connection_iam_permissions",
+      "group": "Connection connections",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns permissions that a caller has on the specified resource."
+    },
+    {
+      "name": "bigquery_test_reservation_assignment_iam_permissions",
+      "group": "Reservation reservations assignments",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets your permissions on a resource."
+    },
+    {
+      "name": "bigquery_test_routine_iam_permissions",
+      "group": "Bigquery routines",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns permissions that a caller has on the specified resource."
+    },
+    {
+      "name": "bigquery_test_row_access_policy_iam_permissions",
+      "group": "Bigquery row access policies",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns permissions that a caller has on the specified resource."
+    },
+    {
+      "name": "bigquery_update_connection",
+      "group": "Connection connections",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the specified connection."
+    },
+    {
+      "name": "bigquery_update_reservation_assignment",
+      "group": "Reservation reservations assignments",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an existing assignment."
+    },
+    {
+      "name": "bigquery_approve_query_template",
+      "group": "Analyticshub data exchanges query templates",
+      "access": "write",
+      "curated": false,
+      "summary": "Approves a query template."
+    },
+    {
+      "name": "bigquery_create_biglake_catalog",
+      "group": "Biglake catalogs",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new catalog."
+    },
+    {
+      "name": "bigquery_create_capacity_commitment",
+      "group": "Reservation capacity commitments",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new capacity commitment resource."
+    },
+    {
+      "name": "bigquery_create_query_template",
+      "group": "Analyticshub data exchanges query templates",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new QueryTemplate"
+    },
+    {
+      "name": "bigquery_delete_biglake_catalog",
+      "group": "Biglake catalogs",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes an existing catalog specified by the catalog ID."
+    },
+    {
+      "name": "bigquery_delete_capacity_commitment",
+      "group": "Reservation capacity commitments",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a capacity commitment."
+    },
+    {
+      "name": "bigquery_delete_dataset",
+      "group": "Bigquery datasets",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes the dataset specified by the datasetId value."
+    },
+    {
+      "name": "bigquery_delete_query_template",
+      "group": "Analyticshub data exchanges query templates",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a query template."
+    },
+    {
+      "name": "bigquery_delete_subscription",
+      "group": "Analyticshub subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a subscription."
+    },
+    {
+      "name": "bigquery_get_biglake_catalog",
+      "group": "Biglake catalogs",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets the catalog specified by the resource name."
+    },
+    {
+      "name": "bigquery_get_biglake_catalog_iam_policy",
+      "group": "Biglake catalogs",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets the IAM policy for the specified Catalog."
+    },
+    {
+      "name": "bigquery_get_capacity_commitment",
+      "group": "Reservation capacity commitments",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns information about the capacity commitment."
+    },
+    {
+      "name": "bigquery_get_query_template",
+      "group": "Analyticshub data exchanges query templates",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets a QueryTemplate"
+    },
+    {
+      "name": "bigquery_get_subscription",
+      "group": "Analyticshub subscriptions",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets the details of a Subscription."
+    },
+    {
+      "name": "bigquery_get_subscription_iam_policy",
+      "group": "Analyticshub subscriptions",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets the IAM policy."
+    },
+    {
+      "name": "bigquery_list_biglake_catalogs",
+      "group": "Biglake catalogs",
+      "access": "read",
+      "curated": false,
+      "summary": "List all catalogs in a specified project."
+    },
+    {
+      "name": "bigquery_list_capacity_commitments",
+      "group": "Reservation capacity commitments",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists all the capacity commitments for the admin project."
+    },
+    {
+      "name": "bigquery_list_query_templates",
+      "group": "Analyticshub data exchanges query templates",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists all QueryTemplates in a given project and location."
+    },
+    {
+      "name": "bigquery_list_subscriptions",
+      "group": "Analyticshub subscriptions",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists all subscriptions in a given project and location."
+    },
+    {
+      "name": "bigquery_merge_capacity_commitments",
+      "group": "Reservation capacity commitments",
+      "access": "write",
+      "curated": false,
+      "summary": "Merges capacity commitments of the same plan into a single commitment."
+    },
+    {
+      "name": "bigquery_refresh_subscription",
+      "group": "Analyticshub subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Refreshes a Subscription to a Data Exchange."
+    },
+    {
+      "name": "bigquery_replace_dataset",
+      "group": "Bigquery datasets",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates information in an existing dataset."
+    },
+    {
+      "name": "bigquery_revoke_subscription",
+      "group": "Analyticshub subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Revokes a given subscription."
+    },
+    {
+      "name": "bigquery_set_biglake_catalog_iam_policy",
+      "group": "Biglake catalogs",
+      "access": "write",
+      "curated": false,
+      "summary": "Sets the IAM policy for the specified catalog."
+    },
+    {
+      "name": "bigquery_set_subscription_iam_policy",
+      "group": "Analyticshub subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Sets the IAM policy."
+    },
+    {
+      "name": "bigquery_split_capacity_commitment",
+      "group": "Reservation capacity commitments",
+      "access": "write",
+      "curated": false,
+      "summary": "Splits capacity commitment to two commitments of the same plan and `commitment_end_time`."
+    },
+    {
+      "name": "bigquery_submit_query_template",
+      "group": "Analyticshub data exchanges query templates",
+      "access": "write",
+      "curated": false,
+      "summary": "Submits a query template for approval."
+    },
+    {
+      "name": "bigquery_test_biglake_catalog_iam_permissions",
+      "group": "Biglake catalogs",
+      "access": "read",
+      "curated": false,
+      "summary": "Tests the IAM permissions for the specified catalog."
+    },
+    {
+      "name": "bigquery_undelete_dataset",
+      "group": "Bigquery datasets",
+      "access": "write",
+      "curated": false,
+      "summary": "Undeletes a dataset which is within time travel window based on datasetId."
+    },
+    {
+      "name": "bigquery_update_capacity_commitment",
+      "group": "Reservation capacity commitments",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an existing capacity commitment."
+    },
+    {
+      "name": "bigquery_update_query_template",
+      "group": "Analyticshub data exchanges query templates",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an existing QueryTemplate"
+    },
+    {
+      "name": "bigquery_check_data_source_credentials",
+      "group": "Datatransfer data sources",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns true if valid credentials exist for the given data source and requesting user."
+    },
+    {
+      "name": "bigquery_check_data_source_credentials_regionless",
+      "group": "Datatransfer data sources",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns true if valid credentials exist for the given data source and requesting user."
+    },
+    {
+      "name": "bigquery_create_biglake_catalog_database_table",
+      "group": "Biglake catalogs databases tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new table."
+    },
+    {
+      "name": "bigquery_delete_biglake_catalog_database_table",
+      "group": "Biglake catalogs databases tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes an existing table specified by the table ID."
+    },
+    {
+      "name": "bigquery_delete_transfer_run",
+      "group": "Datatransfer transfer configs runs",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes the specified transfer run."
+    },
+    {
+      "name": "bigquery_delete_transfer_run_regionless",
+      "group": "Datatransfer transfer configs runs",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes the specified transfer run."
+    },
+    {
+      "name": "bigquery_get_biglake_catalog_database_table",
+      "group": "Biglake catalogs databases tables",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets the table specified by the resource name."
+    },
+    {
+      "name": "bigquery_get_data_source",
+      "group": "Datatransfer data sources",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a supported data source and returns its settings."
+    },
+    {
+      "name": "bigquery_get_data_source_regionless",
+      "group": "Datatransfer data sources",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a supported data source and returns its settings."
+    },
+    {
+      "name": "bigquery_get_transfer_run_regionless",
+      "group": "Datatransfer transfer configs runs",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns information about the particular transfer run."
+    },
+    {
+      "name": "bigquery_list_biglake_catalog_database_tables",
+      "group": "Biglake catalogs databases tables",
+      "access": "read",
+      "curated": false,
+      "summary": "List all tables in a specified database."
+    },
+    {
+      "name": "bigquery_list_data_sources",
+      "group": "Datatransfer data sources",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists supported data sources and returns their settings."
+    },
+    {
+      "name": "bigquery_list_data_sources_regionless",
+      "group": "Datatransfer data sources",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists supported data sources and returns their settings."
+    },
+    {
+      "name": "bigquery_list_transfer_runs_regionless",
+      "group": "Datatransfer transfer configs runs",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns information about running and completed transfer runs."
+    },
+    {
+      "name": "bigquery_rename_biglake_catalog_database_table",
+      "group": "Biglake catalogs databases tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Renames an existing table specified by the table ID."
+    },
+    {
+      "name": "bigquery_update_biglake_catalog_database_table",
+      "group": "Biglake catalogs databases tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an existing table specified by the table ID."
+    },
+    {
+      "name": "bigquery_create_biglake_catalog_database",
+      "group": "Biglake catalogs databases",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new database."
+    },
+    {
+      "name": "bigquery_create_migration_workflow",
+      "group": "Migration workflows",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a migration workflow."
+    },
+    {
+      "name": "bigquery_create_reservation_group",
+      "group": "Reservation reservation groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new reservation group."
+    },
+    {
+      "name": "bigquery_delete_biglake_catalog_database",
+      "group": "Biglake catalogs databases",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes an existing database specified by the database ID."
+    },
+    {
+      "name": "bigquery_delete_migration_workflow",
+      "group": "Migration workflows",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a migration workflow by name."
+    },
+    {
+      "name": "bigquery_delete_reservation_group",
+      "group": "Reservation reservation groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a reservation."
+    },
+    {
+      "name": "bigquery_get_biglake_catalog_database",
+      "group": "Biglake catalogs databases",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets the database specified by the resource name."
+    },
+    {
+      "name": "bigquery_get_migration_workflow",
+      "group": "Migration workflows",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets a previously created migration workflow."
+    },
+    {
+      "name": "bigquery_get_reservation_group",
+      "group": "Reservation reservation groups",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns information about the reservation group."
+    },
+    {
+      "name": "bigquery_list_biglake_catalog_databases",
+      "group": "Biglake catalogs databases",
+      "access": "read",
+      "curated": false,
+      "summary": "List all databases in a specified catalog."
+    },
+    {
+      "name": "bigquery_list_migration_workflows",
+      "group": "Migration workflows",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists previously created migration workflow."
+    },
+    {
+      "name": "bigquery_list_reservation_groups",
+      "group": "Reservation reservation groups",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists all the reservation groups for the project in the specified location."
+    },
+    {
+      "name": "bigquery_start_migration_workflow",
+      "group": "Migration workflows",
+      "access": "write",
+      "curated": false,
+      "summary": "Starts a previously created migration workflow."
+    },
+    {
+      "name": "bigquery_update_biglake_catalog_database",
+      "group": "Biglake catalogs databases",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an existing database specified by the database ID."
+    },
+    {
+      "name": "bigquery_update_reservation_group",
+      "group": "Reservation reservation groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an existing reservation group resource."
+    },
+    {
+      "name": "bigquery_delete_model",
+      "group": "Bigquery models",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes the model specified by modelId from the dataset."
+    },
+    {
+      "name": "bigquery_enroll_data_sources",
+      "group": "Datatransfer",
+      "access": "write",
+      "curated": false,
+      "summary": "Enroll data sources in an user project."
+    },
+    {
+      "name": "bigquery_get_transfer_location",
+      "group": "Datatransfer",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets information about a location."
+    },
+    {
+      "name": "bigquery_get_transfer_resource",
+      "group": "Datatransfer transfer configs transfer resources",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a transfer resource."
+    },
+    {
+      "name": "bigquery_get_transfer_resource_regionless",
+      "group": "Datatransfer transfer configs transfer resources",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a transfer resource."
+    },
+    {
+      "name": "bigquery_list_transfer_locations",
+      "group": "Datatransfer",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists information about the supported locations for this service."
+    },
+    {
+      "name": "bigquery_list_transfer_resources",
+      "group": "Datatransfer transfer configs transfer resources",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns information about transfer resources."
+    },
+    {
+      "name": "bigquery_list_transfer_resources_regionless",
+      "group": "Datatransfer transfer configs transfer resources",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns information about transfer resources."
+    },
+    {
+      "name": "bigquery_unenroll_data_sources",
+      "group": "Datatransfer",
+      "access": "write",
+      "curated": false,
+      "summary": "Unenroll data sources in an user project."
+    },
+    {
+      "name": "bigquery_update_model",
+      "group": "Bigquery models",
+      "access": "write",
+      "curated": false,
+      "summary": "Patch specific fields in the specified model."
+    },
+    {
+      "name": "bigquery_get_bi_reservation",
+      "group": "Reservation",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a BI reservation."
+    },
+    {
+      "name": "bigquery_get_biglake_catalog_namespace_iam_policy",
+      "group": "Biglake catalogs namespaces",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets the IAM policy for the specified Catalog."
+    },
+    {
+      "name": "bigquery_get_biglake_catalog_namespace_table_iam_policy",
+      "group": "Biglake catalogs namespaces tables",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets the IAM policy for the specified Catalog."
+    },
+    {
+      "name": "bigquery_get_biglake_catalog_namespace_view_iam_policy",
+      "group": "Biglake catalogs namespaces views",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets the IAM policy for the specified View."
+    },
+    {
+      "name": "bigquery_search_all_assignments",
+      "group": "Reservation",
+      "access": "read",
+      "curated": false,
+      "summary": "Looks up assignments for a specified resource for a particular region."
+    },
+    {
+      "name": "bigquery_set_biglake_catalog_namespace_iam_policy",
+      "group": "Biglake catalogs namespaces",
+      "access": "write",
+      "curated": false,
+      "summary": "Sets the IAM policy for the specified catalog."
+    },
+    {
+      "name": "bigquery_set_biglake_catalog_namespace_table_iam_policy",
+      "group": "Biglake catalogs namespaces tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Sets the IAM policy for the specified catalog."
+    },
+    {
+      "name": "bigquery_set_biglake_catalog_namespace_view_iam_policy",
+      "group": "Biglake catalogs namespaces views",
+      "access": "write",
+      "curated": false,
+      "summary": "Sets the IAM policy for the specified view."
+    },
+    {
+      "name": "bigquery_test_biglake_catalog_namespace_iam_permissions",
+      "group": "Biglake catalogs namespaces",
+      "access": "read",
+      "curated": false,
+      "summary": "Tests the IAM permissions for the specified namespace."
+    },
+    {
+      "name": "bigquery_test_biglake_catalog_namespace_table_iam_permissions",
+      "group": "Biglake catalogs namespaces tables",
+      "access": "read",
+      "curated": false,
+      "summary": "Tests the IAM permissions for the specified table."
+    },
+    {
+      "name": "bigquery_test_biglake_catalog_namespace_view_iam_permissions",
+      "group": "Biglake catalogs namespaces views",
+      "access": "read",
+      "curated": false,
+      "summary": "Tests the IAM permissions for the specified view."
+    },
+    {
+      "name": "bigquery_update_bi_reservation",
+      "group": "Reservation",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a BI reservation."
+    },
+    {
+      "name": "bigquery_get_migration_subtask",
+      "group": "Migration workflows subtasks",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets a previously created migration subtask."
+    },
+    {
+      "name": "bigquery_get_project_service_account",
+      "group": "Bigquery projects",
+      "access": "read",
+      "curated": false,
+      "summary": "RPC to get the service account for a project used for interactions with Google Cloud KMS."
+    },
+    {
+      "name": "bigquery_list_migration_subtasks",
+      "group": "Migration workflows subtasks",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists previously created migration subtasks."
+    },
+    {
+      "name": "bigquery_list_transfer_run_logs_regionless",
+      "group": "Datatransfer transfer configs runs transfer logs",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns log messages for the transfer run."
+    },
+    {
+      "name": "bigquery_enroll_data_sources_regionless",
+      "group": "Datatransfer projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Enroll data sources in an user project."
+    },
+    {
+      "name": "bigquery_list_organization_data_exchanges",
+      "group": "Analyticshub organizations data exchanges",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists all data exchanges from projects in a given organization and location."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Dataset created",
+      "description": "A new dataset appears in the connected project."
+    },
+    {
+      "label": "Dataset removed",
+      "description": "A dataset is deleted from the connected project."
+    },
+    {
+      "label": "Table created",
+      "description": "A new table or view appears in a dataset you are watching."
+    },
+    {
+      "label": "Table removed",
+      "description": "A table or view is deleted from a dataset you are watching."
+    },
+    {
+      "label": "Row added",
+      "description": "A new row appears in a table you are watching."
+    },
+    {
+      "label": "Job started",
+      "description": "A new query, load, export or copy job starts in the project."
+    },
+    {
+      "label": "Job failed",
+      "description": "A query, load, export or copy job finishes with an error."
+    },
+    {
+      "label": "Scheduled query added",
+      "description": "A new scheduled query is set up in the project."
+    },
+    {
+      "label": "Scheduled query changed",
+      "description": "A scheduled query is edited, paused or resumed."
+    },
+    {
+      "label": "Data transfer added",
+      "description": "A new data transfer is set up in the project."
+    },
+    {
+      "label": "Transfer run finished",
+      "description": "A run of a transfer or scheduled query you are watching completes."
+    },
+    {
+      "label": "Transfer run failed",
+      "description": "A run of a transfer or scheduled query you are watching fails."
+    }
+  ],
+  "fields": [
+    {
+      "label": "Service account key",
+      "required": false
+    },
+    {
+      "label": "OAuth Client ID",
+      "required": false
+    },
+    {
+      "label": "OAuth Client Secret",
+      "required": false
+    },
+    {
+      "label": "Extra permissions (OAuth client only)",
+      "required": false
+    }
+  ],
+  "docsUrl": "https://cloud.google.com/bigquery/docs/reference/rest",
+  "prompts": [
+    {
+      "prompt": "How much would this query scan on the events table, and what does it return if it's under 5 GB?",
+      "tools": [
+        "dry_run_query",
+        "run_query"
+      ],
+      "answer": "The query would scan 3.2 GB of the events table, under your 5 GB limit, so I ran it. It returned 1,284 rows: daily active users for the last 30 days, peaking at 18,420 on the 9th."
+    },
+    {
+      "prompt": "Show me the tables in the analytics dataset and the schema of the orders table",
+      "tools": [
+        "list_datasets",
+        "list_tables",
+        "get_table"
+      ],
+      "answer": "The analytics dataset has 14 tables, including events, sessions, users and orders. The orders table has 12 columns: order_id, user_id, total, currency, status, created_at and more, around 2.1 million rows."
+    },
+    {
+      "prompt": "Which scheduled queries failed last night, and what did their logs say?",
+      "tools": [
+        "list_scheduled_queries",
+        "list_transfer_runs",
+        "list_transfer_run_logs"
+      ],
+      "answer": "2 scheduled queries failed last night. daily_revenue_rollup hit a permissions error on the finance dataset, and user_cohort_refresh ran out of slot quota after 40 minutes. The other 9 succeeded."
+    },
+    {
+      "prompt": "Add these five trade-show signups to the leads table",
+      "tools": [
+        "get_table",
+        "insert_rows"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Google BigQuery?",
+      "a": "Yes. Awwtomation hosts a Google BigQuery MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Google BigQuery to Claude?",
+      "a": "Connect Google BigQuery in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Google BigQuery with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Google BigQuery. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Google BigQuery?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Which Google Cloud project do the queries run and bill in?",
+      "a": "The one you pick after connecting. It is where jobs run and are billed, and the default for every tool. It is not a lock: SQL can still read any table the account can read, such as a public dataset or a client's shared dataset, by its full project.dataset.table name. The picker lists projects where the account holds a project role. To narrow what the connection can read, connect with an account that only has the access you want to give."
+    },
+    {
+      "q": "Can the AI change or delete data in BigQuery?",
+      "a": "Only through the write tools. run_query is a read tool and refuses anything but one SELECT statement, checked in the SQL and again with a free dry run that asks BigQuery for the statement type. execute_sql runs INSERT, UPDATE, DELETE, MERGE, CREATE, DROP and scripts, and it is a write, like insert_rows and delete_table. New connections start read-only, so those stay off until an owner allows write actions."
+    },
+    {
+      "q": "How does it keep query costs down?",
+      "a": "On-demand BigQuery bills by bytes scanned, and LIMIT does not reduce that. dry_run_query reports how many bytes a statement would process, with a rough price at Google's US list rate, without running it or billing anything. Every query also carries a 100 GiB maximumBytesBilled by default, so BigQuery refuses a bigger one before it runs, at no charge, and the AI is told what to do next. It can pass its own maximumBytesBilled when you really mean to scan more."
+    }
+  ]
+}

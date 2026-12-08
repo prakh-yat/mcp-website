@@ -1,0 +1,896 @@
+{
+  "slug": "podium",
+  "name": "Podium",
+  "logo": "/connections/podium.svg",
+  "category": "support",
+  "categoryLabel": "Customer support",
+  "color": "#7b34ce",
+  "seoTitle": "Podium MCP Server: Connect Podium to Claude & ChatGPT",
+  "description": "Hosted Podium MCP server for Claude, ChatGPT and Cursor. Read and answer customer conversations, ask for and reply to reviews. Starts read-only. Free plan.",
+  "h1": "Podium MCP server",
+  "tagline": "Read and answer customer conversations, ask for and reply to reviews, send payment links, and check calls, appointments and campaigns across your locations.",
+  "heroSub": "Ask which reviews still need a reply, read a customer's latest messages and answer them, send a payment link, and see how each location is rated, all from your AI client, with changes off until you turn them on.",
+  "answer": "Yes, Podium works with MCP. Connect Podium to Awwtomation with a browser sign-in (OAuth), then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 101 Podium tools, read-only until you allow writes.",
+  "intro": [
+    "Podium's public API: locations and users, conversations, messages and templates, contacts and tags, reviews and invites, invoices and refunds, calls and voicemails, appointments, campaigns, products and webhooks, plus the changes Awwtomation can watch.",
+    "Teams use it to triage and answer tickets without switching tabs: the assistant reads Podium, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "Click Sign in with Podium, sign in with your Podium login and approve access on Podium's page. If Awwtomation's form asks for a Client ID and Client Secret instead, create an app at developer.podium.com with Awwtomation's redirect URL and enter its details. A new developer account waits a few days for Podium's review.",
+  "boundaryStep": "Texts, emails, invoices and campaigns reach real customers the moment the AI calls them, review replies are public, and refunds move real money, so have the AI show you the words or the amount first. Connections start read-only.",
+  "stats": {
+    "tools": 101,
+    "read": 49,
+    "write": 52,
+    "groups": 14,
+    "triggers": 20
+  },
+  "groups": [
+    "Contacts",
+    "Payments",
+    "Reviews",
+    "Messages",
+    "Conversations",
+    "Accounts",
+    "Campaigns",
+    "Webhooks",
+    "Products",
+    "Appointments",
+    "Calls",
+    "SCIM"
+  ],
+  "tools": [
+    {
+      "name": "podium_add_contact_tag",
+      "group": "Contacts",
+      "access": "write",
+      "curated": true,
+      "summary": "Podium scope: write_contacts."
+    },
+    {
+      "name": "podium_create_or_update_contact",
+      "group": "Contacts",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a contact."
+    },
+    {
+      "name": "podium_find_contact",
+      "group": "Contacts",
+      "access": "read",
+      "curated": true,
+      "summary": "Find a contact."
+    },
+    {
+      "name": "podium_get_contact",
+      "group": "Contacts",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve a contact."
+    },
+    {
+      "name": "podium_list_contacts",
+      "group": "Contacts",
+      "access": "read",
+      "curated": true,
+      "summary": "Podium scope: read_contacts."
+    },
+    {
+      "name": "podium_list_tags",
+      "group": "Contacts",
+      "access": "read",
+      "curated": true,
+      "summary": "Podium scope: read_contacts."
+    },
+    {
+      "name": "podium_tag_contact",
+      "group": "Contacts",
+      "access": "write",
+      "curated": true,
+      "summary": "Add a tag to a contact by the tag's name."
+    },
+    {
+      "name": "podium_update_contact",
+      "group": "Contacts",
+      "access": "write",
+      "curated": true,
+      "summary": "Update a contact with using a conversation uid, email, or phone number as an identifier."
+    },
+    {
+      "name": "podium_cancel_invoice",
+      "group": "Payments",
+      "access": "write",
+      "curated": true,
+      "summary": "Cancel an invoice."
+    },
+    {
+      "name": "podium_create_invoice",
+      "group": "Payments",
+      "access": "write",
+      "curated": true,
+      "summary": "Create an invoice."
+    },
+    {
+      "name": "podium_create_review_invite",
+      "group": "Reviews",
+      "access": "write",
+      "curated": true,
+      "summary": "Podium scope: write_reviews."
+    },
+    {
+      "name": "podium_create_review_response",
+      "group": "Reviews",
+      "access": "write",
+      "curated": true,
+      "summary": "Create response for a given review."
+    },
+    {
+      "name": "podium_get_invoice",
+      "group": "Payments",
+      "access": "read",
+      "curated": true,
+      "summary": "Get an invoice."
+    },
+    {
+      "name": "podium_get_review_sites_summary",
+      "group": "Reviews",
+      "access": "read",
+      "curated": true,
+      "summary": "Summary of all connected review sites."
+    },
+    {
+      "name": "podium_get_reviews_summary",
+      "group": "Reviews",
+      "access": "read",
+      "curated": true,
+      "summary": "Summary of all reviews."
+    },
+    {
+      "name": "podium_list_invoices",
+      "group": "Payments",
+      "access": "read",
+      "curated": true,
+      "summary": "Get all invoices."
+    },
+    {
+      "name": "podium_list_review_invites",
+      "group": "Reviews",
+      "access": "read",
+      "curated": true,
+      "summary": "List all review invites."
+    },
+    {
+      "name": "podium_list_reviews",
+      "group": "Reviews",
+      "access": "read",
+      "curated": true,
+      "summary": "List all reviews."
+    },
+    {
+      "name": "podium_payments_summary",
+      "group": "Payments",
+      "access": "read",
+      "curated": true,
+      "summary": "Invoice totals for a date range: how many, and how much in cents, by status (paid, created, canceled, refunded and so on), plus the total paid."
+    },
+    {
+      "name": "podium_refund_invoice",
+      "group": "Payments",
+      "access": "write",
+      "curated": true,
+      "summary": "Refund an invoice."
+    },
+    {
+      "name": "podium_reviews_to_answer",
+      "group": "Reviews",
+      "access": "read",
+      "curated": true,
+      "summary": "The reviews still waiting for a reply, newest first: rating, site, author, text, location and uid."
+    },
+    {
+      "name": "podium_list_conversation_messages",
+      "group": "Messages",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve messages from a conversation."
+    },
+    {
+      "name": "podium_list_templates",
+      "group": "Messages",
+      "access": "read",
+      "curated": true,
+      "summary": "Podium scope: read_templates."
+    },
+    {
+      "name": "podium_send_message",
+      "group": "Messages",
+      "access": "write",
+      "curated": true,
+      "summary": "Send a message."
+    },
+    {
+      "name": "podium_create_conversation_note",
+      "group": "Conversations",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a note for given conversation."
+    },
+    {
+      "name": "podium_get_conversation",
+      "group": "Conversations",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a conversation."
+    },
+    {
+      "name": "podium_list_conversations",
+      "group": "Conversations",
+      "access": "read",
+      "curated": true,
+      "summary": "List conversations."
+    },
+    {
+      "name": "podium_read_conversation",
+      "group": "Conversations",
+      "access": "read",
+      "curated": true,
+      "summary": "Read one conversation in one call: who it is with, whether it is closed, who it is assigned to and its latest messages, newest first."
+    },
+    {
+      "name": "podium_update_conversation",
+      "group": "Conversations",
+      "access": "write",
+      "curated": true,
+      "summary": "Podium scope: write_messages."
+    },
+    {
+      "name": "podium_update_conversation_assignees",
+      "group": "Conversations",
+      "access": "write",
+      "curated": true,
+      "summary": "Podium scope: write_messages."
+    },
+    {
+      "name": "podium_account_overview",
+      "group": "Accounts",
+      "access": "read",
+      "curated": true,
+      "summary": "The starting point for a Podium question: this organization's locations (uid, name, phone numbers) with each one's average rating and review count, and ratings by review site."
+    },
+    {
+      "name": "podium_create_campaign",
+      "group": "Campaigns",
+      "access": "write",
+      "curated": true,
+      "summary": "Podium scope: write_campaigns."
+    },
+    {
+      "name": "podium_list_campaigns",
+      "group": "Campaigns",
+      "access": "read",
+      "curated": true,
+      "summary": "List all campaigns."
+    },
+    {
+      "name": "podium_list_locations",
+      "group": "Accounts",
+      "access": "read",
+      "curated": true,
+      "summary": "List all locations."
+    },
+    {
+      "name": "podium_list_users",
+      "group": "Accounts",
+      "access": "read",
+      "curated": true,
+      "summary": "List all users."
+    },
+    {
+      "name": "podium_create_appointment",
+      "group": "Appointments",
+      "access": "write",
+      "curated": true,
+      "summary": "Podium scope: write_appointments."
+    },
+    {
+      "name": "podium_get_call_voicemail",
+      "group": "Calls",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a call's voicemail."
+    },
+    {
+      "name": "podium_list_appointments",
+      "group": "Appointments",
+      "access": "read",
+      "curated": true,
+      "summary": "List appointments for the locations the token can access, oldest change first."
+    },
+    {
+      "name": "podium_list_calls",
+      "group": "Calls",
+      "access": "read",
+      "curated": true,
+      "summary": "List calls."
+    },
+    {
+      "name": "podium_create_attribute_definition",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a contact attribute."
+    },
+    {
+      "name": "podium_create_tag",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a contact tag for an organization."
+    },
+    {
+      "name": "podium_delete_attribute_definition",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a contact attribute with its uid."
+    },
+    {
+      "name": "podium_delete_contact",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a contact with a conversation uid, email, or phone number."
+    },
+    {
+      "name": "podium_get_attribute_definition",
+      "group": "Contacts",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets a contact attribute by uid."
+    },
+    {
+      "name": "podium_get_tag",
+      "group": "Contacts",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a contact tag for an organization given an uid."
+    },
+    {
+      "name": "podium_list_attribute_definitions",
+      "group": "Contacts",
+      "access": "read",
+      "curated": false,
+      "summary": "List contact attributes that are tied to the ownerResource on the token."
+    },
+    {
+      "name": "podium_opt_in_contact_transactional",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Opt a contact in to transactional messages."
+    },
+    {
+      "name": "podium_opt_out_contact_campaigns",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Opt out a contact from receiving campaign messages."
+    },
+    {
+      "name": "podium_opt_out_contact_transactional",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Opt a contact out of transactional messages."
+    },
+    {
+      "name": "podium_remove_contact_attribute",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Podium scope: write_contacts."
+    },
+    {
+      "name": "podium_remove_contact_tag",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Podium scope: write_contacts."
+    },
+    {
+      "name": "podium_set_contact_attribute",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a contact attribute to a contact."
+    },
+    {
+      "name": "podium_update_attribute_definition",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a contact attribute."
+    },
+    {
+      "name": "podium_update_contact_attribute",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a contact attribute inside a contact."
+    },
+    {
+      "name": "podium_update_tag",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a contact tag."
+    },
+    {
+      "name": "podium_add_review_attribution",
+      "group": "Reviews",
+      "access": "write",
+      "curated": false,
+      "summary": "Attribute an user to a review."
+    },
+    {
+      "name": "podium_charge_invoice",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Charge an invoice."
+    },
+    {
+      "name": "podium_create_invoice_setup_intent",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Create invoice setup intent."
+    },
+    {
+      "name": "podium_create_refund",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a refund."
+    },
+    {
+      "name": "podium_get_payment",
+      "group": "Payments",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a payment."
+    },
+    {
+      "name": "podium_get_reader",
+      "group": "Payments",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a card reader."
+    },
+    {
+      "name": "podium_get_refund",
+      "group": "Payments",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a refund."
+    },
+    {
+      "name": "podium_get_review",
+      "group": "Reviews",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a review."
+    },
+    {
+      "name": "podium_get_review_invite",
+      "group": "Reviews",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a review invite."
+    },
+    {
+      "name": "podium_list_payment_accounts",
+      "group": "Payments",
+      "access": "read",
+      "curated": false,
+      "summary": "List payment accounts."
+    },
+    {
+      "name": "podium_list_review_responses",
+      "group": "Reviews",
+      "access": "read",
+      "curated": false,
+      "summary": "List Responses of a given review."
+    },
+    {
+      "name": "podium_remove_review_attribution",
+      "group": "Reviews",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove an user attribution for a given review."
+    },
+    {
+      "name": "podium_update_review_response",
+      "group": "Reviews",
+      "access": "write",
+      "curated": false,
+      "summary": "Update response for a given review."
+    },
+    {
+      "name": "podium_create_template",
+      "group": "Messages",
+      "access": "write",
+      "curated": false,
+      "summary": "Podium scope: write_templates."
+    },
+    {
+      "name": "podium_delete_template",
+      "group": "Messages",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a template."
+    },
+    {
+      "name": "podium_get_conversation_message",
+      "group": "Messages",
+      "access": "read",
+      "curated": false,
+      "summary": "Retreive a message from a conversation."
+    },
+    {
+      "name": "podium_import_message",
+      "group": "Messages",
+      "access": "write",
+      "curated": false,
+      "summary": "Import a message from a different system."
+    },
+    {
+      "name": "podium_send_message_with_attachment",
+      "group": "Messages",
+      "access": "write",
+      "curated": false,
+      "summary": "Send a message with attachment."
+    },
+    {
+      "name": "podium_update_template",
+      "group": "Messages",
+      "access": "write",
+      "curated": false,
+      "summary": "Podium scope: write_templates."
+    },
+    {
+      "name": "podium_get_conversation_assignees",
+      "group": "Conversations",
+      "access": "read",
+      "curated": false,
+      "summary": "Podium scope: read_messages."
+    },
+    {
+      "name": "podium_write_back_conversation_lead",
+      "group": "Conversations",
+      "access": "write",
+      "curated": false,
+      "summary": "Writeback lead to the connected CRM."
+    },
+    {
+      "name": "podium_delete_campaign",
+      "group": "Campaigns",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a campaign."
+    },
+    {
+      "name": "podium_get_campaign",
+      "group": "Campaigns",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a campaign."
+    },
+    {
+      "name": "podium_get_location",
+      "group": "Accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a location."
+    },
+    {
+      "name": "podium_get_organization",
+      "group": "Accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an organization."
+    },
+    {
+      "name": "podium_get_user",
+      "group": "Accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an user."
+    },
+    {
+      "name": "podium_list_campaign_interactions",
+      "group": "Campaigns",
+      "access": "read",
+      "curated": false,
+      "summary": "List campaign interactions."
+    },
+    {
+      "name": "podium_send_campaign_message",
+      "group": "Campaigns",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a message for a given campaign."
+    },
+    {
+      "name": "podium_update_campaign",
+      "group": "Campaigns",
+      "access": "write",
+      "curated": false,
+      "summary": "Podium scope: write_campaigns."
+    },
+    {
+      "name": "podium_update_location",
+      "group": "Accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a location."
+    },
+    {
+      "name": "podium_create_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a webhook."
+    },
+    {
+      "name": "podium_delete_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a webhook."
+    },
+    {
+      "name": "podium_get_webhook",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a webhook based on its uid."
+    },
+    {
+      "name": "podium_list_webhooks",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "List webhooks that are tied to user who has authorized the application."
+    },
+    {
+      "name": "podium_update_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a webhook."
+    },
+    {
+      "name": "podium_delete_product_images",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes images from a product."
+    },
+    {
+      "name": "podium_get_product",
+      "group": "Products",
+      "access": "read",
+      "curated": false,
+      "summary": "Podium scope: read_products."
+    },
+    {
+      "name": "podium_list_products",
+      "group": "Products",
+      "access": "read",
+      "curated": false,
+      "summary": "List all products."
+    },
+    {
+      "name": "podium_upload_product_images",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Upload images to a product."
+    },
+    {
+      "name": "podium_get_appointment",
+      "group": "Appointments",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an appointment."
+    },
+    {
+      "name": "podium_get_call",
+      "group": "Calls",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a call."
+    },
+    {
+      "name": "podium_deactivate_scim_user",
+      "group": "SCIM",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a SCIM user resource to be deactivated."
+    },
+    {
+      "name": "podium_delete_scim_user",
+      "group": "SCIM",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a SCIM user resource."
+    },
+    {
+      "name": "podium_get_conversation_lead_id",
+      "group": "Workflows",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a conversation lead ID."
+    },
+    {
+      "name": "podium_send_data_feed_event",
+      "group": "Workflows",
+      "access": "write",
+      "curated": false,
+      "summary": "Process an event through a data feed."
+    },
+    {
+      "name": "podium_list_feedback",
+      "group": "Feedback",
+      "access": "read",
+      "curated": false,
+      "summary": "List all feedback surveys."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Message received",
+      "description": "A customer sends a text, email or chat to one of your locations."
+    },
+    {
+      "label": "Message sent",
+      "description": "One of your locations sends a customer a message."
+    },
+    {
+      "label": "Message failed",
+      "description": "Podium accepts a message but it does not reach the customer."
+    },
+    {
+      "label": "Contact created",
+      "description": "A new contact is added."
+    },
+    {
+      "label": "Contact updated",
+      "description": "A contact's details change."
+    },
+    {
+      "label": "Contacts merged",
+      "description": "Two contacts are merged into one."
+    },
+    {
+      "label": "Contact deleted",
+      "description": "A contact is deleted."
+    },
+    {
+      "label": "New review",
+      "description": "A customer leaves a review on a connected site."
+    },
+    {
+      "label": "Review updated",
+      "description": "A review changes."
+    },
+    {
+      "label": "Review reply posted",
+      "description": "A reply to a review is posted."
+    },
+    {
+      "label": "Review invite created",
+      "description": "A review invite link is made for a customer."
+    },
+    {
+      "label": "Invoice created",
+      "description": "A new invoice is created."
+    }
+  ],
+  "fields": [
+    {
+      "label": "Client ID",
+      "required": true
+    },
+    {
+      "label": "Client Secret",
+      "required": true
+    },
+    {
+      "label": "Scopes to ask for",
+      "required": false
+    }
+  ],
+  "docsUrl": "https://docs.podium.com/docs/oauth",
+  "prompts": [
+    {
+      "prompt": "How is each of my locations rated, and on which review sites?",
+      "tools": [
+        "account_overview"
+      ],
+      "answer": "You have 4 locations. Downtown has 4.8 stars on Google (212 reviews) and 4.6 on Facebook. Westside is lowest at 4.2 on Google, and Airport is 4.7 on Google and 4.5 on Yelp."
+    },
+    {
+      "prompt": "Which reviews still need a reply? Draft a response to the lowest rated one",
+      "tools": [
+        "reviews_to_answer",
+        "create_review_response"
+      ],
+      "answer": "6 reviews still need a reply. The lowest is a 1-star from Mark T. at Westside about a long wait. I drafted an apology offering to make it right, and the reply is posted."
+    },
+    {
+      "prompt": "What did Joe Orange last say to us, and who is handling it?",
+      "tools": [
+        "find_contact",
+        "read_conversation"
+      ],
+      "answer": "Joe Orange last wrote yesterday at 4:40 PM asking to move his Friday appointment to next week. Maya from the Downtown team is handling it, and no reply has been sent yet."
+    },
+    {
+      "prompt": "Text +15555550123 from our Main Street location that their car is ready",
+      "tools": [
+        "send_message"
+      ]
+    },
+    {
+      "prompt": "How much did we take in invoices last month, and how much is still unpaid?",
+      "tools": [
+        "payments_summary"
+      ]
+    },
+    {
+      "prompt": "Who called and left a voicemail yesterday, and what did they want?",
+      "tools": [
+        "list_calls",
+        "get_call_voicemail"
+      ]
+    },
+    {
+      "prompt": "Tag everyone we spoke to about financing today as Finance lead",
+      "tools": [
+        "list_conversations",
+        "tag_contact"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Podium?",
+      "a": "Yes. Awwtomation hosts a Podium MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Podium to Claude?",
+      "a": "Connect Podium in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Podium with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Podium. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Podium?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What do I need to connect Podium?",
+      "a": "A Podium login at the business you want to connect. You approve access on Podium's own page, so your password is never shared. Podium has no API keys, so if Awwtomation's form asks for a Client ID and Client Secret, you need your own app from developer.podium.com, and Podium reviews a new developer account for a few days first."
+    },
+    {
+      "q": "Does it work with several locations?",
+      "a": "Yes. One connection is one Podium organization with all the locations your login can see. Tools take a location by its name or its id, and a one-location business never has to say. Podium's contacts, tags and users belong to the whole organization, so a connection cannot be narrowed to a single location."
+    },
+    {
+      "q": "Can the AI text my customers by itself?",
+      "a": "Only if you turn on write access for the connection, and connections start read-only. Once it is on, a text, email, invoice or campaign goes out as soon as the AI calls the tool, so ask it to show you the words first. The tools tell the AI to confirm with you, and read-only connections cannot send anything."
+    }
+  ]
+}

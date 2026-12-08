@@ -1,0 +1,969 @@
+{
+  "slug": "zoominfo",
+  "name": "ZoomInfo",
+  "logo": "/connections/zoominfo.svg",
+  "category": "crm",
+  "categoryLabel": "CRM & messaging",
+  "color": "#ea1b15",
+  "seoTitle": "ZoomInfo MCP Server: Connect ZoomInfo to Claude & ChatGPT",
+  "description": "Hosted ZoomInfo MCP server for Claude, ChatGPT and Cursor. Contact and company search and enrichment, buying intent, Scoops. Read-only to start, free plan.",
+  "h1": "ZoomInfo MCP server",
+  "tagline": "Contact and company search and enrichment, buying intent, Scoops, news, org charts, audiences and agents in your ZoomInfo account.",
+  "heroSub": "Find the right people at the right companies, see who is showing buying intent, get a brief on an account before a call, and build audiences, all from the ZoomInfo data your team already pays for.",
+  "answer": "Yes, ZoomInfo works with MCP. Connect ZoomInfo to Awwtomation with the API key or token ZoomInfo issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 119 ZoomInfo tools, read-only until you allow writes.",
+  "intro": [
+    "Every operation in ZoomInfo's GTM API, with the everyday search, enrichment, signal and audience tools loaded by default and the rest, from GTM configuration and marketing audiences to exports and Data Quality, one search away.",
+    "Teams use it to work the pipeline and the inbox without switching tabs: the assistant reads ZoomInfo, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "In the ZoomInfo Developer Portal choose Create App, name it Awwtomation, pick Client Credentials, pick an integration user and tick the scopes you want. Copy the Client ID and Client secret it gives you into Awwtomation. GTM.ai self-serve customers make the app under the Developer tab instead. ZoomInfo reviews nothing, but your license must include API access.",
+  "boundaryStep": "Creating audiences, loading rows, running agents, sending exports and everything else that edits ZoomInfo are writes and wait until an owner or admin allows write actions; new connections start read-only. Enrichment counts as a read, so it still works on a read-only connection and still spends credits. The tools say so first, and the AI is told to ask you before spending many. Leave the Manage scopes off your ZoomInfo app for a second limit on ZoomInfo's side.",
+  "stats": {
+    "tools": 119,
+    "read": 67,
+    "write": 52,
+    "groups": 12,
+    "triggers": 0
+  },
+  "groups": [
+    "Gtm configuration",
+    "Gtm studio",
+    "Data quality",
+    "Enrich",
+    "Agents",
+    "Marketing audiences",
+    "Search",
+    "Account intelligence",
+    "Data exports",
+    "Lookup",
+    "Engagements",
+    "Usage"
+  ],
+  "tools": [
+    {
+      "name": "zoominfo_add_audience_rows",
+      "group": "Gtm studio",
+      "access": "write",
+      "curated": true,
+      "summary": "Load rows into a GTM Studio audience by column NAME, so there is no need to look up column ids."
+    },
+    {
+      "name": "zoominfo_bulk_upsert_audience_rows",
+      "group": "Gtm studio",
+      "access": "write",
+      "curated": true,
+      "summary": "Add or change up to 500 rows in one call."
+    },
+    {
+      "name": "zoominfo_create_audience",
+      "group": "Gtm studio",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a GTM Studio audience, a working list of people or companies."
+    },
+    {
+      "name": "zoominfo_create_audience_columns",
+      "group": "Gtm studio",
+      "access": "write",
+      "curated": true,
+      "summary": "Add columns to an audience."
+    },
+    {
+      "name": "zoominfo_enrich_audience",
+      "group": "Gtm studio",
+      "access": "write",
+      "curated": true,
+      "summary": "SPENDS CREDITS."
+    },
+    {
+      "name": "zoominfo_get_audience",
+      "group": "Gtm studio",
+      "access": "read",
+      "curated": true,
+      "summary": "One GTM Studio audience with its columns: read it for the columnIds before loading rows."
+    },
+    {
+      "name": "zoominfo_get_audience_job",
+      "group": "Gtm studio",
+      "access": "read",
+      "curated": true,
+      "summary": "Get Job Status."
+    },
+    {
+      "name": "zoominfo_list_audiences",
+      "group": "Gtm studio",
+      "access": "read",
+      "curated": true,
+      "summary": "List GTM Studio audiences."
+    },
+    {
+      "name": "zoominfo_search_audience_rows",
+      "group": "Gtm studio",
+      "access": "read",
+      "curated": true,
+      "summary": "Read an audience's rows, with filters."
+    },
+    {
+      "name": "zoominfo_wait_for_audience_job",
+      "group": "Gtm studio",
+      "access": "read",
+      "curated": true,
+      "summary": "Follow a GTM Studio job (audience create, enrichment, row load) until it ends, up to waitSeconds."
+    },
+    {
+      "name": "zoominfo_prepare_data",
+      "group": "Data quality",
+      "access": "read",
+      "curated": true,
+      "summary": "Clean a batch of up to 30 phones, emails, addresses, company names, urls, job titles or person names, and get the results back in order."
+    },
+    {
+      "name": "zoominfo_enrich_companies",
+      "group": "Enrich",
+      "access": "read",
+      "curated": true,
+      "summary": "SPENDS CREDITS: up to one credit per company returned, unless already under management."
+    },
+    {
+      "name": "zoominfo_enrich_contacts",
+      "group": "Enrich",
+      "access": "read",
+      "curated": true,
+      "summary": "SPENDS CREDITS: up to one credit per contact returned, unless already under management."
+    },
+    {
+      "name": "zoominfo_enrich_corporate_hierarchy",
+      "group": "Enrich",
+      "access": "read",
+      "curated": true,
+      "summary": "SPENDS CREDITS: up to one credit per company matched."
+    },
+    {
+      "name": "zoominfo_enrich_intent",
+      "group": "Enrich",
+      "access": "read",
+      "curated": true,
+      "summary": "SPENDS A CREDIT: one for the company, and each signal counts as a record."
+    },
+    {
+      "name": "zoominfo_enrich_news",
+      "group": "Enrich",
+      "access": "read",
+      "curated": true,
+      "summary": "SPENDS A CREDIT for the company when it is not already under management; each article counts as a record."
+    },
+    {
+      "name": "zoominfo_enrich_org_chart",
+      "group": "Enrich",
+      "access": "read",
+      "curated": true,
+      "summary": "SPENDS A CREDIT for the company when it is not already under management."
+    },
+    {
+      "name": "zoominfo_enrich_scoops",
+      "group": "Enrich",
+      "access": "read",
+      "curated": true,
+      "summary": "SPENDS A CREDIT for the company when it is not already under management; each Scoop counts as a record."
+    },
+    {
+      "name": "zoominfo_enrich_technologies",
+      "group": "Enrich",
+      "access": "read",
+      "curated": true,
+      "summary": "SPENDS A CREDIT for the company when it is not already under management."
+    },
+    {
+      "name": "zoominfo_get_agent",
+      "group": "Agents",
+      "access": "read",
+      "curated": true,
+      "summary": "Get Agent Details."
+    },
+    {
+      "name": "zoominfo_get_agent_run",
+      "group": "Agents",
+      "access": "read",
+      "curated": true,
+      "summary": "Get Agent Run."
+    },
+    {
+      "name": "zoominfo_list_agents",
+      "group": "Agents",
+      "access": "read",
+      "curated": true,
+      "summary": "List the ZoomInfo agents this account can run, including its own Agent Teams."
+    },
+    {
+      "name": "zoominfo_run_agent",
+      "group": "Agents",
+      "access": "write",
+      "curated": true,
+      "summary": "MAY SPEND AI CREDITS."
+    },
+    {
+      "name": "zoominfo_start_agent_run",
+      "group": "Agents",
+      "access": "write",
+      "curated": true,
+      "summary": "MAY SPEND AI CREDITS."
+    },
+    {
+      "name": "zoominfo_company_brief",
+      "group": "Search",
+      "access": "read",
+      "curated": true,
+      "summary": "A brief on one company in one call: who it is, recent signals, similar companies and the people to talk to."
+    },
+    {
+      "name": "zoominfo_find_person",
+      "group": "Search",
+      "access": "read",
+      "curated": true,
+      "summary": "Find a person, and with enrich=true get their email and phones too."
+    },
+    {
+      "name": "zoominfo_search_companies",
+      "group": "Search",
+      "access": "read",
+      "curated": true,
+      "summary": "Find companies by name, website, industry, size, revenue, location, technology or funding."
+    },
+    {
+      "name": "zoominfo_search_contacts",
+      "group": "Search",
+      "access": "read",
+      "curated": true,
+      "summary": "Find people by name, title, seniority, department, company, location or company traits."
+    },
+    {
+      "name": "zoominfo_search_intent",
+      "group": "Search",
+      "access": "read",
+      "curated": true,
+      "summary": "Find companies showing buying intent on topics."
+    },
+    {
+      "name": "zoominfo_search_news",
+      "group": "Search",
+      "access": "read",
+      "curated": true,
+      "summary": "Find news articles across companies by category, url or date."
+    },
+    {
+      "name": "zoominfo_search_scoops",
+      "group": "Search",
+      "access": "read",
+      "curated": true,
+      "summary": "Find Scoops: funding, leadership moves, projects, layoffs and other business events, by type, topic, date, company or person."
+    },
+    {
+      "name": "zoominfo_ask_account_summary",
+      "group": "Account intelligence",
+      "access": "read",
+      "curated": true,
+      "summary": "Ask one question about a company as an account and get a written answer."
+    },
+    {
+      "name": "zoominfo_find_similar_companies",
+      "group": "Account intelligence",
+      "access": "read",
+      "curated": true,
+      "summary": "Companies like a given one, ranked."
+    },
+    {
+      "name": "zoominfo_find_similar_contacts",
+      "group": "Account intelligence",
+      "access": "read",
+      "curated": true,
+      "summary": "People like a given person, ranked."
+    },
+    {
+      "name": "zoominfo_get_account_summary",
+      "group": "Account intelligence",
+      "access": "read",
+      "curated": true,
+      "summary": "An AI-written summary of a company as an account."
+    },
+    {
+      "name": "zoominfo_get_company_insights",
+      "group": "Account intelligence",
+      "access": "read",
+      "curated": true,
+      "summary": "Buying and business signals for up to 50 companies: funding, leadership changes, intent spikes, hiring, technology and more."
+    },
+    {
+      "name": "zoominfo_get_contact_recommendations",
+      "group": "Account intelligence",
+      "access": "read",
+      "curated": true,
+      "summary": "The people to talk to at a company, ranked for a sales motion."
+    },
+    {
+      "name": "zoominfo_find_filter_values",
+      "group": "Lookup",
+      "access": "read",
+      "curated": true,
+      "summary": "Find the accepted value of a search filter by text: the step before searching on an industry, department, title, region or topic, since ZoomInfo refuses free text there (asking for 'SaaS' fails; the industry value works)."
+    },
+    {
+      "name": "zoominfo_list_enrich_fields",
+      "group": "Lookup",
+      "access": "read",
+      "curated": true,
+      "summary": "Which fields an enrichment takes or returns, and whether this account has access to each."
+    },
+    {
+      "name": "zoominfo_list_search_fields",
+      "group": "Lookup",
+      "access": "read",
+      "curated": true,
+      "summary": "Which fields a search takes or returns."
+    },
+    {
+      "name": "zoominfo_lookup_values",
+      "group": "Lookup",
+      "access": "read",
+      "curated": true,
+      "summary": "The accepted values of one search filter (fieldName), such as industries, departments, management-levels, job-functions, metro-regions or intent-topics."
+    },
+    {
+      "name": "zoominfo_get_usage",
+      "group": "Usage",
+      "access": "read",
+      "curated": true,
+      "summary": "This account's API usage and limits: what was used and what is left, by limit type."
+    },
+    {
+      "name": "zoominfo_archive_buyer_persona",
+      "group": "Gtm configuration",
+      "access": "write",
+      "curated": false,
+      "summary": "Archive Buyer Persona."
+    },
+    {
+      "name": "zoominfo_archive_competitor",
+      "group": "Gtm configuration",
+      "access": "write",
+      "curated": false,
+      "summary": "Archive Customer Competitor."
+    },
+    {
+      "name": "zoominfo_archive_ideal_customer_profile",
+      "group": "Gtm configuration",
+      "access": "write",
+      "curated": false,
+      "summary": "Archive ICP."
+    },
+    {
+      "name": "zoominfo_archive_product",
+      "group": "Gtm configuration",
+      "access": "write",
+      "curated": false,
+      "summary": "Archive Product or Service."
+    },
+    {
+      "name": "zoominfo_delete_buyer_persona",
+      "group": "Gtm configuration",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete Customer Buyer Persona."
+    },
+    {
+      "name": "zoominfo_delete_competitor",
+      "group": "Gtm configuration",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete Customer Competitor."
+    },
+    {
+      "name": "zoominfo_delete_customer_settings",
+      "group": "Gtm configuration",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete Customer Settings."
+    },
+    {
+      "name": "zoominfo_delete_ideal_customer_profile",
+      "group": "Gtm configuration",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete Ideal Customer Profile."
+    },
+    {
+      "name": "zoominfo_delete_product",
+      "group": "Gtm configuration",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete Product or Service."
+    },
+    {
+      "name": "zoominfo_get_buyer_persona",
+      "group": "Gtm configuration",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Customer Buyer Persona."
+    },
+    {
+      "name": "zoominfo_get_competitor",
+      "group": "Gtm configuration",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Customer Competitor by ID."
+    },
+    {
+      "name": "zoominfo_get_customer_settings",
+      "group": "Gtm configuration",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Customer Settings."
+    },
+    {
+      "name": "zoominfo_get_ideal_customer_profile",
+      "group": "Gtm configuration",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an Ideal Customer Profile."
+    },
+    {
+      "name": "zoominfo_get_product",
+      "group": "Gtm configuration",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Product or Service."
+    },
+    {
+      "name": "zoominfo_list_buyer_personas",
+      "group": "Gtm configuration",
+      "access": "read",
+      "curated": false,
+      "summary": "List Customer Buyer Personas."
+    },
+    {
+      "name": "zoominfo_list_competitors",
+      "group": "Gtm configuration",
+      "access": "read",
+      "curated": false,
+      "summary": "List Customer Competitors."
+    },
+    {
+      "name": "zoominfo_list_ideal_customer_profiles",
+      "group": "Gtm configuration",
+      "access": "read",
+      "curated": false,
+      "summary": "List Ideal Customer Profiles."
+    },
+    {
+      "name": "zoominfo_list_products",
+      "group": "Gtm configuration",
+      "access": "read",
+      "curated": false,
+      "summary": "List Products or Services."
+    },
+    {
+      "name": "zoominfo_unarchive_buyer_persona",
+      "group": "Gtm configuration",
+      "access": "write",
+      "curated": false,
+      "summary": "Unarchive Buyer Persona."
+    },
+    {
+      "name": "zoominfo_unarchive_competitor",
+      "group": "Gtm configuration",
+      "access": "write",
+      "curated": false,
+      "summary": "Unarchive Customer Competitor."
+    },
+    {
+      "name": "zoominfo_unarchive_ideal_customer_profile",
+      "group": "Gtm configuration",
+      "access": "write",
+      "curated": false,
+      "summary": "Unarchive ICP."
+    },
+    {
+      "name": "zoominfo_unarchive_product",
+      "group": "Gtm configuration",
+      "access": "write",
+      "curated": false,
+      "summary": "Unarchive Product or Service."
+    },
+    {
+      "name": "zoominfo_upsert_buyer_persona",
+      "group": "Gtm configuration",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a buyer persona, or change one by passing id."
+    },
+    {
+      "name": "zoominfo_upsert_competitor",
+      "group": "Gtm configuration",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a competitor record, or change one by passing id."
+    },
+    {
+      "name": "zoominfo_upsert_customer_settings",
+      "group": "Gtm configuration",
+      "access": "write",
+      "curated": false,
+      "summary": "Upsert Customer Settings."
+    },
+    {
+      "name": "zoominfo_upsert_ideal_customer_profile",
+      "group": "Gtm configuration",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an ideal customer profile, or change one by passing id."
+    },
+    {
+      "name": "zoominfo_upsert_product",
+      "group": "Gtm configuration",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a product or service, or change one by passing id."
+    },
+    {
+      "name": "zoominfo_create_folder",
+      "group": "Gtm studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Create New Folder."
+    },
+    {
+      "name": "zoominfo_delete_audience",
+      "group": "Gtm studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an audience with all its rows, columns and enrichment history."
+    },
+    {
+      "name": "zoominfo_delete_audience_column",
+      "group": "Gtm studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete Column."
+    },
+    {
+      "name": "zoominfo_delete_audience_rows",
+      "group": "Gtm studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete rows from an audience."
+    },
+    {
+      "name": "zoominfo_delete_folder",
+      "group": "Gtm studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a folder and every audience in it."
+    },
+    {
+      "name": "zoominfo_get_audience_filter_metadata",
+      "group": "Gtm studio",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Audience Filter Metadata."
+    },
+    {
+      "name": "zoominfo_get_audience_row",
+      "group": "Gtm studio",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Row by ID."
+    },
+    {
+      "name": "zoominfo_get_column_data_dependencies",
+      "group": "Gtm studio",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Column Data Dependencies."
+    },
+    {
+      "name": "zoominfo_get_folder",
+      "group": "Gtm studio",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Specific Folder."
+    },
+    {
+      "name": "zoominfo_list_folders",
+      "group": "Gtm studio",
+      "access": "read",
+      "curated": false,
+      "summary": "List Folders."
+    },
+    {
+      "name": "zoominfo_set_audience_match_criteria",
+      "group": "Gtm studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Upsert Column Match Criteria."
+    },
+    {
+      "name": "zoominfo_update_audience",
+      "group": "Gtm studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Update Audience."
+    },
+    {
+      "name": "zoominfo_update_audience_column",
+      "group": "Gtm studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Update Column."
+    },
+    {
+      "name": "zoominfo_update_folder",
+      "group": "Gtm studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Update Folder."
+    },
+    {
+      "name": "zoominfo_upsert_audience_rows",
+      "group": "Gtm studio",
+      "access": "write",
+      "curated": false,
+      "summary": "Add or change up to 50 rows and answer at once."
+    },
+    {
+      "name": "zoominfo_create_normalize_config",
+      "group": "Data quality",
+      "access": "write",
+      "curated": false,
+      "summary": "Create Normalize Config."
+    },
+    {
+      "name": "zoominfo_create_score_config",
+      "group": "Data quality",
+      "access": "write",
+      "curated": false,
+      "summary": "Create Score Config."
+    },
+    {
+      "name": "zoominfo_create_segment_config",
+      "group": "Data quality",
+      "access": "write",
+      "curated": false,
+      "summary": "Create Segment Config."
+    },
+    {
+      "name": "zoominfo_delete_normalize_config",
+      "group": "Data quality",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete Normalize Config."
+    },
+    {
+      "name": "zoominfo_delete_score_config",
+      "group": "Data quality",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete Score Config."
+    },
+    {
+      "name": "zoominfo_delete_segment_config",
+      "group": "Data quality",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete Segment Config."
+    },
+    {
+      "name": "zoominfo_get_normalize_config",
+      "group": "Data quality",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Normalize Config."
+    },
+    {
+      "name": "zoominfo_get_score_config",
+      "group": "Data quality",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Score Config."
+    },
+    {
+      "name": "zoominfo_get_segment_config",
+      "group": "Data quality",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Segment Config."
+    },
+    {
+      "name": "zoominfo_list_normalize_configs",
+      "group": "Data quality",
+      "access": "read",
+      "curated": false,
+      "summary": "List Normalize Configs."
+    },
+    {
+      "name": "zoominfo_list_score_configs",
+      "group": "Data quality",
+      "access": "read",
+      "curated": false,
+      "summary": "List Score Configs."
+    },
+    {
+      "name": "zoominfo_list_segment_configs",
+      "group": "Data quality",
+      "access": "read",
+      "curated": false,
+      "summary": "List Segment Configs."
+    },
+    {
+      "name": "zoominfo_run_scoring",
+      "group": "Data quality",
+      "access": "read",
+      "curated": false,
+      "summary": "SPENDS CREDITS for each record scored."
+    },
+    {
+      "name": "zoominfo_run_segmentation",
+      "group": "Data quality",
+      "access": "read",
+      "curated": false,
+      "summary": "SPENDS CREDITS for each record segmented."
+    },
+    {
+      "name": "zoominfo_update_normalize_config",
+      "group": "Data quality",
+      "access": "write",
+      "curated": false,
+      "summary": "Update Normalize Config."
+    },
+    {
+      "name": "zoominfo_update_score_config",
+      "group": "Data quality",
+      "access": "write",
+      "curated": false,
+      "summary": "Update Score Config."
+    },
+    {
+      "name": "zoominfo_update_segment_config",
+      "group": "Data quality",
+      "access": "write",
+      "curated": false,
+      "summary": "Update Segment Config."
+    },
+    {
+      "name": "zoominfo_enrich_hashtags",
+      "group": "Enrich",
+      "access": "read",
+      "curated": false,
+      "summary": "SPENDS A CREDIT for the company when it is not already under management."
+    },
+    {
+      "name": "zoominfo_list_agent_runs",
+      "group": "Agents",
+      "access": "read",
+      "curated": false,
+      "summary": "List Agent Runs."
+    },
+    {
+      "name": "zoominfo_resume_agent_run_stream",
+      "group": "Agents",
+      "access": "read",
+      "curated": false,
+      "summary": "Read an agent run's stream again for up to 50 seconds."
+    },
+    {
+      "name": "zoominfo_stream_agent_run",
+      "group": "Agents",
+      "access": "write",
+      "curated": false,
+      "summary": "MAY SPEND AI CREDITS."
+    },
+    {
+      "name": "zoominfo_create_marketing_audience",
+      "group": "Marketing audiences",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new audience."
+    },
+    {
+      "name": "zoominfo_delete_marketing_audience",
+      "group": "Marketing audiences",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes audience by ID."
+    },
+    {
+      "name": "zoominfo_get_marketing_audience",
+      "group": "Marketing audiences",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets existing audience by ID."
+    },
+    {
+      "name": "zoominfo_get_marketing_audience_upload",
+      "group": "Marketing audiences",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets audience upload status."
+    },
+    {
+      "name": "zoominfo_list_marketing_audiences",
+      "group": "Marketing audiences",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists all audiences."
+    },
+    {
+      "name": "zoominfo_update_marketing_audience",
+      "group": "Marketing audiences",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates audience by ID."
+    },
+    {
+      "name": "zoominfo_upload_marketing_audience_members",
+      "group": "Marketing audiences",
+      "access": "write",
+      "curated": false,
+      "summary": "Add or remove members of a marketing audience."
+    },
+    {
+      "name": "zoominfo_execute_export",
+      "group": "Data exports",
+      "access": "write",
+      "curated": false,
+      "summary": "Send people or companies to one of this account's configured exports, such as a CRM."
+    },
+    {
+      "name": "zoominfo_get_export",
+      "group": "Data exports",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Export."
+    },
+    {
+      "name": "zoominfo_get_export_execution",
+      "group": "Data exports",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Execution Status."
+    },
+    {
+      "name": "zoominfo_list_exports",
+      "group": "Data exports",
+      "access": "read",
+      "curated": false,
+      "summary": "List Exports."
+    },
+    {
+      "name": "zoominfo_delete_content_interaction",
+      "group": "Engagements",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete content interaction."
+    },
+    {
+      "name": "zoominfo_get_content_interaction",
+      "group": "Engagements",
+      "access": "read",
+      "curated": false,
+      "summary": "Get content interaction."
+    },
+    {
+      "name": "zoominfo_upsert_content_interactions",
+      "group": "Engagements",
+      "access": "write",
+      "curated": false,
+      "summary": "Upsert Content Interactions."
+    }
+  ],
+  "triggers": [],
+  "fields": [
+    {
+      "label": "Client ID",
+      "required": true
+    },
+    {
+      "label": "Client secret",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://docs.zoominfo.com/docs/standard-app",
+  "prompts": [
+    {
+      "prompt": "Find VPs of Engineering at software companies in Boston, without spending any credits",
+      "tools": [
+        "find_filter_values",
+        "search_contacts"
+      ],
+      "answer": "Found 24 VPs of Engineering at software companies in Boston, all matched without spending any credits. They include Daniel Cho at Fenway Labs, Sara Whitman at Beacon Cloud and Priya Anand at Charles River Systems."
+    },
+    {
+      "prompt": "Get the work email and phone for Dana Reid at Acme",
+      "tools": [
+        "find_person"
+      ],
+      "answer": "Dana Reid is VP of Operations at Acme. Her work email is dana.reid@acme.com and her direct phone is +1 617 555 0192. Both were verified recently, with email confidence rated high."
+    },
+    {
+      "prompt": "Give me a brief on Acme before my call: recent signals, similar companies and who to talk to",
+      "tools": [
+        "company_brief"
+      ],
+      "answer": "Acme is a 640 person logistics software company in Chicago. Recent signals: a Series C round in October, hiring for 12 engineering roles, and interest in route optimization. Best contacts are Dana Reid (VP Operations) and Sam Ito (CTO)."
+    },
+    {
+      "prompt": "Which companies are showing buying intent for CRM software this month?",
+      "tools": [
+        "find_filter_values",
+        "search_intent"
+      ]
+    },
+    {
+      "prompt": "Who runs engineering at Globex, and what technology do they use?",
+      "tools": [
+        "enrich_org_chart",
+        "enrich_technologies"
+      ]
+    },
+    {
+      "prompt": "Make an audience called Trade show leads and load these twenty people into it",
+      "tools": [
+        "create_audience",
+        "add_audience_rows"
+      ]
+    },
+    {
+      "prompt": "How many ZoomInfo credits do we have left?",
+      "tools": [
+        "get_usage"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for ZoomInfo?",
+      "a": "Yes. Awwtomation hosts a ZoomInfo MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect ZoomInfo to Claude?",
+      "a": "Connect ZoomInfo in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use ZoomInfo with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick ZoomInfo. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in ZoomInfo?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What does Awwtomation need to connect ZoomInfo?",
+      "a": "A Client ID and Client secret from an app in your own ZoomInfo account. In the Developer Portal choose Create App, pick Client Credentials, pick an integration user and tick the scopes. It takes a few minutes and ZoomInfo reviews nothing. Your ZoomInfo license has to include API access, and on an enterprise account you may need your ZoomInfo admin to give you Developer Portal access."
+    },
+    {
+      "q": "Does using it spend my ZoomInfo credits?",
+      "a": "Searching and looking up filter values is free. Enriching a record spends one credit the first time in a year, and enriching it again during that year is free. If ZoomInfo finds no match, nothing is charged. Every tool that spends credits says so first, the AI is told to ask you before spending many, and it can read what is left."
+    },
+    {
+      "q": "Why does a search show no emails or phone numbers?",
+      "a": "ZoomInfo leaves those out of search on purpose. Search results say which details exist, and enrichment returns them. So the AI can narrow a list for free, then enrich only the people you need."
+    }
+  ]
+}

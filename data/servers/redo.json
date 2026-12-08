@@ -1,0 +1,477 @@
+{
+  "slug": "redo",
+  "name": "Redo",
+  "logo": "/connections/redo.webp",
+  "category": "ecom",
+  "categoryLabel": "Ecommerce",
+  "color": "#7b34ce",
+  "seoTitle": "Redo MCP Server: Connect Redo to Claude & ChatGPT",
+  "description": "Hosted Redo MCP server for Claude, ChatGPT and Cursor. RMAs, refunds, exchanges, inbound shipments and package protection, from return request to restock.",
+  "h1": "Redo MCP server",
+  "tagline": "RMAs, refunds, exchanges, inbound shipments and package protection, from return request to restock.",
+  "heroSub": "Pull the returns queue, approve or reject what's waiting, process refunds and exchanges, ingest orders and fulfillments, and watch inbound shipments land at the warehouse.",
+  "answer": "Yes, Redo works with MCP. Connect Redo to Awwtomation with the API key or token Redo issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 44 Redo tools, read-only until you allow writes.",
+  "intro": [
+    "Every returns, orders, inventory, customer, webhook and coverage call Awwtomation exposes, plus the return and shipment events it can watch.",
+    "Teams use it to run the store without switching tabs: the assistant reads Redo, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "Paste your Store ID and API Secret, both from the same screen: Redo dashboard → Settings → Developer. No OAuth app, client secret or redirect URL. The secret is scoped to one store, so the MCP is locked to that store.",
+  "boundaryStep": "Processing a return issues the real refund or credit the moment the AI calls it. Tick Redo on the Awwtomation consent screen only for clients that should handle returns. A read-only teammate can only read returns and stock; the rest of the catalog stays searchable.",
+  "stats": {
+    "tools": 44,
+    "read": 23,
+    "write": 21,
+    "groups": 10,
+    "triggers": 12
+  },
+  "groups": [
+    "Returns",
+    "Inventory",
+    "Webhooks",
+    "Orders",
+    "Customers",
+    "Coverage",
+    "Events",
+    "Invoices",
+    "Admin",
+    "Products"
+  ],
+  "tools": [
+    {
+      "name": "redo_create_return",
+      "group": "Returns",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a return for specific line items of an existing order."
+    },
+    {
+      "name": "redo_create_return_comment",
+      "group": "Returns",
+      "access": "write",
+      "curated": true,
+      "summary": "Add a comment to a return."
+    },
+    {
+      "name": "redo_get_return",
+      "group": "Returns",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one return by its Redo return id."
+    },
+    {
+      "name": "redo_get_return_status",
+      "group": "Returns",
+      "access": "read",
+      "curated": true,
+      "summary": "Get just the current status of a return by its id."
+    },
+    {
+      "name": "redo_list_return_comments",
+      "group": "Returns",
+      "access": "read",
+      "curated": true,
+      "summary": "List the internal comments/timeline notes on a return."
+    },
+    {
+      "name": "redo_list_return_tags",
+      "group": "Returns",
+      "access": "read",
+      "curated": true,
+      "summary": "List the store's return tags (the labels merchants apply to returns to organize them)."
+    },
+    {
+      "name": "redo_list_returns",
+      "group": "Returns",
+      "access": "read",
+      "curated": true,
+      "summary": "List this store's returns, most-recent-first."
+    },
+    {
+      "name": "redo_process_return",
+      "group": "Returns",
+      "access": "write",
+      "curated": true,
+      "summary": "BETA, process a return to actually trigger its outcome (issue the refund / store credit / exchange) for the chosen products."
+    },
+    {
+      "name": "redo_update_return_status",
+      "group": "Returns",
+      "access": "write",
+      "curated": true,
+      "summary": "Set a return's status."
+    },
+    {
+      "name": "redo_create_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": true,
+      "summary": "Create OR update a webhook subscription (upserts by externalId)."
+    },
+    {
+      "name": "redo_delete_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete a webhook subscription by id (path `webhookId`)."
+    },
+    {
+      "name": "redo_list_inbound_shipments",
+      "group": "Inventory",
+      "access": "read",
+      "curated": true,
+      "summary": "List inbound shipments (returns/transfers heading to a warehouse, in transit or received)."
+    },
+    {
+      "name": "redo_list_inventory_items",
+      "group": "Inventory",
+      "access": "read",
+      "curated": true,
+      "summary": "List in-stock inventory items (on-hand quantity > 0)."
+    },
+    {
+      "name": "redo_list_inventory_levels",
+      "group": "Inventory",
+      "access": "read",
+      "curated": true,
+      "summary": "List aggregate product quantities by location (the inventory 'level' per product/variant at a location)."
+    },
+    {
+      "name": "redo_list_webhooks",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": true,
+      "summary": "List the store's registered webhooks."
+    },
+    {
+      "name": "redo_create_fulfillment",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a fulfillment on an order (path `orderId`) with the shipped line items and optional tracking."
+    },
+    {
+      "name": "redo_create_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Create (ingest) an order in Redo so returns/exchanges can be made against it, typically for stores not on a natively-synced platform."
+    },
+    {
+      "name": "redo_get_order",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one order including all of its fulfillments."
+    },
+    {
+      "name": "redo_update_fulfillment_status",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Post a shipment-status / tracking event for a fulfillment (paths `orderId` + `fulfillmentId`)."
+    },
+    {
+      "name": "redo_get_customer",
+      "group": "Customers",
+      "access": "read",
+      "curated": true,
+      "summary": "Look up a customer by email (required query param `email`)."
+    },
+    {
+      "name": "redo_update_customer_subscriptions",
+      "group": "Customers",
+      "access": "write",
+      "curated": true,
+      "summary": "Update a customer's email/SMS marketing (and SMS transactional) subscription status."
+    },
+    {
+      "name": "redo_upsert_customer",
+      "group": "Customers",
+      "access": "write",
+      "curated": true,
+      "summary": "Create or update a customer."
+    },
+    {
+      "name": "redo_create_event",
+      "group": "Events",
+      "access": "write",
+      "curated": true,
+      "summary": "Record a single custom event (a merchant-defined event Redo can use in automations/segmentation)."
+    },
+    {
+      "name": "redo_get_coverage_products",
+      "group": "Coverage",
+      "access": "read",
+      "curated": true,
+      "summary": "Compute the available Redo coverage products (package protection / returns coverage upsell) for a given cart."
+    },
+    {
+      "name": "redo_list_invoices",
+      "group": "Invoices",
+      "access": "read",
+      "curated": true,
+      "summary": "List the store's Redo billing invoices."
+    },
+    {
+      "name": "redo_delete_return_tag",
+      "group": "Returns",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a return tag by name (path `name`, case-sensitive, URL-encoded)."
+    },
+    {
+      "name": "redo_import_returns",
+      "group": "Returns",
+      "access": "write",
+      "curated": false,
+      "summary": "Import returns that were created OUTSIDE Redo (e.g. migrating from another returns provider) so they appear in Redo."
+    },
+    {
+      "name": "redo_upsert_return_tag",
+      "group": "Returns",
+      "access": "write",
+      "curated": false,
+      "summary": "Create, rename, or recolor a return tag."
+    },
+    {
+      "name": "redo_get_inbound_shipment",
+      "group": "Inventory",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one inbound shipment by id (path `inboundShipmentId`), including its purchase orders, transfer orders, files, and any receiving discrepancies."
+    },
+    {
+      "name": "redo_get_inventory_item",
+      "group": "Inventory",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one inventory item by its id (path `inventoryItemId`)."
+    },
+    {
+      "name": "redo_get_inventory_level",
+      "group": "Inventory",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one aggregate inventory level by its id (path `inventoryLevelId`)."
+    },
+    {
+      "name": "redo_get_webhook",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one webhook by id."
+    },
+    {
+      "name": "redo_replay_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Replay past events to a webhook (path `webhookId`), e.g. to recover from downtime."
+    },
+    {
+      "name": "redo_update_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a webhook's callback (path `webhookId`)."
+    },
+    {
+      "name": "redo_delete_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an order from Redo by id."
+    },
+    {
+      "name": "redo_get_customer_portal_url",
+      "group": "Customers",
+      "access": "read",
+      "curated": false,
+      "summary": "Navigate to the Redo customer self-service portal (where shoppers start returns/exchanges)."
+    },
+    {
+      "name": "redo_bulk_create_events",
+      "group": "Events",
+      "access": "write",
+      "curated": false,
+      "summary": "Record up to 100 custom events in one call."
+    },
+    {
+      "name": "redo_create_storefront_event",
+      "group": "Events",
+      "access": "write",
+      "curated": false,
+      "summary": "Ingest a storefront browsing/checkout event using the Shopify web-pixel event schema (for attribution/analytics)."
+    },
+    {
+      "name": "redo_get_checkout_buttons_ui",
+      "group": "Coverage",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the rendered HTML/CSS for Redo's returns-coverage checkout buttons (the toggle shown at checkout)."
+    },
+    {
+      "name": "redo_get_coverage_info_url",
+      "group": "Coverage",
+      "access": "read",
+      "curated": false,
+      "summary": "Navigate to the customer-facing coverage info page."
+    },
+    {
+      "name": "redo_get_invoice_csv",
+      "group": "Invoices",
+      "access": "read",
+      "curated": false,
+      "summary": "Download one invoice's line items as CSV (path `invoiceId`)."
+    },
+    {
+      "name": "redo_get_pending_invoice_csv",
+      "group": "Invoices",
+      "access": "read",
+      "curated": false,
+      "summary": "Download the CURRENT (not-yet-finalized) invoice's accrued line items as CSV, the running charges since the last invoice."
+    },
+    {
+      "name": "redo_bulk_upload_products",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Bulk create/update product families and their variants in Redo (so they can be selected as exchange items, etc.)."
+    },
+    {
+      "name": "redo_get_merchant_admin_url",
+      "group": "Admin",
+      "access": "read",
+      "curated": false,
+      "summary": "Navigate to the Redo merchant admin for this store."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Return created",
+      "description": "A shopper starts a new return, exchange, warranty or claim request."
+    },
+    {
+      "label": "Return updated",
+      "description": "An existing return changes, such as its status, items or refund method."
+    },
+    {
+      "label": "Return needs review",
+      "description": "A return is waiting on a person to approve or reject it."
+    },
+    {
+      "label": "Return completed",
+      "description": "A return is fully processed and the shopper has been made whole."
+    },
+    {
+      "label": "Return rejected",
+      "description": "A return request is turned down."
+    },
+    {
+      "label": "Return flagged",
+      "description": "A return is flagged as suspicious or needing extra attention."
+    },
+    {
+      "label": "Return shipped back",
+      "description": "A return parcel is picked up by the carrier and is on its way back."
+    },
+    {
+      "label": "Inbound shipment created",
+      "description": "A shipment heading back to a warehouse is created."
+    },
+    {
+      "label": "Inbound shipment received",
+      "description": "A warehouse receives an inbound shipment, fully or in part."
+    },
+    {
+      "label": "Inventory level changed",
+      "description": "Stock on hand for a product changes at one of your locations."
+    },
+    {
+      "label": "Invoice issued",
+      "description": "A new Redo invoice is issued to the store."
+    },
+    {
+      "label": "Inventory item added",
+      "description": "A new inventory item is tracked at one of your locations."
+    }
+  ],
+  "fields": [
+    {
+      "label": "Store ID",
+      "required": true
+    },
+    {
+      "label": "API Secret",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://developers.redo.com/docs/api-reference/authentication",
+  "prompts": [
+    {
+      "prompt": "List returns from the past week that are still open and what's in each one",
+      "tools": [
+        "list_returns",
+        "get_return_status",
+        "get_return"
+      ],
+      "answer": "5 returns from the past week are still open. Order 10477 has 2 sweaters, 10479 a lamp, 10483 a pair of boots, 10486 a mug set, and 10490 a jacket. The lamp is the oldest."
+    },
+    {
+      "prompt": "Approve the three flagged returns from yesterday and leave a note on each",
+      "tools": [
+        "list_returns",
+        "update_return_status",
+        "create_return_comment"
+      ],
+      "answer": "Done. All three flagged returns from yesterday are approved, each with a note: item arrived damaged, wrong size, and missing parts. Refunds will follow once the items arrive."
+    },
+    {
+      "prompt": "Create a return for the damaged mug on order 10482 and comment why",
+      "tools": [
+        "get_order",
+        "create_return",
+        "create_return_comment"
+      ],
+      "answer": "Done. A return for the damaged mug on order 10482 is created, with a comment that it arrived cracked, and the customer was notified."
+    },
+    {
+      "prompt": "How much stock came back into the LA warehouse from returns this month",
+      "tools": [
+        "list_inbound_shipments",
+        "get_inbound_shipment",
+        "list_inventory_levels"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Redo?",
+      "a": "Yes. Awwtomation hosts a Redo MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Redo to Claude?",
+      "a": "Connect Redo in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Redo with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Redo. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Redo?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Do I need to set up an OAuth app to connect Redo?",
+      "a": "No. The connect form asks for two values, Store ID and API Secret, and both come from the same screen in the Redo dashboard under Settings → Developer. There is no OAuth app, client secret or redirect URL to register. The secret is scoped to a single store, so the connection is locked to that store."
+    },
+    {
+      "q": "How many Redo operations can the agent call?",
+      "a": "44 operations across 10 API modules, split 23 read and 21 write. 25 load into your AI client by default and the rest stay searchable, so Redo doesn't crowd out the other servers in your tool list. Returns is the largest module with 12 operations, followed by Webhooks, Inventory and Orders."
+    },
+    {
+      "q": "Can the agent actually issue a refund, store credit or exchange?",
+      "a": "Yes. process_return triggers the real outcome for the products you pick, and Redo marks that operation BETA. update_return_status only moves a return's status; it doesn't move money. Read-only access, on the Free plan or for a teammate, blocks the money-moving call outright; with full access it runs as soon as the AI calls it."
+    }
+  ]
+}

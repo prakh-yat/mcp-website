@@ -1,0 +1,997 @@
+{
+  "slug": "livechat",
+  "name": "LiveChat",
+  "logo": "/connections/livechat.webp",
+  "category": "support",
+  "categoryLabel": "Customer support",
+  "color": "#ff5100",
+  "seoTitle": "LiveChat MCP Server: Connect LiveChat to Claude & ChatGPT",
+  "description": "Hosted LiveChat MCP server for Claude, ChatGPT and Cursor. Live chats and archived transcripts, agent and group rosters, tags. Starts read-only. Free plan.",
+  "h1": "LiveChat MCP server",
+  "tagline": "Live chats and archived transcripts, agent and group rosters, tags, bans and per-agent chat reports.",
+  "heroSub": "Pull up a live chat and its threads, search the archive, close or reopen conversations, invite and suspend agents, and read per-agent good/bad ratings from your AI client.",
+  "answer": "Yes, LiveChat works with MCP. Connect LiveChat to Awwtomation with the API key or token LiveChat issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 118 LiveChat tools, read-only until you allow writes.",
+  "intro": [
+    "Every chat, agent, customer, group, tag and report operation the connection exposes, plus the webhook triggers your AI can watch for.",
+    "Teams use it to triage and answer tickets without switching tabs: the assistant reads LiveChat, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "In the LiveChat Developer Console (platform.text.com/console → Tools → Personal Access Tokens), create a token with all scopes, then paste the Account ID and Personal Access Token. Scoped to that one account.",
+  "boundaryStep": "Awwtomation has no review step, so suspending an agent, banning a customer or deactivating a live chat goes through as soon as the AI calls it. Tick LiveChat on the Awwtomation consent screen only for clients that need it. Every operation beyond the default set stays searchable.",
+  "stats": {
+    "tools": 118,
+    "read": 42,
+    "write": 76,
+    "groups": 21,
+    "triggers": 18
+  },
+  "groups": [
+    "Reports",
+    "Config bots",
+    "Config properties",
+    "Chats",
+    "Config agents",
+    "Config batch",
+    "Config webhooks",
+    "Chat properties",
+    "Config greetings",
+    "Config groups",
+    "Customers",
+    "Events"
+  ],
+  "tools": [
+    {
+      "name": "livechat_report_agent_performance",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Reports/agents: per-agent totals (chats, good/bad rates, chatting/accepting/logged-in time)."
+    },
+    {
+      "name": "livechat_report_ratings",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Reports/chats: count of rated chats with a good/bad breakdown."
+    },
+    {
+      "name": "livechat_report_tag_chat_usage",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Reports/tags: total chats per tag across the account."
+    },
+    {
+      "name": "livechat_report_total_chats",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Reports/chats: number of chats over the period."
+    },
+    {
+      "name": "livechat_list_bots",
+      "group": "Config bots",
+      "access": "read",
+      "curated": true,
+      "summary": "List bots on the license."
+    },
+    {
+      "name": "livechat_create_agent",
+      "group": "Config agents",
+      "access": "write",
+      "curated": true,
+      "summary": "Create (invite) an agent on the license."
+    },
+    {
+      "name": "livechat_deactivate_chat",
+      "group": "Chats",
+      "access": "write",
+      "curated": true,
+      "summary": "Deactivate (close) a chat by closing its open thread."
+    },
+    {
+      "name": "livechat_follow_chat",
+      "group": "Chats",
+      "access": "write",
+      "curated": true,
+      "summary": "Follow a chat (receive its pushes)."
+    },
+    {
+      "name": "livechat_get_agent",
+      "group": "Config agents",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one agent by id (email)."
+    },
+    {
+      "name": "livechat_get_chat",
+      "group": "Chats",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a chat (optionally a specific thread)."
+    },
+    {
+      "name": "livechat_list_agents",
+      "group": "Config agents",
+      "access": "read",
+      "curated": true,
+      "summary": "List all agents on the license."
+    },
+    {
+      "name": "livechat_list_archives",
+      "group": "Chats",
+      "access": "read",
+      "curated": true,
+      "summary": "Search archived (closed) chats."
+    },
+    {
+      "name": "livechat_list_chats",
+      "group": "Chats",
+      "access": "read",
+      "curated": true,
+      "summary": "List chats the agent can access (active + recent)."
+    },
+    {
+      "name": "livechat_list_threads",
+      "group": "Chats",
+      "access": "read",
+      "curated": true,
+      "summary": "List the threads in a chat."
+    },
+    {
+      "name": "livechat_resume_chat",
+      "group": "Chats",
+      "access": "write",
+      "curated": true,
+      "summary": "Restart an archived chat."
+    },
+    {
+      "name": "livechat_start_chat",
+      "group": "Chats",
+      "access": "write",
+      "curated": true,
+      "summary": "Start a new chat."
+    },
+    {
+      "name": "livechat_suspend_agent",
+      "group": "Config agents",
+      "access": "write",
+      "curated": true,
+      "summary": "Suspend an agent."
+    },
+    {
+      "name": "livechat_unfollow_chat",
+      "group": "Chats",
+      "access": "write",
+      "curated": true,
+      "summary": "Stop following a chat."
+    },
+    {
+      "name": "livechat_unsuspend_agent",
+      "group": "Config agents",
+      "access": "write",
+      "curated": true,
+      "summary": "Unsuspend an agent."
+    },
+    {
+      "name": "livechat_update_agent",
+      "group": "Config agents",
+      "access": "write",
+      "curated": true,
+      "summary": "Update an agent."
+    },
+    {
+      "name": "livechat_update_chat_properties",
+      "group": "Chat properties",
+      "access": "write",
+      "curated": true,
+      "summary": "Set custom properties on a chat."
+    },
+    {
+      "name": "livechat_ban_customer",
+      "group": "Customers",
+      "access": "write",
+      "curated": true,
+      "summary": "Ban a customer for a number of days."
+    },
+    {
+      "name": "livechat_create_customer",
+      "group": "Customers",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a customer record."
+    },
+    {
+      "name": "livechat_create_group",
+      "group": "Config groups",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a group (team)."
+    },
+    {
+      "name": "livechat_get_customer",
+      "group": "Customers",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a customer's details by id."
+    },
+    {
+      "name": "livechat_get_group",
+      "group": "Config groups",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one group by id."
+    },
+    {
+      "name": "livechat_list_customers",
+      "group": "Customers",
+      "access": "read",
+      "curated": true,
+      "summary": "List customers (paginated)."
+    },
+    {
+      "name": "livechat_list_greetings",
+      "group": "Config greetings",
+      "access": "read",
+      "curated": true,
+      "summary": "List greetings (paginated)."
+    },
+    {
+      "name": "livechat_list_groups",
+      "group": "Config groups",
+      "access": "read",
+      "curated": true,
+      "summary": "List all groups."
+    },
+    {
+      "name": "livechat_mark_events_as_seen",
+      "group": "Events",
+      "access": "write",
+      "curated": true,
+      "summary": "Mark events seen up to a timestamp."
+    },
+    {
+      "name": "livechat_send_event",
+      "group": "Events",
+      "access": "write",
+      "curated": true,
+      "summary": "Send an event to a chat."
+    },
+    {
+      "name": "livechat_send_rich_message_postback",
+      "group": "Events",
+      "access": "write",
+      "curated": true,
+      "summary": "Trigger a rich-message button postback."
+    },
+    {
+      "name": "livechat_send_typing_indicator",
+      "group": "Events",
+      "access": "write",
+      "curated": true,
+      "summary": "Send a typing indicator to a chat."
+    },
+    {
+      "name": "livechat_update_customer",
+      "group": "Customers",
+      "access": "write",
+      "curated": true,
+      "summary": "Update a customer."
+    },
+    {
+      "name": "livechat_update_group",
+      "group": "Config groups",
+      "access": "write",
+      "curated": true,
+      "summary": "Update a group."
+    },
+    {
+      "name": "livechat_create_tag",
+      "group": "Config tags",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a chat tag scoped to a group."
+    },
+    {
+      "name": "livechat_delete_tag",
+      "group": "Config tags",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete a tag."
+    },
+    {
+      "name": "livechat_list_channels",
+      "group": "Config license",
+      "access": "read",
+      "curated": true,
+      "summary": "List the communication channels active on the license."
+    },
+    {
+      "name": "livechat_list_tags",
+      "group": "Config tags",
+      "access": "read",
+      "curated": true,
+      "summary": "List tags."
+    },
+    {
+      "name": "livechat_list_agents_for_transfer",
+      "group": "Status",
+      "access": "read",
+      "curated": true,
+      "summary": "List agents available as transfer targets for a chat, with their routing status and load."
+    },
+    {
+      "name": "livechat_list_routing_statuses",
+      "group": "Status",
+      "access": "read",
+      "curated": true,
+      "summary": "List the current routing status of agents/bots."
+    },
+    {
+      "name": "livechat_set_routing_status",
+      "group": "Status",
+      "access": "write",
+      "curated": true,
+      "summary": "Set an agent/bot routing status."
+    },
+    {
+      "name": "livechat_add_user_to_chat",
+      "group": "Chat users",
+      "access": "write",
+      "curated": true,
+      "summary": "Add an agent or customer to a chat."
+    },
+    {
+      "name": "livechat_list_customer_bans",
+      "group": "Config bans",
+      "access": "read",
+      "curated": true,
+      "summary": "List active customer bans."
+    },
+    {
+      "name": "livechat_remove_user_from_chat",
+      "group": "Chat users",
+      "access": "write",
+      "curated": true,
+      "summary": "Remove an user from a chat."
+    },
+    {
+      "name": "livechat_tag_thread",
+      "group": "Thread tags",
+      "access": "write",
+      "curated": true,
+      "summary": "Add a tag to a thread."
+    },
+    {
+      "name": "livechat_unban_customer",
+      "group": "Config bans",
+      "access": "write",
+      "curated": true,
+      "summary": "Lift a customer ban."
+    },
+    {
+      "name": "livechat_untag_thread",
+      "group": "Thread tags",
+      "access": "write",
+      "curated": true,
+      "summary": "Remove a tag from a thread."
+    },
+    {
+      "name": "livechat_get_license_info",
+      "group": "License",
+      "access": "read",
+      "curated": true,
+      "summary": "Get basic info about the connected license."
+    },
+    {
+      "name": "livechat_transfer_chat",
+      "group": "Chat access",
+      "access": "write",
+      "curated": true,
+      "summary": "Transfer a chat to an agent or group."
+    },
+    {
+      "name": "livechat_report_agent_availability",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Reports/agents: time agents were available, by timeframe."
+    },
+    {
+      "name": "livechat_report_chat_tags",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Reports/chats: tag distribution across chats."
+    },
+    {
+      "name": "livechat_report_duration",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Reports/chats: average chat duration."
+    },
+    {
+      "name": "livechat_report_engagement",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Reports/chats: chat distribution by engagement source (greeting/direct/manual)."
+    },
+    {
+      "name": "livechat_report_first_response_time",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Reports/chats: average agent first-response time."
+    },
+    {
+      "name": "livechat_report_forms",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Reports/chats: form submissions and answer frequency (distribution ignored)."
+    },
+    {
+      "name": "livechat_report_greetings_conversion",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Reports/chats: greetings sent vs."
+    },
+    {
+      "name": "livechat_report_ranking",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Reports/chats: agent ranking by good/bad rating ratio (distribution ignored)."
+    },
+    {
+      "name": "livechat_report_response_time",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Reports/chats: average agent response time."
+    },
+    {
+      "name": "livechat_create_bot",
+      "group": "Config bots",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a bot agent (can receive chats and webhooks)."
+    },
+    {
+      "name": "livechat_create_bot_template",
+      "group": "Config bots",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a bot template that auto-deploys bots when the app installs."
+    },
+    {
+      "name": "livechat_delete_bot",
+      "group": "Config bots",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a bot."
+    },
+    {
+      "name": "livechat_delete_bot_template",
+      "group": "Config bots",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a bot template."
+    },
+    {
+      "name": "livechat_get_bot",
+      "group": "Config bots",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one bot by id."
+    },
+    {
+      "name": "livechat_issue_bot_token",
+      "group": "Config bots",
+      "access": "write",
+      "curated": false,
+      "summary": "Issue a 24h bot token for the Agent Chat API."
+    },
+    {
+      "name": "livechat_list_bot_templates",
+      "group": "Config bots",
+      "access": "read",
+      "curated": false,
+      "summary": "List bot templates for a Client ID."
+    },
+    {
+      "name": "livechat_reset_bot_secret",
+      "group": "Config bots",
+      "access": "write",
+      "curated": false,
+      "summary": "Reset a bot's secret."
+    },
+    {
+      "name": "livechat_reset_bot_template_secret",
+      "group": "Config bots",
+      "access": "write",
+      "curated": false,
+      "summary": "Reset a bot template's secret."
+    },
+    {
+      "name": "livechat_update_bot",
+      "group": "Config bots",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a bot."
+    },
+    {
+      "name": "livechat_update_bot_template",
+      "group": "Config bots",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a bot template."
+    },
+    {
+      "name": "livechat_delete_group_properties",
+      "group": "Config properties",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete group-scoped property values."
+    },
+    {
+      "name": "livechat_delete_license_properties",
+      "group": "Config properties",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete license-scoped property values."
+    },
+    {
+      "name": "livechat_list_groups_properties",
+      "group": "Config properties",
+      "access": "read",
+      "curated": false,
+      "summary": "Read group-scoped property values."
+    },
+    {
+      "name": "livechat_list_license_properties",
+      "group": "Config properties",
+      "access": "read",
+      "curated": false,
+      "summary": "Read license-scoped property values."
+    },
+    {
+      "name": "livechat_list_properties",
+      "group": "Config properties",
+      "access": "read",
+      "curated": false,
+      "summary": "List registered property definitions."
+    },
+    {
+      "name": "livechat_publish_property",
+      "group": "Config properties",
+      "access": "write",
+      "curated": false,
+      "summary": "Make a private property readable by all Client IDs."
+    },
+    {
+      "name": "livechat_register_property",
+      "group": "Config properties",
+      "access": "write",
+      "curated": false,
+      "summary": "Register a custom property definition."
+    },
+    {
+      "name": "livechat_unregister_property",
+      "group": "Config properties",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a registered property."
+    },
+    {
+      "name": "livechat_update_group_properties",
+      "group": "Config properties",
+      "access": "write",
+      "curated": false,
+      "summary": "Set group-scoped property values."
+    },
+    {
+      "name": "livechat_update_license_properties",
+      "group": "Config properties",
+      "access": "write",
+      "curated": false,
+      "summary": "Set license-scoped property values."
+    },
+    {
+      "name": "livechat_approve_agent",
+      "group": "Config agents",
+      "access": "write",
+      "curated": false,
+      "summary": "Approve an agent awaiting approval."
+    },
+    {
+      "name": "livechat_batch_approve_agents",
+      "group": "Config batch",
+      "access": "write",
+      "curated": false,
+      "summary": "Batch approve agents."
+    },
+    {
+      "name": "livechat_batch_create_agents",
+      "group": "Config batch",
+      "access": "write",
+      "curated": false,
+      "summary": "Batch create agents."
+    },
+    {
+      "name": "livechat_batch_create_bots",
+      "group": "Config batch",
+      "access": "write",
+      "curated": false,
+      "summary": "Batch create bots."
+    },
+    {
+      "name": "livechat_batch_delete_agents",
+      "group": "Config batch",
+      "access": "write",
+      "curated": false,
+      "summary": "Batch delete agents."
+    },
+    {
+      "name": "livechat_batch_delete_bots",
+      "group": "Config batch",
+      "access": "write",
+      "curated": false,
+      "summary": "Batch delete bots."
+    },
+    {
+      "name": "livechat_batch_suspend_agents",
+      "group": "Config batch",
+      "access": "write",
+      "curated": false,
+      "summary": "Batch suspend agents."
+    },
+    {
+      "name": "livechat_batch_unsuspend_agents",
+      "group": "Config batch",
+      "access": "write",
+      "curated": false,
+      "summary": "Batch unsuspend agents."
+    },
+    {
+      "name": "livechat_batch_update_agents",
+      "group": "Config batch",
+      "access": "write",
+      "curated": false,
+      "summary": "Batch update agents."
+    },
+    {
+      "name": "livechat_batch_update_bots",
+      "group": "Config batch",
+      "access": "write",
+      "curated": false,
+      "summary": "Batch update bots."
+    },
+    {
+      "name": "livechat_delete_agent",
+      "group": "Config agents",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an agent."
+    },
+    {
+      "name": "livechat_request_agent_unsuspension",
+      "group": "Config agents",
+      "access": "write",
+      "curated": false,
+      "summary": "As a suspended agent, request unsuspension from the license owner/vice owners."
+    },
+    {
+      "name": "livechat_disable_license_webhook",
+      "group": "Config webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Disable the license's webhooks for a Client ID."
+    },
+    {
+      "name": "livechat_enable_license_webhook",
+      "group": "Config webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Enable the license's webhooks for a Client ID."
+    },
+    {
+      "name": "livechat_get_license_webhooks_state",
+      "group": "Config webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the enabled/disabled state of the license's webhooks for a Client ID."
+    },
+    {
+      "name": "livechat_list_webhook_names",
+      "group": "Config webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "List every subscribable webhook event name."
+    },
+    {
+      "name": "livechat_list_webhooks",
+      "group": "Config webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "List registered webhooks."
+    },
+    {
+      "name": "livechat_register_webhook",
+      "group": "Config webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Register a webhook for a license event."
+    },
+    {
+      "name": "livechat_unregister_webhook",
+      "group": "Config webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a webhook."
+    },
+    {
+      "name": "livechat_delete_chat_properties",
+      "group": "Chat properties",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete custom properties from a chat."
+    },
+    {
+      "name": "livechat_delete_event_properties",
+      "group": "Chat properties",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete properties from an event."
+    },
+    {
+      "name": "livechat_delete_thread_properties",
+      "group": "Chat properties",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete properties from a thread."
+    },
+    {
+      "name": "livechat_update_event_properties",
+      "group": "Chat properties",
+      "access": "write",
+      "curated": false,
+      "summary": "Set properties on an event."
+    },
+    {
+      "name": "livechat_update_thread_properties",
+      "group": "Chat properties",
+      "access": "write",
+      "curated": false,
+      "summary": "Set properties on a thread."
+    },
+    {
+      "name": "livechat_create_greeting",
+      "group": "Config greetings",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a targeted greeting/announcement."
+    },
+    {
+      "name": "livechat_delete_greeting",
+      "group": "Config greetings",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a greeting."
+    },
+    {
+      "name": "livechat_delete_group",
+      "group": "Config groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a group."
+    },
+    {
+      "name": "livechat_get_greeting",
+      "group": "Config greetings",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one greeting by id."
+    },
+    {
+      "name": "livechat_multicast",
+      "group": "Events",
+      "access": "write",
+      "curated": false,
+      "summary": "Send a transient, chat-unrelated message to selected recipients (not persisted)."
+    },
+    {
+      "name": "livechat_update_greeting",
+      "group": "Config greetings",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a greeting (partial)."
+    },
+    {
+      "name": "livechat_add_auto_access",
+      "group": "Config auto access",
+      "access": "write",
+      "curated": false,
+      "summary": "Add an auto-access rule that routes customers to groups by URL/domain/geolocation."
+    },
+    {
+      "name": "livechat_check_product_limits_for_plan",
+      "group": "Config license",
+      "access": "read",
+      "curated": false,
+      "summary": "Check product/feature limits for a plan."
+    },
+    {
+      "name": "livechat_delete_auto_access",
+      "group": "Config auto access",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an auto-access rule."
+    },
+    {
+      "name": "livechat_list_auto_accesses",
+      "group": "Config auto access",
+      "access": "read",
+      "curated": false,
+      "summary": "List auto-access rules in order."
+    },
+    {
+      "name": "livechat_reactivate_email",
+      "group": "Config license",
+      "access": "write",
+      "curated": false,
+      "summary": "Re-enable a bounced/deactivated email address."
+    },
+    {
+      "name": "livechat_update_auto_access",
+      "group": "Config auto access",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an auto-access rule."
+    },
+    {
+      "name": "livechat_update_company_details",
+      "group": "Config license",
+      "access": "write",
+      "curated": false,
+      "summary": "Update the license's company details."
+    },
+    {
+      "name": "livechat_update_tag",
+      "group": "Config tags",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a tag (e.g. reassign its group)."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Chat started",
+      "description": "A visitor opens a new chat with the team."
+    },
+    {
+      "label": "Chat ended",
+      "description": "A chat is closed and moves to the archive."
+    },
+    {
+      "label": "Chat transferred",
+      "description": "A chat is handed to another agent or group."
+    },
+    {
+      "label": "New message",
+      "description": "A new message is posted in any chat."
+    },
+    {
+      "label": "Chat tagged",
+      "description": "An agent adds a tag to a conversation."
+    },
+    {
+      "label": "Chat tag removed",
+      "description": "A tag is taken off a conversation."
+    },
+    {
+      "label": "Agent joined chat",
+      "description": "An agent is added to an ongoing conversation."
+    },
+    {
+      "label": "Agent left chat",
+      "description": "An agent is removed from an ongoing conversation."
+    },
+    {
+      "label": "Chat picked up",
+      "description": "An agent is granted access to a queued chat."
+    },
+    {
+      "label": "Follow-up requested",
+      "description": "A visitor asks the team to follow up after the chat."
+    },
+    {
+      "label": "Visitor identified",
+      "description": "A new customer record is created from a chat visitor."
+    },
+    {
+      "label": "Visitor details updated",
+      "description": "A customer's name, email or other details change."
+    }
+  ],
+  "fields": [
+    {
+      "label": "Account ID",
+      "required": true
+    },
+    {
+      "label": "Personal Access Token",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://platform.text.com/docs/authorization/personal-access-tokens",
+  "prompts": [
+    {
+      "prompt": "Which agents had the most bad ratings in the last 30 days?",
+      "tools": [
+        "report_ratings",
+        "report_agent_performance",
+        "list_agents"
+      ],
+      "answer": "Over the last 30 days, Marcus had the most bad ratings with 14, then Dana with 9. Priya had 3, and everyone else fewer. Marcus also had the highest chat volume, at 312."
+    },
+    {
+      "prompt": "Close every chat still sitting open from before Friday",
+      "tools": [
+        "list_chats",
+        "list_threads",
+        "deactivate_chat"
+      ],
+      "answer": "Done. 18 chats left open since before Friday are now closed. 4 had no agent reply, and the oldest dated from Tuesday."
+    },
+    {
+      "prompt": "Spin up a Billing group, add a refunds tag to it, and invite Dana",
+      "tools": [
+        "create_group",
+        "create_tag",
+        "create_agent"
+      ],
+      "answer": "Done. The Billing group is created with a refunds tag, and an invite is sent to Dana to join as an agent."
+    },
+    {
+      "prompt": "Who can take over customer 8fd2's chat right now?",
+      "tools": [
+        "get_customer",
+        "list_chats",
+        "list_agents_for_transfer"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for LiveChat?",
+      "a": "Yes. Awwtomation hosts a LiveChat MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect LiveChat to Claude?",
+      "a": "Connect LiveChat in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use LiveChat with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick LiveChat. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in LiveChat?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Do I have to set up an OAuth app or a redirect URL?",
+      "a": "No. LiveChat connects with a Personal Access Token, so there is no OAuth app, redirect URL or client secret to register, and nothing to re-authenticate later. You create the token in the LiveChat Developer Console and paste two values into the connect form: Account ID and Personal Access Token. Awwtomation authenticates server-side over HTTPS using HTTP Basic."
+    },
+    {
+      "q": "Which scopes should I pick when I create the Personal Access Token?",
+      "a": "Select all of them. The token you generate at platform.text.com/console under Tools → Personal Access Tokens carries whatever scopes you tick, and anything you leave unticked blocks the matching operations at call time. Selecting everything means nothing is silently unavailable; you narrow reach on the Awwtomation side instead, by ticking LiveChat on the consent screen only for clients that need it and keeping teammates on read-only where that fits."
+    },
+    {
+      "q": "Can it look at chats that have already been closed?",
+      "a": "Yes. list_archives searches archived chats, and get_chat plus list_threads open a specific conversation and its threads. If someone needs to pick a closed conversation back up, resume_chat restarts an archived chat. Reporting on closed volume goes through report_total_chats and report_tag_chat_usage."
+    }
+  ]
+}

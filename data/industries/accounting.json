@@ -1,0 +1,117 @@
+{
+  "slug": "accounting",
+  "name": "Accounting",
+  "seoTitle": "AI for Bookkeepers and Accountants: Live Ledgers via MCP",
+  "description": "AI for bookkeepers and accountants: connect Xero, QuickBooks, Stripe and Google Sheets to Claude or ChatGPT through one MCP URL. Ledgers start read-only.",
+  "h1": "AI for accountants and bookkeepers, connected to every client ledger",
+  "heroSub": "AI for bookkeeping only helps when it can read the books. Connect each client's Xero or QuickBooks file to Awwtomation MCP, add one URL to Claude or ChatGPT, and ask across ledgers, payments, email and spreadsheets. Every connection starts read-only.",
+  "pains": [
+    {
+      "title": "One ledger per client",
+      "text": "Every client has their own Xero or QuickBooks file, so a question about the portfolio means logging in many times. A multi-account setup keeps each file separate but reachable from one chat."
+    },
+    {
+      "title": "Month-end reads are repetitive",
+      "text": "Close tracker updates, missing receipt checks and variance notes all start with the same reports. An assistant that can read the ledger removes the export and paste step."
+    },
+    {
+      "title": "Client money needs guardrails",
+      "text": "Posting a wrong invoice or refund in a live ledger is costly. Connections start read-only and write tools are opt-in per client, so the AI drafts and a person posts."
+    },
+    {
+      "title": "Credentials should not sit on laptops",
+      "text": "Ledger and payment credentials are stored server-side in Awwtomation. Your AI client holds an OAuth sign-in and nothing else, so a departing team member leaves no keys behind."
+    }
+  ],
+  "workflows": [
+    {
+      "title": "Close tracker roll-up",
+      "prompt": "Pull last month's profit and loss for every client ledger I can reach and add a row for each to our close tracker sheet.",
+      "servers": [
+        "xero",
+        "quickbooks",
+        "google-sheets"
+      ],
+      "outcome": "One chat reads each client file and the figures land in the tracker, with no ledger written to."
+    },
+    {
+      "title": "Missing receipts chase",
+      "prompt": "Which of last month's bills and spend in this client's Xero have no attachment? Draft one email asking the client for them.",
+      "servers": [
+        "xero",
+        "gmail"
+      ],
+      "outcome": "The gaps come from the ledger and the chase is a Gmail draft that a person reads and sends."
+    },
+    {
+      "title": "Deferred revenue schedule",
+      "prompt": "List this client's annual Stripe subscriptions and build a month-by-month deferred revenue schedule in a new sheet.",
+      "servers": [
+        "stripe",
+        "google-sheets"
+      ],
+      "outcome": "A working schedule built from live billing data, which the accountant checks before posting each month's journal."
+    },
+    {
+      "title": "Budget variance notes",
+      "prompt": "Compare this client's quarter in QuickBooks with the budget tab in their sheet and explain the five biggest variances.",
+      "servers": [
+        "quickbooks",
+        "google-sheets"
+      ],
+      "outcome": "Actuals from the ledger, budget from the client's sheet, and the transactions behind each gap."
+    },
+    {
+      "title": "Amazon fee journal",
+      "prompt": "Break down the Amazon fees in this client's latest payout by type and draft a journal against their chart of accounts.",
+      "servers": [
+        "selling-partner-api",
+        "xero"
+      ],
+      "outcome": "Fees by type mapped to the client's own account codes, left as a draft for a person to post."
+    },
+    {
+      "title": "Signed, not billed",
+      "prompt": "Which clients signed an engagement letter in DocuSign this quarter but have no invoice in FreshBooks yet?",
+      "servers": [
+        "docusign",
+        "freshbooks"
+      ],
+      "outcome": "Completed envelopes set against the practice's own billing, so started work does not go unbilled."
+    }
+  ],
+  "servers": [
+    "xero",
+    "quickbooks",
+    "freshbooks",
+    "stripe",
+    "google-sheets",
+    "gmail",
+    "docusign",
+    "slack",
+    "airtable",
+    "notion"
+  ],
+  "faq": [
+    {
+      "q": "Can Claude do accounting work?",
+      "a": "Claude can read a ledger, run its reports and draft working papers once it is connected. Add https://app.awwtomation.com/mcp as a custom connector in Claude under Customize, then Connectors. A qualified person still reviews and posts. Awwtomation does not give tax advice."
+    },
+    {
+      "q": "How do I use AI for bookkeeping?",
+      "a": "Start with reading, not posting. Connect one client ledger in Awwtomation, add the URL to Claude or ChatGPT and ask for something you would otherwise export, such as last month's bills with no attachment. Have the AI draft into a sheet or an email and post the entry yourself."
+    },
+    {
+      "q": "Does each client's Xero or QuickBooks file need its own connection?",
+      "a": "Yes. One connection is one Xero organisation or one QuickBooks company, so each client file is its own connection. Awwtomation lets you run several accounts of the same tool behind one URL, so one sign-in from your AI client can still reach every file you were given."
+    },
+    {
+      "q": "Can the AI post to a client's ledger?",
+      "a": "Only if you allow it. Connections start read-only and write tools are opt-in per client. We suggest leaving ledgers read-only and letting the AI draft journals, schedules and emails for a person to review."
+    },
+    {
+      "q": "What does it cost an accounting practice?",
+      "a": "Plans are Free at $0 (read-only, 2 connections), Starter at $39 a month, Studio at $89, Scale at $199 and Enterprise from $600. Tool calls are not metered on any plan, so close week does not change the bill."
+    }
+  ]
+}

@@ -1,0 +1,553 @@
+{
+  "slug": "firecrawl",
+  "name": "Firecrawl",
+  "logo": "/connections/firecrawl.webp",
+  "category": "content",
+  "categoryLabel": "Content & AI media",
+  "color": "#fb5d1a",
+  "seoTitle": "Firecrawl MCP Server: Connect Firecrawl to Claude & ChatGPT",
+  "description": "Hosted Firecrawl MCP server for Claude, ChatGPT and Cursor. Public web pages as clean markdown, structured field extraction. Read-only to start, free plan.",
+  "h1": "Firecrawl MCP server",
+  "tagline": "Public web pages as clean markdown, structured field extraction, site maps and crawls, web search, screenshots and page watches.",
+  "heroSub": "Read a competitor's pricing page as markdown, pull product names and prices into JSON, map a site before crawling it, search the web, and hear when a page you watch really changes.",
+  "answer": "Yes, Firecrawl works with MCP. Connect Firecrawl to Awwtomation with the API key or token Firecrawl issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 62 Firecrawl tools, read-only until you allow writes.",
+  "intro": [
+    "Firecrawl's v2 API behind twelve everyday tools for fetching, crawling, searching and watching public pages, with the rest of the API one search away.",
+    "Teams use it to research, create and publish content without switching tabs: the assistant reads Firecrawl, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "Paste the API key from firecrawl.dev → API Keys (it starts with fc-). The free plan gives 1,000 credits a month with no card. Your key does the fetching and spends your credits, so you are the party accessing each site.",
+  "boundaryStep": "crawl_site, create_watch, pause_watch and delete_watch are writes and wait until an owner or admin allows write actions; new connections start read-only. Reads still spend credits, so tick Firecrawl on the Awwtomation consent screen only for clients that need it.",
+  "stats": {
+    "tools": 62,
+    "read": 44,
+    "write": 18,
+    "groups": 19,
+    "triggers": 1
+  },
+  "groups": [
+    "Monitoring",
+    "Scraping",
+    "Agent",
+    "Crawling",
+    "Watch",
+    "Billing",
+    "Crawl",
+    "Fetch",
+    "Research",
+    "Search",
+    "Developer",
+    "Extraction"
+  ],
+  "tools": [
+    {
+      "name": "firecrawl_create_watch",
+      "group": "Watch",
+      "access": "write",
+      "curated": true,
+      "summary": "Watch public pages for changes."
+    },
+    {
+      "name": "firecrawl_delete_watch",
+      "group": "Watch",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete a page watch and stop all its checks."
+    },
+    {
+      "name": "firecrawl_get_watch_changes",
+      "group": "Watch",
+      "access": "read",
+      "curated": true,
+      "summary": "Read what changed on a watch's pages: by default the most recent finished check, with each changed page's URL, change status (changed | new | removed), unified diff, extracted fields (for template watches) and the AI judge's verdict (meaningful, confidence, reason) when the watch has a goal."
+    },
+    {
+      "name": "firecrawl_list_watches",
+      "group": "Watch",
+      "access": "read",
+      "curated": true,
+      "summary": "List the page watches on this Firecrawl account: id, name, status (active | paused), schedule, last and next check time, and the watched URLs."
+    },
+    {
+      "name": "firecrawl_pause_watch",
+      "group": "Watch",
+      "access": "write",
+      "curated": true,
+      "summary": "Pause a page watch so it stops checking (and spending credits)."
+    },
+    {
+      "name": "firecrawl_crawl_site",
+      "group": "Crawl",
+      "access": "write",
+      "curated": true,
+      "summary": "Start an asynchronous crawl of a public website: Firecrawl follows links from the start URL and fetches each page as markdown."
+    },
+    {
+      "name": "firecrawl_fetch_page",
+      "group": "Fetch",
+      "access": "read",
+      "curated": true,
+      "summary": "Fetch one public web page and return its main content as clean markdown (plus title, description and status code)."
+    },
+    {
+      "name": "firecrawl_fetch_page_fields",
+      "group": "Fetch",
+      "access": "read",
+      "curated": true,
+      "summary": "Fetch one public page and extract specific fields from it as JSON, described by a JSON Schema and/or a plain-language prompt."
+    },
+    {
+      "name": "firecrawl_get_crawl_result",
+      "group": "Crawl",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the status and pages of a crawl started with crawl_site: status (scraping | completed | failed), completed / total counts, credits used, and data[] with each page's markdown and metadata."
+    },
+    {
+      "name": "firecrawl_map_site",
+      "group": "Crawl",
+      "access": "read",
+      "curated": true,
+      "summary": "List the URLs on a public website (from its sitemap and links) without fetching any page content."
+    },
+    {
+      "name": "firecrawl_screenshot_page",
+      "group": "Fetch",
+      "access": "read",
+      "curated": true,
+      "summary": "Take a screenshot of one public web page."
+    },
+    {
+      "name": "firecrawl_search_web",
+      "group": "Search",
+      "access": "read",
+      "curated": true,
+      "summary": "Search the web and return each result's title, URL and description."
+    },
+    {
+      "name": "firecrawl_create_monitor",
+      "group": "Monitoring",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a monitor."
+    },
+    {
+      "name": "firecrawl_delete_monitor",
+      "group": "Monitoring",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a monitor."
+    },
+    {
+      "name": "firecrawl_get_monitor",
+      "group": "Monitoring",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a monitor."
+    },
+    {
+      "name": "firecrawl_get_monitor_check",
+      "group": "Monitoring",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a monitor check."
+    },
+    {
+      "name": "firecrawl_list_monitor_checks",
+      "group": "Monitoring",
+      "access": "read",
+      "curated": false,
+      "summary": "List monitor checks."
+    },
+    {
+      "name": "firecrawl_list_monitors",
+      "group": "Monitoring",
+      "access": "read",
+      "curated": false,
+      "summary": "List monitors."
+    },
+    {
+      "name": "firecrawl_run_monitor",
+      "group": "Monitoring",
+      "access": "write",
+      "curated": false,
+      "summary": "Run a monitor."
+    },
+    {
+      "name": "firecrawl_update_monitor",
+      "group": "Monitoring",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a monitor."
+    },
+    {
+      "name": "firecrawl_cancel_batch_scrape",
+      "group": "Scraping",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel a batch scrape job."
+    },
+    {
+      "name": "firecrawl_get_batch_scrape_errors",
+      "group": "Scraping",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the errors of a batch scrape job."
+    },
+    {
+      "name": "firecrawl_get_batch_scrape_status",
+      "group": "Scraping",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the status of a batch scrape job."
+    },
+    {
+      "name": "firecrawl_get_scrape_status",
+      "group": "Scraping",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the status of a scrape job."
+    },
+    {
+      "name": "firecrawl_list_parse_formats",
+      "group": "Scraping",
+      "access": "read",
+      "curated": false,
+      "summary": "List file formats supported by /parse."
+    },
+    {
+      "name": "firecrawl_scrape_url",
+      "group": "Scraping",
+      "access": "read",
+      "curated": false,
+      "summary": "Scrape a single URL and optionally extract information using an LLM."
+    },
+    {
+      "name": "firecrawl_start_batch_scrape",
+      "group": "Scraping",
+      "access": "write",
+      "curated": false,
+      "summary": "Scrape multiple URLs and optionally extract information using an LLM."
+    },
+    {
+      "name": "firecrawl_cancel_agent",
+      "group": "Agent",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel an agent job."
+    },
+    {
+      "name": "firecrawl_cancel_crawl",
+      "group": "Crawling",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel a crawl job."
+    },
+    {
+      "name": "firecrawl_get_agent_snapshot",
+      "group": "Agent",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an output snapshot of an agent job."
+    },
+    {
+      "name": "firecrawl_get_agent_status",
+      "group": "Agent",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the status of an agent job."
+    },
+    {
+      "name": "firecrawl_get_agent_trace",
+      "group": "Agent",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the execution trace of an agent job."
+    },
+    {
+      "name": "firecrawl_get_crawl_errors",
+      "group": "Crawling",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the errors of a crawl job."
+    },
+    {
+      "name": "firecrawl_get_crawl_status",
+      "group": "Crawling",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the status of a crawl job."
+    },
+    {
+      "name": "firecrawl_list_active_crawls",
+      "group": "Crawling",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all active crawls for the authenticated team."
+    },
+    {
+      "name": "firecrawl_list_agent_runs",
+      "group": "Agent",
+      "access": "read",
+      "curated": false,
+      "summary": "List agent runs."
+    },
+    {
+      "name": "firecrawl_preview_crawl_params",
+      "group": "Crawling",
+      "access": "read",
+      "curated": false,
+      "summary": "Preview crawl parameters generated from natural language prompt."
+    },
+    {
+      "name": "firecrawl_start_agent",
+      "group": "Agent",
+      "access": "write",
+      "curated": false,
+      "summary": "Start an agent task for agentic data extraction."
+    },
+    {
+      "name": "firecrawl_start_crawl",
+      "group": "Crawling",
+      "access": "write",
+      "curated": false,
+      "summary": "Crawl multiple URLs based on options."
+    },
+    {
+      "name": "firecrawl_get_credit_usage",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "Get remaining credits for the authenticated team."
+    },
+    {
+      "name": "firecrawl_get_historical_credit_usage",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "Get historical credit usage for the authenticated team."
+    },
+    {
+      "name": "firecrawl_get_historical_token_usage",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "Get historical token usage for the authenticated team (Extract only)."
+    },
+    {
+      "name": "firecrawl_get_token_usage",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "Get remaining tokens for the authenticated team (Extract only)."
+    },
+    {
+      "name": "firecrawl_get_research_paper",
+      "group": "Research",
+      "access": "read",
+      "curated": false,
+      "summary": "Inspect or read a paper."
+    },
+    {
+      "name": "firecrawl_list_related_research_papers",
+      "group": "Research",
+      "access": "read",
+      "curated": false,
+      "summary": "Find related papers."
+    },
+    {
+      "name": "firecrawl_search",
+      "group": "Search",
+      "access": "read",
+      "curated": false,
+      "summary": "Search and optionally scrape search results."
+    },
+    {
+      "name": "firecrawl_search_research_papers",
+      "group": "Research",
+      "access": "read",
+      "curated": false,
+      "summary": "Search papers."
+    },
+    {
+      "name": "firecrawl_submit_search_feedback",
+      "group": "Search",
+      "access": "write",
+      "curated": false,
+      "summary": "Submit feedback for a search job."
+    },
+    {
+      "name": "firecrawl_ask_support",
+      "group": "Support",
+      "access": "read",
+      "curated": false,
+      "summary": "Ask the Firecrawl support agent."
+    },
+    {
+      "name": "firecrawl_get_extract_status",
+      "group": "Extraction",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the status of an extract job."
+    },
+    {
+      "name": "firecrawl_get_threat_protection",
+      "group": "Threat protection",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the team's threat protection policy."
+    },
+    {
+      "name": "firecrawl_search_developer_index",
+      "group": "Developer",
+      "access": "read",
+      "curated": false,
+      "summary": "Search the developer index."
+    },
+    {
+      "name": "firecrawl_search_developer_index_post",
+      "group": "Developer",
+      "access": "read",
+      "curated": false,
+      "summary": "Search the developer index."
+    },
+    {
+      "name": "firecrawl_search_government_index",
+      "group": "Government",
+      "access": "read",
+      "curated": false,
+      "summary": "Search the Government Index."
+    },
+    {
+      "name": "firecrawl_search_government_index_post",
+      "group": "Government",
+      "access": "read",
+      "curated": false,
+      "summary": "Search the Government Index."
+    },
+    {
+      "name": "firecrawl_search_support_docs",
+      "group": "Support",
+      "access": "read",
+      "curated": false,
+      "summary": "Search Firecrawl docs with citations."
+    },
+    {
+      "name": "firecrawl_start_extract",
+      "group": "Extraction",
+      "access": "write",
+      "curated": false,
+      "summary": "Extract structured data from pages using LLMs."
+    },
+    {
+      "name": "firecrawl_update_threat_protection",
+      "group": "Threat protection",
+      "access": "write",
+      "curated": false,
+      "summary": "Update the team's threat protection policy."
+    },
+    {
+      "name": "firecrawl_get_queue_status",
+      "group": "Miscellaneous",
+      "access": "read",
+      "curated": false,
+      "summary": "Metrics about your team's scrape queue."
+    },
+    {
+      "name": "firecrawl_list_activity",
+      "group": "Account",
+      "access": "read",
+      "curated": false,
+      "summary": "List recent API activity."
+    },
+    {
+      "name": "firecrawl_map_urls",
+      "group": "Mapping",
+      "access": "read",
+      "curated": false,
+      "summary": "Map multiple URLs based on options."
+    },
+    {
+      "name": "firecrawl_submit_feedback",
+      "group": "Feedback",
+      "access": "write",
+      "curated": false,
+      "summary": "Submit feedback for a v2 job."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Watched page changed",
+      "description": "A page you watch with Firecrawl changes on one of its scheduled checks."
+    }
+  ],
+  "fields": [
+    {
+      "label": "API key",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://docs.firecrawl.dev/introduction",
+  "prompts": [
+    {
+      "prompt": "Read acme.com/pricing and give me every plan with its monthly price as a table",
+      "tools": [
+        "fetch_page_fields"
+      ],
+      "answer": "Acme has three plans. Starter is $19 a month, Team is $49 a month and Business is $129 a month. Enterprise is custom. Plans are in a table with seat limits alongside each price."
+    },
+    {
+      "prompt": "Find every post under stripe.com/blog, then crawl the 50 most recent ones",
+      "tools": [
+        "map_site",
+        "crawl_site",
+        "get_crawl_result"
+      ],
+      "answer": "Mapped 312 pages under the blog, then crawled the 50 most recent, from this week back to late August. All 50 came back clean as markdown, with titles, dates and authors."
+    },
+    {
+      "prompt": "Watch our three competitors' pricing pages daily and tell me when a price changes",
+      "tools": [
+        "create_watch",
+        "get_watch_changes"
+      ],
+      "answer": "Done. Watches are running daily on all three competitor pricing pages. Baseline prices are saved, and one change already showed up: Fieldly moved its Pro plan from $39 to $45 a month."
+    },
+    {
+      "prompt": "Search for this month's articles on MCP server security and summarize the top five",
+      "tools": [
+        "search_web",
+        "fetch_page"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Firecrawl?",
+      "a": "Yes. Awwtomation hosts a Firecrawl MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Firecrawl to Claude?",
+      "a": "Connect Firecrawl in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Firecrawl with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Firecrawl. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Firecrawl?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What does the Firecrawl MCP server need to connect?",
+      "a": "One Firecrawl API key. Sign in at firecrawl.dev, open API Keys and copy a key starting with fc-, or create a new one just for Awwtomation. Keys belong to your Firecrawl team and have no access levels to choose, so every tool works with any key. Awwtomation checks it by reading your remaining credit balance, and every fetch, crawl, search and watch check after that spends credits from your own plan."
+    },
+    {
+      "q": "How many Firecrawl credits does each tool use?",
+      "a": "fetch_page, screenshot_page and map_site cost 1 credit. fetch_page_fields costs 5 credits a page, and stealth mode for heavily protected sites also costs 5 a page instead of 1. search_web costs 2 credits per 10 results. crawl_site costs 1 credit per page, with a default of 50 pages and a cap of 500. Each watch check costs 1 credit per page, or 5 with a fields template. The free plan has 1,000 credits a month."
+    },
+    {
+      "q": "Can it read pages behind a login?",
+      "a": "No. Every request is checked before it leaves Awwtomation, and custom headers, cookies, Authorization values, saved browser profiles and robots.txt overrides are refused, as are browser actions that type, press keys or run scripts, which is how logins and CAPTCHAs are worked through. Wait, click, scroll and screenshot actions are fine. A URL with a username or password in it is refused too. Public pages only, fetched by your own key."
+    }
+  ]
+}

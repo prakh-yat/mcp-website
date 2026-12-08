@@ -1,0 +1,2396 @@
+{
+  "slug": "bill-com",
+  "name": "Bill.com",
+  "logo": "/connections/bill-com.svg",
+  "category": "pay",
+  "categoryLabel": "Payments & finance",
+  "color": "#ff5a0a",
+  "seoTitle": "Bill.com MCP Server: Connect Bill.com to Claude & ChatGPT",
+  "description": "Hosted Bill.com MCP server for Claude, ChatGPT and Cursor. Bills, vendor payments, invoices, customers, card spend and budgets for one BILL organization.",
+  "h1": "Bill.com MCP server",
+  "tagline": "Bills, vendor payments, invoices, customers, card spend and budgets for one BILL organization.",
+  "heroSub": "See what is overdue, line up the bills due this week, get an invoice out and check card spend, all on the BILL organization you connected.",
+  "answer": "Yes, Bill.com works with MCP. Connect Bill.com to Awwtomation with the API key or token Bill.com issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 316 Bill.com tools, read-only until you allow writes.",
+  "intro": [
+    "Every payables, receivables, funding account, classification, network, webhook and Spend & Expense operation a BILL customer can call, plus the BILL events the connection can watch.",
+    "Teams use it to reconcile money in and money out without switching tabs: the assistant reads Bill.com, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "In BILL, go to Settings, then Sync & Integrations, then Manage Developer Keys, and click Generate developer key. Paste the key and the Organization ID shown on that page, with the username and password of a BILL user made just for this. Card spend needs a Spend & Expense API token, which also works alone. Awwtomation works out whether it is production or the sandbox.",
+  "boundaryStep": "Payments and customer charges take effect when the AI calls them and use real company money on production. BILL also asks for a code it texts to your phone before the first payment. Choose read-only for the connection in Awwtomation to keep it to reading, use a BILL user with the Auditor role, or connect sandbox keys first.",
+  "stats": {
+    "tools": 316,
+    "read": 117,
+    "write": 199,
+    "groups": 35,
+    "triggers": 26
+  },
+  "groups": [
+    "Classifications",
+    "Customers",
+    "Funding accounts",
+    "Payments",
+    "Credit memos",
+    "Transactions",
+    "Vendors",
+    "Invoices",
+    "Bills",
+    "Budgets",
+    "Vendor credits",
+    "Custom fields"
+  ],
+  "tools": [
+    {
+      "name": "bill_list_chart_of_accounts",
+      "group": "Classifications",
+      "access": "read",
+      "curated": true,
+      "summary": "Get list of chart of accounts."
+    },
+    {
+      "name": "bill_create_customer",
+      "group": "Customers",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a customer."
+    },
+    {
+      "name": "bill_get_customer",
+      "group": "Customers",
+      "access": "read",
+      "curated": true,
+      "summary": "Get customer details."
+    },
+    {
+      "name": "bill_list_customers",
+      "group": "Customers",
+      "access": "read",
+      "curated": true,
+      "summary": "Get list of customers."
+    },
+    {
+      "name": "bill_list_bank_accounts",
+      "group": "Funding accounts",
+      "access": "read",
+      "curated": true,
+      "summary": "Get list of bank accounts."
+    },
+    {
+      "name": "bill_cancel_payment",
+      "group": "Payments",
+      "access": "write",
+      "curated": true,
+      "summary": "CHANGES REAL MONEY: stops a payment that has not started processing."
+    },
+    {
+      "name": "bill_create_payment",
+      "group": "Payments",
+      "access": "write",
+      "curated": true,
+      "summary": "MOVES REAL MONEY: pays a vendor from the organization's funding account."
+    },
+    {
+      "name": "bill_get_payment",
+      "group": "Payments",
+      "access": "read",
+      "curated": true,
+      "summary": "Get payment details."
+    },
+    {
+      "name": "bill_list_payment_options",
+      "group": "Payments",
+      "access": "read",
+      "curated": true,
+      "summary": "Get list of vendor payment options."
+    },
+    {
+      "name": "bill_list_payments",
+      "group": "Payments",
+      "access": "read",
+      "curated": true,
+      "summary": "Get list of payments."
+    },
+    {
+      "name": "bill_prepare_payment",
+      "group": "Payments",
+      "access": "read",
+      "curated": true,
+      "summary": "Gets everything needed to pay one bill and pays nothing: the bill, its vendor, the ways to pay it with their process and delivery dates, and whether the session is trusted to make payments."
+    },
+    {
+      "name": "bill_create_vendor",
+      "group": "Vendors",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a vendor."
+    },
+    {
+      "name": "bill_get_vendor",
+      "group": "Vendors",
+      "access": "read",
+      "curated": true,
+      "summary": "Get vendor details."
+    },
+    {
+      "name": "bill_list_transactions",
+      "group": "Transactions",
+      "access": "read",
+      "curated": true,
+      "summary": "Get list of transactions."
+    },
+    {
+      "name": "bill_list_vendors",
+      "group": "Vendors",
+      "access": "read",
+      "curated": true,
+      "summary": "Get list of vendors."
+    },
+    {
+      "name": "bill_spend_summary",
+      "group": "Transactions",
+      "access": "read",
+      "curated": true,
+      "summary": "Card spend from BILL Spend & Expense for a period, added up by merchant, budget or person."
+    },
+    {
+      "name": "bill_update_vendor",
+      "group": "Vendors",
+      "access": "write",
+      "curated": true,
+      "summary": "Update a vendor."
+    },
+    {
+      "name": "bill_upload_spend_receipt",
+      "group": "Transactions",
+      "access": "write",
+      "curated": true,
+      "summary": "Puts a receipt image on a Spend & Expense card transaction or reimbursement, in one call."
+    },
+    {
+      "name": "bill_create_invoice",
+      "group": "Invoices",
+      "access": "write",
+      "curated": true,
+      "summary": "Create an invoice."
+    },
+    {
+      "name": "bill_create_invoice_payment_link",
+      "group": "Invoices",
+      "access": "write",
+      "curated": true,
+      "summary": "Get invoice payment link."
+    },
+    {
+      "name": "bill_get_invoice",
+      "group": "Invoices",
+      "access": "read",
+      "curated": true,
+      "summary": "Get invoice details."
+    },
+    {
+      "name": "bill_list_invoices",
+      "group": "Invoices",
+      "access": "read",
+      "curated": true,
+      "summary": "Get list of invoices."
+    },
+    {
+      "name": "bill_receivables_summary",
+      "group": "Invoices",
+      "access": "read",
+      "curated": true,
+      "summary": "What the organization is owed: open invoices that are overdue and due soon, with totals by customer."
+    },
+    {
+      "name": "bill_send_invoice",
+      "group": "Invoices",
+      "access": "write",
+      "curated": true,
+      "summary": "Send an invoice to a customer email address."
+    },
+    {
+      "name": "bill_create_bill",
+      "group": "Bills",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a bill."
+    },
+    {
+      "name": "bill_get_bill",
+      "group": "Bills",
+      "access": "read",
+      "curated": true,
+      "summary": "Get bill details."
+    },
+    {
+      "name": "bill_list_bills",
+      "group": "Bills",
+      "access": "read",
+      "curated": true,
+      "summary": "Get list of bills."
+    },
+    {
+      "name": "bill_list_budgets",
+      "group": "Budgets",
+      "access": "read",
+      "curated": true,
+      "summary": "Get list of budgets."
+    },
+    {
+      "name": "bill_payables_summary",
+      "group": "Bills",
+      "access": "read",
+      "curated": true,
+      "summary": "What the organization owes: unpaid bills that are overdue and due soon, with totals by vendor."
+    },
+    {
+      "name": "bill_update_bill",
+      "group": "Bills",
+      "access": "write",
+      "curated": true,
+      "summary": "Update a bill."
+    },
+    {
+      "name": "bill_list_reimbursements",
+      "group": "Reimbursements",
+      "access": "read",
+      "curated": true,
+      "summary": "Get list of reimbursements."
+    },
+    {
+      "name": "bill_list_vendor_cards",
+      "group": "Cards",
+      "access": "read",
+      "curated": true,
+      "summary": "Get list of cards."
+    },
+    {
+      "name": "bill_approve_or_deny_bills",
+      "group": "Bill approvals",
+      "access": "write",
+      "curated": true,
+      "summary": "Approve or deny a bill."
+    },
+    {
+      "name": "bill_confirm_mfa_code",
+      "group": "Mfa",
+      "access": "write",
+      "curated": true,
+      "summary": "Validate MFA challenge."
+    },
+    {
+      "name": "bill_list_pending_bill_approvals",
+      "group": "Bill approvals",
+      "access": "read",
+      "curated": true,
+      "summary": "Get list of bills pending approval."
+    },
+    {
+      "name": "bill_send_mfa_code",
+      "group": "Mfa",
+      "access": "write",
+      "curated": true,
+      "summary": "Generate MFA challenge."
+    },
+    {
+      "name": "bill_download_file",
+      "group": "Documents",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns the file behind a bill document or an attachment, as content_base64 with its name."
+    },
+    {
+      "name": "bill_upload_bill_document",
+      "group": "Documents",
+      "access": "write",
+      "curated": true,
+      "summary": "Upload bill document."
+    },
+    {
+      "name": "bill_list_received_payments",
+      "group": "Receivable payments",
+      "access": "read",
+      "curated": true,
+      "summary": "Get list of received payments."
+    },
+    {
+      "name": "bill_overview",
+      "group": "Overview",
+      "access": "read",
+      "curated": true,
+      "summary": "Start here."
+    },
+    {
+      "name": "bill_archive_accounting_class",
+      "group": "Classifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Archive an accounting class."
+    },
+    {
+      "name": "bill_archive_chart_of_account",
+      "group": "Classifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Archive a chart of accounts."
+    },
+    {
+      "name": "bill_archive_department",
+      "group": "Classifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Archive a department."
+    },
+    {
+      "name": "bill_archive_employee",
+      "group": "Classifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Archive an employee."
+    },
+    {
+      "name": "bill_archive_item",
+      "group": "Classifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Archive an item."
+    },
+    {
+      "name": "bill_archive_job",
+      "group": "Classifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Archive a job."
+    },
+    {
+      "name": "bill_archive_location",
+      "group": "Classifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Archive a location."
+    },
+    {
+      "name": "bill_bulk_archive_accounting_classes",
+      "group": "Classifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Archive multiple accounting classes with one API request."
+    },
+    {
+      "name": "bill_bulk_archive_chart_of_accounts",
+      "group": "Classifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Archive multiple chart of accounts with one API request."
+    },
+    {
+      "name": "bill_bulk_archive_departments",
+      "group": "Classifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Archive multiple departments with one API request."
+    },
+    {
+      "name": "bill_bulk_archive_employees",
+      "group": "Classifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Archive multiple employees with one API request."
+    },
+    {
+      "name": "bill_bulk_archive_items",
+      "group": "Classifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Archive multiple items with one API request."
+    },
+    {
+      "name": "bill_bulk_archive_jobs",
+      "group": "Classifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Archive multiple jobs with one API request."
+    },
+    {
+      "name": "bill_bulk_archive_locations",
+      "group": "Classifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Archive multiple locations with one API request."
+    },
+    {
+      "name": "bill_bulk_create_accounting_classes",
+      "group": "Classifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Create multiple accounting classes with one API request."
+    },
+    {
+      "name": "bill_bulk_create_chart_of_accounts",
+      "group": "Classifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Create multiple chart of accounts with one API request."
+    },
+    {
+      "name": "bill_bulk_create_departments",
+      "group": "Classifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Create multiple departments with one API request."
+    },
+    {
+      "name": "bill_bulk_create_employees",
+      "group": "Classifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Create multiple employees with one API request."
+    },
+    {
+      "name": "bill_bulk_create_items",
+      "group": "Classifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Create multiple items with one API request."
+    },
+    {
+      "name": "bill_bulk_create_jobs",
+      "group": "Classifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Create multiple jobs with one API request."
+    },
+    {
+      "name": "bill_bulk_create_locations",
+      "group": "Classifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Create multiple locations with one API request."
+    },
+    {
+      "name": "bill_bulk_restore_accounting_classes",
+      "group": "Classifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Restore multiple accounting classes with one API request."
+    },
+    {
+      "name": "bill_bulk_restore_chart_of_accounts",
+      "group": "Classifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Restore multiple chart of accounts with one API request."
+    },
+    {
+      "name": "bill_bulk_restore_departments",
+      "group": "Classifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Restore multiple departments with one API request."
+    },
+    {
+      "name": "bill_bulk_restore_employees",
+      "group": "Classifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Restore multiple employees with one API request."
+    },
+    {
+      "name": "bill_bulk_restore_items",
+      "group": "Classifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Restore multiple items with one API request."
+    },
+    {
+      "name": "bill_bulk_restore_jobs",
+      "group": "Classifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Restore multiple jobs with one API request."
+    },
+    {
+      "name": "bill_bulk_restore_locations",
+      "group": "Classifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Restore multiple locations with one API request."
+    },
+    {
+      "name": "bill_bulk_update_accounting_classes",
+      "group": "Classifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Update multiple accounting classes."
+    },
+    {
+      "name": "bill_bulk_update_chart_of_accounts",
+      "group": "Classifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Update multiple chart of accounts."
+    },
+    {
+      "name": "bill_bulk_update_departments",
+      "group": "Classifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Update multiple departments with one API request."
+    },
+    {
+      "name": "bill_bulk_update_employees",
+      "group": "Classifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Update multiple employees."
+    },
+    {
+      "name": "bill_bulk_update_items",
+      "group": "Classifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Update multiple items."
+    },
+    {
+      "name": "bill_bulk_update_jobs",
+      "group": "Classifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Update multiple jobs."
+    },
+    {
+      "name": "bill_bulk_update_locations",
+      "group": "Classifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Update multiple locations."
+    },
+    {
+      "name": "bill_create_accounting_class",
+      "group": "Classifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an accounting class."
+    },
+    {
+      "name": "bill_create_chart_of_account",
+      "group": "Classifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a chart of accounts."
+    },
+    {
+      "name": "bill_create_department",
+      "group": "Classifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a department."
+    },
+    {
+      "name": "bill_create_employee",
+      "group": "Classifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an employee."
+    },
+    {
+      "name": "bill_create_item",
+      "group": "Classifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an item."
+    },
+    {
+      "name": "bill_create_job",
+      "group": "Classifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a job."
+    },
+    {
+      "name": "bill_create_location",
+      "group": "Classifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a location."
+    },
+    {
+      "name": "bill_get_accounting_class",
+      "group": "Classifications",
+      "access": "read",
+      "curated": false,
+      "summary": "Get accounting class details."
+    },
+    {
+      "name": "bill_get_chart_of_account",
+      "group": "Classifications",
+      "access": "read",
+      "curated": false,
+      "summary": "Get chart of accounts details."
+    },
+    {
+      "name": "bill_get_department",
+      "group": "Classifications",
+      "access": "read",
+      "curated": false,
+      "summary": "Get department details."
+    },
+    {
+      "name": "bill_get_employee",
+      "group": "Classifications",
+      "access": "read",
+      "curated": false,
+      "summary": "Get employee details."
+    },
+    {
+      "name": "bill_get_item",
+      "group": "Classifications",
+      "access": "read",
+      "curated": false,
+      "summary": "Get item details."
+    },
+    {
+      "name": "bill_get_job",
+      "group": "Classifications",
+      "access": "read",
+      "curated": false,
+      "summary": "Get job details."
+    },
+    {
+      "name": "bill_get_location",
+      "group": "Classifications",
+      "access": "read",
+      "curated": false,
+      "summary": "Get location details."
+    },
+    {
+      "name": "bill_list_accounting_classes",
+      "group": "Classifications",
+      "access": "read",
+      "curated": false,
+      "summary": "Get list of accounting classes."
+    },
+    {
+      "name": "bill_list_departments",
+      "group": "Classifications",
+      "access": "read",
+      "curated": false,
+      "summary": "Get list of departments."
+    },
+    {
+      "name": "bill_list_employees",
+      "group": "Classifications",
+      "access": "read",
+      "curated": false,
+      "summary": "Get list of employees."
+    },
+    {
+      "name": "bill_list_items",
+      "group": "Classifications",
+      "access": "read",
+      "curated": false,
+      "summary": "Get list of items."
+    },
+    {
+      "name": "bill_list_jobs",
+      "group": "Classifications",
+      "access": "read",
+      "curated": false,
+      "summary": "Get list of jobs."
+    },
+    {
+      "name": "bill_list_locations",
+      "group": "Classifications",
+      "access": "read",
+      "curated": false,
+      "summary": "Get list of locations."
+    },
+    {
+      "name": "bill_restore_accounting_class",
+      "group": "Classifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Restore an archived accounting class."
+    },
+    {
+      "name": "bill_restore_chart_of_account",
+      "group": "Classifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Restore an archived chart of accounts."
+    },
+    {
+      "name": "bill_restore_department",
+      "group": "Classifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Restore an archived department."
+    },
+    {
+      "name": "bill_restore_employee",
+      "group": "Classifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Restore an archived employee."
+    },
+    {
+      "name": "bill_restore_item",
+      "group": "Classifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Restore an archived item."
+    },
+    {
+      "name": "bill_restore_job",
+      "group": "Classifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Restore an archived job."
+    },
+    {
+      "name": "bill_restore_location",
+      "group": "Classifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Restore an archived location."
+    },
+    {
+      "name": "bill_update_accounting_class",
+      "group": "Classifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an accounting class."
+    },
+    {
+      "name": "bill_update_chart_of_account",
+      "group": "Classifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a chart of accounts."
+    },
+    {
+      "name": "bill_update_department",
+      "group": "Classifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a department."
+    },
+    {
+      "name": "bill_update_employee",
+      "group": "Classifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an employee."
+    },
+    {
+      "name": "bill_update_item",
+      "group": "Classifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an item."
+    },
+    {
+      "name": "bill_update_job",
+      "group": "Classifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a job."
+    },
+    {
+      "name": "bill_update_location",
+      "group": "Classifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a location."
+    },
+    {
+      "name": "bill_archive_customer",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Archive a customer."
+    },
+    {
+      "name": "bill_archive_customer_bank_account",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Archive a customer bank account."
+    },
+    {
+      "name": "bill_archive_customer_contact",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Archive a customer contact."
+    },
+    {
+      "name": "bill_authorize_customer_charges",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "ALLOWS REAL CHARGES: marks a customer as agreeing to be charged."
+    },
+    {
+      "name": "bill_create_customer_bank_account",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "CHANGES WHERE MONEY COMES FROM: adds a bank account to charge a customer."
+    },
+    {
+      "name": "bill_create_customer_contact",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a customer contact."
+    },
+    {
+      "name": "bill_get_customer_bank_account",
+      "group": "Customers",
+      "access": "read",
+      "curated": false,
+      "summary": "Get customer bank account details."
+    },
+    {
+      "name": "bill_get_customer_contact",
+      "group": "Customers",
+      "access": "read",
+      "curated": false,
+      "summary": "Get customer contact details."
+    },
+    {
+      "name": "bill_list_customer_bank_accounts",
+      "group": "Customers",
+      "access": "read",
+      "curated": false,
+      "summary": "Get list of customer bank accounts."
+    },
+    {
+      "name": "bill_list_customer_contacts",
+      "group": "Customers",
+      "access": "read",
+      "curated": false,
+      "summary": "Get list of customer contacts."
+    },
+    {
+      "name": "bill_restore_customer",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Restore an archived customer."
+    },
+    {
+      "name": "bill_restore_customer_contact",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Restore a customer contact."
+    },
+    {
+      "name": "bill_update_customer",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a customer."
+    },
+    {
+      "name": "bill_update_customer_bank_account",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a customer bank account."
+    },
+    {
+      "name": "bill_update_customer_contact",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a customer contact."
+    },
+    {
+      "name": "bill_archive_bank_account",
+      "group": "Funding accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Archive a bank account."
+    },
+    {
+      "name": "bill_archive_bank_account_user",
+      "group": "Funding accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Archive a bank account user."
+    },
+    {
+      "name": "bill_create_bank_account",
+      "group": "Funding accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "CHANGES WHERE MONEY COMES FROM: adds a bank account to pay from."
+    },
+    {
+      "name": "bill_get_bank_account",
+      "group": "Funding accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Get bank account details."
+    },
+    {
+      "name": "bill_get_card_account",
+      "group": "Funding accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Get card account details."
+    },
+    {
+      "name": "bill_get_funding_account_permissions",
+      "group": "Funding accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Get funding account permissions."
+    },
+    {
+      "name": "bill_list_ap_cards",
+      "group": "Funding accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Get list of AP Cards."
+    },
+    {
+      "name": "bill_list_bank_account_users",
+      "group": "Funding accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Get list of bank account users."
+    },
+    {
+      "name": "bill_list_card_account_users",
+      "group": "Funding accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Get list of card account users."
+    },
+    {
+      "name": "bill_list_card_accounts",
+      "group": "Funding accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Get list of card accounts."
+    },
+    {
+      "name": "bill_list_card_funding_purposes",
+      "group": "Funding accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Get card funding purpose."
+    },
+    {
+      "name": "bill_nominate_bank_account_user",
+      "group": "Funding accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Nominate a bank account user."
+    },
+    {
+      "name": "bill_update_bank_account",
+      "group": "Funding accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a bank account."
+    },
+    {
+      "name": "bill_verify_bank_account",
+      "group": "Funding accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Verify a bank account."
+    },
+    {
+      "name": "bill_create_bulk_payment",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "MOVES REAL MONEY: pays up to 50 bills in one request."
+    },
+    {
+      "name": "bill_create_mass_payment",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "MOVES REAL MONEY: pays up to 2000 bills in one request."
+    },
+    {
+      "name": "bill_get_check_image",
+      "group": "Payments",
+      "access": "read",
+      "curated": false,
+      "summary": "Get check image data."
+    },
+    {
+      "name": "bill_get_exchange_rate",
+      "group": "Payments",
+      "access": "read",
+      "curated": false,
+      "summary": "Get BILL exchange rate."
+    },
+    {
+      "name": "bill_get_exchange_rates",
+      "group": "Payments",
+      "access": "read",
+      "curated": false,
+      "summary": "Get BILL exchange rates for multiple vendors."
+    },
+    {
+      "name": "bill_get_mass_payment",
+      "group": "Payments",
+      "access": "read",
+      "curated": false,
+      "summary": "Get mass payment status."
+    },
+    {
+      "name": "bill_void_payment",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "CHANGES REAL MONEY: voids a payment already in process, and can reissue it."
+    },
+    {
+      "name": "bill_add_transaction_receipt",
+      "group": "Transactions",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a transaction receipt."
+    },
+    {
+      "name": "bill_archive_credit_memo",
+      "group": "Credit memos",
+      "access": "write",
+      "curated": false,
+      "summary": "Archive a credit memo."
+    },
+    {
+      "name": "bill_archive_vendor",
+      "group": "Vendors",
+      "access": "write",
+      "curated": false,
+      "summary": "Archive a vendor."
+    },
+    {
+      "name": "bill_bulk_archive_credit_memos",
+      "group": "Credit memos",
+      "access": "write",
+      "curated": false,
+      "summary": "Archive multiple credit memos with one API request."
+    },
+    {
+      "name": "bill_bulk_create_credit_memos",
+      "group": "Credit memos",
+      "access": "write",
+      "curated": false,
+      "summary": "Create multiple credit memos with one API request."
+    },
+    {
+      "name": "bill_bulk_create_vendors",
+      "group": "Vendors",
+      "access": "write",
+      "curated": false,
+      "summary": "Create multiple vendors with one API request."
+    },
+    {
+      "name": "bill_bulk_replace_credit_memos",
+      "group": "Credit memos",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace multiple credit memos."
+    },
+    {
+      "name": "bill_bulk_restore_credit_memos",
+      "group": "Credit memos",
+      "access": "write",
+      "curated": false,
+      "summary": "Restore multiple credit memos with one API request."
+    },
+    {
+      "name": "bill_bulk_update_credit_memos",
+      "group": "Credit memos",
+      "access": "write",
+      "curated": false,
+      "summary": "Update multiple credit memos."
+    },
+    {
+      "name": "bill_create_credit_memo",
+      "group": "Credit memos",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a credit memo."
+    },
+    {
+      "name": "bill_create_transaction_receipt_upload_url",
+      "group": "Transactions",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a transaction upload URL."
+    },
+    {
+      "name": "bill_create_vendor_bank_account",
+      "group": "Vendors",
+      "access": "write",
+      "curated": false,
+      "summary": "CHANGES WHERE MONEY GOES: sets the bank account a vendor is paid to."
+    },
+    {
+      "name": "bill_delete_transaction_receipt",
+      "group": "Transactions",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a transaction receipt."
+    },
+    {
+      "name": "bill_delete_vendor_bank_account",
+      "group": "Vendors",
+      "access": "write",
+      "curated": false,
+      "summary": "CHANGES WHERE MONEY GOES: removes the bank account a vendor is paid to."
+    },
+    {
+      "name": "bill_get_credit_memo",
+      "group": "Credit memos",
+      "access": "read",
+      "curated": false,
+      "summary": "Get credit memo details."
+    },
+    {
+      "name": "bill_get_international_payment_config",
+      "group": "Vendors",
+      "access": "read",
+      "curated": false,
+      "summary": "Get international payments configuration."
+    },
+    {
+      "name": "bill_get_transaction",
+      "group": "Transactions",
+      "access": "read",
+      "curated": false,
+      "summary": "Get transaction details."
+    },
+    {
+      "name": "bill_get_vendor_bank_account",
+      "group": "Vendors",
+      "access": "read",
+      "curated": false,
+      "summary": "Get vendor bank account details."
+    },
+    {
+      "name": "bill_get_vendor_configuration",
+      "group": "Vendors",
+      "access": "read",
+      "curated": false,
+      "summary": "Get vendor configuration."
+    },
+    {
+      "name": "bill_list_credit_memos",
+      "group": "Credit memos",
+      "access": "read",
+      "curated": false,
+      "summary": "Get list of credit memos."
+    },
+    {
+      "name": "bill_list_transaction_custom_field_values",
+      "group": "Transactions",
+      "access": "read",
+      "curated": false,
+      "summary": "Get list of transaction custom field values."
+    },
+    {
+      "name": "bill_list_transaction_custom_fields",
+      "group": "Transactions",
+      "access": "read",
+      "curated": false,
+      "summary": "Get list of transaction custom fields."
+    },
+    {
+      "name": "bill_replace_credit_memo",
+      "group": "Credit memos",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace a credit memo."
+    },
+    {
+      "name": "bill_respond_to_3ds_challenge",
+      "group": "Transactions",
+      "access": "write",
+      "curated": false,
+      "summary": "MOVES REAL MONEY: accepting lets the card purchase go through."
+    },
+    {
+      "name": "bill_restore_credit_memo",
+      "group": "Credit memos",
+      "access": "write",
+      "curated": false,
+      "summary": "Restore a credit memo."
+    },
+    {
+      "name": "bill_restore_vendor",
+      "group": "Vendors",
+      "access": "write",
+      "curated": false,
+      "summary": "Restore an archived vendor."
+    },
+    {
+      "name": "bill_update_credit_memo",
+      "group": "Credit memos",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a credit memo."
+    },
+    {
+      "name": "bill_update_transaction",
+      "group": "Transactions",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a transaction."
+    },
+    {
+      "name": "bill_update_transaction_custom_fields",
+      "group": "Transactions",
+      "access": "write",
+      "curated": false,
+      "summary": "Update transaction custom fields."
+    },
+    {
+      "name": "bill_archive_invoice",
+      "group": "Invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Archive an invoice."
+    },
+    {
+      "name": "bill_record_invoice_payment",
+      "group": "Invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Record AR payment."
+    },
+    {
+      "name": "bill_replace_invoice",
+      "group": "Invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace an invoice."
+    },
+    {
+      "name": "bill_restore_invoice",
+      "group": "Invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Restore an archived invoice."
+    },
+    {
+      "name": "bill_update_invoice",
+      "group": "Invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an invoice."
+    },
+    {
+      "name": "bill_archive_bill",
+      "group": "Bills",
+      "access": "write",
+      "curated": false,
+      "summary": "Archive a bill."
+    },
+    {
+      "name": "bill_archive_vendor_credit",
+      "group": "Vendor credits",
+      "access": "write",
+      "curated": false,
+      "summary": "Archive a vendor credit."
+    },
+    {
+      "name": "bill_bulk_archive_vendor_credits",
+      "group": "Vendor credits",
+      "access": "write",
+      "curated": false,
+      "summary": "Archive multiple vendor credits with one API request."
+    },
+    {
+      "name": "bill_bulk_create_bills",
+      "group": "Bills",
+      "access": "write",
+      "curated": false,
+      "summary": "Create multiple bills with one API request."
+    },
+    {
+      "name": "bill_bulk_create_vendor_credits",
+      "group": "Vendor credits",
+      "access": "write",
+      "curated": false,
+      "summary": "Create multiple vendor credits with one API request."
+    },
+    {
+      "name": "bill_bulk_replace_vendor_credits",
+      "group": "Vendor credits",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace multiple vendor credits."
+    },
+    {
+      "name": "bill_bulk_update_vendor_credits",
+      "group": "Vendor credits",
+      "access": "write",
+      "curated": false,
+      "summary": "Update multiple vendor credits."
+    },
+    {
+      "name": "bill_create_budget",
+      "group": "Budgets",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a budget."
+    },
+    {
+      "name": "bill_create_vendor_credit",
+      "group": "Vendor credits",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a vendor credit."
+    },
+    {
+      "name": "bill_delete_budget",
+      "group": "Budgets",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a budget."
+    },
+    {
+      "name": "bill_delete_budget_member",
+      "group": "Budgets",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a budget member."
+    },
+    {
+      "name": "bill_get_budget",
+      "group": "Budgets",
+      "access": "read",
+      "curated": false,
+      "summary": "Get budget details."
+    },
+    {
+      "name": "bill_get_budget_member",
+      "group": "Budgets",
+      "access": "read",
+      "curated": false,
+      "summary": "Get budget member details."
+    },
+    {
+      "name": "bill_get_vendor_credit",
+      "group": "Vendor credits",
+      "access": "read",
+      "curated": false,
+      "summary": "Get vendor credit details."
+    },
+    {
+      "name": "bill_list_budget_members",
+      "group": "Budgets",
+      "access": "read",
+      "curated": false,
+      "summary": "Get list of budget members."
+    },
+    {
+      "name": "bill_list_vendor_credits",
+      "group": "Vendor credits",
+      "access": "read",
+      "curated": false,
+      "summary": "Get list of vendor credits."
+    },
+    {
+      "name": "bill_record_bill_payment",
+      "group": "Bills",
+      "access": "write",
+      "curated": false,
+      "summary": "Record AP payment."
+    },
+    {
+      "name": "bill_replace_bill",
+      "group": "Bills",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace a bill."
+    },
+    {
+      "name": "bill_replace_vendor_credit",
+      "group": "Vendor credits",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace a vendor credit."
+    },
+    {
+      "name": "bill_restore_bill",
+      "group": "Bills",
+      "access": "write",
+      "curated": false,
+      "summary": "Restore an archived bill."
+    },
+    {
+      "name": "bill_set_budget_member",
+      "group": "Budgets",
+      "access": "write",
+      "curated": false,
+      "summary": "Add or update a budget member."
+    },
+    {
+      "name": "bill_set_budget_members",
+      "group": "Budgets",
+      "access": "write",
+      "curated": false,
+      "summary": "Update multiple budget members."
+    },
+    {
+      "name": "bill_update_budget",
+      "group": "Budgets",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a budget."
+    },
+    {
+      "name": "bill_update_vendor_credit",
+      "group": "Vendor credits",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a vendor credit."
+    },
+    {
+      "name": "bill_accept_invitation",
+      "group": "Network",
+      "access": "write",
+      "curated": false,
+      "summary": "Accept connection request."
+    },
+    {
+      "name": "bill_add_reimbursement_receipt",
+      "group": "Reimbursements",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a reimbursement receipt."
+    },
+    {
+      "name": "bill_approve_or_deny_reimbursement",
+      "group": "Reimbursements",
+      "access": "write",
+      "curated": false,
+      "summary": "MOVES REAL MONEY: an approved reimbursement is paid to the person."
+    },
+    {
+      "name": "bill_create_custom_field",
+      "group": "Custom fields",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a custom field."
+    },
+    {
+      "name": "bill_create_custom_field_values",
+      "group": "Custom fields",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a custom field value."
+    },
+    {
+      "name": "bill_create_customer_invitation",
+      "group": "Network",
+      "access": "write",
+      "curated": false,
+      "summary": "Send connection request to a customer."
+    },
+    {
+      "name": "bill_create_reimbursement",
+      "group": "Reimbursements",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a reimbursement."
+    },
+    {
+      "name": "bill_create_reimbursement_receipt_upload_url",
+      "group": "Reimbursements",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a reimbursement upload URL."
+    },
+    {
+      "name": "bill_create_vendor_invitation",
+      "group": "Network",
+      "access": "write",
+      "curated": false,
+      "summary": "Send connection request to a vendor."
+    },
+    {
+      "name": "bill_delete_custom_field",
+      "group": "Custom fields",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a custom field."
+    },
+    {
+      "name": "bill_delete_custom_field_value",
+      "group": "Custom fields",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a custom field value."
+    },
+    {
+      "name": "bill_delete_customer_invitation",
+      "group": "Network",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete customer connection."
+    },
+    {
+      "name": "bill_delete_reimbursement",
+      "group": "Reimbursements",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a reimbursement."
+    },
+    {
+      "name": "bill_delete_reimbursement_receipt",
+      "group": "Reimbursements",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a reimbursement receipt."
+    },
+    {
+      "name": "bill_delete_vendor_invitation",
+      "group": "Network",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete vendor connection."
+    },
+    {
+      "name": "bill_get_custom_field",
+      "group": "Custom fields",
+      "access": "read",
+      "curated": false,
+      "summary": "Get custom field details."
+    },
+    {
+      "name": "bill_get_custom_field_value",
+      "group": "Custom fields",
+      "access": "read",
+      "curated": false,
+      "summary": "Get custom field value details."
+    },
+    {
+      "name": "bill_get_customer_invitation",
+      "group": "Network",
+      "access": "read",
+      "curated": false,
+      "summary": "Get customer connection request status."
+    },
+    {
+      "name": "bill_get_reimbursement",
+      "group": "Reimbursements",
+      "access": "read",
+      "curated": false,
+      "summary": "Get reimbursement details."
+    },
+    {
+      "name": "bill_get_vendor_invitation",
+      "group": "Network",
+      "access": "read",
+      "curated": false,
+      "summary": "Get vendor connection request status."
+    },
+    {
+      "name": "bill_invite_vendor_by_email",
+      "group": "Network",
+      "access": "write",
+      "curated": false,
+      "summary": "Send connection request to a vendor not in the BILL Network."
+    },
+    {
+      "name": "bill_list_custom_field_values",
+      "group": "Custom fields",
+      "access": "read",
+      "curated": false,
+      "summary": "Get list of custom field values."
+    },
+    {
+      "name": "bill_list_custom_fields",
+      "group": "Custom fields",
+      "access": "read",
+      "curated": false,
+      "summary": "Get list of custom fields."
+    },
+    {
+      "name": "bill_search_network",
+      "group": "Network",
+      "access": "read",
+      "curated": false,
+      "summary": "Search for an organization in the BILL Network."
+    },
+    {
+      "name": "bill_update_custom_field",
+      "group": "Custom fields",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a custom field."
+    },
+    {
+      "name": "bill_update_reimbursement",
+      "group": "Reimbursements",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a reimbursement."
+    },
+    {
+      "name": "bill_create_webhook_subscription",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a subscription."
+    },
+    {
+      "name": "bill_delete_attachment",
+      "group": "Attachments",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an attachment."
+    },
+    {
+      "name": "bill_delete_webhook_subscription",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a subscription."
+    },
+    {
+      "name": "bill_get_attachment",
+      "group": "Attachments",
+      "access": "read",
+      "curated": false,
+      "summary": "Get attachment details."
+    },
+    {
+      "name": "bill_get_webhook_subscription",
+      "group": "Subscriptions",
+      "access": "read",
+      "curated": false,
+      "summary": "Get subscription details."
+    },
+    {
+      "name": "bill_list_customer_attachments",
+      "group": "Attachments",
+      "access": "read",
+      "curated": false,
+      "summary": "Get list of customer attachments."
+    },
+    {
+      "name": "bill_list_invoice_attachments",
+      "group": "Attachments",
+      "access": "read",
+      "curated": false,
+      "summary": "Get list of invoice attachments."
+    },
+    {
+      "name": "bill_list_vendor_attachments",
+      "group": "Attachments",
+      "access": "read",
+      "curated": false,
+      "summary": "Get list of vendor attachments."
+    },
+    {
+      "name": "bill_list_webhook_subscriptions",
+      "group": "Subscriptions",
+      "access": "read",
+      "curated": false,
+      "summary": "Get list of subscriptions."
+    },
+    {
+      "name": "bill_replace_webhook_subscription",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace a subscription."
+    },
+    {
+      "name": "bill_rotate_webhook_security_key",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a security key."
+    },
+    {
+      "name": "bill_send_test_webhook_event",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Generate a test event notification."
+    },
+    {
+      "name": "bill_update_webhook_subscription",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a subscription."
+    },
+    {
+      "name": "bill_upload_customer_attachment",
+      "group": "Attachments",
+      "access": "write",
+      "curated": false,
+      "summary": "Upload customer attachment."
+    },
+    {
+      "name": "bill_upload_invoice_attachment",
+      "group": "Attachments",
+      "access": "write",
+      "curated": false,
+      "summary": "Upload invoice attachment."
+    },
+    {
+      "name": "bill_upload_vendor_attachment",
+      "group": "Attachments",
+      "access": "write",
+      "curated": false,
+      "summary": "Upload vendor attachment."
+    },
+    {
+      "name": "bill_archive_recurring_bill",
+      "group": "Recurringbills",
+      "access": "write",
+      "curated": false,
+      "summary": "Archive a recurring bill."
+    },
+    {
+      "name": "bill_archive_recurring_invoice",
+      "group": "Recurring invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Archive a recurring invoice."
+    },
+    {
+      "name": "bill_create_recurring_bill",
+      "group": "Recurringbills",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a recurring bill."
+    },
+    {
+      "name": "bill_create_recurring_invoice",
+      "group": "Recurring invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a recurring invoice."
+    },
+    {
+      "name": "bill_create_vendor_card",
+      "group": "Cards",
+      "access": "write",
+      "curated": false,
+      "summary": "ALLOWS REAL SPENDING: issues a vendor card against a budget."
+    },
+    {
+      "name": "bill_delete_vendor_card",
+      "group": "Cards",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a vendor card."
+    },
+    {
+      "name": "bill_freeze_vendor_card",
+      "group": "Cards",
+      "access": "write",
+      "curated": false,
+      "summary": "Freeze a vendor card."
+    },
+    {
+      "name": "bill_get_recurring_bill",
+      "group": "Recurringbills",
+      "access": "read",
+      "curated": false,
+      "summary": "Get recurring bill details."
+    },
+    {
+      "name": "bill_get_recurring_invoice",
+      "group": "Recurring invoices",
+      "access": "read",
+      "curated": false,
+      "summary": "Get recurring invoice details."
+    },
+    {
+      "name": "bill_get_vendor_card",
+      "group": "Cards",
+      "access": "read",
+      "curated": false,
+      "summary": "Get vendor card details."
+    },
+    {
+      "name": "bill_list_recurring_bills",
+      "group": "Recurringbills",
+      "access": "read",
+      "curated": false,
+      "summary": "Get list of recurring bills."
+    },
+    {
+      "name": "bill_list_recurring_invoices",
+      "group": "Recurring invoices",
+      "access": "read",
+      "curated": false,
+      "summary": "Get list of recurring invoices."
+    },
+    {
+      "name": "bill_replace_recurring_bill",
+      "group": "Recurringbills",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace a recurring bill."
+    },
+    {
+      "name": "bill_replace_recurring_invoice",
+      "group": "Recurring invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace a recurring invoice."
+    },
+    {
+      "name": "bill_restore_recurring_bill",
+      "group": "Recurringbills",
+      "access": "write",
+      "curated": false,
+      "summary": "Restore an archived recurring bill."
+    },
+    {
+      "name": "bill_restore_recurring_invoice",
+      "group": "Recurring invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Restore a recurring invoice."
+    },
+    {
+      "name": "bill_unfreeze_vendor_card",
+      "group": "Cards",
+      "access": "write",
+      "curated": false,
+      "summary": "Unfreeze a vendor card."
+    },
+    {
+      "name": "bill_update_recurring_bill",
+      "group": "Recurringbills",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a recurring bill."
+    },
+    {
+      "name": "bill_update_recurring_invoice",
+      "group": "Recurring invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a recurring invoice."
+    },
+    {
+      "name": "bill_update_vendor_card",
+      "group": "Cards",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a vendor card."
+    },
+    {
+      "name": "bill_add_mfa_phone",
+      "group": "Mfa",
+      "access": "write",
+      "curated": false,
+      "summary": "Add phone for MFA setup."
+    },
+    {
+      "name": "bill_archive_user",
+      "group": "Organization users",
+      "access": "write",
+      "curated": false,
+      "summary": "Archive an user."
+    },
+    {
+      "name": "bill_confirm_mfa_phone",
+      "group": "Mfa",
+      "access": "write",
+      "curated": false,
+      "summary": "Validate phone for MFA setup."
+    },
+    {
+      "name": "bill_create_bill_approval_policy",
+      "group": "Bill approvals",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a bill approval policy."
+    },
+    {
+      "name": "bill_create_spend_user",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an user."
+    },
+    {
+      "name": "bill_create_user",
+      "group": "Organization users",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an user."
+    },
+    {
+      "name": "bill_delete_bill_approval_policy",
+      "group": "Bill approvals",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a bill approval policy."
+    },
+    {
+      "name": "bill_delete_spend_user",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an user."
+    },
+    {
+      "name": "bill_get_billing_statement",
+      "group": "Organizations",
+      "access": "read",
+      "curated": false,
+      "summary": "Get billing statement details."
+    },
+    {
+      "name": "bill_get_current_spend_user",
+      "group": "Users",
+      "access": "read",
+      "curated": false,
+      "summary": "Get current user details."
+    },
+    {
+      "name": "bill_get_organization",
+      "group": "Organizations",
+      "access": "read",
+      "curated": false,
+      "summary": "Get organization details."
+    },
+    {
+      "name": "bill_get_price_plan",
+      "group": "Organizations",
+      "access": "read",
+      "curated": false,
+      "summary": "Get organization price plan details."
+    },
+    {
+      "name": "bill_get_spend_user",
+      "group": "Users",
+      "access": "read",
+      "curated": false,
+      "summary": "Get user details."
+    },
+    {
+      "name": "bill_get_user",
+      "group": "Organization users",
+      "access": "read",
+      "curated": false,
+      "summary": "Get user details."
+    },
+    {
+      "name": "bill_list_bill_approval_policies",
+      "group": "Bill approvals",
+      "access": "read",
+      "curated": false,
+      "summary": "Get list of bill approval policies."
+    },
+    {
+      "name": "bill_list_billing_statements",
+      "group": "Organizations",
+      "access": "read",
+      "curated": false,
+      "summary": "Get list of billing statements."
+    },
+    {
+      "name": "bill_list_industries",
+      "group": "Organizations",
+      "access": "read",
+      "curated": false,
+      "summary": "Get list of organization industries."
+    },
+    {
+      "name": "bill_list_mfa_phones",
+      "group": "Mfa",
+      "access": "read",
+      "curated": false,
+      "summary": "Get list of MFA phone numbers."
+    },
+    {
+      "name": "bill_list_spend_users",
+      "group": "Users",
+      "access": "read",
+      "curated": false,
+      "summary": "Get list of users."
+    },
+    {
+      "name": "bill_list_users",
+      "group": "Organization users",
+      "access": "read",
+      "curated": false,
+      "summary": "Get list of users."
+    },
+    {
+      "name": "bill_restore_user",
+      "group": "Organization users",
+      "access": "write",
+      "curated": false,
+      "summary": "Restore an archived user."
+    },
+    {
+      "name": "bill_step_up_mfa_session",
+      "group": "Mfa",
+      "access": "write",
+      "curated": false,
+      "summary": "MFA step-up for API session."
+    },
+    {
+      "name": "bill_update_bill_approval_policy",
+      "group": "Bill approvals",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a bill approval policy."
+    },
+    {
+      "name": "bill_update_organization",
+      "group": "Organizations",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an organization."
+    },
+    {
+      "name": "bill_update_spend_user",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an user."
+    },
+    {
+      "name": "bill_update_user",
+      "group": "Organization users",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an user."
+    },
+    {
+      "name": "bill_get_document",
+      "group": "Documents",
+      "access": "read",
+      "curated": false,
+      "summary": "Get document details."
+    },
+    {
+      "name": "bill_get_document_upload_status",
+      "group": "Documents",
+      "access": "read",
+      "curated": false,
+      "summary": "Get document upload status."
+    },
+    {
+      "name": "bill_list_documents",
+      "group": "Documents",
+      "access": "read",
+      "curated": false,
+      "summary": "Get list of documents."
+    },
+    {
+      "name": "bill_create_payment_term",
+      "group": "Payment terms",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a payment term."
+    },
+    {
+      "name": "bill_create_risk_verification_phone",
+      "group": "Risk verifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Add phone for risk verification."
+    },
+    {
+      "name": "bill_get_payment_term",
+      "group": "Payment terms",
+      "access": "read",
+      "curated": false,
+      "summary": "Get payment term details."
+    },
+    {
+      "name": "bill_get_risk_verification_phone",
+      "group": "Risk verifications",
+      "access": "read",
+      "curated": false,
+      "summary": "Get phone status for risk verification."
+    },
+    {
+      "name": "bill_get_risk_verifications",
+      "group": "Risk verifications",
+      "access": "read",
+      "curated": false,
+      "summary": "Get risk verification details for an existing organization."
+    },
+    {
+      "name": "bill_initiate_risk_verifications",
+      "group": "Risk verifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Initiate risk verification for an organization."
+    },
+    {
+      "name": "bill_list_payment_terms",
+      "group": "Payment terms",
+      "access": "read",
+      "curated": false,
+      "summary": "Get list of payment terms."
+    },
+    {
+      "name": "bill_update_payment_term",
+      "group": "Payment terms",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a payment term."
+    },
+    {
+      "name": "bill_charge_customer",
+      "group": "Receivable payments",
+      "access": "write",
+      "curated": false,
+      "summary": "MOVES REAL MONEY: withdraws funds from a customer's bank account."
+    },
+    {
+      "name": "bill_get_received_payment",
+      "group": "Receivable payments",
+      "access": "read",
+      "curated": false,
+      "summary": "Get received payment details."
+    },
+    {
+      "name": "bill_get_webhook_event_catalog",
+      "group": "Events",
+      "access": "read",
+      "curated": false,
+      "summary": "Get events catalog."
+    },
+    {
+      "name": "bill_list_webhook_events",
+      "group": "Events",
+      "access": "read",
+      "curated": false,
+      "summary": "Get list of event notifications."
+    },
+    {
+      "name": "bill_resend_webhook_event",
+      "group": "Events",
+      "access": "write",
+      "curated": false,
+      "summary": "Resend an event."
+    },
+    {
+      "name": "bill_check_api_health",
+      "group": "Health",
+      "access": "read",
+      "curated": false,
+      "summary": "Check app health."
+    },
+    {
+      "name": "bill_check_webhook_api_health",
+      "group": "Health",
+      "access": "read",
+      "curated": false,
+      "summary": "Check app health."
+    },
+    {
+      "name": "bill_get_export_download_link",
+      "group": "Exports",
+      "access": "read",
+      "curated": false,
+      "summary": "Get exported record download URL."
+    },
+    {
+      "name": "bill_get_session",
+      "group": "Authentication",
+      "access": "read",
+      "curated": false,
+      "summary": "Get API session details."
+    },
+    {
+      "name": "bill_get_user_role",
+      "group": "Roles",
+      "access": "read",
+      "curated": false,
+      "summary": "Get user role details."
+    },
+    {
+      "name": "bill_list_exports",
+      "group": "Exports",
+      "access": "read",
+      "curated": false,
+      "summary": "Get list of exported BILL records."
+    },
+    {
+      "name": "bill_list_organizations",
+      "group": "Authentication",
+      "access": "read",
+      "curated": false,
+      "summary": "Get list of login organizations."
+    },
+    {
+      "name": "bill_list_user_roles",
+      "group": "Roles",
+      "access": "read",
+      "curated": false,
+      "summary": "Get list of user roles."
+    },
+    {
+      "name": "bill_get_vendor_audit_trail",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Get audit trail details for a vendor."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Bill created",
+      "description": "A new bill is added."
+    },
+    {
+      "label": "Bill updated",
+      "description": "A bill changes, such as its amount, due date, approval or payment status."
+    },
+    {
+      "label": "Bill archived",
+      "description": "A bill is archived."
+    },
+    {
+      "label": "Bill restored",
+      "description": "An archived bill is restored."
+    },
+    {
+      "label": "Payment updated",
+      "description": "A payment to a vendor changes status, such as being sent or cleared."
+    },
+    {
+      "label": "Payment failed",
+      "description": "A payment to a vendor fails."
+    },
+    {
+      "label": "Mass payment updated",
+      "description": "A batch of payments changes status."
+    },
+    {
+      "label": "Vendor auto-pay failed",
+      "description": "An automatic payment to a vendor fails."
+    },
+    {
+      "label": "Vendor created",
+      "description": "A new vendor is added."
+    },
+    {
+      "label": "Vendor updated",
+      "description": "A vendor's details change."
+    },
+    {
+      "label": "Vendor archived",
+      "description": "A vendor is archived."
+    },
+    {
+      "label": "Vendor restored",
+      "description": "An archived vendor is restored."
+    }
+  ],
+  "fields": [
+    {
+      "label": "Developer key",
+      "required": false
+    },
+    {
+      "label": "Organization ID",
+      "required": false
+    },
+    {
+      "label": "Username",
+      "required": false
+    },
+    {
+      "label": "Password",
+      "required": false
+    },
+    {
+      "label": "Spend & Expense API token",
+      "required": false
+    },
+    {
+      "label": "Accountant Console API token",
+      "required": false
+    }
+  ],
+  "docsUrl": "https://developer.bill.com/docs/get-started-in-production",
+  "prompts": [
+    {
+      "prompt": "What do we owe right now: what is overdue, what is due in the next two weeks, and who are the biggest vendors?",
+      "tools": [
+        "payables_summary",
+        "get_bill"
+      ],
+      "answer": "You owe $48,260 in total. $9,400 is overdue across 5 bills, and $17,850 is due in the next two weeks. Your biggest vendors are Harbor Print at $12,300, Cloudline Hosting at $8,900 and Acme Supplies at $6,100."
+    },
+    {
+      "prompt": "Get the Acme invoice for $2,400 ready to pay on Friday, and show me the options before anything is sent",
+      "tools": [
+        "list_vendors",
+        "prepare_payment",
+        "create_payment"
+      ],
+      "answer": "Done. The Acme invoice for $2,400 is scheduled to pay on Friday from your operating account. It will arrive by ACH in 2 business days, with no fee. The payment is queued as scheduled."
+    },
+    {
+      "prompt": "Which customers owe us the most, and which of their invoices are late?",
+      "tools": [
+        "receivables_summary",
+        "send_invoice"
+      ],
+      "answer": "Customers owe you $72,430. The largest balance is Orbit Logistics at $18,200, with 2 invoices 34 and 21 days late. Brightline owes $11,600 and Kestrel Systems $9,350, each with one late invoice."
+    },
+    {
+      "prompt": "How much did we spend on cards last month by budget, and how many receipts are missing?",
+      "tools": [
+        "spend_summary",
+        "list_transactions"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Bill.com?",
+      "a": "Yes. Awwtomation hosts a Bill.com MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Bill.com to Claude?",
+      "a": "Connect Bill.com in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Bill.com with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Bill.com. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Bill.com?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What does Awwtomation need to connect Bill.com?",
+      "a": "For bills, payments and invoices: a developer key, your Organization ID, and the username and password of a BILL user. The key and the ID are on the same page in BILL, under Settings, Sync & Integrations, Manage Developer Keys, and there is nothing to apply for. For card spend and budgets: a Spend & Expense API token, made by an Admin. Either one works alone, or use both."
+    },
+    {
+      "q": "Why does it ask for a password?",
+      "a": "BILL's API signs in as a user, and it has no sign-in button for other apps to use. Add a separate BILL user just for Awwtomation, so your own password stays yours, and give it only the role it needs. The password is stored encrypted and sent only to BILL. You can also use a sync token from Settings, Sync & Integrations, Tokens, in the same two fields, though a sync token cannot pay bills, send invoices or approve."
+    },
+    {
+      "q": "Why not use BILL's own MCP server?",
+      "a": "BILL's own server is in beta and read-only, covers part of the API, and asks other clients to get approval by email. Awwtomation connects to BILL's API instead, which you can set up today and which covers creating bills, paying, invoicing, approvals, classifications, webhooks and the rest."
+    }
+  ]
+}

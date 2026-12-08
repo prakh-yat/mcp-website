@@ -1,0 +1,2983 @@
+{
+  "slug": "deputy",
+  "name": "Deputy",
+  "logo": "/connections/deputy.svg",
+  "category": "ops",
+  "categoryLabel": "Operations",
+  "color": "#ed685e",
+  "seoTitle": "Deputy MCP Server: Connect Deputy to Claude & ChatGPT",
+  "description": "Hosted Deputy MCP server for Claude, ChatGPT and Cursor. Shift scheduling and time tracking for hourly teams: build and publish rosters. Starts read-only.",
+  "h1": "Deputy MCP server",
+  "tagline": "Shift scheduling and time tracking for hourly teams: build and publish rosters, see who is working, clock people in and out, approve timesheets and handle leave.",
+  "heroSub": "Ask who is clocked on right now, add Sam to Saturday's bar shift by name, publish next week's roster, or total last week's hours and cost by employee before you approve them.",
+  "answer": "Yes, Deputy works with MCP. Connect Deputy to Awwtomation with the API key or token Deputy issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 600 Deputy tools, read-only until you allow writes.",
+  "intro": [
+    "Every endpoint in Deputy's API reference is a tool, across employees, shifts, timesheets, leave, locations, tasks, the news feed and pay rules. Nine more do the jobs that take several calls: finding someone by name, listing shifts with names, adding up hours, clocking people in and out, adding a shift and publishing a date range.",
+    "Teams use it to keep projects, people and schedules moving without switching tabs: the assistant reads Deputy, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "Open Deputy in Awwtomation and enter two things: your Deputy address, copied from your browser, and a permanent token. To make the token, add /exec/devapp/oauth_clients to your address, click New OAuth Client, give it a name, type http://localhost as the Redirect Uri and save, then click Get an Access Token. Awwtomation checks both before saving.",
+  "boundaryStep": "Reading changes nothing, and the AI can see what the person who made the token can see, per location. Publishing a roster, clocking someone in, approving a timesheet and every other change waits until an owner or admin allows write actions in Awwtomation, and new connections start read-only. Each connection stays on one Deputy business. Tokens, PINs and webhook headers are hidden, and tax and bank numbers are masked.",
+  "stats": {
+    "tools": 600,
+    "read": 919,
+    "write": 740,
+    "groups": 15,
+    "triggers": 14
+  },
+  "groups": [
+    "Rosters",
+    "Timesheets",
+    "Employees",
+    "Leave",
+    "Account",
+    "Tasks",
+    "Locations",
+    "Areas",
+    "Communication",
+    "Pay",
+    "Sales and labor",
+    "Training"
+  ],
+  "tools": [
+    {
+      "name": "deputy_copy_shifts",
+      "group": "Rosters",
+      "access": "write",
+      "curated": true,
+      "summary": "Copy a period's shifts to another."
+    },
+    {
+      "name": "deputy_create_shift",
+      "group": "Rosters",
+      "access": "write",
+      "curated": true,
+      "summary": "Add a shift."
+    },
+    {
+      "name": "deputy_delete_roster",
+      "group": "Rosters",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete a Roster (a shift) record for good."
+    },
+    {
+      "name": "deputy_describe_roster_fields",
+      "group": "Rosters",
+      "access": "read",
+      "curated": true,
+      "summary": "List the fields of Roster (a shift) with their types, what can be joined or associated, and how many records exist."
+    },
+    {
+      "name": "deputy_discard_shifts",
+      "group": "Rosters",
+      "access": "write",
+      "curated": true,
+      "summary": "Remove unpublished shifts."
+    },
+    {
+      "name": "deputy_get_roster",
+      "group": "Rosters",
+      "access": "read",
+      "curated": true,
+      "summary": "Read one Roster (a shift) record by id."
+    },
+    {
+      "name": "deputy_list_shifts",
+      "group": "Rosters",
+      "access": "read",
+      "curated": true,
+      "summary": "List the shifts in a date range with the employee and area names, for the whole business or narrowed to a location, area or employee."
+    },
+    {
+      "name": "deputy_publish_shifts",
+      "group": "Rosters",
+      "access": "write",
+      "curated": true,
+      "summary": "Publish shifts so employees can see them, which can notify them."
+    },
+    {
+      "name": "deputy_publish_shifts_in_range",
+      "group": "Rosters",
+      "access": "write",
+      "curated": true,
+      "summary": "Publish the unpublished shifts of a date range, or the shifts in shift_ids, so employees can see them."
+    },
+    {
+      "name": "deputy_save_shift",
+      "group": "Rosters",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a shift, or update one when intRosterId is sent."
+    },
+    {
+      "name": "deputy_search_rosters",
+      "group": "Rosters",
+      "access": "read",
+      "curated": true,
+      "summary": "Search Roster (a shift) records."
+    },
+    {
+      "name": "deputy_add_employee",
+      "group": "Employees",
+      "access": "write",
+      "curated": true,
+      "summary": "Add an employee."
+    },
+    {
+      "name": "deputy_find_employees",
+      "group": "Employees",
+      "access": "read",
+      "curated": true,
+      "summary": "Find people by part of their name, or by email."
+    },
+    {
+      "name": "deputy_get_employee",
+      "group": "Employees",
+      "access": "read",
+      "curated": true,
+      "summary": "Read one Employee record by id."
+    },
+    {
+      "name": "deputy_invite_employee",
+      "group": "Employees",
+      "access": "write",
+      "curated": true,
+      "summary": "Invite employee to Deputy."
+    },
+    {
+      "name": "deputy_search_employees",
+      "group": "Employees",
+      "access": "read",
+      "curated": true,
+      "summary": "Search Employee records."
+    },
+    {
+      "name": "deputy_terminate_employee",
+      "group": "Employees",
+      "access": "write",
+      "curated": true,
+      "summary": "End an employee's employment in Deputy."
+    },
+    {
+      "name": "deputy_update_employee_details",
+      "group": "Employees",
+      "access": "write",
+      "curated": true,
+      "summary": "Update an existing employee."
+    },
+    {
+      "name": "deputy_get_me",
+      "group": "Account",
+      "access": "read",
+      "curated": true,
+      "summary": "Read who this connection acts as: name, email, user id, employee id, company and permissions."
+    },
+    {
+      "name": "deputy_get_system_time",
+      "group": "Account",
+      "access": "read",
+      "curated": true,
+      "summary": "Read Deputy's current time."
+    },
+    {
+      "name": "deputy_search_records",
+      "group": "Account",
+      "access": "read",
+      "curated": true,
+      "summary": "Search any Deputy object by name, the easiest way to read data."
+    },
+    {
+      "name": "deputy_create_leave_request",
+      "group": "Leave",
+      "access": "write",
+      "curated": true,
+      "summary": "Change: management v2 leave requests."
+    },
+    {
+      "name": "deputy_list_employee_leave_balances",
+      "group": "Leave",
+      "access": "read",
+      "curated": true,
+      "summary": "List leave balances for employee."
+    },
+    {
+      "name": "deputy_search_employee_availabilities",
+      "group": "Leave",
+      "access": "read",
+      "curated": true,
+      "summary": "Search EmployeeAvailability records."
+    },
+    {
+      "name": "deputy_search_leaves",
+      "group": "Leave",
+      "access": "read",
+      "curated": true,
+      "summary": "Search Leave records."
+    },
+    {
+      "name": "deputy_update_leave_request",
+      "group": "Leave",
+      "access": "write",
+      "curated": true,
+      "summary": "Update an existing leave request."
+    },
+    {
+      "name": "deputy_approve_timesheet",
+      "group": "Timesheets",
+      "access": "write",
+      "curated": true,
+      "summary": "Approve a timesheet."
+    },
+    {
+      "name": "deputy_batch_approve_timesheets",
+      "group": "Timesheets",
+      "access": "write",
+      "curated": true,
+      "summary": "Approve time and pay on many timesheets."
+    },
+    {
+      "name": "deputy_clock_in",
+      "group": "Timesheets",
+      "access": "write",
+      "curated": true,
+      "summary": "Clock an employee on, starting a timesheet now."
+    },
+    {
+      "name": "deputy_clock_out",
+      "group": "Timesheets",
+      "access": "write",
+      "curated": true,
+      "summary": "Clock an employee off, ending their running timesheet."
+    },
+    {
+      "name": "deputy_get_timesheet_details",
+      "group": "Timesheets",
+      "access": "read",
+      "curated": true,
+      "summary": "View a timesheet by id."
+    },
+    {
+      "name": "deputy_save_timesheet",
+      "group": "Timesheets",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a finished timesheet, or update one when intTimesheetId is sent."
+    },
+    {
+      "name": "deputy_search_timesheets",
+      "group": "Timesheets",
+      "access": "read",
+      "curated": true,
+      "summary": "Search Timesheet records."
+    },
+    {
+      "name": "deputy_timesheet_summary",
+      "group": "Timesheets",
+      "access": "read",
+      "curated": true,
+      "summary": "Add up hours and cost from the timesheets of a date range, grouped by employee, area or date."
+    },
+    {
+      "name": "deputy_who_is_working",
+      "group": "Timesheets",
+      "access": "read",
+      "curated": true,
+      "summary": "List who is clocked on right now, with their area, start time and timesheet id."
+    },
+    {
+      "name": "deputy_list_locations_simple",
+      "group": "Locations",
+      "access": "read",
+      "curated": true,
+      "summary": "Get simplified location list."
+    },
+    {
+      "name": "deputy_add_task",
+      "group": "Tasks",
+      "access": "write",
+      "curated": true,
+      "summary": "Change as a manager: supervise task."
+    },
+    {
+      "name": "deputy_search_tasks",
+      "group": "Tasks",
+      "access": "read",
+      "curated": true,
+      "summary": "Search Task records."
+    },
+    {
+      "name": "deputy_post_memo",
+      "group": "Communication",
+      "access": "write",
+      "curated": true,
+      "summary": "Post to the news feed, which notifies the people it reaches."
+    },
+    {
+      "name": "deputy_search_operational_units",
+      "group": "Areas",
+      "access": "read",
+      "curated": true,
+      "summary": "Search OperationalUnit (an area or department) records."
+    },
+    {
+      "name": "deputy_add_sales_metrics",
+      "group": "Sales and labor",
+      "access": "write",
+      "curated": true,
+      "summary": "Add or update sales and other metric figures."
+    },
+    {
+      "name": "deputy_get_sales_metrics",
+      "group": "Sales and labor",
+      "access": "read",
+      "curated": true,
+      "summary": "Read sales and metric figures."
+    },
+    {
+      "name": "deputy_create_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": true,
+      "summary": "Add a webhook."
+    },
+    {
+      "name": "deputy_search_webhooks",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": true,
+      "summary": "Search Webhook records."
+    },
+    {
+      "name": "deputy_add_employee_agreement_area_rate_comment",
+      "group": "Pay",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a EmployeeAgreementAreaRate record."
+    },
+    {
+      "name": "deputy_add_roster_comment",
+      "group": "Rosters",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a Roster (a shift) record."
+    },
+    {
+      "name": "deputy_add_contact_comment",
+      "group": "Employees",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a Contact record."
+    },
+    {
+      "name": "deputy_add_address_comment",
+      "group": "Account",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a Address record."
+    },
+    {
+      "name": "deputy_add_employee_availability_comment",
+      "group": "Leave",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a EmployeeAvailability record."
+    },
+    {
+      "name": "deputy_add_company_comment",
+      "group": "Locations",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a Company (a location) record."
+    },
+    {
+      "name": "deputy_add_timesheet_comment",
+      "group": "Timesheets",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a Timesheet record."
+    },
+    {
+      "name": "deputy_add_task_comment",
+      "group": "Tasks",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a Task record."
+    },
+    {
+      "name": "deputy_add_comment_comment",
+      "group": "Communication",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a Comment record."
+    },
+    {
+      "name": "deputy_add_area",
+      "group": "Areas",
+      "access": "write",
+      "curated": false,
+      "summary": "Change as a manager: supervise department."
+    },
+    {
+      "name": "deputy_add_sales_data_comment",
+      "group": "Sales and labor",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a SalesData (sales and metric figures) record."
+    },
+    {
+      "name": "deputy_add_training_module_comment",
+      "group": "Training",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a TrainingModule record."
+    },
+    {
+      "name": "deputy_add_session_comment",
+      "group": "Access",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a Session record."
+    },
+    {
+      "name": "deputy_create_reports_embed_copy_workbook",
+      "group": "Reports",
+      "access": "write",
+      "curated": false,
+      "summary": "Copy an existing workbook."
+    },
+    {
+      "name": "deputy_add_webhook_comment",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a Webhook record."
+    },
+    {
+      "name": "deputy_add_employee_agreement_comment",
+      "group": "Pay",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a EmployeeAgreement (an employee's pay and contract terms) record."
+    },
+    {
+      "name": "deputy_add_roster_open_comment",
+      "group": "Rosters",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a RosterOpen (an open shift) record."
+    },
+    {
+      "name": "deputy_add_employee_appraisal_comment",
+      "group": "Employees",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a EmployeeAppraisal record."
+    },
+    {
+      "name": "deputy_add_category_comment",
+      "group": "Account",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a Category record."
+    },
+    {
+      "name": "deputy_add_employee_leave",
+      "group": "Leave",
+      "access": "write",
+      "curated": false,
+      "summary": "Add leave for an employee."
+    },
+    {
+      "name": "deputy_add_company_period_comment",
+      "group": "Locations",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a CompanyPeriod record."
+    },
+    {
+      "name": "deputy_add_timesheet_comment_v2",
+      "group": "Timesheets",
+      "access": "write",
+      "curated": false,
+      "summary": "Change: tsa v2 comments."
+    },
+    {
+      "name": "deputy_add_task_group_comment",
+      "group": "Tasks",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a TaskGroup record."
+    },
+    {
+      "name": "deputy_add_event_comment",
+      "group": "Communication",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a Event record."
+    },
+    {
+      "name": "deputy_add_areas",
+      "group": "Areas",
+      "access": "write",
+      "curated": false,
+      "summary": "Change as a manager: supervise department create."
+    },
+    {
+      "name": "deputy_add_sales_metrics_bulk",
+      "group": "Sales and labor",
+      "access": "write",
+      "curated": false,
+      "summary": "Upsert metrics asynchronously."
+    },
+    {
+      "name": "deputy_add_training_record_comment",
+      "group": "Training",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a TrainingRecord record."
+    },
+    {
+      "name": "deputy_create_access_management_roles",
+      "group": "Access",
+      "access": "write",
+      "curated": false,
+      "summary": "Change: access management v2 roles."
+    },
+    {
+      "name": "deputy_create_reports_embed_create_workbook",
+      "group": "Reports",
+      "access": "write",
+      "curated": false,
+      "summary": "Change: management v2 reports embed create workbook."
+    },
+    {
+      "name": "deputy_bulk_save_webhooks",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or update many Webhook records in one call."
+    },
+    {
+      "name": "deputy_add_employee_agreement_history_comment",
+      "group": "Pay",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a EmployeeAgreementHistory record."
+    },
+    {
+      "name": "deputy_add_roster_swap_comment",
+      "group": "Rosters",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a RosterSwap (a shift swap) record."
+    },
+    {
+      "name": "deputy_add_employee_comment",
+      "group": "Employees",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a Employee record."
+    },
+    {
+      "name": "deputy_add_custom_app_data_comment",
+      "group": "Account",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a CustomAppData record."
+    },
+    {
+      "name": "deputy_add_employee_unavailability",
+      "group": "Leave",
+      "access": "write",
+      "curated": false,
+      "summary": "Add unavailability details for an employee."
+    },
+    {
+      "name": "deputy_add_country_comment",
+      "group": "Locations",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a Country record."
+    },
+    {
+      "name": "deputy_add_timesheet_export_comment",
+      "group": "Timesheets",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a TimesheetExport record."
+    },
+    {
+      "name": "deputy_add_task_group_setup_comment",
+      "group": "Tasks",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a TaskGroupSetup record."
+    },
+    {
+      "name": "deputy_add_journal_comment",
+      "group": "Communication",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a Journal (a note on an employee) record."
+    },
+    {
+      "name": "deputy_add_operational_unit_comment",
+      "group": "Areas",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a OperationalUnit (an area or department) record."
+    },
+    {
+      "name": "deputy_bulk_save_sales_datas",
+      "group": "Sales and labor",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or update many SalesData (sales and metric figures) records in one call."
+    },
+    {
+      "name": "deputy_bulk_save_training_modules",
+      "group": "Training",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or update many TrainingModule records in one call."
+    },
+    {
+      "name": "deputy_delete_access_management_role",
+      "group": "Access",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete role."
+    },
+    {
+      "name": "deputy_create_reports_embed_generate_url",
+      "group": "Reports",
+      "access": "write",
+      "curated": false,
+      "summary": "Generate embed URL for a given workbook."
+    },
+    {
+      "name": "deputy_create_or_replace_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or replace a Webhook record."
+    },
+    {
+      "name": "deputy_add_employee_contracted_hours_comment",
+      "group": "Pay",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a EmployeeContractedHours record."
+    },
+    {
+      "name": "deputy_add_roster_template_comment",
+      "group": "Rosters",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a RosterTemplate record."
+    },
+    {
+      "name": "deputy_add_employee_history_comment",
+      "group": "Employees",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a EmployeeHistory record."
+    },
+    {
+      "name": "deputy_add_custom_field_comment",
+      "group": "Account",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a CustomField record."
+    },
+    {
+      "name": "deputy_add_leave_comment",
+      "group": "Leave",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a Leave record."
+    },
+    {
+      "name": "deputy_add_geo_comment",
+      "group": "Locations",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a Geo record."
+    },
+    {
+      "name": "deputy_approve_roster_sync_tsa_timesheet",
+      "group": "Timesheets",
+      "access": "write",
+      "curated": false,
+      "summary": "Approve a Roster (sync)."
+    },
+    {
+      "name": "deputy_add_task_opunit_config_comment",
+      "group": "Tasks",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a TaskOpunitConfig record."
+    },
+    {
+      "name": "deputy_add_memo_comment",
+      "group": "Communication",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a Memo (a news feed post) record."
+    },
+    {
+      "name": "deputy_add_team_comment",
+      "group": "Areas",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a Team record."
+    },
+    {
+      "name": "deputy_create_or_replace_sales_data",
+      "group": "Sales and labor",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or replace a SalesData (sales and metric figures) record."
+    },
+    {
+      "name": "deputy_bulk_save_training_records",
+      "group": "Training",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or update many TrainingRecord records in one call."
+    },
+    {
+      "name": "deputy_delete_session_comment",
+      "group": "Access",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a comment on a Session record."
+    },
+    {
+      "name": "deputy_create_reports_embed_rename_workbook",
+      "group": "Reports",
+      "access": "write",
+      "curated": false,
+      "summary": "Rename home folder workbook."
+    },
+    {
+      "name": "deputy_delete_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a Webhook record for good."
+    },
+    {
+      "name": "deputy_add_employee_contracted_hours_shift_comment",
+      "group": "Pay",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a EmployeeContractedHoursShift record."
+    },
+    {
+      "name": "deputy_add_schedule_comment",
+      "group": "Rosters",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a Schedule record."
+    },
+    {
+      "name": "deputy_add_employee_role_comment",
+      "group": "Employees",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a EmployeeRole record."
+    },
+    {
+      "name": "deputy_add_custom_field_data_comment",
+      "group": "Account",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a CustomFieldData record."
+    },
+    {
+      "name": "deputy_add_leave_rules_comment",
+      "group": "Leave",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a LeaveRules record."
+    },
+    {
+      "name": "deputy_add_kiosk_comment",
+      "group": "Locations",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a Kiosk record."
+    },
+    {
+      "name": "deputy_approve_roster_tsa_timesheet",
+      "group": "Timesheets",
+      "access": "write",
+      "curated": false,
+      "summary": "Approve a Roster (async)."
+    },
+    {
+      "name": "deputy_add_task_setup_comment",
+      "group": "Tasks",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a TaskSetup record."
+    },
+    {
+      "name": "deputy_add_sms_log_comment",
+      "group": "Communication",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a SmsLog record."
+    },
+    {
+      "name": "deputy_batch_save_area_rates",
+      "group": "Areas",
+      "access": "write",
+      "curated": false,
+      "summary": "Batch save area rate for multiple employees."
+    },
+    {
+      "name": "deputy_create_sales_data",
+      "group": "Sales and labor",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a SalesData (sales and metric figures) record."
+    },
+    {
+      "name": "deputy_create_or_replace_training_module",
+      "group": "Training",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or replace a TrainingModule record."
+    },
+    {
+      "name": "deputy_describe_session_fields",
+      "group": "Access",
+      "access": "read",
+      "curated": false,
+      "summary": "List the fields of Session with their types, what can be joined or associated, and how many records exist."
+    },
+    {
+      "name": "deputy_create_reports_embed_share_workbook",
+      "group": "Reports",
+      "access": "write",
+      "curated": false,
+      "summary": "Change: management v2 reports embed share workbook."
+    },
+    {
+      "name": "deputy_delete_webhook_comment",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a comment on a Webhook record."
+    },
+    {
+      "name": "deputy_add_employee_paycycle_comment",
+      "group": "Pay",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a EmployeePaycycle record."
+    },
+    {
+      "name": "deputy_add_shift_template_comment",
+      "group": "Rosters",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a ShiftTemplate record."
+    },
+    {
+      "name": "deputy_add_employee_to_location",
+      "group": "Employees",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a location against an employee."
+    },
+    {
+      "name": "deputy_add_employment_condition_comment",
+      "group": "Account",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a EmploymentCondition record."
+    },
+    {
+      "name": "deputy_add_public_holiday_comment",
+      "group": "Leave",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a PublicHoliday record."
+    },
+    {
+      "name": "deputy_add_location",
+      "group": "Locations",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a location."
+    },
+    {
+      "name": "deputy_approve_sync_tsa_timesheet",
+      "group": "Timesheets",
+      "access": "write",
+      "curated": false,
+      "summary": "Approve a Timesheet."
+    },
+    {
+      "name": "deputy_bulk_save_task_group_setups",
+      "group": "Tasks",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or update many TaskGroupSetup records in one call."
+    },
+    {
+      "name": "deputy_bulk_save_events",
+      "group": "Communication",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or update many Event records in one call."
+    },
+    {
+      "name": "deputy_bulk_save_operational_units",
+      "group": "Areas",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or update many OperationalUnit (an area or department) records in one call."
+    },
+    {
+      "name": "deputy_delete_sales_data",
+      "group": "Sales and labor",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a SalesData (sales and metric figures) record for good."
+    },
+    {
+      "name": "deputy_create_or_replace_training_record",
+      "group": "Training",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or replace a TrainingRecord record."
+    },
+    {
+      "name": "deputy_get_session",
+      "group": "Access",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one Session record by id."
+    },
+    {
+      "name": "deputy_create_reports_report",
+      "group": "Reports",
+      "access": "write",
+      "curated": false,
+      "summary": "Change: management v2 reports report."
+    },
+    {
+      "name": "deputy_describe_webhook_fields",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "List the fields of Webhook with their types, what can be joined or associated, and how many records exist."
+    },
+    {
+      "name": "deputy_add_employee_paycycle_return_comment",
+      "group": "Pay",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a EmployeePaycycleReturn record."
+    },
+    {
+      "name": "deputy_approve_shift_bids",
+      "group": "Rosters",
+      "access": "write",
+      "curated": false,
+      "summary": "Approve."
+    },
+    {
+      "name": "deputy_add_employee_workplace_comment",
+      "group": "Employees",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a EmployeeWorkplace record."
+    },
+    {
+      "name": "deputy_add_system_usage_balance_comment",
+      "group": "Account",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a SystemUsageBalance record."
+    },
+    {
+      "name": "deputy_bulk_add_leave_entitlements",
+      "group": "Leave",
+      "access": "write",
+      "curated": false,
+      "summary": "Bulk assigning leave rule to employees."
+    },
+    {
+      "name": "deputy_add_state_comment",
+      "group": "Locations",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a State record."
+    },
+    {
+      "name": "deputy_approve_time_roster_sync_tsa_timesheet",
+      "group": "Timesheets",
+      "access": "write",
+      "curated": false,
+      "summary": "Time-approve a Roster (sync)."
+    },
+    {
+      "name": "deputy_bulk_save_task_groups",
+      "group": "Tasks",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or update many TaskGroup records in one call."
+    },
+    {
+      "name": "deputy_bulk_save_journals",
+      "group": "Communication",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or update many Journal (a note on an employee) records in one call."
+    },
+    {
+      "name": "deputy_bulk_save_teams",
+      "group": "Areas",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or update many Team records in one call."
+    },
+    {
+      "name": "deputy_delete_sales_data_comment",
+      "group": "Sales and labor",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a comment on a SalesData (sales and metric figures) record."
+    },
+    {
+      "name": "deputy_create_training_module",
+      "group": "Training",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a TrainingModule record."
+    },
+    {
+      "name": "deputy_get_session_at_time",
+      "group": "Access",
+      "access": "read",
+      "curated": false,
+      "summary": "Read a Session record as it was at a past moment."
+    },
+    {
+      "name": "deputy_delete_reports_embed_workbook",
+      "group": "Reports",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a workbook."
+    },
+    {
+      "name": "deputy_get_webhook",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one Webhook record by id."
+    },
+    {
+      "name": "deputy_add_employee_salary_opunit_costing_comment",
+      "group": "Pay",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a EmployeeSalaryOpunitCosting record."
+    },
+    {
+      "name": "deputy_autobuild_shifts",
+      "group": "Rosters",
+      "access": "write",
+      "curated": false,
+      "summary": "Automatically builds shifts based on historical patterns for specified areas and date range."
+    },
+    {
+      "name": "deputy_batch_update_agreed_hour",
+      "group": "Employees",
+      "access": "write",
+      "curated": false,
+      "summary": "Set one Agreed Hour for multiple Employees."
+    },
+    {
+      "name": "deputy_add_system_usage_tracking_comment",
+      "group": "Account",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a SystemUsageTracking record."
+    },
+    {
+      "name": "deputy_bulk_add_multiple_leave_entitlements",
+      "group": "Leave",
+      "access": "write",
+      "curated": false,
+      "summary": "Add leave entitlements to employees."
+    },
+    {
+      "name": "deputy_archive_location",
+      "group": "Locations",
+      "access": "write",
+      "curated": false,
+      "summary": "Archive a location."
+    },
+    {
+      "name": "deputy_approve_time_roster_tsa_timesheet",
+      "group": "Timesheets",
+      "access": "write",
+      "curated": false,
+      "summary": "Time-approve a Roster (async)."
+    },
+    {
+      "name": "deputy_bulk_save_task_setups",
+      "group": "Tasks",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or update many TaskSetup records in one call."
+    },
+    {
+      "name": "deputy_create_event",
+      "group": "Communication",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Event record."
+    },
+    {
+      "name": "deputy_create_area",
+      "group": "Areas",
+      "access": "write",
+      "curated": false,
+      "summary": "Change: management v2 areas."
+    },
+    {
+      "name": "deputy_delete_sales_metrics",
+      "group": "Sales and labor",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete metrics."
+    },
+    {
+      "name": "deputy_create_training_record",
+      "group": "Training",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a TrainingRecord record."
+    },
+    {
+      "name": "deputy_get_session_history",
+      "group": "Access",
+      "access": "read",
+      "curated": false,
+      "summary": "Read the change history of one Session record."
+    },
+    {
+      "name": "deputy_get_report",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Read: management v2 reports."
+    },
+    {
+      "name": "deputy_get_webhook_at_time",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Read a Webhook record as it was at a past moment."
+    },
+    {
+      "name": "deputy_add_employment_contract_comment",
+      "group": "Pay",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a EmploymentContract (a pay rate, award or contract template) record."
+    },
+    {
+      "name": "deputy_autofill_shifts",
+      "group": "Rosters",
+      "access": "write",
+      "curated": false,
+      "summary": "Automatically assigns employees to open shifts using genetic algorithm optimization."
+    },
+    {
+      "name": "deputy_bulk_create_employees_v2",
+      "group": "Employees",
+      "access": "write",
+      "curated": false,
+      "summary": "Change: management v2 employees bulk."
+    },
+    {
+      "name": "deputy_bulk_save_address",
+      "group": "Account",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or update many Address records in one call."
+    },
+    {
+      "name": "deputy_bulk_remove_leave_entitlements",
+      "group": "Leave",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove leave entitlements from employees."
+    },
+    {
+      "name": "deputy_bulk_delete_labor_model_location_rules",
+      "group": "Locations",
+      "access": "write",
+      "curated": false,
+      "summary": "Bulk Delete labor model rules."
+    },
+    {
+      "name": "deputy_approve_time_sync_tsa_timesheet",
+      "group": "Timesheets",
+      "access": "write",
+      "curated": false,
+      "summary": "Time-approve a Timesheet (sync)."
+    },
+    {
+      "name": "deputy_bulk_save_tasks",
+      "group": "Tasks",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or update many Task records in one call."
+    },
+    {
+      "name": "deputy_create_journal",
+      "group": "Communication",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Journal (a note on an employee) record."
+    },
+    {
+      "name": "deputy_create_operational_unit",
+      "group": "Areas",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a OperationalUnit (an area or department) record."
+    },
+    {
+      "name": "deputy_describe_sales_data_fields",
+      "group": "Sales and labor",
+      "access": "read",
+      "curated": false,
+      "summary": "List the fields of SalesData (sales and metric figures) with their types, what can be joined or associated, and how many records exist."
+    },
+    {
+      "name": "deputy_delete_training_module",
+      "group": "Training",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a TrainingModule record for good."
+    },
+    {
+      "name": "deputy_list_access_management_privilege_hierarchy",
+      "group": "Access",
+      "access": "read",
+      "curated": false,
+      "summary": "Get privilege hierarchy."
+    },
+    {
+      "name": "deputy_list_reports_embed",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "List available Embedded reports."
+    },
+    {
+      "name": "deputy_get_webhook_history",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Read the change history of one Webhook record."
+    },
+    {
+      "name": "deputy_add_employment_contract_config_comment",
+      "group": "Pay",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a EmploymentContractConfig record."
+    },
+    {
+      "name": "deputy_batch_upsert_shifts",
+      "group": "Rosters",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates or updates multiple shifts in a single request."
+    },
+    {
+      "name": "deputy_bulk_save_contacts",
+      "group": "Employees",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or update many Contact records in one call."
+    },
+    {
+      "name": "deputy_bulk_save_custom_field_datas",
+      "group": "Account",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or update many CustomFieldData records in one call."
+    },
+    {
+      "name": "deputy_bulk_save_employee_availabilities",
+      "group": "Leave",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or update many EmployeeAvailability records in one call."
+    },
+    {
+      "name": "deputy_copy_labor_model_location_rules",
+      "group": "Locations",
+      "access": "write",
+      "curated": false,
+      "summary": "Bulk copy labor model rules from one location to many locations."
+    },
+    {
+      "name": "deputy_approve_timesheet_time",
+      "group": "Timesheets",
+      "access": "write",
+      "curated": false,
+      "summary": "Time-approve a Timesheet (async)."
+    },
+    {
+      "name": "deputy_complete_task",
+      "group": "Tasks",
+      "access": "write",
+      "curated": false,
+      "summary": "Change as a manager: supervise task do."
+    },
+    {
+      "name": "deputy_create_or_replace_event",
+      "group": "Communication",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or replace a Event record."
+    },
+    {
+      "name": "deputy_create_or_replace_operational_unit",
+      "group": "Areas",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or replace a OperationalUnit (an area or department) record."
+    },
+    {
+      "name": "deputy_download_sales_metrics",
+      "group": "Sales and labor",
+      "access": "read",
+      "curated": false,
+      "summary": "Download metrics."
+    },
+    {
+      "name": "deputy_delete_training_module_comment",
+      "group": "Training",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a comment on a TrainingModule record."
+    },
+    {
+      "name": "deputy_list_access_management_roles",
+      "group": "Access",
+      "access": "read",
+      "curated": false,
+      "summary": "List all available roles."
+    },
+    {
+      "name": "deputy_list_reports_embed_classic",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "List classic reports."
+    },
+    {
+      "name": "deputy_list_webhook_comments",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "List the comments on a Webhook record."
+    },
+    {
+      "name": "deputy_add_employment_contract_leave_rules_comment",
+      "group": "Pay",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a EmploymentContractLeaveRules record."
+    },
+    {
+      "name": "deputy_bulk_delete_schedule_template",
+      "group": "Rosters",
+      "access": "write",
+      "curated": false,
+      "summary": "bulk delete templates."
+    },
+    {
+      "name": "deputy_bulk_save_employee_appraisals",
+      "group": "Employees",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or update many EmployeeAppraisal records in one call."
+    },
+    {
+      "name": "deputy_bulk_save_custom_fields",
+      "group": "Account",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or update many CustomField records in one call."
+    },
+    {
+      "name": "deputy_bulk_save_leave_rules",
+      "group": "Leave",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or update many LeaveRules records in one call."
+    },
+    {
+      "name": "deputy_create_business_details",
+      "group": "Locations",
+      "access": "write",
+      "curated": false,
+      "summary": "Update business general details."
+    },
+    {
+      "name": "deputy_approve_timesheet_time_and_pay",
+      "group": "Timesheets",
+      "access": "write",
+      "curated": false,
+      "summary": "Approve a timesheet's time and pay."
+    },
+    {
+      "name": "deputy_create_or_replace_task",
+      "group": "Tasks",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or replace a Task record."
+    },
+    {
+      "name": "deputy_create_or_replace_journal",
+      "group": "Communication",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or replace a Journal (a note on an employee) record."
+    },
+    {
+      "name": "deputy_create_or_replace_team",
+      "group": "Areas",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or replace a Team record."
+    },
+    {
+      "name": "deputy_get_sales_data",
+      "group": "Sales and labor",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one SalesData (sales and metric figures) record by id."
+    },
+    {
+      "name": "deputy_delete_training_record",
+      "group": "Training",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a TrainingRecord record for good."
+    },
+    {
+      "name": "deputy_list_permissions",
+      "group": "Access",
+      "access": "read",
+      "curated": false,
+      "summary": "Get permissions."
+    },
+    {
+      "name": "deputy_list_reports_embed_home_folder_workbooks",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "List available workbooks under embed user home folder."
+    },
+    {
+      "name": "deputy_list_webhooks",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "List Webhook records, up to 500."
+    },
+    {
+      "name": "deputy_add_leave_accrual_comment",
+      "group": "Pay",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a LeaveAccrual record."
+    },
+    {
+      "name": "deputy_bulk_delete_shifts",
+      "group": "Rosters",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete many shifts."
+    },
+    {
+      "name": "deputy_bulk_save_employee_workplaces",
+      "group": "Employees",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or update many EmployeeWorkplace records in one call."
+    },
+    {
+      "name": "deputy_create_address",
+      "group": "Account",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Address record."
+    },
+    {
+      "name": "deputy_bulk_save_leaves",
+      "group": "Leave",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or update many Leave records in one call."
+    },
+    {
+      "name": "deputy_create_business_setting_setting_save",
+      "group": "Locations",
+      "access": "write",
+      "curated": false,
+      "summary": "Save config."
+    },
+    {
+      "name": "deputy_auto_end_timesheet_v2",
+      "group": "Timesheets",
+      "access": "write",
+      "curated": false,
+      "summary": "End a timesheet without children, automatically calculates children from roster Only requires timesheet ID."
+    },
+    {
+      "name": "deputy_create_or_replace_task_group",
+      "group": "Tasks",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or replace a TaskGroup record."
+    },
+    {
+      "name": "deputy_create_reaction",
+      "group": "Communication",
+      "access": "write",
+      "curated": false,
+      "summary": "Change: management v2 reaction."
+    },
+    {
+      "name": "deputy_create_team",
+      "group": "Areas",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Team record."
+    },
+    {
+      "name": "deputy_get_sales_data_at_time",
+      "group": "Sales and labor",
+      "access": "read",
+      "curated": false,
+      "summary": "Read a SalesData (sales and metric figures) record as it was at a past moment."
+    },
+    {
+      "name": "deputy_delete_training_record_comment",
+      "group": "Training",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a comment on a TrainingRecord record."
+    },
+    {
+      "name": "deputy_list_permissions_users",
+      "group": "Access",
+      "access": "read",
+      "curated": false,
+      "summary": "Get user IDs with privilege."
+    },
+    {
+      "name": "deputy_list_reports_embed_workbook_shared_with",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "List shared status of team and users."
+    },
+    {
+      "name": "deputy_predict_webhook",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Find the existing Webhook record closest to a partial record."
+    },
+    {
+      "name": "deputy_add_leave_pay_line_comment",
+      "group": "Pay",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a LeavePayLine record."
+    },
+    {
+      "name": "deputy_bulk_patch_shifts",
+      "group": "Rosters",
+      "access": "write",
+      "curated": false,
+      "summary": "Partially updates multiple shifts in bulk using a patch mask."
+    },
+    {
+      "name": "deputy_bulk_save_employees",
+      "group": "Employees",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or update many Employee records in one call."
+    },
+    {
+      "name": "deputy_create_custom_field",
+      "group": "Account",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a CustomField record."
+    },
+    {
+      "name": "deputy_bulk_save_public_holidays",
+      "group": "Leave",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or update many PublicHoliday records in one call."
+    },
+    {
+      "name": "deputy_create_labor_model_location_rules",
+      "group": "Locations",
+      "access": "write",
+      "curated": false,
+      "summary": "Change: v2 labor model location rules."
+    },
+    {
+      "name": "deputy_batch_approve_timesheet_time",
+      "group": "Timesheets",
+      "access": "write",
+      "curated": false,
+      "summary": "Time-approve one or more Timesheet (async)."
+    },
+    {
+      "name": "deputy_create_or_replace_task_group_setup",
+      "group": "Tasks",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or replace a TaskGroupSetup record."
+    },
+    {
+      "name": "deputy_delete_comment_comment",
+      "group": "Communication",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a comment on a Comment record."
+    },
+    {
+      "name": "deputy_delete_area",
+      "group": "Areas",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an area."
+    },
+    {
+      "name": "deputy_get_sales_data_history",
+      "group": "Sales and labor",
+      "access": "read",
+      "curated": false,
+      "summary": "Read the change history of one SalesData (sales and metric figures) record."
+    },
+    {
+      "name": "deputy_describe_training_module_fields",
+      "group": "Training",
+      "access": "read",
+      "curated": false,
+      "summary": "List the fields of TrainingModule with their types, what can be joined or associated, and how many records exist."
+    },
+    {
+      "name": "deputy_list_session_comments",
+      "group": "Access",
+      "access": "read",
+      "curated": false,
+      "summary": "List the comments on a Session record."
+    },
+    {
+      "name": "deputy_list_reports_embed_workbook_shared_with_me",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "List all workbooks that have been shared with me."
+    },
+    {
+      "name": "deputy_replace_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace a Webhook record."
+    },
+    {
+      "name": "deputy_add_pay_period_comment",
+      "group": "Pay",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a PayPeriod record."
+    },
+    {
+      "name": "deputy_bulk_save_roster_templates",
+      "group": "Rosters",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or update many RosterTemplate records in one call."
+    },
+    {
+      "name": "deputy_bulk_update_employees_v2",
+      "group": "Employees",
+      "access": "write",
+      "curated": false,
+      "summary": "Patch an employee setup."
+    },
+    {
+      "name": "deputy_create_custom_field_data",
+      "group": "Account",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a CustomFieldData record."
+    },
+    {
+      "name": "deputy_bulk_set_leave_entitlements",
+      "group": "Leave",
+      "access": "write",
+      "curated": false,
+      "summary": "Set leave entitlements by employees."
+    },
+    {
+      "name": "deputy_delete_company_comment",
+      "group": "Locations",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a comment on a Company (a location) record."
+    },
+    {
+      "name": "deputy_batch_discard_timesheets",
+      "group": "Timesheets",
+      "access": "write",
+      "curated": false,
+      "summary": "Batch Discard Timesheets."
+    },
+    {
+      "name": "deputy_create_or_replace_task_setup",
+      "group": "Tasks",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or replace a TaskSetup record."
+    },
+    {
+      "name": "deputy_delete_event",
+      "group": "Communication",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a Event record for good."
+    },
+    {
+      "name": "deputy_delete_operational_unit",
+      "group": "Areas",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a OperationalUnit (an area or department) record for good."
+    },
+    {
+      "name": "deputy_list_sales_data_comments",
+      "group": "Sales and labor",
+      "access": "read",
+      "curated": false,
+      "summary": "List the comments on a SalesData (sales and metric figures) record."
+    },
+    {
+      "name": "deputy_describe_training_record_fields",
+      "group": "Training",
+      "access": "read",
+      "curated": false,
+      "summary": "List the fields of TrainingRecord with their types, what can be joined or associated, and how many records exist."
+    },
+    {
+      "name": "deputy_list_sessions",
+      "group": "Access",
+      "access": "read",
+      "curated": false,
+      "summary": "List Session records, up to 500."
+    },
+    {
+      "name": "deputy_remove_shared_access_reports_embed_workbook",
+      "group": "Reports",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove shared access to the workbook."
+    },
+    {
+      "name": "deputy_trigger_webhooks",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Trigger webhooks for specific entities."
+    },
+    {
+      "name": "deputy_add_pay_rules_comment",
+      "group": "Pay",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a PayRules record."
+    },
+    {
+      "name": "deputy_bulk_save_rosters",
+      "group": "Rosters",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or update many Roster (a shift) records in one call."
+    },
+    {
+      "name": "deputy_by_ids_and_custom_filters_employee_profile",
+      "group": "Employees",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve employee profiles by IDs and custom filters."
+    },
+    {
+      "name": "deputy_create_or_replace_address",
+      "group": "Account",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or replace a Address record."
+    },
+    {
+      "name": "deputy_create_employee_availability",
+      "group": "Leave",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a EmployeeAvailability record."
+    },
+    {
+      "name": "deputy_delete_company_period_comment",
+      "group": "Locations",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a comment on a CompanyPeriod record."
+    },
+    {
+      "name": "deputy_batch_forecast_timesheets",
+      "group": "Timesheets",
+      "access": "read",
+      "curated": false,
+      "summary": "Batch Approve Time for Timesheet."
+    },
+    {
+      "name": "deputy_create_task",
+      "group": "Tasks",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Task record."
+    },
+    {
+      "name": "deputy_delete_event_comment",
+      "group": "Communication",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a comment on a Event record."
+    },
+    {
+      "name": "deputy_delete_operational_unit_comment",
+      "group": "Areas",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a comment on a OperationalUnit (an area or department) record."
+    },
+    {
+      "name": "deputy_list_sales_datas",
+      "group": "Sales and labor",
+      "access": "read",
+      "curated": false,
+      "summary": "List SalesData (sales and metric figures) records, up to 500."
+    },
+    {
+      "name": "deputy_get_training_module",
+      "group": "Training",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one TrainingModule record by id."
+    },
+    {
+      "name": "deputy_list_system_logs_session_history",
+      "group": "Access",
+      "access": "read",
+      "curated": false,
+      "summary": "List session history records."
+    },
+    {
+      "name": "deputy_search_reports_embed_get_users_by_permission",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the list of users who has the given permission."
+    },
+    {
+      "name": "deputy_trigger_webhooks_bulk",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Trigger multiple webhook requests in bulk."
+    },
+    {
+      "name": "deputy_add_stress_profile_comment",
+      "group": "Pay",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a StressProfile record."
+    },
+    {
+      "name": "deputy_bulk_save_schedules",
+      "group": "Rosters",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or update many Schedule records in one call."
+    },
+    {
+      "name": "deputy_check_employee_sentiment",
+      "group": "Employees",
+      "access": "read",
+      "curated": false,
+      "summary": "Check employee sentiment eligibility."
+    },
+    {
+      "name": "deputy_create_or_replace_custom_field",
+      "group": "Account",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or replace a CustomField record."
+    },
+    {
+      "name": "deputy_create_leave",
+      "group": "Leave",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Leave record."
+    },
+    {
+      "name": "deputy_delete_country_comment",
+      "group": "Locations",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a comment on a Country record."
+    },
+    {
+      "name": "deputy_batch_mark_timesheets_paid",
+      "group": "Timesheets",
+      "access": "write",
+      "curated": false,
+      "summary": "Mark multiple timesheets as paid."
+    },
+    {
+      "name": "deputy_create_task_group",
+      "group": "Tasks",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a TaskGroup record."
+    },
+    {
+      "name": "deputy_delete_journal",
+      "group": "Communication",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a Journal (a note on an employee) record for good."
+    },
+    {
+      "name": "deputy_delete_team",
+      "group": "Areas",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a Team record for good."
+    },
+    {
+      "name": "deputy_predict_sales_data",
+      "group": "Sales and labor",
+      "access": "read",
+      "curated": false,
+      "summary": "Find the existing SalesData (sales and metric figures) record closest to a partial record."
+    },
+    {
+      "name": "deputy_get_training_module_at_time",
+      "group": "Training",
+      "access": "read",
+      "curated": false,
+      "summary": "Read a TrainingModule record as it was at a past moment."
+    },
+    {
+      "name": "deputy_predict_session",
+      "group": "Access",
+      "access": "read",
+      "curated": false,
+      "summary": "Find the existing Session record closest to a partial record."
+    },
+    {
+      "name": "deputy_search_reports_rs_ts_variance_export",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve an export schedule vs timesheet vs sales report (via background job)."
+    },
+    {
+      "name": "deputy_update_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a Webhook record."
+    },
+    {
+      "name": "deputy_add_timesheet_pay_forecast_comment",
+      "group": "Pay",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a TimesheetPayForecast record."
+    },
+    {
+      "name": "deputy_bulk_save_shift_templates",
+      "group": "Rosters",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or update many ShiftTemplate records in one call."
+    },
+    {
+      "name": "deputy_count_hr_onboarding_promo_usages",
+      "group": "Employees",
+      "access": "read",
+      "curated": false,
+      "summary": "Get remaining promo usages."
+    },
+    {
+      "name": "deputy_create_or_replace_custom_field_data",
+      "group": "Account",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or replace a CustomFieldData record."
+    },
+    {
+      "name": "deputy_create_leave_balance",
+      "group": "Leave",
+      "access": "write",
+      "curated": false,
+      "summary": "Change: management v2 leave balance."
+    },
+    {
+      "name": "deputy_delete_geo_comment",
+      "group": "Locations",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a comment on a Geo record."
+    },
+    {
+      "name": "deputy_batch_mark_timesheets_unpaid",
+      "group": "Timesheets",
+      "access": "write",
+      "curated": false,
+      "summary": "Mark multiple timesheets as unpaid."
+    },
+    {
+      "name": "deputy_create_task_group_setup",
+      "group": "Tasks",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a TaskGroupSetup record."
+    },
+    {
+      "name": "deputy_delete_journal_comment",
+      "group": "Communication",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a comment on a Journal (a note on an employee) record."
+    },
+    {
+      "name": "deputy_delete_team_comment",
+      "group": "Areas",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a comment on a Team record."
+    },
+    {
+      "name": "deputy_replace_sales_data",
+      "group": "Sales and labor",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace a SalesData (sales and metric figures) record."
+    },
+    {
+      "name": "deputy_get_training_module_history",
+      "group": "Training",
+      "access": "read",
+      "curated": false,
+      "summary": "Read the change history of one TrainingModule record."
+    },
+    {
+      "name": "deputy_replace_access_management_role",
+      "group": "Access",
+      "access": "write",
+      "curated": false,
+      "summary": "Update role."
+    },
+    {
+      "name": "deputy_search_reports_url",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Read: management v2 reports url."
+    },
+    {
+      "name": "deputy_add_timesheet_pay_return_comment",
+      "group": "Pay",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a TimesheetPayReturn record."
+    },
+    {
+      "name": "deputy_bulk_schedule_consents",
+      "group": "Rosters",
+      "access": "write",
+      "curated": false,
+      "summary": "Change: management v2 schedule consents bulk."
+    },
+    {
+      "name": "deputy_create_contact",
+      "group": "Employees",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Contact record."
+    },
+    {
+      "name": "deputy_create_subscriptions_product_add_on",
+      "group": "Account",
+      "access": "write",
+      "curated": false,
+      "summary": "Change the paid add-ons on the Deputy account, which can change its bill."
+    },
+    {
+      "name": "deputy_create_leave_feature_set_adoption_status",
+      "group": "Leave",
+      "access": "write",
+      "curated": false,
+      "summary": "Set adoption status."
+    },
+    {
+      "name": "deputy_delete_kiosk_comment",
+      "group": "Locations",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a comment on a Kiosk record."
+    },
+    {
+      "name": "deputy_batch_reinstate_timesheets",
+      "group": "Timesheets",
+      "access": "write",
+      "curated": false,
+      "summary": "Reinstate discarded Timesheets."
+    },
+    {
+      "name": "deputy_create_task_setup",
+      "group": "Tasks",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a TaskSetup record."
+    },
+    {
+      "name": "deputy_delete_memo_comment",
+      "group": "Communication",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a comment on a Memo (a news feed post) record."
+    },
+    {
+      "name": "deputy_describe_operational_unit_fields",
+      "group": "Areas",
+      "access": "read",
+      "curated": false,
+      "summary": "List the fields of OperationalUnit (an area or department) with their types, what can be joined or associated, and how many records exist."
+    },
+    {
+      "name": "deputy_search_sales_datas",
+      "group": "Sales and labor",
+      "access": "read",
+      "curated": false,
+      "summary": "Search SalesData (sales and metric figures) records."
+    },
+    {
+      "name": "deputy_get_training_record",
+      "group": "Training",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one TrainingRecord record by id."
+    },
+    {
+      "name": "deputy_search_sessions",
+      "group": "Access",
+      "access": "read",
+      "curated": false,
+      "summary": "Search Session records."
+    },
+    {
+      "name": "deputy_add_timesheet_pay_return_detail_comment",
+      "group": "Pay",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a TimesheetPayReturnDetail record."
+    },
+    {
+      "name": "deputy_bulk_shifts",
+      "group": "Rosters",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or update many shifts."
+    },
+    {
+      "name": "deputy_create_employee",
+      "group": "Employees",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Employee record."
+    },
+    {
+      "name": "deputy_create_user_email_login_link",
+      "group": "Account",
+      "access": "write",
+      "curated": false,
+      "summary": "Email a sign-in link to a person."
+    },
+    {
+      "name": "deputy_create_leave_rules",
+      "group": "Leave",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a LeaveRules record."
+    },
+    {
+      "name": "deputy_delete_labor_model_location_rule",
+      "group": "Locations",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a Labor Model Rule."
+    },
+    {
+      "name": "deputy_batch_unapprove_timesheets",
+      "group": "Timesheets",
+      "access": "write",
+      "curated": false,
+      "summary": "Unapprove pay and time for timesheets."
+    },
+    {
+      "name": "deputy_delete_task",
+      "group": "Tasks",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a Task record for good."
+    },
+    {
+      "name": "deputy_delete_reaction",
+      "group": "Communication",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an existing reaction."
+    },
+    {
+      "name": "deputy_describe_team_fields",
+      "group": "Areas",
+      "access": "read",
+      "curated": false,
+      "summary": "List the fields of Team with their types, what can be joined or associated, and how many records exist."
+    },
+    {
+      "name": "deputy_status_metrics_budget",
+      "group": "Sales and labor",
+      "access": "read",
+      "curated": false,
+      "summary": "check budget status."
+    },
+    {
+      "name": "deputy_get_training_record_at_time",
+      "group": "Training",
+      "access": "read",
+      "curated": false,
+      "summary": "Read a TrainingRecord record as it was at a past moment."
+    },
+    {
+      "name": "deputy_assign_pay_calendar",
+      "group": "Pay",
+      "access": "write",
+      "curated": false,
+      "summary": "Assign pay calendar to employees."
+    },
+    {
+      "name": "deputy_bulk_update_shifts",
+      "group": "Rosters",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates multiple shifts in bulk with field-level updates."
+    },
+    {
+      "name": "deputy_create_employee_appraisal",
+      "group": "Employees",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a EmployeeAppraisal record."
+    },
+    {
+      "name": "deputy_delete_address",
+      "group": "Account",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a Address record for good."
+    },
+    {
+      "name": "deputy_create_or_replace_employee_availability",
+      "group": "Leave",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or replace a EmployeeAvailability record."
+    },
+    {
+      "name": "deputy_delete_location",
+      "group": "Locations",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a location."
+    },
+    {
+      "name": "deputy_bulk_save_timesheets",
+      "group": "Timesheets",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or update many Timesheet records in one call."
+    },
+    {
+      "name": "deputy_delete_task_comment",
+      "group": "Tasks",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a comment on a Task record."
+    },
+    {
+      "name": "deputy_delete_sms_log_comment",
+      "group": "Communication",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a comment on a SmsLog record."
+    },
+    {
+      "name": "deputy_get_area",
+      "group": "Areas",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve area by given Id."
+    },
+    {
+      "name": "deputy_supervise_create_metric",
+      "group": "Sales and labor",
+      "access": "write",
+      "curated": false,
+      "summary": "Change as a manager: supervise metric."
+    },
+    {
+      "name": "deputy_get_training_record_history",
+      "group": "Training",
+      "access": "read",
+      "curated": false,
+      "summary": "Read the change history of one TrainingRecord record."
+    },
+    {
+      "name": "deputy_batch_save_compliance_contract_config",
+      "group": "Pay",
+      "access": "write",
+      "curated": false,
+      "summary": "Batch save contract configs."
+    },
+    {
+      "name": "deputy_calculate_shift_cost",
+      "group": "Rosters",
+      "access": "read",
+      "curated": false,
+      "summary": "Get potential costs for a shift given a list of employee ids."
+    },
+    {
+      "name": "deputy_create_employee_data_fix_effective_date",
+      "group": "Employees",
+      "access": "write",
+      "curated": false,
+      "summary": "Set effective date for employee agreement."
+    },
+    {
+      "name": "deputy_delete_address_comment",
+      "group": "Account",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a comment on a Address record."
+    },
+    {
+      "name": "deputy_create_or_replace_leave",
+      "group": "Leave",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or replace a Leave record."
+    },
+    {
+      "name": "deputy_delete_state_comment",
+      "group": "Locations",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a comment on a State record."
+    },
+    {
+      "name": "deputy_cancel_dispute_attestation_tsa_timesheet",
+      "group": "Timesheets",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel dispute attestation timesheet."
+    },
+    {
+      "name": "deputy_delete_task_group",
+      "group": "Tasks",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a TaskGroup record for good."
+    },
+    {
+      "name": "deputy_describe_comment_fields",
+      "group": "Communication",
+      "access": "read",
+      "curated": false,
+      "summary": "List the fields of Comment with their types, what can be joined or associated, and how many records exist."
+    },
+    {
+      "name": "deputy_get_operational_unit",
+      "group": "Areas",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one OperationalUnit (an area or department) record by id."
+    },
+    {
+      "name": "deputy_supervise_create_metric_multiple",
+      "group": "Sales and labor",
+      "access": "write",
+      "curated": false,
+      "summary": "Change as a manager: supervise metric multiple."
+    },
+    {
+      "name": "deputy_list_training_module_comments",
+      "group": "Training",
+      "access": "read",
+      "curated": false,
+      "summary": "List the comments on a TrainingModule record."
+    },
+    {
+      "name": "deputy_batch_save_compliance_level",
+      "group": "Pay",
+      "access": "write",
+      "curated": false,
+      "summary": "Batch save."
+    },
+    {
+      "name": "deputy_cancel_shift_offer",
+      "group": "Rosters",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancels a shift offer."
+    },
+    {
+      "name": "deputy_create_employee_sentiment",
+      "group": "Employees",
+      "access": "write",
+      "curated": false,
+      "summary": "Change: v2 employee sentiment."
+    },
+    {
+      "name": "deputy_delete_category_comment",
+      "group": "Account",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a comment on a Category record."
+    },
+    {
+      "name": "deputy_create_or_replace_leave_rules",
+      "group": "Leave",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or replace a LeaveRules record."
+    },
+    {
+      "name": "deputy_describe_company_fields",
+      "group": "Locations",
+      "access": "read",
+      "curated": false,
+      "summary": "List the fields of Company (a location) with their types, what can be joined or associated, and how many records exist."
+    },
+    {
+      "name": "deputy_clock_off_timesheet",
+      "group": "Timesheets",
+      "access": "write",
+      "curated": false,
+      "summary": "Clock an employee off."
+    },
+    {
+      "name": "deputy_delete_task_group_comment",
+      "group": "Tasks",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a comment on a TaskGroup record."
+    },
+    {
+      "name": "deputy_describe_event_fields",
+      "group": "Communication",
+      "access": "read",
+      "curated": false,
+      "summary": "List the fields of Event with their types, what can be joined or associated, and how many records exist."
+    },
+    {
+      "name": "deputy_get_operational_unit_at_time",
+      "group": "Areas",
+      "access": "read",
+      "curated": false,
+      "summary": "Read a OperationalUnit (an area or department) record as it was at a past moment."
+    },
+    {
+      "name": "deputy_supervise_delete_metric",
+      "group": "Sales and labor",
+      "access": "write",
+      "curated": false,
+      "summary": "Change as a manager: supervise metric delete."
+    },
+    {
+      "name": "deputy_list_training_modules",
+      "group": "Training",
+      "access": "read",
+      "curated": false,
+      "summary": "List TrainingModule records, up to 500."
+    },
+    {
+      "name": "deputy_batch_save_compliance_pay_rule",
+      "group": "Pay",
+      "access": "write",
+      "curated": false,
+      "summary": "Batch save pay rules."
+    },
+    {
+      "name": "deputy_check_consent_shifts",
+      "group": "Rosters",
+      "access": "read",
+      "curated": false,
+      "summary": "Check consents for shifts."
+    },
+    {
+      "name": "deputy_create_employee_v2",
+      "group": "Employees",
+      "access": "write",
+      "curated": false,
+      "summary": "Change: management v2 employees."
+    },
+    {
+      "name": "deputy_delete_custom_app_data_comment",
+      "group": "Account",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a comment on a CustomAppData record."
+    },
+    {
+      "name": "deputy_create_or_replace_public_holiday",
+      "group": "Leave",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or replace a PublicHoliday record."
+    },
+    {
+      "name": "deputy_describe_company_period_fields",
+      "group": "Locations",
+      "access": "read",
+      "curated": false,
+      "summary": "List the fields of CompanyPeriod with their types, what can be joined or associated, and how many records exist."
+    },
+    {
+      "name": "deputy_clock_on_timesheet",
+      "group": "Timesheets",
+      "access": "write",
+      "curated": false,
+      "summary": "Clock an employee on."
+    },
+    {
+      "name": "deputy_delete_task_group_setup",
+      "group": "Tasks",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a TaskGroupSetup record for good."
+    },
+    {
+      "name": "deputy_describe_journal_fields",
+      "group": "Communication",
+      "access": "read",
+      "curated": false,
+      "summary": "List the fields of Journal (a note on an employee) with their types, what can be joined or associated, and how many records exist."
+    },
+    {
+      "name": "deputy_get_operational_unit_history",
+      "group": "Areas",
+      "access": "read",
+      "curated": false,
+      "summary": "Read the change history of one OperationalUnit (an area or department) record."
+    },
+    {
+      "name": "deputy_supervise_delete_metric_type",
+      "group": "Sales and labor",
+      "access": "write",
+      "curated": false,
+      "summary": "Change as a manager: supervise metric type delete."
+    },
+    {
+      "name": "deputy_list_training_record_comments",
+      "group": "Training",
+      "access": "read",
+      "curated": false,
+      "summary": "List the comments on a TrainingRecord record."
+    },
+    {
+      "name": "deputy_batch_unapprove_timesheet_pay",
+      "group": "Pay",
+      "access": "write",
+      "curated": false,
+      "summary": "Unapprove pay for timesheets, leaving them in Time Approved state."
+    },
+    {
+      "name": "deputy_confirm_shift_swaps",
+      "group": "Rosters",
+      "access": "write",
+      "curated": false,
+      "summary": "Confirms and executes shift swaps between source and target shifts."
+    },
+    {
+      "name": "deputy_create_employee_workplace",
+      "group": "Employees",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a EmployeeWorkplace record."
+    },
+    {
+      "name": "deputy_delete_custom_field",
+      "group": "Account",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a CustomField record for good."
+    },
+    {
+      "name": "deputy_create_public_holiday",
+      "group": "Leave",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a PublicHoliday record."
+    },
+    {
+      "name": "deputy_describe_country_fields",
+      "group": "Locations",
+      "access": "read",
+      "curated": false,
+      "summary": "List the fields of Country with their types, what can be joined or associated, and how many records exist."
+    },
+    {
+      "name": "deputy_confirm_attestation_tsa_timesheet",
+      "group": "Timesheets",
+      "access": "write",
+      "curated": false,
+      "summary": "Confirm attestation timesheet."
+    },
+    {
+      "name": "deputy_delete_task_group_setup_comment",
+      "group": "Tasks",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a comment on a TaskGroupSetup record."
+    },
+    {
+      "name": "deputy_describe_memo_fields",
+      "group": "Communication",
+      "access": "read",
+      "curated": false,
+      "summary": "List the fields of Memo (a news feed post) with their types, what can be joined or associated, and how many records exist."
+    },
+    {
+      "name": "deputy_get_team",
+      "group": "Areas",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one Team record by id."
+    },
+    {
+      "name": "deputy_supervise_list_metric_config",
+      "group": "Sales and labor",
+      "access": "read",
+      "curated": false,
+      "summary": "Read as a manager: supervise metric config."
+    },
+    {
+      "name": "deputy_list_training_records",
+      "group": "Training",
+      "access": "read",
+      "curated": false,
+      "summary": "List TrainingRecord records, up to 500."
+    },
+    {
+      "name": "deputy_bulk_save_employee_agreements",
+      "group": "Pay",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or update many EmployeeAgreement (an employee's pay and contract terms) records in one call."
+    },
+    {
+      "name": "deputy_copy_shifts_v2",
+      "group": "Rosters",
+      "access": "write",
+      "curated": false,
+      "summary": "Copy shifts to another period."
+    },
+    {
+      "name": "deputy_create_onboarding_gamification_tasks_complete",
+      "group": "Employees",
+      "access": "write",
+      "curated": false,
+      "summary": "Manually complete a gamification task."
+    },
+    {
+      "name": "deputy_delete_custom_field_comment",
+      "group": "Account",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a comment on a CustomField record."
+    },
+    {
+      "name": "deputy_delete_availability",
+      "group": "Leave",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete: management v2 availability."
+    },
+    {
+      "name": "deputy_describe_geo_fields",
+      "group": "Locations",
+      "access": "read",
+      "curated": false,
+      "summary": "List the fields of Geo with their types, what can be joined or associated, and how many records exist."
+    },
+    {
+      "name": "deputy_create_or_replace_timesheet",
+      "group": "Timesheets",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or replace a Timesheet record."
+    },
+    {
+      "name": "deputy_delete_task_opunit_config_comment",
+      "group": "Tasks",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a comment on a TaskOpunitConfig record."
+    },
+    {
+      "name": "deputy_describe_sms_log_fields",
+      "group": "Communication",
+      "access": "read",
+      "curated": false,
+      "summary": "List the fields of SmsLog with their types, what can be joined or associated, and how many records exist."
+    },
+    {
+      "name": "deputy_get_team_at_time",
+      "group": "Areas",
+      "access": "read",
+      "curated": false,
+      "summary": "Read a Team record as it was at a past moment."
+    },
+    {
+      "name": "deputy_supervise_list_metric_type",
+      "group": "Sales and labor",
+      "access": "read",
+      "curated": false,
+      "summary": "Read as a manager: supervise metric type."
+    },
+    {
+      "name": "deputy_my_list_training",
+      "group": "Training",
+      "access": "read",
+      "curated": false,
+      "summary": "Get my training."
+    },
+    {
+      "name": "deputy_bulk_save_employee_contracted_hours",
+      "group": "Pay",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or update many EmployeeContractedHours records in one call."
+    },
+    {
+      "name": "deputy_create_or_replace_roster",
+      "group": "Rosters",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or replace a Roster (a shift) record."
+    },
+    {
+      "name": "deputy_create_or_replace_contact",
+      "group": "Employees",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or replace a Contact record."
+    },
+    {
+      "name": "deputy_delete_custom_field_data",
+      "group": "Account",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a CustomFieldData record for good."
+    },
+    {
+      "name": "deputy_delete_employee_availability",
+      "group": "Leave",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a EmployeeAvailability record for good."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Timesheet started",
+      "description": "An employee clocks on, or a new timesheet is added."
+    },
+    {
+      "label": "Timesheet changed",
+      "description": "A timesheet changes, including clocking off and approval."
+    },
+    {
+      "label": "Timesheet deleted",
+      "description": "A timesheet is deleted."
+    },
+    {
+      "label": "Shift created",
+      "description": "A new shift is added to the roster."
+    },
+    {
+      "label": "Shift changed",
+      "description": "A shift changes, including its times, its person or being published."
+    },
+    {
+      "label": "Shift deleted",
+      "description": "A shift is removed from the roster."
+    },
+    {
+      "label": "Employee added",
+      "description": "A new employee is added to Deputy."
+    },
+    {
+      "label": "Employee changed",
+      "description": "An employee's details or status change."
+    },
+    {
+      "label": "Leave requested",
+      "description": "A new leave request is added."
+    },
+    {
+      "label": "Leave changed",
+      "description": "A leave request changes, including being approved or declined."
+    },
+    {
+      "label": "Sales figures added",
+      "description": "New sales or metric figures are added."
+    },
+    {
+      "label": "News feed post added",
+      "description": "A new post goes on the news feed."
+    }
+  ],
+  "fields": [
+    {
+      "label": "Deputy address",
+      "required": true
+    },
+    {
+      "label": "Permanent token",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://developer.deputy.com/docs/using-a-permanent-token",
+  "prompts": [
+    {
+      "prompt": "Who is working right now at the Surry Hills location?",
+      "tools": [
+        "list_locations_simple",
+        "who_is_working"
+      ],
+      "answer": "5 people are working at Surry Hills right now. Mia and Tom are on the floor since 9:00, and Priya started at 11:30. Two kitchen staff clocked in at 10:00. Nobody is on a break."
+    },
+    {
+      "prompt": "Show next week's shifts for the bar area, and tell me which are still open",
+      "tools": [
+        "search_operational_units",
+        "list_shifts"
+      ],
+      "answer": "The bar area has 14 shifts next week, and 3 are still open: Tuesday 5pm to 11pm, Friday 4pm to 10pm and Saturday 6pm to 12am. The other 11 are filled."
+    },
+    {
+      "prompt": "Add Sam to the bar on Saturday from 5pm to 11pm with a 30 minute break, then publish next week's roster once I confirm the count",
+      "tools": [
+        "create_shift",
+        "publish_shifts_in_range"
+      ],
+      "answer": "Done. Sam is added to the bar on Saturday from 5pm to 11pm with a 30 minute break. Next week's roster is published with 15 shifts, and staff have been notified."
+    },
+    {
+      "prompt": "Total last week's timesheet hours and cost by employee, then approve the ones with no issues",
+      "tools": [
+        "timesheet_summary",
+        "search_timesheets",
+        "batch_approve_timesheets"
+      ]
+    },
+    {
+      "prompt": "Clock Priya on to the kitchen, and clock Jordan off with a 20 minute break",
+      "tools": [
+        "clock_in",
+        "clock_out"
+      ]
+    },
+    {
+      "prompt": "Who has leave waiting for approval this month, and what is Alex's leave balance?",
+      "tools": [
+        "search_leaves",
+        "find_employees",
+        "list_employee_leave_balances"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Deputy?",
+      "a": "Yes. Awwtomation hosts a Deputy MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Deputy to Claude?",
+      "a": "Connect Deputy in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Deputy with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Deputy. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Deputy?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What do I need to connect Deputy?",
+      "a": "Your Deputy address, such as acme.au.deputy.com, and a permanent token. You make the token inside Deputy in about two minutes: add /exec/devapp/oauth_clients to your address, click New OAuth Client, save it, then click Get an Access Token. Deputy asks for a client even for a token, and Redirect Uri can simply be http://localhost. There is no approval and no developer account to apply for."
+    },
+    {
+      "q": "Who should make the token?",
+      "a": "A System Administrator, if you want every tool to work. A token acts as the person who made it, with their access level at each location, so a location manager's token reaches only what that manager can do in Deputy. Deputy shows the token once, so copy it before you close the window."
+    },
+    {
+      "q": "Can the AI publish a roster or message my staff by accident?",
+      "a": "Not by default. New connections start read-only, so nothing changes until an owner or admin allows write actions. Even then, adding a shift leaves it unpublished unless you ask, and publishing a date range can count the shifts first so you can check the number before anyone is notified."
+    }
+  ]
+}

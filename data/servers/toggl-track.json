@@ -1,0 +1,2351 @@
+{
+  "slug": "toggl-track",
+  "name": "Toggl Track",
+  "logo": "/connections/toggl-track.svg",
+  "category": "ops",
+  "categoryLabel": "Operations",
+  "color": "#d66ec7",
+  "seoTitle": "Toggl Track MCP Server: Connect to Claude & ChatGPT",
+  "description": "Toggl Track MCP server for Claude and ChatGPT. Timers, time entries, projects, clients, reports, timesheets and webhooks for one Toggl Track workspace.",
+  "h1": "Toggl Track MCP server",
+  "tagline": "Timers, time entries, projects, clients, reports, timesheets and webhooks for one Toggl Track workspace.",
+  "heroSub": "Start or stop a timer, log the hours you forgot, see what each client took last month, check who is tracking right now or approve a timesheet, all in the workspace you pick when you connect.",
+  "answer": "Yes, Toggl Track works with MCP. Connect Toggl Track to Awwtomation with the API key or token Toggl Track issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 309 Toggl Track tools, read-only until you allow writes.",
+  "intro": [
+    "Toggl Track's whole API is here, from time entries, projects and tasks to reports, approvals, rates, invoices, goals and webhooks, with everyday tracking and reporting tools loaded first and the rest one search away.",
+    "Teams use it to keep projects, people and schedules moving without switching tabs: the assistant reads Toggl Track, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "In Toggl Track, click your profile icon, open your profile and scroll to the bottom. Copy the API token, paste it into Awwtomation and pick the workspace this connection is for. There is no app to register and no approval to wait for.",
+  "boundaryStep": "New, changed and deleted time entries and projects take effect the moment the AI calls them. The token can do what you can do in Toggl Track, so admin tasks need an admin's token. Each connection reaches only its own workspace; keep reporting teammates on read-only.",
+  "stats": {
+    "tools": 309,
+    "read": 170,
+    "write": 139,
+    "groups": 29,
+    "triggers": 27
+  },
+  "groups": [
+    "Reports",
+    "Billing",
+    "Projects",
+    "Workspaces",
+    "Organizations",
+    "Time entries",
+    "User",
+    "Calendar",
+    "Saved reports",
+    "Approvals",
+    "Clients",
+    "Favorites"
+  ],
+  "tools": [
+    {
+      "name": "toggl_export_detailed_report",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Export the detailed report as a file."
+    },
+    {
+      "name": "toggl_report_detailed",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Detailed report: time entries for anyone in the workspace, over any range."
+    },
+    {
+      "name": "toggl_report_detailed_totals",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Totals for a detailed report: tracked seconds and billable amounts over the same filters, without the rows."
+    },
+    {
+      "name": "toggl_report_summary",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Summary report: tracked seconds grouped by grouping (projects, clients or users) and sub_grouping."
+    },
+    {
+      "name": "toggl_report_weekly",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Weekly report: seconds per day for a week, per person and project."
+    },
+    {
+      "name": "toggl_time_summary",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Tracked hours for a date range, grouped with names, not ids: per project, client or person, then a second level."
+    },
+    {
+      "name": "toggl_create_project",
+      "group": "Projects",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a project."
+    },
+    {
+      "name": "toggl_get_project",
+      "group": "Projects",
+      "access": "read",
+      "curated": true,
+      "summary": "Read one project by id."
+    },
+    {
+      "name": "toggl_get_workspace",
+      "group": "Workspaces",
+      "access": "read",
+      "curated": true,
+      "summary": "Read this connection's workspace: name, plan, default currency and rate, rounding, who may create projects."
+    },
+    {
+      "name": "toggl_list_projects",
+      "group": "Projects",
+      "access": "read",
+      "curated": true,
+      "summary": "List this workspace's projects."
+    },
+    {
+      "name": "toggl_update_project",
+      "group": "Projects",
+      "access": "write",
+      "curated": true,
+      "summary": "Change a project; send only the fields to change."
+    },
+    {
+      "name": "toggl_bulk_update_time_entries",
+      "group": "Time entries",
+      "access": "write",
+      "curated": true,
+      "summary": "Change up to 100 time entries at once."
+    },
+    {
+      "name": "toggl_create_time_entry",
+      "group": "Time entries",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a time entry in this workspace, for a finished block of time or a running timer."
+    },
+    {
+      "name": "toggl_delete_time_entry",
+      "group": "Time entries",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete a time entry for good."
+    },
+    {
+      "name": "toggl_get_current_time_entry",
+      "group": "Time entries",
+      "access": "read",
+      "curated": true,
+      "summary": "Read the timer running right now for the signed-in user."
+    },
+    {
+      "name": "toggl_get_time_entry",
+      "group": "Time entries",
+      "access": "read",
+      "curated": true,
+      "summary": "Read one of the signed-in user's time entries by id."
+    },
+    {
+      "name": "toggl_list_my_time_entries",
+      "group": "Time entries",
+      "access": "read",
+      "curated": true,
+      "summary": "List the signed-in user's own time entries, newest first, at most 1000."
+    },
+    {
+      "name": "toggl_log_time",
+      "group": "Time entries",
+      "access": "write",
+      "curated": true,
+      "summary": "Log a finished block of time in this workspace."
+    },
+    {
+      "name": "toggl_start_timer",
+      "group": "Time entries",
+      "access": "write",
+      "curated": true,
+      "summary": "Start a running timer now, in this workspace."
+    },
+    {
+      "name": "toggl_stop_time_entry",
+      "group": "Time entries",
+      "access": "write",
+      "curated": true,
+      "summary": "Stop a running time entry by id."
+    },
+    {
+      "name": "toggl_stop_timer",
+      "group": "Time entries",
+      "access": "write",
+      "curated": true,
+      "summary": "Stop the timer running right now, whichever it is, with no id needed."
+    },
+    {
+      "name": "toggl_update_time_entry",
+      "group": "Time entries",
+      "access": "write",
+      "curated": true,
+      "summary": "Change one time entry; send only the fields to change: description, start, stop, duration, project_id, task_id, billable, tags."
+    },
+    {
+      "name": "toggl_get_api_quota",
+      "group": "User",
+      "access": "read",
+      "curated": true,
+      "summary": "Read how many Toggl API requests are left this hour and when the count resets, per organization."
+    },
+    {
+      "name": "toggl_get_me",
+      "group": "User",
+      "access": "read",
+      "curated": true,
+      "summary": "Read the signed-in Toggl Track user: name, email, timezone, default workspace, start of week."
+    },
+    {
+      "name": "toggl_create_client",
+      "group": "Clients",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a client."
+    },
+    {
+      "name": "toggl_list_clients",
+      "group": "Clients",
+      "access": "read",
+      "curated": true,
+      "summary": "List this workspace's clients."
+    },
+    {
+      "name": "toggl_list_timesheets",
+      "group": "Approvals",
+      "access": "read",
+      "curated": true,
+      "summary": "List timesheets to review in this workspace."
+    },
+    {
+      "name": "toggl_update_client",
+      "group": "Clients",
+      "access": "write",
+      "curated": true,
+      "summary": "Change a client: name, notes, external_reference."
+    },
+    {
+      "name": "toggl_create_task",
+      "group": "Tasks",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a task in a project."
+    },
+    {
+      "name": "toggl_create_webhook_subscription",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a webhook."
+    },
+    {
+      "name": "toggl_list_project_tasks",
+      "group": "Tasks",
+      "access": "read",
+      "curated": true,
+      "summary": "List a project's tasks."
+    },
+    {
+      "name": "toggl_list_webhook_subscriptions",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": true,
+      "summary": "List this workspace's webhooks, with enabled and validated_at."
+    },
+    {
+      "name": "toggl_list_workspace_tasks",
+      "group": "Tasks",
+      "access": "read",
+      "curated": true,
+      "summary": "List tasks across this workspace's projects."
+    },
+    {
+      "name": "toggl_update_task",
+      "group": "Tasks",
+      "access": "write",
+      "curated": true,
+      "summary": "Change a task; send only the fields to change."
+    },
+    {
+      "name": "toggl_list_workspace_users",
+      "group": "Users",
+      "access": "read",
+      "curated": true,
+      "summary": "List the people in this workspace with name, email and user id."
+    },
+    {
+      "name": "toggl_create_tag",
+      "group": "Tags",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a tag."
+    },
+    {
+      "name": "toggl_list_tags",
+      "group": "Tags",
+      "access": "read",
+      "curated": true,
+      "summary": "List this workspace's tags."
+    },
+    {
+      "name": "toggl_get_dashboard_activity",
+      "group": "Dashboard",
+      "access": "read",
+      "curated": true,
+      "summary": "Read the latest activity of each member in this workspace, up to the 20 latest actions."
+    },
+    {
+      "name": "toggl_export_detailed_report_pdf",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Export the detailed report as a PDF."
+    },
+    {
+      "name": "toggl_export_summary_report",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Export the summary report as a file."
+    },
+    {
+      "name": "toggl_export_summary_report_pdf",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Export the summary report as a PDF."
+    },
+    {
+      "name": "toggl_export_weekly_report",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Export the weekly report as CSV text."
+    },
+    {
+      "name": "toggl_export_weekly_report_pdf",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Export the weekly report as a PDF."
+    },
+    {
+      "name": "toggl_report_client_trends",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "How tracked time per client changes over time."
+    },
+    {
+      "name": "toggl_report_comparative",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Compare two periods of tracked time in this workspace."
+    },
+    {
+      "name": "toggl_report_filter_clients",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "List clients available as report filters."
+    },
+    {
+      "name": "toggl_report_filter_project_groups",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "List project groups available as report filters."
+    },
+    {
+      "name": "toggl_report_filter_project_statuses",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Read the status of the given projects."
+    },
+    {
+      "name": "toggl_report_filter_project_users",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "List project members available as report filters."
+    },
+    {
+      "name": "toggl_report_filter_projects",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "List projects available as report filters, including name, client and billable."
+    },
+    {
+      "name": "toggl_report_filter_task_statuses",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Read the status of the given tasks."
+    },
+    {
+      "name": "toggl_report_filter_tasks",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "List tasks available as report filters."
+    },
+    {
+      "name": "toggl_report_filter_users",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "List people available as report filters."
+    },
+    {
+      "name": "toggl_report_project_profitability",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Project profitability: revenue, labor cost and profit."
+    },
+    {
+      "name": "toggl_report_project_summary",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Total tracked seconds and billable time for one project, for an optional date range."
+    },
+    {
+      "name": "toggl_report_project_trends",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "How tracked time per project changes over time."
+    },
+    {
+      "name": "toggl_report_projects_summary",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Tracked time per person per project, for a date range."
+    },
+    {
+      "name": "toggl_report_search_clients",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Find clients for a report by name or by ids."
+    },
+    {
+      "name": "toggl_report_search_projects",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Find projects for a report by name, ids, client_ids, is_active or is_billable."
+    },
+    {
+      "name": "toggl_report_search_tasks",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Find tasks for a report by name, ids or project_ids."
+    },
+    {
+      "name": "toggl_report_search_users",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Find people for a report by ids."
+    },
+    {
+      "name": "toggl_report_user_trends",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "How tracked time per person changes over time."
+    },
+    {
+      "name": "toggl_apply_promo_code",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Apply a promotion code to the organization's billing."
+    },
+    {
+      "name": "toggl_cancel_subscription",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel the organization's subscription."
+    },
+    {
+      "name": "toggl_cancel_trial",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "End the organization's trial."
+    },
+    {
+      "name": "toggl_change_subscription",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Change the plan or seats of the organization's subscription."
+    },
+    {
+      "name": "toggl_check_trial_opt_in",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "Read whether the organization can start an opt-in trial."
+    },
+    {
+      "name": "toggl_create_billing_customer",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Create the organization's billing details."
+    },
+    {
+      "name": "toggl_create_subscription",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Start a paid Toggl subscription."
+    },
+    {
+      "name": "toggl_download_payment_receipt_pdf",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "Download a Toggl payment receipt as a PDF."
+    },
+    {
+      "name": "toggl_download_purchase_order_pdf",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "Download a Toggl purchase order as a PDF."
+    },
+    {
+      "name": "toggl_download_toggl_invoice_pdf",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "Download an invoice from Toggl to the organization as a PDF."
+    },
+    {
+      "name": "toggl_get_billing_customer",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "Read the organization's billing details: name, email, country, postal code, payment method."
+    },
+    {
+      "name": "toggl_get_failed_payment",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "Read what went wrong with a failed subscription payment."
+    },
+    {
+      "name": "toggl_get_next_invoice_summary",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "Preview the organization's next invoice."
+    },
+    {
+      "name": "toggl_get_organization_plan",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one plan this organization can pick."
+    },
+    {
+      "name": "toggl_get_subscription",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "Read the organization's Toggl subscription: plan, seats, renewal."
+    },
+    {
+      "name": "toggl_get_workspace_subscription",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "Read this workspace's Toggl plan and subscription."
+    },
+    {
+      "name": "toggl_list_all_plans",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "List every Toggl Track plan with its features."
+    },
+    {
+      "name": "toggl_list_organization_plans",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "List the plans this organization can pick, with prices."
+    },
+    {
+      "name": "toggl_list_payment_records",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "List what the organization paid Toggl."
+    },
+    {
+      "name": "toggl_list_public_plans",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "List Toggl Track's public plans and prices."
+    },
+    {
+      "name": "toggl_remove_promo_code",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove the organization's promotion code."
+    },
+    {
+      "name": "toggl_request_plan_upgrade",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Ask the organization's admins to upgrade, for a feature."
+    },
+    {
+      "name": "toggl_send_cancellation_feedback",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Record why the organization cancelled."
+    },
+    {
+      "name": "toggl_start_trial",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Start the 30-day trial of a paid plan for the organization."
+    },
+    {
+      "name": "toggl_start_trial_opt_in",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Start an opt-in trial, when the organization qualifies."
+    },
+    {
+      "name": "toggl_update_billing_customer",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace the billing details."
+    },
+    {
+      "name": "toggl_add_project_group",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Give a group access to a project."
+    },
+    {
+      "name": "toggl_add_project_user",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a person to a project."
+    },
+    {
+      "name": "toggl_bulk_update_project_users",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Change several project members."
+    },
+    {
+      "name": "toggl_bulk_update_projects",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Change several projects at once."
+    },
+    {
+      "name": "toggl_create_track_reminder",
+      "group": "Workspaces",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a reminder for people who tracked too little."
+    },
+    {
+      "name": "toggl_create_workspace",
+      "group": "Workspaces",
+      "access": "write",
+      "curated": false,
+      "summary": "Create another workspace in this organization."
+    },
+    {
+      "name": "toggl_delete_project",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a project for good."
+    },
+    {
+      "name": "toggl_delete_track_reminder",
+      "group": "Workspaces",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a tracking reminder."
+    },
+    {
+      "name": "toggl_delete_workspace_logo",
+      "group": "Workspaces",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove this workspace's logo."
+    },
+    {
+      "name": "toggl_get_ical_feed",
+      "group": "Workspaces",
+      "access": "read",
+      "curated": false,
+      "summary": "Read the iCal feed of the last 14 days of time entries, using the token from a workspace iCal link."
+    },
+    {
+      "name": "toggl_get_project_statistics",
+      "group": "Projects",
+      "access": "read",
+      "curated": false,
+      "summary": "Read a project's statistics."
+    },
+    {
+      "name": "toggl_get_projects_billable_amounts",
+      "group": "Projects",
+      "access": "read",
+      "curated": false,
+      "summary": "Read billable amounts for projects."
+    },
+    {
+      "name": "toggl_get_projects_task_counts",
+      "group": "Projects",
+      "access": "read",
+      "curated": false,
+      "summary": "Count tasks per project."
+    },
+    {
+      "name": "toggl_get_projects_user_counts",
+      "group": "Projects",
+      "access": "read",
+      "curated": false,
+      "summary": "Count members per project."
+    },
+    {
+      "name": "toggl_get_workspace_logo",
+      "group": "Workspaces",
+      "access": "read",
+      "curated": false,
+      "summary": "Read this workspace's logo link."
+    },
+    {
+      "name": "toggl_get_workspace_preferences",
+      "group": "Workspaces",
+      "access": "read",
+      "curated": false,
+      "summary": "Read this workspace's preferences, including whether approvals and expenses are on and the report lock date."
+    },
+    {
+      "name": "toggl_get_workspace_statistics",
+      "group": "Workspaces",
+      "access": "read",
+      "curated": false,
+      "summary": "Read this workspace's counts: admins, groups and members."
+    },
+    {
+      "name": "toggl_link_sso_profile",
+      "group": "Workspaces",
+      "access": "write",
+      "curated": false,
+      "summary": "Link a single sign-on profile to this workspace."
+    },
+    {
+      "name": "toggl_list_linked_sso_profiles",
+      "group": "Workspaces",
+      "access": "read",
+      "curated": false,
+      "summary": "List the single sign-on profiles linked to this workspace."
+    },
+    {
+      "name": "toggl_list_my_projects",
+      "group": "Projects",
+      "access": "read",
+      "curated": false,
+      "summary": "List projects the user can see in this workspace."
+    },
+    {
+      "name": "toggl_list_my_projects_paginated",
+      "group": "Projects",
+      "access": "read",
+      "curated": false,
+      "summary": "List projects the user can see, page by page."
+    },
+    {
+      "name": "toggl_list_my_track_reminders",
+      "group": "Workspaces",
+      "access": "read",
+      "curated": false,
+      "summary": "List the tracking reminders that apply to the signed-in user."
+    },
+    {
+      "name": "toggl_list_my_workspaces",
+      "group": "Workspaces",
+      "access": "read",
+      "curated": false,
+      "summary": "Read this connection's workspace as the user sees it, with its plan and role flags."
+    },
+    {
+      "name": "toggl_list_project_groups",
+      "group": "Projects",
+      "access": "read",
+      "curated": false,
+      "summary": "List which groups are attached to which projects."
+    },
+    {
+      "name": "toggl_list_project_periods",
+      "group": "Projects",
+      "access": "read",
+      "curated": false,
+      "summary": "List the periods of a recurring project."
+    },
+    {
+      "name": "toggl_list_project_templates",
+      "group": "Projects",
+      "access": "read",
+      "curated": false,
+      "summary": "List this workspace's project templates."
+    },
+    {
+      "name": "toggl_list_project_users",
+      "group": "Projects",
+      "access": "read",
+      "curated": false,
+      "summary": "List who is a member of which project in this workspace."
+    },
+    {
+      "name": "toggl_list_project_users_paginated",
+      "group": "Projects",
+      "access": "read",
+      "curated": false,
+      "summary": "List members project by project."
+    },
+    {
+      "name": "toggl_list_track_reminders",
+      "group": "Workspaces",
+      "access": "read",
+      "curated": false,
+      "summary": "List this workspace's reminders to track time."
+    },
+    {
+      "name": "toggl_list_workspace_currencies",
+      "group": "Workspaces",
+      "access": "read",
+      "curated": false,
+      "summary": "List the currencies this workspace can bill in."
+    },
+    {
+      "name": "toggl_list_workspaces_statistics",
+      "group": "Workspaces",
+      "access": "read",
+      "curated": false,
+      "summary": "Read member and admin counts for every workspace in the organization."
+    },
+    {
+      "name": "toggl_pin_project",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Pin or unpin a project for the user."
+    },
+    {
+      "name": "toggl_preview_import_counts",
+      "group": "Workspaces",
+      "access": "read",
+      "curated": false,
+      "summary": "Count what an import from another Toggl Track workspace would bring across, before running it."
+    },
+    {
+      "name": "toggl_remove_project_group",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Take a group's access to a project away."
+    },
+    {
+      "name": "toggl_remove_project_user",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a person from a project."
+    },
+    {
+      "name": "toggl_reset_workspace_ical_token",
+      "group": "Workspaces",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace the user's iCal link for this workspace."
+    },
+    {
+      "name": "toggl_toggle_workspace_ical",
+      "group": "Workspaces",
+      "access": "write",
+      "curated": false,
+      "summary": "Turn the user's iCal link for this workspace on or off."
+    },
+    {
+      "name": "toggl_unlink_sso_profile",
+      "group": "Workspaces",
+      "access": "write",
+      "curated": false,
+      "summary": "Unlink a single sign-on profile from this workspace."
+    },
+    {
+      "name": "toggl_update_project_user",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a project member: manager, rate, labor_cost."
+    },
+    {
+      "name": "toggl_update_track_reminder",
+      "group": "Workspaces",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a tracking reminder."
+    },
+    {
+      "name": "toggl_update_workspace",
+      "group": "Workspaces",
+      "access": "write",
+      "curated": false,
+      "summary": "Change this workspace's settings; send only the fields to change."
+    },
+    {
+      "name": "toggl_update_workspace_preferences",
+      "group": "Workspaces",
+      "access": "write",
+      "curated": false,
+      "summary": "Change this workspace's preferences; send only the fields to change."
+    },
+    {
+      "name": "toggl_upload_workspace_logo",
+      "group": "Workspaces",
+      "access": "write",
+      "curated": false,
+      "summary": "Upload this workspace's logo."
+    },
+    {
+      "name": "toggl_answer_owner_transfer",
+      "group": "Organizations",
+      "access": "write",
+      "curated": false,
+      "summary": "Move an ownership transfer on."
+    },
+    {
+      "name": "toggl_bulk_update_organization_users",
+      "group": "Organizations",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove several people from the organization."
+    },
+    {
+      "name": "toggl_create_organization",
+      "group": "Organizations",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new organization with its first workspace."
+    },
+    {
+      "name": "toggl_get_organization",
+      "group": "Organizations",
+      "access": "read",
+      "curated": false,
+      "summary": "Read the organization that owns this workspace: name, plan, max seats, trial and admin flags."
+    },
+    {
+      "name": "toggl_get_organization_owner",
+      "group": "Organizations",
+      "access": "read",
+      "curated": false,
+      "summary": "Read who owns the organization."
+    },
+    {
+      "name": "toggl_get_organization_segmentation",
+      "group": "Organizations",
+      "access": "read",
+      "curated": false,
+      "summary": "Read the company details on the organization (company size, industry and similar)."
+    },
+    {
+      "name": "toggl_get_owner_transfer",
+      "group": "Organizations",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one ownership transfer."
+    },
+    {
+      "name": "toggl_leave_organization",
+      "group": "Organizations",
+      "access": "write",
+      "curated": false,
+      "summary": "Make the signed-in user leave this organization."
+    },
+    {
+      "name": "toggl_list_audit_logs",
+      "group": "Organizations",
+      "access": "read",
+      "curated": false,
+      "summary": "Read the organization's audit log between from and to (RFC 3339)."
+    },
+    {
+      "name": "toggl_list_my_organizations",
+      "group": "Organizations",
+      "access": "read",
+      "curated": false,
+      "summary": "Read the organization that owns this connection's workspace (name, plan, whether the user is an admin)."
+    },
+    {
+      "name": "toggl_list_organization_roles",
+      "group": "Organizations",
+      "access": "read",
+      "curated": false,
+      "summary": "List the organization's roles."
+    },
+    {
+      "name": "toggl_list_organization_users",
+      "group": "Organizations",
+      "access": "read",
+      "curated": false,
+      "summary": "List the organization's people."
+    },
+    {
+      "name": "toggl_list_organization_users_detailed",
+      "group": "Organizations",
+      "access": "read",
+      "curated": false,
+      "summary": "List the organization's people with their workspaces and groups."
+    },
+    {
+      "name": "toggl_list_owner_transfers",
+      "group": "Organizations",
+      "access": "read",
+      "curated": false,
+      "summary": "List ownership transfers."
+    },
+    {
+      "name": "toggl_request_slack_integration",
+      "group": "Organizations",
+      "access": "write",
+      "curated": false,
+      "summary": "Ask the organization's admins to turn on the Slack integration."
+    },
+    {
+      "name": "toggl_start_owner_transfer",
+      "group": "Organizations",
+      "access": "write",
+      "curated": false,
+      "summary": "Start handing the organization to a new owner."
+    },
+    {
+      "name": "toggl_update_organization",
+      "group": "Organizations",
+      "access": "write",
+      "curated": false,
+      "summary": "Rename the organization."
+    },
+    {
+      "name": "toggl_update_organization_segmentation",
+      "group": "Organizations",
+      "access": "write",
+      "curated": false,
+      "summary": "Change the company details on the organization."
+    },
+    {
+      "name": "toggl_update_organization_user",
+      "group": "Organizations",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a person in the organization: name, email, role_id, organization_admin, inactive, groups, workspaces."
+    },
+    {
+      "name": "toggl_answer_time_entry_invitation",
+      "group": "Time entries",
+      "access": "write",
+      "curated": false,
+      "summary": "Accept or reject a shared time entry."
+    },
+    {
+      "name": "toggl_get_time_entries_checklist",
+      "group": "Time entries",
+      "access": "read",
+      "curated": false,
+      "summary": "Read the checklist Toggl shows new users about their first time entries."
+    },
+    {
+      "name": "toggl_get_time_entries_sharing",
+      "group": "Time entries",
+      "access": "read",
+      "curated": false,
+      "summary": "Read who the given time entries are shared with."
+    },
+    {
+      "name": "toggl_get_time_entry_constraints",
+      "group": "Time entries",
+      "access": "read",
+      "curated": false,
+      "summary": "Read the rules a time entry must meet in this workspace: required description, project, task or tag."
+    },
+    {
+      "name": "toggl_list_time_entry_invitations",
+      "group": "Time entries",
+      "access": "read",
+      "curated": false,
+      "summary": "List time entries other people shared with the user that wait for an answer."
+    },
+    {
+      "name": "toggl_set_time_entry_constraints",
+      "group": "Time entries",
+      "access": "write",
+      "curated": false,
+      "summary": "Set the rules every time entry must meet in this workspace."
+    },
+    {
+      "name": "toggl_check_session",
+      "group": "User",
+      "access": "read",
+      "curated": false,
+      "summary": "Check that the API token still works."
+    },
+    {
+      "name": "toggl_delete_avatar",
+      "group": "User",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove the user's profile picture."
+    },
+    {
+      "name": "toggl_disable_product_emails",
+      "group": "User",
+      "access": "write",
+      "curated": false,
+      "summary": "Turn off product emails using the code from an email's unsubscribe link."
+    },
+    {
+      "name": "toggl_disable_weekly_report_emails",
+      "group": "User",
+      "access": "write",
+      "curated": false,
+      "summary": "Turn off the weekly report email using the code from that email's link."
+    },
+    {
+      "name": "toggl_get_my_flags",
+      "group": "User",
+      "access": "read",
+      "curated": false,
+      "summary": "Read the free-form flags stored on the user (app state, key and value pairs)."
+    },
+    {
+      "name": "toggl_get_my_location",
+      "group": "User",
+      "access": "read",
+      "curated": false,
+      "summary": "Read the country and region Toggl infers from the caller's IP address."
+    },
+    {
+      "name": "toggl_get_my_user_id",
+      "group": "User",
+      "access": "read",
+      "curated": false,
+      "summary": "Read only the signed-in user's numeric id."
+    },
+    {
+      "name": "toggl_get_web_timer",
+      "group": "User",
+      "access": "read",
+      "curated": false,
+      "summary": "Read the web timer state Toggl keeps for this user."
+    },
+    {
+      "name": "toggl_list_my_features",
+      "group": "User",
+      "access": "read",
+      "curated": false,
+      "summary": "List which paid features are enabled in each of the user's workspaces."
+    },
+    {
+      "name": "toggl_send_feedback",
+      "group": "User",
+      "access": "write",
+      "curated": false,
+      "summary": "Send feedback to Toggl's team."
+    },
+    {
+      "name": "toggl_set_my_flags",
+      "group": "User",
+      "access": "write",
+      "curated": false,
+      "summary": "Store free-form flags on the user: at most 4 per request and 128 in total; keys up to 32 characters, values up to 64."
+    },
+    {
+      "name": "toggl_update_me",
+      "group": "User",
+      "access": "write",
+      "curated": false,
+      "summary": "Change the signed-in user's profile: fullname, email, timezone, beginning_of_week (0 is Sunday), country_id, default_workspace_id."
+    },
+    {
+      "name": "toggl_upload_avatar",
+      "group": "User",
+      "access": "write",
+      "curated": false,
+      "summary": "Upload the user's profile picture."
+    },
+    {
+      "name": "toggl_use_gravatar",
+      "group": "User",
+      "access": "write",
+      "curated": false,
+      "summary": "Use the Gravatar for the user's email as their profile picture."
+    },
+    {
+      "name": "toggl_bulk_delete_saved_reports",
+      "group": "Saved reports",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete several saved reports."
+    },
+    {
+      "name": "toggl_create_saved_report",
+      "group": "Saved reports",
+      "access": "write",
+      "curated": false,
+      "summary": "Save a report so it can be opened again or shared."
+    },
+    {
+      "name": "toggl_create_scheduled_report",
+      "group": "Saved reports",
+      "access": "write",
+      "curated": false,
+      "summary": "Email a saved report on a schedule."
+    },
+    {
+      "name": "toggl_delete_calendar_integration",
+      "group": "Calendar",
+      "access": "write",
+      "curated": false,
+      "summary": "Disconnect a calendar from Toggl."
+    },
+    {
+      "name": "toggl_delete_saved_report",
+      "group": "Saved reports",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a saved report."
+    },
+    {
+      "name": "toggl_delete_scheduled_report",
+      "group": "Saved reports",
+      "access": "write",
+      "curated": false,
+      "summary": "Stop a scheduled report."
+    },
+    {
+      "name": "toggl_export_saved_report_csv",
+      "group": "Saved reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Export a saved report as CSV text."
+    },
+    {
+      "name": "toggl_export_saved_report_pdf",
+      "group": "Saved reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Export a saved report as a PDF."
+    },
+    {
+      "name": "toggl_export_saved_report_xlsx",
+      "group": "Saved reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Export a saved report as an Excel file."
+    },
+    {
+      "name": "toggl_get_calendar_event_suggestion",
+      "group": "Calendar",
+      "access": "read",
+      "curated": false,
+      "summary": "Read Toggl's suggested project and description for one calendar event."
+    },
+    {
+      "name": "toggl_get_calendar_events_suggestions",
+      "group": "Calendar",
+      "access": "read",
+      "curated": false,
+      "summary": "Read Toggl's suggested project and description for several calendar events."
+    },
+    {
+      "name": "toggl_get_calendar_setup_link",
+      "group": "Calendar",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the link a person opens to connect a calendar to Toggl."
+    },
+    {
+      "name": "toggl_get_saved_report",
+      "group": "Saved reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Read a saved report's definition."
+    },
+    {
+      "name": "toggl_list_calendar_event_attendees",
+      "group": "Calendar",
+      "access": "read",
+      "curated": false,
+      "summary": "List who attends a calendar event."
+    },
+    {
+      "name": "toggl_list_calendar_events",
+      "group": "Calendar",
+      "access": "read",
+      "curated": false,
+      "summary": "List the user's calendar events from the selected calendars."
+    },
+    {
+      "name": "toggl_list_calendar_integrations",
+      "group": "Calendar",
+      "access": "read",
+      "curated": false,
+      "summary": "List the calendars the user connected to Toggl (Google or Outlook)."
+    },
+    {
+      "name": "toggl_list_calendars",
+      "group": "Calendar",
+      "access": "read",
+      "curated": false,
+      "summary": "List the user's calendars across connected integrations."
+    },
+    {
+      "name": "toggl_list_integration_calendars",
+      "group": "Calendar",
+      "access": "read",
+      "curated": false,
+      "summary": "List the calendars of one integration."
+    },
+    {
+      "name": "toggl_list_saved_reports",
+      "group": "Saved reports",
+      "access": "read",
+      "curated": false,
+      "summary": "List saved reports in this workspace."
+    },
+    {
+      "name": "toggl_list_scheduled_reports",
+      "group": "Saved reports",
+      "access": "read",
+      "curated": false,
+      "summary": "List reports that email themselves on a schedule."
+    },
+    {
+      "name": "toggl_list_selected_calendars",
+      "group": "Calendar",
+      "access": "read",
+      "curated": false,
+      "summary": "List the calendars the user chose to show in Toggl."
+    },
+    {
+      "name": "toggl_load_saved_report",
+      "group": "Saved reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Run a saved report by its token, from list_saved_reports."
+    },
+    {
+      "name": "toggl_refresh_calendar_events",
+      "group": "Calendar",
+      "access": "write",
+      "curated": false,
+      "summary": "Refresh events from the selected calendars."
+    },
+    {
+      "name": "toggl_refresh_integration_calendars",
+      "group": "Calendar",
+      "access": "write",
+      "curated": false,
+      "summary": "Refresh an integration's calendar list from Google or Outlook."
+    },
+    {
+      "name": "toggl_set_calendar_selected",
+      "group": "Calendar",
+      "access": "write",
+      "curated": false,
+      "summary": "Choose whether a calendar shows in Toggl."
+    },
+    {
+      "name": "toggl_update_calendar_integration",
+      "group": "Calendar",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a connected calendar integration."
+    },
+    {
+      "name": "toggl_update_saved_report",
+      "group": "Saved reports",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a saved report; regenerate_token=true replaces its share link."
+    },
+    {
+      "name": "toggl_update_saved_reports",
+      "group": "Saved reports",
+      "access": "write",
+      "curated": false,
+      "summary": "Change several saved reports."
+    },
+    {
+      "name": "toggl_archive_client",
+      "group": "Clients",
+      "access": "write",
+      "curated": false,
+      "summary": "Archive a client and its projects."
+    },
+    {
+      "name": "toggl_archive_clients",
+      "group": "Clients",
+      "access": "write",
+      "curated": false,
+      "summary": "Archive several clients."
+    },
+    {
+      "name": "toggl_create_timesheet_setup",
+      "group": "Approvals",
+      "access": "write",
+      "curated": false,
+      "summary": "Set up timesheets for people: member_ids, approver_ids or approver_id, periodicity, start_date."
+    },
+    {
+      "name": "toggl_delete_client",
+      "group": "Clients",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a client for good."
+    },
+    {
+      "name": "toggl_delete_clients",
+      "group": "Clients",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete several clients for good."
+    },
+    {
+      "name": "toggl_delete_timesheet_setup",
+      "group": "Approvals",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a timesheet setup."
+    },
+    {
+      "name": "toggl_get_client",
+      "group": "Clients",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one client by id."
+    },
+    {
+      "name": "toggl_get_timesheet_history",
+      "group": "Approvals",
+      "access": "read",
+      "curated": false,
+      "summary": "Read who did what to a timesheet, and when."
+    },
+    {
+      "name": "toggl_get_timesheets_hours",
+      "group": "Approvals",
+      "access": "read",
+      "curated": false,
+      "summary": "Read working hours and tracked hours for timesheets."
+    },
+    {
+      "name": "toggl_list_clients_by_ids",
+      "group": "Clients",
+      "access": "read",
+      "curated": false,
+      "summary": "Read several clients by id."
+    },
+    {
+      "name": "toggl_list_my_clients",
+      "group": "Clients",
+      "access": "read",
+      "curated": false,
+      "summary": "List clients the user can see in this workspace, from the user's own list."
+    },
+    {
+      "name": "toggl_list_my_timesheets",
+      "group": "Approvals",
+      "access": "read",
+      "curated": false,
+      "summary": "List the signed-in user's own timesheets for approval, in this workspace."
+    },
+    {
+      "name": "toggl_list_timesheet_setups",
+      "group": "Approvals",
+      "access": "read",
+      "curated": false,
+      "summary": "List who submits timesheets to whom in this workspace."
+    },
+    {
+      "name": "toggl_list_timesheet_time_entries",
+      "group": "Approvals",
+      "access": "read",
+      "curated": false,
+      "summary": "List the time entries in one timesheet."
+    },
+    {
+      "name": "toggl_restore_client",
+      "group": "Clients",
+      "access": "write",
+      "curated": false,
+      "summary": "Bring an archived client back."
+    },
+    {
+      "name": "toggl_update_timesheet",
+      "group": "Approvals",
+      "access": "write",
+      "curated": false,
+      "summary": "Change the status of one timesheet."
+    },
+    {
+      "name": "toggl_update_timesheet_setup",
+      "group": "Approvals",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a timesheet setup: approvers, reminders, end_date."
+    },
+    {
+      "name": "toggl_update_timesheets",
+      "group": "Approvals",
+      "access": "write",
+      "curated": false,
+      "summary": "Change the status of several timesheets."
+    },
+    {
+      "name": "toggl_bulk_update_tasks",
+      "group": "Tasks",
+      "access": "write",
+      "curated": false,
+      "summary": "Change several tasks of a project."
+    },
+    {
+      "name": "toggl_create_my_favorite",
+      "group": "Favorites",
+      "access": "write",
+      "curated": false,
+      "summary": "Save a favorite time entry shortcut for the user: description, project_id, task_id, tag_ids, billable."
+    },
+    {
+      "name": "toggl_create_workspace_favorite",
+      "group": "Favorites",
+      "access": "write",
+      "curated": false,
+      "summary": "Save a favorite time entry shortcut in this workspace."
+    },
+    {
+      "name": "toggl_delete_my_favorite",
+      "group": "Favorites",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete one of the user's favorites."
+    },
+    {
+      "name": "toggl_delete_task",
+      "group": "Tasks",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a task for good."
+    },
+    {
+      "name": "toggl_delete_webhook_subscription",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a webhook."
+    },
+    {
+      "name": "toggl_delete_workspace_favorite",
+      "group": "Favorites",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a favorite in this workspace."
+    },
+    {
+      "name": "toggl_get_task",
+      "group": "Tasks",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one task by id."
+    },
+    {
+      "name": "toggl_get_webhook_limits",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Read how many webhooks and events per webhook this workspace's plan allows: Free 1 and 3, Starter 2 and 6, Premium 3 and 12."
+    },
+    {
+      "name": "toggl_get_webhooks_status",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Check whether Toggl's webhook service is up."
+    },
+    {
+      "name": "toggl_list_my_favorites",
+      "group": "Favorites",
+      "access": "read",
+      "curated": false,
+      "summary": "List the user's favorite time entry shortcuts."
+    },
+    {
+      "name": "toggl_list_my_tasks",
+      "group": "Tasks",
+      "access": "read",
+      "curated": false,
+      "summary": "List tasks the user can see in this workspace."
+    },
+    {
+      "name": "toggl_list_tasks_by_ids",
+      "group": "Tasks",
+      "access": "read",
+      "curated": false,
+      "summary": "Read tasks by id or by project."
+    },
+    {
+      "name": "toggl_list_webhook_event_filters",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "List what can trigger a webhook: each entity (time_entry, project, client, tag, task...) and its actions (created, updated, deleted)."
+    },
+    {
+      "name": "toggl_list_workspace_favorites",
+      "group": "Favorites",
+      "access": "read",
+      "curated": false,
+      "summary": "List the favorite time entry shortcuts for this workspace."
+    },
+    {
+      "name": "toggl_list_workspace_tasks_basic",
+      "group": "Tasks",
+      "access": "read",
+      "curated": false,
+      "summary": "List tasks across the workspace with fewer fields: faster for finding an id."
+    },
+    {
+      "name": "toggl_ping_webhook_subscription",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Send a test event to a webhook's URL."
+    },
+    {
+      "name": "toggl_set_webhook_subscription_enabled",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Turn a webhook on or off."
+    },
+    {
+      "name": "toggl_suggest_my_favorites",
+      "group": "Favorites",
+      "access": "write",
+      "curated": false,
+      "summary": "Ask Toggl to suggest favorites from the user's recent time entries."
+    },
+    {
+      "name": "toggl_suggest_workspace_favorites",
+      "group": "Favorites",
+      "access": "write",
+      "curated": false,
+      "summary": "Ask Toggl to suggest favorites for this workspace from recent time entries."
+    },
+    {
+      "name": "toggl_update_my_favorites",
+      "group": "Favorites",
+      "access": "write",
+      "curated": false,
+      "summary": "Change the user's favorites (their description, project, task, tags, billable flag or rank)."
+    },
+    {
+      "name": "toggl_update_webhook_subscription",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace a webhook: url_callback, description, event_filters, enabled and secret."
+    },
+    {
+      "name": "toggl_update_workspace_favorites",
+      "group": "Favorites",
+      "access": "write",
+      "curated": false,
+      "summary": "Change favorites in this workspace."
+    },
+    {
+      "name": "toggl_validate_webhook_subscription",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Confirm a webhook with the validation_code from its ping event."
+    },
+    {
+      "name": "toggl_create_organization_group",
+      "group": "Groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a group."
+    },
+    {
+      "name": "toggl_create_workspace_group",
+      "group": "Groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a group in this workspace."
+    },
+    {
+      "name": "toggl_delete_organization_group",
+      "group": "Groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a group."
+    },
+    {
+      "name": "toggl_delete_workspace_group",
+      "group": "Groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a group from this workspace."
+    },
+    {
+      "name": "toggl_list_org_workspace_groups",
+      "group": "Groups",
+      "access": "read",
+      "curated": false,
+      "summary": "List the groups in this workspace, with their people."
+    },
+    {
+      "name": "toggl_list_organization_groups",
+      "group": "Groups",
+      "access": "read",
+      "curated": false,
+      "summary": "List the organization's groups with their people and workspaces."
+    },
+    {
+      "name": "toggl_patch_organization_group",
+      "group": "Groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Change part of a group."
+    },
+    {
+      "name": "toggl_update_organization_group",
+      "group": "Groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace a group's name, people and workspaces."
+    },
+    {
+      "name": "toggl_update_workspace_group",
+      "group": "Groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Rename a group in this workspace."
+    },
+    {
+      "name": "toggl_bulk_update_org_workspace_users",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove several people from this workspace."
+    },
+    {
+      "name": "toggl_list_org_workspace_users",
+      "group": "Users",
+      "access": "read",
+      "curated": false,
+      "summary": "List this workspace's people from the organization's side."
+    },
+    {
+      "name": "toggl_list_workspace_memberships",
+      "group": "Users",
+      "access": "read",
+      "curated": false,
+      "summary": "List workspace memberships: each has its own id (workspace_user_id), role, admin flag, rate and working hours."
+    },
+    {
+      "name": "toggl_list_workspace_users_by_ids",
+      "group": "Users",
+      "access": "read",
+      "curated": false,
+      "summary": "Read several people in this workspace by user id."
+    },
+    {
+      "name": "toggl_remove_workspace_member",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a person from this workspace."
+    },
+    {
+      "name": "toggl_update_workspace_membership",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a membership: admin, role_id, inactive, rate, labor_cost, working_hours_in_minutes."
+    },
+    {
+      "name": "toggl_update_workspace_user_details",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a person's details in this workspace."
+    },
+    {
+      "name": "toggl_bulk_delete_tags",
+      "group": "Tags",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete several tags."
+    },
+    {
+      "name": "toggl_create_goal",
+      "group": "Goals",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a tracking goal."
+    },
+    {
+      "name": "toggl_delete_goal",
+      "group": "Goals",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a goal."
+    },
+    {
+      "name": "toggl_delete_tag",
+      "group": "Tags",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a tag."
+    },
+    {
+      "name": "toggl_download_my_data_export",
+      "group": "Exports",
+      "access": "read",
+      "curated": false,
+      "summary": "Download a finished data export of the user's own data, as a zip."
+    },
+    {
+      "name": "toggl_download_workspace_export",
+      "group": "Exports",
+      "access": "read",
+      "curated": false,
+      "summary": "Download a finished workspace data export, as a zip."
+    },
+    {
+      "name": "toggl_get_api_status",
+      "group": "Reference",
+      "access": "read",
+      "curated": false,
+      "summary": "Check whether Toggl's API is up."
+    },
+    {
+      "name": "toggl_get_goal",
+      "group": "Goals",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one goal, with progress."
+    },
+    {
+      "name": "toggl_list_countries",
+      "group": "Reference",
+      "access": "read",
+      "curated": false,
+      "summary": "List countries with their ids, for country_id on the profile and billing."
+    },
+    {
+      "name": "toggl_list_country_subdivisions",
+      "group": "Reference",
+      "access": "read",
+      "curated": false,
+      "summary": "List a country's states or regions."
+    },
+    {
+      "name": "toggl_list_currencies",
+      "group": "Reference",
+      "access": "read",
+      "curated": false,
+      "summary": "List the currencies Toggl supports."
+    },
+    {
+      "name": "toggl_list_goals",
+      "group": "Goals",
+      "access": "read",
+      "curated": false,
+      "summary": "List tracking goals in this workspace."
+    },
+    {
+      "name": "toggl_list_my_data_exports",
+      "group": "Exports",
+      "access": "read",
+      "curated": false,
+      "summary": "List the user's own data export requests with their status and uuid."
+    },
+    {
+      "name": "toggl_list_my_goals",
+      "group": "Goals",
+      "access": "read",
+      "curated": false,
+      "summary": "List the signed-in user's own goals across workspaces."
+    },
+    {
+      "name": "toggl_list_my_tags",
+      "group": "Tags",
+      "access": "read",
+      "curated": false,
+      "summary": "List tags the user can see in this workspace."
+    },
+    {
+      "name": "toggl_list_timezone_offsets",
+      "group": "Reference",
+      "access": "read",
+      "curated": false,
+      "summary": "List timezones with their UTC offsets."
+    },
+    {
+      "name": "toggl_list_timezones",
+      "group": "Reference",
+      "access": "read",
+      "curated": false,
+      "summary": "List the timezone names Toggl accepts, for the user's profile."
+    },
+    {
+      "name": "toggl_list_workspace_exports",
+      "group": "Exports",
+      "access": "read",
+      "curated": false,
+      "summary": "List this workspace's data export requests with status and uuid."
+    },
+    {
+      "name": "toggl_request_my_data_export",
+      "group": "Exports",
+      "access": "write",
+      "curated": false,
+      "summary": "Request an export of the user's own data."
+    },
+    {
+      "name": "toggl_request_workspace_export",
+      "group": "Exports",
+      "access": "write",
+      "curated": false,
+      "summary": "Request an export of this workspace's data."
+    },
+    {
+      "name": "toggl_update_goal",
+      "group": "Goals",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a goal; send only the fields to change."
+    },
+    {
+      "name": "toggl_update_tag",
+      "group": "Tags",
+      "access": "write",
+      "curated": false,
+      "summary": "Rename a tag."
+    },
+    {
+      "name": "toggl_accept_invitation",
+      "group": "Invitations",
+      "access": "write",
+      "curated": false,
+      "summary": "Accept an invitation to join an organization, using the code in its link."
+    },
+    {
+      "name": "toggl_create_alert",
+      "group": "Alerts",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a project alert."
+    },
+    {
+      "name": "toggl_delete_alert",
+      "group": "Alerts",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a project alert."
+    },
+    {
+      "name": "toggl_get_invitation",
+      "group": "Invitations",
+      "access": "read",
+      "curated": false,
+      "summary": "Read an invitation by the code in its link."
+    },
+    {
+      "name": "toggl_invite_users",
+      "group": "Invitations",
+      "access": "write",
+      "curated": false,
+      "summary": "Invite people by email."
+    },
+    {
+      "name": "toggl_list_alert_deliveries",
+      "group": "Alerts",
+      "access": "read",
+      "curated": false,
+      "summary": "List when a project alert fired."
+    },
+    {
+      "name": "toggl_list_alerts",
+      "group": "Alerts",
+      "access": "read",
+      "curated": false,
+      "summary": "List this workspace's project alerts (a warning when a project nears its estimate)."
+    },
+    {
+      "name": "toggl_reject_invitation",
+      "group": "Invitations",
+      "access": "write",
+      "curated": false,
+      "summary": "Reject an invitation to join an organization, using the code in its link."
+    },
+    {
+      "name": "toggl_resend_invitation",
+      "group": "Invitations",
+      "access": "write",
+      "curated": false,
+      "summary": "Send an invitation email again."
+    },
+    {
+      "name": "toggl_update_alert",
+      "group": "Alerts",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a project alert."
+    },
+    {
+      "name": "toggl_create_invoice",
+      "group": "Invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a client invoice in this workspace: date, due_date, currency, items, taxes, billing_address, message."
+    },
+    {
+      "name": "toggl_delete_invoice",
+      "group": "Invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a client invoice."
+    },
+    {
+      "name": "toggl_download_invoice_pdf",
+      "group": "Invoices",
+      "access": "read",
+      "curated": false,
+      "summary": "Download a client invoice as a PDF."
+    },
+    {
+      "name": "toggl_export_insights_employee_profitability",
+      "group": "Insights",
+      "access": "read",
+      "curated": false,
+      "summary": "Export employee profitability as a file."
+    },
+    {
+      "name": "toggl_export_insights_project_profitability",
+      "group": "Insights",
+      "access": "read",
+      "curated": false,
+      "summary": "Export project profitability as a file."
+    },
+    {
+      "name": "toggl_export_insights_project_trends",
+      "group": "Insights",
+      "access": "read",
+      "curated": false,
+      "summary": "Export project trends as a file."
+    },
+    {
+      "name": "toggl_get_my_client_preferences",
+      "group": "Preferences",
+      "access": "read",
+      "curated": false,
+      "summary": "Read the user's preferences for one Toggl app."
+    },
+    {
+      "name": "toggl_get_my_preferences",
+      "group": "Preferences",
+      "access": "read",
+      "curated": false,
+      "summary": "Read the user's Toggl preferences: date format, time format, duration format, start page and more."
+    },
+    {
+      "name": "toggl_insights_project_trends",
+      "group": "Insights",
+      "access": "read",
+      "curated": false,
+      "summary": "Project insights: tracked time and earnings against an earlier period."
+    },
+    {
+      "name": "toggl_list_invoices",
+      "group": "Invoices",
+      "access": "read",
+      "curated": false,
+      "summary": "List the invoices made for clients in this workspace."
+    },
+    {
+      "name": "toggl_update_my_client_preferences",
+      "group": "Preferences",
+      "access": "write",
+      "curated": false,
+      "summary": "Change the user's preferences for one Toggl app."
+    },
+    {
+      "name": "toggl_update_my_preferences",
+      "group": "Preferences",
+      "access": "write",
+      "curated": false,
+      "summary": "Change the user's preferences."
+    },
+    {
+      "name": "toggl_delete_timeline",
+      "group": "Timeline",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete all of the user's activity timeline data, for good."
+    },
+    {
+      "name": "toggl_get_dashboard_most_active",
+      "group": "Dashboard",
+      "access": "read",
+      "curated": false,
+      "summary": "Read the top 5 members who tracked the most in the last 7 days."
+    },
+    {
+      "name": "toggl_get_dashboard_top_activity",
+      "group": "Dashboard",
+      "access": "read",
+      "curated": false,
+      "summary": "Read the top recent activity in this workspace."
+    },
+    {
+      "name": "toggl_list_timeline_events",
+      "group": "Timeline",
+      "access": "read",
+      "curated": false,
+      "summary": "Read the desktop app's recorded activity timeline (apps and window titles)."
+    },
+    {
+      "name": "toggl_save_timeline_events",
+      "group": "Timeline",
+      "access": "write",
+      "curated": false,
+      "summary": "Save activity timeline events: a list of { title, filename, start_time, end_time, idle, desktop_id }."
+    },
+    {
+      "name": "toggl_create_rate",
+      "group": "Rates",
+      "access": "write",
+      "curated": false,
+      "summary": "Set a rate."
+    },
+    {
+      "name": "toggl_list_expenses",
+      "group": "Expenses",
+      "access": "read",
+      "curated": false,
+      "summary": "List work expenses in this workspace."
+    },
+    {
+      "name": "toggl_list_rates",
+      "group": "Rates",
+      "access": "read",
+      "curated": false,
+      "summary": "Read rate history for a level: workspace, project, task or user."
+    },
+    {
+      "name": "toggl_upload_expense",
+      "group": "Expenses",
+      "access": "write",
+      "curated": false,
+      "summary": "Upload an expense receipt."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Time entry created",
+      "description": "Someone starts a timer or adds time in the workspace."
+    },
+    {
+      "label": "Time entry updated",
+      "description": "A time entry changes, including a timer being stopped."
+    },
+    {
+      "label": "Time entry deleted",
+      "description": "A time entry is deleted."
+    },
+    {
+      "label": "Project created",
+      "description": "A new project is added to the workspace."
+    },
+    {
+      "label": "Project updated",
+      "description": "A project's name, client, rate, estimate or status changes."
+    },
+    {
+      "label": "Project deleted",
+      "description": "A project is deleted."
+    },
+    {
+      "label": "Project member added",
+      "description": "A person is added to a project."
+    },
+    {
+      "label": "Project member removed",
+      "description": "A person is taken off a project."
+    },
+    {
+      "label": "Group added to project",
+      "description": "A group is given access to a project."
+    },
+    {
+      "label": "Client created",
+      "description": "A new client is added to the workspace."
+    },
+    {
+      "label": "Client updated",
+      "description": "A client's details change."
+    },
+    {
+      "label": "Client deleted",
+      "description": "A client is deleted."
+    }
+  ],
+  "fields": [
+    {
+      "label": "API token",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://engineering.toggl.com/docs/track/authentication/",
+  "prompts": [
+    {
+      "prompt": "Start a timer for the Acme website project called homepage review",
+      "tools": [
+        "start_timer"
+      ],
+      "answer": "Done. A timer is running now for the Acme website project, titled homepage review. It started a moment ago and will keep counting until you stop it."
+    },
+    {
+      "prompt": "Stop whatever timer I have running and tell me how long it ran",
+      "tools": [
+        "stop_timer"
+      ],
+      "answer": "Done. Your timer is stopped. It was running for 1 hour 47 minutes on homepage review for the Acme website project, and the entry is saved in today's time."
+    },
+    {
+      "prompt": "Add two hours on Acme yesterday from 9am for the client workshop",
+      "tools": [
+        "log_time"
+      ],
+      "answer": "Done. Two hours were logged on Acme for yesterday from 9:00 to 11:00 AM, with the description client workshop. Yesterday's total for Acme is now 5 hours 30 minutes."
+    },
+    {
+      "prompt": "How many hours did we spend on each client last month, and who did the work?",
+      "tools": [
+        "time_summary"
+      ]
+    },
+    {
+      "prompt": "List everything Priya tracked last week with descriptions, as a table",
+      "tools": [
+        "list_workspace_users",
+        "report_detailed"
+      ]
+    },
+    {
+      "prompt": "Mark all of yesterday's entries on the Acme project as billable",
+      "tools": [
+        "report_detailed",
+        "bulk_update_time_entries"
+      ]
+    },
+    {
+      "prompt": "Which timesheets are waiting for approval, and approve the ones for this week",
+      "tools": [
+        "list_timesheets",
+        "update_timesheet"
+      ]
+    },
+    {
+      "prompt": "Send a webhook to my URL whenever a time entry is created",
+      "tools": [
+        "create_webhook_subscription",
+        "ping_webhook_subscription",
+        "validate_webhook_subscription"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Toggl Track?",
+      "a": "Yes. Awwtomation hosts a Toggl Track MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Toggl Track to Claude?",
+      "a": "Connect Toggl Track in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Toggl Track with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Toggl Track. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Toggl Track?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What does Awwtomation need to connect Toggl Track?",
+      "a": "One API token. It is at the bottom of your Toggl Track profile, on every plan including the free one. Paste it into Awwtomation, then choose which workspace the connection is for. There is no OAuth app, redirect URL or review, and the token is stored encrypted and used only on Awwtomation's servers."
+    },
+    {
+      "q": "Can I connect more than one Toggl Track workspace?",
+      "a": "Yes. After the token is checked, Awwtomation lists every workspace it reaches and you put each one in its own Awwtomation workspace, which suits an agency running clients apart. A connection only reaches its own workspace: a request naming another one is refused before anything is sent, and lists of your own entries show that workspace only."
+    },
+    {
+      "q": "Does Toggl limit how much the AI can do?",
+      "a": "Yes. Toggl allows 30 API requests an hour on Free, 240 on Starter and 600 on Premium, per user per organization, and 30 an hour for requests about your own user data. The tools are built to spend few requests: one report returns what would take many lists, and when the limit is reached the AI is told to wait and how to check when it clears."
+    }
+  ]
+}

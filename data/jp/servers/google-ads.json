@@ -1,0 +1,82 @@
+{
+  "slug": "google-ads",
+  "jaPath": "/jp/google-ads-mcp/",
+  "seoTitle": "Google Ads MCPサーバー：Google広告をClaudeで運用",
+  "description": "Google Ads（Google広告）のキャンペーン、予算、キーワード、GAQLレポートをClaudeやChatGPTから扱えるMCPサーバーです。MCC配下の複数アカウントにも1回の認可で届きます。",
+  "h1": "Google Ads MCPサーバー",
+  "tagline": "MCC配下のアカウント全体で、キャンペーン、予算、キーワード、広告、コンバージョンアクション、GAQLレポートをAIから扱えます。",
+  "heroSub": "GAQLクエリで広告費とコンバージョンを取り出し、予算を使いすぎているキャンペーンを止め、除外キーワードを足し、効果が見込める最適化案だけを適用する。1つのログインで届くすべてのアカウントで、これをチャットから行えます。",
+  "answer": "Google Ads MCPサーバーは、Google広告のレポートや入稿操作をClaudeやChatGPTから呼び出せるようにするものです。Awwtomationでは自分のOAuthクライアントと開発者トークンでGoogle Adsを認可し、AIクライアントにhttps://app.awwtomation.com/mcpを追加すると、21のGoogle Adsツールが使えます。最初は読み取り専用です。",
+  "intro": [
+    "レポートのクエリ、変更（mutate）、アカウントの呼び出しを21ツールにまとめています。読み取り7、書き込み14で、すべて最初から読み込まれます。キャンペーンの状態変化や広告の不承認、日次の広告費の急増など14種類の変化もAwwtomationが監視できます。",
+    "広告運用者や代理店の担当者なら、複数アカウントの週次実績の集計、CPAの悪いキャンペーンの停止、新規キャンペーンの組み立てをチャットで進められます。GA4やShopifyの接続と合わせれば、広告費と売上を同じ回答で比べられます。"
+  ],
+  "connectStep": "自分のOAuth Client ID、OAuth Client Secret、Developer Token（開発者トークン）を入力し、Googleで一度認可します。そのあと接続するアカウントと、それぞれを入れるワークスペースを選びます。MCC（クライアントセンター）の階層は自動で解決されます。",
+  "boundaryStep": "AIと稼働中のアカウントの間に確認の段階はありません。予算の変更もキャンペーンの一時停止も最適化案の適用も、AIが呼び出したその場で本番に反映されます。Awwtomationの同意画面でGoogle Adsを選ぶのは広告費を任せるAIクライアントだけにしてください。チームメンバーは読み取り専用から始まります。",
+  "groups": {
+    "Account": "アカウント",
+    "Ads": "広告",
+    "Campaigns": "キャンペーン",
+    "Keywords": "キーワード",
+    "Metadata": "メタデータ",
+    "Planning": "プランニング",
+    "Recommendations": "最適化案",
+    "Reporting": "レポート",
+    "Ad groups": "広告グループ",
+    "Assets": "アセット",
+    "Conversions": "コンバージョン",
+    "Mutate": "一括変更"
+  },
+  "prompts": [
+    {
+      "prompt": "全アカウントの先週の広告費、クリック、コンバージョンをキャンペーン別に出してください。",
+      "tools": ["list_accessible_customers", "search_stream"],
+      "answer": "先週は3アカウント合計で広告費$12,840、クリック9,620、コンバージョン412でした。最も効率が良いのはコンバージョン単価$14のBrand Searchで、Spring Displayは$2,100を使ってコンバージョンが6件にとどまりました。"
+    },
+    {
+      "prompt": "CPAが$80を超えているキャンペーンを止めて、日予算を半分にしてください。",
+      "tools": ["search", "mutate_campaigns", "mutate_campaign_budgets"],
+      "answer": "CPAが$80を超えていた4キャンペーンを一時停止し、日予算を$30、$45、$60、$100に半減しました。最も悪かったのはGeneric DisplayのCPA $134です。"
+    },
+    {
+      "prompt": "春のセール用に、日予算$200の検索キャンペーンを作ってください。",
+      "tools": ["mutate_campaign_budgets", "mutate_campaigns", "mutate_ad_groups", "mutate_ad_group_ads"],
+      "answer": "日予算$200の検索キャンペーン「Spring Sale」を、広告グループ3つとレスポンシブ広告6本で作成しました。確認できるよう、一時停止の状態にしてあります。"
+    },
+    {
+      "prompt": "予算の上限で配信が抑えられているキャンペーンの中で、コンバージョンにつながっているキーワードはどれですか？",
+      "tools": ["search_fields", "search_stream"],
+      "answer": "予算による制限がかかっているキャンペーンを抽出し、その中でコンバージョンが発生しているキーワードを、コンバージョン数の多い順に一覧にしました。"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Google広告のMCPサーバーはありますか？",
+      "a": "あります。AwwtomationがGoogle Ads MCPサーバーをホストしているため、インストールやサーバーの運用は必要ありません。AIクライアントにAwwtomationを一度追加し、サインインすれば使えます。"
+    },
+    {
+      "q": "Google AdsをClaudeに接続する方法は？",
+      "a": "まずAwwtomationでGoogle Adsを接続します。次にClaudeの「カスタマイズ」>「コネクタ」でカスタムコネクタを追加してhttps://app.awwtomation.com/mcpを入力し、OAuthで許可します。Claude Codeなら「claude mcp add --transport http awwtomation https://app.awwtomation.com/mcp」を1回実行するだけです。"
+    },
+    {
+      "q": "ChatGPTでGoogle Adsを使えますか？",
+      "a": "使えます。Web版ChatGPTの「プラグイン」で「カスタム MCP サーバーを追加」を選び、URLを入力して認証をOAuthにします。開発者モードは不要です。読み書きの両方ができるのはBusiness・Enterprise・Eduで、Proは読み取りと取得に限られます。CursorやWindsurf、Codexなど他のMCPクライアントでも使えます。"
+    },
+    {
+      "q": "AIがGoogle Adsのキャンペーンを勝手に変更することはありますか？",
+      "a": "許可しない限りありません。Freeプランは読み取り専用です。有料プランでも新しい接続は読み取り専用で始まり、オーナーか管理者が書き込み操作をオンにするまで変更はできません。チームメンバーごと・接続ごとに「アクセスなし」「読み取り」「読み取りと書き込み」も設定できます。"
+    },
+    {
+      "q": "Google Adsを接続する前に何を用意すればいいですか？",
+      "a": "用意するのは、自分のGoogle OAuthクライアントと開発者トークン（Developer Token）の2つです。接続フォームでOAuth Client ID、OAuth Client Secret、Developer Tokenを入力すると、Googleの認可画面に移ります。認可が終わったら、接続するアカウントとそれぞれのワークスペースを選びます。"
+    },
+    {
+      "q": "顧客IDを調べたり、MCC配下のアカウントを1つずつ追加したりする必要はありますか？",
+      "a": "ありません。MCCの階層は接続の途中で解決されるため、顧客IDを探す手間はかかりません。認可したログインで届くアカウントから必要なものを選ぶだけで、あとからlist_accessible_customersを使えばAIも同じ一覧を確認できます。"
+    },
+    {
+      "q": "AIはキャンペーンを変更できますか？それともレポートだけですか？",
+      "a": "どちらにするかを選べます。書き込みを許可すると、mutate_campaignsでのキャンペーンの停止や編集、mutate_campaign_budgetsでの予算変更、mutate_ad_group_criteriaでのキーワードと除外キーワードの管理、apply_recommendationやdismiss_recommendationでの最適化案の処理ができます。Freeプランや読み取り専用のチームメンバーでは、これらがすべて外れてレポートだけが残ります。"
+    }
+  ]
+}

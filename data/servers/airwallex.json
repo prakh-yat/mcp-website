@@ -1,0 +1,2977 @@
+{
+  "slug": "airwallex",
+  "name": "Airwallex",
+  "logo": "/connections/airwallex.svg",
+  "category": "pay",
+  "categoryLabel": "Payments & finance",
+  "color": "#e96d39",
+  "seoTitle": "Airwallex MCP Server: Connect Airwallex to Claude & ChatGPT",
+  "description": "Airwallex MCP server for Claude and ChatGPT. Balances, payouts, currency conversions, payments, invoices and cards for one Airwallex account. Free plan.",
+  "h1": "Airwallex MCP server",
+  "tagline": "Balances, payouts, currency conversions, payments, invoices and cards for one Airwallex account.",
+  "heroSub": "Check balances in every currency, pay a supplier, lock in an exchange rate, send a payment link, refund a customer or pull a reconciliation report, all on the Airwallex account your key belongs to.",
+  "answer": "Yes, Airwallex works with MCP. Connect Airwallex to Awwtomation with the API key or token Airwallex issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 474 Airwallex tools, read-only until you allow writes.",
+  "intro": [
+    "Every balance, transfer, conversion, payment, billing, card, spend, connected account and webhook operation the connection exposes, plus the Airwallex events it can watch.",
+    "Teams use it to reconcile money in and money out without switching tabs: the assistant reads Airwallex, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "In the Airwallex web app, open Settings, then Developer, then API keys, and create a scoped key with the products you want the AI to use. Paste its Client ID and API key, and Awwtomation works out whether it is a live or a sandbox key.",
+  "boundaryStep": "Transfers, conversions, captures and refunds go through the moment the AI calls them, and a live key moves real money. Give the key Read scopes only, keep teammates on read-only in Awwtomation, or connect a sandbox key first. Card numbers and CVCs are never accepted or returned.",
+  "stats": {
+    "tools": 474,
+    "read": 229,
+    "write": 245,
+    "groups": 22,
+    "triggers": 22
+  },
+  "groups": [
+    "Billing",
+    "Payments",
+    "Connected accounts",
+    "Core",
+    "Issuing",
+    "Sandbox simulation",
+    "Payouts",
+    "Spend",
+    "Accounting",
+    "Risk",
+    "Finance",
+    "Fx"
+  ],
+  "tools": [
+    {
+      "name": "airwallex_billing_customer_overview",
+      "group": "Billing",
+      "access": "read",
+      "curated": true,
+      "summary": "Everything about one billing customer: their record, invoices, subscriptions and payment sources."
+    },
+    {
+      "name": "airwallex_get_invoice",
+      "group": "Billing",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve an Invoice."
+    },
+    {
+      "name": "airwallex_list_billing_customers",
+      "group": "Billing",
+      "access": "read",
+      "curated": true,
+      "summary": "List all Billing Customers."
+    },
+    {
+      "name": "airwallex_list_invoices",
+      "group": "Billing",
+      "access": "read",
+      "curated": true,
+      "summary": "List all Invoices."
+    },
+    {
+      "name": "airwallex_list_subscriptions",
+      "group": "Billing",
+      "access": "read",
+      "curated": true,
+      "summary": "List all Subscriptions."
+    },
+    {
+      "name": "airwallex_create_payment_link",
+      "group": "Payments",
+      "access": "write",
+      "curated": true,
+      "summary": "Make a hosted page anyone can pay on."
+    },
+    {
+      "name": "airwallex_create_refund",
+      "group": "Payments",
+      "access": "write",
+      "curated": true,
+      "summary": "MOVES REAL MONEY on a live connection: do it only when the person asked, and confirm the amount first."
+    },
+    {
+      "name": "airwallex_get_payment_intent",
+      "group": "Payments",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve a Payment Intent."
+    },
+    {
+      "name": "airwallex_list_payment_disputes",
+      "group": "Payments",
+      "access": "read",
+      "curated": true,
+      "summary": "List all Payment Disputes."
+    },
+    {
+      "name": "airwallex_list_payment_intents",
+      "group": "Payments",
+      "access": "read",
+      "curated": true,
+      "summary": "List card and wallet payments."
+    },
+    {
+      "name": "airwallex_list_payment_links",
+      "group": "Payments",
+      "access": "read",
+      "curated": true,
+      "summary": "List all Payment Links."
+    },
+    {
+      "name": "airwallex_list_refunds",
+      "group": "Payments",
+      "access": "read",
+      "curated": true,
+      "summary": "List all Refunds."
+    },
+    {
+      "name": "airwallex_payment_overview",
+      "group": "Payments",
+      "access": "read",
+      "curated": true,
+      "summary": "Everything about one customer payment: the payment intent with its status, each attempt with its failure reason, refunds and disputes."
+    },
+    {
+      "name": "airwallex_get_account",
+      "group": "Connected accounts",
+      "access": "read",
+      "curated": true,
+      "summary": "Who this connection is: the Airwallex account's id, business name, status, contact and what still needs attention."
+    },
+    {
+      "name": "airwallex_account_overview",
+      "group": "Core",
+      "access": "read",
+      "curated": true,
+      "summary": "The state of this Airwallex account in one call: who it is, balances per currency, global accounts, the latest transfers and the latest balance movements."
+    },
+    {
+      "name": "airwallex_get_balance_history",
+      "group": "Core",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve the Balance History."
+    },
+    {
+      "name": "airwallex_get_current_balances",
+      "group": "Core",
+      "access": "read",
+      "curated": true,
+      "summary": "Balances per currency: available (spendable now), pending (from settling conversions and deposits), reserved (held for pending payouts) and total."
+    },
+    {
+      "name": "airwallex_list_deposits",
+      "group": "Core",
+      "access": "read",
+      "curated": true,
+      "summary": "List all Deposits."
+    },
+    {
+      "name": "airwallex_list_global_accounts",
+      "group": "Core",
+      "access": "read",
+      "curated": true,
+      "summary": "List all Global Accounts."
+    },
+    {
+      "name": "airwallex_list_card_transactions",
+      "group": "Issuing",
+      "access": "read",
+      "curated": true,
+      "summary": "List all Card Transactions."
+    },
+    {
+      "name": "airwallex_list_cards",
+      "group": "Issuing",
+      "access": "read",
+      "curated": true,
+      "summary": "List issued cards."
+    },
+    {
+      "name": "airwallex_create_beneficiary",
+      "group": "Payouts",
+      "access": "write",
+      "curated": true,
+      "summary": "Save a payee."
+    },
+    {
+      "name": "airwallex_create_transfer",
+      "group": "Payouts",
+      "access": "write",
+      "curated": true,
+      "summary": "MOVES REAL MONEY on a live connection: do it only when the person asked, and confirm the amount first."
+    },
+    {
+      "name": "airwallex_get_beneficiary",
+      "group": "Payouts",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve a Beneficiary."
+    },
+    {
+      "name": "airwallex_get_beneficiary_api_schema",
+      "group": "Payouts",
+      "access": "read",
+      "curated": true,
+      "summary": "Which fields a beneficiary needs for a country, currency and payment method."
+    },
+    {
+      "name": "airwallex_get_transfer",
+      "group": "Payouts",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve a Transfer."
+    },
+    {
+      "name": "airwallex_list_beneficiaries",
+      "group": "Payouts",
+      "access": "read",
+      "curated": true,
+      "summary": "List saved payees."
+    },
+    {
+      "name": "airwallex_list_transfers",
+      "group": "Payouts",
+      "access": "read",
+      "curated": true,
+      "summary": "List payouts."
+    },
+    {
+      "name": "airwallex_send_transfer",
+      "group": "Payouts",
+      "access": "write",
+      "curated": true,
+      "summary": "Pay a beneficiary, safely."
+    },
+    {
+      "name": "airwallex_validate_transfer",
+      "group": "Payouts",
+      "access": "read",
+      "curated": true,
+      "summary": "Check a transfer without sending anything: same body as airwallex_create_transfer."
+    },
+    {
+      "name": "airwallex_list_bills",
+      "group": "Spend",
+      "access": "read",
+      "curated": true,
+      "summary": "List all Bills."
+    },
+    {
+      "name": "airwallex_cash_flow_summary",
+      "group": "Finance",
+      "access": "read",
+      "curated": true,
+      "summary": "Money in and out per currency for a period, with fees, net and totals by transaction type, worked out from the account's financial transactions."
+    },
+    {
+      "name": "airwallex_convert_currency",
+      "group": "Fx",
+      "access": "write",
+      "curated": true,
+      "summary": "Convert between currencies in the wallet, safely."
+    },
+    {
+      "name": "airwallex_create_conversion",
+      "group": "Fx",
+      "access": "write",
+      "curated": true,
+      "summary": "MOVES REAL MONEY on a live connection: do it only when the person asked, and confirm the amount first."
+    },
+    {
+      "name": "airwallex_create_fx_quote",
+      "group": "Fx",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a guaranteed exchange rate for a time window."
+    },
+    {
+      "name": "airwallex_get_fx_rate",
+      "group": "Fx",
+      "access": "read",
+      "curated": true,
+      "summary": "The indicative exchange rate right now, for buy_currency and sell_currency."
+    },
+    {
+      "name": "airwallex_list_conversions",
+      "group": "Fx",
+      "access": "read",
+      "curated": true,
+      "summary": "List all Conversions."
+    },
+    {
+      "name": "airwallex_list_financial_transactions",
+      "group": "Finance",
+      "access": "read",
+      "curated": true,
+      "summary": "Every movement that changed the account balance."
+    },
+    {
+      "name": "airwallex_list_settlements",
+      "group": "Finance",
+      "access": "read",
+      "curated": true,
+      "summary": "List all Settlements."
+    },
+    {
+      "name": "airwallex_run_financial_report",
+      "group": "Finance",
+      "access": "write",
+      "curated": true,
+      "summary": "Build a financial report and read it, in one call: balance activity, reconciliation, settlements, online payments or account statements."
+    },
+    {
+      "name": "airwallex_list_webhooks",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": true,
+      "summary": "List webhook endpoints: id, url and events."
+    },
+    {
+      "name": "airwallex_download_document",
+      "group": "Documents",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a report or letter as a file: a finished financial report, a settlement report, a confirmation letter for a deposit or transfer, or a global account statement."
+    },
+    {
+      "name": "airwallex_add_credit_note_line_items",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Create Credit Note Line Items and Add Them to a Credit Note."
+    },
+    {
+      "name": "airwallex_add_invoice_line_items",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Create Invoice Line Items and Add Them to an Invoice."
+    },
+    {
+      "name": "airwallex_archive_meter",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Archive a Meter."
+    },
+    {
+      "name": "airwallex_cancel_billing_checkout",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel a Billing Checkout."
+    },
+    {
+      "name": "airwallex_cancel_subscription",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel a Subscription."
+    },
+    {
+      "name": "airwallex_create_billing_checkout",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Billing Checkout."
+    },
+    {
+      "name": "airwallex_create_billing_customer",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Billing Customer."
+    },
+    {
+      "name": "airwallex_create_coupon",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Coupon."
+    },
+    {
+      "name": "airwallex_create_credit_note",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Credit Note."
+    },
+    {
+      "name": "airwallex_create_invoice",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a draft invoice for a billing customer."
+    },
+    {
+      "name": "airwallex_create_meter",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Meter."
+    },
+    {
+      "name": "airwallex_create_payment_source",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Payment Source."
+    },
+    {
+      "name": "airwallex_create_price",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Price."
+    },
+    {
+      "name": "airwallex_create_product",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Product."
+    },
+    {
+      "name": "airwallex_create_rate_card",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Rate Card."
+    },
+    {
+      "name": "airwallex_create_rate_card_version",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Rate Card Version."
+    },
+    {
+      "name": "airwallex_create_subscription",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Subscription."
+    },
+    {
+      "name": "airwallex_delete_credit_note",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a Credit Note."
+    },
+    {
+      "name": "airwallex_delete_credit_note_line_items",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete Credit Note Line Items From a Credit Note."
+    },
+    {
+      "name": "airwallex_delete_draft_invoice",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a Draft Invoice."
+    },
+    {
+      "name": "airwallex_delete_invoice_line_items",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete Invoice Line Items Within an Invoice."
+    },
+    {
+      "name": "airwallex_finalize_credit_note",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Finalize a Credit Note."
+    },
+    {
+      "name": "airwallex_finalize_invoice",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Finalize an Invoice."
+    },
+    {
+      "name": "airwallex_get_billing_checkout",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a Billing Checkout."
+    },
+    {
+      "name": "airwallex_get_billing_customer",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a Billing Customer."
+    },
+    {
+      "name": "airwallex_get_billing_customer_bank_transfer_instructions",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve Bank Transfer Instructions of a Billing Customer."
+    },
+    {
+      "name": "airwallex_get_billing_transaction",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a Billing Transaction."
+    },
+    {
+      "name": "airwallex_get_coupon",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a Coupon."
+    },
+    {
+      "name": "airwallex_get_credit_note",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a Credit Note."
+    },
+    {
+      "name": "airwallex_get_credit_note_line_item",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a Credit Note Line Item."
+    },
+    {
+      "name": "airwallex_get_e_invoicing_document",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve an E-Invoicing Document."
+    },
+    {
+      "name": "airwallex_get_invoice_line_item",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve an Invoice Line Item."
+    },
+    {
+      "name": "airwallex_get_invoice_line_item_group",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve an Invoice Line Item Group."
+    },
+    {
+      "name": "airwallex_get_meter",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a Meter."
+    },
+    {
+      "name": "airwallex_get_meter_summaries",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve Summaries of a Meter."
+    },
+    {
+      "name": "airwallex_get_payment_source",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a Payment Source."
+    },
+    {
+      "name": "airwallex_get_price",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a Price."
+    },
+    {
+      "name": "airwallex_get_product",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a Product."
+    },
+    {
+      "name": "airwallex_get_rate_card",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a Rate Card."
+    },
+    {
+      "name": "airwallex_get_rate_card_item",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a Rate Card Item."
+    },
+    {
+      "name": "airwallex_get_rate_card_version",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a Rate Card Version."
+    },
+    {
+      "name": "airwallex_get_subscription",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a Subscription."
+    },
+    {
+      "name": "airwallex_get_subscription_item",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a Subscription Item."
+    },
+    {
+      "name": "airwallex_ingest_usage_event",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Ingest a Usage Event."
+    },
+    {
+      "name": "airwallex_ingest_usage_events",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Batch Ingest Usage Events."
+    },
+    {
+      "name": "airwallex_list_billing_checkouts",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "List all Billing Checkouts."
+    },
+    {
+      "name": "airwallex_list_billing_transactions",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "List all Billing Transactions."
+    },
+    {
+      "name": "airwallex_list_coupons",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "List all Coupons."
+    },
+    {
+      "name": "airwallex_list_credit_note_line_items",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "List all Credit Note Line Items."
+    },
+    {
+      "name": "airwallex_list_credit_notes",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "List all Credit Notes."
+    },
+    {
+      "name": "airwallex_list_e_invoicing_documents",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "Get list of E-Invoicing Documents."
+    },
+    {
+      "name": "airwallex_list_invoice_line_item_groups",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "List all Invoice Line Item Groups."
+    },
+    {
+      "name": "airwallex_list_invoice_line_items",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "List all Invoice Line Items."
+    },
+    {
+      "name": "airwallex_list_meters",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "List all Meters."
+    },
+    {
+      "name": "airwallex_list_payment_sources",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "List all Payment Sources."
+    },
+    {
+      "name": "airwallex_list_prices",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "List all Prices."
+    },
+    {
+      "name": "airwallex_list_products",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "List all Products."
+    },
+    {
+      "name": "airwallex_list_rate_card_items",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "List all Rate Card Items."
+    },
+    {
+      "name": "airwallex_list_rate_card_versions",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "List all Rate Card Versions."
+    },
+    {
+      "name": "airwallex_list_rate_cards",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "List all Rate Cards."
+    },
+    {
+      "name": "airwallex_list_subscription_items",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "List all Subscription Items."
+    },
+    {
+      "name": "airwallex_mark_invoice_paid",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Mark an Invoice As Paid."
+    },
+    {
+      "name": "airwallex_pay_invoice",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "MOVES REAL MONEY on a live connection: do it only when the person asked, and confirm the amount first."
+    },
+    {
+      "name": "airwallex_preview_credit_note",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "Preview a Credit Note."
+    },
+    {
+      "name": "airwallex_preview_invoice",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "Preview an Invoice."
+    },
+    {
+      "name": "airwallex_restore_meter",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Restore a Meter."
+    },
+    {
+      "name": "airwallex_update_billing_checkout",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a Billing Checkout."
+    },
+    {
+      "name": "airwallex_update_billing_customer",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a Billing Customer."
+    },
+    {
+      "name": "airwallex_update_coupon",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a Coupon."
+    },
+    {
+      "name": "airwallex_update_credit_note",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a Credit Note."
+    },
+    {
+      "name": "airwallex_update_credit_note_line_items",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Update Credit Note Line Items in a Credit Note."
+    },
+    {
+      "name": "airwallex_update_invoice",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an Invoice."
+    },
+    {
+      "name": "airwallex_update_invoice_line_items",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Update Invoice Line Items in an Invoice."
+    },
+    {
+      "name": "airwallex_update_meter",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a Meter."
+    },
+    {
+      "name": "airwallex_update_price",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a Price."
+    },
+    {
+      "name": "airwallex_update_product",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a Product."
+    },
+    {
+      "name": "airwallex_update_rate_card",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a Rate Card."
+    },
+    {
+      "name": "airwallex_update_subscription",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a Subscription."
+    },
+    {
+      "name": "airwallex_void_credit_note",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Void a Credit Note."
+    },
+    {
+      "name": "airwallex_void_invoice",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Void an Invoice."
+    },
+    {
+      "name": "airwallex_void_usage_event",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Void a Usage Event."
+    },
+    {
+      "name": "airwallex_accept_payment_dispute",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "MOVES REAL MONEY on a live connection: do it only when the person asked, and confirm the amount first."
+    },
+    {
+      "name": "airwallex_activate_payment_link",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Activate a Payment Link."
+    },
+    {
+      "name": "airwallex_activate_terminal",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Activate a Terminal."
+    },
+    {
+      "name": "airwallex_add_apple_pay_domains",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Add Apple Pay Domains."
+    },
+    {
+      "name": "airwallex_cancel_payment_intent",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel a Payment Intent."
+    },
+    {
+      "name": "airwallex_cancel_terminal_operation",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel Current Operation on a Terminal."
+    },
+    {
+      "name": "airwallex_capture_payment_intent",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "MOVES REAL MONEY on a live connection: do it only when the person asked, and confirm the amount first."
+    },
+    {
+      "name": "airwallex_challenge_payment_dispute",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Challenge a Payment Dispute."
+    },
+    {
+      "name": "airwallex_confirm_payment_intent",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "MOVES REAL MONEY on a live connection: do it only when the person asked, and confirm the amount first."
+    },
+    {
+      "name": "airwallex_continue_payment_consent_verification",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Continue To Verify a Payment Consent."
+    },
+    {
+      "name": "airwallex_continue_payment_intent_confirmation",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Continue To Confirm a Payment Intent."
+    },
+    {
+      "name": "airwallex_create_conversion_quote",
+      "group": "Payments",
+      "access": "read",
+      "curated": false,
+      "summary": "Create a Conversion Quote."
+    },
+    {
+      "name": "airwallex_create_customs_declaration",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Customs Declaration."
+    },
+    {
+      "name": "airwallex_create_funds_split",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "MOVES REAL MONEY on a live connection: do it only when the person asked, and confirm the amount first."
+    },
+    {
+      "name": "airwallex_create_funds_split_reversal",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "MOVES REAL MONEY on a live connection: do it only when the person asked, and confirm the amount first."
+    },
+    {
+      "name": "airwallex_create_payment_consent",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Payment Consent."
+    },
+    {
+      "name": "airwallex_create_payment_customer",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Customer."
+    },
+    {
+      "name": "airwallex_create_payment_intent",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Start a payment: amount in major units, currency, merchant_order_id (your order number)."
+    },
+    {
+      "name": "airwallex_create_payment_method",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Payment Method."
+    },
+    {
+      "name": "airwallex_create_terminal",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Terminal."
+    },
+    {
+      "name": "airwallex_deactivate_payment_link",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Deactivate a Payment Link."
+    },
+    {
+      "name": "airwallex_deactivate_terminal",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Deactivate a Terminal."
+    },
+    {
+      "name": "airwallex_disable_payment_consent",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Disable a Payment Consent."
+    },
+    {
+      "name": "airwallex_disable_payment_method",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Disable a Payment Method."
+    },
+    {
+      "name": "airwallex_generate_payment_customer_client_secret",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Generate a Client Secret for a Customer."
+    },
+    {
+      "name": "airwallex_get_conversion_quote",
+      "group": "Payments",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a Conversion Quote."
+    },
+    {
+      "name": "airwallex_get_customer_balance_transaction",
+      "group": "Payments",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a Customer Balance Transaction."
+    },
+    {
+      "name": "airwallex_get_customs_declaration",
+      "group": "Payments",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a Customs Declaration."
+    },
+    {
+      "name": "airwallex_get_funds_split",
+      "group": "Payments",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a Funds Split."
+    },
+    {
+      "name": "airwallex_get_funds_split_reversal",
+      "group": "Payments",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a Funds Split Reversal."
+    },
+    {
+      "name": "airwallex_get_payment_attempt",
+      "group": "Payments",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a Payment Attempt."
+    },
+    {
+      "name": "airwallex_get_payment_consent",
+      "group": "Payments",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a Payment Consent."
+    },
+    {
+      "name": "airwallex_get_payment_customer",
+      "group": "Payments",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a Customer."
+    },
+    {
+      "name": "airwallex_get_payment_dispute",
+      "group": "Payments",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a Payment Dispute."
+    },
+    {
+      "name": "airwallex_get_payment_link",
+      "group": "Payments",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a Payment Link."
+    },
+    {
+      "name": "airwallex_get_payment_method",
+      "group": "Payments",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a Payment Method."
+    },
+    {
+      "name": "airwallex_get_payment_reserve_plan",
+      "group": "Payments",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve the Current Reserve Plan."
+    },
+    {
+      "name": "airwallex_get_refund",
+      "group": "Payments",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a Refund."
+    },
+    {
+      "name": "airwallex_get_terminal",
+      "group": "Payments",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a Terminal."
+    },
+    {
+      "name": "airwallex_increment_payment_intent_authorization",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "MOVES REAL MONEY on a live connection: do it only when the person asked, and confirm the amount first."
+    },
+    {
+      "name": "airwallex_list_apple_pay_domains",
+      "group": "Payments",
+      "access": "read",
+      "curated": false,
+      "summary": "List all Apple Pay Domains."
+    },
+    {
+      "name": "airwallex_list_convertible_shopper_currencies",
+      "group": "Payments",
+      "access": "read",
+      "curated": false,
+      "summary": "List all Convertible Shopper Currencies."
+    },
+    {
+      "name": "airwallex_list_dispute_payment_intents",
+      "group": "Payments",
+      "access": "read",
+      "curated": false,
+      "summary": "List all Related Payment Intents."
+    },
+    {
+      "name": "airwallex_list_funds_split_reversals",
+      "group": "Payments",
+      "access": "read",
+      "curated": false,
+      "summary": "List all Funds Split Reversals."
+    },
+    {
+      "name": "airwallex_list_funds_splits",
+      "group": "Payments",
+      "access": "read",
+      "curated": false,
+      "summary": "List all Funds Splits."
+    },
+    {
+      "name": "airwallex_list_payment_attempts",
+      "group": "Payments",
+      "access": "read",
+      "curated": false,
+      "summary": "List all Payment Attempts."
+    },
+    {
+      "name": "airwallex_list_payment_banks",
+      "group": "Payments",
+      "access": "read",
+      "curated": false,
+      "summary": "List all Available Bank Names."
+    },
+    {
+      "name": "airwallex_list_payment_consents",
+      "group": "Payments",
+      "access": "read",
+      "curated": false,
+      "summary": "List all Payment Consents."
+    },
+    {
+      "name": "airwallex_list_payment_customers",
+      "group": "Payments",
+      "access": "read",
+      "curated": false,
+      "summary": "List all Customers."
+    },
+    {
+      "name": "airwallex_list_payment_method_types",
+      "group": "Payments",
+      "access": "read",
+      "curated": false,
+      "summary": "List all Available Payment Method Types."
+    },
+    {
+      "name": "airwallex_list_payment_methods",
+      "group": "Payments",
+      "access": "read",
+      "curated": false,
+      "summary": "List all Payment Methods."
+    },
+    {
+      "name": "airwallex_list_settlement_records",
+      "group": "Payments",
+      "access": "read",
+      "curated": false,
+      "summary": "List all Settlement Records."
+    },
+    {
+      "name": "airwallex_list_terminals",
+      "group": "Payments",
+      "access": "read",
+      "curated": false,
+      "summary": "List all Terminals."
+    },
+    {
+      "name": "airwallex_process_terminal_payment_intent",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "MOVES REAL MONEY on a live connection: do it only when the person asked, and confirm the amount first."
+    },
+    {
+      "name": "airwallex_redeclare_customs_declaration",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Redeclare a Customs Declaration."
+    },
+    {
+      "name": "airwallex_release_funds_split",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "MOVES REAL MONEY on a live connection: do it only when the person asked, and confirm the amount first."
+    },
+    {
+      "name": "airwallex_remove_apple_pay_domains",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove Apple Pay Domains."
+    },
+    {
+      "name": "airwallex_reset_terminal_password",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Reset a Terminal Password."
+    },
+    {
+      "name": "airwallex_send_payment_link",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Send a Payment Link."
+    },
+    {
+      "name": "airwallex_terminate_terminal",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Terminate a Terminal."
+    },
+    {
+      "name": "airwallex_update_customs_declaration",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a Customs Declaration."
+    },
+    {
+      "name": "airwallex_update_payment_consent",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a Payment Consent."
+    },
+    {
+      "name": "airwallex_update_payment_customer",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a Customer."
+    },
+    {
+      "name": "airwallex_update_payment_dispute",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a Payment Dispute."
+    },
+    {
+      "name": "airwallex_update_payment_intent",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a Payment Intent."
+    },
+    {
+      "name": "airwallex_update_payment_link",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a Payment Link."
+    },
+    {
+      "name": "airwallex_update_payment_method",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a Payment Method."
+    },
+    {
+      "name": "airwallex_update_terminal",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a Terminal."
+    },
+    {
+      "name": "airwallex_verify_payment_consent",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Verify a Payment Consent."
+    },
+    {
+      "name": "airwallex_adjust_program_spending_account_limits",
+      "group": "Connected accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Adjust Program Spending Account Limits."
+    },
+    {
+      "name": "airwallex_agree_connected_account_terms",
+      "group": "Connected accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Record that a connected account accepted Airwallex's terms."
+    },
+    {
+      "name": "airwallex_authorize_hosted_flow",
+      "group": "Connected accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Authorize a Flow."
+    },
+    {
+      "name": "airwallex_cancel_psp_settlement_intent",
+      "group": "Connected accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel a PSP Settlement Intent."
+    },
+    {
+      "name": "airwallex_cancel_psp_settlement_split",
+      "group": "Connected accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel a PSP Settlement Split."
+    },
+    {
+      "name": "airwallex_create_account_amendment",
+      "group": "Connected accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an Account Amendment."
+    },
+    {
+      "name": "airwallex_create_account_invitation_link",
+      "group": "Connected accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an Account Invitation Link."
+    },
+    {
+      "name": "airwallex_create_batch_settlement_report",
+      "group": "Connected accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Batch Report."
+    },
+    {
+      "name": "airwallex_create_charge",
+      "group": "Connected accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "MOVES REAL MONEY on a live connection: do it only when the person asked, and confirm the amount first."
+    },
+    {
+      "name": "airwallex_create_connected_account",
+      "group": "Connected accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an Account."
+    },
+    {
+      "name": "airwallex_create_connected_account_transfer",
+      "group": "Connected accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "MOVES REAL MONEY on a live connection: do it only when the person asked, and confirm the amount first."
+    },
+    {
+      "name": "airwallex_create_hosted_flow",
+      "group": "Connected accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Flow."
+    },
+    {
+      "name": "airwallex_create_offboarding",
+      "group": "Connected accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an Offboarding."
+    },
+    {
+      "name": "airwallex_create_platform_report",
+      "group": "Connected accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Platform Report."
+    },
+    {
+      "name": "airwallex_create_program_spending_account",
+      "group": "Connected accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Program Spending Account."
+    },
+    {
+      "name": "airwallex_create_psp_settlement_intent",
+      "group": "Connected accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a PSP Settlement Intent."
+    },
+    {
+      "name": "airwallex_deposit_to_liquidity_program",
+      "group": "Connected accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "MOVES REAL MONEY on a live connection: do it only when the person asked, and confirm the amount first."
+    },
+    {
+      "name": "airwallex_get_account_amendment",
+      "group": "Connected accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve an Account Amendment."
+    },
+    {
+      "name": "airwallex_get_account_invitation_link",
+      "group": "Connected accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve an Account Invitation Link."
+    },
+    {
+      "name": "airwallex_get_account_wallet_info",
+      "group": "Connected accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve Account Wallet Information."
+    },
+    {
+      "name": "airwallex_get_batch_settlement_report",
+      "group": "Connected accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a Settlement Report."
+    },
+    {
+      "name": "airwallex_get_charge",
+      "group": "Connected accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a Charge."
+    },
+    {
+      "name": "airwallex_get_connected_account",
+      "group": "Connected accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve an Account."
+    },
+    {
+      "name": "airwallex_get_connected_account_transfer",
+      "group": "Connected accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a Connected Account Transfer."
+    },
+    {
+      "name": "airwallex_get_hosted_flow",
+      "group": "Connected accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a Flow."
+    },
+    {
+      "name": "airwallex_get_liquidity_program",
+      "group": "Connected accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a Program."
+    },
+    {
+      "name": "airwallex_get_offboarding",
+      "group": "Connected accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve an Offboarding."
+    },
+    {
+      "name": "airwallex_get_platform_report",
+      "group": "Connected accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a Platform Report."
+    },
+    {
+      "name": "airwallex_get_program_spending_account",
+      "group": "Connected accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a Program Spending Account."
+    },
+    {
+      "name": "airwallex_get_psp_settlement_intent",
+      "group": "Connected accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a PSP Settlement Intent."
+    },
+    {
+      "name": "airwallex_get_psp_settlement_split",
+      "group": "Connected accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a PSP Settlement Split."
+    },
+    {
+      "name": "airwallex_list_charges",
+      "group": "Connected accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "List all Charges."
+    },
+    {
+      "name": "airwallex_list_connected_account_transfers",
+      "group": "Connected accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "List all Connected Account Transfers."
+    },
+    {
+      "name": "airwallex_list_connected_accounts",
+      "group": "Connected accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "List the connected accounts of a platform."
+    },
+    {
+      "name": "airwallex_list_liquidity_program_transactions",
+      "group": "Connected accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "List all Program Transactions."
+    },
+    {
+      "name": "airwallex_list_offboardings",
+      "group": "Connected accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "List all Offboardings."
+    },
+    {
+      "name": "airwallex_list_program_spending_accounts",
+      "group": "Connected accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "List all Program Spending Accounts."
+    },
+    {
+      "name": "airwallex_list_psp_settlement_deposits",
+      "group": "Connected accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "List all PSP Settlement Deposits."
+    },
+    {
+      "name": "airwallex_list_psp_settlement_intents",
+      "group": "Connected accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "List all PSP Settlement Intents."
+    },
+    {
+      "name": "airwallex_list_psp_settlement_splits",
+      "group": "Connected accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "List all PSP Settlement Splits."
+    },
+    {
+      "name": "airwallex_reactivate_connected_account",
+      "group": "Connected accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Reactivate an Account."
+    },
+    {
+      "name": "airwallex_release_psp_settlement_split",
+      "group": "Connected accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "MOVES REAL MONEY on a live connection: do it only when the person asked, and confirm the amount first."
+    },
+    {
+      "name": "airwallex_split_psp_settlement_intent",
+      "group": "Connected accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Split a PSP Settlement Intent."
+    },
+    {
+      "name": "airwallex_submit_connected_account",
+      "group": "Connected accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Submit an Account for Activation."
+    },
+    {
+      "name": "airwallex_submit_psp_settlement_intent",
+      "group": "Connected accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "MOVES REAL MONEY on a live connection: do it only when the person asked, and confirm the amount first."
+    },
+    {
+      "name": "airwallex_suspend_connected_account",
+      "group": "Connected accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Suspend an Account."
+    },
+    {
+      "name": "airwallex_update_connected_account",
+      "group": "Connected accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a Connected Account."
+    },
+    {
+      "name": "airwallex_update_psp_settlement_intent",
+      "group": "Connected accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a PSP Settlement Intent."
+    },
+    {
+      "name": "airwallex_withdraw_from_liquidity_program",
+      "group": "Connected accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "MOVES REAL MONEY on a live connection: do it only when the person asked, and confirm the amount first."
+    },
+    {
+      "name": "airwallex_cancel_direct_debit",
+      "group": "Core",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel a Direct Debit."
+    },
+    {
+      "name": "airwallex_cancel_global_account_alias",
+      "group": "Core",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel an Alias for a Global Account."
+    },
+    {
+      "name": "airwallex_cancel_payout_mandate",
+      "group": "Core",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel a Direct Debit Payout Mandate."
+    },
+    {
+      "name": "airwallex_close_global_account",
+      "group": "Core",
+      "access": "write",
+      "curated": false,
+      "summary": "Close a Global Account."
+    },
+    {
+      "name": "airwallex_complete_linked_account_auth",
+      "group": "Core",
+      "access": "write",
+      "curated": false,
+      "summary": "Complete the Authentication Refresh."
+    },
+    {
+      "name": "airwallex_confirm_linked_account",
+      "group": "Core",
+      "access": "write",
+      "curated": false,
+      "summary": "Confirm a Linked Account Among Candidate Accounts."
+    },
+    {
+      "name": "airwallex_create_direct_debit_deposit",
+      "group": "Core",
+      "access": "write",
+      "curated": false,
+      "summary": "MOVES REAL MONEY on a live connection: do it only when the person asked, and confirm the amount first."
+    },
+    {
+      "name": "airwallex_create_global_account",
+      "group": "Core",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Global Account."
+    },
+    {
+      "name": "airwallex_create_global_account_alias",
+      "group": "Core",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an Alias for a Global Account."
+    },
+    {
+      "name": "airwallex_create_linked_account",
+      "group": "Core",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Linked Account."
+    },
+    {
+      "name": "airwallex_create_linked_account_auth",
+      "group": "Core",
+      "access": "write",
+      "curated": false,
+      "summary": "Generate a Linked Account Authentication."
+    },
+    {
+      "name": "airwallex_generate_global_account_statement",
+      "group": "Core",
+      "access": "write",
+      "curated": false,
+      "summary": "A PDF statement letter for a global account."
+    },
+    {
+      "name": "airwallex_get_deposit",
+      "group": "Core",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a Deposit."
+    },
+    {
+      "name": "airwallex_get_deposit_mandate",
+      "group": "Core",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a Direct Debit Deposit Mandate."
+    },
+    {
+      "name": "airwallex_get_direct_debit",
+      "group": "Core",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a Direct Debit."
+    },
+    {
+      "name": "airwallex_get_global_account",
+      "group": "Core",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a Global Account."
+    },
+    {
+      "name": "airwallex_get_global_account_alias",
+      "group": "Core",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve an Alias."
+    },
+    {
+      "name": "airwallex_get_linked_account",
+      "group": "Core",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a Linked Account."
+    },
+    {
+      "name": "airwallex_get_linked_account_balances",
+      "group": "Core",
+      "access": "read",
+      "curated": false,
+      "summary": "Check Available Balances."
+    },
+    {
+      "name": "airwallex_get_payout_mandate",
+      "group": "Core",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a Direct Debit Payout Mandate."
+    },
+    {
+      "name": "airwallex_list_direct_debits",
+      "group": "Core",
+      "access": "read",
+      "curated": false,
+      "summary": "List all Direct Debits."
+    },
+    {
+      "name": "airwallex_list_global_account_aliases",
+      "group": "Core",
+      "access": "read",
+      "curated": false,
+      "summary": "List all Aliases."
+    },
+    {
+      "name": "airwallex_list_global_account_transactions",
+      "group": "Core",
+      "access": "read",
+      "curated": false,
+      "summary": "List all Global Account Transactions."
+    },
+    {
+      "name": "airwallex_list_linked_accounts",
+      "group": "Core",
+      "access": "read",
+      "curated": false,
+      "summary": "List all Linked Accounts."
+    },
+    {
+      "name": "airwallex_list_payout_mandates",
+      "group": "Core",
+      "access": "read",
+      "curated": false,
+      "summary": "List all Direct Debit Payout Mandates."
+    },
+    {
+      "name": "airwallex_port_global_account_alias",
+      "group": "Core",
+      "access": "write",
+      "curated": false,
+      "summary": "Initiate an Alias Port for a Global Account."
+    },
+    {
+      "name": "airwallex_refresh_linked_account_auth",
+      "group": "Core",
+      "access": "write",
+      "curated": false,
+      "summary": "Refresh a Linked Account Authentication."
+    },
+    {
+      "name": "airwallex_request_alias_verification_code",
+      "group": "Core",
+      "access": "write",
+      "curated": false,
+      "summary": "Request New Alias Verification Code."
+    },
+    {
+      "name": "airwallex_submit_alias_verification_code",
+      "group": "Core",
+      "access": "write",
+      "curated": false,
+      "summary": "Submit Alias Verification Code."
+    },
+    {
+      "name": "airwallex_suspend_linked_account",
+      "group": "Core",
+      "access": "write",
+      "curated": false,
+      "summary": "Suspend a Linked Account."
+    },
+    {
+      "name": "airwallex_update_deposit_mandate",
+      "group": "Core",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a Direct Debit Deposit Mandate."
+    },
+    {
+      "name": "airwallex_update_global_account",
+      "group": "Core",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an Existing Global Account."
+    },
+    {
+      "name": "airwallex_verify_linked_account_microdeposits",
+      "group": "Core",
+      "access": "write",
+      "curated": false,
+      "summary": "Verify Linked Account with Micro-deposits."
+    },
+    {
+      "name": "airwallex_activate_card",
+      "group": "Issuing",
+      "access": "write",
+      "curated": false,
+      "summary": "Activate a Card."
+    },
+    {
+      "name": "airwallex_cancel_card_dispute",
+      "group": "Issuing",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel a Transaction Dispute."
+    },
+    {
+      "name": "airwallex_create_card",
+      "group": "Issuing",
+      "access": "write",
+      "curated": false,
+      "summary": "Issue a card to a cardholder."
+    },
+    {
+      "name": "airwallex_create_card_dispute",
+      "group": "Issuing",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Transaction Dispute."
+    },
+    {
+      "name": "airwallex_create_cardholder",
+      "group": "Issuing",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Cardholder."
+    },
+    {
+      "name": "airwallex_delete_cardholder",
+      "group": "Issuing",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a Cardholder."
+    },
+    {
+      "name": "airwallex_get_card",
+      "group": "Issuing",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an issued card: status, limits, cardholder, masked number."
+    },
+    {
+      "name": "airwallex_get_card_authorization",
+      "group": "Issuing",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve an Authorization."
+    },
+    {
+      "name": "airwallex_get_card_dispute",
+      "group": "Issuing",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a Transaction Dispute."
+    },
+    {
+      "name": "airwallex_get_card_remaining_limits",
+      "group": "Issuing",
+      "access": "read",
+      "curated": false,
+      "summary": "List all Card Remaining Limits."
+    },
+    {
+      "name": "airwallex_get_card_transaction",
+      "group": "Issuing",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a Card Transaction."
+    },
+    {
+      "name": "airwallex_get_card_transaction_event",
+      "group": "Issuing",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a Card Transaction Event."
+    },
+    {
+      "name": "airwallex_get_card_transaction_lifecycle",
+      "group": "Issuing",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a Card Transaction Lifecycle."
+    },
+    {
+      "name": "airwallex_get_cardholder",
+      "group": "Issuing",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve the Cardholder Details."
+    },
+    {
+      "name": "airwallex_get_digital_wallet_token",
+      "group": "Issuing",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a Digital Wallet Token."
+    },
+    {
+      "name": "airwallex_get_issuing_config",
+      "group": "Issuing",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve the Issuing Config."
+    },
+    {
+      "name": "airwallex_get_issuing_transaction",
+      "group": "Issuing",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a Transaction."
+    },
+    {
+      "name": "airwallex_get_merchant_brand",
+      "group": "Issuing",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a Merchant Brand."
+    },
+    {
+      "name": "airwallex_list_card_authorizations",
+      "group": "Issuing",
+      "access": "read",
+      "curated": false,
+      "summary": "List all Authorizations."
+    },
+    {
+      "name": "airwallex_list_card_disputes",
+      "group": "Issuing",
+      "access": "read",
+      "curated": false,
+      "summary": "List all Transaction Disputes."
+    },
+    {
+      "name": "airwallex_list_card_transaction_events",
+      "group": "Issuing",
+      "access": "read",
+      "curated": false,
+      "summary": "List all Card Transaction Events."
+    },
+    {
+      "name": "airwallex_list_card_transaction_lifecycles",
+      "group": "Issuing",
+      "access": "read",
+      "curated": false,
+      "summary": "List all Card Transaction Lifecycles."
+    },
+    {
+      "name": "airwallex_list_cardholders",
+      "group": "Issuing",
+      "access": "read",
+      "curated": false,
+      "summary": "List all Cardholders."
+    },
+    {
+      "name": "airwallex_list_digital_wallet_tokens",
+      "group": "Issuing",
+      "access": "read",
+      "curated": false,
+      "summary": "List all Digital Wallet Tokens."
+    },
+    {
+      "name": "airwallex_list_issuing_transactions",
+      "group": "Issuing",
+      "access": "read",
+      "curated": false,
+      "summary": "List all Transactions."
+    },
+    {
+      "name": "airwallex_list_merchant_brands",
+      "group": "Issuing",
+      "access": "read",
+      "curated": false,
+      "summary": "List all Merchant Brands."
+    },
+    {
+      "name": "airwallex_provision_card_digital_wallet",
+      "group": "Issuing",
+      "access": "write",
+      "curated": false,
+      "summary": "Provision a Card to a Digital Wallet."
+    },
+    {
+      "name": "airwallex_submit_card_dispute",
+      "group": "Issuing",
+      "access": "write",
+      "curated": false,
+      "summary": "Submit a Transaction Dispute."
+    },
+    {
+      "name": "airwallex_update_card",
+      "group": "Issuing",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a Card."
+    },
+    {
+      "name": "airwallex_update_card_dispute",
+      "group": "Issuing",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a Transaction Dispute."
+    },
+    {
+      "name": "airwallex_update_cardholder",
+      "group": "Issuing",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a Cardholder."
+    },
+    {
+      "name": "airwallex_update_digital_wallet_token_status",
+      "group": "Issuing",
+      "access": "write",
+      "curated": false,
+      "summary": "Update the Digital Wallet Token Status."
+    },
+    {
+      "name": "airwallex_update_issuing_config",
+      "group": "Issuing",
+      "access": "write",
+      "curated": false,
+      "summary": "Update the Issuing Config."
+    },
+    {
+      "name": "airwallex_simulate_accept_mandate",
+      "group": "Sandbox simulation",
+      "access": "write",
+      "curated": false,
+      "summary": "Sandbox only: refused on a live connection."
+    },
+    {
+      "name": "airwallex_simulate_approve_account_amendment",
+      "group": "Sandbox simulation",
+      "access": "write",
+      "curated": false,
+      "summary": "Sandbox only: refused on a live connection."
+    },
+    {
+      "name": "airwallex_simulate_cancel_mandate",
+      "group": "Sandbox simulation",
+      "access": "write",
+      "curated": false,
+      "summary": "Sandbox only: refused on a live connection."
+    },
+    {
+      "name": "airwallex_simulate_cancel_offboarding",
+      "group": "Sandbox simulation",
+      "access": "write",
+      "curated": false,
+      "summary": "Sandbox only: refused on a live connection."
+    },
+    {
+      "name": "airwallex_simulate_capture_card_transaction",
+      "group": "Sandbox simulation",
+      "access": "write",
+      "curated": false,
+      "summary": "Sandbox only: refused on a live connection."
+    },
+    {
+      "name": "airwallex_simulate_card_refund",
+      "group": "Sandbox simulation",
+      "access": "write",
+      "curated": false,
+      "summary": "Sandbox only: refused on a live connection."
+    },
+    {
+      "name": "airwallex_simulate_card_transaction",
+      "group": "Sandbox simulation",
+      "access": "write",
+      "curated": false,
+      "summary": "Sandbox only: refused on a live connection."
+    },
+    {
+      "name": "airwallex_simulate_cardholder_pass_review",
+      "group": "Sandbox simulation",
+      "access": "write",
+      "curated": false,
+      "summary": "Sandbox only: refused on a live connection."
+    },
+    {
+      "name": "airwallex_simulate_close_rfi",
+      "group": "Sandbox simulation",
+      "access": "write",
+      "curated": false,
+      "summary": "Sandbox only: refused on a live connection."
+    },
+    {
+      "name": "airwallex_simulate_complete_offboarding",
+      "group": "Sandbox simulation",
+      "access": "write",
+      "curated": false,
+      "summary": "Sandbox only: refused on a live connection."
+    },
+    {
+      "name": "airwallex_simulate_connected_account_status",
+      "group": "Sandbox simulation",
+      "access": "write",
+      "curated": false,
+      "summary": "Sandbox only: refused on a live connection."
+    },
+    {
+      "name": "airwallex_simulate_create_payment_dispute",
+      "group": "Sandbox simulation",
+      "access": "write",
+      "curated": false,
+      "summary": "Sandbox only: refused on a live connection."
+    },
+    {
+      "name": "airwallex_simulate_create_rfi",
+      "group": "Sandbox simulation",
+      "access": "write",
+      "curated": false,
+      "summary": "Sandbox only: refused on a live connection."
+    },
+    {
+      "name": "airwallex_simulate_escalate_payment_dispute",
+      "group": "Sandbox simulation",
+      "access": "write",
+      "curated": false,
+      "summary": "Sandbox only: refused on a live connection."
+    },
+    {
+      "name": "airwallex_simulate_fail_microdeposits",
+      "group": "Sandbox simulation",
+      "access": "write",
+      "curated": false,
+      "summary": "Sandbox only: refused on a live connection."
+    },
+    {
+      "name": "airwallex_simulate_fail_next_autocharge",
+      "group": "Sandbox simulation",
+      "access": "write",
+      "curated": false,
+      "summary": "Sandbox only: refused on a live connection."
+    },
+    {
+      "name": "airwallex_simulate_follow_up_rfi",
+      "group": "Sandbox simulation",
+      "access": "write",
+      "curated": false,
+      "summary": "Sandbox only: refused on a live connection."
+    },
+    {
+      "name": "airwallex_simulate_global_account_deposit",
+      "group": "Sandbox simulation",
+      "access": "write",
+      "curated": false,
+      "summary": "Sandbox only: refused on a live connection."
+    },
+    {
+      "name": "airwallex_simulate_list_terminal_payment_scenarios",
+      "group": "Sandbox simulation",
+      "access": "read",
+      "curated": false,
+      "summary": "Sandbox only: refused on a live connection."
+    },
+    {
+      "name": "airwallex_simulate_reject_account_amendment",
+      "group": "Sandbox simulation",
+      "access": "write",
+      "curated": false,
+      "summary": "Sandbox only: refused on a live connection."
+    },
+    {
+      "name": "airwallex_simulate_reject_deposit",
+      "group": "Sandbox simulation",
+      "access": "write",
+      "curated": false,
+      "summary": "Sandbox only: refused on a live connection."
+    },
+    {
+      "name": "airwallex_simulate_reject_mandate",
+      "group": "Sandbox simulation",
+      "access": "write",
+      "curated": false,
+      "summary": "Sandbox only: refused on a live connection."
+    },
+    {
+      "name": "airwallex_simulate_resolve_payment_dispute",
+      "group": "Sandbox simulation",
+      "access": "write",
+      "curated": false,
+      "summary": "Sandbox only: refused on a live connection."
+    },
+    {
+      "name": "airwallex_simulate_reverse_card_transaction",
+      "group": "Sandbox simulation",
+      "access": "write",
+      "curated": false,
+      "summary": "Sandbox only: refused on a live connection."
+    },
+    {
+      "name": "airwallex_simulate_reverse_deposit",
+      "group": "Sandbox simulation",
+      "access": "write",
+      "curated": false,
+      "summary": "Sandbox only: refused on a live connection."
+    },
+    {
+      "name": "airwallex_simulate_settle_deposit",
+      "group": "Sandbox simulation",
+      "access": "write",
+      "curated": false,
+      "summary": "Sandbox only: refused on a live connection."
+    },
+    {
+      "name": "airwallex_simulate_shopper_action",
+      "group": "Sandbox simulation",
+      "access": "write",
+      "curated": false,
+      "summary": "Sandbox only: refused on a live connection."
+    },
+    {
+      "name": "airwallex_simulate_terminal_activation_code",
+      "group": "Sandbox simulation",
+      "access": "write",
+      "curated": false,
+      "summary": "Sandbox only: refused on a live connection."
+    },
+    {
+      "name": "airwallex_simulate_terminal_payment",
+      "group": "Sandbox simulation",
+      "access": "write",
+      "curated": false,
+      "summary": "Sandbox only: refused on a live connection."
+    },
+    {
+      "name": "airwallex_simulate_threeds_notification",
+      "group": "Sandbox simulation",
+      "access": "write",
+      "curated": false,
+      "summary": "Sandbox only: refused on a live connection."
+    },
+    {
+      "name": "airwallex_simulate_transfer_status",
+      "group": "Sandbox simulation",
+      "access": "write",
+      "curated": false,
+      "summary": "Sandbox only: refused on a live connection."
+    },
+    {
+      "name": "airwallex_simulate_turn_off_terminal",
+      "group": "Sandbox simulation",
+      "access": "write",
+      "curated": false,
+      "summary": "Sandbox only: refused on a live connection."
+    },
+    {
+      "name": "airwallex_simulate_turn_on_terminal",
+      "group": "Sandbox simulation",
+      "access": "write",
+      "curated": false,
+      "summary": "Sandbox only: refused on a live connection."
+    },
+    {
+      "name": "airwallex_add_batch_transfer_items",
+      "group": "Payouts",
+      "access": "write",
+      "curated": false,
+      "summary": "Add Items To a Batch."
+    },
+    {
+      "name": "airwallex_cancel_transfer",
+      "group": "Payouts",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel a Transfer."
+    },
+    {
+      "name": "airwallex_confirm_transfer_funding",
+      "group": "Payouts",
+      "access": "write",
+      "curated": false,
+      "summary": "MOVES REAL MONEY on a live connection: do it only when the person asked, and confirm the amount first."
+    },
+    {
+      "name": "airwallex_create_batch_transfer",
+      "group": "Payouts",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Batch Transfer."
+    },
+    {
+      "name": "airwallex_create_payer",
+      "group": "Payouts",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Payer."
+    },
+    {
+      "name": "airwallex_delete_batch_transfer",
+      "group": "Payouts",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a Batch Transfer."
+    },
+    {
+      "name": "airwallex_delete_batch_transfer_items",
+      "group": "Payouts",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete Items Within a Batch."
+    },
+    {
+      "name": "airwallex_delete_beneficiary",
+      "group": "Payouts",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an Existing Beneficiary."
+    },
+    {
+      "name": "airwallex_delete_payer",
+      "group": "Payouts",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an Existing Payer."
+    },
+    {
+      "name": "airwallex_get_batch_transfer",
+      "group": "Payouts",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a Batch Transfer."
+    },
+    {
+      "name": "airwallex_get_beneficiary_form_schema",
+      "group": "Payouts",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve the Form Schema."
+    },
+    {
+      "name": "airwallex_get_payer",
+      "group": "Payouts",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a Payer."
+    },
+    {
+      "name": "airwallex_list_batch_transfer_items",
+      "group": "Payouts",
+      "access": "read",
+      "curated": false,
+      "summary": "List all Items Within a Batch."
+    },
+    {
+      "name": "airwallex_list_batch_transfers",
+      "group": "Payouts",
+      "access": "read",
+      "curated": false,
+      "summary": "List all Batch Transfers."
+    },
+    {
+      "name": "airwallex_list_beneficiary_financial_institutions",
+      "group": "Payouts",
+      "access": "read",
+      "curated": false,
+      "summary": "List all Supported Financial Institutions."
+    },
+    {
+      "name": "airwallex_list_payers",
+      "group": "Payouts",
+      "access": "read",
+      "curated": false,
+      "summary": "List all Payers."
+    },
+    {
+      "name": "airwallex_quote_batch_transfer",
+      "group": "Payouts",
+      "access": "read",
+      "curated": false,
+      "summary": "Quote a Batch Transfer."
+    },
+    {
+      "name": "airwallex_submit_batch_transfer",
+      "group": "Payouts",
+      "access": "write",
+      "curated": false,
+      "summary": "MOVES REAL MONEY on a live connection: do it only when the person asked, and confirm the amount first."
+    },
+    {
+      "name": "airwallex_update_beneficiary",
+      "group": "Payouts",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an Existing Beneficiary."
+    },
+    {
+      "name": "airwallex_update_payer",
+      "group": "Payouts",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an Existing Payer."
+    },
+    {
+      "name": "airwallex_validate_beneficiary",
+      "group": "Payouts",
+      "access": "read",
+      "curated": false,
+      "summary": "Validate a Beneficiary."
+    },
+    {
+      "name": "airwallex_validate_payer",
+      "group": "Payouts",
+      "access": "read",
+      "curated": false,
+      "summary": "Validate a Payer."
+    },
+    {
+      "name": "airwallex_verify_beneficiary_account",
+      "group": "Payouts",
+      "access": "write",
+      "curated": false,
+      "summary": "Verify a Beneficiary Account."
+    },
+    {
+      "name": "airwallex_add_expense_line_items",
+      "group": "Spend",
+      "access": "write",
+      "curated": false,
+      "summary": "Add Expense Line Items."
+    },
+    {
+      "name": "airwallex_create_bill",
+      "group": "Spend",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Bill."
+    },
+    {
+      "name": "airwallex_create_purchase_order",
+      "group": "Spend",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Purchase Order."
+    },
+    {
+      "name": "airwallex_create_vendor",
+      "group": "Spend",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Vendor."
+    },
+    {
+      "name": "airwallex_delete_expense_line_items",
+      "group": "Spend",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete Expense Line Items."
+    },
+    {
+      "name": "airwallex_get_bill",
+      "group": "Spend",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a Bill."
+    },
+    {
+      "name": "airwallex_get_expense",
+      "group": "Spend",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve an Expense."
+    },
+    {
+      "name": "airwallex_get_purchase_order",
+      "group": "Spend",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a Purchase Order."
+    },
+    {
+      "name": "airwallex_get_reimbursement",
+      "group": "Spend",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a Reimbursement."
+    },
+    {
+      "name": "airwallex_get_reimbursement_report",
+      "group": "Spend",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a Reimbursement Report."
+    },
+    {
+      "name": "airwallex_get_reimbursement_report_transfer",
+      "group": "Spend",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a Reimbursement Report Transfer."
+    },
+    {
+      "name": "airwallex_get_vendor",
+      "group": "Spend",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a Vendor."
+    },
+    {
+      "name": "airwallex_list_expenses",
+      "group": "Spend",
+      "access": "read",
+      "curated": false,
+      "summary": "List all Expenses."
+    },
+    {
+      "name": "airwallex_list_purchase_orders",
+      "group": "Spend",
+      "access": "read",
+      "curated": false,
+      "summary": "List all Purchase Orders."
+    },
+    {
+      "name": "airwallex_list_reimbursement_reports",
+      "group": "Spend",
+      "access": "read",
+      "curated": false,
+      "summary": "List all Reimbursement Reports."
+    },
+    {
+      "name": "airwallex_list_reimbursements",
+      "group": "Spend",
+      "access": "read",
+      "curated": false,
+      "summary": "List all Reimbursements."
+    },
+    {
+      "name": "airwallex_list_vendors",
+      "group": "Spend",
+      "access": "read",
+      "curated": false,
+      "summary": "List all Vendors."
+    },
+    {
+      "name": "airwallex_mark_bill_paid",
+      "group": "Spend",
+      "access": "write",
+      "curated": false,
+      "summary": "Mark Bill As Paid."
+    },
+    {
+      "name": "airwallex_mark_reimbursement_report_paid",
+      "group": "Spend",
+      "access": "write",
+      "curated": false,
+      "summary": "MOVES REAL MONEY on a live connection: do it only when the person asked, and confirm the amount first."
+    },
+    {
+      "name": "airwallex_update_bill_sync_status",
+      "group": "Spend",
+      "access": "write",
+      "curated": false,
+      "summary": "Update Bill Sync Status."
+    },
+    {
+      "name": "airwallex_update_expense",
+      "group": "Spend",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an Expense."
+    },
+    {
+      "name": "airwallex_update_expense_line_items",
+      "group": "Spend",
+      "access": "write",
+      "curated": false,
+      "summary": "Update Expense Line Items."
+    },
+    {
+      "name": "airwallex_update_expense_sync_status",
+      "group": "Spend",
+      "access": "write",
+      "curated": false,
+      "summary": "Update Expense Sync Status."
+    },
+    {
+      "name": "airwallex_update_purchase_order_sync_status",
+      "group": "Spend",
+      "access": "write",
+      "curated": false,
+      "summary": "Update Purchase Order Sync Status."
+    },
+    {
+      "name": "airwallex_update_reimbursement_report_sync_status",
+      "group": "Spend",
+      "access": "write",
+      "curated": false,
+      "summary": "Update Reimbursement Report Sync Status."
+    },
+    {
+      "name": "airwallex_update_reimbursement_transfer_sync_status",
+      "group": "Spend",
+      "access": "write",
+      "curated": false,
+      "summary": "Update Reimbursement Report Transfer Sync Status."
+    },
+    {
+      "name": "airwallex_update_vendor_sync_status",
+      "group": "Spend",
+      "access": "write",
+      "curated": false,
+      "summary": "Update Vendor Sync Status."
+    },
+    {
+      "name": "airwallex_create_accounting_field",
+      "group": "Accounting",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an Accounting Field."
+    },
+    {
+      "name": "airwallex_create_accounting_field_value",
+      "group": "Accounting",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an Accounting Field Value."
+    },
+    {
+      "name": "airwallex_create_general_ledger_account",
+      "group": "Accounting",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a General Ledger Account."
+    },
+    {
+      "name": "airwallex_create_tax_code",
+      "group": "Accounting",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Tax Code."
+    },
+    {
+      "name": "airwallex_get_accounting_field",
+      "group": "Accounting",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve an Accounting Field."
+    },
+    {
+      "name": "airwallex_get_accounting_field_value",
+      "group": "Accounting",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve an Accounting Field Value."
+    },
+    {
+      "name": "airwallex_get_general_ledger_account",
+      "group": "Accounting",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a General Ledger Account."
+    },
+    {
+      "name": "airwallex_get_tax_code",
+      "group": "Accounting",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a Tax Code."
+    },
+    {
+      "name": "airwallex_list_accounting_field_values",
+      "group": "Accounting",
+      "access": "read",
+      "curated": false,
+      "summary": "List all Accounting Field Values."
+    },
+    {
+      "name": "airwallex_list_accounting_fields",
+      "group": "Accounting",
+      "access": "read",
+      "curated": false,
+      "summary": "List all Accounting Fields."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Payment received",
+      "description": "A customer's payment succeeds."
+    },
+    {
+      "label": "Payment failed",
+      "description": "A customer's payment attempt fails."
+    },
+    {
+      "label": "Payment ready to capture",
+      "description": "A payment is authorised and waits to be captured."
+    },
+    {
+      "label": "Refund settled",
+      "description": "A refund has reached the customer."
+    },
+    {
+      "label": "Refund failed",
+      "description": "A refund could not be completed."
+    },
+    {
+      "label": "Dispute needs a response",
+      "description": "A customer's dispute is waiting on your response."
+    },
+    {
+      "label": "Dispute won",
+      "description": "A customer's dispute is decided in your favour."
+    },
+    {
+      "label": "Dispute lost",
+      "description": "A customer's dispute is decided against you."
+    },
+    {
+      "label": "Payout paid",
+      "description": "A transfer reaches the beneficiary."
+    },
+    {
+      "label": "Payout failed",
+      "description": "A transfer could not be completed."
+    },
+    {
+      "label": "Payout waiting for approval",
+      "description": "A transfer is waiting for someone to approve it."
+    },
+    {
+      "label": "Deposit received",
+      "description": "Money sent to the account settles in the wallet."
+    }
+  ],
+  "fields": [
+    {
+      "label": "Client ID",
+      "required": true
+    },
+    {
+      "label": "API key",
+      "required": true
+    },
+    {
+      "label": "Account ID",
+      "required": false
+    },
+    {
+      "label": "Connected account",
+      "required": false
+    }
+  ],
+  "docsUrl": "https://www.airwallex.com/docs/developer-tools/api/manage-api-keys",
+  "prompts": [
+    {
+      "prompt": "What are my Airwallex balances, and how much came in and went out last month?",
+      "tools": [
+        "account_overview",
+        "cash_flow_summary"
+      ],
+      "answer": "You hold 41,820 USD, 22,400 AUD and 9,150 EUR. Last month 63,200 USD equivalent came in and 48,950 went out, a net gain of 14,250. Your largest outflow was 12,000 to a supplier."
+    },
+    {
+      "prompt": "Pay Supplier Ltd 2,500 USD for invoice 1042, but show me the details before anything is sent",
+      "tools": [
+        "list_beneficiaries",
+        "send_transfer",
+        "get_transfer"
+      ],
+      "answer": "Done. 2,500 USD was sent to Supplier Ltd for invoice 1042. The transfer is processing and should land within one business day. The fee was 4.50 USD, and the reference is TR-77310."
+    },
+    {
+      "prompt": "What rate would I get converting 10,000 AUD to USD right now?",
+      "tools": [
+        "convert_currency",
+        "get_fx_rate"
+      ],
+      "answer": "Done. 10,000 AUD was converted to 6,520 USD at a rate of 0.6520, the live rate right now. Your USD balance is now 48,340, and the AUD balance dropped by 10,000."
+    },
+    {
+      "prompt": "Why did this customer's payment fail, and refund it if it went through twice",
+      "tools": [
+        "list_payment_intents",
+        "payment_overview",
+        "create_refund"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Airwallex?",
+      "a": "Yes. Awwtomation hosts an Airwallex MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Airwallex to Claude?",
+      "a": "Connect Airwallex in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Airwallex with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Airwallex. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Airwallex?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What does Awwtomation need to connect Airwallex?",
+      "a": "Two values from the Airwallex web app: the Client ID and an API key, under Settings, Developer, API keys. You need the Owner, Admin or Developer role, and Airwallex shows the key only once. There is no sign-in screen to approve and nothing to deploy. Awwtomation finds out whether the key is live or sandbox and says so on the connection."
+    },
+    {
+      "q": "Can the agent move money, or only read?",
+      "a": "It can move money if your key allows it. create_transfer pays a beneficiary, create_conversion exchanges currencies, create_refund sends money back and capture_payment_intent takes a payment. They run as soon as the AI calls them. send_transfer and convert_currency only check and show the details unless they are told to confirm. For a look-only connection, give the key Read scopes, or choose read-only access in Awwtomation."
+    },
+    {
+      "q": "How do I tell live from sandbox?",
+      "a": "A key belongs to one or the other. The connection's name says sandbox when it is one, the connection profile tool says which system it is on, and money-moving answers repeat it. Sandbox keys come from a separate login at www.sandbox.airwallex.com, and sandbox-only simulation tools are refused on a live connection."
+    }
+  ]
+}

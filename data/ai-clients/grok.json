@@ -1,0 +1,134 @@
+{
+  "slug": "grok",
+  "name": "Grok",
+  "logo": "/ai-clients/grok-bot.svg",
+  "group": "personal",
+  "seoTitle": "Grok MCP Connector: Connect Grok to 320+ Tools",
+  "description": "Add Awwtomation MCP to Grok, Grok Bot or Grok Build with one URL and an OAuth sign-in. One connector reaches 320+ tools, from Shopify to Stripe. No API keys.",
+  "h1": "Grok MCP connector for Shopify, Klaviyo and the rest of your tools",
+  "heroSub": "Add one URL to Grok Bot, grok.com or Grok Build and sign in with OAuth. Grok can then read live orders, campaigns, payments and tickets from the tools you already run. No API keys and no server to host.",
+  "quickAnswer": "To connect Grok to an MCP server, go to grok.com/connectors, click New Connector, choose Custom and enter https://app.awwtomation.com/mcp. Sign in with OAuth and tick the connectors Grok may use. Grok Bot and the Grok Build CLI take the same URL.",
+  "surfaces": [
+    {
+      "name": "Grok Bot",
+      "where": "macOS, Windows, Linux, iOS, Android",
+      "status": "supported",
+      "auth": "OAuth, with each person signing in"
+    },
+    {
+      "name": "grok.com Connectors",
+      "where": "Web, grok.com",
+      "status": "supported",
+      "auth": "OAuth sign-in"
+    },
+    {
+      "name": "Grok Build CLI",
+      "where": "Terminal",
+      "status": "supported",
+      "auth": "OAuth in the browser, tokens stored locally"
+    },
+    {
+      "name": "Grok iOS and Android apps",
+      "where": "iPhone, iPad, Android",
+      "status": "not-documented",
+      "auth": "Not documented"
+    },
+    {
+      "name": "xAI API remote MCP tools",
+      "where": "Responses API, xAI SDK",
+      "status": "advanced",
+      "auth": "Token you supply in the Authorization header"
+    }
+  ],
+  "steps": [
+    {
+      "title": "Connect your tools in Awwtomation",
+      "text": "Sign in at app.awwtomation.com and connect the tools you want, for example Shopify, HubSpot or Stripe. Connections start read-only."
+    },
+    {
+      "title": "grok.com: open Connectors",
+      "text": "Go to grok.com/connectors, click New Connector, then select Custom. On Grok Business or Enterprise, an admin adds it first under console.x.ai, Grok Business, Connectors, then Other."
+    },
+    {
+      "title": "Add the Awwtomation URL",
+      "text": "Enter the URL below as the MCP server URL, name it Awwtomation if asked, and click Add Connector. There is no API key or token to paste.",
+      "code": {
+        "label": "MCP server URL",
+        "value": "https://app.awwtomation.com/mcp"
+      }
+    },
+    {
+      "title": "Sign in and approve",
+      "text": "Click Connect to start the sign-in. It can open in a popup, so allow popups for grok.com. Tick only the connectors Grok should reach, then approve."
+    },
+    {
+      "title": "Grok Bot or Grok Build",
+      "text": "In a Grok Bot chat, ask it to add the MCP server at the URL and click Authorize on the card it posts. For the Grok Build CLI, run the command below, open /mcps, select awwtomation and press i to authenticate.",
+      "code": {
+        "label": "Terminal",
+        "value": "grok mcp add --transport http awwtomation https://app.awwtomation.com/mcp"
+      }
+    },
+    {
+      "title": "Check what it can see",
+      "text": "Ask Grok to run list_connections to see which connectors it was granted. Then start with a read-only request.",
+      "code": {
+        "label": "Try this prompt",
+        "value": "Run list_connections and tell me which tools you can use."
+      }
+    }
+  ],
+  "highlights": [
+    {
+      "title": "Three ways in",
+      "text": "grok.com Connectors, Grok Bot and the Grok Build CLI each take the same remote URL, so pick the one you already use."
+    },
+    {
+      "title": "Reuse an existing setup",
+      "text": "Grok Build also reads ~/.claude.json, .cursor/mcp.json and a project's .mcp.json, so a server added to Claude Code or Cursor may load without the command."
+    },
+    {
+      "title": "Check plan access",
+      "text": "xAI says connectors are available to all Grok users, while some third-party guides say custom connectors need a paid plan. If you do not see Custom, check your plan."
+    }
+  ],
+  "prompts": [
+    "What were yesterday's Shopify sales, and how do they compare with last week?",
+    "Which Klaviyo campaign made the most revenue this month?",
+    "Compare Meta Ads spend with Shopify revenue for the last 14 days.",
+    "Summarize open Gorgias tickets about refunds and link each to its order.",
+    "How many Stripe subscriptions churned this month, and why?",
+    "Reconcile yesterday's Stripe charges against Shopify orders."
+  ],
+  "faq": [
+    {
+      "q": "Does Grok support MCP servers?",
+      "a": "Yes. grok.com supports custom MCP connectors, Grok Bot lists custom remote HTTPS MCP servers as plugins, and the Grok Build CLI registers them with grok mcp add. Each takes a remote server URL such as https://app.awwtomation.com/mcp."
+    },
+    {
+      "q": "How do I add a custom MCP connector to Grok?",
+      "a": "Go to grok.com/connectors, click New Connector, then select Custom. Enter https://app.awwtomation.com/mcp as the MCP server URL and complete the sign-in. On Grok Business or Enterprise, an admin adds the server in console.x.ai first."
+    },
+    {
+      "q": "Can Grok Bot use Awwtomation?",
+      "a": "xAI lists custom remote HTTPS MCP servers with OAuth sign-in as Grok Bot plugins. Tell the bot to add the MCP server at https://app.awwtomation.com/mcp, then sign in when it asks."
+    },
+    {
+      "q": "Do I need an API key to connect Grok?",
+      "a": "No. Awwtomation uses OAuth sign-in, so Grok never holds an API key. Your tool credentials are stored server-side."
+    },
+    {
+      "q": "Does it work in the Grok iPhone and Android apps?",
+      "a": "xAI documents adding custom connectors on grok.com, not in the mobile apps. Add Awwtomation on the web. Whether the mobile apps can then use it is not documented."
+    },
+    {
+      "q": "Can I use Awwtomation with the xAI API?",
+      "a": "Only with extra work. The API's remote MCP tool sends a token you supply, and xAI documents no OAuth sign-in for it. Your code would need to get and refresh a token itself."
+    }
+  ],
+  "related": [
+    "meta-muse",
+    "openai-dots",
+    "claude-web"
+  ]
+}

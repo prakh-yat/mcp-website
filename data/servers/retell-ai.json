@@ -1,0 +1,733 @@
+{
+  "slug": "retell-ai",
+  "name": "Retell AI",
+  "logo": "/connections/retell-ai.webp",
+  "category": "content",
+  "categoryLabel": "Content & AI media",
+  "color": "#00122e",
+  "seoTitle": "Retell AI MCP Server: Connect Retell AI to Claude & ChatGPT",
+  "description": "Hosted Retell AI MCP server for Claude, ChatGPT and Cursor. Voice and chat agents, call transcripts, phone numbers and the conversation flows behind them.",
+  "h1": "Retell AI MCP server",
+  "tagline": "Voice and chat agents, call transcripts, phone numbers and the conversation flows behind them",
+  "heroSub": "Place outbound calls, pull transcripts and sentiment from the ones that ended, rewrite an agent's prompt or conversation flow, provision numbers, and publish the version that goes live.",
+  "answer": "Yes, Retell AI works with MCP. Connect Retell AI to Awwtomation with the API key or token Retell AI issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 81 Retell AI tools, read-only until you allow writes.",
+  "intro": [
+    "Every call, agent, chat, phone number, voice, knowledge base and conversation flow operation, plus the triggers that fire when a call or chat ends.",
+    "Teams use it to research, create and publish content without switching tabs: the assistant reads Retell AI, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "Paste an API key copied from the Retell dashboard under Settings → API Keys. No OAuth app, client secret or redirect URL to set up. The connection is locked to the single Retell account that owns that key.",
+  "boundaryStep": "Nothing is reviewed before it runs, so placing an outbound call, deleting a recording or releasing a number happens as soon as the AI calls it. Tick Retell AI on the Awwtomation consent screen only for clients that need it. A read-only teammate stays on transcripts and configs.",
+  "stats": {
+    "tools": 81,
+    "read": 33,
+    "write": 48,
+    "groups": 16,
+    "triggers": 15
+  },
+  "groups": [
+    "Call",
+    "Test",
+    "Agent",
+    "Chat",
+    "Chat agent",
+    "Knowledge base",
+    "Phone number",
+    "Conversation flow",
+    "Conversation flow component",
+    "LLM",
+    "Voice",
+    "Batch call"
+  ],
+  "tools": [
+    {
+      "name": "retell_create_phone_call",
+      "group": "Call",
+      "access": "write",
+      "curated": true,
+      "summary": "Place an OUTBOUND phone call with a Retell agent."
+    },
+    {
+      "name": "retell_create_web_call",
+      "group": "Call",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a WEB (browser/in-app) call with an agent, no phone number needed."
+    },
+    {
+      "name": "retell_delete_call",
+      "group": "Call",
+      "access": "write",
+      "curated": true,
+      "summary": "Permanently delete a call record (path call_id), including its transcript and recording."
+    },
+    {
+      "name": "retell_get_call",
+      "group": "Call",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a single call by call_id, the way to POLL an in-progress or finished call."
+    },
+    {
+      "name": "retell_list_calls",
+      "group": "Call",
+      "access": "read",
+      "curated": true,
+      "summary": "List / filter calls (current endpoint)."
+    },
+    {
+      "name": "retell_stop_call",
+      "group": "Call",
+      "access": "write",
+      "curated": true,
+      "summary": "End / hang up an active call immediately."
+    },
+    {
+      "name": "retell_create_agent",
+      "group": "Agent",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a VOICE agent."
+    },
+    {
+      "name": "retell_create_chat",
+      "group": "Chat",
+      "access": "write",
+      "curated": true,
+      "summary": "Start a text CHAT session with a chat agent."
+    },
+    {
+      "name": "retell_create_chat_completion",
+      "group": "Chat",
+      "access": "write",
+      "curated": true,
+      "summary": "Send an user message into an existing chat and get the agent's reply (the chat equivalent of one conversational turn)."
+    },
+    {
+      "name": "retell_delete_agent",
+      "group": "Agent",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete a voice agent and all its versions."
+    },
+    {
+      "name": "retell_end_chat",
+      "group": "Chat",
+      "access": "write",
+      "curated": true,
+      "summary": "End an ongoing chat (path chat_id) so post-chat analysis runs."
+    },
+    {
+      "name": "retell_get_agent",
+      "group": "Agent",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a voice agent's full config by agent_id."
+    },
+    {
+      "name": "retell_get_chat",
+      "group": "Chat",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one chat by chat_id, its message_with_tool_calls transcript, chat_status, chat_analysis (summary/sentiment/custom data) and cost."
+    },
+    {
+      "name": "retell_list_agents",
+      "group": "Agent",
+      "access": "read",
+      "curated": true,
+      "summary": "List voice agents (current endpoint)."
+    },
+    {
+      "name": "retell_list_chats",
+      "group": "Chat",
+      "access": "read",
+      "curated": true,
+      "summary": "List / filter chats (current endpoint)."
+    },
+    {
+      "name": "retell_publish_agent_version",
+      "group": "Agent",
+      "access": "write",
+      "curated": true,
+      "summary": "Publish a specific draft version of an agent so it goes live for calls."
+    },
+    {
+      "name": "retell_update_agent",
+      "group": "Agent",
+      "access": "write",
+      "curated": true,
+      "summary": "Update a voice agent."
+    },
+    {
+      "name": "retell_create_chat_agent",
+      "group": "Chat agent",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a CHAT agent (text/SMS conversations, no voice)."
+    },
+    {
+      "name": "retell_create_phone_number",
+      "group": "Phone number",
+      "access": "write",
+      "curated": true,
+      "summary": "Buy / provision a NEW phone number from Retell (Twilio or Telnyx) and assign agents to it."
+    },
+    {
+      "name": "retell_delete_phone_number",
+      "group": "Phone number",
+      "access": "write",
+      "curated": true,
+      "summary": "Release / delete a phone number."
+    },
+    {
+      "name": "retell_get_chat_agent",
+      "group": "Chat agent",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a chat agent's config by agent_id."
+    },
+    {
+      "name": "retell_get_knowledge_base",
+      "group": "Knowledge base",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a knowledge base by id (path knowledge_base_id), its name, status, and the list of sources (each with its source_id) so you can delete one with delete_knowledge_base_source."
+    },
+    {
+      "name": "retell_get_phone_number",
+      "group": "Phone number",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one phone number's config by the number itself (E.164, path param, e.g. +14155551234), its assigned inbound/outbound agents, provider, webhook url and SIP settings."
+    },
+    {
+      "name": "retell_import_phone_number",
+      "group": "Phone number",
+      "access": "write",
+      "curated": true,
+      "summary": "Import an EXISTING number you already own (your SIP trunk / carrier) into Retell."
+    },
+    {
+      "name": "retell_list_chat_agents",
+      "group": "Chat agent",
+      "access": "read",
+      "curated": true,
+      "summary": "List all chat agents in the account."
+    },
+    {
+      "name": "retell_list_knowledge_bases",
+      "group": "Knowledge base",
+      "access": "read",
+      "curated": true,
+      "summary": "List all knowledge bases in the account with their ids and statuses."
+    },
+    {
+      "name": "retell_list_phone_numbers",
+      "group": "Phone number",
+      "access": "read",
+      "curated": true,
+      "summary": "List all phone numbers in the account with their agent assignments (current endpoint)."
+    },
+    {
+      "name": "retell_update_phone_number",
+      "group": "Phone number",
+      "access": "write",
+      "curated": true,
+      "summary": "Update a phone number's config (path = the number in E.164), reassign agents, change webhook url, SIP auth, or fallback number."
+    },
+    {
+      "name": "retell_create_conversation_flow",
+      "group": "Conversation flow",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a Conversation Flow, a node/branch-based response engine (visual-flow brain)."
+    },
+    {
+      "name": "retell_create_retell_llm",
+      "group": "LLM",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a Retell LLM, a prompt-based response engine (the agent's brain)."
+    },
+    {
+      "name": "retell_delete_conversation_flow",
+      "group": "Conversation flow",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete a conversation flow."
+    },
+    {
+      "name": "retell_delete_retell_llm",
+      "group": "LLM",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete a Retell LLM."
+    },
+    {
+      "name": "retell_get_conversation_flow",
+      "group": "Conversation flow",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a conversation flow by id (path conversation_flow_id), including its full node graph, useful as a template before authoring or updating one."
+    },
+    {
+      "name": "retell_get_retell_llm",
+      "group": "LLM",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a Retell LLM's config by llm_id."
+    },
+    {
+      "name": "retell_get_voice",
+      "group": "Voice",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one voice's details by voice_id (path), e.g. \"11labs-Adrian\", provider, accent, gender, age and a preview URL."
+    },
+    {
+      "name": "retell_list_conversation_flows",
+      "group": "Conversation flow",
+      "access": "read",
+      "curated": true,
+      "summary": "List all conversation flows in the account (current endpoint)."
+    },
+    {
+      "name": "retell_list_retell_llms",
+      "group": "LLM",
+      "access": "read",
+      "curated": true,
+      "summary": "List all Retell LLMs in the account (current endpoint)."
+    },
+    {
+      "name": "retell_list_voices",
+      "group": "Voice",
+      "access": "read",
+      "curated": true,
+      "summary": "List all voices available to the account (built-in + any you've added/cloned)."
+    },
+    {
+      "name": "retell_update_conversation_flow",
+      "group": "Conversation flow",
+      "access": "write",
+      "curated": true,
+      "summary": "Update a conversation flow."
+    },
+    {
+      "name": "retell_update_retell_llm",
+      "group": "LLM",
+      "access": "write",
+      "curated": true,
+      "summary": "Update a Retell LLM."
+    },
+    {
+      "name": "retell_create_batch_call",
+      "group": "Batch call",
+      "access": "write",
+      "curated": true,
+      "summary": "Launch a BATCH outbound calling campaign (one task per recipient)."
+    },
+    {
+      "name": "retell_get_concurrency",
+      "group": "Concurrency",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the account's current and allowed call concurrency."
+    },
+    {
+      "name": "retell_create_batch_test",
+      "group": "Test",
+      "access": "write",
+      "curated": false,
+      "summary": "Run a batch of test-case definitions against an agent brain as a single job (AI QA)."
+    },
+    {
+      "name": "retell_create_test_case_definition",
+      "group": "Test",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a simulated-conversation TEST CASE for an agent (AI QA)."
+    },
+    {
+      "name": "retell_delete_test_case_definition",
+      "group": "Test",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a test-case definition."
+    },
+    {
+      "name": "retell_get_batch_test",
+      "group": "Test",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a batch-test job's status and aggregate results by id."
+    },
+    {
+      "name": "retell_get_test_case_definition",
+      "group": "Test",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one test-case definition by id."
+    },
+    {
+      "name": "retell_get_test_run",
+      "group": "Test",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one individual test run's result (path test_case_job_id), the simulated conversation and per-metric pass/fail."
+    },
+    {
+      "name": "retell_list_batch_tests",
+      "group": "Test",
+      "access": "read",
+      "curated": false,
+      "summary": "List batch-test jobs for an agent brain (current endpoint)."
+    },
+    {
+      "name": "retell_list_test_case_definitions",
+      "group": "Test",
+      "access": "read",
+      "curated": false,
+      "summary": "List test-case definitions for an agent brain (current endpoint)."
+    },
+    {
+      "name": "retell_list_test_runs",
+      "group": "Test",
+      "access": "read",
+      "curated": false,
+      "summary": "List all individual test runs within a batch-test job (path test_case_batch_job_id), current endpoint."
+    },
+    {
+      "name": "retell_register_phone_call",
+      "group": "Call",
+      "access": "write",
+      "curated": false,
+      "summary": "Register a call session for CUSTOM TELEPHONY / your own SIP trunk (advanced)."
+    },
+    {
+      "name": "retell_rerun_call_analysis",
+      "group": "Call",
+      "access": "write",
+      "curated": false,
+      "summary": "Re-run post-call analysis for a finished call (path call_id), e.g. after you changed the agent's post_call_analysis_data schema and want the older call re-scored."
+    },
+    {
+      "name": "retell_update_call",
+      "group": "Call",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a finished/stored call's metadata and a few settings."
+    },
+    {
+      "name": "retell_update_live_call",
+      "group": "Call",
+      "access": "write",
+      "curated": false,
+      "summary": "Steer an IN-PROGRESS (ongoing) call in real time (path call_id), override fields on the running call and/or push live agent control."
+    },
+    {
+      "name": "retell_update_test_case_definition",
+      "group": "Test",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a test-case definition."
+    },
+    {
+      "name": "retell_create_agent_version",
+      "group": "Agent",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new draft version of an agent (path agent_id) by branching from an existing one."
+    },
+    {
+      "name": "retell_create_sms_chat",
+      "group": "Chat",
+      "access": "write",
+      "curated": false,
+      "summary": "Start an outbound SMS chat."
+    },
+    {
+      "name": "retell_delete_agent_version",
+      "group": "Agent",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete one specific version of an agent."
+    },
+    {
+      "name": "retell_delete_chat",
+      "group": "Chat",
+      "access": "write",
+      "curated": false,
+      "summary": "Permanently delete a chat and its messages."
+    },
+    {
+      "name": "retell_get_agent_versions",
+      "group": "Agent",
+      "access": "read",
+      "curated": false,
+      "summary": "List every saved version of a voice agent (path agent_id), so you can see history and pick a version to publish or update."
+    },
+    {
+      "name": "retell_rerun_chat_analysis",
+      "group": "Chat",
+      "access": "write",
+      "curated": false,
+      "summary": "Re-run post-chat analysis for a finished chat (path chat_id), e.g. after changing the chat agent's analysis schema."
+    },
+    {
+      "name": "retell_update_chat",
+      "group": "Chat",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a chat's metadata / stored settings."
+    },
+    {
+      "name": "retell_add_knowledge_base_sources",
+      "group": "Knowledge base",
+      "access": "write",
+      "curated": false,
+      "summary": "Add sources (files / URLs / text) to an existing knowledge base."
+    },
+    {
+      "name": "retell_create_knowledge_base",
+      "group": "Knowledge base",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Knowledge Base (RAG) that agents can cite."
+    },
+    {
+      "name": "retell_delete_chat_agent",
+      "group": "Chat agent",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a chat agent and all its versions."
+    },
+    {
+      "name": "retell_delete_knowledge_base",
+      "group": "Knowledge base",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a whole knowledge base and all its sources."
+    },
+    {
+      "name": "retell_delete_knowledge_base_source",
+      "group": "Knowledge base",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete one source from a knowledge base."
+    },
+    {
+      "name": "retell_get_chat_agent_versions",
+      "group": "Chat agent",
+      "access": "read",
+      "curated": false,
+      "summary": "List every saved version of a chat agent."
+    },
+    {
+      "name": "retell_update_chat_agent",
+      "group": "Chat agent",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a chat agent."
+    },
+    {
+      "name": "retell_add_community_voice",
+      "group": "Voice",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a voice from a provider's community/marketplace library to your account so you can use it."
+    },
+    {
+      "name": "retell_clone_voice",
+      "group": "Voice",
+      "access": "write",
+      "curated": false,
+      "summary": "Clone a voice from sample audio."
+    },
+    {
+      "name": "retell_create_conversation_flow_component",
+      "group": "Conversation flow component",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a reusable Conversation Flow COMPONENT, a saved sub-graph of nodes you can drop into multiple flows."
+    },
+    {
+      "name": "retell_delete_conversation_flow_component",
+      "group": "Conversation flow component",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a reusable conversation-flow component."
+    },
+    {
+      "name": "retell_get_conversation_flow_component",
+      "group": "Conversation flow component",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a reusable conversation-flow component by id (path conversation_flow_component_id), including its node graph."
+    },
+    {
+      "name": "retell_list_conversation_flow_components",
+      "group": "Conversation flow component",
+      "access": "read",
+      "curated": false,
+      "summary": "List all reusable conversation-flow components (current endpoint)."
+    },
+    {
+      "name": "retell_search_community_voice",
+      "group": "Voice",
+      "access": "read",
+      "curated": false,
+      "summary": "Search a voice provider's community/marketplace library by text."
+    },
+    {
+      "name": "retell_update_conversation_flow_component",
+      "group": "Conversation flow component",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a reusable conversation-flow component."
+    },
+    {
+      "name": "retell_agent_playground_completion",
+      "group": "Playground",
+      "access": "read",
+      "curated": false,
+      "summary": "Run a single playground completion against an agent (path agent_id), feed a message history and get the agent's next response without placing a real call."
+    },
+    {
+      "name": "retell_get_mcp_tools",
+      "group": "MCP",
+      "access": "read",
+      "curated": false,
+      "summary": "List the tools an agent exposes through a connected MCP server."
+    },
+    {
+      "name": "retell_list_export_requests",
+      "group": "Export",
+      "access": "read",
+      "curated": false,
+      "summary": "List the account's data-export requests and their status/download links."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Call ended",
+      "description": "A voice call finishes and its transcript and recording are available."
+    },
+    {
+      "label": "Call failed",
+      "description": "A call never connects or drops with an error."
+    },
+    {
+      "label": "Call ended badly",
+      "description": "A finished call is scored with negative caller sentiment."
+    },
+    {
+      "label": "Chat ended",
+      "description": "A chat or SMS conversation with an agent finishes."
+    },
+    {
+      "label": "Voice agent created",
+      "description": "A new voice agent is added to the account."
+    },
+    {
+      "label": "Chat agent created",
+      "description": "A new chat agent is added to the account."
+    },
+    {
+      "label": "Phone number added",
+      "description": "A number is bought or imported and attached to an agent."
+    },
+    {
+      "label": "Knowledge base added",
+      "description": "A new knowledge base is created for agents to draw on."
+    },
+    {
+      "label": "Conversation flow created",
+      "description": "A new conversation flow is built."
+    },
+    {
+      "label": "Agent brain created",
+      "description": "A new Retell LLM configuration is added."
+    },
+    {
+      "label": "Batch test finished",
+      "description": "A batch of agent test calls finishes running."
+    },
+    {
+      "label": "Test case added",
+      "description": "A new agent test case is defined."
+    }
+  ],
+  "fields": [
+    {
+      "label": "API key",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://docs.retellai.com/accounts/api-keys-overview",
+  "prompts": [
+    {
+      "prompt": "Pull yesterday's calls and summarize the ones that ended with bad sentiment",
+      "tools": [
+        "list_calls",
+        "get_call"
+      ],
+      "answer": "Yesterday had 86 calls and 9 ended with bad sentiment. The main causes: long hold before transfer (4 calls), a wrong appointment time (3) and an unclear refund answer (2)."
+    },
+    {
+      "prompt": "Reassign every number pointing at the old support agent to the new one",
+      "tools": [
+        "list_phone_numbers",
+        "list_agents",
+        "update_phone_number"
+      ],
+      "answer": "Done. 5 phone numbers pointing at the old support agent now route to the new one. The other 3 numbers already used it."
+    },
+    {
+      "prompt": "Spin up a chat agent for SMS reschedules and start a test chat with it",
+      "tools": [
+        "create_chat_agent",
+        "create_chat",
+        "create_chat_completion"
+      ],
+      "answer": "Done. Your SMS reschedule chat agent is created and a test chat is running. It asked for the booking name, offered 3 new times, and confirmed the change."
+    },
+    {
+      "prompt": "Which voice agents are still on a Retell LLM instead of a conversation flow?",
+      "tools": [
+        "list_agents",
+        "list_retell_llms",
+        "list_conversation_flows"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Retell AI?",
+      "a": "Yes. Awwtomation hosts a Retell AI MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Retell AI to Claude?",
+      "a": "Connect Retell AI in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Retell AI with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Retell AI. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Retell AI?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Where do I get the Retell AI API key, and what does the connection cover?",
+      "a": "Copy it from the Retell dashboard under Settings → API Keys and paste it into the API key field on the connect form. There is no OAuth app, client secret or redirect URL involved. The connection is locked to the single Retell account that owns that key, and from there it reaches the full REST API: calls, voice and chat agents, phone numbers, voices, knowledge bases and the rest."
+    },
+    {
+      "q": "Can the agent place real phone calls, and what does it see once a call ends?",
+      "a": "Yes. retell_create_phone_call dials out with a chosen agent, retell_create_web_call runs a browser or in-app call with no phone number needed, and retell_stop_call hangs up an active one. retell_get_call is the way to poll a call that is still running or already finished, and Awwtomation can watch for Call ended, Call failed and Call ended badly, the last of which fires when a finished call is scored with negative caller sentiment. These are live calls on your own account and start as soon as the AI calls the tool, so tick Retell AI on the consent screen only for clients that should dial."
+    },
+    {
+      "q": "Can it change what an agent actually says?",
+      "a": "An agent's brain is either a Retell LLM, which is prompt-based, or a Conversation Flow, which is a node and branch graph, and both are readable and editable. retell_get_conversation_flow returns the full node graph, which is the practical way to grab a template before authoring or updating one. Edits sit on a draft version, and nothing reaches live calls until retell_publish_agent_version publishes that version, so if an edit is not showing up on calls, check whether the version was ever published."
+    }
+  ]
+}

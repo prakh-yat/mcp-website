@@ -1,0 +1,505 @@
+{
+  "slug": "shipstation",
+  "name": "ShipStation",
+  "logo": "/connections/ship-station.webp",
+  "category": "ecom",
+  "categoryLabel": "Ecommerce",
+  "color": "#0da75a",
+  "seoTitle": "ShipStation MCP Server: Connect to Claude & ChatGPT",
+  "description": "ShipStation MCP server for Claude and ChatGPT. Orders, shipping labels, rate shopping, carriers and Ship From Locations across every store you sell on.",
+  "h1": "ShipStation MCP server",
+  "tagline": "Orders, shipping labels, rate shopping, carriers and Ship From Locations across every store you sell on.",
+  "heroSub": "Pull orders from every connected store, rate-shop across carriers, buy or void labels, hold and tag what isn't ready, and assign the rest to the right teammate, without opening the dashboard.",
+  "answer": "Yes, ShipStation works with MCP. Connect ShipStation to Awwtomation with the API key or token ShipStation issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 48 ShipStation tools, read-only until you allow writes.",
+  "intro": [
+    "Every order, shipment, label, carrier, store, product and webhook call the connector exposes, plus the order and label events your AI can watch for.",
+    "Teams use it to run the store without switching tabs: the assistant reads ShipStation, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "In ShipStation, open Settings → Account → API Settings and paste both values into API Key and API Secret. No OAuth popup or redirect URL. The pair is scoped to one account, so the connection reaches only its stores.",
+  "boundaryStep": "Buying a label, voiding one, deleting an order or deactivating a store runs as soon as the AI calls it. Tick ShipStation on the Awwtomation consent screen only for clients that should ship. Teammates start on read-only and stay on reporting; the rest stays searchable.",
+  "stats": {
+    "tools": 48,
+    "read": 22,
+    "write": 26,
+    "groups": 11,
+    "triggers": 17
+  },
+  "groups": [
+    "Orders",
+    "Stores",
+    "Carriers",
+    "Warehouses",
+    "Shipments",
+    "Products",
+    "Webhooks",
+    "Accounts",
+    "Customers",
+    "Fulfillments",
+    "Users"
+  ],
+  "tools": [
+    {
+      "name": "shipstation_add_tag_to_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Add a tag to an order."
+    },
+    {
+      "name": "shipstation_create_label_for_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Buy a real shipping label for an EXISTING ShipStation order and mark it shipped."
+    },
+    {
+      "name": "shipstation_create_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Create OR update one order (upsert)."
+    },
+    {
+      "name": "shipstation_get_order",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a single order by its ShipStation orderId."
+    },
+    {
+      "name": "shipstation_hold_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Put an order on hold until a future date."
+    },
+    {
+      "name": "shipstation_list_orders",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "List/search orders."
+    },
+    {
+      "name": "shipstation_list_orders_by_tag",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "List orders that carry a specific tag, filtered by status."
+    },
+    {
+      "name": "shipstation_mark_order_shipped",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Mark an order shipped WITHOUT buying a ShipStation label (e.g. you shipped it elsewhere)."
+    },
+    {
+      "name": "shipstation_remove_tag_from_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Remove a tag from an order."
+    },
+    {
+      "name": "shipstation_restore_order_from_hold",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Immediately release an on_hold order back to awaiting_shipment status."
+    },
+    {
+      "name": "shipstation_get_store",
+      "group": "Stores",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one store's full configuration by storeId."
+    },
+    {
+      "name": "shipstation_list_stores",
+      "group": "Stores",
+      "access": "read",
+      "curated": true,
+      "summary": "List the selling channels/stores connected to the account (Shopify, Amazon, WooCommerce, Manual, etc.), each with its storeId and marketplace."
+    },
+    {
+      "name": "shipstation_get_warehouse",
+      "group": "Warehouses",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one Ship From Location by warehouseId, including its originAddress and returnAddress objects."
+    },
+    {
+      "name": "shipstation_list_carrier_services",
+      "group": "Carriers",
+      "access": "read",
+      "curated": true,
+      "summary": "List the shipping services (serviceCode values) offered by a carrier, needed for label and rate requests."
+    },
+    {
+      "name": "shipstation_list_carriers",
+      "group": "Carriers",
+      "access": "read",
+      "curated": true,
+      "summary": "List all shipping carriers connected to the account, with each carrier's code, nickname, account balance, and whether it needs a funded account."
+    },
+    {
+      "name": "shipstation_list_warehouses",
+      "group": "Warehouses",
+      "access": "read",
+      "curated": true,
+      "summary": "List the account's Ship From Locations (formerly 'warehouses'), each with its warehouseId, originAddress, returnAddress, and isDefault flag."
+    },
+    {
+      "name": "shipstation_create_shipment_label",
+      "group": "Shipments",
+      "access": "write",
+      "curated": true,
+      "summary": "Buy a shipping label WITHOUT an existing order (supply shipFrom + shipTo directly)."
+    },
+    {
+      "name": "shipstation_get_rates",
+      "group": "Shipments",
+      "access": "write",
+      "curated": true,
+      "summary": "Rate-shop: get available shipping rates for a package from one carrier."
+    },
+    {
+      "name": "shipstation_list_shipments",
+      "group": "Shipments",
+      "access": "read",
+      "curated": true,
+      "summary": "List shipments that have ShipStation labels."
+    },
+    {
+      "name": "shipstation_void_label",
+      "group": "Shipments",
+      "access": "write",
+      "curated": true,
+      "summary": "Void a purchased shipping label by shipmentId."
+    },
+    {
+      "name": "shipstation_get_product",
+      "group": "Products",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one product by its ShipStation productId."
+    },
+    {
+      "name": "shipstation_list_products",
+      "group": "Products",
+      "access": "read",
+      "curated": true,
+      "summary": "List products in the ShipStation catalog."
+    },
+    {
+      "name": "shipstation_list_webhooks",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": true,
+      "summary": "List the account's webhook subscriptions."
+    },
+    {
+      "name": "shipstation_subscribe_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": true,
+      "summary": "Subscribe to a webhook so ShipStation POSTs to your URL when an event fires (new orders, shipments, fulfillments)."
+    },
+    {
+      "name": "shipstation_unsubscribe_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete (unsubscribe) a webhook by its id."
+    },
+    {
+      "name": "shipstation_update_product",
+      "group": "Products",
+      "access": "write",
+      "curated": true,
+      "summary": "Update a product."
+    },
+    {
+      "name": "shipstation_get_customer",
+      "group": "Customers",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one customer by their ShipStation customerId."
+    },
+    {
+      "name": "shipstation_list_customers",
+      "group": "Customers",
+      "access": "read",
+      "curated": true,
+      "summary": "List customers (auto-derived from imported orders)."
+    },
+    {
+      "name": "shipstation_list_tags",
+      "group": "Accounts",
+      "access": "read",
+      "curated": true,
+      "summary": "List all order tags defined on the account, each with its tagId, name, and color."
+    },
+    {
+      "name": "shipstation_list_fulfillments",
+      "group": "Fulfillments",
+      "access": "read",
+      "curated": true,
+      "summary": "List fulfillments (shipments recorded by external fulfillment providers)."
+    },
+    {
+      "name": "shipstation_list_users",
+      "group": "Users",
+      "access": "read",
+      "curated": true,
+      "summary": "List the account's ShipStation users, each with userId (a GUID), userName, and name."
+    },
+    {
+      "name": "shipstation_assign_user",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Assign one or more orders to a ShipStation user."
+    },
+    {
+      "name": "shipstation_create_orders",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or update MULTIPLE orders in one call (upsert each)."
+    },
+    {
+      "name": "shipstation_delete_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an order by orderId."
+    },
+    {
+      "name": "shipstation_unassign_user",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove the assigned user from one or more orders."
+    },
+    {
+      "name": "shipstation_deactivate_store",
+      "group": "Stores",
+      "access": "write",
+      "curated": false,
+      "summary": "Deactivate (disable) a store by storeId."
+    },
+    {
+      "name": "shipstation_get_store_refresh_status",
+      "group": "Stores",
+      "access": "read",
+      "curated": false,
+      "summary": "Check the current order-import refresh status of a store (in-progress / last result) by storeId."
+    },
+    {
+      "name": "shipstation_list_marketplaces",
+      "group": "Stores",
+      "access": "read",
+      "curated": false,
+      "summary": "List the marketplaces/selling channels ShipStation can integrate with, each with its marketplaceId, name, and capability flags (canRefresh, supportsCustomMappings, supportsCustomStatuses, canConfirmShipments)."
+    },
+    {
+      "name": "shipstation_reactivate_store",
+      "group": "Stores",
+      "access": "write",
+      "curated": false,
+      "summary": "Reactivate a previously deactivated store by storeId (stores are active by default)."
+    },
+    {
+      "name": "shipstation_refresh_store",
+      "group": "Stores",
+      "access": "write",
+      "curated": false,
+      "summary": "Trigger an order-import refresh for a store (pull new orders from the channel now)."
+    },
+    {
+      "name": "shipstation_update_store",
+      "group": "Stores",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a store's settings (name, auto-refresh, status mappings, etc.)."
+    },
+    {
+      "name": "shipstation_add_carrier_funds",
+      "group": "Carriers",
+      "access": "write",
+      "curated": false,
+      "summary": "Add postage funds to a carrier account (e.g. Stamps.com / USPS)."
+    },
+    {
+      "name": "shipstation_create_warehouse",
+      "group": "Warehouses",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new Ship From Location (warehouse)."
+    },
+    {
+      "name": "shipstation_delete_warehouse",
+      "group": "Warehouses",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a Ship From Location by warehouseId."
+    },
+    {
+      "name": "shipstation_get_carrier",
+      "group": "Carriers",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one carrier's details (balance, account number, primary flag) by carrierCode."
+    },
+    {
+      "name": "shipstation_list_carrier_packages",
+      "group": "Carriers",
+      "access": "read",
+      "curated": false,
+      "summary": "List the package types (packageCode values) available for a carrier, needed for label and rate requests."
+    },
+    {
+      "name": "shipstation_update_warehouse",
+      "group": "Warehouses",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a Ship From Location."
+    },
+    {
+      "name": "shipstation_register_account",
+      "group": "Accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "PARTNER-ONLY: register a brand-new ShipStation account (reseller flow)."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Order created",
+      "description": "A new order imports into ShipStation from a connected store."
+    },
+    {
+      "label": "Order item created",
+      "description": "A new order arrives, broken out line by line."
+    },
+    {
+      "label": "Order shipped",
+      "description": "An order is shipped and a label is created."
+    },
+    {
+      "label": "Order item shipped",
+      "description": "An order ships, broken out line by line."
+    },
+    {
+      "label": "Fulfilment shipped",
+      "description": "An outside fulfilment provider ships one of your orders."
+    },
+    {
+      "label": "Fulfilment rejected",
+      "description": "An outside fulfilment provider refuses to ship an order."
+    },
+    {
+      "label": "Order updated",
+      "description": "An existing order is edited, tagged, assigned, or changes status."
+    },
+    {
+      "label": "Order paid",
+      "description": "Payment is recorded against an order."
+    },
+    {
+      "label": "Order cancelled",
+      "description": "An order is cancelled before it ships."
+    },
+    {
+      "label": "Order put on hold",
+      "description": "An order is held back and will not ship until released."
+    },
+    {
+      "label": "Label created",
+      "description": "A shipping label is purchased for a shipment."
+    },
+    {
+      "label": "Label voided",
+      "description": "A shipping label is voided and refunded."
+    }
+  ],
+  "fields": [
+    {
+      "label": "API Key",
+      "required": true
+    },
+    {
+      "label": "API Secret",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://www.shipstation.com/docs/api/requirements/",
+  "prompts": [
+    {
+      "prompt": "Show me every order tagged Fragile that hasn't shipped yet",
+      "tools": [
+        "list_tags",
+        "list_orders_by_tag"
+      ],
+      "answer": "Eleven orders tagged Fragile haven't shipped yet. The oldest is #20417 from Monday, a glassware set going to Denver. Four are awaiting payment clearance and seven are ready to label."
+    },
+    {
+      "prompt": "Put every pre-order on hold until March 15 and tag them Backorder",
+      "tools": [
+        "list_orders",
+        "hold_order",
+        "add_tag_to_order"
+      ],
+      "answer": "Done. Nine pre-orders are now on hold until March 15 and each one carries the Backorder tag. The earliest is #20388, placed on November 30. Nothing else was touched."
+    },
+    {
+      "prompt": "Create a manual order for the phone sale I just took and buy it a label",
+      "tools": [
+        "create_order",
+        "get_rates",
+        "create_label_for_order"
+      ],
+      "answer": "Done. Manual order #20452 was created for the phone sale, and a USPS Priority Mail label was bought for $8.74. The package is 2 lb, going to Portland, with tracking ending 4471."
+    },
+    {
+      "prompt": "Which stores do our on-hold orders come from, and who's assigned to them?",
+      "tools": [
+        "list_orders",
+        "list_stores",
+        "list_users"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for ShipStation?",
+      "a": "Yes. Awwtomation hosts a ShipStation MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect ShipStation to Claude?",
+      "a": "Connect ShipStation in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use ShipStation with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick ShipStation. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in ShipStation?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "How does Awwtomation connect to my ShipStation account?",
+      "a": "You paste two values, API Key and API Secret, which ShipStation shows together on one screen under Settings → Account → API Settings. There is no OAuth popup, no redirect URL and no token refresh to keep alive. Awwtomation authenticates server-side over HTTPS using HTTP Basic, and the key pair is scoped to a single ShipStation account, so the MCP server is locked to that account."
+    },
+    {
+      "q": "Can the agent buy real shipping labels?",
+      "a": "Yes. shipstation_create_label_for_order buys a real label against an existing order and marks that order shipped, and shipstation_create_shipment_label buys one with no order behind it when you supply shipFrom and shipTo directly. Both spend against the connected carrier account as soon as the AI calls them, which is a good reason to tick ShipStation on the consent screen only for clients that should buy labels. A purchased label can be voided with shipstation_void_label using its shipmentId."
+    },
+    {
+      "q": "What is the difference between marking an order shipped and creating a label?",
+      "a": "shipstation_mark_order_shipped records the order as shipped without buying a ShipStation label, for parcels that went out some other way. shipstation_create_label_for_order does both at once: it buys the label and flips the order to shipped. One costs money and one does not, so it is worth telling your agent which of the two you expect it to use before it starts writing."
+    }
+  ]
+}

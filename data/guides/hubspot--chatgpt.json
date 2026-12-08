@@ -1,0 +1,121 @@
+{
+  "server": "hubspot",
+  "serverName": "HubSpot",
+  "logo": "/connections/hubspot.webp",
+  "color": "#ff5c35",
+  "client": "chatgpt",
+  "clientName": "ChatGPT",
+  "seoTitle": "Connect HubSpot to ChatGPT: MCP Connector Setup | Awwtomation",
+  "description": "Connect HubSpot to ChatGPT with one hosted MCP URL: read-only access, the full HubSpot tool catalogue and tested prompts. Start free.",
+  "h1": "Connect HubSpot to ChatGPT",
+  "keyword": "chatgpt hubspot integration",
+  "answer": "Connect HubSpot in Awwtomation, add https://app.awwtomation.com/mcp to ChatGPT as a remote MCP server with OAuth, approve the consent screen, then ask a read-only question. No local install; HubSpot credentials stay on Awwtomation's server.",
+  "connectStep": "Create a Service Key in the HubSpot portal (Development > Keys > Service keys) with the scopes the agent needs and paste it in; a legacy Private App token also works. One connection reaches one portal.",
+  "steps": [
+    {
+      "title": "Open Plugins",
+      "text": "In ChatGPT on the web, go to Plugins, select + and choose Add custom MCP server. There is no Developer mode to switch on first."
+    },
+    {
+      "title": "Add the Awwtomation URL",
+      "text": "Name it Awwtomation, add a description if you want one, and paste the server URL under Connection.",
+      "code": {
+        "label": "Server URL",
+        "value": "https://app.awwtomation.com/mcp"
+      }
+    },
+    {
+      "title": "Choose OAuth and create it",
+      "text": "Set authentication to OAuth. Read the risk warning, tick I understand and want to continue, then select Create as a plugin."
+    },
+    {
+      "title": "Install and sign in",
+      "text": "Review the tools, install the plugin and sign in to Awwtomation when asked. Tick only the connectors ChatGPT should reach."
+    },
+    {
+      "title": "Use it in a chat",
+      "text": "Start a new chat, type @, select Awwtomation and ask the first-check prompt below."
+    }
+  ],
+  "prompts": [
+    {
+      "role": "first_check",
+      "text": "List my pipelines and stages, then show open deals by stage with total value.",
+      "tools": [
+        "hubspot_pipelines_list",
+        "hubspot_pipelines_stages_list",
+        "hubspot_deals_search"
+      ]
+    },
+    {
+      "role": "prompt",
+      "text": "Show deals stuck in the same stage for 30+ days, grouped by owner.",
+      "tools": [
+        "hubspot_deals_search",
+        "hubspot_owners_list"
+      ]
+    },
+    {
+      "role": "prompt",
+      "text": "How many contacts created this quarter came from each original source, and how many became deals?",
+      "tools": [
+        "hubspot_contacts_search",
+        "hubspot_deals_search"
+      ]
+    },
+    {
+      "role": "prompt",
+      "text": "Which open tickets belong to companies with a deal closing this month?",
+      "tools": [
+        "hubspot_tickets_search",
+        "hubspot_associations_list",
+        "hubspot_deals_search"
+      ]
+    }
+  ],
+  "nativePrompt": {
+    "text": "Show deals stuck in the same stage for 30+ days, grouped by owner. Summarize the answer as a weekly update for my team.",
+    "why": "ChatGPT is where the numbers become the update your team reads.",
+    "tools": [
+      "hubspot_deals_search",
+      "hubspot_owners_list"
+    ]
+  },
+  "writeExample": {
+    "text": "Create a data-hygiene list and add every contact with no associated company to it.",
+    "tools": [
+      "hubspot_contacts_search",
+      "hubspot_associations_list",
+      "hubspot_lists_create",
+      "hubspot_lists_memberships_add_update"
+    ]
+  },
+  "multiAccount": "Each HubSpot portal needs its own connection.",
+  "troubleshooting": [
+    "HubSpot tools are missing: the Awwtomation consent screen was approved without HubSpot ticked. Sign in again from ChatGPT and tick HubSpot.",
+    "Answers come from the wrong HubSpot account: the connection was authorized against another one. Ask ChatGPT to run list_connections to see which HubSpot account it reached.",
+    "ChatGPT says it has no tool for the job: the tool sits outside the curated default set. Ask ChatGPT to use hubspot_search_tools to find it."
+  ],
+  "faq": [
+    {
+      "q": "Is there an official HubSpot connector for ChatGPT?",
+      "a": "HubSpot's own AI options exist. Awwtomation adds several HubSpot accounts behind one URL, read-only teammates, and HubSpot next to every other tool you connect."
+    },
+    {
+      "q": "Can ChatGPT change my HubSpot data?",
+      "a": "Only if you allow it. Connections start read-only; write tools are switched on per client on the consent screen."
+    },
+    {
+      "q": "Can I connect more than one HubSpot account?",
+      "a": "Each HubSpot portal needs its own connection. Every connection appears under one Awwtomation URL, so the assistant can compare accounts in one answer."
+    },
+    {
+      "q": "What does it cost?",
+      "a": "The Free plan covers read-only tools and two connections. Paid plans add workspaces, connections and write actions."
+    },
+    {
+      "q": "Which ChatGPT plan do I need?",
+      "a": "OpenAI lists custom MCP servers with reads and writes for Business, Enterprise and Edu on the web, and with read and fetch only for Pro. Free, Go and Plus are not listed. On Business, only admins and owners create and publish the plugin, and members use it once it is published."
+    }
+  ]
+}

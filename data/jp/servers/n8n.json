@@ -1,0 +1,82 @@
+{
+  "slug": "n8n",
+  "jaPath": "/jp/n8n-mcp/",
+  "seoTitle": "n8n MCPサーバー：Claudeでワークフローを作成・修正",
+  "description": "ClaudeやChatGPTからn8nを操作できるホスト型MCPサーバーです。ワークフローの作成・編集・公開から、失敗した実行の調査と再実行までAIに頼めます。n8n Cloudとセルフホストに対応しています。",
+  "h1": "n8n MCPサーバー",
+  "tagline": "ワークフローの作成・編集・公開・デバッグに加え、実行履歴、認証情報、データテーブル、n8n純正のMCPビルダーツールまでAIから扱えます。",
+  "heroSub": "テンプレートやゼロからワークフローを組み、ほかのノードに触れずに1か所だけ直して公開できます。失敗した実行はノード単位で原因を読み、そのまま再試行まで任せられます。n8n Cloudでもセルフホストでも使えます。",
+  "answer": "n8n MCPサーバーは、n8nのワークフローや実行履歴をClaudeやChatGPTから操作できるようにするものです。Awwtomationにn8nのURLとAPIキーを登録し、AIクライアントにhttps://app.awwtomation.com/mcpを追加すれば、150のn8nツールが使えます。ワークフローを書き換える操作は、書き込みを許可するまで動きません。",
+  "intro": [
+    "n8nのパブリックAPIの全操作に、AIが編集しやすいよう設計したワークフローツールと、n8nのインスタンスレベルMCPサーバーが持つノード検索・検証ツールを加えています。150ツールのうち読み取りが57、書き込みが93で、厳選した34個が最初から読み込まれます。",
+    "業務自動化を担当する人なら、夜間に止まった同期フローの調査や、テンプレートからの新規フロー作成、ステージング用フローの一括停止を、エディタを開かずにチャットで済ませられます。"
+  ],
+  "connectStep": "接続フォームに「n8n URL」と、n8nの「Settings」→「n8n API」で発行したAPIキーを入力します。「Settings」→「Instance-level MCP」のMCPアクセストークンも加えると、n8n自身のノード検索・検証ツールも使えます。どちらか一方のキーだけでも接続でき、OAuthアプリやリダイレクトURLの用意はいりません。",
+  "boundaryStep": "publish_workflow、edit_workflow、delete_workflow、mcp_call_toolといったツールは、呼び出された時点で稼働中のインスタンスを書き換えます。Awwtomationの同意画面でn8nを選ぶのは、ワークフローを変更してよいAIクライアントだけにしてください。新しい接続は読み取り専用で始まります。",
+  "groups": {
+    "Promotions": "環境プロモーション",
+    "Workflows": "ワークフロー",
+    "Data tables": "データテーブル",
+    "Settings": "設定",
+    "Roles": "ロール",
+    "Executions": "実行履歴",
+    "Credentials": "認証情報",
+    "Projects": "プロジェクト",
+    "Log streaming": "ログストリーミング",
+    "Evaluations": "評価",
+    "Folders": "フォルダ",
+    "Tags": "タグ"
+  },
+  "prompts": [
+    {
+      "prompt": "Stripe同期のワークフローが昨夜止まった理由を調べて直し、失敗した実行をやり直してください。",
+      "tools": ["list_executions", "debug_execution", "edit_workflow", "retry_execution"],
+      "answer": "昨夜2:10の実行で、APIの認証情報が期限切れになっていました。ノードを更新後の認証情報に差し替えて再実行し、86件すべての同期が完了しています。"
+    },
+    {
+      "prompt": "Typeformの新着リードをSlackに流すテンプレートを探して、設定から公開まで済ませてください。",
+      "tools": ["search_templates", "create_workflow", "publish_workflow"],
+      "answer": "TypeformからSlackに投稿するテンプレートを使い、リード用フォームと#sales-leadsチャンネルを設定して公開しました。新しい回答はこのチャンネルに届きます。"
+    },
+    {
+      "prompt": "stagingタグの付いたワークフローを全部止めてください。",
+      "tools": ["list_tags", "list_workflows", "unpublish_workflow"],
+      "answer": "stagingタグのワークフロー5件（Staging Orders Sync、Staging Email Digestほか3件）を停止しました。productionタグのものには触れていません。"
+    },
+    {
+      "prompt": "今日の新規登録者を、メールアドレスをキーにしてLeadsデータテーブルへ追加・更新してください。",
+      "tools": ["list_data_tables", "list_data_table_columns", "upsert_data_table_row"],
+      "answer": "Leadsテーブルの列構成を確認し、メールアドレスが一致する行は更新、見つからない登録者は新しい行として追加しました。"
+    }
+  ],
+  "faq": [
+    {
+      "q": "n8nのMCPサーバーはありますか？",
+      "a": "あります。Awwtomationがn8n MCPサーバーをホストしているため、インストールやサーバーの運用は必要ありません。AIクライアントにAwwtomationを一度追加し、サインインすれば使えます。"
+    },
+    {
+      "q": "n8nをClaudeに接続する方法は？",
+      "a": "まずAwwtomationでn8nを接続します。次にClaudeの「カスタマイズ」>「コネクタ」でカスタムコネクタを追加してhttps://app.awwtomation.com/mcpを入力し、OAuthで許可します。Claude Codeなら「claude mcp add --transport http awwtomation https://app.awwtomation.com/mcp」を1回実行するだけです。"
+    },
+    {
+      "q": "ChatGPTでn8nを使えますか？",
+      "a": "使えます。Web版ChatGPTの「プラグイン」で「カスタム MCP サーバーを追加」を選び、URLを入力して認証をOAuthにします。開発者モードは不要です。読み書きの両方ができるのはBusiness・Enterprise・Eduで、Proは読み取りと取得に限られます。CursorやWindsurf、Codexなど他のMCPクライアントでも使えます。"
+    },
+    {
+      "q": "AIがn8nのワークフローを変更することはありますか？",
+      "a": "許可した場合だけです。Freeプランは読み取り専用です。有料プランでも新しい接続は読み取り専用で始まり、オーナーか管理者が書き込み操作をオンにするまで変更はできません。チームメンバーごと・接続ごとに「アクセスなし」「読み取り」「読み取りと書き込み」も設定できます。"
+    },
+    {
+      "q": "n8nの接続には何を用意すればいいですか？",
+      "a": "普段n8nを開いているURLと、「Settings」→「n8n API」で作るAPIキーの2つです。APIキーの有効期限（Expiration）は「Never」に設定してください。n8n Cloudでもセルフホストでも手順は同じで、OAuthアプリやクライアントシークレット、リダイレクトURLは不要です。"
+    },
+    {
+      "q": "n8n公式のMCPサーバーとの違いは何ですか？",
+      "a": "n8nのインスタンスレベルMCPサーバーは、ノードの検索、ノード設定の確認、ワークフローの検証と実行といった、構築とテストのための機能が中心です。接続時にそのアクセストークンを登録すれば、これらはn8n_mcp_で始まるツールとしてAwwtomation経由でも使えます。Awwtomationはさらに、ユーザー、変数、タグ、ソース管理、セキュリティ監査、認証情報の作成とテスト、実行の再試行と停止を含むパブリックAPI全体と、n8n.ioのテンプレート検索、ワークフローのアトミックな部分編集、1回で済む実行のデバッグを加えます。"
+    },
+    {
+      "q": "n8n Cloudの無料トライアル中でも使えますか？",
+      "a": "Cloudの無料トライアル期間中はn8nのパブリックAPIが提供されないため、「Settings」→「Instance-level MCP」のMCPアクセストークンだけで接続してください。n8n自身のMCPツールはすぐに使え、アップグレードしてAPIキーを追加するとAPIツールも加わります。セルフホストの場合は、N8N_PUBLIC_API_DISABLEDでパブリックAPIを無効にしていないことが前提です。"
+    }
+  ]
+}

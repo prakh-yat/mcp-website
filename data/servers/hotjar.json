@@ -1,0 +1,199 @@
+{
+  "slug": "hotjar",
+  "name": "Hotjar",
+  "logo": "/connections/hotjar.svg",
+  "category": "analytics",
+  "categoryLabel": "Analytics & SEO",
+  "color": "#ff3c00",
+  "seoTitle": "Hotjar MCP Server: Connect Hotjar to Claude & ChatGPT",
+  "description": "Hosted Hotjar MCP server for Claude and ChatGPT. Survey responses, NPS scores and visitor data requests in the Hotjar organization you connect. Free plan.",
+  "h1": "Hotjar MCP server",
+  "tagline": "Survey responses, NPS scores and visitor data requests in the Hotjar organization you connect.",
+  "heroSub": "Ask what people said in a survey, get last month's NPS, pull every complaint about shipping, or export the responses to a spreadsheet, without opening Hotjar.",
+  "answer": "Yes, Hotjar works with MCP. Connect Hotjar to Awwtomation with the API key or token Hotjar issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 9 Hotjar tools, read-only until you allow writes.",
+  "intro": [
+    "Every endpoint in Hotjar's API, plus tools that filter responses by date, device, sentiment and words, which Hotjar's own API cannot do, and work out NPS and ratings for you. Hotjar's API has nothing for recordings or heatmaps, so those stay in Hotjar.",
+    "Teams use it to answer questions about traffic and performance without switching tabs: the assistant reads Hotjar, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "In Hotjar open Settings, then API, choose the organization, name the key, select the scope and click Generate credentials. Paste the client ID and client secret into Awwtomation. You can also add your site ID from the Sites & Organizations page, so your AI does not have to ask for it.",
+  "boundaryStep": "Reading surveys is open from the start. A user lookup emails the person you look up, and a deletion removes their data for good, so both are writes and wait until an owner or admin allows write actions; new connections start read-only. Tick Hotjar on the Awwtomation consent screen only for clients that need it.",
+  "stats": {
+    "tools": 9,
+    "read": 7,
+    "write": 2,
+    "groups": 2,
+    "triggers": 2
+  },
+  "groups": [
+    "Surveys",
+    "User data"
+  ],
+  "tools": [
+    {
+      "name": "hotjar_export_survey_responses",
+      "group": "Surveys",
+      "access": "read",
+      "curated": true,
+      "summary": "Export a survey's responses as CSV, one column per question."
+    },
+    {
+      "name": "hotjar_find_survey",
+      "group": "Surveys",
+      "access": "read",
+      "curated": true,
+      "summary": "Find surveys by name, type or status, across every site on the connection."
+    },
+    {
+      "name": "hotjar_get_survey",
+      "group": "Surveys",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one Hotjar survey with its questions: each question's id, text, type (reaction, long-text, short-text, single-option, multiple-option, email, rating-1-5, rating-1-7, nps, statement, thank-you), choices and labels."
+    },
+    {
+      "name": "hotjar_list_survey_responses",
+      "group": "Surveys",
+      "access": "read",
+      "curated": true,
+      "summary": "List one survey's responses, newest first, with each response's answers (question_id, answer, comment, tags, sentiment), device, browser, os, country, page, submit time, is_complete, user attributes and recording link."
+    },
+    {
+      "name": "hotjar_list_surveys",
+      "group": "Surveys",
+      "access": "read",
+      "curated": true,
+      "summary": "List the surveys on one Hotjar site, with each survey's id, name, type (link, full_screen or popover), enabled flag and dates."
+    },
+    {
+      "name": "hotjar_search_survey_responses",
+      "group": "Surveys",
+      "access": "read",
+      "curated": true,
+      "summary": "Search a survey's responses by date, device, country, sentiment, words, tag, visitor and more."
+    },
+    {
+      "name": "hotjar_summarize_survey",
+      "group": "Surveys",
+      "access": "read",
+      "curated": true,
+      "summary": "NPS, ratings, option counts, sentiment, tags, completion and a trend for one survey."
+    },
+    {
+      "name": "hotjar_delete_user_data",
+      "group": "User data",
+      "access": "write",
+      "curated": true,
+      "summary": "Permanently delete everything Hotjar holds on one person, for a privacy or GDPR request."
+    },
+    {
+      "name": "hotjar_request_user_data_report",
+      "group": "User data",
+      "access": "write",
+      "curated": true,
+      "summary": "Run a Hotjar user lookup: find the data Hotjar holds on one person and have the report emailed."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Survey added or changed",
+      "description": "A survey is added to a Hotjar site, switched on or off, or edited."
+    },
+    {
+      "label": "New survey response",
+      "description": "A visitor submits a response to a Hotjar survey."
+    }
+  ],
+  "fields": [
+    {
+      "label": "Client ID",
+      "required": true
+    },
+    {
+      "label": "Client secret",
+      "required": true
+    },
+    {
+      "label": "Site ID",
+      "required": false
+    },
+    {
+      "label": "Organization ID",
+      "required": false
+    }
+  ],
+  "docsUrl": "https://help.hotjar.com/hc/en-us/articles/36819965653009-How-to-Set-Up-the-Hotjar-API",
+  "prompts": [
+    {
+      "prompt": "What surveys do we have switched on across our sites right now?",
+      "tools": [
+        "find_survey"
+      ],
+      "answer": "4 surveys are live: a checkout NPS on the main store, an exit-intent poll on pricing, a post-purchase feedback survey and a help center rating. The pricing poll has the most responses, at 186."
+    },
+    {
+      "prompt": "What was the NPS on our checkout survey last month, and how did it move week by week?",
+      "tools": [
+        "find_survey",
+        "summarize_survey"
+      ],
+      "answer": "Checkout NPS last month was 42. It started at 38, rose to 41 and 44 over the next two weeks, then finished at 45. 312 customers responded."
+    },
+    {
+      "prompt": "Show me every response from mobile visitors in the last 30 days that mentions shipping",
+      "tools": [
+        "find_survey",
+        "search_survey_responses"
+      ],
+      "answer": "23 mobile responses in the last 30 days mention shipping. Most ask for faster delivery to rural areas, and 6 say the cost shows up too late. 4 praise tracking updates."
+    },
+    {
+      "prompt": "Put this quarter's exit survey responses into a spreadsheet, one column per question",
+      "tools": [
+        "find_survey",
+        "export_survey_responses"
+      ]
+    },
+    {
+      "prompt": "A customer asked what we hold on them. Run a Hotjar lookup for jen@example.com",
+      "tools": [
+        "request_user_data_report"
+      ]
+    },
+    {
+      "prompt": "We have a confirmed deletion request. Delete everything Hotjar holds on jen@example.com",
+      "tools": [
+        "delete_user_data"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Hotjar?",
+      "a": "Yes. Awwtomation hosts a Hotjar MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Hotjar to Claude?",
+      "a": "Connect Hotjar in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Hotjar with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Hotjar. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Hotjar?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What does the Hotjar MCP server need to connect?",
+      "a": "A Hotjar API key, which is a client ID and client secret. An organization admin makes one in Hotjar under Settings, then API. Paste both into Awwtomation. There is no app to review and nothing to deploy. A key belongs to one organization."
+    },
+    {
+      "q": "Which Hotjar plan do I need?",
+      "a": "Hotjar's API is part of its Scale plans. Ask Scale gets surveys and user lookup. Observe Scale gets user lookup only, so survey tools are refused on that plan. Other plans cannot use the API, and Hotjar sells Scale through its sales team."
+    },
+    {
+      "q": "Can my AI watch recordings or read heatmaps?",
+      "a": "No. Hotjar's API has no endpoint for recordings, heatmaps, funnels or feedback widgets, so no connector built on it can read them. A survey response can carry a link to its recording, which you open in Hotjar. Surveys also cannot be created or edited through the API."
+    }
+  ]
+}

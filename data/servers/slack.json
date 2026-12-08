@@ -1,0 +1,1774 @@
+{
+  "slug": "slack",
+  "name": "Slack",
+  "logo": "/connections/slack.svg",
+  "category": "ops",
+  "categoryLabel": "Operations",
+  "color": "#29a470",
+  "seoTitle": "Slack MCP Server: Connect Slack to Claude & ChatGPT",
+  "description": "Hosted Slack MCP server for Claude, ChatGPT and Cursor. Post and edit messages, read channel history and threads, manage channels, files. Starts read-only.",
+  "h1": "Slack MCP server",
+  "tagline": "Post and edit messages, read channel history and threads, manage channels, files, users and reactions.",
+  "heroSub": "Read channel history and thread replies, post or schedule messages, open DMs, create channels and invite people, then pull the files, profiles and reactions behind any of it.",
+  "answer": "Yes, Slack works with MCP. Connect Slack to Awwtomation with the API key or token Slack issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 229 Slack tools, read-only until you allow writes.",
+  "intro": [
+    "Every messaging, channel, file, user and admin call Awwtomation exposes, plus the workspace events it can watch for. Search by name or browse by module.",
+    "Teams use it to keep projects, people and schedules moving without switching tabs: the assistant reads Slack, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "At api.slack.com/apps: Create New App → From a manifest (it pre-defines every scope), Install to Workspace, then paste the Bot User OAuth Token. Add the User OAuth Token (optional) for search, reminders and admin.*",
+  "boundaryStep": "Tick Slack on the Awwtomation consent screen only for clients that should speak in your workspace. Posting, editing, deleting a message and archiving a channel all run the moment the AI calls them. A read-only teammate stays on history, files and members.",
+  "stats": {
+    "tools": 229,
+    "read": 86,
+    "write": 143,
+    "groups": 37,
+    "triggers": 21
+  },
+  "groups": [
+    "Conversations",
+    "Admin conversations",
+    "Admin users",
+    "Files",
+    "Users",
+    "Admin apps",
+    "Admin teams",
+    "Chat",
+    "Canvases",
+    "Team",
+    "Usergroups",
+    "Calls"
+  ],
+  "tools": [
+    {
+      "name": "slack_conversations_archive",
+      "group": "Conversations",
+      "access": "write",
+      "curated": true,
+      "summary": "Archive a channel (hides it; reversible with unarchive)."
+    },
+    {
+      "name": "slack_conversations_create",
+      "group": "Conversations",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a new public or private channel."
+    },
+    {
+      "name": "slack_conversations_history",
+      "group": "Conversations",
+      "access": "read",
+      "curated": true,
+      "summary": "Fetch a channel's recent messages (newest first)."
+    },
+    {
+      "name": "slack_conversations_info",
+      "group": "Conversations",
+      "access": "read",
+      "curated": true,
+      "summary": "Get metadata for one channel."
+    },
+    {
+      "name": "slack_conversations_invite",
+      "group": "Conversations",
+      "access": "write",
+      "curated": true,
+      "summary": "Invite one or more users to a channel."
+    },
+    {
+      "name": "slack_conversations_join",
+      "group": "Conversations",
+      "access": "write",
+      "curated": true,
+      "summary": "Join a public channel (so the bot can read history / post without chat:write.public)."
+    },
+    {
+      "name": "slack_conversations_list",
+      "group": "Conversations",
+      "access": "read",
+      "curated": true,
+      "summary": "List channels (and optionally DMs/MPDMs) visible to the token."
+    },
+    {
+      "name": "slack_conversations_members",
+      "group": "Conversations",
+      "access": "read",
+      "curated": true,
+      "summary": "List the user ids that belong to a channel."
+    },
+    {
+      "name": "slack_conversations_open",
+      "group": "Conversations",
+      "access": "write",
+      "curated": true,
+      "summary": "Open or resume a direct message (one user) or group DM (multiple users), or re-open by channel id."
+    },
+    {
+      "name": "slack_conversations_replies",
+      "group": "Conversations",
+      "access": "read",
+      "curated": true,
+      "summary": "Fetch a thread: the parent message plus its replies."
+    },
+    {
+      "name": "slack_conversations_set_purpose",
+      "group": "Conversations",
+      "access": "write",
+      "curated": true,
+      "summary": "Set a channel's purpose/description."
+    },
+    {
+      "name": "slack_conversations_set_topic",
+      "group": "Conversations",
+      "access": "write",
+      "curated": true,
+      "summary": "Set a channel's topic (the short line under the channel name)."
+    },
+    {
+      "name": "slack_files_info",
+      "group": "Files",
+      "access": "read",
+      "curated": true,
+      "summary": "Get info about a single file (metadata, share locations, comments)."
+    },
+    {
+      "name": "slack_files_list",
+      "group": "Files",
+      "access": "read",
+      "curated": true,
+      "summary": "List files in the workspace, filtered by channel/user/type/time."
+    },
+    {
+      "name": "slack_files_remote_add",
+      "group": "Files",
+      "access": "write",
+      "curated": true,
+      "summary": "Register an externally-hosted file in Slack by URL (no byte upload needed)."
+    },
+    {
+      "name": "slack_users_conversations",
+      "group": "Users",
+      "access": "read",
+      "curated": true,
+      "summary": "List the channels a given user (or the token's own user/bot) belongs to."
+    },
+    {
+      "name": "slack_users_get_presence",
+      "group": "Users",
+      "access": "read",
+      "curated": true,
+      "summary": "Get an user's presence (active/away)."
+    },
+    {
+      "name": "slack_users_info",
+      "group": "Users",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a single user's profile + metadata by id."
+    },
+    {
+      "name": "slack_users_list",
+      "group": "Users",
+      "access": "read",
+      "curated": true,
+      "summary": "List all users in the workspace (members + bots)."
+    },
+    {
+      "name": "slack_users_lookup_by_email",
+      "group": "Users",
+      "access": "read",
+      "curated": true,
+      "summary": "Find an user by their email address (requires users:read.email)."
+    },
+    {
+      "name": "slack_users_profile_get",
+      "group": "Users",
+      "access": "read",
+      "curated": true,
+      "summary": "Get an user's profile fields (display name, title, phone, status, custom fields)."
+    },
+    {
+      "name": "slack_chat_delete",
+      "group": "Chat",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete a message by channel + ts."
+    },
+    {
+      "name": "slack_chat_get_permalink",
+      "group": "Chat",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a stable permalink URL for a specific message."
+    },
+    {
+      "name": "slack_chat_post_ephemeral",
+      "group": "Chat",
+      "access": "write",
+      "curated": true,
+      "summary": "Send a message visible to only ONE user in a channel (ephemeral)."
+    },
+    {
+      "name": "slack_chat_post_message",
+      "group": "Chat",
+      "access": "write",
+      "curated": true,
+      "summary": "Send a message to a channel, DM, or thread."
+    },
+    {
+      "name": "slack_chat_schedule_message",
+      "group": "Chat",
+      "access": "write",
+      "curated": true,
+      "summary": "Schedule a message for future delivery."
+    },
+    {
+      "name": "slack_chat_scheduled_messages_list",
+      "group": "Chat",
+      "access": "read",
+      "curated": true,
+      "summary": "List pending scheduled messages (optionally filtered to one channel / time range)."
+    },
+    {
+      "name": "slack_chat_update",
+      "group": "Chat",
+      "access": "write",
+      "curated": true,
+      "summary": "Edit an existing message (identified by channel + ts)."
+    },
+    {
+      "name": "slack_team_info",
+      "group": "Team",
+      "access": "read",
+      "curated": true,
+      "summary": "Get info about the workspace/team."
+    },
+    {
+      "name": "slack_usergroups_list",
+      "group": "Usergroups",
+      "access": "read",
+      "curated": true,
+      "summary": "List the workspace's user groups (@-mention groups)."
+    },
+    {
+      "name": "slack_bookmarks_add",
+      "group": "Bookmarks",
+      "access": "write",
+      "curated": true,
+      "summary": "Add a bookmark to a channel (a pinned link in the channel header)."
+    },
+    {
+      "name": "slack_bookmarks_list",
+      "group": "Bookmarks",
+      "access": "read",
+      "curated": true,
+      "summary": "List a channel's bookmarks."
+    },
+    {
+      "name": "slack_reactions_add",
+      "group": "Reactions",
+      "access": "write",
+      "curated": true,
+      "summary": "Add an emoji reaction to a message."
+    },
+    {
+      "name": "slack_reactions_get",
+      "group": "Reactions",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the reactions on a single item (message or file)."
+    },
+    {
+      "name": "slack_reactions_remove",
+      "group": "Reactions",
+      "access": "write",
+      "curated": true,
+      "summary": "Remove an emoji reaction from a message (or file)."
+    },
+    {
+      "name": "slack_pins_add",
+      "group": "Pins",
+      "access": "write",
+      "curated": true,
+      "summary": "Pin a message to a channel."
+    },
+    {
+      "name": "slack_pins_list",
+      "group": "Pins",
+      "access": "read",
+      "curated": true,
+      "summary": "List the pinned items in a channel."
+    },
+    {
+      "name": "slack_search_messages",
+      "group": "Search",
+      "access": "read",
+      "curated": true,
+      "summary": "Search messages with Slack's search syntax (e.g. 'from:@jane in:#general budget')."
+    },
+    {
+      "name": "slack_emoji_list",
+      "group": "Emoji",
+      "access": "read",
+      "curated": true,
+      "summary": "List the workspace's custom emoji (name → image URL or alias)."
+    },
+    {
+      "name": "slack_conversations_accept_shared_invite",
+      "group": "Conversations",
+      "access": "write",
+      "curated": false,
+      "summary": "Accept a Slack Connect channel invite."
+    },
+    {
+      "name": "slack_conversations_approve_shared_invite",
+      "group": "Conversations",
+      "access": "write",
+      "curated": false,
+      "summary": "Approve a pending Slack Connect invite (admin gate)."
+    },
+    {
+      "name": "slack_conversations_close",
+      "group": "Conversations",
+      "access": "write",
+      "curated": false,
+      "summary": "Close a DM or group DM (removes it from the sidebar)."
+    },
+    {
+      "name": "slack_conversations_decline_shared_invite",
+      "group": "Conversations",
+      "access": "write",
+      "curated": false,
+      "summary": "Decline a Slack Connect invite."
+    },
+    {
+      "name": "slack_conversations_invite_shared",
+      "group": "Conversations",
+      "access": "write",
+      "curated": false,
+      "summary": "Send a Slack Connect invite to add an external person/org to a channel."
+    },
+    {
+      "name": "slack_conversations_kick",
+      "group": "Conversations",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a single user from a channel."
+    },
+    {
+      "name": "slack_conversations_leave",
+      "group": "Conversations",
+      "access": "write",
+      "curated": false,
+      "summary": "Leave a channel."
+    },
+    {
+      "name": "slack_conversations_list_connect_invites",
+      "group": "Conversations",
+      "access": "read",
+      "curated": false,
+      "summary": "List Slack Connect invites sent and received."
+    },
+    {
+      "name": "slack_conversations_mark",
+      "group": "Conversations",
+      "access": "write",
+      "curated": false,
+      "summary": "Move the read cursor in a channel to a specific message ts (marks earlier messages read)."
+    },
+    {
+      "name": "slack_conversations_rename",
+      "group": "Conversations",
+      "access": "write",
+      "curated": false,
+      "summary": "Rename a channel."
+    },
+    {
+      "name": "slack_conversations_request_shared_invite_approve",
+      "group": "Conversations",
+      "access": "write",
+      "curated": false,
+      "summary": "Approve a request to add an external user to a channel."
+    },
+    {
+      "name": "slack_conversations_request_shared_invite_deny",
+      "group": "Conversations",
+      "access": "write",
+      "curated": false,
+      "summary": "Deny a request to add an external user to a channel."
+    },
+    {
+      "name": "slack_conversations_request_shared_invite_list",
+      "group": "Conversations",
+      "access": "read",
+      "curated": false,
+      "summary": "List pending external-user add requests."
+    },
+    {
+      "name": "slack_conversations_unarchive",
+      "group": "Conversations",
+      "access": "write",
+      "curated": false,
+      "summary": "Unarchive a previously archived channel."
+    },
+    {
+      "name": "slack_admin_conversations_archive",
+      "group": "Admin conversations",
+      "access": "write",
+      "curated": false,
+      "summary": "Archive a channel."
+    },
+    {
+      "name": "slack_admin_conversations_bulk_archive",
+      "group": "Admin conversations",
+      "access": "write",
+      "curated": false,
+      "summary": "Archive up to 100 channels at once."
+    },
+    {
+      "name": "slack_admin_conversations_bulk_delete",
+      "group": "Admin conversations",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete up to 100 channels at once."
+    },
+    {
+      "name": "slack_admin_conversations_bulk_move",
+      "group": "Admin conversations",
+      "access": "write",
+      "curated": false,
+      "summary": "Move up to 100 channels to another workspace."
+    },
+    {
+      "name": "slack_admin_conversations_convert_to_private",
+      "group": "Admin conversations",
+      "access": "write",
+      "curated": false,
+      "summary": "Convert a public channel to private."
+    },
+    {
+      "name": "slack_admin_conversations_convert_to_public",
+      "group": "Admin conversations",
+      "access": "write",
+      "curated": false,
+      "summary": "Convert a private channel to public."
+    },
+    {
+      "name": "slack_admin_conversations_create",
+      "group": "Admin conversations",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a channel org-wide or in a workspace."
+    },
+    {
+      "name": "slack_admin_conversations_delete",
+      "group": "Admin conversations",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a channel."
+    },
+    {
+      "name": "slack_admin_conversations_disconnect_shared",
+      "group": "Admin conversations",
+      "access": "write",
+      "curated": false,
+      "summary": "Disconnect a Slack Connect channel from one or more workspaces."
+    },
+    {
+      "name": "slack_admin_conversations_ekm_list_orig_channels",
+      "group": "Admin conversations",
+      "access": "read",
+      "curated": false,
+      "summary": "List EKM-affected originally-connected channel info."
+    },
+    {
+      "name": "slack_admin_conversations_get_conversation_prefs",
+      "group": "Admin conversations",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a channel's posting/permission preferences."
+    },
+    {
+      "name": "slack_admin_conversations_get_custom_retention",
+      "group": "Admin conversations",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a channel's custom message-retention policy."
+    },
+    {
+      "name": "slack_admin_conversations_get_teams",
+      "group": "Admin conversations",
+      "access": "read",
+      "curated": false,
+      "summary": "List the workspaces a channel belongs to."
+    },
+    {
+      "name": "slack_admin_conversations_invite",
+      "group": "Admin conversations",
+      "access": "write",
+      "curated": false,
+      "summary": "Invite users to a channel."
+    },
+    {
+      "name": "slack_admin_conversations_lookup",
+      "group": "Admin conversations",
+      "access": "read",
+      "curated": false,
+      "summary": "Look up channels by workspace with activity filters."
+    },
+    {
+      "name": "slack_admin_conversations_remove_custom_retention",
+      "group": "Admin conversations",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a channel's custom retention policy (revert to default)."
+    },
+    {
+      "name": "slack_admin_conversations_rename",
+      "group": "Admin conversations",
+      "access": "write",
+      "curated": false,
+      "summary": "Rename a channel."
+    },
+    {
+      "name": "slack_admin_conversations_restrict_access_add_group",
+      "group": "Admin conversations",
+      "access": "write",
+      "curated": false,
+      "summary": "Add an IDP group allowed to access a private channel."
+    },
+    {
+      "name": "slack_admin_conversations_restrict_access_list_groups",
+      "group": "Admin conversations",
+      "access": "read",
+      "curated": false,
+      "summary": "List IDP groups gated to a private channel."
+    },
+    {
+      "name": "slack_admin_conversations_restrict_access_remove_group",
+      "group": "Admin conversations",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove an IDP group's access to a private channel."
+    },
+    {
+      "name": "slack_admin_conversations_search",
+      "group": "Admin conversations",
+      "access": "read",
+      "curated": false,
+      "summary": "Search channels across the org."
+    },
+    {
+      "name": "slack_admin_conversations_set_conversation_prefs",
+      "group": "Admin conversations",
+      "access": "write",
+      "curated": false,
+      "summary": "Set a channel's posting/permission preferences."
+    },
+    {
+      "name": "slack_admin_conversations_set_custom_retention",
+      "group": "Admin conversations",
+      "access": "write",
+      "curated": false,
+      "summary": "Set a channel's custom retention (days)."
+    },
+    {
+      "name": "slack_admin_conversations_set_teams",
+      "group": "Admin conversations",
+      "access": "write",
+      "curated": false,
+      "summary": "Set which workspaces a channel is shared to."
+    },
+    {
+      "name": "slack_admin_conversations_unarchive",
+      "group": "Admin conversations",
+      "access": "write",
+      "curated": false,
+      "summary": "Unarchive a channel."
+    },
+    {
+      "name": "slack_admin_users_assign",
+      "group": "Admin users",
+      "access": "write",
+      "curated": false,
+      "summary": "Add an existing org user to a workspace."
+    },
+    {
+      "name": "slack_admin_users_invite",
+      "group": "Admin users",
+      "access": "write",
+      "curated": false,
+      "summary": "Invite an user to a workspace."
+    },
+    {
+      "name": "slack_admin_users_list",
+      "group": "Admin users",
+      "access": "read",
+      "curated": false,
+      "summary": "List users on a Grid workspace."
+    },
+    {
+      "name": "slack_admin_users_remove",
+      "group": "Admin users",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove an user from a workspace."
+    },
+    {
+      "name": "slack_admin_users_session_clear_settings",
+      "group": "Admin users",
+      "access": "write",
+      "curated": false,
+      "summary": "Clear custom session settings for users."
+    },
+    {
+      "name": "slack_admin_users_session_get_settings",
+      "group": "Admin users",
+      "access": "read",
+      "curated": false,
+      "summary": "Get session settings for the given users."
+    },
+    {
+      "name": "slack_admin_users_session_invalidate",
+      "group": "Admin users",
+      "access": "write",
+      "curated": false,
+      "summary": "Invalidate a single session by id."
+    },
+    {
+      "name": "slack_admin_users_session_list",
+      "group": "Admin users",
+      "access": "read",
+      "curated": false,
+      "summary": "List an user's active sessions."
+    },
+    {
+      "name": "slack_admin_users_session_reset",
+      "group": "Admin users",
+      "access": "write",
+      "curated": false,
+      "summary": "Wipe all sessions for an user (sign them out everywhere)."
+    },
+    {
+      "name": "slack_admin_users_session_reset_bulk",
+      "group": "Admin users",
+      "access": "write",
+      "curated": false,
+      "summary": "Bulk-reset sessions for multiple users."
+    },
+    {
+      "name": "slack_admin_users_session_set_settings",
+      "group": "Admin users",
+      "access": "write",
+      "curated": false,
+      "summary": "Set session settings (duration, device limits) for users."
+    },
+    {
+      "name": "slack_admin_users_set_admin",
+      "group": "Admin users",
+      "access": "write",
+      "curated": false,
+      "summary": "Promote an user to workspace admin."
+    },
+    {
+      "name": "slack_admin_users_set_expiration",
+      "group": "Admin users",
+      "access": "write",
+      "curated": false,
+      "summary": "Set a guest account's expiration timestamp."
+    },
+    {
+      "name": "slack_admin_users_set_owner",
+      "group": "Admin users",
+      "access": "write",
+      "curated": false,
+      "summary": "Promote an user to workspace owner."
+    },
+    {
+      "name": "slack_admin_users_set_regular",
+      "group": "Admin users",
+      "access": "write",
+      "curated": false,
+      "summary": "Demote an user to regular member."
+    },
+    {
+      "name": "slack_admin_users_unsupported_versions_export",
+      "group": "Admin users",
+      "access": "write",
+      "curated": false,
+      "summary": "Queue a CSV export of members on unsupported Slack app versions."
+    },
+    {
+      "name": "slack_files_complete_upload_external",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Step 3 of the modern file upload: finalize uploaded file(s) and optionally share them to channels."
+    },
+    {
+      "name": "slack_files_delete",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a file."
+    },
+    {
+      "name": "slack_files_get_upload_url_external",
+      "group": "Files",
+      "access": "read",
+      "curated": false,
+      "summary": "Step 1 of the modern file upload: get an one-time upload_url + file_id."
+    },
+    {
+      "name": "slack_files_remote_info",
+      "group": "Files",
+      "access": "read",
+      "curated": false,
+      "summary": "Get info about a remote file."
+    },
+    {
+      "name": "slack_files_remote_list",
+      "group": "Files",
+      "access": "read",
+      "curated": false,
+      "summary": "List remote files, optionally filtered to a channel / time range."
+    },
+    {
+      "name": "slack_files_remote_remove",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a remote file from Slack."
+    },
+    {
+      "name": "slack_files_remote_share",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Share a remote file into one or more channels."
+    },
+    {
+      "name": "slack_files_remote_update",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a remote file's metadata (title, url, type, preview)."
+    },
+    {
+      "name": "slack_files_revoke_public_url",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Revoke a file's public URL."
+    },
+    {
+      "name": "slack_files_shared_public_url",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Enable a public (external) URL for a file."
+    },
+    {
+      "name": "slack_users_delete_photo",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove the calling user's profile photo."
+    },
+    {
+      "name": "slack_users_discoverable_contacts_lookup",
+      "group": "Users",
+      "access": "read",
+      "curated": false,
+      "summary": "Check whether an email maps to a discoverable Slack contact."
+    },
+    {
+      "name": "slack_users_identity",
+      "group": "Users",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the identity of the user who authorized the (user) token, Sign in with Slack."
+    },
+    {
+      "name": "slack_users_profile_set",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Set profile fields."
+    },
+    {
+      "name": "slack_users_set_photo",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Set the calling user's profile photo."
+    },
+    {
+      "name": "slack_users_set_presence",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Manually set the calling user's presence (auto/away)."
+    },
+    {
+      "name": "slack_admin_apps_activities_list",
+      "group": "Admin apps",
+      "access": "read",
+      "curated": false,
+      "summary": "List app activity logs for a team/org."
+    },
+    {
+      "name": "slack_admin_apps_approve",
+      "group": "Admin apps",
+      "access": "write",
+      "curated": false,
+      "summary": "Approve an app for installation in the org/workspace."
+    },
+    {
+      "name": "slack_admin_apps_approved_list",
+      "group": "Admin apps",
+      "access": "read",
+      "curated": false,
+      "summary": "List approved apps."
+    },
+    {
+      "name": "slack_admin_apps_clear_resolution",
+      "group": "Admin apps",
+      "access": "write",
+      "curated": false,
+      "summary": "Clear an app's approved/restricted resolution."
+    },
+    {
+      "name": "slack_admin_apps_config_lookup",
+      "group": "Admin apps",
+      "access": "read",
+      "curated": false,
+      "summary": "Look up connector-app configs by app ids."
+    },
+    {
+      "name": "slack_admin_apps_config_set",
+      "group": "Admin apps",
+      "access": "write",
+      "curated": false,
+      "summary": "Set a connector app's config (domain restrictions, workflow auth)."
+    },
+    {
+      "name": "slack_admin_apps_requests_cancel",
+      "group": "Admin apps",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel an app install request."
+    },
+    {
+      "name": "slack_admin_apps_requests_list",
+      "group": "Admin apps",
+      "access": "read",
+      "curated": false,
+      "summary": "List app install requests."
+    },
+    {
+      "name": "slack_admin_apps_restrict",
+      "group": "Admin apps",
+      "access": "write",
+      "curated": false,
+      "summary": "Restrict (block) an app."
+    },
+    {
+      "name": "slack_admin_apps_restricted_list",
+      "group": "Admin apps",
+      "access": "read",
+      "curated": false,
+      "summary": "List restricted apps."
+    },
+    {
+      "name": "slack_admin_apps_uninstall",
+      "group": "Admin apps",
+      "access": "write",
+      "curated": false,
+      "summary": "Uninstall an app from workspaces/org."
+    },
+    {
+      "name": "slack_admin_teams_admins_list",
+      "group": "Admin teams",
+      "access": "read",
+      "curated": false,
+      "summary": "List a workspace's admins."
+    },
+    {
+      "name": "slack_admin_teams_create",
+      "group": "Admin teams",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a workspace in the org."
+    },
+    {
+      "name": "slack_admin_teams_list",
+      "group": "Admin teams",
+      "access": "read",
+      "curated": false,
+      "summary": "List the workspaces in the org."
+    },
+    {
+      "name": "slack_admin_teams_owners_list",
+      "group": "Admin teams",
+      "access": "read",
+      "curated": false,
+      "summary": "List a workspace's owners."
+    },
+    {
+      "name": "slack_admin_teams_settings_info",
+      "group": "Admin teams",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a workspace's settings."
+    },
+    {
+      "name": "slack_admin_teams_settings_set_default_channels",
+      "group": "Admin teams",
+      "access": "write",
+      "curated": false,
+      "summary": "Set a workspace's default channels for new members."
+    },
+    {
+      "name": "slack_admin_teams_settings_set_description",
+      "group": "Admin teams",
+      "access": "write",
+      "curated": false,
+      "summary": "Set a workspace's description."
+    },
+    {
+      "name": "slack_admin_teams_settings_set_discoverability",
+      "group": "Admin teams",
+      "access": "write",
+      "curated": false,
+      "summary": "Set a workspace's discoverability."
+    },
+    {
+      "name": "slack_admin_teams_settings_set_icon",
+      "group": "Admin teams",
+      "access": "write",
+      "curated": false,
+      "summary": "Set a workspace's icon."
+    },
+    {
+      "name": "slack_admin_teams_settings_set_name",
+      "group": "Admin teams",
+      "access": "write",
+      "curated": false,
+      "summary": "Set a workspace's name."
+    },
+    {
+      "name": "slack_chat_delete_scheduled_message",
+      "group": "Chat",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel a pending scheduled message before it sends."
+    },
+    {
+      "name": "slack_chat_me_message",
+      "group": "Chat",
+      "access": "write",
+      "curated": false,
+      "summary": "Post an italic, /me-style status message to a channel."
+    },
+    {
+      "name": "slack_chat_unfurl",
+      "group": "Chat",
+      "access": "write",
+      "curated": false,
+      "summary": "Attach custom unfurl previews to links already posted in a message (Slack app link unfurling)."
+    },
+    {
+      "name": "slack_canvases_access_delete",
+      "group": "Canvases",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove access for users/channels on a canvas."
+    },
+    {
+      "name": "slack_canvases_access_set",
+      "group": "Canvases",
+      "access": "write",
+      "curated": false,
+      "summary": "Set access level (read/write) for users or channels on a canvas."
+    },
+    {
+      "name": "slack_canvases_create",
+      "group": "Canvases",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a standalone canvas."
+    },
+    {
+      "name": "slack_canvases_delete",
+      "group": "Canvases",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a canvas."
+    },
+    {
+      "name": "slack_canvases_edit",
+      "group": "Canvases",
+      "access": "write",
+      "curated": false,
+      "summary": "Apply edit operations to a canvas."
+    },
+    {
+      "name": "slack_canvases_sections_lookup",
+      "group": "Canvases",
+      "access": "read",
+      "curated": false,
+      "summary": "Find sections in a canvas matching criteria (e.g. by contained text)."
+    },
+    {
+      "name": "slack_conversations_canvases_create",
+      "group": "Canvases",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a channel-tab canvas attached to a channel."
+    },
+    {
+      "name": "slack_team_access_logs",
+      "group": "Team",
+      "access": "read",
+      "curated": false,
+      "summary": "List login access logs (paid plans + admin)."
+    },
+    {
+      "name": "slack_team_billable_info",
+      "group": "Team",
+      "access": "read",
+      "curated": false,
+      "summary": "Per-user billable-activity flags."
+    },
+    {
+      "name": "slack_team_billing_info",
+      "group": "Team",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the workspace's billing plan info."
+    },
+    {
+      "name": "slack_team_integration_logs",
+      "group": "Team",
+      "access": "read",
+      "curated": false,
+      "summary": "List app/integration add/remove logs."
+    },
+    {
+      "name": "slack_team_preferences_list",
+      "group": "Team",
+      "access": "read",
+      "curated": false,
+      "summary": "List the workspace's preference settings."
+    },
+    {
+      "name": "slack_team_profile_get",
+      "group": "Team",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the workspace's custom profile-field definitions (the schema for users.profile fields)."
+    },
+    {
+      "name": "slack_usergroups_create",
+      "group": "Usergroups",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an user group."
+    },
+    {
+      "name": "slack_usergroups_disable",
+      "group": "Usergroups",
+      "access": "write",
+      "curated": false,
+      "summary": "Disable (deactivate) an user group."
+    },
+    {
+      "name": "slack_usergroups_enable",
+      "group": "Usergroups",
+      "access": "write",
+      "curated": false,
+      "summary": "Enable a previously disabled user group."
+    },
+    {
+      "name": "slack_usergroups_update",
+      "group": "Usergroups",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an user group's name, handle, description, or default channels."
+    },
+    {
+      "name": "slack_usergroups_users_list",
+      "group": "Usergroups",
+      "access": "read",
+      "curated": false,
+      "summary": "List the member user ids of an user group."
+    },
+    {
+      "name": "slack_usergroups_users_update",
+      "group": "Usergroups",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace the entire membership of an user group."
+    },
+    {
+      "name": "slack_calls_add",
+      "group": "Calls",
+      "access": "write",
+      "curated": false,
+      "summary": "Register a new Call (a 3rd-party call object Slack can render)."
+    },
+    {
+      "name": "slack_calls_end",
+      "group": "Calls",
+      "access": "write",
+      "curated": false,
+      "summary": "End a Call."
+    },
+    {
+      "name": "slack_calls_info",
+      "group": "Calls",
+      "access": "read",
+      "curated": false,
+      "summary": "Get info about a Call."
+    },
+    {
+      "name": "slack_calls_participants_add",
+      "group": "Calls",
+      "access": "write",
+      "curated": false,
+      "summary": "Add participants to a Call."
+    },
+    {
+      "name": "slack_calls_participants_remove",
+      "group": "Calls",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove participants from a Call."
+    },
+    {
+      "name": "slack_calls_update",
+      "group": "Calls",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a registered Call's title/join_url/display id."
+    },
+    {
+      "name": "slack_admin_emoji_add",
+      "group": "Admin emoji",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a custom emoji from an image URL."
+    },
+    {
+      "name": "slack_admin_emoji_add_alias",
+      "group": "Admin emoji",
+      "access": "write",
+      "curated": false,
+      "summary": "Add an alias for an existing custom emoji."
+    },
+    {
+      "name": "slack_admin_emoji_list",
+      "group": "Admin emoji",
+      "access": "read",
+      "curated": false,
+      "summary": "List org custom emoji."
+    },
+    {
+      "name": "slack_admin_emoji_remove",
+      "group": "Admin emoji",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a custom emoji."
+    },
+    {
+      "name": "slack_admin_emoji_rename",
+      "group": "Admin emoji",
+      "access": "write",
+      "curated": false,
+      "summary": "Rename a custom emoji."
+    },
+    {
+      "name": "slack_admin_invite_requests_approve",
+      "group": "Admin invite requests",
+      "access": "write",
+      "curated": false,
+      "summary": "Approve an invite request."
+    },
+    {
+      "name": "slack_admin_invite_requests_approved_list",
+      "group": "Admin invite requests",
+      "access": "read",
+      "curated": false,
+      "summary": "List approved invite requests."
+    },
+    {
+      "name": "slack_admin_invite_requests_denied_list",
+      "group": "Admin invite requests",
+      "access": "read",
+      "curated": false,
+      "summary": "List denied invite requests."
+    },
+    {
+      "name": "slack_admin_invite_requests_deny",
+      "group": "Admin invite requests",
+      "access": "write",
+      "curated": false,
+      "summary": "Deny an invite request."
+    },
+    {
+      "name": "slack_admin_invite_requests_list",
+      "group": "Admin invite requests",
+      "access": "read",
+      "curated": false,
+      "summary": "List pending invite requests."
+    },
+    {
+      "name": "slack_admin_workflows_collaborators_add",
+      "group": "Admin workflows",
+      "access": "write",
+      "curated": false,
+      "summary": "Add collaborators to workflows."
+    },
+    {
+      "name": "slack_admin_workflows_collaborators_remove",
+      "group": "Admin workflows",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove collaborators from workflows."
+    },
+    {
+      "name": "slack_admin_workflows_permissions_lookup",
+      "group": "Admin workflows",
+      "access": "read",
+      "curated": false,
+      "summary": "Look up who can run the given workflows."
+    },
+    {
+      "name": "slack_admin_workflows_search",
+      "group": "Admin workflows",
+      "access": "read",
+      "curated": false,
+      "summary": "Search workflows in the org/team."
+    },
+    {
+      "name": "slack_admin_workflows_unpublish",
+      "group": "Admin workflows",
+      "access": "write",
+      "curated": false,
+      "summary": "Unpublish workflows."
+    },
+    {
+      "name": "slack_dnd_end_dnd",
+      "group": "Dnd",
+      "access": "write",
+      "curated": false,
+      "summary": "End the current Do Not Disturb session."
+    },
+    {
+      "name": "slack_dnd_end_snooze",
+      "group": "Dnd",
+      "access": "write",
+      "curated": false,
+      "summary": "End the current snooze."
+    },
+    {
+      "name": "slack_dnd_info",
+      "group": "Dnd",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an user's Do Not Disturb status."
+    },
+    {
+      "name": "slack_dnd_set_snooze",
+      "group": "Dnd",
+      "access": "write",
+      "curated": false,
+      "summary": "Turn on Do Not Disturb snooze for N minutes (calling user)."
+    },
+    {
+      "name": "slack_dnd_team_info",
+      "group": "Dnd",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Do Not Disturb status for multiple users at once."
+    },
+    {
+      "name": "slack_reminders_add",
+      "group": "Reminders",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a reminder."
+    },
+    {
+      "name": "slack_reminders_complete",
+      "group": "Reminders",
+      "access": "write",
+      "curated": false,
+      "summary": "Mark a reminder complete."
+    },
+    {
+      "name": "slack_reminders_delete",
+      "group": "Reminders",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a reminder."
+    },
+    {
+      "name": "slack_reminders_info",
+      "group": "Reminders",
+      "access": "read",
+      "curated": false,
+      "summary": "Get info about a reminder."
+    },
+    {
+      "name": "slack_reminders_list",
+      "group": "Reminders",
+      "access": "read",
+      "curated": false,
+      "summary": "List the calling user's reminders."
+    },
+    {
+      "name": "slack_admin_barriers_create",
+      "group": "Admin barriers",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an information barrier between user groups."
+    },
+    {
+      "name": "slack_admin_barriers_delete",
+      "group": "Admin barriers",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an information barrier."
+    },
+    {
+      "name": "slack_admin_barriers_list",
+      "group": "Admin barriers",
+      "access": "read",
+      "curated": false,
+      "summary": "List information barriers."
+    },
+    {
+      "name": "slack_admin_barriers_update",
+      "group": "Admin barriers",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an information barrier."
+    },
+    {
+      "name": "slack_admin_usergroups_add_channels",
+      "group": "Admin usergroups",
+      "access": "write",
+      "curated": false,
+      "summary": "Add default channels to an org user group."
+    },
+    {
+      "name": "slack_admin_usergroups_add_teams",
+      "group": "Admin usergroups",
+      "access": "write",
+      "curated": false,
+      "summary": "Associate workspaces with an org user group."
+    },
+    {
+      "name": "slack_admin_usergroups_list_channels",
+      "group": "Admin usergroups",
+      "access": "read",
+      "curated": false,
+      "summary": "List an org user group's default channels."
+    },
+    {
+      "name": "slack_admin_usergroups_remove_channels",
+      "group": "Admin usergroups",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove default channels from an org user group."
+    },
+    {
+      "name": "slack_assistant_search_context",
+      "group": "Assistant",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve message/file context relevant to an assistant query."
+    },
+    {
+      "name": "slack_assistant_threads_set_status",
+      "group": "Assistant",
+      "access": "write",
+      "curated": false,
+      "summary": "Set the transient 'is typing/thinking…' status in an AI assistant thread."
+    },
+    {
+      "name": "slack_assistant_threads_set_suggested_prompts",
+      "group": "Assistant",
+      "access": "write",
+      "curated": false,
+      "summary": "Set suggested prompts in an AI assistant thread."
+    },
+    {
+      "name": "slack_assistant_threads_set_title",
+      "group": "Assistant",
+      "access": "write",
+      "curated": false,
+      "summary": "Set the title of an AI assistant thread."
+    },
+    {
+      "name": "slack_bookmarks_edit",
+      "group": "Bookmarks",
+      "access": "write",
+      "curated": false,
+      "summary": "Edit an existing channel bookmark."
+    },
+    {
+      "name": "slack_bookmarks_remove",
+      "group": "Bookmarks",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a channel bookmark."
+    },
+    {
+      "name": "slack_reactions_list",
+      "group": "Reactions",
+      "access": "read",
+      "curated": false,
+      "summary": "List items the user/bot has reacted to."
+    },
+    {
+      "name": "slack_views_open",
+      "group": "Views",
+      "access": "write",
+      "curated": false,
+      "summary": "Open a modal view for an user."
+    },
+    {
+      "name": "slack_views_publish",
+      "group": "Views",
+      "access": "write",
+      "curated": false,
+      "summary": "Publish a Home tab view for a specific user."
+    },
+    {
+      "name": "slack_views_push",
+      "group": "Views",
+      "access": "write",
+      "curated": false,
+      "summary": "Push a new view onto an open modal stack."
+    },
+    {
+      "name": "slack_views_update",
+      "group": "Views",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an existing modal view."
+    },
+    {
+      "name": "slack_admin_auth_policy_assign_entities",
+      "group": "Admin auth",
+      "access": "write",
+      "curated": false,
+      "summary": "Assign entities (users) to an auth policy (e.g. enforce 2FA)."
+    },
+    {
+      "name": "slack_admin_auth_policy_get_entities",
+      "group": "Admin auth",
+      "access": "read",
+      "curated": false,
+      "summary": "List entities assigned to an auth policy."
+    },
+    {
+      "name": "slack_admin_auth_policy_remove_entities",
+      "group": "Admin auth",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove entities from an auth policy."
+    },
+    {
+      "name": "slack_admin_functions_list",
+      "group": "Admin functions",
+      "access": "read",
+      "curated": false,
+      "summary": "List custom functions installed by app ids."
+    },
+    {
+      "name": "slack_admin_functions_permissions_lookup",
+      "group": "Admin functions",
+      "access": "read",
+      "curated": false,
+      "summary": "Look up who can use the given custom functions."
+    },
+    {
+      "name": "slack_admin_functions_permissions_set",
+      "group": "Admin functions",
+      "access": "write",
+      "curated": false,
+      "summary": "Set who can use a custom function."
+    },
+    {
+      "name": "slack_admin_roles_add_assignments",
+      "group": "Admin roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Assign a role to users on entities."
+    },
+    {
+      "name": "slack_admin_roles_list_assignments",
+      "group": "Admin roles",
+      "access": "read",
+      "curated": false,
+      "summary": "List role assignments across the org."
+    },
+    {
+      "name": "slack_admin_roles_remove_assignments",
+      "group": "Admin roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove role assignments."
+    },
+    {
+      "name": "slack_apps_activities_list",
+      "group": "Apps",
+      "access": "read",
+      "curated": false,
+      "summary": "List the app's activity/log entries (custom function & workflow logs)."
+    },
+    {
+      "name": "slack_apps_event_authorizations_list",
+      "group": "Apps",
+      "access": "read",
+      "curated": false,
+      "summary": "List the installations a given event is visible to (Enterprise Grid org apps)."
+    },
+    {
+      "name": "slack_apps_uninstall",
+      "group": "Apps",
+      "access": "write",
+      "curated": false,
+      "summary": "Uninstall the calling app from the workspace."
+    },
+    {
+      "name": "slack_auth_revoke",
+      "group": "Auth",
+      "access": "write",
+      "curated": false,
+      "summary": "Revoke the token used to make the call (logs the app/user out)."
+    },
+    {
+      "name": "slack_auth_teams_list",
+      "group": "Auth",
+      "access": "read",
+      "curated": false,
+      "summary": "List the workspaces an org-wide (Enterprise Grid) app token can act on."
+    },
+    {
+      "name": "slack_auth_test",
+      "group": "Auth",
+      "access": "read",
+      "curated": false,
+      "summary": "Verify the calling token and return its identity: url, team, user, team_id, user_id, bot_id, plus enterprise info."
+    },
+    {
+      "name": "slack_pins_remove",
+      "group": "Pins",
+      "access": "write",
+      "curated": false,
+      "summary": "Unpin a message from a channel."
+    },
+    {
+      "name": "slack_search_all",
+      "group": "Search",
+      "access": "read",
+      "curated": false,
+      "summary": "Search messages AND files together."
+    },
+    {
+      "name": "slack_search_files",
+      "group": "Search",
+      "access": "read",
+      "curated": false,
+      "summary": "Search files."
+    },
+    {
+      "name": "slack_admin_audit_anomaly_allow_get_item",
+      "group": "Admin audit",
+      "access": "read",
+      "curated": false,
+      "summary": "Read the IP/ASN anomaly allow-list."
+    },
+    {
+      "name": "slack_admin_audit_anomaly_allow_update_item",
+      "group": "Admin audit",
+      "access": "write",
+      "curated": false,
+      "summary": "Write/overwrite the IP/ASN anomaly allow-list."
+    },
+    {
+      "name": "slack_functions_complete_error",
+      "group": "Functions",
+      "access": "write",
+      "curated": false,
+      "summary": "Signal that a custom (workflow) function failed."
+    },
+    {
+      "name": "slack_functions_complete_success",
+      "group": "Functions",
+      "access": "write",
+      "curated": false,
+      "summary": "Signal that a custom (workflow) function finished successfully and return its outputs."
+    },
+    {
+      "name": "slack_admin_analytics_get_file",
+      "group": "Admin analytics",
+      "access": "read",
+      "curated": false,
+      "summary": "Download a daily/member/public-channel analytics export (gzip JSON)."
+    },
+    {
+      "name": "slack_api_test",
+      "group": "Misc",
+      "access": "read",
+      "curated": false,
+      "summary": "Health check, echoes back any args you send and confirms connectivity."
+    },
+    {
+      "name": "slack_bots_info",
+      "group": "Bots",
+      "access": "read",
+      "curated": false,
+      "summary": "Get information about a bot user."
+    },
+    {
+      "name": "slack_migration_exchange",
+      "group": "Migration",
+      "access": "read",
+      "curated": false,
+      "summary": "Map local user ids to global (Enterprise Grid) user ids across orgs."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "New message in a channel",
+      "description": "Someone posts a message in a channel you are watching."
+    },
+    {
+      "label": "New reply in a thread",
+      "description": "Someone replies inside a thread you are watching."
+    },
+    {
+      "label": "File shared",
+      "description": "A new file is uploaded or shared in the workspace."
+    },
+    {
+      "label": "Channel created",
+      "description": "A new channel appears in the workspace."
+    },
+    {
+      "label": "Channel archived",
+      "description": "A channel is archived or brought back from the archive."
+    },
+    {
+      "label": "Teammate joined",
+      "description": "A new person appears in the workspace member list."
+    },
+    {
+      "label": "Teammate deactivated",
+      "description": "A member's account is switched off in the workspace."
+    },
+    {
+      "label": "Someone joined or left a channel",
+      "description": "The member list of a channel you are watching changes."
+    },
+    {
+      "label": "Reaction added",
+      "description": "An emoji reaction is added to a message."
+    },
+    {
+      "label": "Message pinned",
+      "description": "A message or file is pinned in a channel you are watching."
+    },
+    {
+      "label": "Bookmark added",
+      "description": "A bookmark is added to a channel you are watching."
+    },
+    {
+      "label": "Message scheduled",
+      "description": "A message is queued to send later."
+    }
+  ],
+  "fields": [
+    {
+      "label": "Bot User OAuth Token",
+      "required": true
+    },
+    {
+      "label": "User OAuth Token (optional)",
+      "required": false
+    }
+  ],
+  "docsUrl": "https://api.slack.com/methods",
+  "prompts": [
+    {
+      "prompt": "Summarize what happened in #incidents over the last 24 hours and link the key threads",
+      "tools": [
+        "conversations_history",
+        "conversations_replies",
+        "chat_get_permalink"
+      ],
+      "answer": "Last 24 hours in #incidents: a database failover at 02:14 UTC caused 11 minutes of elevated errors. The cause was a stuck replica, now fixed. A follow-up on alert noise is open. Threads are linked below."
+    },
+    {
+      "prompt": "Add an :eyes: reaction to every unanswered question in #support from today",
+      "tools": [
+        "conversations_history",
+        "conversations_replies",
+        "reactions_add"
+      ],
+      "answer": "Done. I added :eyes: to 6 unanswered questions in #support from today, including the SSO login problem at 9:40 and the invoice export question at 1:15. Everything already answered was left alone."
+    },
+    {
+      "prompt": "Spin up a private channel for the Acme migration and invite the platform group",
+      "tools": [
+        "conversations_create",
+        "usergroups_list",
+        "conversations_invite"
+      ],
+      "answer": "Done. The private channel #acme-migration is created and the platform group, 8 people, has been invited. Priya Nair is listed as the first member and the channel is ready for posting."
+    },
+    {
+      "prompt": "Which channels is dana@acme.com in, and is she around right now?",
+      "tools": [
+        "users_lookup_by_email",
+        "users_conversations",
+        "users_get_presence"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Slack?",
+      "a": "Yes. Awwtomation hosts a Slack MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Slack to Claude?",
+      "a": "Connect Slack in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Slack with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Slack. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Slack?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What do I paste in to connect Slack?",
+      "a": "One required value: the Bot User OAuth Token from a Slack app you own. The quickest route is api.slack.com/apps, then Create New App → From a manifest, paste the manifest we give you (it pre-defines every scope), Install to Workspace, and copy the token out. There is no OAuth popup to maintain and the token does not expire."
+    },
+    {
+      "q": "What does the User OAuth Token (optional) field add?",
+      "a": "It acts as you rather than as the bot, and it turns on search, reminders, Do-Not-Disturb writes and the admin.* (Enterprise Grid) surface. Leave it blank and the rest still works off the bot token: messaging, channels and DMs, users and user groups, reactions, pins and bookmarks, files, calls, canvases and views. Add it when a request needs one of those extra surfaces."
+    },
+    {
+      "q": "Does the bot have to be in a channel before it can read it?",
+      "a": "A bot token only sees the conversations the bot belongs to, which is why a freshly installed app appears to see almost nothing. conversations_join puts the bot into a public channel so it can read history and post without chat:write.public; a private channel needs someone to invite the app, or conversations_invite run by a token that is already in there. conversations_list is the fastest check on what your token can currently reach."
+    }
+  ]
+}

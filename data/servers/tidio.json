@@ -1,0 +1,555 @@
+{
+  "slug": "tidio",
+  "name": "Tidio",
+  "logo": "/connections/tidio.svg",
+  "category": "support",
+  "categoryLabel": "Customer support",
+  "color": "#000b26",
+  "seoTitle": "Tidio MCP Server: Connect Tidio to Claude & ChatGPT",
+  "description": "Hosted Tidio MCP server for Claude and ChatGPT. Tickets, contacts, live chat history, the Lyro AI Agent and support analytics. Starts read-only. Free plan.",
+  "h1": "Tidio MCP server",
+  "tagline": "Tickets, contacts, live chat history, the Lyro AI Agent and support analytics, for the Tidio project you connect.",
+  "heroSub": "Find and assign tickets, reply to customers, read a contact's chats, teach Lyro what it should know, and report on your team's week, all by asking.",
+  "answer": "Yes, Tidio works with MCP. Connect Tidio to Awwtomation with the API key or token Tidio issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 56 Tidio tools, read-only until you allow writes.",
+  "intro": [
+    "Every endpoint in Tidio's API is here, on both its live records and its analytics tables: contacts, tickets, operators, departments, Lyro knowledge and product recommendations, plus daily statistics for your project, agents, Flows and Lyro. The everyday tools load by default and the rest are one search away. A few do a whole job at once, such as assigning a ticket to a person by name or filtering tickets, which Tidio's own list cannot do.",
+    "Teams use it to triage and answer tickets without switching tabs: the assistant reads Tidio, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "In your Tidio panel, open Settings, then Developer, then OpenAPI, and select Generate OpenAPI key. Copy the Client ID and the Client Secret, because Tidio only shows the secret once. Open Tidio in Awwtomation, paste both and connect. Awwtomation finds your project from them, so there is nothing else to fill in.",
+  "boundaryStep": "A public reply to a ticket goes straight to the customer, and deleting a contact or ticket usually cannot be undone, so ask the AI to confirm first. New connections start read-only until an owner or admin allows writes in Awwtomation, because a Tidio key has no read-only setting of its own. Tidio's API cannot send an operator's reply in a live chat, so the AI reads those and answers only on tickets.",
+  "stats": {
+    "tools": 56,
+    "read": 37,
+    "write": 19,
+    "groups": 9,
+    "triggers": 9
+  },
+  "groups": [
+    "Analytics",
+    "Contacts",
+    "Tickets",
+    "Lyro",
+    "Conversations",
+    "Lyro products",
+    "Project",
+    "Departments",
+    "Operators"
+  ],
+  "tools": [
+    {
+      "name": "tidio_query_agent_details",
+      "group": "Analytics",
+      "access": "read",
+      "curated": true,
+      "summary": "Analytics: every human agent, with name, email, role, and whether active or deleted."
+    },
+    {
+      "name": "tidio_query_agent_statistics_daily",
+      "group": "Analytics",
+      "access": "read",
+      "curated": true,
+      "summary": "Analytics: each agent's day, with conversations replied to, first response time, conversation length and satisfaction."
+    },
+    {
+      "name": "tidio_query_agent_thread_details",
+      "group": "Analytics",
+      "access": "read",
+      "curated": true,
+      "summary": "Analytics: one row per human agent conversation thread, with times, first response, intent, and whether it was missed."
+    },
+    {
+      "name": "tidio_query_live_chat_rating_details",
+      "group": "Analytics",
+      "access": "read",
+      "curated": true,
+      "summary": "Analytics: customer satisfaction ratings on live chats, for human agents and Lyro."
+    },
+    {
+      "name": "tidio_query_lyro_thread_details",
+      "group": "Analytics",
+      "access": "read",
+      "curated": true,
+      "summary": "Analytics: one row per conversation Lyro handled, with how it ended and whether it went to a human."
+    },
+    {
+      "name": "tidio_query_project_statistics_daily",
+      "group": "Analytics",
+      "access": "read",
+      "curated": true,
+      "summary": "Analytics: the whole project per day: tickets, agent threads, Lyro, Flows, sales and new leads."
+    },
+    {
+      "name": "tidio_query_ticket_details",
+      "group": "Analytics",
+      "access": "read",
+      "curated": true,
+      "summary": "Analytics: one row per ticket with status, priority, source, tags, and when created and solved."
+    },
+    {
+      "name": "tidio_query_ticket_rating_details",
+      "group": "Analytics",
+      "access": "read",
+      "curated": true,
+      "summary": "Analytics: customer satisfaction ratings on tickets."
+    },
+    {
+      "name": "tidio_support_report",
+      "group": "Analytics",
+      "access": "read",
+      "curated": true,
+      "summary": "A support report for a date range: totals, each day, and each agent by name, covering tickets, live chat, Lyro and Flows."
+    },
+    {
+      "name": "tidio_assign_ticket",
+      "group": "Tickets",
+      "access": "write",
+      "curated": true,
+      "summary": "Assign a ticket by name: assignee is an operator's name or email, or a department's name, or an id."
+    },
+    {
+      "name": "tidio_contact_overview",
+      "group": "Contacts",
+      "access": "read",
+      "curated": true,
+      "summary": "Everything about one person in one call: the contact, their live chat messages and the pages they viewed in the past 30 days."
+    },
+    {
+      "name": "tidio_create_contact",
+      "group": "Contacts",
+      "access": "write",
+      "curated": true,
+      "summary": "Add one contact."
+    },
+    {
+      "name": "tidio_create_ticket",
+      "group": "Tickets",
+      "access": "write",
+      "curated": true,
+      "summary": "Open a new ticket in a contact's name, from their email address, with a subject and a first message."
+    },
+    {
+      "name": "tidio_delete_contact",
+      "group": "Contacts",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete a contact for good."
+    },
+    {
+      "name": "tidio_delete_ticket",
+      "group": "Tickets",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete a ticket."
+    },
+    {
+      "name": "tidio_find_tickets",
+      "group": "Tickets",
+      "access": "read",
+      "curated": true,
+      "summary": "Find tickets by status, priority, assignee, contact or words in the subject."
+    },
+    {
+      "name": "tidio_get_contact",
+      "group": "Contacts",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one contact and its properties."
+    },
+    {
+      "name": "tidio_get_ticket",
+      "group": "Tickets",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one ticket with all its messages, public and internal."
+    },
+    {
+      "name": "tidio_list_contact_properties",
+      "group": "Contacts",
+      "access": "read",
+      "curated": true,
+      "summary": "List the contact properties this project has, with name, label and type."
+    },
+    {
+      "name": "tidio_list_contact_viewed_pages",
+      "group": "Contacts",
+      "access": "read",
+      "curated": true,
+      "summary": "List the pages a contact viewed on your website in the past 30 days, with times."
+    },
+    {
+      "name": "tidio_list_contacts",
+      "group": "Contacts",
+      "access": "read",
+      "curated": true,
+      "summary": "List contacts with their properties, or find them by exact email."
+    },
+    {
+      "name": "tidio_list_ticket_custom_fields",
+      "group": "Tickets",
+      "access": "read",
+      "curated": true,
+      "summary": "List this project's ticket custom fields with id, name, type, whether required, and allowed values."
+    },
+    {
+      "name": "tidio_list_ticket_tags",
+      "group": "Tickets",
+      "access": "read",
+      "curated": true,
+      "summary": "List this project's ticket tags with id and name, in alphabetical order."
+    },
+    {
+      "name": "tidio_list_tickets",
+      "group": "Tickets",
+      "access": "read",
+      "curated": true,
+      "summary": "List tickets with subject, status, priority, contact and who is assigned, without messages."
+    },
+    {
+      "name": "tidio_reply_to_ticket",
+      "group": "Tickets",
+      "access": "write",
+      "curated": true,
+      "summary": "Add a message to a ticket."
+    },
+    {
+      "name": "tidio_ticket_overview",
+      "group": "Tickets",
+      "access": "read",
+      "curated": true,
+      "summary": "One ticket in one call: its messages, its contact, and the names of the operator and department it is assigned to."
+    },
+    {
+      "name": "tidio_update_contact",
+      "group": "Contacts",
+      "access": "write",
+      "curated": true,
+      "summary": "Change a contact."
+    },
+    {
+      "name": "tidio_update_ticket",
+      "group": "Tickets",
+      "access": "write",
+      "curated": true,
+      "summary": "Change a ticket's status (open, pending, solved), priority (low, normal, urgent), assignee, tags or custom fields."
+    },
+    {
+      "name": "tidio_upsert_contact",
+      "group": "Contacts",
+      "access": "write",
+      "curated": true,
+      "summary": "Save a contact without making a duplicate: updates the contact with this email if there is one, otherwise adds them."
+    },
+    {
+      "name": "tidio_add_lyro_website",
+      "group": "Lyro",
+      "access": "write",
+      "curated": true,
+      "summary": "Have Tidio read a website and add it to what Lyro knows."
+    },
+    {
+      "name": "tidio_create_lyro_qa",
+      "group": "Lyro",
+      "access": "write",
+      "curated": true,
+      "summary": "Teach Lyro one question and answer."
+    },
+    {
+      "name": "tidio_list_lyro_data_sources",
+      "group": "Lyro",
+      "access": "read",
+      "curated": true,
+      "summary": "List what Lyro knows: question and answer items (kind qa) and folders such as websites and files (kind folder)."
+    },
+    {
+      "name": "tidio_update_lyro_qa",
+      "group": "Lyro",
+      "access": "write",
+      "curated": true,
+      "summary": "Replace the title and content of a question and answer Lyro uses."
+    },
+    {
+      "name": "tidio_list_contact_messages",
+      "group": "Conversations",
+      "access": "read",
+      "curated": true,
+      "summary": "Read a contact's live chat conversation: messages from the contact, operators and bots, plus a link to the conversation in Tidio."
+    },
+    {
+      "name": "tidio_project_overview",
+      "group": "Project",
+      "access": "read",
+      "curated": true,
+      "summary": "Start here: this Tidio project's id and status, its operators, departments, ticket tags, ticket custom fields and contact properties, with the ids other tools need."
+    },
+    {
+      "name": "tidio_upsert_lyro_products",
+      "group": "Lyro products",
+      "access": "write",
+      "curated": true,
+      "summary": "Send up to 100 products for Lyro to recommend, one entry per variant."
+    },
+    {
+      "name": "tidio_list_departments",
+      "group": "Departments",
+      "access": "read",
+      "curated": true,
+      "summary": "List departments with id and name."
+    },
+    {
+      "name": "tidio_list_operators",
+      "group": "Operators",
+      "access": "read",
+      "curated": true,
+      "summary": "List the people on this project with id, name, email, role, and when last seen."
+    },
+    {
+      "name": "tidio_get_analytics_identity",
+      "group": "Analytics",
+      "access": "read",
+      "curated": false,
+      "summary": "Check the keys work with the Analytics API and see which project they belong to."
+    },
+    {
+      "name": "tidio_get_analytics_status",
+      "group": "Analytics",
+      "access": "read",
+      "curated": false,
+      "summary": "Check whether Tidio's Analytics API is up."
+    },
+    {
+      "name": "tidio_query_agent_thread_intent_statistics_daily",
+      "group": "Analytics",
+      "access": "read",
+      "curated": false,
+      "summary": "Analytics: human agent threads per day, counted by the reason people got in touch."
+    },
+    {
+      "name": "tidio_query_flow_statistics_daily",
+      "group": "Analytics",
+      "access": "read",
+      "curated": false,
+      "summary": "Analytics: each Flow's day, with triggers, interactions, actions and helpfulness votes."
+    },
+    {
+      "name": "tidio_query_live_chat_message_details",
+      "group": "Analytics",
+      "access": "read",
+      "curated": false,
+      "summary": "Analytics: one row per live chat message from anyone, for reading or counting chat history."
+    },
+    {
+      "name": "tidio_query_lyro_data_source_details",
+      "group": "Analytics",
+      "access": "read",
+      "curated": false,
+      "summary": "Analytics: what Lyro knows, question by question, with when it was added and changed."
+    },
+    {
+      "name": "tidio_query_lyro_message_intent_statistics_daily",
+      "group": "Analytics",
+      "access": "read",
+      "curated": false,
+      "summary": "Analytics: Lyro messages per day, counted by the reason people got in touch."
+    },
+    {
+      "name": "tidio_query_lyro_suggestion_details",
+      "group": "Analytics",
+      "access": "read",
+      "curated": false,
+      "summary": "Analytics: the suggestions Lyro makes for its knowledge: questions people ask and how often."
+    },
+    {
+      "name": "tidio_query_smart_action_statistics_daily",
+      "group": "Analytics",
+      "access": "read",
+      "curated": false,
+      "summary": "Analytics: each Smart Action's day, with how often it ran and its results."
+    },
+    {
+      "name": "tidio_query_ticket_message_details",
+      "group": "Analytics",
+      "access": "read",
+      "curated": false,
+      "summary": "Analytics: one row per ticket message."
+    },
+    {
+      "name": "tidio_query_visitor_details",
+      "group": "Analytics",
+      "access": "read",
+      "curated": false,
+      "summary": "Analytics: one row per visitor to your website."
+    },
+    {
+      "name": "tidio_create_contacts",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Add up to 100 contacts in one call."
+    },
+    {
+      "name": "tidio_update_contacts",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Update up to 100 contacts in one call, each with its id."
+    },
+    {
+      "name": "tidio_ask_lyro_to_answer_ticket",
+      "group": "Lyro",
+      "access": "write",
+      "curated": false,
+      "summary": "Ask Lyro, Tidio's AI agent, to answer the first message of a ticket from the details you send, and get the text back."
+    },
+    {
+      "name": "tidio_upsert_lyro_web_page",
+      "group": "Lyro",
+      "access": "write",
+      "curated": false,
+      "summary": "Give Lyro a web page's content as HTML you provide, under a URL that identifies it."
+    },
+    {
+      "name": "tidio_delete_lyro_product",
+      "group": "Lyro products",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove one product from Lyro's recommendations for good."
+    },
+    {
+      "name": "tidio_get_project",
+      "group": "Project",
+      "access": "read",
+      "curated": false,
+      "summary": "Get this Tidio project's id and whether it is online."
+    },
+    {
+      "name": "tidio_send_message_as_contact",
+      "group": "Conversations",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a message as if the contact wrote it, 1 to 5000 characters."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "New contact",
+      "description": "A new contact appears in Tidio."
+    },
+    {
+      "label": "Contact changed",
+      "description": "A contact's details or properties change."
+    },
+    {
+      "label": "New ticket",
+      "description": "A new ticket is opened."
+    },
+    {
+      "label": "Ticket status changed",
+      "description": "A ticket moves between open, pending and solved."
+    },
+    {
+      "label": "Ticket reassigned",
+      "description": "A ticket is assigned to a different operator or department."
+    },
+    {
+      "label": "Team member added or changed",
+      "description": "A person joins the project, leaves it, or changes role."
+    },
+    {
+      "label": "Lyro knowledge added or changed",
+      "description": "Something is added to what Lyro knows, removed, or changed."
+    },
+    {
+      "label": "Ticket rated",
+      "description": "A customer rates a ticket. The ratings arrive once a day."
+    },
+    {
+      "label": "Live chat rated",
+      "description": "A customer rates a live chat. The ratings arrive once a day."
+    }
+  ],
+  "fields": [
+    {
+      "label": "Client ID",
+      "required": true
+    },
+    {
+      "label": "Client Secret",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://developers.tidio.com/docs/openapi-authorization",
+  "prompts": [
+    {
+      "prompt": "Which tickets are open and urgent, and what does each customer need?",
+      "tools": [
+        "list_tickets",
+        "get_ticket"
+      ],
+      "answer": "There are 6 open and urgent tickets. Mina needs a refund for a double charge, Owen can't log in after a reset, and Priya's order arrived damaged. The other three are shipping delay complaints, all over 24 hours old."
+    },
+    {
+      "prompt": "Reply to this ticket and mark it as solved",
+      "tools": [
+        "get_ticket",
+        "list_operators",
+        "reply_to_ticket",
+        "update_ticket"
+      ],
+      "answer": "Done. The reply was sent on the ticket and it's marked as solved. The customer was told the refund is processing and will arrive in 3 to 5 business days. The ticket was assigned to you."
+    },
+    {
+      "prompt": "Find this customer by email and show me their chats and the pages they viewed",
+      "tools": [
+        "list_contacts",
+        "list_contact_messages",
+        "list_contact_viewed_pages"
+      ],
+      "answer": "Found Carlos Mendes at carlos@example.com. He had 4 chats in the last 30 days, mostly about shipping times, and the latest was yesterday. He viewed the pricing page, the returns policy and two product pages."
+    },
+    {
+      "prompt": "Add our new returns policy to what Lyro knows",
+      "tools": [
+        "list_lyro_data_sources",
+        "create_lyro_qa"
+      ]
+    },
+    {
+      "prompt": "How did my team and Lyro do last month, and which chats did we miss?",
+      "tools": [
+        "query_project_statistics_daily",
+        "query_agent_statistics_daily",
+        "query_agent_thread_details"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Tidio?",
+      "a": "Yes. Awwtomation hosts a Tidio MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Tidio to Claude?",
+      "a": "Connect Tidio in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Tidio with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Tidio. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Tidio?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Do I need a developer app?",
+      "a": "No. An owner or admin of the project generates a key pair under Settings, Developer, OpenAPI in the Tidio panel, and pastes the Client ID and Client Secret into Awwtomation."
+    },
+    {
+      "q": "Which Tidio plan do I need?",
+      "a": "Tidio's documentation says its API is on the Plus and Premium plans. With a paid Lyro plan alone, only product uploads for Lyro work, and Awwtomation tells you so when you connect."
+    },
+    {
+      "q": "Can the AI answer live chats?",
+      "a": "It can read them, but Tidio's API has no way to send an operator's live chat reply. It can reply to tickets, publicly or as an internal note, and it can mark, assign and tag them."
+    }
+  ]
+}

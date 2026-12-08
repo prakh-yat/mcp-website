@@ -1,0 +1,2201 @@
+{
+  "slug": "sage",
+  "name": "Sage",
+  "logo": "/connections/sage.svg",
+  "category": "pay",
+  "categoryLabel": "Payments & finance",
+  "color": "#00ab2e",
+  "seoTitle": "Sage MCP Server: Connect Sage to Claude & ChatGPT",
+  "description": "Hosted Sage MCP server for Claude, ChatGPT and Cursor. Invoices, quotes, bills, payments, contacts, products. Read-only to start, free plan.",
+  "h1": "Sage MCP server",
+  "tagline": "Invoices, quotes, bills, payments, contacts, products, journals and the trial balance for your business in Sage Accounting.",
+  "heroSub": "Ask who owes you money and how overdue it is, raise an invoice from a sentence, record a payment against a bill, or pull a contact's whole position, all from your AI client, with bank and tax numbers masked.",
+  "answer": "Yes, Sage works with MCP. Connect Sage to Awwtomation with a browser sign-in (OAuth), then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 290 Sage tools, read-only until you allow writes.",
+  "intro": [
+    "Every operation in the Sage Accounting API, from contacts, sales and purchase invoices and quotes to payments, bank accounts, ledger accounts, journals, products, stock, tax and settings. This is Sage Accounting only: Sage's other products have separate APIs and are not covered.",
+    "Teams use it to reconcile money in and money out without switching tabs: the assistant reads Sage, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "If Awwtomation shows Sign in with Sage with no fields, click it, sign in with your Sage Accounting login, and pick which businesses to connect. If the form asks for a Client ID and Client Secret, create a free app at developerselfservice.sageone.com with Awwtomation's callback URL, enter its details, then sign in the same way.",
+  "boundaryStep": "Creating a sales invoice posts it to your accounts right away unless you ask for a draft, and voiding or deleting changes your books. Recording a payment or bank transfer updates the books and moves no money. Sage's API has no way to email a document to a customer. Connections start read-only.",
+  "stats": {
+    "tools": 290,
+    "read": 170,
+    "write": 120,
+    "groups": 16,
+    "triggers": 10
+  },
+  "groups": [
+    "Products and services",
+    "Contacts",
+    "Sales transactions",
+    "Settings",
+    "Taxes",
+    "Opening balances",
+    "Payments and receipts",
+    "Transactions",
+    "Banking",
+    "Purchase transactions",
+    "Chart of accounts",
+    "Currencies"
+  ],
+  "tools": [
+    {
+      "name": "sage_create_product",
+      "group": "Products and services",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a Product."
+    },
+    {
+      "name": "sage_list_products",
+      "group": "Products and services",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns all Products."
+    },
+    {
+      "name": "sage_list_services",
+      "group": "Products and services",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns all Services."
+    },
+    {
+      "name": "sage_contact_summary",
+      "group": "Contacts",
+      "access": "read",
+      "curated": true,
+      "summary": "One contact's position: details, balance, what they owe you, what you owe them, and their latest payments."
+    },
+    {
+      "name": "sage_create_contact",
+      "group": "Contacts",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a Contact."
+    },
+    {
+      "name": "sage_get_contact",
+      "group": "Contacts",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns a Contact."
+    },
+    {
+      "name": "sage_list_contacts",
+      "group": "Contacts",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns all Contacts."
+    },
+    {
+      "name": "sage_update_contact",
+      "group": "Contacts",
+      "access": "write",
+      "curated": true,
+      "summary": "Updates a Contact."
+    },
+    {
+      "name": "sage_create_sales_credit_note",
+      "group": "Sales transactions",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a Sales Credit Note."
+    },
+    {
+      "name": "sage_create_sales_invoice",
+      "group": "Sales transactions",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a Sales Invoice."
+    },
+    {
+      "name": "sage_create_sales_quote",
+      "group": "Sales transactions",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a Sales Quote."
+    },
+    {
+      "name": "sage_get_sales_document_pdf",
+      "group": "Sales transactions",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the PDF of a sales invoice, credit note, quote or estimate, as base64 up to 140 KB."
+    },
+    {
+      "name": "sage_get_sales_invoice",
+      "group": "Sales transactions",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns a Sales Invoice."
+    },
+    {
+      "name": "sage_list_sales_invoices",
+      "group": "Sales transactions",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns all Sales Invoices."
+    },
+    {
+      "name": "sage_list_sales_quotes",
+      "group": "Sales transactions",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns all Sales Quotes."
+    },
+    {
+      "name": "sage_release_sales_invoice",
+      "group": "Sales transactions",
+      "access": "write",
+      "curated": true,
+      "summary": "Releases a Sales Invoice."
+    },
+    {
+      "name": "sage_unpaid_invoices",
+      "group": "Sales transactions",
+      "access": "read",
+      "curated": true,
+      "summary": "What is owed right now, with ageing: unpaid and part paid sales invoices (customers owe you) or purchase invoices (you owe suppliers), totalled per currency into not due, 1 to 30, 31 to 60, 61 to 90 and over 90 days overdue, with the oldest listed."
+    },
+    {
+      "name": "sage_update_sales_invoice",
+      "group": "Sales transactions",
+      "access": "write",
+      "curated": true,
+      "summary": "Updates a Sales Invoice."
+    },
+    {
+      "name": "sage_void_sales_invoice",
+      "group": "Sales transactions",
+      "access": "write",
+      "curated": true,
+      "summary": "Voids a Sales Invoice."
+    },
+    {
+      "name": "sage_list_tax_rates",
+      "group": "Taxes",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns all Tax Rates."
+    },
+    {
+      "name": "sage_create_contact_allocation",
+      "group": "Payments and receipts",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a Contact Allocation."
+    },
+    {
+      "name": "sage_create_contact_payment",
+      "group": "Payments and receipts",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a Contact Payment."
+    },
+    {
+      "name": "sage_create_other_payment",
+      "group": "Payments and receipts",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates an Other Payment."
+    },
+    {
+      "name": "sage_list_contact_payments",
+      "group": "Payments and receipts",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns all Contact Payments."
+    },
+    {
+      "name": "sage_list_other_payments",
+      "group": "Payments and receipts",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns all Other Payments."
+    },
+    {
+      "name": "sage_record_invoice_payment",
+      "group": "Payments and receipts",
+      "access": "write",
+      "curated": true,
+      "summary": "Record in the books that an invoice was paid, and allocate it to that invoice."
+    },
+    {
+      "name": "sage_create_journal",
+      "group": "Transactions",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a Journal."
+    },
+    {
+      "name": "sage_list_transactions",
+      "group": "Transactions",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns all Transactions."
+    },
+    {
+      "name": "sage_create_bank_transfer",
+      "group": "Banking",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a Bank Transfer."
+    },
+    {
+      "name": "sage_create_purchase_invoice",
+      "group": "Purchase transactions",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a Purchase Invoice."
+    },
+    {
+      "name": "sage_get_purchase_invoice",
+      "group": "Purchase transactions",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns a Purchase Invoice."
+    },
+    {
+      "name": "sage_list_bank_accounts",
+      "group": "Banking",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns all Bank Accounts."
+    },
+    {
+      "name": "sage_list_purchase_invoices",
+      "group": "Purchase transactions",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns all Purchase Invoices."
+    },
+    {
+      "name": "sage_list_ledger_accounts",
+      "group": "Chart of accounts",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns all Ledger Accounts."
+    },
+    {
+      "name": "sage_create_attachment",
+      "group": "Attachments",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates an Attachment."
+    },
+    {
+      "name": "sage_get_attachment_file",
+      "group": "Attachments",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns an Attachment File."
+    },
+    {
+      "name": "sage_list_attachments",
+      "group": "Attachments",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns all Attachments."
+    },
+    {
+      "name": "sage_business_overview",
+      "group": "User accounts",
+      "access": "read",
+      "curated": true,
+      "summary": "One call for the connected business: name, plan, base currency, year end, and the ids every document needs: sales and expense ledger accounts, tax rates and bank accounts."
+    },
+    {
+      "name": "sage_financial_snapshot",
+      "group": "Reporting",
+      "access": "read",
+      "curated": true,
+      "summary": "Where the business stands for a period: bank balances, base currency and the trial balance (each ledger account's opening balance, movement and closing balance, zero rows left out)."
+    },
+    {
+      "name": "sage_get_trial_balance",
+      "group": "Reporting",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns a trial balance for a date range."
+    },
+    {
+      "name": "sage_create_product_sales_price_type",
+      "group": "Products and services",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a Product Sales Price Type."
+    },
+    {
+      "name": "sage_create_service",
+      "group": "Products and services",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a Service."
+    },
+    {
+      "name": "sage_create_service_rate_type",
+      "group": "Products and services",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a Service Rate Type."
+    },
+    {
+      "name": "sage_create_stock_item",
+      "group": "Products and services",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a Stock Item."
+    },
+    {
+      "name": "sage_create_stock_movement",
+      "group": "Products and services",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a Stock Movement."
+    },
+    {
+      "name": "sage_delete_product",
+      "group": "Products and services",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a Product."
+    },
+    {
+      "name": "sage_delete_product_sales_price_type",
+      "group": "Products and services",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a Product Sales Price Type."
+    },
+    {
+      "name": "sage_delete_service",
+      "group": "Products and services",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a Service."
+    },
+    {
+      "name": "sage_delete_service_rate_type",
+      "group": "Products and services",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a Service Rate Type."
+    },
+    {
+      "name": "sage_delete_stock_item",
+      "group": "Products and services",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a Stock Item."
+    },
+    {
+      "name": "sage_delete_stock_movement",
+      "group": "Products and services",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a Stock Movement."
+    },
+    {
+      "name": "sage_get_catalog_item_type",
+      "group": "Products and services",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Catalog Item Type."
+    },
+    {
+      "name": "sage_get_product",
+      "group": "Products and services",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Product."
+    },
+    {
+      "name": "sage_get_product_sales_price_type",
+      "group": "Products and services",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Product Sales Price Type."
+    },
+    {
+      "name": "sage_get_service",
+      "group": "Products and services",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Service."
+    },
+    {
+      "name": "sage_get_service_rate_type",
+      "group": "Products and services",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Service Rate Type."
+    },
+    {
+      "name": "sage_get_stock_item",
+      "group": "Products and services",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Stock Item."
+    },
+    {
+      "name": "sage_get_stock_movement",
+      "group": "Products and services",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Stock Movement."
+    },
+    {
+      "name": "sage_get_stock_movement_type",
+      "group": "Products and services",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Stock Movement Type."
+    },
+    {
+      "name": "sage_list_catalog_item_types",
+      "group": "Products and services",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all Catalog Item Types."
+    },
+    {
+      "name": "sage_list_product_sales_price_types",
+      "group": "Products and services",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all Product Sales Price Types."
+    },
+    {
+      "name": "sage_list_service_rate_types",
+      "group": "Products and services",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all Service Rate Types."
+    },
+    {
+      "name": "sage_list_stock_items",
+      "group": "Products and services",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all Stock Items."
+    },
+    {
+      "name": "sage_list_stock_movement_types",
+      "group": "Products and services",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all Stock Movement Types."
+    },
+    {
+      "name": "sage_list_stock_movements",
+      "group": "Products and services",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all Stock Movements."
+    },
+    {
+      "name": "sage_update_product",
+      "group": "Products and services",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a Product."
+    },
+    {
+      "name": "sage_update_product_sales_price_type",
+      "group": "Products and services",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a Product Sales Price Type."
+    },
+    {
+      "name": "sage_update_service",
+      "group": "Products and services",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a Service."
+    },
+    {
+      "name": "sage_update_service_rate_type",
+      "group": "Products and services",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a Service Rate Type."
+    },
+    {
+      "name": "sage_update_stock_item",
+      "group": "Products and services",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a Stock Item."
+    },
+    {
+      "name": "sage_update_stock_movement",
+      "group": "Products and services",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a Stock Movement."
+    },
+    {
+      "name": "sage_create_address",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates an Address."
+    },
+    {
+      "name": "sage_create_bank_deposit",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a Bank Deposit."
+    },
+    {
+      "name": "sage_create_contact_person",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a Contact Person."
+    },
+    {
+      "name": "sage_delete_address",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a Address."
+    },
+    {
+      "name": "sage_delete_bank_deposit",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a Bank Deposit."
+    },
+    {
+      "name": "sage_delete_contact",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a Contact."
+    },
+    {
+      "name": "sage_delete_contact_person",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a Contact Person."
+    },
+    {
+      "name": "sage_get_address",
+      "group": "Contacts",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Address."
+    },
+    {
+      "name": "sage_get_address_region",
+      "group": "Contacts",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Address Region."
+    },
+    {
+      "name": "sage_get_address_type",
+      "group": "Contacts",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Address Type."
+    },
+    {
+      "name": "sage_get_bank_deposit",
+      "group": "Contacts",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Bank Deposit."
+    },
+    {
+      "name": "sage_get_contact_person",
+      "group": "Contacts",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Contact Person."
+    },
+    {
+      "name": "sage_get_contact_person_type",
+      "group": "Contacts",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Contact Person Type."
+    },
+    {
+      "name": "sage_get_contact_type",
+      "group": "Contacts",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Contact Type."
+    },
+    {
+      "name": "sage_get_country",
+      "group": "Contacts",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Country."
+    },
+    {
+      "name": "sage_get_country_group",
+      "group": "Contacts",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Country Group."
+    },
+    {
+      "name": "sage_list_address_regions",
+      "group": "Contacts",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all Address Regions."
+    },
+    {
+      "name": "sage_list_address_types",
+      "group": "Contacts",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all Address Types."
+    },
+    {
+      "name": "sage_list_addresses",
+      "group": "Contacts",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all Addresses."
+    },
+    {
+      "name": "sage_list_bank_deposits",
+      "group": "Contacts",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all Bank Deposits."
+    },
+    {
+      "name": "sage_list_contact_person_types",
+      "group": "Contacts",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all Contact Person Types."
+    },
+    {
+      "name": "sage_list_contact_persons",
+      "group": "Contacts",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all Contact People."
+    },
+    {
+      "name": "sage_list_contact_types",
+      "group": "Contacts",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all Contact Types."
+    },
+    {
+      "name": "sage_list_countries",
+      "group": "Contacts",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all Countries."
+    },
+    {
+      "name": "sage_list_country_groups",
+      "group": "Contacts",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all Country Groups."
+    },
+    {
+      "name": "sage_update_address",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a Address."
+    },
+    {
+      "name": "sage_update_contact_person",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a Contact Person."
+    },
+    {
+      "name": "sage_create_analysis_type_category",
+      "group": "Settings",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates an Analysis Type Category."
+    },
+    {
+      "name": "sage_create_hosted_artefact_payment_setting",
+      "group": "Settings",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a Hosted Artefact Payment Setting."
+    },
+    {
+      "name": "sage_create_sales_estimate",
+      "group": "Sales transactions",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a Sales Estimate."
+    },
+    {
+      "name": "sage_create_sales_quick_entry",
+      "group": "Sales transactions",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a Sales Quick Entry."
+    },
+    {
+      "name": "sage_delete_analysis_type_category",
+      "group": "Settings",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a Analysis Type Category."
+    },
+    {
+      "name": "sage_delete_hosted_artefact_payment_setting",
+      "group": "Settings",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a Hosted Artefact Payment Setting."
+    },
+    {
+      "name": "sage_delete_sales_estimate",
+      "group": "Sales transactions",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a Sales Estimate."
+    },
+    {
+      "name": "sage_delete_sales_quick_entry",
+      "group": "Sales transactions",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a Sales Quick Entry."
+    },
+    {
+      "name": "sage_delete_sales_quote",
+      "group": "Sales transactions",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a Sales Quote."
+    },
+    {
+      "name": "sage_get_analysis_type",
+      "group": "Settings",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Analysis Type."
+    },
+    {
+      "name": "sage_get_analysis_type_category",
+      "group": "Settings",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Analysis Type Category."
+    },
+    {
+      "name": "sage_get_business_activity_type",
+      "group": "Settings",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Business Activity Type."
+    },
+    {
+      "name": "sage_get_business_settings",
+      "group": "Settings",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all Business Settings."
+    },
+    {
+      "name": "sage_get_business_type",
+      "group": "Settings",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Business Type."
+    },
+    {
+      "name": "sage_get_cis_settings",
+      "group": "Settings",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all Cis Settings."
+    },
+    {
+      "name": "sage_get_country_of_registration",
+      "group": "Settings",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Country Of Registration."
+    },
+    {
+      "name": "sage_get_email_settings",
+      "group": "Settings",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all Email Settings."
+    },
+    {
+      "name": "sage_get_eu_sales_description",
+      "group": "Sales transactions",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a EU Sales Description."
+    },
+    {
+      "name": "sage_get_financial_settings",
+      "group": "Settings",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all Financial Settings."
+    },
+    {
+      "name": "sage_get_hosted_artefact_payment_setting",
+      "group": "Settings",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Hosted Artefact Payment Setting."
+    },
+    {
+      "name": "sage_get_income_tax_settings",
+      "group": "Settings",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns Income Tax Settings."
+    },
+    {
+      "name": "sage_get_invoice_settings",
+      "group": "Settings",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all Invoice Settings."
+    },
+    {
+      "name": "sage_get_legal_form_type",
+      "group": "Settings",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Legal Form Type."
+    },
+    {
+      "name": "sage_get_sales_credit_note",
+      "group": "Sales transactions",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Sales Credit Note."
+    },
+    {
+      "name": "sage_get_sales_estimate",
+      "group": "Sales transactions",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Sales Estimate."
+    },
+    {
+      "name": "sage_get_sales_quick_entry",
+      "group": "Sales transactions",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Sales Quick Entry."
+    },
+    {
+      "name": "sage_get_sales_quote",
+      "group": "Sales transactions",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Sales Quote."
+    },
+    {
+      "name": "sage_list_analysis_type_categories",
+      "group": "Settings",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all Analysis Type Categories."
+    },
+    {
+      "name": "sage_list_analysis_types",
+      "group": "Settings",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all Analysis Types."
+    },
+    {
+      "name": "sage_list_business_activity_types",
+      "group": "Settings",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all Business Activity Types."
+    },
+    {
+      "name": "sage_list_business_types",
+      "group": "Settings",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all Business Types."
+    },
+    {
+      "name": "sage_list_countries_of_registration",
+      "group": "Settings",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all Country Of Registrations."
+    },
+    {
+      "name": "sage_list_eu_sales_descriptions",
+      "group": "Sales transactions",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all EU Sales Descriptions."
+    },
+    {
+      "name": "sage_list_hosted_artefact_payment_settings",
+      "group": "Settings",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all Hosted Artefact Payment Settings."
+    },
+    {
+      "name": "sage_list_legal_form_types",
+      "group": "Settings",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all Legal Form Types."
+    },
+    {
+      "name": "sage_list_sales_credit_notes",
+      "group": "Sales transactions",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all Sales Credit Notes."
+    },
+    {
+      "name": "sage_list_sales_estimates",
+      "group": "Sales transactions",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all Sales Estimates."
+    },
+    {
+      "name": "sage_list_sales_quick_entries",
+      "group": "Sales transactions",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all Sales Quick Entries."
+    },
+    {
+      "name": "sage_release_sales_credit_note",
+      "group": "Sales transactions",
+      "access": "write",
+      "curated": false,
+      "summary": "Releases a Sales Credit Note."
+    },
+    {
+      "name": "sage_update_analysis_type",
+      "group": "Settings",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a Analysis Type."
+    },
+    {
+      "name": "sage_update_analysis_type_category",
+      "group": "Settings",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a Analysis Type Category."
+    },
+    {
+      "name": "sage_update_business_settings",
+      "group": "Settings",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a Business Settings."
+    },
+    {
+      "name": "sage_update_cis_settings",
+      "group": "Settings",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a Cis Settings."
+    },
+    {
+      "name": "sage_update_email_settings",
+      "group": "Settings",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a Email Settings."
+    },
+    {
+      "name": "sage_update_financial_settings",
+      "group": "Settings",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a Financial Settings."
+    },
+    {
+      "name": "sage_update_invoice_settings",
+      "group": "Settings",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a Invoice Settings."
+    },
+    {
+      "name": "sage_update_sales_credit_note",
+      "group": "Sales transactions",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a Sales Credit Note."
+    },
+    {
+      "name": "sage_update_sales_estimate",
+      "group": "Sales transactions",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a Sales Estimate."
+    },
+    {
+      "name": "sage_update_sales_quick_entry",
+      "group": "Sales transactions",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a Sales Quick Entry."
+    },
+    {
+      "name": "sage_update_sales_quote",
+      "group": "Sales transactions",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a Sales Quote."
+    },
+    {
+      "name": "sage_void_sales_credit_note",
+      "group": "Sales transactions",
+      "access": "write",
+      "curated": false,
+      "summary": "Voids a Sales Credit Note."
+    },
+    {
+      "name": "sage_create_draft_tax_return",
+      "group": "Taxes",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Draft Tax Return."
+    },
+    {
+      "name": "sage_create_tax_rate",
+      "group": "Taxes",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a Tax Rate (US only)."
+    },
+    {
+      "name": "sage_delete_draft_tax_return",
+      "group": "Taxes",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a Draft Tax Return."
+    },
+    {
+      "name": "sage_delete_tax_rate",
+      "group": "Taxes",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a Tax Rate (US only)."
+    },
+    {
+      "name": "sage_fetch_tax_obligation_periods",
+      "group": "Taxes",
+      "access": "write",
+      "curated": false,
+      "summary": "Returns a Tax Return of the Obligation Period."
+    },
+    {
+      "name": "sage_get_draft_tax_return",
+      "group": "Taxes",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Draft Tax Return."
+    },
+    {
+      "name": "sage_get_tax_office",
+      "group": "Taxes",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Tax Office."
+    },
+    {
+      "name": "sage_get_tax_profile",
+      "group": "Taxes",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Tax Profile."
+    },
+    {
+      "name": "sage_get_tax_rate",
+      "group": "Taxes",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Tax Rate."
+    },
+    {
+      "name": "sage_get_tax_return",
+      "group": "Taxes",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Tax Return."
+    },
+    {
+      "name": "sage_get_tax_return_frequency",
+      "group": "Taxes",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Tax Return Frequency."
+    },
+    {
+      "name": "sage_get_tax_scheme",
+      "group": "Taxes",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Tax Scheme."
+    },
+    {
+      "name": "sage_get_tax_type",
+      "group": "Taxes",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Tax Type."
+    },
+    {
+      "name": "sage_list_draft_tax_returns",
+      "group": "Taxes",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all Draft Tax Returns."
+    },
+    {
+      "name": "sage_list_tax_determinations",
+      "group": "Taxes",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all Tax Determinations."
+    },
+    {
+      "name": "sage_list_tax_offices",
+      "group": "Taxes",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all Tax Offices."
+    },
+    {
+      "name": "sage_list_tax_profiles",
+      "group": "Taxes",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all Tax Profiles."
+    },
+    {
+      "name": "sage_list_tax_return_frequencies",
+      "group": "Taxes",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all Tax Return Frequencies."
+    },
+    {
+      "name": "sage_list_tax_returns",
+      "group": "Taxes",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all Tax Returns."
+    },
+    {
+      "name": "sage_list_tax_schemes",
+      "group": "Taxes",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all Tax Schemes."
+    },
+    {
+      "name": "sage_list_tax_types",
+      "group": "Taxes",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all Tax Types."
+    },
+    {
+      "name": "sage_update_tax_profile",
+      "group": "Taxes",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a Tax Profile."
+    },
+    {
+      "name": "sage_update_tax_rate",
+      "group": "Taxes",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a Tax Rate (US only)."
+    },
+    {
+      "name": "sage_create_bank_opening_balance",
+      "group": "Opening balances",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a Bank Opening Balance."
+    },
+    {
+      "name": "sage_create_contact_opening_balance",
+      "group": "Opening balances",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a Contact Opening Balance."
+    },
+    {
+      "name": "sage_create_ledger_account_opening_balance",
+      "group": "Opening balances",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a Ledger Account Opening Balance."
+    },
+    {
+      "name": "sage_create_opening_balance_journal",
+      "group": "Opening balances",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates an Opening Balance Journal."
+    },
+    {
+      "name": "sage_delete_bank_opening_balance",
+      "group": "Opening balances",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a Bank Opening Balance."
+    },
+    {
+      "name": "sage_delete_contact_opening_balance",
+      "group": "Opening balances",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a Contact Opening Balance."
+    },
+    {
+      "name": "sage_delete_ledger_account_opening_balance",
+      "group": "Opening balances",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a Ledger Account Opening Balance."
+    },
+    {
+      "name": "sage_delete_opening_balance_journal",
+      "group": "Opening balances",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a Opening Balance Journal."
+    },
+    {
+      "name": "sage_get_bank_opening_balance",
+      "group": "Opening balances",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Bank Opening Balance."
+    },
+    {
+      "name": "sage_get_contact_opening_balance",
+      "group": "Opening balances",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Contact Opening Balance."
+    },
+    {
+      "name": "sage_get_contact_opening_balance_type",
+      "group": "Opening balances",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Contact Opening Balance Type."
+    },
+    {
+      "name": "sage_get_ledger_account_opening_balance",
+      "group": "Opening balances",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Ledger Account Opening Balance."
+    },
+    {
+      "name": "sage_get_opening_balance_journal",
+      "group": "Opening balances",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Opening Balance Journal."
+    },
+    {
+      "name": "sage_list_bank_opening_balances",
+      "group": "Opening balances",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all Bank Opening Balances."
+    },
+    {
+      "name": "sage_list_contact_opening_balance_types",
+      "group": "Opening balances",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all Contact Opening Balance Types."
+    },
+    {
+      "name": "sage_list_contact_opening_balances",
+      "group": "Opening balances",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all Contact Opening Balances."
+    },
+    {
+      "name": "sage_list_ledger_account_opening_balances",
+      "group": "Opening balances",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all Ledger Account Opening Balances."
+    },
+    {
+      "name": "sage_list_opening_balance_journals",
+      "group": "Opening balances",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all Opening Balance Journals."
+    },
+    {
+      "name": "sage_update_bank_opening_balance",
+      "group": "Opening balances",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a Bank Opening Balance."
+    },
+    {
+      "name": "sage_update_contact_opening_balance",
+      "group": "Opening balances",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a Contact Opening Balance."
+    },
+    {
+      "name": "sage_update_ledger_account_opening_balance",
+      "group": "Opening balances",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a Ledger Account Opening Balance."
+    },
+    {
+      "name": "sage_delete_contact_allocation",
+      "group": "Payments and receipts",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a Contact Allocation."
+    },
+    {
+      "name": "sage_delete_contact_payment",
+      "group": "Payments and receipts",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a Contact Payment."
+    },
+    {
+      "name": "sage_delete_other_payment",
+      "group": "Payments and receipts",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a Other Payment."
+    },
+    {
+      "name": "sage_get_contact_allocation",
+      "group": "Payments and receipts",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Contact Allocation."
+    },
+    {
+      "name": "sage_get_contact_payment",
+      "group": "Payments and receipts",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Contact Payment."
+    },
+    {
+      "name": "sage_get_other_payment",
+      "group": "Payments and receipts",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Other Payment."
+    },
+    {
+      "name": "sage_get_payment_method",
+      "group": "Payments and receipts",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Payment Method."
+    },
+    {
+      "name": "sage_get_unallocated_artefact",
+      "group": "Payments and receipts",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Unallocated Artefact."
+    },
+    {
+      "name": "sage_list_contact_allocations",
+      "group": "Payments and receipts",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all Contact Allocations."
+    },
+    {
+      "name": "sage_list_payment_methods",
+      "group": "Payments and receipts",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all Payment Methods."
+    },
+    {
+      "name": "sage_list_unallocated_artefacts",
+      "group": "Payments and receipts",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all Unallocated Artefacts."
+    },
+    {
+      "name": "sage_update_contact_allocation",
+      "group": "Payments and receipts",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a Contact Allocation."
+    },
+    {
+      "name": "sage_update_contact_payment",
+      "group": "Payments and receipts",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a Contact Payment."
+    },
+    {
+      "name": "sage_update_other_payment",
+      "group": "Payments and receipts",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a Other Payment."
+    },
+    {
+      "name": "sage_create_journal_code",
+      "group": "Transactions",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a Journal Code."
+    },
+    {
+      "name": "sage_delete_journal",
+      "group": "Transactions",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a Journal."
+    },
+    {
+      "name": "sage_delete_journal_code",
+      "group": "Transactions",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a Journal Code."
+    },
+    {
+      "name": "sage_get_journal",
+      "group": "Transactions",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Journal."
+    },
+    {
+      "name": "sage_get_journal_code",
+      "group": "Transactions",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Journal Code."
+    },
+    {
+      "name": "sage_get_journal_code_type",
+      "group": "Transactions",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Journal Code Type."
+    },
+    {
+      "name": "sage_get_ledger_entry",
+      "group": "Transactions",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Ledger Entry."
+    },
+    {
+      "name": "sage_get_transaction",
+      "group": "Transactions",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Transaction."
+    },
+    {
+      "name": "sage_get_transaction_type",
+      "group": "Transactions",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Transaction Type."
+    },
+    {
+      "name": "sage_list_journal_code_types",
+      "group": "Transactions",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all Journal Code Types."
+    },
+    {
+      "name": "sage_list_journal_codes",
+      "group": "Transactions",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all Journal Codes."
+    },
+    {
+      "name": "sage_list_journals",
+      "group": "Transactions",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all Journals."
+    },
+    {
+      "name": "sage_list_ledger_entries",
+      "group": "Transactions",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all Ledger Entries."
+    },
+    {
+      "name": "sage_list_transaction_types",
+      "group": "Transactions",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all Transaction Types."
+    },
+    {
+      "name": "sage_reissue_journal",
+      "group": "Transactions",
+      "access": "write",
+      "curated": false,
+      "summary": "Reissues an existing Journal by voiding the existing one and creating a new one."
+    },
+    {
+      "name": "sage_update_journal_code",
+      "group": "Transactions",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a Journal Code."
+    },
+    {
+      "name": "sage_create_bank_account",
+      "group": "Banking",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a Bank Account."
+    },
+    {
+      "name": "sage_create_bank_reconciliation",
+      "group": "Banking",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a Bank Reconciliation."
+    },
+    {
+      "name": "sage_create_purchase_credit_note",
+      "group": "Purchase transactions",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a Purchase Credit Note."
+    },
+    {
+      "name": "sage_create_purchase_quick_entry",
+      "group": "Purchase transactions",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a Purchase Quick Entry."
+    },
+    {
+      "name": "sage_delete_bank_account",
+      "group": "Banking",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a Bank Account."
+    },
+    {
+      "name": "sage_delete_bank_transfer",
+      "group": "Banking",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a Bank Transfer."
+    },
+    {
+      "name": "sage_delete_purchase_credit_note",
+      "group": "Purchase transactions",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a Purchase Credit Note."
+    },
+    {
+      "name": "sage_delete_purchase_invoice",
+      "group": "Purchase transactions",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a Purchase Invoice."
+    },
+    {
+      "name": "sage_delete_purchase_quick_entry",
+      "group": "Purchase transactions",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a Purchase Quick Entry."
+    },
+    {
+      "name": "sage_get_bank_account",
+      "group": "Banking",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Bank Account."
+    },
+    {
+      "name": "sage_get_bank_account_type",
+      "group": "Banking",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Bank Account Type."
+    },
+    {
+      "name": "sage_get_bank_feed",
+      "group": "Banking",
+      "access": "read",
+      "curated": false,
+      "summary": "Bank feed endpoint for Banking Cloud Bank accounts."
+    },
+    {
+      "name": "sage_get_bank_reconciliation",
+      "group": "Banking",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Bank Reconciliation."
+    },
+    {
+      "name": "sage_get_bank_transfer",
+      "group": "Banking",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Bank Transfer."
+    },
+    {
+      "name": "sage_get_purchase_credit_note",
+      "group": "Purchase transactions",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Purchase Credit Note."
+    },
+    {
+      "name": "sage_get_purchase_quick_entry",
+      "group": "Purchase transactions",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Purchase Quick Entry."
+    },
+    {
+      "name": "sage_list_bank_account_types",
+      "group": "Banking",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all Bank Account Types."
+    },
+    {
+      "name": "sage_list_bank_reconciliations",
+      "group": "Banking",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all Bank Reconciliations."
+    },
+    {
+      "name": "sage_list_bank_transfers",
+      "group": "Banking",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all Bank Transfers."
+    },
+    {
+      "name": "sage_list_purchase_credit_notes",
+      "group": "Purchase transactions",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all Purchase Credit Notes."
+    },
+    {
+      "name": "sage_list_purchase_quick_entries",
+      "group": "Purchase transactions",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all Purchase Quick Entries."
+    },
+    {
+      "name": "sage_release_purchase_credit_note",
+      "group": "Purchase transactions",
+      "access": "write",
+      "curated": false,
+      "summary": "Releases a Purchase Credit Note."
+    },
+    {
+      "name": "sage_release_purchase_invoice",
+      "group": "Purchase transactions",
+      "access": "write",
+      "curated": false,
+      "summary": "Releases a Purchase Invoice."
+    },
+    {
+      "name": "sage_update_bank_account",
+      "group": "Banking",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a Bank Account."
+    },
+    {
+      "name": "sage_update_bank_reconciliation",
+      "group": "Banking",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a Bank Reconciliation."
+    },
+    {
+      "name": "sage_update_bank_transfer",
+      "group": "Banking",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a Bank Transfer."
+    },
+    {
+      "name": "sage_update_purchase_credit_note",
+      "group": "Purchase transactions",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a Purchase Credit Note."
+    },
+    {
+      "name": "sage_update_purchase_invoice",
+      "group": "Purchase transactions",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a Purchase Invoice."
+    },
+    {
+      "name": "sage_update_purchase_quick_entry",
+      "group": "Purchase transactions",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a Purchase Quick Entry."
+    },
+    {
+      "name": "sage_create_ledger_account",
+      "group": "Chart of accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a Ledger Account."
+    },
+    {
+      "name": "sage_get_coa_account",
+      "group": "Chart of accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Coa Account."
+    },
+    {
+      "name": "sage_get_coa_template",
+      "group": "Chart of accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Coa Template."
+    },
+    {
+      "name": "sage_get_ledger_account",
+      "group": "Chart of accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Ledger Account."
+    },
+    {
+      "name": "sage_get_ledger_account_classification",
+      "group": "Chart of accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Ledger Account Classification."
+    },
+    {
+      "name": "sage_get_ledger_account_type",
+      "group": "Chart of accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Ledger Account Type."
+    },
+    {
+      "name": "sage_list_coa_accounts",
+      "group": "Chart of accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all Coa Accounts."
+    },
+    {
+      "name": "sage_list_coa_templates",
+      "group": "Chart of accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all Coa Templates."
+    },
+    {
+      "name": "sage_list_ledger_account_classifications",
+      "group": "Chart of accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all Ledger Account Classifications."
+    },
+    {
+      "name": "sage_list_ledger_account_types",
+      "group": "Chart of accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all Ledger Account Types."
+    },
+    {
+      "name": "sage_update_ledger_account",
+      "group": "Chart of accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a Ledger Account."
+    },
+    {
+      "name": "sage_create_business_exchange_rate",
+      "group": "Currencies",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a Business Exchange Rate."
+    },
+    {
+      "name": "sage_delete_business_exchange_rate",
+      "group": "Currencies",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a Business Exchange Rate."
+    },
+    {
+      "name": "sage_get_business_exchange_rate",
+      "group": "Currencies",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Business Exchange Rate."
+    },
+    {
+      "name": "sage_get_currency",
+      "group": "Currencies",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Currency."
+    },
+    {
+      "name": "sage_get_exchange_rate",
+      "group": "Currencies",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Exchange Rate."
+    },
+    {
+      "name": "sage_get_live_exchange_rate",
+      "group": "Currencies",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Live Exchange Rate."
+    },
+    {
+      "name": "sage_list_business_exchange_rates",
+      "group": "Currencies",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all Business Exchange Rates."
+    },
+    {
+      "name": "sage_list_currencies",
+      "group": "Currencies",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all Currencies."
+    },
+    {
+      "name": "sage_list_exchange_rates",
+      "group": "Currencies",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all Exchange Rates."
+    },
+    {
+      "name": "sage_list_live_exchange_rates",
+      "group": "Currencies",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all Live Exchange Rates."
+    },
+    {
+      "name": "sage_update_business_exchange_rate",
+      "group": "Currencies",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a Business Exchange Rate."
+    },
+    {
+      "name": "sage_delete_attachment",
+      "group": "Attachments",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a Attachment."
+    },
+    {
+      "name": "sage_get_attachment",
+      "group": "Attachments",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Attachment."
+    },
+    {
+      "name": "sage_get_attachment_context_type",
+      "group": "Attachments",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Attachment Context Type."
+    },
+    {
+      "name": "sage_list_attachment_context_types",
+      "group": "Attachments",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all Attachment Context Types."
+    },
+    {
+      "name": "sage_update_attachment",
+      "group": "Attachments",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a Attachment."
+    },
+    {
+      "name": "sage_get_artefact_status",
+      "group": "Status codes types",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Artefact Status."
+    },
+    {
+      "name": "sage_get_business",
+      "group": "User accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a business."
+    },
+    {
+      "name": "sage_get_eu_goods_services_type",
+      "group": "Status codes types",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a EU Goods Services Type."
+    },
+    {
+      "name": "sage_get_quick_entry_type",
+      "group": "Status codes types",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a Quick Entry Type."
+    },
+    {
+      "name": "sage_get_user",
+      "group": "User accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns the user details of the access_token passed in the request header."
+    },
+    {
+      "name": "sage_list_artefact_statuses",
+      "group": "Status codes types",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all Artefact Statuses."
+    },
+    {
+      "name": "sage_list_businesses",
+      "group": "User accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all businesses available to the user."
+    },
+    {
+      "name": "sage_list_eu_goods_services_types",
+      "group": "Status codes types",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all EU Goods Services Types."
+    },
+    {
+      "name": "sage_list_quick_entry_types",
+      "group": "Status codes types",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns all Quick Entry Types."
+    },
+    {
+      "name": "sage_update_business",
+      "group": "User accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a Business."
+    },
+    {
+      "name": "sage_update_user",
+      "group": "User accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the User."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Sales invoice added or changed",
+      "description": "A sales invoice is raised, changed or paid."
+    },
+    {
+      "label": "Sales credit note added or changed",
+      "description": "A credit note is raised for a customer or changes."
+    },
+    {
+      "label": "Quote added or changed",
+      "description": "A sales quote is created or changes, including being accepted or declined."
+    },
+    {
+      "label": "Bill added or changed",
+      "description": "A purchase invoice from a supplier is entered, changed or paid."
+    },
+    {
+      "label": "Contact added or changed",
+      "description": "A customer or supplier is added or their details change."
+    },
+    {
+      "label": "Payment recorded",
+      "description": "A customer receipt, supplier payment or refund is recorded or changes."
+    },
+    {
+      "label": "Other money in or out recorded",
+      "description": "Money in or out that has no invoice is recorded or changes, such as a bank fee."
+    },
+    {
+      "label": "Journal posted",
+      "description": "A manual journal is posted to the ledger."
+    },
+    {
+      "label": "Product added or changed",
+      "description": "A product is added or its details or prices change."
+    },
+    {
+      "label": "Service added or changed",
+      "description": "A service is added or its details or rates change."
+    }
+  ],
+  "fields": [
+    {
+      "label": "Client ID",
+      "required": true
+    },
+    {
+      "label": "Client Secret",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://developer.sage.com/accounting/docs/v1.0.0/guides/learning/getting-started/client_app_registration",
+  "prompts": [
+    {
+      "prompt": "Who owes me money right now, and how much of it is more than 60 days overdue?",
+      "tools": [
+        "unpaid_invoices"
+      ],
+      "answer": "You are owed 31,400 across 14 invoices, and 9,850 of that is more than 60 days overdue on 4 invoices. The oldest is Brightway Ltd, 78 days late at 3,200."
+    },
+    {
+      "prompt": "Raise a draft invoice to Great Example Inc for two days of consulting at 750 a day",
+      "tools": [
+        "business_overview",
+        "list_contacts",
+        "create_sales_invoice"
+      ],
+      "answer": "Done. A draft invoice to Great Example Inc is created for 2 days of consulting at 750 a day: 1,500 net, 1,800 with VAT. It is saved as a draft."
+    },
+    {
+      "prompt": "Invoice SI-214 was paid in full into our main account yesterday. Record it.",
+      "tools": [
+        "list_sales_invoices",
+        "business_overview",
+        "record_invoice_payment"
+      ],
+      "answer": "Done. Invoice SI-214 is recorded as paid in full, 2,760, into your main account yesterday. It no longer shows as outstanding."
+    },
+    {
+      "prompt": "Which supplier bills do I need to pay next, oldest first?",
+      "tools": [
+        "unpaid_invoices"
+      ]
+    },
+    {
+      "prompt": "Show me where we stand with Windsor Ltd: what they owe, what we owe and their last payments",
+      "tools": [
+        "contact_summary"
+      ]
+    },
+    {
+      "prompt": "Give me bank balances and the trial balance for this financial year so far",
+      "tools": [
+        "financial_snapshot"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Sage?",
+      "a": "Yes. Awwtomation hosts a Sage MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Sage to Claude?",
+      "a": "Connect Sage in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Sage with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Sage. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Sage?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Which Sage products does this work with?",
+      "a": "Sage Accounting, the cloud product for small businesses, including its Start, Standard and Plus plans. Sage's documents list its API mainly for the UK, Ireland and Canada. Sage 50, Sage 100, Sage 200, Sage 300, Sage X3, Sage Intacct, Sage HR and Sage People have separate APIs and are not covered."
+    },
+    {
+      "q": "What do I need to connect Sage?",
+      "a": "A Sage Accounting login, with an active trial or subscription on the business. You sign in on Sage's own page, so your password is never shared. If Awwtomation's form asks for a Client ID and Client Secret, make a free app at developerselfservice.sageone.com first. Sage's developer login is separate and cannot open a business: sign in with the login you use for Sage Accounting."
+    },
+    {
+      "q": "Can it connect several businesses?",
+      "a": "Yes. One sign-in reaches every business that login can open, which is useful for an accountant on Sage Partner Edition, and you choose which to connect. Each one is its own connection in its own Awwtomation workspace, and a call naming a different business is refused."
+    }
+  ]
+}

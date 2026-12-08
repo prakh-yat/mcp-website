@@ -1,0 +1,1380 @@
+{
+  "slug": "wise",
+  "name": "Wise",
+  "logo": "/connections/wise.webp",
+  "category": "pay",
+  "categoryLabel": "Payments & finance",
+  "color": "#5ea340",
+  "seoTitle": "Wise MCP Server: Connect Wise to Claude & ChatGPT",
+  "description": "Wise MCP server for Claude and ChatGPT. Balances, exchange rates, quotes, recipients, transfers, batch payments and statements for your Wise account.",
+  "h1": "Wise MCP server",
+  "tagline": "Balances, exchange rates, quotes, recipients, transfers, batch payments and statements for your Wise account, with one profile per connection.",
+  "heroSub": "See what you hold in every currency, price a transfer before you send it, save a recipient, prepare a payment or a whole batch, and track where the money is, in live Wise or your sandbox.",
+  "answer": "Yes, Wise works with MCP. Connect Wise to Awwtomation with the API key or token Wise issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 171 Wise tools, read-only until you allow writes.",
+  "intro": [
+    "The Wise Platform API a Wise customer can reach is here, from quotes and transfers to cards, verification and sandbox simulations, with the everyday money tools loaded first and the rest one search away. Full card numbers, PINs and one-time codes are left out on purpose.",
+    "Teams use it to reconcile money in and money out without switching tabs: the assistant reads Wise, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "On wise.com open Your Account, Connect and manage apps, then API tokens. Click Add new token, finish Wise's two-step check, choose full or read only access, and copy the token, which Wise shows once. Paste it into Awwtomation and choose the profile. Awwtomation works out whether it is live or sandbox, so there is no app to register.",
+  "boundaryStep": "Preparing a transfer moves no money. Funding one, converting between balances and cancelling act at once on live Wise, and those tools say so. A read only token or read-only access in Awwtomation blocks them. On UK and EEA profiles Wise makes the account holder approve funding and statements on wise.com themselves, and Awwtomation does not get around that.",
+  "stats": {
+    "tools": 171,
+    "read": 87,
+    "write": 84,
+    "groups": 36,
+    "triggers": 13
+  },
+  "groups": [
+    "Profile",
+    "Simulation",
+    "Balance",
+    "Transfer",
+    "Recipient",
+    "Spend limits",
+    "Batch group",
+    "Card order",
+    "Disputes",
+    "Bank account details",
+    "Card",
+    "Address"
+  ],
+  "tools": [
+    {
+      "name": "wise_get_profile",
+      "group": "Profile",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve a profile by ID."
+    },
+    {
+      "name": "wise_list_profiles",
+      "group": "Profile",
+      "access": "read",
+      "curated": true,
+      "summary": "List profiles for an user account."
+    },
+    {
+      "name": "wise_account_overview",
+      "group": "Balance",
+      "access": "read",
+      "curated": true,
+      "summary": "Start here."
+    },
+    {
+      "name": "wise_convert_balance",
+      "group": "Balance",
+      "access": "write",
+      "curated": true,
+      "summary": "Convert money between two of this profile's balances at Wise's current rate."
+    },
+    {
+      "name": "wise_create_balance",
+      "group": "Balance",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a Balance Account."
+    },
+    {
+      "name": "wise_list_balances",
+      "group": "Balance",
+      "access": "read",
+      "curated": true,
+      "summary": "List Balances for a Profile."
+    },
+    {
+      "name": "wise_move_balance_funds",
+      "group": "Balance",
+      "access": "write",
+      "curated": true,
+      "summary": "Convert or Move Money Between Balances."
+    },
+    {
+      "name": "wise_cancel_transfer",
+      "group": "Transfer",
+      "access": "write",
+      "curated": true,
+      "summary": "Cancel a transfer."
+    },
+    {
+      "name": "wise_check_transfer_requirements",
+      "group": "Transfer",
+      "access": "read",
+      "curated": true,
+      "summary": "Validate transfer requirements."
+    },
+    {
+      "name": "wise_fund_transfer",
+      "group": "Transfer",
+      "access": "write",
+      "curated": true,
+      "summary": "Fund a Transfer."
+    },
+    {
+      "name": "wise_get_transfer",
+      "group": "Transfer",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a transfer by ID."
+    },
+    {
+      "name": "wise_get_transfer_receipt",
+      "group": "Transfer",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a transfer receipt."
+    },
+    {
+      "name": "wise_prepare_transfer",
+      "group": "Transfer",
+      "access": "write",
+      "curated": true,
+      "summary": "Send money in one step to a saved recipient: gets the quote and creates the transfer, so the rate is locked."
+    },
+    {
+      "name": "wise_track_transfer",
+      "group": "Transfer",
+      "access": "read",
+      "curated": true,
+      "summary": "Where one transfer is: its status in plain words, any problem flagged on it, and when it should arrive."
+    },
+    {
+      "name": "wise_check_recipient_requirements",
+      "group": "Recipient",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve additional recipient account requirements dynamically."
+    },
+    {
+      "name": "wise_create_recipient",
+      "group": "Recipient",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a recipient account."
+    },
+    {
+      "name": "wise_delete_recipient",
+      "group": "Recipient",
+      "access": "write",
+      "curated": true,
+      "summary": "Deactivate a recipient account."
+    },
+    {
+      "name": "wise_find_recipient",
+      "group": "Recipient",
+      "access": "read",
+      "curated": true,
+      "summary": "Find saved recipients by part of a name, a currency or the last digits of the account, with their ids for wise_prepare_transfer."
+    },
+    {
+      "name": "wise_get_recipient",
+      "group": "Recipient",
+      "access": "read",
+      "curated": true,
+      "summary": "Get account by ID."
+    },
+    {
+      "name": "wise_get_recipient_requirements",
+      "group": "Recipient",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve recipient account requirements dynamically."
+    },
+    {
+      "name": "wise_list_recipients",
+      "group": "Recipient",
+      "access": "read",
+      "curated": true,
+      "summary": "List recipient accounts."
+    },
+    {
+      "name": "wise_add_batch_group_transfer",
+      "group": "Batch group",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a batch group transfer."
+    },
+    {
+      "name": "wise_create_batch_group",
+      "group": "Batch group",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a batch group."
+    },
+    {
+      "name": "wise_fund_batch_group",
+      "group": "Batch group",
+      "access": "write",
+      "curated": true,
+      "summary": "Fund a batch group via balance."
+    },
+    {
+      "name": "wise_update_batch_group",
+      "group": "Batch group",
+      "access": "write",
+      "curated": true,
+      "summary": "Update batch group status."
+    },
+    {
+      "name": "wise_list_account_details",
+      "group": "Bank account details",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve bank account details."
+    },
+    {
+      "name": "wise_create_quote",
+      "group": "Quote",
+      "access": "read",
+      "curated": true,
+      "summary": "Create a quote (authenticated)."
+    },
+    {
+      "name": "wise_create_webhook_subscription",
+      "group": "Webhook",
+      "access": "write",
+      "curated": true,
+      "summary": "Create Profile Webhook Subscription."
+    },
+    {
+      "name": "wise_get_current_user",
+      "group": "User",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve current user by token."
+    },
+    {
+      "name": "wise_get_quote",
+      "group": "Quote",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve a quote by ID."
+    },
+    {
+      "name": "wise_list_webhook_subscriptions",
+      "group": "Webhook",
+      "access": "read",
+      "curated": true,
+      "summary": "List Profile Webhook Subscriptions."
+    },
+    {
+      "name": "wise_get_balance_statement",
+      "group": "Balance statement",
+      "access": "read",
+      "curated": true,
+      "summary": "Get Balance Statement."
+    },
+    {
+      "name": "wise_statement",
+      "group": "Balance statement",
+      "access": "read",
+      "curated": true,
+      "summary": "One currency's statement for a date range, by currency rather than balance id: every transaction and the closing balance."
+    },
+    {
+      "name": "wise_create_transfer",
+      "group": "Standard transfer",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a transfer."
+    },
+    {
+      "name": "wise_list_transfers",
+      "group": "Standard transfer",
+      "access": "read",
+      "curated": true,
+      "summary": "List transfers."
+    },
+    {
+      "name": "wise_get_delivery_estimate",
+      "group": "Delivery estimate",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the delivery estimate for a transfer."
+    },
+    {
+      "name": "wise_get_exchange_rates",
+      "group": "Rate",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve current rates."
+    },
+    {
+      "name": "wise_list_activities",
+      "group": "Activity",
+      "access": "read",
+      "curated": true,
+      "summary": "List Activities for a Profile."
+    },
+    {
+      "name": "wise_list_currencies",
+      "group": "Currencies",
+      "access": "read",
+      "curated": true,
+      "summary": "Get all currencies allowed for transfers."
+    },
+    {
+      "name": "wise_add_directors",
+      "group": "Profile",
+      "access": "write",
+      "curated": false,
+      "summary": "Create business directors."
+    },
+    {
+      "name": "wise_add_ubos",
+      "group": "Profile",
+      "access": "write",
+      "curated": false,
+      "summary": "Create business ultimate owners."
+    },
+    {
+      "name": "wise_check_profile_verification_status",
+      "group": "Profile",
+      "access": "read",
+      "curated": false,
+      "summary": "Check profile verification status."
+    },
+    {
+      "name": "wise_close_profile_update_window",
+      "group": "Profile",
+      "access": "write",
+      "curated": false,
+      "summary": "Close an update window."
+    },
+    {
+      "name": "wise_create_business_profile",
+      "group": "Profile",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a business profile."
+    },
+    {
+      "name": "wise_create_personal_profile",
+      "group": "Profile",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a personal profile."
+    },
+    {
+      "name": "wise_create_profile_verification_document",
+      "group": "Profile",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an identification document."
+    },
+    {
+      "name": "wise_get_business_representative",
+      "group": "Profile",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve business representative."
+    },
+    {
+      "name": "wise_list_directors",
+      "group": "Profile",
+      "access": "read",
+      "curated": false,
+      "summary": "List business directors."
+    },
+    {
+      "name": "wise_list_ubos",
+      "group": "Profile",
+      "access": "read",
+      "curated": false,
+      "summary": "List business ultimate owners."
+    },
+    {
+      "name": "wise_open_profile_update_window",
+      "group": "Profile",
+      "access": "write",
+      "curated": false,
+      "summary": "Open an update window."
+    },
+    {
+      "name": "wise_replace_directors",
+      "group": "Profile",
+      "access": "write",
+      "curated": false,
+      "summary": "Update business directors."
+    },
+    {
+      "name": "wise_replace_ubos",
+      "group": "Profile",
+      "access": "write",
+      "curated": false,
+      "summary": "Update business ultimate owners."
+    },
+    {
+      "name": "wise_update_business_profile",
+      "group": "Profile",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a business profile."
+    },
+    {
+      "name": "wise_update_business_representative",
+      "group": "Profile",
+      "access": "write",
+      "curated": false,
+      "summary": "Update business representative."
+    },
+    {
+      "name": "wise_update_personal_profile",
+      "group": "Profile",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a personal profile."
+    },
+    {
+      "name": "wise_update_profile_verification_document",
+      "group": "Profile",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an identification document."
+    },
+    {
+      "name": "wise_list_simulated_card_transactions",
+      "group": "Simulation",
+      "access": "read",
+      "curated": false,
+      "summary": "List simulated card transactions."
+    },
+    {
+      "name": "wise_list_simulated_kyc_requirements",
+      "group": "Simulation",
+      "access": "read",
+      "curated": false,
+      "summary": "List KYC review requirements."
+    },
+    {
+      "name": "wise_simulate_balance_topup",
+      "group": "Simulation",
+      "access": "write",
+      "curated": false,
+      "summary": "Simulate a balance top-up."
+    },
+    {
+      "name": "wise_simulate_bank_transaction_import",
+      "group": "Simulation",
+      "access": "write",
+      "curated": false,
+      "summary": "Simulate incoming bank transfer."
+    },
+    {
+      "name": "wise_simulate_card_authorisation",
+      "group": "Simulation",
+      "access": "write",
+      "curated": false,
+      "summary": "Simulate a card transaction authorisation."
+    },
+    {
+      "name": "wise_simulate_card_clearing",
+      "group": "Simulation",
+      "access": "write",
+      "curated": false,
+      "summary": "Simulate a card transaction clearing."
+    },
+    {
+      "name": "wise_simulate_card_production",
+      "group": "Simulation",
+      "access": "write",
+      "curated": false,
+      "summary": "Simulate card production state change."
+    },
+    {
+      "name": "wise_simulate_card_reversal",
+      "group": "Simulation",
+      "access": "write",
+      "curated": false,
+      "summary": "Simulate a card transaction reversal."
+    },
+    {
+      "name": "wise_simulate_kyc_requirements_add",
+      "group": "Simulation",
+      "access": "write",
+      "curated": false,
+      "summary": "Simulate adding new requirement."
+    },
+    {
+      "name": "wise_simulate_kyc_requirements_submit",
+      "group": "Simulation",
+      "access": "write",
+      "curated": false,
+      "summary": "Simulate requirement submission."
+    },
+    {
+      "name": "wise_simulate_kyc_review_verify",
+      "group": "Simulation",
+      "access": "write",
+      "curated": false,
+      "summary": "Simulate verifying a KYC review."
+    },
+    {
+      "name": "wise_simulate_profile_verifications",
+      "group": "Simulation",
+      "access": "write",
+      "curated": false,
+      "summary": "Simulate verification for a profile."
+    },
+    {
+      "name": "wise_simulate_sanction_case",
+      "group": "Simulation",
+      "access": "write",
+      "curated": false,
+      "summary": "Simulate a sanction case."
+    },
+    {
+      "name": "wise_simulate_swift_in",
+      "group": "Simulation",
+      "access": "write",
+      "curated": false,
+      "summary": "Simulate incoming Swift payment."
+    },
+    {
+      "name": "wise_simulate_transfer_delivery_update",
+      "group": "Simulation",
+      "access": "write",
+      "curated": false,
+      "summary": "Simulate a transfer delivery update."
+    },
+    {
+      "name": "wise_simulate_transfer_payout_failure",
+      "group": "Simulation",
+      "access": "write",
+      "curated": false,
+      "summary": "Simulate transfer payout failure."
+    },
+    {
+      "name": "wise_simulate_transfer_status",
+      "group": "Simulation",
+      "access": "write",
+      "curated": false,
+      "summary": "Simulate transfer state change."
+    },
+    {
+      "name": "wise_simulate_verify_profile",
+      "group": "Simulation",
+      "access": "write",
+      "curated": false,
+      "summary": "Simulate verification for all profiles."
+    },
+    {
+      "name": "wise_close_hold_limit_breach",
+      "group": "Balance",
+      "access": "write",
+      "curated": false,
+      "summary": "Close a hold limit breach."
+    },
+    {
+      "name": "wise_delete_balance",
+      "group": "Balance",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a Balance Account."
+    },
+    {
+      "name": "wise_get_balance",
+      "group": "Balance",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a Balance by ID."
+    },
+    {
+      "name": "wise_get_balance_capacity",
+      "group": "Balance",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve Deposit Limits."
+    },
+    {
+      "name": "wise_get_total_funds",
+      "group": "Balance",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Total Funds."
+    },
+    {
+      "name": "wise_list_hold_limit_breaches",
+      "group": "Balance",
+      "access": "read",
+      "curated": false,
+      "summary": "List hold limit breaches."
+    },
+    {
+      "name": "wise_set_excess_money_account",
+      "group": "Balance",
+      "access": "write",
+      "curated": false,
+      "summary": "Add an Excess Money Account."
+    },
+    {
+      "name": "wise_get_transfer_noc",
+      "group": "Transfer",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a non objection certificate (INR)."
+    },
+    {
+      "name": "wise_get_transfer_payout_info",
+      "group": "Transfer",
+      "access": "read",
+      "curated": false,
+      "summary": "Get payout information."
+    },
+    {
+      "name": "wise_get_transfer_us_combined_receipt",
+      "group": "Transfer",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a US combined disclosure receipt."
+    },
+    {
+      "name": "wise_list_transfer_payments",
+      "group": "Transfer",
+      "access": "read",
+      "curated": false,
+      "summary": "List completed payments."
+    },
+    {
+      "name": "wise_accept_recipient_confirmations",
+      "group": "Recipient",
+      "access": "write",
+      "curated": false,
+      "summary": "Accept confirmation outcomes."
+    },
+    {
+      "name": "wise_check_recipient_compatibility",
+      "group": "Recipient",
+      "access": "read",
+      "curated": false,
+      "summary": "Check account and quote compatibility."
+    },
+    {
+      "name": "wise_delete_card_holder_spend_limits",
+      "group": "Spend limits",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove cardholder limits."
+    },
+    {
+      "name": "wise_delete_card_spend_limit",
+      "group": "Spend limits",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete card limits."
+    },
+    {
+      "name": "wise_get_card_holder_spend_limits",
+      "group": "Spend limits",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve cardholder limits."
+    },
+    {
+      "name": "wise_get_card_spend_limits",
+      "group": "Spend limits",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve card limits."
+    },
+    {
+      "name": "wise_get_profile_spend_limits",
+      "group": "Spend limits",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve profile limits."
+    },
+    {
+      "name": "wise_update_card_holder_spend_limits",
+      "group": "Spend limits",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or update cardholder limits."
+    },
+    {
+      "name": "wise_update_card_spend_limits",
+      "group": "Spend limits",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or update card limits."
+    },
+    {
+      "name": "wise_update_profile_spend_limits",
+      "group": "Spend limits",
+      "access": "write",
+      "curated": false,
+      "summary": "Update profile limits."
+    },
+    {
+      "name": "wise_create_batch_payment_initiation",
+      "group": "Batch group",
+      "access": "write",
+      "curated": false,
+      "summary": "Fund a batch group."
+    },
+    {
+      "name": "wise_create_card_order",
+      "group": "Card order",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a card order."
+    },
+    {
+      "name": "wise_get_batch_group",
+      "group": "Batch group",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a batch group."
+    },
+    {
+      "name": "wise_get_batch_payment_initiation",
+      "group": "Batch group",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a payment initiation."
+    },
+    {
+      "name": "wise_get_card_order",
+      "group": "Card order",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a card order."
+    },
+    {
+      "name": "wise_get_card_order_availability",
+      "group": "Card order",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve available card programs."
+    },
+    {
+      "name": "wise_get_card_order_requirements",
+      "group": "Card order",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve card order requirements."
+    },
+    {
+      "name": "wise_get_dispute",
+      "group": "Disputes",
+      "access": "read",
+      "curated": false,
+      "summary": "Get dispute."
+    },
+    {
+      "name": "wise_get_dispute_form_step",
+      "group": "Disputes",
+      "access": "read",
+      "curated": false,
+      "summary": "Dispute dynamic flow entry point."
+    },
+    {
+      "name": "wise_list_card_orders",
+      "group": "Card order",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve all card orders."
+    },
+    {
+      "name": "wise_list_dispute_reasons",
+      "group": "Disputes",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve dispute reasons."
+    },
+    {
+      "name": "wise_list_disputes",
+      "group": "Disputes",
+      "access": "read",
+      "curated": false,
+      "summary": "List disputes."
+    },
+    {
+      "name": "wise_submit_dispute",
+      "group": "Disputes",
+      "access": "write",
+      "curated": false,
+      "summary": "Submit dispute."
+    },
+    {
+      "name": "wise_update_card_order_status",
+      "group": "Card order",
+      "access": "write",
+      "curated": false,
+      "summary": "Update card order status."
+    },
+    {
+      "name": "wise_upload_dispute_file",
+      "group": "Disputes",
+      "access": "write",
+      "curated": false,
+      "summary": "Upload dispute file."
+    },
+    {
+      "name": "wise_validate_card_order_address",
+      "group": "Card order",
+      "access": "read",
+      "curated": false,
+      "summary": "Validate an address."
+    },
+    {
+      "name": "wise_withdraw_dispute",
+      "group": "Disputes",
+      "access": "write",
+      "curated": false,
+      "summary": "Withdraw dispute."
+    },
+    {
+      "name": "wise_create_account_details_order",
+      "group": "Bank account details",
+      "access": "write",
+      "curated": false,
+      "summary": "Create bank account details order."
+    },
+    {
+      "name": "wise_create_bank_details",
+      "group": "Bank account details",
+      "access": "write",
+      "curated": false,
+      "summary": "Create multiple bank account details."
+    },
+    {
+      "name": "wise_get_account_details_by_id",
+      "group": "Bank account details",
+      "access": "read",
+      "curated": false,
+      "summary": "Get account details by ID."
+    },
+    {
+      "name": "wise_get_card",
+      "group": "Card",
+      "access": "read",
+      "curated": false,
+      "summary": "Get card details."
+    },
+    {
+      "name": "wise_get_card_spending_permissions",
+      "group": "Card",
+      "access": "read",
+      "curated": false,
+      "summary": "Get card spending permissions."
+    },
+    {
+      "name": "wise_list_account_details_orders",
+      "group": "Bank account details",
+      "access": "read",
+      "curated": false,
+      "summary": "List bank account detail orders."
+    },
+    {
+      "name": "wise_list_cards",
+      "group": "Card",
+      "access": "read",
+      "curated": false,
+      "summary": "List cards for a profile."
+    },
+    {
+      "name": "wise_reset_card_pin_count",
+      "group": "Card",
+      "access": "write",
+      "curated": false,
+      "summary": "Reset PIN count."
+    },
+    {
+      "name": "wise_return_account_details_payment",
+      "group": "Bank account details",
+      "access": "write",
+      "curated": false,
+      "summary": "Create payment return."
+    },
+    {
+      "name": "wise_update_card_spending_permissions",
+      "group": "Card",
+      "access": "write",
+      "curated": false,
+      "summary": "Bulk update card permissions."
+    },
+    {
+      "name": "wise_update_card_status",
+      "group": "Card",
+      "access": "write",
+      "curated": false,
+      "summary": "Update card status."
+    },
+    {
+      "name": "wise_check_address_requirements",
+      "group": "Address",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Address Requirements (with context)."
+    },
+    {
+      "name": "wise_confirm_payment_instrument",
+      "group": "Payment instruments",
+      "access": "write",
+      "curated": false,
+      "summary": "Confirm instrument."
+    },
+    {
+      "name": "wise_create_address",
+      "group": "Address",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or Update an Address."
+    },
+    {
+      "name": "wise_create_kyc_review",
+      "group": "Kyc review",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a KYC Review."
+    },
+    {
+      "name": "wise_create_payment_instrument",
+      "group": "Payment instruments",
+      "access": "write",
+      "curated": false,
+      "summary": "Create instrument."
+    },
+    {
+      "name": "wise_create_payment_instrument_payin",
+      "group": "Payment instruments",
+      "access": "write",
+      "curated": false,
+      "summary": "Create payin."
+    },
+    {
+      "name": "wise_get_address",
+      "group": "Address",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve an Address by ID."
+    },
+    {
+      "name": "wise_get_address_requirements",
+      "group": "Address",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Address Requirements."
+    },
+    {
+      "name": "wise_get_kyc_review",
+      "group": "Kyc review",
+      "access": "read",
+      "curated": false,
+      "summary": "Get KYC Review by ID."
+    },
+    {
+      "name": "wise_get_payment_instrument",
+      "group": "Payment instruments",
+      "access": "read",
+      "curated": false,
+      "summary": "Get payment instrument."
+    },
+    {
+      "name": "wise_list_addresses",
+      "group": "Address",
+      "access": "read",
+      "curated": false,
+      "summary": "List Addresses for a Profile."
+    },
+    {
+      "name": "wise_list_kyc_reviews",
+      "group": "Kyc review",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all KYC Reviews for a profile."
+    },
+    {
+      "name": "wise_list_payment_instrument_payins",
+      "group": "Payment instruments",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all payins for a given payment instrument."
+    },
+    {
+      "name": "wise_submit_kyc_requirement",
+      "group": "Kyc review",
+      "access": "write",
+      "curated": false,
+      "summary": "Submit a KYC Requirement."
+    },
+    {
+      "name": "wise_update_kyc_review_redirect_url",
+      "group": "Kyc review",
+      "access": "write",
+      "curated": false,
+      "summary": "Update KYC Review to get a Hosted KYC link."
+    },
+    {
+      "name": "wise_create_kyc_review_link_request",
+      "group": "Link requests",
+      "access": "write",
+      "curated": false,
+      "summary": "KYC review completion."
+    },
+    {
+      "name": "wise_create_payment_instrument_link_request",
+      "group": "Link requests",
+      "access": "write",
+      "curated": false,
+      "summary": "Payment instrument creation."
+    },
+    {
+      "name": "wise_create_recipient_link_request",
+      "group": "Link requests",
+      "access": "write",
+      "curated": false,
+      "summary": "Recipient creation."
+    },
+    {
+      "name": "wise_delete_webhook_subscription",
+      "group": "Webhook",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete Profile Webhook Subscription."
+    },
+    {
+      "name": "wise_estimate_quote",
+      "group": "Quote",
+      "access": "read",
+      "curated": false,
+      "summary": "Create a quote (unauthenticated)."
+    },
+    {
+      "name": "wise_get_link_request",
+      "group": "Link requests",
+      "access": "read",
+      "curated": false,
+      "summary": "Get embedded flow configuration."
+    },
+    {
+      "name": "wise_get_multi_currency_account",
+      "group": "Multi currency account",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve multi currency account for a profile."
+    },
+    {
+      "name": "wise_get_multi_currency_eligibility",
+      "group": "Multi currency account",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve multi currency account eligibility."
+    },
+    {
+      "name": "wise_get_user",
+      "group": "User",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve an user by ID."
+    },
+    {
+      "name": "wise_get_user_contact_email",
+      "group": "User",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a contact email address."
+    },
+    {
+      "name": "wise_get_webhook_subscription",
+      "group": "Webhook",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Profile Webhook Subscription."
+    },
+    {
+      "name": "wise_list_available_balance_currencies",
+      "group": "Multi currency account",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve available currencies."
+    },
+    {
+      "name": "wise_list_payin_currencies",
+      "group": "Multi currency account",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve payin currencies."
+    },
+    {
+      "name": "wise_set_user_contact_email",
+      "group": "User",
+      "access": "write",
+      "curated": false,
+      "summary": "Set a contact email address."
+    },
+    {
+      "name": "wise_update_quote",
+      "group": "Quote",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a quote."
+    },
+    {
+      "name": "wise_download_balance_statement",
+      "group": "Balance statement",
+      "access": "read",
+      "curated": false,
+      "summary": "Download a balance statement as a file."
+    },
+    {
+      "name": "wise_list_required_verification_evidences",
+      "group": "Verification",
+      "access": "read",
+      "curated": false,
+      "summary": "Required Evidences."
+    },
+    {
+      "name": "wise_upload_verification_document",
+      "group": "Verification",
+      "access": "write",
+      "curated": false,
+      "summary": "Upload Document."
+    },
+    {
+      "name": "wise_upload_verification_evidences",
+      "group": "Verification",
+      "access": "write",
+      "curated": false,
+      "summary": "Upload Evidences."
+    },
+    {
+      "name": "wise_create_direct_debit_account",
+      "group": "Direct debit account",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a direct debit account."
+    },
+    {
+      "name": "wise_create_third_party_transfer",
+      "group": "Third party transfer",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a third party transfer."
+    },
+    {
+      "name": "wise_get_card_kiosk_production",
+      "group": "Card kiosk collection",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve card production status."
+    },
+    {
+      "name": "wise_get_card_transaction",
+      "group": "Card transaction",
+      "access": "read",
+      "curated": false,
+      "summary": "Get card transaction."
+    },
+    {
+      "name": "wise_get_third_party_transfer",
+      "group": "Third party transfer",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a third party transfer by ID."
+    },
+    {
+      "name": "wise_list_card_transactions",
+      "group": "Card transaction",
+      "access": "read",
+      "curated": false,
+      "summary": "List card transactions."
+    },
+    {
+      "name": "wise_list_direct_debit_accounts",
+      "group": "Direct debit account",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve all direct debit accounts."
+    },
+    {
+      "name": "wise_start_card_kiosk_production",
+      "group": "Card kiosk collection",
+      "access": "write",
+      "curated": false,
+      "summary": "Produce a card."
+    },
+    {
+      "name": "wise_create_claim_account_link",
+      "group": "Claim account",
+      "access": "write",
+      "curated": false,
+      "summary": "Generate a claim account code."
+    },
+    {
+      "name": "wise_create_paynow_payin",
+      "group": "Payins",
+      "access": "write",
+      "curated": false,
+      "summary": "Create PayNow payment details."
+    },
+    {
+      "name": "wise_get_incoming_transfer",
+      "group": "Incoming transfer",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an incoming transfer."
+    },
+    {
+      "name": "wise_get_price_comparison",
+      "group": "Comparison",
+      "access": "read",
+      "curated": false,
+      "summary": "Request a comparison quote."
+    },
+    {
+      "name": "wise_get_transfer_deposit_details",
+      "group": "Payin deposit detail",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve bank transfer deposit details."
+    },
+    {
+      "name": "wise_list_card_payment_tokens",
+      "group": "Digital wallet",
+      "access": "read",
+      "curated": false,
+      "summary": "List payment tokens for a card."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Transfer status changed",
+      "description": "A transfer moves on, such as being paid in, converted, sent or refunded."
+    },
+    {
+      "label": "Transfer needs attention",
+      "description": "A problem is raised or cleared on a transfer in progress."
+    },
+    {
+      "label": "Transfer payout failed",
+      "description": "A transfer could not be paid out to the recipient."
+    },
+    {
+      "label": "Transfer refunded",
+      "description": "The money from a transfer is refunded."
+    },
+    {
+      "label": "Balance changed",
+      "description": "Money arrives in or leaves one of your balances."
+    },
+    {
+      "label": "Payment into your account details",
+      "description": "A payment into your Wise bank details arrives or changes state."
+    },
+    {
+      "label": "Incoming transfer credited",
+      "description": "An incoming transfer is credited to one of your balances."
+    },
+    {
+      "label": "Swift payment received",
+      "description": "A Swift payment is received and credited to one of your balances."
+    },
+    {
+      "label": "Hold limit breach changed",
+      "description": "A balance goes over the regulatory hold limit, or a breach is closed."
+    },
+    {
+      "label": "Transfer created",
+      "description": "A new transfer appears on your profile, from any app or the Wise site."
+    },
+    {
+      "label": "New account activity",
+      "description": "Something new happens on your profile, such as card spend, a conversion or a transfer."
+    },
+    {
+      "label": "Recipient added",
+      "description": "A new recipient is saved on your profile."
+    }
+  ],
+  "fields": [
+    {
+      "label": "API token",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://docs.wise.com/guides/developer/auth-and-security/personal-api-token",
+  "prompts": [
+    {
+      "prompt": "What do I hold in each currency, and what were my last five transfers?",
+      "tools": [
+        "account_overview"
+      ],
+      "answer": "You hold 12,430 USD, 8,215 EUR, 3,950 GBP and 41,000 AUD. Your last five transfers include 2,500 EUR to Alpine Supplies on December 3 and 800 GBP to Studio North on December 1."
+    },
+    {
+      "prompt": "What would it cost to send 2,000 USD to my supplier in euros today, and how much would they get?",
+      "tools": [
+        "find_recipient",
+        "create_quote"
+      ],
+      "answer": "Sending 2,000 USD to your supplier in euros costs a fee of 9.64 USD, and they'd receive 1,742.80 EUR at a rate of 0.8751. It should arrive within a few hours of funding."
+    },
+    {
+      "prompt": "Prepare a 500 GBP payment to Acme GmbH with the reference Invoice 12, but do not pay it yet",
+      "tools": [
+        "find_recipient",
+        "prepare_transfer"
+      ],
+      "answer": "Done. A 500 GBP transfer to Acme GmbH with the reference Invoice 12 is prepared and waiting. The fee is 3.15 GBP and they'd receive about 580.40 EUR. Nothing is paid yet."
+    },
+    {
+      "prompt": "Add a new recipient in Germany. Ask me for whatever details Wise needs",
+      "tools": [
+        "get_recipient_requirements",
+        "create_recipient"
+      ]
+    },
+    {
+      "prompt": "Where is my transfer to Sam, and when will it arrive?",
+      "tools": [
+        "list_transfers",
+        "track_transfer"
+      ]
+    },
+    {
+      "prompt": "Show every transaction on my EUR balance last month, and give me the receipt for the largest transfer",
+      "tools": [
+        "statement",
+        "get_transfer_receipt"
+      ]
+    },
+    {
+      "prompt": "Convert 1,000 USD in my balance to EUR at today's rate",
+      "tools": [
+        "get_exchange_rates",
+        "convert_balance"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Wise?",
+      "a": "Yes. Awwtomation hosts a Wise MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Wise to Claude?",
+      "a": "Connect Wise in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Wise with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Wise. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Wise?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What does Awwtomation need to connect Wise?",
+      "a": "One API token. On wise.com open Your Account, Connect and manage apps, then API tokens, and click Add new token. Wise asks for two-step verification and shows the token once. Paste it into Awwtomation and choose which profile the connection uses. Wise's token guide is written for business accounts. There is no app, redirect URL or review, and the token is stored encrypted and used only on Awwtomation's servers."
+    },
+    {
+      "q": "Can the AI send money without me?",
+      "a": "Not by accident. wise_prepare_transfer gets the quote and creates the transfer, then stops, and nothing has moved. Funding is a separate step that says plainly it moves real money. A read only token or read-only access in Awwtomation blocks it altogether. Whether a person confirms before funding is down to the AI client, so keep write tools on approval in your client if you want that guarantee."
+    },
+    {
+      "q": "Why does Wise ask me to approve some actions myself?",
+      "a": "Rules in the UK and EEA require strong customer authentication for actions like funding a transfer or reading a statement. Wise answers those calls with a request for approval, and Awwtomation tells the AI what happened and where you can finish it on wise.com. It never tries to clear the check. Wise's guide says business accounts in the US, Canada, Australia, New Zealand, Singapore and Malaysia can fund transfers and read statements through the API, subject to regional rules."
+    }
+  ]
+}

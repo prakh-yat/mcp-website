@@ -1,0 +1,82 @@
+{
+  "slug": "meta-ads",
+  "jaPath": "/jp/meta-ads-mcp/",
+  "seoTitle": "Meta Ads MCPサーバー：Meta広告をClaudeで分析・運用",
+  "description": "Meta Ads（Facebook・Instagram広告）のキャンペーン、広告セット、クリエイティブ、オーディエンス、インサイトをClaudeやChatGPTから扱えるMCPサーバーです。",
+  "h1": "Meta Ads MCPサーバー",
+  "tagline": "すべての広告アカウントのキャンペーン、広告セット、広告、クリエイティブ、オーディエンス、ピクセル、カタログ、インサイトをAIで扱えます。",
+  "heroSub": "キャンペーン別に広告費を分解し、目標に届かない広告セットを止め、類似オーディエンスを作り、公開前のクリエイティブをプレビューする。広告マネージャを開かずに、こうした作業をチャットで進められます。",
+  "answer": "Meta Ads MCPサーバーは、MetaのマーケティングAPIをClaudeやChatGPTから呼び出せるようにするものです。AwwtomationにMetaのシステムユーザーアクセストークンを登録し、AIクライアントにhttps://app.awwtomation.com/mcpを追加すると、224のMeta Adsツールが使えます。接続は読み取り専用で始まります。",
+  "intro": [
+    "MetaのマーケティングAPIで読み書きできる224ツール（読み取り142、書き込み82）を25のAPIモジュールに分けて収録し、厳選した41個を最初から読み込みます。新しいリード、キャンペーンの作成、広告の不承認、自動ルールの発動など22種類のイベントも監視できます。",
+    "広告運用者なら、週次の費用対効果の確認や、成果の悪い広告セットの停止、類似オーディエンスを使った配信準備を、広告マネージャの画面を行き来せずに進められます。Shopifyの売上と並べれば、広告費と売上の関係も1回で確認できます。"
+  ],
+  "connectStep": "自分のビジネスポートフォリオで発行したシステムユーザーのアクセストークン（System User access token）を貼り付けます。App Secretは任意で、入れたい場合だけ追加してください。続いて、接続に含める広告アカウントと、それぞれを入れるワークスペースを選びます。",
+  "boundaryStep": "予算の変更、止めていた広告セットの再開、新しい広告の公開など、お金が動く書き込みは呼び出された時点で実行されます。Awwtomationの同意画面でMeta Adsを選ぶのはそれを任せるAIクライアントだけにし、レポートを見るだけのチームメンバーは読み取り専用にしておきましょう。",
+  "groups": {
+    "Catalogs": "カタログ",
+    "Account": "広告アカウント",
+    "Audiences": "オーディエンス",
+    "Business": "ビジネス",
+    "Campaigns": "キャンペーン",
+    "Adsets": "広告セット",
+    "Ads": "広告",
+    "Feeds": "フィード",
+    "Pixels": "ピクセル",
+    "Creatives": "クリエイティブ",
+    "Media": "メディア",
+    "Rules": "自動ルール"
+  },
+  "prompts": [
+    {
+      "prompt": "先週$500以上使ったキャンペーンと、それぞれの結果単価を教えてください。",
+      "tools": ["get_ad_account", "list_campaigns", "get_campaign_insights"],
+      "answer": "該当は4キャンペーンです。Spring Retargetingは$812で購入単価$12.40、Q4 Prospectingは$1,206で$38.10、Lead Gen Webinarは$640でリード単価$9.75、Brand Videoは$590で再生単価$0.04でした。"
+    },
+    {
+      "prompt": "Q4 Prospectingの中で、結果単価が$40を超える広告セットを止めてください。",
+      "tools": ["list_adsets", "get_adset_insights", "update_adset"],
+      "answer": "結果単価が$44.20、$47.90、$52.10だった3つの広告セットを一時停止しました。残りの5つは配信を続けています。"
+    },
+    {
+      "prompt": "既存の顧客リストから1%の類似オーディエンスを作り、そこに配信する広告セットを用意してください。",
+      "tools": ["list_custom_audiences", "create_custom_audience", "create_adset"],
+      "answer": "Customersリストをもとに、米国で約210万人の1%類似オーディエンスを作りました。それを配信先にした広告セットを、日予算$40・一時停止の状態で作成済みです。"
+    },
+    {
+      "prompt": "リード獲得フォームごとのリード数と、その広告にかかった費用を教えてください。",
+      "tools": ["list_form_leads", "list_ads", "get_ad_insights"],
+      "answer": "フォームごとに集まったリード数と、そのフォームを使う広告の費用を並べ、リード1件あたりの費用が低い順に整理しました。"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Meta広告のMCPサーバーはありますか？",
+      "a": "あります。AwwtomationがMeta Ads MCPサーバーをホストしているため、インストールやサーバーの運用は必要ありません。AIクライアントにAwwtomationを一度追加し、サインインすれば使えます。"
+    },
+    {
+      "q": "Meta AdsをClaudeに接続する方法は？",
+      "a": "まずAwwtomationでMeta Adsを接続します。次にClaudeの「カスタマイズ」>「コネクタ」でカスタムコネクタを追加してhttps://app.awwtomation.com/mcpを入力し、OAuthで許可します。Claude Codeなら「claude mcp add --transport http awwtomation https://app.awwtomation.com/mcp」を1回実行するだけです。"
+    },
+    {
+      "q": "ChatGPTでMeta Adsを使えますか？",
+      "a": "使えます。Web版ChatGPTの「プラグイン」で「カスタム MCP サーバーを追加」を選び、URLを入力して認証をOAuthにします。開発者モードは不要です。読み書きの両方ができるのはBusiness・Enterprise・Eduで、Proは読み取りと取得に限られます。CursorやWindsurf、Codexなど他のMCPクライアントでも使えます。"
+    },
+    {
+      "q": "AIがMeta Adsの設定を変更することはありますか？",
+      "a": "許可した場合だけです。Freeプランは読み取り専用です。有料プランでも新しい接続は読み取り専用で始まり、オーナーか管理者が書き込み操作をオンにするまで変更はできません。チームメンバーごと・接続ごとに「アクセスなし」「読み取り」「読み取りと書き込み」も設定できます。"
+    },
+    {
+      "q": "Meta Adsの接続には何を入力しますか？",
+      "a": "入力欄は2つで、1つは任意です。自分のビジネスポートフォリオで発行したシステムユーザーのアクセストークンを貼り付け、必要ならApp Secretも加えます。トークンが通ったら、接続に含める広告アカウントとそれぞれのワークスペースを選びます。"
+    },
+    {
+      "q": "操作はいくつあり、すべてAIクライアントに読み込まれますか？",
+      "a": "25のAPIモジュールにわたる224の操作があり、読み取りが142、書き込みが82です。最初に読み込まれるのは41で、ツール一覧が長くなりすぎないようにしています。残りは検索でき、依頼に必要になったときに呼び出されます。"
+    },
+    {
+      "q": "AIは配信中のキャンペーンを変更できますか？",
+      "a": "書き込みを許可すれば変更できます。有料プランで接続の書き込み操作をオンにすると、create_campaign、create_adset、create_ad_creative、create_adでの作成と、update_campaign、update_adset、update_adでの名前変更、停止と再開、予算や入札戦略、ターゲティング、クリエイティブの差し替えが使えます。公開前にはvalidate_targetingでIDを確かめ、get_delivery_estimateでオーディエンスの規模を見積もれます。"
+    }
+  ]
+}

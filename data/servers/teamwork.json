@@ -1,0 +1,2976 @@
+{
+  "slug": "teamwork",
+  "name": "Teamwork",
+  "logo": "/connections/teamwork.svg",
+  "category": "ops",
+  "categoryLabel": "Operations",
+  "color": "#1d1c39",
+  "seoTitle": "Teamwork MCP Server: Connect Teamwork to Claude & ChatGPT",
+  "description": "Hosted Teamwork MCP server for Claude, ChatGPT and Cursor. Teamwork for AI clients: projects, tasks, milestones, messages, files, time, budgets. Free plan.",
+  "h1": "Teamwork MCP server",
+  "tagline": "Teamwork for AI clients: projects, tasks, milestones, messages, files, time, budgets, invoices and reports, with your own access.",
+  "heroSub": "Ask what is overdue, add a task from a project's name, log the hours you forgot, or see what a client project has cost so far, all as you and with the access you already have in Teamwork.",
+  "answer": "Yes, Teamwork works with MCP. Connect Teamwork to Awwtomation with the API key or token Teamwork issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 600 Teamwork tools, read-only until you allow writes.",
+  "intro": [
+    "Every operation in Teamwork's Projects API is a tool, from tasks and time to budgets, quotes, forms and custom fields, plus one-call jobs that find the project, the list and the people by name. A Teamwork link works wherever an ID goes.",
+    "Teams use it to keep projects, people and schedules moving without switching tabs: the assistant reads Teamwork, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "In Teamwork click your avatar, then Edit my details, open API & Mobile, click Show your token and copy the Key. Paste it into Awwtomation. There is no app to create and nothing to approve: Awwtomation finds your site from the key and locks the connection to it.",
+  "boundaryStep": "The AI sees and changes only what you can in Teamwork. Reading changes nothing. Creating, editing, completing and deleting wait until an owner or admin allows write actions in Awwtomation, and new connections start read-only. Teamwork API keys have no read-only kind, so read-only in Awwtomation is what keeps a key from changing anything.",
+  "stats": {
+    "tools": 600,
+    "read": 431,
+    "write": 366,
+    "groups": 41,
+    "triggers": 10
+  },
+  "groups": [
+    "Tasks",
+    "Projects",
+    "Time tracking",
+    "People",
+    "Custom fields",
+    "Notebooks",
+    "Teams",
+    "Custom items",
+    "Milestones",
+    "Task lists",
+    "Companies",
+    "Messages"
+  ],
+  "tools": [
+    {
+      "name": "teamwork_add_task",
+      "group": "Tasks",
+      "access": "write",
+      "curated": true,
+      "summary": "Add a task, from a project's name."
+    },
+    {
+      "name": "teamwork_complete_task",
+      "group": "Tasks",
+      "access": "write",
+      "curated": true,
+      "summary": "Mark a task complete."
+    },
+    {
+      "name": "teamwork_create_subtask",
+      "group": "Tasks",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a subtask under a task."
+    },
+    {
+      "name": "teamwork_create_task",
+      "group": "Tasks",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a task in a task list."
+    },
+    {
+      "name": "teamwork_delete_task",
+      "group": "Tasks",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete a task and its subtasks."
+    },
+    {
+      "name": "teamwork_get_task",
+      "group": "Tasks",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one task with its dates, status, estimate, assignees and custom fields."
+    },
+    {
+      "name": "teamwork_get_task_details",
+      "group": "Tasks",
+      "access": "read",
+      "curated": true,
+      "summary": "One task in full: its fields, assignee and tag names, comments, subtasks and total logged time."
+    },
+    {
+      "name": "teamwork_list_my_tasks",
+      "group": "Tasks",
+      "access": "read",
+      "curated": true,
+      "summary": "What is on a person's plate (the connected person unless person is given): today, overdue, the next 14 days, or every open task, each with its project and list names."
+    },
+    {
+      "name": "teamwork_list_project_tasks",
+      "group": "Tasks",
+      "access": "read",
+      "curated": true,
+      "summary": "List the tasks of one project."
+    },
+    {
+      "name": "teamwork_list_tasks",
+      "group": "Tasks",
+      "access": "read",
+      "curated": true,
+      "summary": "List tasks across every project this person can see."
+    },
+    {
+      "name": "teamwork_uncomplete_task",
+      "group": "Tasks",
+      "access": "write",
+      "curated": true,
+      "summary": "Reopen a completed task."
+    },
+    {
+      "name": "teamwork_update_task",
+      "group": "Tasks",
+      "access": "write",
+      "curated": true,
+      "summary": "Change a task."
+    },
+    {
+      "name": "teamwork_get_time_total",
+      "group": "Time tracking",
+      "access": "read",
+      "curated": true,
+      "summary": "Get timelog totals."
+    },
+    {
+      "name": "teamwork_list_time_entries",
+      "group": "Time tracking",
+      "access": "read",
+      "curated": true,
+      "summary": "List logged time across projects: who, how long (minutes), when, on what."
+    },
+    {
+      "name": "teamwork_log_project_time",
+      "group": "Time tracking",
+      "access": "write",
+      "curated": true,
+      "summary": "Log time on a project without a task."
+    },
+    {
+      "name": "teamwork_log_task_time",
+      "group": "Time tracking",
+      "access": "write",
+      "curated": true,
+      "summary": "Log time on a task."
+    },
+    {
+      "name": "teamwork_log_time",
+      "group": "Time tracking",
+      "access": "write",
+      "curated": true,
+      "summary": "Log time on a task or project."
+    },
+    {
+      "name": "teamwork_create_project",
+      "group": "Projects",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a project."
+    },
+    {
+      "name": "teamwork_get_project",
+      "group": "Projects",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns a project."
+    },
+    {
+      "name": "teamwork_get_project_overview",
+      "group": "Projects",
+      "access": "read",
+      "curated": true,
+      "summary": "A project at a glance, from its name: details, task lists, milestones, overdue tasks and people."
+    },
+    {
+      "name": "teamwork_list_projects",
+      "group": "Projects",
+      "access": "read",
+      "curated": true,
+      "summary": "List projects with their ids, names, status, company, dates and tags."
+    },
+    {
+      "name": "teamwork_update_project",
+      "group": "Projects",
+      "access": "write",
+      "curated": true,
+      "summary": "Change a project."
+    },
+    {
+      "name": "teamwork_get_me",
+      "group": "People",
+      "access": "read",
+      "curated": true,
+      "summary": "Who this connection is: the person's id, name, email, company and permissions."
+    },
+    {
+      "name": "teamwork_list_people",
+      "group": "People",
+      "access": "read",
+      "curated": true,
+      "summary": "List people on the site with id, name, email, company and role."
+    },
+    {
+      "name": "teamwork_list_notebooks",
+      "group": "Notebooks",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a list of notebooks."
+    },
+    {
+      "name": "teamwork_create_milestone",
+      "group": "Milestones",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a Single Milestone."
+    },
+    {
+      "name": "teamwork_list_milestones",
+      "group": "Milestones",
+      "access": "read",
+      "curated": true,
+      "summary": "Get all milestones."
+    },
+    {
+      "name": "teamwork_create_task_list",
+      "group": "Task lists",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a task list in a project."
+    },
+    {
+      "name": "teamwork_list_project_task_lists",
+      "group": "Task lists",
+      "access": "read",
+      "curated": true,
+      "summary": "Get tasklists in a project."
+    },
+    {
+      "name": "teamwork_list_task_lists",
+      "group": "Task lists",
+      "access": "read",
+      "curated": true,
+      "summary": "Get all tasklists."
+    },
+    {
+      "name": "teamwork_create_message",
+      "group": "Messages",
+      "access": "write",
+      "curated": true,
+      "summary": "Post a message on a project's message board."
+    },
+    {
+      "name": "teamwork_list_companies",
+      "group": "Companies",
+      "access": "read",
+      "curated": true,
+      "summary": "List companies (clients and the site owner's company) with id and name."
+    },
+    {
+      "name": "teamwork_list_messages",
+      "group": "Messages",
+      "access": "read",
+      "curated": true,
+      "summary": "Get all messages."
+    },
+    {
+      "name": "teamwork_list_tags",
+      "group": "Tags",
+      "access": "read",
+      "curated": true,
+      "summary": "Get all tags."
+    },
+    {
+      "name": "teamwork_list_project_files",
+      "group": "Files",
+      "access": "read",
+      "curated": true,
+      "summary": "List Files on a Project."
+    },
+    {
+      "name": "teamwork_upload_file",
+      "group": "Files",
+      "access": "write",
+      "curated": true,
+      "summary": "Upload a file and attach it to a task or add it to a project's Files, in one call."
+    },
+    {
+      "name": "teamwork_create_task_comment",
+      "group": "Everything else",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a comment on a task."
+    },
+    {
+      "name": "teamwork_list_task_comments",
+      "group": "Everything else",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a list of comments for a task."
+    },
+    {
+      "name": "teamwork_search",
+      "group": "Everything else",
+      "access": "read",
+      "curated": true,
+      "summary": "Search everything this person can see: projects, tasks, messages, files, notebooks and more."
+    },
+    {
+      "name": "teamwork_add_person_to_project",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a New User to a Project."
+    },
+    {
+      "name": "teamwork_complete_timer",
+      "group": "Time tracking",
+      "access": "write",
+      "curated": false,
+      "summary": "Complete a timer by ID."
+    },
+    {
+      "name": "teamwork_copy_task",
+      "group": "Tasks",
+      "access": "write",
+      "curated": false,
+      "summary": "Copy a Task from one Project to Another."
+    },
+    {
+      "name": "teamwork_bulk_delete_company_custom_fields",
+      "group": "Custom fields",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete many company custom fields values at once."
+    },
+    {
+      "name": "teamwork_convert_project_tentative",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Converts the given tentative project into normal."
+    },
+    {
+      "name": "teamwork_delete_person",
+      "group": "People",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an existing person."
+    },
+    {
+      "name": "teamwork_create_project_team",
+      "group": "Teams",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new Project-Specific Team."
+    },
+    {
+      "name": "teamwork_bulk_create_custom_item_records",
+      "group": "Custom items",
+      "access": "write",
+      "curated": false,
+      "summary": "Create multiple records."
+    },
+    {
+      "name": "teamwork_copy_notebook",
+      "group": "Notebooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Copy a Notebook to another Project."
+    },
+    {
+      "name": "teamwork_complete_milestone",
+      "group": "Milestones",
+      "access": "write",
+      "curated": false,
+      "summary": "Complete a Milestone."
+    },
+    {
+      "name": "teamwork_copy_project_risk",
+      "group": "Risks",
+      "access": "write",
+      "curated": false,
+      "summary": "Copies project risks."
+    },
+    {
+      "name": "teamwork_convert_company_currency",
+      "group": "Companies",
+      "access": "write",
+      "curated": false,
+      "summary": "Convert a company's currency."
+    },
+    {
+      "name": "teamwork_create_portfolio_board",
+      "group": "Portfolio boards",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new Board."
+    },
+    {
+      "name": "teamwork_bulk_delete_quote_line_items",
+      "group": "Quotes",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes quote line items."
+    },
+    {
+      "name": "teamwork_copy_task_list",
+      "group": "Task lists",
+      "access": "write",
+      "curated": false,
+      "summary": "Copy a Task List, or Copy a Task List to another Project."
+    },
+    {
+      "name": "teamwork_create_container",
+      "group": "Containers",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new container."
+    },
+    {
+      "name": "teamwork_archive_message",
+      "group": "Messages",
+      "access": "write",
+      "curated": false,
+      "summary": "Archive a Message."
+    },
+    {
+      "name": "teamwork_bulk_delete_scheduled_reports",
+      "group": "Reports",
+      "access": "write",
+      "curated": false,
+      "summary": "Bulk delete scheduled reports."
+    },
+    {
+      "name": "teamwork_create_project_workflow",
+      "group": "Workflows",
+      "access": "write",
+      "curated": false,
+      "summary": "Applies a workflow to a project."
+    },
+    {
+      "name": "teamwork_create_my_status",
+      "group": "People status",
+      "access": "write",
+      "curated": false,
+      "summary": "Create my Status."
+    },
+    {
+      "name": "teamwork_assign_skill_to_people",
+      "group": "Skills",
+      "access": "write",
+      "curated": false,
+      "summary": "Assign a skill."
+    },
+    {
+      "name": "teamwork_create_project_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Have Teamwork POST to your URL when something happens in this project."
+    },
+    {
+      "name": "teamwork_create_calendar_event",
+      "group": "Calendar events",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new calendar event."
+    },
+    {
+      "name": "teamwork_bulk_delete_tags",
+      "group": "Tags",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete many tags at once."
+    },
+    {
+      "name": "teamwork_create_board_column_card",
+      "group": "Boards",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a card to a Column."
+    },
+    {
+      "name": "teamwork_create_comment",
+      "group": "Comments",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a comment."
+    },
+    {
+      "name": "teamwork_export_report_financial_data_csv",
+      "group": "Analytic engine",
+      "access": "read",
+      "curated": false,
+      "summary": "Export financial report data in CSV format."
+    },
+    {
+      "name": "teamwork_create_event_type",
+      "group": "Calendar event",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an Event Type."
+    },
+    {
+      "name": "teamwork_create_custom_exchange_rate",
+      "group": "Exchange rate",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new custom exchange rate."
+    },
+    {
+      "name": "teamwork_add_file_to_project",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a File to a Project."
+    },
+    {
+      "name": "teamwork_complete_invoice",
+      "group": "Invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Mark a specific Invoice as Complete."
+    },
+    {
+      "name": "teamwork_get_v_2_message",
+      "group": "Reactions",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Reactions to a Message."
+    },
+    {
+      "name": "teamwork_delete_activity",
+      "group": "Activity",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes an activity item."
+    },
+    {
+      "name": "teamwork_bulk_delete_custom_reports",
+      "group": "Custom reports",
+      "access": "write",
+      "curated": false,
+      "summary": "Bulk delete custom reports."
+    },
+    {
+      "name": "teamwork_create_job_role",
+      "group": "Job roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new job role."
+    },
+    {
+      "name": "teamwork_create_message_reply",
+      "group": "Message replies",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Message Reply."
+    },
+    {
+      "name": "teamwork_create_project_update",
+      "group": "Project updates",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Project Update."
+    },
+    {
+      "name": "teamwork_create_task_reminder",
+      "group": "Task reminders",
+      "access": "write",
+      "curated": false,
+      "summary": "Add task reminder."
+    },
+    {
+      "name": "teamwork_create_form",
+      "group": "Forms",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new form."
+    },
+    {
+      "name": "teamwork_apply_planning_auto_schedule",
+      "group": "Auto schedule",
+      "access": "write",
+      "curated": false,
+      "summary": "Persist an accepted, previewed schedule."
+    },
+    {
+      "name": "teamwork_bulk_add_budget_task_list_budgets",
+      "group": "Budgets",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates new tasklist budgets."
+    },
+    {
+      "name": "teamwork_change_site_owner",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Hand the whole Teamwork site to another person."
+    },
+    {
+      "name": "teamwork_create_project_time_entry",
+      "group": "Time tracking",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Time-Entry."
+    },
+    {
+      "name": "teamwork_create_personal_task",
+      "group": "Tasks",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a personal task."
+    },
+    {
+      "name": "teamwork_bulk_delete_custom_fields",
+      "group": "Custom fields",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete many custom fields at once."
+    },
+    {
+      "name": "teamwork_copy_project",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Copy a project."
+    },
+    {
+      "name": "teamwork_export_report_utilization_csv",
+      "group": "People",
+      "access": "read",
+      "curated": false,
+      "summary": "Generate utilization report in CSV format."
+    },
+    {
+      "name": "teamwork_create_team",
+      "group": "Teams",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new Team."
+    },
+    {
+      "name": "teamwork_bulk_delete_custom_item_records",
+      "group": "Custom items",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete many custom item records at once."
+    },
+    {
+      "name": "teamwork_create_project_notebook",
+      "group": "Notebooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new notebook."
+    },
+    {
+      "name": "teamwork_delete_milestone",
+      "group": "Milestones",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a Milestone."
+    },
+    {
+      "name": "teamwork_create_project_risk",
+      "group": "Risks",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a risk in a specific project."
+    },
+    {
+      "name": "teamwork_create_company",
+      "group": "Companies",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a company."
+    },
+    {
+      "name": "teamwork_create_portfolio_board_column",
+      "group": "Portfolio boards",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a column to the given Board."
+    },
+    {
+      "name": "teamwork_bulk_update_quote_sections",
+      "group": "Quotes",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a list of quote sections."
+    },
+    {
+      "name": "teamwork_export_project_task_lists_csv",
+      "group": "Task lists",
+      "access": "read",
+      "curated": false,
+      "summary": "Generate tasklist report in CSV format."
+    },
+    {
+      "name": "teamwork_delete_container",
+      "group": "Containers",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an existing container."
+    },
+    {
+      "name": "teamwork_delete_post",
+      "group": "Messages",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete Message."
+    },
+    {
+      "name": "teamwork_create_scheduled_report",
+      "group": "Reports",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a scheduled report."
+    },
+    {
+      "name": "teamwork_create_workflow",
+      "group": "Workflows",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new workflow."
+    },
+    {
+      "name": "teamwork_create_person_status",
+      "group": "People status",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a User Status."
+    },
+    {
+      "name": "teamwork_assign_skill_to_person",
+      "group": "Skills",
+      "access": "write",
+      "curated": false,
+      "summary": "Assign a skill to a single user."
+    },
+    {
+      "name": "teamwork_create_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Have Teamwork POST to your URL when something happens on the site."
+    },
+    {
+      "name": "teamwork_create_primary_calendar_event",
+      "group": "Calendar events",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new calendar event."
+    },
+    {
+      "name": "teamwork_create_tag",
+      "group": "Tags",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a single tag."
+    },
+    {
+      "name": "teamwork_create_project_board_column",
+      "group": "Boards",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new Column."
+    },
+    {
+      "name": "teamwork_create_comment_on",
+      "group": "Comments",
+      "access": "write",
+      "curated": false,
+      "summary": "Comment on a task, message, milestone, notebook, file or link."
+    },
+    {
+      "name": "teamwork_export_report_financial_data_xlsx",
+      "group": "Analytic engine",
+      "access": "read",
+      "curated": false,
+      "summary": "Export financial report data in XLSX format."
+    },
+    {
+      "name": "teamwork_create_task_from_calendar_event",
+      "group": "Calendar event",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a task from a calendar event."
+    },
+    {
+      "name": "teamwork_delete_custom_exchange_rate",
+      "group": "Exchange rate",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a custom exchange rate."
+    },
+    {
+      "name": "teamwork_add_file_to_task",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a File to a Task."
+    },
+    {
+      "name": "teamwork_create_project_invoice",
+      "group": "Invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a New Invoice in a Project."
+    },
+    {
+      "name": "teamwork_list_comment_reactions",
+      "group": "Reactions",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Reactions on a specific Comment."
+    },
+    {
+      "name": "teamwork_delete_project_activity",
+      "group": "Activity",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a projects activity log."
+    },
+    {
+      "name": "teamwork_create_custom_report",
+      "group": "Custom reports",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a custom report."
+    },
+    {
+      "name": "teamwork_create_job_role_billable_rate",
+      "group": "Job roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Set billable rates for a job role."
+    },
+    {
+      "name": "teamwork_delete_message_reply",
+      "group": "Message replies",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete Message Reply."
+    },
+    {
+      "name": "teamwork_delete_project_update",
+      "group": "Project updates",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a Project Update."
+    },
+    {
+      "name": "teamwork_delete_task_reminder",
+      "group": "Task reminders",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete task reminder."
+    },
+    {
+      "name": "teamwork_delete_form",
+      "group": "Forms",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an existing form."
+    },
+    {
+      "name": "teamwork_get_auto_schedule_highlights",
+      "group": "Auto schedule",
+      "access": "read",
+      "curated": false,
+      "summary": "Runs optimisation and computes summary highlights."
+    },
+    {
+      "name": "teamwork_delete_budget_notification",
+      "group": "Budgets",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an existing notification."
+    },
+    {
+      "name": "teamwork_clock_in",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Clock me in."
+    },
+    {
+      "name": "teamwork_create_task_time_entry",
+      "group": "Time tracking",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Time-Entry (for a Task)."
+    },
+    {
+      "name": "teamwork_create_task_in_group",
+      "group": "Tasks",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a task in a taskgroup."
+    },
+    {
+      "name": "teamwork_bulk_delete_project_custom_fields",
+      "group": "Custom fields",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete many project custom fields values at once."
+    },
+    {
+      "name": "teamwork_create_project_rate",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Set Project Rates."
+    },
+    {
+      "name": "teamwork_export_report_utilization_html",
+      "group": "People",
+      "access": "read",
+      "curated": false,
+      "summary": "Generate utilization report in HTML format."
+    },
+    {
+      "name": "teamwork_delete_team",
+      "group": "Teams",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete teams in bulk."
+    },
+    {
+      "name": "teamwork_create_custom_item_field",
+      "group": "Custom items",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new field."
+    },
+    {
+      "name": "teamwork_delete_notebook",
+      "group": "Notebooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an existing notebook."
+    },
+    {
+      "name": "teamwork_export_report_planned_vs_actual_milestones_csv",
+      "group": "Milestones",
+      "access": "read",
+      "curated": false,
+      "summary": "Generate milestone report in CSV format."
+    },
+    {
+      "name": "teamwork_delete_risk",
+      "group": "Risks",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an existing risk."
+    },
+    {
+      "name": "teamwork_create_company_domain",
+      "group": "Companies",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new company domains."
+    },
+    {
+      "name": "teamwork_create_portfolio_column_card",
+      "group": "Portfolio boards",
+      "access": "write",
+      "curated": false,
+      "summary": "Adding a Project to a Column from Backlog."
+    },
+    {
+      "name": "teamwork_clone_quote",
+      "group": "Quotes",
+      "access": "write",
+      "curated": false,
+      "summary": "Clone an existing quote."
+    },
+    {
+      "name": "teamwork_export_project_task_lists_html",
+      "group": "Task lists",
+      "access": "read",
+      "curated": false,
+      "summary": "Generate tasklist report in HTML format."
+    },
+    {
+      "name": "teamwork_get_container",
+      "group": "Containers",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a specific container."
+    },
+    {
+      "name": "teamwork_get_message",
+      "group": "Messages",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a specific message."
+    },
+    {
+      "name": "teamwork_delete_scheduled_report",
+      "group": "Reports",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a scheduled report."
+    },
+    {
+      "name": "teamwork_create_workflow_stage",
+      "group": "Workflows",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new stage for a workflow."
+    },
+    {
+      "name": "teamwork_delete_my_status",
+      "group": "People status",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete my Status."
+    },
+    {
+      "name": "teamwork_assign_skills_to_person",
+      "group": "Skills",
+      "access": "write",
+      "curated": false,
+      "summary": "Assign a skill."
+    },
+    {
+      "name": "teamwork_delete_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a specific Webhook."
+    },
+    {
+      "name": "teamwork_export_calendar_events_csv",
+      "group": "Calendar events",
+      "access": "read",
+      "curated": false,
+      "summary": "Generate agenda report in CSV format."
+    },
+    {
+      "name": "teamwork_delete_tag",
+      "group": "Tags",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a tag."
+    },
+    {
+      "name": "teamwork_delete_board_column",
+      "group": "Boards",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a Column."
+    },
+    {
+      "name": "teamwork_delete_comment",
+      "group": "Comments",
+      "access": "write",
+      "curated": false,
+      "summary": "Deleting a Comment."
+    },
+    {
+      "name": "teamwork_export_report_financial_trends_csv",
+      "group": "Analytic engine",
+      "access": "read",
+      "curated": false,
+      "summary": "Export financial report trends in CSV format."
+    },
+    {
+      "name": "teamwork_delete_calendar_event",
+      "group": "Calendar event",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete Event."
+    },
+    {
+      "name": "teamwork_get_custom_exchange_rate",
+      "group": "Exchange rate",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a custom exchange rate."
+    },
+    {
+      "name": "teamwork_add_file_version",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a new File Version to a File."
+    },
+    {
+      "name": "teamwork_delete_invoice",
+      "group": "Invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a Specific Invoice."
+    },
+    {
+      "name": "teamwork_list_message_reply_reactions",
+      "group": "Reactions",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Reactions on Message Replies."
+    },
+    {
+      "name": "teamwork_get_latest_activity",
+      "group": "Activity",
+      "access": "read",
+      "curated": false,
+      "summary": "Latest activity (all projects)."
+    },
+    {
+      "name": "teamwork_delete_custom_report",
+      "group": "Custom reports",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a custom report."
+    },
+    {
+      "name": "teamwork_create_job_role_person",
+      "group": "Job roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Assign a job role."
+    },
+    {
+      "name": "teamwork_get_message_reply",
+      "group": "Message replies",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a specific message reply."
+    },
+    {
+      "name": "teamwork_get_project_update",
+      "group": "Project updates",
+      "access": "read",
+      "curated": false,
+      "summary": "Get most recent Update."
+    },
+    {
+      "name": "teamwork_list_task_reminders",
+      "group": "Task reminders",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets task reminders."
+    },
+    {
+      "name": "teamwork_get_form",
+      "group": "Forms",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a specific form."
+    },
+    {
+      "name": "teamwork_get_planning_auto_schedule_health",
+      "group": "Auto schedule",
+      "access": "read",
+      "curated": false,
+      "summary": "Check that the scheduling service is reachable."
+    },
+    {
+      "name": "teamwork_list_project_task_list_budgets",
+      "group": "Budgets",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all tasklist budgets in a project budget."
+    },
+    {
+      "name": "teamwork_clock_out",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Clock me out."
+    },
+    {
+      "name": "teamwork_delete_time_entry",
+      "group": "Time tracking",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an existing timelog."
+    },
+    {
+      "name": "teamwork_create_task_in_project",
+      "group": "Tasks",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Task on a Project."
+    },
+    {
+      "name": "teamwork_bulk_delete_task_custom_fields",
+      "group": "Custom fields",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete many task custom fields values at once."
+    },
+    {
+      "name": "teamwork_delete_project",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a project and everything in it."
+    },
+    {
+      "name": "teamwork_export_report_utilization_pdf",
+      "group": "People",
+      "access": "read",
+      "curated": false,
+      "summary": "Generate utilization report in PDF format."
+    },
+    {
+      "name": "teamwork_get_team",
+      "group": "Teams",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a single team identified by it's ID."
+    },
+    {
+      "name": "teamwork_create_custom_item_field_option",
+      "group": "Custom items",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new option."
+    },
+    {
+      "name": "teamwork_delete_notebook_version",
+      "group": "Notebooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete notebook versions."
+    },
+    {
+      "name": "teamwork_export_report_planned_vs_actual_milestones_html",
+      "group": "Milestones",
+      "access": "read",
+      "curated": false,
+      "summary": "Generate milestone report in HTML format."
+    },
+    {
+      "name": "teamwork_get_risk",
+      "group": "Risks",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a risk by id."
+    },
+    {
+      "name": "teamwork_delete_company",
+      "group": "Companies",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an existing company."
+    },
+    {
+      "name": "teamwork_delete_portfolio_board",
+      "group": "Portfolio boards",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a board."
+    },
+    {
+      "name": "teamwork_create_quote",
+      "group": "Quotes",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new quote."
+    },
+    {
+      "name": "teamwork_export_project_task_lists_pdf",
+      "group": "Task lists",
+      "access": "read",
+      "curated": false,
+      "summary": "Generate tasklist report in PDF format."
+    },
+    {
+      "name": "teamwork_get_container_insight_by_route",
+      "group": "Containers",
+      "access": "read",
+      "curated": false,
+      "summary": "Get insights containers for a specific route."
+    },
+    {
+      "name": "teamwork_get_message_project",
+      "group": "Messages",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the parent project for a specific message."
+    },
+    {
+      "name": "teamwork_download_scheduled_report",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Download a scheduled report on the fly."
+    },
+    {
+      "name": "teamwork_delete_project_workflow",
+      "group": "Workflows",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove an existing workflow from a project."
+    },
+    {
+      "name": "teamwork_delete_person_status",
+      "group": "People status",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a Status."
+    },
+    {
+      "name": "teamwork_bulk_delete_skills",
+      "group": "Skills",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete many skills at once."
+    },
+    {
+      "name": "teamwork_disable_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Disable Webhooks."
+    },
+    {
+      "name": "teamwork_export_calendar_events_html",
+      "group": "Calendar events",
+      "access": "read",
+      "curated": false,
+      "summary": "Generate agenda report in HTML format."
+    },
+    {
+      "name": "teamwork_get_tag",
+      "group": "Tags",
+      "access": "read",
+      "curated": false,
+      "summary": "Get details of an individual tag."
+    },
+    {
+      "name": "teamwork_delete_board_column_card",
+      "group": "Boards",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a Card."
+    },
+    {
+      "name": "teamwork_get_comment",
+      "group": "Comments",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a specific comment."
+    },
+    {
+      "name": "teamwork_export_report_financial_trends_xlsx",
+      "group": "Analytic engine",
+      "access": "read",
+      "curated": false,
+      "summary": "Export financial report trends in XLSX format."
+    },
+    {
+      "name": "teamwork_delete_event_type",
+      "group": "Calendar event",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete Event Type."
+    },
+    {
+      "name": "teamwork_get_custom_exchange_rate_latest",
+      "group": "Exchange rate",
+      "access": "read",
+      "curated": false,
+      "summary": "List latest ExchangeRate per currency pair."
+    },
+    {
+      "name": "teamwork_copy_file",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Copy a File to another Project."
+    },
+    {
+      "name": "teamwork_get_invoice",
+      "group": "Invoices",
+      "access": "read",
+      "curated": false,
+      "summary": "Get invoice Line Items."
+    },
+    {
+      "name": "teamwork_list_project_update_reactions",
+      "group": "Reactions",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Reactions to a Project Update."
+    },
+    {
+      "name": "teamwork_get_project_latest_activity",
+      "group": "Activity",
+      "access": "read",
+      "curated": false,
+      "summary": "List latest activity for a specific project."
+    },
+    {
+      "name": "teamwork_enqueue_custom_report",
+      "group": "Custom reports",
+      "access": "write",
+      "curated": false,
+      "summary": "Enqueue a custom report for processing."
+    },
+    {
+      "name": "teamwork_delete_job_role",
+      "group": "Job roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an existing job role."
+    },
+    {
+      "name": "teamwork_list_all_message_replies",
+      "group": "Message replies",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all replies."
+    },
+    {
+      "name": "teamwork_list_all_project_updates",
+      "group": "Project updates",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all project updates."
+    },
+    {
+      "name": "teamwork_update_task_reminder",
+      "group": "Task reminders",
+      "access": "write",
+      "curated": false,
+      "summary": "Update task reminder."
+    },
+    {
+      "name": "teamwork_get_form_draft",
+      "group": "Forms",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the draft version of a specific form."
+    },
+    {
+      "name": "teamwork_persist_planning_auto_schedule",
+      "group": "Auto schedule",
+      "access": "write",
+      "curated": false,
+      "summary": "Optimise and persist the result to the DB."
+    },
+    {
+      "name": "teamwork_update_budget_notification",
+      "group": "Budgets",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an existing notification."
+    },
+    {
+      "name": "teamwork_copy_form",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Copy a form."
+    },
+    {
+      "name": "teamwork_delete_timer",
+      "group": "Time tracking",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a timer by ID."
+    },
+    {
+      "name": "teamwork_export_report_planned_vs_actual_tasks_csv",
+      "group": "Tasks",
+      "access": "read",
+      "curated": false,
+      "summary": "Generate plannedvsactual report in CSV format."
+    },
+    {
+      "name": "teamwork_bulk_update_company_custom_fields",
+      "group": "Custom fields",
+      "access": "write",
+      "curated": false,
+      "summary": "Update many company custom field values at once."
+    },
+    {
+      "name": "teamwork_export_report_health_projects_csv",
+      "group": "Projects",
+      "access": "read",
+      "curated": false,
+      "summary": "Generate project report in CSV format."
+    },
+    {
+      "name": "teamwork_export_report_utilization_xlsx",
+      "group": "People",
+      "access": "read",
+      "curated": false,
+      "summary": "Generate utilization report in XLSX format."
+    },
+    {
+      "name": "teamwork_list_comment_teams",
+      "group": "Teams",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a comment's teams."
+    },
+    {
+      "name": "teamwork_create_custom_item_record",
+      "group": "Custom items",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new record."
+    },
+    {
+      "name": "teamwork_get_notebook",
+      "group": "Notebooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a specific notebook."
+    },
+    {
+      "name": "teamwork_export_report_planned_vs_actual_milestones_pdf",
+      "group": "Milestones",
+      "access": "read",
+      "curated": false,
+      "summary": "Generate milestone report in PDF format."
+    },
+    {
+      "name": "teamwork_list_project_risks",
+      "group": "Risks",
+      "access": "read",
+      "curated": false,
+      "summary": "Get risks for a specific project."
+    },
+    {
+      "name": "teamwork_delete_company_domain",
+      "group": "Companies",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an existing company domain."
+    },
+    {
+      "name": "teamwork_delete_portfolio_card",
+      "group": "Portfolio boards",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a Card in a Portfolio Column."
+    },
+    {
+      "name": "teamwork_create_quote_line_item",
+      "group": "Quotes",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new quote line item."
+    },
+    {
+      "name": "teamwork_export_project_task_lists_xlsx",
+      "group": "Task lists",
+      "access": "read",
+      "curated": false,
+      "summary": "Generate tasklist report in XLSX format."
+    },
+    {
+      "name": "teamwork_get_container_insight_for_entity",
+      "group": "Containers",
+      "access": "read",
+      "curated": false,
+      "summary": "Get insights containers for a specific route."
+    },
+    {
+      "name": "teamwork_get_post",
+      "group": "Messages",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a Single Message."
+    },
+    {
+      "name": "teamwork_download_stored_report",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Download a stored report file from S3."
+    },
+    {
+      "name": "teamwork_delete_workflow",
+      "group": "Workflows",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an existing workflow."
+    },
+    {
+      "name": "teamwork_get_my_status",
+      "group": "People status",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve my Status."
+    },
+    {
+      "name": "teamwork_create_skill",
+      "group": "Skills",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new skill."
+    },
+    {
+      "name": "teamwork_enable_project_webhooks",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Enable Webhooks."
+    },
+    {
+      "name": "teamwork_export_calendar_events_pdf",
+      "group": "Calendar events",
+      "access": "read",
+      "curated": false,
+      "summary": "Generate agenda report in PDF format."
+    },
+    {
+      "name": "teamwork_list_tags_on",
+      "group": "Tags",
+      "access": "read",
+      "curated": false,
+      "summary": "List All Tags for a Resource."
+    },
+    {
+      "name": "teamwork_get_board_column",
+      "group": "Boards",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a Column."
+    },
+    {
+      "name": "teamwork_get_comment_notified",
+      "group": "Comments",
+      "access": "read",
+      "curated": false,
+      "summary": "List users notified for a comment."
+    },
+    {
+      "name": "teamwork_get_report_financial_data",
+      "group": "Analytic engine",
+      "access": "read",
+      "curated": false,
+      "summary": "Get financial report data."
+    },
+    {
+      "name": "teamwork_list_calendar_event_types",
+      "group": "Calendar event",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Event Types."
+    },
+    {
+      "name": "teamwork_get_custom_exchange_rate_live",
+      "group": "Exchange rate",
+      "access": "read",
+      "curated": false,
+      "summary": "Get live exchange rates for custom pairs."
+    },
+    {
+      "name": "teamwork_delete_file",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a File from a Project."
+    },
+    {
+      "name": "teamwork_list_currency_codes",
+      "group": "Invoices",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a list of valid currency Codes."
+    },
+    {
+      "name": "teamwork_list_v_2_task_comments",
+      "group": "Reactions",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Comment Reactions on a task."
+    },
+    {
+      "name": "teamwork_get_task_activity",
+      "group": "Activity",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Task Activity."
+    },
+    {
+      "name": "teamwork_get_custom_report",
+      "group": "Custom reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a custom report by ID."
+    },
+    {
+      "name": "teamwork_delete_job_role_person",
+      "group": "Job roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove an user from a job role."
+    },
+    {
+      "name": "teamwork_list_message_replies",
+      "group": "Message replies",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all replies to a given message."
+    },
+    {
+      "name": "teamwork_list_project_updates",
+      "group": "Project updates",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all updates from a specific project."
+    },
+    {
+      "name": "teamwork_v1_create_task_reminder",
+      "group": "Task reminders",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Reminder on a Task."
+    },
+    {
+      "name": "teamwork_list_forms",
+      "group": "Forms",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all forms."
+    },
+    {
+      "name": "teamwork_preview_planning_auto_schedule",
+      "group": "Auto schedule",
+      "access": "read",
+      "curated": false,
+      "summary": "Optimise without persisting; return the plan."
+    },
+    {
+      "name": "teamwork_update_project_task_list_budget",
+      "group": "Budgets",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a tasklist budget."
+    },
+    {
+      "name": "teamwork_create_calendar",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new calendar."
+    },
+    {
+      "name": "teamwork_get_person_logged_time",
+      "group": "Time tracking",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Logged Time by Person."
+    },
+    {
+      "name": "teamwork_export_report_planned_vs_actual_tasks_html",
+      "group": "Tasks",
+      "access": "read",
+      "curated": false,
+      "summary": "Generate plannedvsactual report in HTML format."
+    },
+    {
+      "name": "teamwork_bulk_update_project_custom_fields",
+      "group": "Custom fields",
+      "access": "write",
+      "curated": false,
+      "summary": "Update many project custom field values at once."
+    },
+    {
+      "name": "teamwork_export_report_health_projects_html",
+      "group": "Projects",
+      "access": "read",
+      "curated": false,
+      "summary": "Generate project report in HTML format."
+    },
+    {
+      "name": "teamwork_get_calendar_event_available_person",
+      "group": "People",
+      "access": "read",
+      "curated": false,
+      "summary": "Get available People for a Calendar Event."
+    },
+    {
+      "name": "teamwork_list_company_teams",
+      "group": "Teams",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Teams for company id."
+    },
+    {
+      "name": "teamwork_create_custom_item_section",
+      "group": "Custom items",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new section."
+    },
+    {
+      "name": "teamwork_get_notebook_compare",
+      "group": "Notebooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Compare 2 notebook versions."
+    },
+    {
+      "name": "teamwork_export_report_planned_vs_actual_milestones_xlsx",
+      "group": "Milestones",
+      "access": "read",
+      "curated": false,
+      "summary": "Generate milestone report in XLSX format."
+    },
+    {
+      "name": "teamwork_list_report_dashboard_data_risks",
+      "group": "Risks",
+      "access": "read",
+      "curated": false,
+      "summary": "Get risk chart data."
+    },
+    {
+      "name": "teamwork_get_company",
+      "group": "Companies",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a specific company."
+    },
+    {
+      "name": "teamwork_delete_portfolio_column",
+      "group": "Portfolio boards",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a Portfolio Column."
+    },
+    {
+      "name": "teamwork_create_quote_section",
+      "group": "Quotes",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new quote section."
+    },
+    {
+      "name": "teamwork_get_task_list",
+      "group": "Task lists",
+      "access": "read",
+      "curated": false,
+      "summary": "Get specific tasklist."
+    },
+    {
+      "name": "teamwork_list_container_insights",
+      "group": "Containers",
+      "access": "read",
+      "curated": false,
+      "summary": "Get insights containers for a specific route."
+    },
+    {
+      "name": "teamwork_get_project_cat_post_archive",
+      "group": "Messages",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Archived Messages by Category."
+    },
+    {
+      "name": "teamwork_get_report_log",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the schedule log for a scheduled report."
+    },
+    {
+      "name": "teamwork_delete_workflow_stage",
+      "group": "Workflows",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an existing stage."
+    },
+    {
+      "name": "teamwork_get_statuse_timeline",
+      "group": "People status",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the people statuses timeline."
+    },
+    {
+      "name": "teamwork_delete_skill",
+      "group": "Skills",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an existing skill."
+    },
+    {
+      "name": "teamwork_get_webhook",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a specific Webhook."
+    },
+    {
+      "name": "teamwork_export_calendar_events_xlsx",
+      "group": "Calendar events",
+      "access": "read",
+      "curated": false,
+      "summary": "Generate agenda report in XLSX format."
+    },
+    {
+      "name": "teamwork_update_tag",
+      "group": "Tags",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a single tag."
+    },
+    {
+      "name": "teamwork_get_board_column_card",
+      "group": "Boards",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a Card."
+    },
+    {
+      "name": "teamwork_list_comments",
+      "group": "Comments",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a list of comments."
+    },
+    {
+      "name": "teamwork_get_report_financial_data_macro",
+      "group": "Analytic engine",
+      "access": "read",
+      "curated": false,
+      "summary": "Get nested financial report data."
+    },
+    {
+      "name": "teamwork_update_calendar_event",
+      "group": "Calendar event",
+      "access": "write",
+      "curated": false,
+      "summary": "Edit an Event."
+    },
+    {
+      "name": "teamwork_get_custom_exchange_rate_lookup",
+      "group": "Exchange rate",
+      "access": "read",
+      "curated": false,
+      "summary": "Lookup a custom exchange rate."
+    },
+    {
+      "name": "teamwork_get_file",
+      "group": "Files",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a Single File."
+    },
+    {
+      "name": "teamwork_list_invoices",
+      "group": "Invoices",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all Invoices across your Projects."
+    },
+    {
+      "name": "teamwork_react_comment",
+      "group": "Reactions",
+      "access": "write",
+      "curated": false,
+      "summary": "React to a Comment."
+    },
+    {
+      "name": "teamwork_get_task_audit",
+      "group": "Activity",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a Task's Audit History (Premium and Enterprise plans only)."
+    },
+    {
+      "name": "teamwork_get_custom_report_data",
+      "group": "Custom reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a custom report's data."
+    },
+    {
+      "name": "teamwork_get_job_role",
+      "group": "Job roles",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a specific job role."
+    },
+    {
+      "name": "teamwork_mark_message_reply_read",
+      "group": "Message replies",
+      "access": "write",
+      "curated": false,
+      "summary": "Mark Message Reply as Read."
+    },
+    {
+      "name": "teamwork_request_project_update",
+      "group": "Project updates",
+      "access": "write",
+      "curated": false,
+      "summary": "Requesting a Project Update from a Project Owner."
+    },
+    {
+      "name": "teamwork_v1_delete_task_reminder",
+      "group": "Task reminders",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an existing reminder on a Task."
+    },
+    {
+      "name": "teamwork_update_form",
+      "group": "Forms",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an existing form."
+    },
+    {
+      "name": "teamwork_validate_planning_auto_schedule",
+      "group": "Auto schedule",
+      "access": "read",
+      "curated": false,
+      "summary": "Validate a request without scheduling or saving."
+    },
+    {
+      "name": "teamwork_upsert_project_task_list_budgets",
+      "group": "Budgets",
+      "access": "write",
+      "curated": false,
+      "summary": "Adds or updates task list budgets depending on the."
+    },
+    {
+      "name": "teamwork_create_expense",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new Expense in a Project."
+    },
+    {
+      "name": "teamwork_get_project_time_total",
+      "group": "Time tracking",
+      "access": "read",
+      "curated": false,
+      "summary": "Get timelog totals for a specific project."
+    },
+    {
+      "name": "teamwork_export_report_planned_vs_actual_tasks_pdf",
+      "group": "Tasks",
+      "access": "read",
+      "curated": false,
+      "summary": "Generate plannedvsactual report in PDF format."
+    },
+    {
+      "name": "teamwork_bulk_update_task_custom_fields",
+      "group": "Custom fields",
+      "access": "write",
+      "curated": false,
+      "summary": "Update many task custom field values at once."
+    },
+    {
+      "name": "teamwork_export_report_health_projects_pdf",
+      "group": "Projects",
+      "access": "read",
+      "curated": false,
+      "summary": "Generate project report in PDF format."
+    },
+    {
+      "name": "teamwork_get_person",
+      "group": "People",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a person."
+    },
+    {
+      "name": "teamwork_list_data_view_teams",
+      "group": "Teams",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a dataview's teams."
+    },
+    {
+      "name": "teamwork_create_project_custom_item",
+      "group": "Custom items",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new customitem."
+    },
+    {
+      "name": "teamwork_get_notebook_project",
+      "group": "Notebooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the parent project for a specific notebook."
+    },
+    {
+      "name": "teamwork_get_milestone",
+      "group": "Milestones",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a milestone by id."
+    },
+    {
+      "name": "teamwork_list_report_dashboard_detail_risks",
+      "group": "Risks",
+      "access": "read",
+      "curated": false,
+      "summary": "Get risk details."
+    },
+    {
+      "name": "teamwork_list_project_companies",
+      "group": "Companies",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieving Companies within a Project."
+    },
+    {
+      "name": "teamwork_get_portfolio_board",
+      "group": "Portfolio boards",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a specific Board."
+    },
+    {
+      "name": "teamwork_delete_quote",
+      "group": "Quotes",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a quote."
+    },
+    {
+      "name": "teamwork_list_task_list_templates",
+      "group": "Task lists",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all tasklist templates."
+    },
+    {
+      "name": "teamwork_list_containers",
+      "group": "Containers",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all containers."
+    },
+    {
+      "name": "teamwork_get_project_post_archive",
+      "group": "Messages",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Archived Messages."
+    },
+    {
+      "name": "teamwork_get_scheduled_report",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a scheduled report by ID."
+    },
+    {
+      "name": "teamwork_get_workflow",
+      "group": "Workflows",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a specific workflow."
+    },
+    {
+      "name": "teamwork_list_person_status",
+      "group": "People status",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a Persons Status."
+    },
+    {
+      "name": "teamwork_get_skill",
+      "group": "Skills",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a specific skill."
+    },
+    {
+      "name": "teamwork_list_webhook_deliveries",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Get deliveries from specific Webhook."
+    },
+    {
+      "name": "teamwork_get_calendar_event",
+      "group": "Calendar events",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a specific calendar event."
+    },
+    {
+      "name": "teamwork_update_tags_on",
+      "group": "Tags",
+      "access": "write",
+      "curated": false,
+      "summary": "Update Tags on a Resource."
+    },
+    {
+      "name": "teamwork_list_board_column_cards",
+      "group": "Boards",
+      "access": "read",
+      "curated": false,
+      "summary": "List Cards in a Column."
+    },
+    {
+      "name": "teamwork_list_comments_on",
+      "group": "Comments",
+      "access": "read",
+      "curated": false,
+      "summary": "List comments on one thing."
+    },
+    {
+      "name": "teamwork_get_report_financial_trend_macro",
+      "group": "Analytic engine",
+      "access": "read",
+      "curated": false,
+      "summary": "Get nested financial report trends."
+    },
+    {
+      "name": "teamwork_update_event_type",
+      "group": "Calendar event",
+      "access": "write",
+      "curated": false,
+      "summary": "Edit an Event Type."
+    },
+    {
+      "name": "teamwork_get_exchange_rate",
+      "group": "Exchange rate",
+      "access": "read",
+      "curated": false,
+      "summary": "Get exchange rate for a currency pair."
+    },
+    {
+      "name": "teamwork_get_file_project",
+      "group": "Files",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the parent project for a specific file."
+    },
+    {
+      "name": "teamwork_list_project_invoices",
+      "group": "Invoices",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all invoices on a single Project."
+    },
+    {
+      "name": "teamwork_react_message_reply",
+      "group": "Reactions",
+      "access": "write",
+      "curated": false,
+      "summary": "React to a Message."
+    },
+    {
+      "name": "teamwork_v1_delete_activity",
+      "group": "Activity",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an Activity Entry."
+    },
+    {
+      "name": "teamwork_get_report_custom_builder",
+      "group": "Custom reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Get custom report builder metadata."
+    },
+    {
+      "name": "teamwork_list_job_roles",
+      "group": "Job roles",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all job roles."
+    },
+    {
+      "name": "teamwork_update_message_reply",
+      "group": "Message replies",
+      "access": "write",
+      "curated": false,
+      "summary": "Update Message Reply."
+    },
+    {
+      "name": "teamwork_update_project_update",
+      "group": "Project updates",
+      "access": "write",
+      "curated": false,
+      "summary": "Modify a Project Update."
+    },
+    {
+      "name": "teamwork_v1_list_task_reminders",
+      "group": "Task reminders",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all Reminders on a Task."
+    },
+    {
+      "name": "teamwork_update_form_draft",
+      "group": "Forms",
+      "access": "write",
+      "curated": false,
+      "summary": "Update the draft version of an existing form."
+    },
+    {
+      "name": "teamwork_create_my_data_view",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new data view."
+    },
+    {
+      "name": "teamwork_get_projects_estimated_time_total",
+      "group": "Time tracking",
+      "access": "read",
+      "curated": false,
+      "summary": "Estimated Time Totals on Projects."
+    },
+    {
+      "name": "teamwork_export_report_planned_vs_actual_tasks_xlsx",
+      "group": "Tasks",
+      "access": "read",
+      "curated": false,
+      "summary": "Generate plannedvsactual report in XLSX format."
+    },
+    {
+      "name": "teamwork_create_company_custom_field",
+      "group": "Custom fields",
+      "access": "write",
+      "curated": false,
+      "summary": "Add company custom field value."
+    },
+    {
+      "name": "teamwork_export_report_health_projects_xlsx",
+      "group": "Projects",
+      "access": "read",
+      "curated": false,
+      "summary": "Generate project report in XLSX format."
+    },
+    {
+      "name": "teamwork_get_person_deleted",
+      "group": "People",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all deleted People."
+    },
+    {
+      "name": "teamwork_list_file_comment_teams",
+      "group": "Teams",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a file's teams."
+    },
+    {
+      "name": "teamwork_delete_custom_item",
+      "group": "Custom items",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an existing custom item."
+    },
+    {
+      "name": "teamwork_get_notebook_version",
+      "group": "Notebooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a notebook version."
+    },
+    {
+      "name": "teamwork_get_milestone_project",
+      "group": "Milestones",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the parent project for a specific milestone."
+    },
+    {
+      "name": "teamwork_list_risks",
+      "group": "Risks",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all risks."
+    },
+    {
+      "name": "teamwork_update_company",
+      "group": "Companies",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an existing company."
+    },
+    {
+      "name": "teamwork_get_portfolio_card",
+      "group": "Portfolio boards",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a specific Card inside a Column."
+    },
+    {
+      "name": "teamwork_delete_quote_line_item",
+      "group": "Quotes",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes quote line items."
+    },
+    {
+      "name": "teamwork_move_task_list",
+      "group": "Task lists",
+      "access": "write",
+      "curated": false,
+      "summary": "Move a Task List to another Project."
+    },
+    {
+      "name": "teamwork_list_report_dashboard_data_budgets",
+      "group": "Containers",
+      "access": "read",
+      "curated": false,
+      "summary": "Get budget chart data."
+    },
+    {
+      "name": "teamwork_list_posts",
+      "group": "Messages",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve Latest Messages."
+    },
+    {
+      "name": "teamwork_get_scheduled_report_email_preview",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the HTML email preview for a scheduled report."
+    },
+    {
+      "name": "teamwork_get_workflow_stage",
+      "group": "Workflows",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a specific stage."
+    },
+    {
+      "name": "teamwork_list_statuses",
+      "group": "People status",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all statuses."
+    },
+    {
+      "name": "teamwork_list_skills",
+      "group": "Skills",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all skills."
+    },
+    {
+      "name": "teamwork_list_webhook_events",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Webhook Events."
+    },
+    {
+      "name": "teamwork_get_primary_calendar_event",
+      "group": "Calendar events",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a specific calendar event."
+    },
+    {
+      "name": "teamwork_v1_create_tag",
+      "group": "Tags",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Single Tag."
+    },
+    {
+      "name": "teamwork_list_project_board_columns",
+      "group": "Boards",
+      "access": "read",
+      "curated": false,
+      "summary": "List Columns."
+    },
+    {
+      "name": "teamwork_mark_comment_read",
+      "group": "Comments",
+      "access": "write",
+      "curated": false,
+      "summary": "Mark a Comment as Read."
+    },
+    {
+      "name": "teamwork_list_report_financial_totals",
+      "group": "Analytic engine",
+      "access": "read",
+      "curated": false,
+      "summary": "Get financial report totals."
+    },
+    {
+      "name": "teamwork_v1_create_calendar_event",
+      "group": "Calendar event",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an Event."
+    },
+    {
+      "name": "teamwork_list_custom_exchange_rates_for_pair",
+      "group": "Exchange rate",
+      "access": "read",
+      "curated": false,
+      "summary": "List ExchangeRate for currency pair."
+    },
+    {
+      "name": "teamwork_get_file_shared_link",
+      "group": "Files",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a short URL for sharing a File."
+    },
+    {
+      "name": "teamwork_uncomplete_invoice",
+      "group": "Invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Mark a specific Invoice as not Complete."
+    },
+    {
+      "name": "teamwork_react_project_update",
+      "group": "Reactions",
+      "access": "write",
+      "curated": false,
+      "summary": "React to a Project Update."
+    },
+    {
+      "name": "teamwork_v1_get_latest_activity",
+      "group": "Activity",
+      "access": "read",
+      "curated": false,
+      "summary": "Latest Activity across all Projects."
+    },
+    {
+      "name": "teamwork_list_custom_reports",
+      "group": "Custom reports",
+      "access": "read",
+      "curated": false,
+      "summary": "List custom reports."
+    },
+    {
+      "name": "teamwork_update_job_role",
+      "group": "Job roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an existing job role."
+    },
+    {
+      "name": "teamwork_v1_get_message_reply",
+      "group": "Message replies",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a Single Message Reply."
+    },
+    {
+      "name": "teamwork_v1_list_project_updates",
+      "group": "Project updates",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Project Updates."
+    },
+    {
+      "name": "teamwork_v1_update_task_reminder",
+      "group": "Task reminders",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an Existing Reminder on a Task."
+    },
+    {
+      "name": "teamwork_create_person",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new user."
+    },
+    {
+      "name": "teamwork_get_projects_time_total",
+      "group": "Time tracking",
+      "access": "read",
+      "curated": false,
+      "summary": "Time Totals across Projects."
+    },
+    {
+      "name": "teamwork_get_personal_task",
+      "group": "Tasks",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a specific personal task."
+    },
+    {
+      "name": "teamwork_create_custom_field",
+      "group": "Custom fields",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new custom field."
+    },
+    {
+      "name": "teamwork_get_project_feature_order",
+      "group": "Projects",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a project features order to display in tab."
+    },
+    {
+      "name": "teamwork_get_person_metric_performance",
+      "group": "People",
+      "access": "read",
+      "curated": false,
+      "summary": "Performance of users completing the most tasks."
+    },
+    {
+      "name": "teamwork_list_file_teams",
+      "group": "Teams",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a file's teams."
+    },
+    {
+      "name": "teamwork_delete_custom_item_field",
+      "group": "Custom items",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an existing custom item field."
+    },
+    {
+      "name": "teamwork_list_notebook_category_notebooks",
+      "group": "Notebooks",
+      "access": "read",
+      "curated": false,
+      "summary": "List Notebooks in a Specific Category."
+    },
+    {
+      "name": "teamwork_list_milestone_metric_deadlines",
+      "group": "Milestones",
+      "access": "read",
+      "curated": false,
+      "summary": "Get milestones by due date in a time range."
+    },
+    {
+      "name": "teamwork_replace_risk",
+      "group": "Risks",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an existing risk."
+    },
+    {
+      "name": "teamwork_update_company_domain",
+      "group": "Companies",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an existing company domain."
+    },
+    {
+      "name": "teamwork_get_portfolio_column",
+      "group": "Portfolio boards",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a Portfolio Column."
+    },
+    {
+      "name": "teamwork_get_company_quote_number_preview",
+      "group": "Quotes",
+      "access": "read",
+      "curated": false,
+      "summary": "Preview the next auto-generated quote number."
+    },
+    {
+      "name": "teamwork_reorder_project_task_list",
+      "group": "Task lists",
+      "access": "write",
+      "curated": false,
+      "summary": "Reorder Lists."
+    },
+    {
+      "name": "teamwork_list_report_dashboard_data_projects",
+      "group": "Containers",
+      "access": "read",
+      "curated": false,
+      "summary": "Get project chart data."
+    },
+    {
+      "name": "teamwork_list_project_cat_posts",
+      "group": "Messages",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve Messages by Category."
+    },
+    {
+      "name": "teamwork_list_report_oauth_google_status",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the Google OAuth status for the current user."
+    },
+    {
+      "name": "teamwork_list_project_workflows",
+      "group": "Workflows",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all workflows."
+    },
+    {
+      "name": "teamwork_update_my_status",
+      "group": "People status",
+      "access": "write",
+      "curated": false,
+      "summary": "Update my Status."
+    },
+    {
+      "name": "teamwork_rate_person_skill",
+      "group": "Skills",
+      "access": "write",
+      "curated": false,
+      "summary": "Rate a person for a skill."
+    },
+    {
+      "name": "teamwork_list_webhooks",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all Webhooks."
+    },
+    {
+      "name": "teamwork_list_all_calendar_events",
+      "group": "Calendar events",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all calendar events."
+    },
+    {
+      "name": "teamwork_v1_delete_tag",
+      "group": "Tags",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a Single Tag."
+    },
+    {
+      "name": "teamwork_move_board_column_card",
+      "group": "Boards",
+      "access": "write",
+      "curated": false,
+      "summary": "Move a Card."
+    },
+    {
+      "name": "teamwork_update_comment",
+      "group": "Comments",
+      "access": "write",
+      "curated": false,
+      "summary": "Updating a Comment."
+    },
+    {
+      "name": "teamwork_list_report_financial_trend_totals",
+      "group": "Analytic engine",
+      "access": "read",
+      "curated": false,
+      "summary": "Get per-period financial report totals."
+    },
+    {
+      "name": "teamwork_v1_get_calendar_event",
+      "group": "Calendar event",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an Event."
+    },
+    {
+      "name": "teamwork_list_exchange_rates_for_currency",
+      "group": "Exchange rate",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all exchange rates for a base currency."
+    },
+    {
+      "name": "teamwork_list_task_files",
+      "group": "Files",
+      "access": "read",
+      "curated": false,
+      "summary": "List Files on a Task."
+    },
+    {
+      "name": "teamwork_update_invoice",
+      "group": "Invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a Specific Invoice."
+    },
+    {
+      "name": "teamwork_react_to_message_reply",
+      "group": "Reactions",
+      "access": "write",
+      "curated": false,
+      "summary": "React to a Message Reply."
+    },
+    {
+      "name": "teamwork_v1_get_project_latest_activity",
+      "group": "Activity",
+      "access": "read",
+      "curated": false,
+      "summary": "List Latest Activity for a Specific Project."
+    },
+    {
+      "name": "teamwork_update_custom_report",
+      "group": "Custom reports",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a custom report."
+    },
+    {
+      "name": "teamwork_update_job_role_cost_rate",
+      "group": "Job roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Set cost rates for a job role."
+    },
+    {
+      "name": "teamwork_v1_list_message_replies",
+      "group": "Message replies",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve Replies to a Message."
+    },
+    {
+      "name": "teamwork_create_project_category",
+      "group": "Everything else",
+      "access": "write",
+      "curated": false,
+      "summary": "Creating Project Categories."
+    },
+    {
+      "name": "teamwork_get_report_company_time",
+      "group": "Time tracking",
+      "access": "read",
+      "curated": false,
+      "summary": "Get all time entries, grouped by company ID."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Task created",
+      "description": "A task is added to any project this person can see."
+    },
+    {
+      "label": "Task updated",
+      "description": "A task's details, dates, assignees or status change."
+    },
+    {
+      "label": "Task completed",
+      "description": "A task is marked complete."
+    },
+    {
+      "label": "Milestone updated",
+      "description": "A milestone is added or changed."
+    },
+    {
+      "label": "Time logged",
+      "description": "A time entry is added or changed."
+    },
+    {
+      "label": "Message posted",
+      "description": "A message is posted on a project's board."
+    },
+    {
+      "label": "Comment posted",
+      "description": "Someone comments on a task, message, file or notebook."
+    },
+    {
+      "label": "Project updated",
+      "description": "A project's details or status change."
+    },
+    {
+      "label": "Project created",
+      "description": "A new project appears on the site."
+    },
+    {
+      "label": "Person added",
+      "description": "Someone new joins the site."
+    }
+  ],
+  "fields": [
+    {
+      "label": "API key",
+      "required": true
+    },
+    {
+      "label": "Site address",
+      "required": false
+    }
+  ],
+  "docsUrl": "https://support.teamwork.com/projects/your-profile/locating-your-api-key",
+  "prompts": [
+    {
+      "prompt": "What is overdue on my plate, and in which projects?",
+      "tools": [
+        "list_my_tasks"
+      ],
+      "answer": "You have 6 overdue tasks. Three are in Website redesign (homepage QA, copy review and nav update), two in Q4 Marketing and one in Client Onboarding. The oldest is nav update, due November 29."
+    },
+    {
+      "prompt": "Add a task to the Launch list in Website redesign, assign it to Grace and make it due on Friday",
+      "tools": [
+        "add_task"
+      ],
+      "answer": "Done. The task has been added to the Launch list in Website redesign, assigned to Grace and due this Friday. It's the 9th task on that list."
+    },
+    {
+      "prompt": "Catch me up on the Website redesign project: lists, milestones, late tasks and who is on it",
+      "tools": [
+        "get_project_overview"
+      ],
+      "answer": "Website redesign is 68% complete with 12 members. Four tasks are late, including homepage QA and copy review. Milestones are Design sign off (done), Dev freeze (December 14) and Launch (December 20)."
+    },
+    {
+      "prompt": "Log an hour and a half on this task for today's client call, as billable",
+      "tools": [
+        "log_time"
+      ]
+    },
+    {
+      "prompt": "How many hours did the team log on the Acme project this month, and how much of it is billable?",
+      "tools": [
+        "get_project_time_total",
+        "list_project_time_entries"
+      ]
+    },
+    {
+      "prompt": "Summarize this task's comments and subtasks, then mark it complete",
+      "tools": [
+        "get_task_details",
+        "complete_task"
+      ]
+    },
+    {
+      "prompt": "Attach this brief to the task and tell the assignee in a comment",
+      "tools": [
+        "upload_file",
+        "create_task_comment"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Teamwork?",
+      "a": "Yes. Awwtomation hosts a Teamwork MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Teamwork to Claude?",
+      "a": "Connect Teamwork in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Teamwork with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Teamwork. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Teamwork?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What does Awwtomation need to connect Teamwork?",
+      "a": "One API key. In Teamwork click your avatar, then Edit my details, open API & Mobile, click Show your token and copy the Key. Paste it into Awwtomation, which stores it encrypted and finds your site from the key. The key never reaches your AI client."
+    },
+    {
+      "q": "My site is hosted in the EU. Do I need to set anything?",
+      "a": "No. Awwtomation checks Teamwork's US and EU sign-in services and uses the address your key belongs to. If it ever cannot find your site, enter the address from your browser, such as acme.eu.teamwork.com, under More options."
+    },
+    {
+      "q": "Can the AI see more than I can?",
+      "a": "No. Calls run as you, so the AI sees the projects you can see and is refused anything your role does not allow. Features your Teamwork plan does not include are refused by Teamwork too."
+    }
+  ]
+}

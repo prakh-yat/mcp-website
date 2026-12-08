@@ -1,0 +1,681 @@
+{
+  "slug": "lemon-squeezy",
+  "name": "Lemon Squeezy",
+  "logo": "/connections/lemon-squeezy.svg",
+  "category": "pay",
+  "categoryLabel": "Payments & finance",
+  "color": "#bf8600",
+  "seoTitle": "Lemon Squeezy MCP Server: Connect to Claude & ChatGPT",
+  "description": "Hosted Lemon Squeezy MCP server for Claude, ChatGPT and Cursor. Orders, refunds, subscriptions, customers, discount codes. Read-only to start, free plan.",
+  "h1": "Lemon Squeezy MCP server",
+  "tagline": "Orders, refunds, subscriptions, customers, discount codes, license keys and checkout links for one Lemon Squeezy store.",
+  "heroSub": "See what sold this month, refund an order, pause or upgrade a subscription, look up a customer by email, check a license key or send a checkout link, all in the store you pick when you connect.",
+  "answer": "Yes, Lemon Squeezy works with MCP. Connect Lemon Squeezy to Awwtomation with the API key or token Lemon Squeezy issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 72 Lemon Squeezy tools, read-only until you allow writes.",
+  "intro": [
+    "Every endpoint of the Lemon Squeezy API is here, from products, variants and prices to usage records, webhooks and affiliates, with everyday sales, refund, subscription and license tools loaded first and the rest one search away.",
+    "Teams use it to reconcile money in and money out without switching tabs: the assistant reads Lemon Squeezy, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "In Lemon Squeezy, open Settings, then API, create a key named Awwtomation and copy it, with test mode off for your real sales. Paste the key and pick the store this connection is for. There is no app to register and no approval to wait for.",
+  "boundaryStep": "Refunds, plan changes, cancellations, discount codes and webhooks take effect the moment the AI calls them, and a live key touches real customers. Each connection reaches only its own store; keep reporting teammates on read-only, or connect a test mode key first.",
+  "stats": {
+    "tools": 72,
+    "read": 51,
+    "write": 21,
+    "groups": 22,
+    "triggers": 19
+  },
+  "groups": [
+    "Customers",
+    "Subscriptions",
+    "Discounts",
+    "License keys",
+    "Webhooks",
+    "Orders",
+    "Subscription invoices",
+    "Subscription items",
+    "Checkouts",
+    "License API",
+    "Usage records",
+    "Variants"
+  ],
+  "tools": [
+    {
+      "name": "lemon_squeezy_cancel_subscription",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": true,
+      "summary": "Cancel a subscription."
+    },
+    {
+      "name": "lemon_squeezy_change_subscription_plan",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": true,
+      "summary": "Upgrade or downgrade a subscription to another variant (plan)."
+    },
+    {
+      "name": "lemon_squeezy_customer_overview",
+      "group": "Customers",
+      "access": "read",
+      "curated": true,
+      "summary": "Everything about one customer in one call, by email or customer_id: the customer record, their newest orders (number, status, total, product, receipt link), subscriptions (status, plan, renews_at, portal link) and license keys."
+    },
+    {
+      "name": "lemon_squeezy_get_customer",
+      "group": "Customers",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one customer by id."
+    },
+    {
+      "name": "lemon_squeezy_get_subscription",
+      "group": "Subscriptions",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one subscription by id."
+    },
+    {
+      "name": "lemon_squeezy_list_customer_orders",
+      "group": "Customers",
+      "access": "read",
+      "curated": true,
+      "summary": "List every order one customer placed, newest first (the orders list cannot filter by customer)."
+    },
+    {
+      "name": "lemon_squeezy_list_customers",
+      "group": "Customers",
+      "access": "read",
+      "curated": true,
+      "summary": "List customers, newest first: name, email, status (email marketing), city, region, country, total_revenue_currency and mrr in cents, and customer portal URLs."
+    },
+    {
+      "name": "lemon_squeezy_list_subscriptions",
+      "group": "Subscriptions",
+      "access": "read",
+      "curated": true,
+      "summary": "List subscriptions, newest first: user_name, user_email, product_name, variant_name, status (on_trial, active, paused, past_due, unpaid, cancelled, expired), renews_at, ends_at, trial_ends_at, card_brand, pause, and the customer portal and update-payment URLs."
+    },
+    {
+      "name": "lemon_squeezy_pause_subscription",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": true,
+      "summary": "Pause payment collection on a subscription."
+    },
+    {
+      "name": "lemon_squeezy_resume_subscription",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": true,
+      "summary": "Undo a cancellation: a cancelled subscription still inside its grace period (before ends_at) goes back to renewing."
+    },
+    {
+      "name": "lemon_squeezy_unpause_subscription",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": true,
+      "summary": "Restart payment collection on a paused subscription."
+    },
+    {
+      "name": "lemon_squeezy_create_discount",
+      "group": "Discounts",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a discount code in the connected store."
+    },
+    {
+      "name": "lemon_squeezy_create_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": true,
+      "summary": "Send the store's events to an https URL."
+    },
+    {
+      "name": "lemon_squeezy_delete_discount",
+      "group": "Discounts",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete a discount code."
+    },
+    {
+      "name": "lemon_squeezy_list_discounts",
+      "group": "Discounts",
+      "access": "read",
+      "curated": true,
+      "summary": "List discount codes, newest first: name, code, amount with amount_type (percent: 10 = 10%, fixed: cents), status, duration, max_redemptions, starts_at, expires_at."
+    },
+    {
+      "name": "lemon_squeezy_list_license_keys",
+      "group": "License keys",
+      "access": "read",
+      "curated": true,
+      "summary": "List license keys, newest first: key, key_short, user_email, status (inactive, active, expired, disabled), activation_limit, instances_count, expires_at, product and order ids."
+    },
+    {
+      "name": "lemon_squeezy_list_webhooks",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": true,
+      "summary": "List the store's webhooks: url, events, last_sent_at, test_mode."
+    },
+    {
+      "name": "lemon_squeezy_update_license_key",
+      "group": "License keys",
+      "access": "write",
+      "curated": true,
+      "summary": "Change a license key: activation_limit (a number, or null for unlimited), expires_at (ISO date-time, or null for never) or disabled (true blocks it, false re-enables it)."
+    },
+    {
+      "name": "lemon_squeezy_generate_order_invoice",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "Make a downloadable PDF invoice for an order with the buyer's billing details."
+    },
+    {
+      "name": "lemon_squeezy_get_order",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one order by id."
+    },
+    {
+      "name": "lemon_squeezy_list_orders",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "List orders, newest first: order_number, user_name, user_email, status (pending, failed, paid, refunded, partial_refund, fraudulent), total and total_formatted (cents, in the order's currency), total_usd, refunded_amount, first_order_item (product and variant) and the receipt URL."
+    },
+    {
+      "name": "lemon_squeezy_list_subscription_invoices",
+      "group": "Subscription invoices",
+      "access": "read",
+      "curated": true,
+      "summary": "List subscription invoices (each billing of a subscription), newest first: billing_reason (initial, renewal, updated), status (pending, paid, void, refunded, partial_refund), total and total_formatted in cents, total_usd, refunded_amount, user_email, card_brand and the invoice URL."
+    },
+    {
+      "name": "lemon_squeezy_refund_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Refund an order in full, or partly with amount in CENTS of the order's currency."
+    },
+    {
+      "name": "lemon_squeezy_refund_subscription_invoice",
+      "group": "Subscription invoices",
+      "access": "write",
+      "curated": true,
+      "summary": "Refund one subscription payment in full, or partly with amount in CENTS."
+    },
+    {
+      "name": "lemon_squeezy_create_checkout",
+      "group": "Checkouts",
+      "access": "write",
+      "curated": true,
+      "summary": "Make a checkout link for a variant to send to a buyer (returns url)."
+    },
+    {
+      "name": "lemon_squeezy_list_variants",
+      "group": "Variants",
+      "access": "read",
+      "curated": true,
+      "summary": "List a product's variants (the options a buyer picks: plans, tiers, license lengths) with name, status, sort, has_license_keys and license settings."
+    },
+    {
+      "name": "lemon_squeezy_validate_license_key",
+      "group": "License API",
+      "access": "read",
+      "curated": true,
+      "summary": "Check a license key string (as a customer pastes it): valid true or false, the error reason, status, activation_limit and activation_usage, expires_at, and meta with the product, variant, order and customer."
+    },
+    {
+      "name": "lemon_squeezy_get_product",
+      "group": "Products",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one product by id."
+    },
+    {
+      "name": "lemon_squeezy_get_store",
+      "group": "Stores",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the connected store: name, slug, domain, url, country, currency, plan, total_sales, total_revenue, thirty_day_sales and thirty_day_revenue (revenue in cents of USD)."
+    },
+    {
+      "name": "lemon_squeezy_list_affiliates",
+      "group": "Affiliates",
+      "access": "read",
+      "curated": true,
+      "summary": "List the store's affiliates, newest first: user_name, user_email, share_domain, status (active, pending, disabled), application_note, products, total_earnings and unpaid_earnings in cents."
+    },
+    {
+      "name": "lemon_squeezy_list_products",
+      "group": "Products",
+      "access": "read",
+      "curated": true,
+      "summary": "List the store's products in name order: name, status (draft or published), price and price_formatted (cents), from_price/to_price, buy_now_url, pay_what_you_want."
+    },
+    {
+      "name": "lemon_squeezy_sales_summary",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Total sales over a date range: order count by status, gross, refunds, net and tax (in USD and per currency, integer cents plus formatted USD), subscription renewal payments, and the top products."
+    },
+    {
+      "name": "lemon_squeezy_create_customer",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a customer in the connected store."
+    },
+    {
+      "name": "lemon_squeezy_list_customer_license_keys",
+      "group": "Customers",
+      "access": "read",
+      "curated": false,
+      "summary": "List the license keys one customer owns, with status, activation_limit, instances_count and expires_at."
+    },
+    {
+      "name": "lemon_squeezy_list_customer_subscriptions",
+      "group": "Customers",
+      "access": "read",
+      "curated": false,
+      "summary": "List one customer's subscriptions with status, plan (product_name, variant_name), renews_at and ends_at."
+    },
+    {
+      "name": "lemon_squeezy_update_customer",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a customer's name, email, city, region or country, or archive them (status: archived stops marketing emails)."
+    },
+    {
+      "name": "lemon_squeezy_update_subscription",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a subscription: switch plan (variant_id), pause or unpause payment collection, cancel or resume (cancelled), move the trial end (trial_ends_at) or the billing day."
+    },
+    {
+      "name": "lemon_squeezy_delete_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a webhook."
+    },
+    {
+      "name": "lemon_squeezy_get_discount",
+      "group": "Discounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one discount by id."
+    },
+    {
+      "name": "lemon_squeezy_get_license_key",
+      "group": "License keys",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one license key by its numeric id."
+    },
+    {
+      "name": "lemon_squeezy_get_license_key_instance",
+      "group": "License keys",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one license key activation by its numeric id."
+    },
+    {
+      "name": "lemon_squeezy_get_webhook",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one webhook by id."
+    },
+    {
+      "name": "lemon_squeezy_list_discount_variants",
+      "group": "Discounts",
+      "access": "read",
+      "curated": false,
+      "summary": "List the variants a discount is limited to (empty when it applies to every product)."
+    },
+    {
+      "name": "lemon_squeezy_list_license_key_instances",
+      "group": "License keys",
+      "access": "read",
+      "curated": false,
+      "summary": "List the activations (instances: identifier and name) of a license key."
+    },
+    {
+      "name": "lemon_squeezy_update_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a webhook's url, events (the full new list) or secret."
+    },
+    {
+      "name": "lemon_squeezy_generate_subscription_invoice",
+      "group": "Subscription invoices",
+      "access": "read",
+      "curated": false,
+      "summary": "Make a downloadable PDF invoice for one subscription payment with the buyer's billing details."
+    },
+    {
+      "name": "lemon_squeezy_get_subscription_invoice",
+      "group": "Subscription invoices",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one subscription invoice by id."
+    },
+    {
+      "name": "lemon_squeezy_get_subscription_item",
+      "group": "Subscription items",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one subscription item by id."
+    },
+    {
+      "name": "lemon_squeezy_get_subscription_item_current_usage",
+      "group": "Subscription items",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the usage reported so far in the current billing period of an usage-based subscription item: period_start, period_end, quantity, interval_unit and interval_quantity."
+    },
+    {
+      "name": "lemon_squeezy_list_subscription_items",
+      "group": "Subscription items",
+      "access": "read",
+      "curated": false,
+      "summary": "List the items of a subscription."
+    },
+    {
+      "name": "lemon_squeezy_update_subscription_item",
+      "group": "Subscription items",
+      "access": "write",
+      "curated": false,
+      "summary": "Change the seat count (quantity) of a quantity-based subscription."
+    },
+    {
+      "name": "lemon_squeezy_activate_license_key",
+      "group": "License API",
+      "access": "write",
+      "curated": false,
+      "summary": "Activate a license key on a new device or site."
+    },
+    {
+      "name": "lemon_squeezy_create_usage_record",
+      "group": "Usage records",
+      "access": "write",
+      "curated": false,
+      "summary": "Report usage for an usage-based subscription item (billed at the end of the period)."
+    },
+    {
+      "name": "lemon_squeezy_deactivate_license_key",
+      "group": "License API",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove one activation from a license key, freeing it for another device."
+    },
+    {
+      "name": "lemon_squeezy_get_checkout",
+      "group": "Checkouts",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one checkout by id."
+    },
+    {
+      "name": "lemon_squeezy_get_usage_record",
+      "group": "Usage records",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one usage record by id."
+    },
+    {
+      "name": "lemon_squeezy_get_variant",
+      "group": "Variants",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one variant by id."
+    },
+    {
+      "name": "lemon_squeezy_get_variant_current_price",
+      "group": "Variants",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the price a variant is sold at now: category (one_time, subscription, lead_magnet, pwyw), scheme (standard, package, graduated, volume), unit_price in cents, renewal_interval_unit/quantity, trial and setup fee."
+    },
+    {
+      "name": "lemon_squeezy_list_checkouts",
+      "group": "Checkouts",
+      "access": "read",
+      "curated": false,
+      "summary": "List checkout links made through the API, newest first: url, custom_price, expires_at, test_mode and their options."
+    },
+    {
+      "name": "lemon_squeezy_list_usage_records",
+      "group": "Usage records",
+      "access": "read",
+      "curated": false,
+      "summary": "List usage reported for an usage-based subscription item, newest first."
+    },
+    {
+      "name": "lemon_squeezy_get_affiliate",
+      "group": "Affiliates",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one affiliate by id."
+    },
+    {
+      "name": "lemon_squeezy_get_discount_redemption",
+      "group": "Discount redemptions",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one discount redemption by id."
+    },
+    {
+      "name": "lemon_squeezy_get_file",
+      "group": "Files",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one file by id with a fresh signed download_url (valid for an hour)."
+    },
+    {
+      "name": "lemon_squeezy_get_order_item",
+      "group": "Order items",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one order item by id."
+    },
+    {
+      "name": "lemon_squeezy_get_price",
+      "group": "Prices",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one price by id."
+    },
+    {
+      "name": "lemon_squeezy_list_discount_redemptions",
+      "group": "Discount redemptions",
+      "access": "read",
+      "curated": false,
+      "summary": "List the times a discount was used: discount_code, discount_amount (cents or percent per amount_type), order_id."
+    },
+    {
+      "name": "lemon_squeezy_list_files",
+      "group": "Files",
+      "access": "read",
+      "curated": false,
+      "summary": "List the downloadable files attached to a variant: name, size, size_formatted, version and a signed download_url that expires after an hour."
+    },
+    {
+      "name": "lemon_squeezy_list_order_items",
+      "group": "Order items",
+      "access": "read",
+      "curated": false,
+      "summary": "List order line items."
+    },
+    {
+      "name": "lemon_squeezy_list_prices",
+      "group": "Prices",
+      "access": "read",
+      "curated": false,
+      "summary": "List a variant's prices, newest first (the current one plus earlier ones that existing subscriptions may still pay)."
+    },
+    {
+      "name": "lemon_squeezy_list_stores",
+      "group": "Stores",
+      "access": "read",
+      "curated": false,
+      "summary": "List the store this connection is bound to."
+    },
+    {
+      "name": "lemon_squeezy_get_authenticated_user",
+      "group": "Users",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the Lemon Squeezy user the API key belongs to: name, email, avatar."
+    },
+    {
+      "name": "lemon_squeezy_list_related_resources",
+      "group": "Related",
+      "access": "read",
+      "curated": false,
+      "summary": "Follow any documented relationship of a record (the API's nested queries), e.g. resourceType orders + relationship license-keys, subscriptions + subscription-invoices, variants + files, subscription-items + usage-records."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "New order",
+      "description": "A buyer completes a purchase in your store."
+    },
+    {
+      "label": "Order refunded",
+      "description": "An order is refunded in full or in part."
+    },
+    {
+      "label": "Customer updated",
+      "description": "A customer's details or email preferences change."
+    },
+    {
+      "label": "New subscription",
+      "description": "A buyer starts a subscription."
+    },
+    {
+      "label": "Subscription changed",
+      "description": "Anything about a subscription changes: plan, status, renewal date or payment method."
+    },
+    {
+      "label": "Subscription cancelled",
+      "description": "A customer or you cancel a subscription; it runs until the end of the paid period."
+    },
+    {
+      "label": "Subscription resumed",
+      "description": "A cancelled subscription is resumed before it ends."
+    },
+    {
+      "label": "Subscription ended",
+      "description": "A subscription ends after a cancellation or after failed payments."
+    },
+    {
+      "label": "Subscription paused",
+      "description": "Payment collection on a subscription is paused."
+    },
+    {
+      "label": "Subscription unpaused",
+      "description": "Payment collection on a paused subscription starts again."
+    },
+    {
+      "label": "Subscription payment received",
+      "description": "A subscription payment goes through, first or renewal."
+    },
+    {
+      "label": "Subscription payment failed",
+      "description": "A renewal payment fails and the subscription goes past due."
+    }
+  ],
+  "fields": [
+    {
+      "label": "API key",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://docs.lemonsqueezy.com/api",
+  "prompts": [
+    {
+      "prompt": "How much did my Lemon Squeezy store make last month after refunds, and which products sold best?",
+      "tools": [
+        "sales_summary"
+      ],
+      "answer": "Last month you made $9,420 after refunds, with $380 refunded. Best sellers were Notion Dashboard Pro at $4,100, the Design Starter Kit at $2,650 and the Icon Pack at $1,490."
+    },
+    {
+      "prompt": "Refund order #1042 in full and tell me what was bought",
+      "tools": [
+        "list_orders",
+        "get_order",
+        "refund_order"
+      ],
+      "answer": "Done. Order #1042 is refunded in full at $59. It was one Design Starter Kit license bought by Marcus on the 18th."
+    },
+    {
+      "prompt": "Which subscriptions are past due, and who are those customers?",
+      "tools": [
+        "list_subscriptions",
+        "customer_overview"
+      ],
+      "answer": "3 subscriptions are past due. They belong to Elena Ortiz at $29 a month, Tom Reyes at $29 and Sam Webb at $79. All three failed their latest card charge."
+    },
+    {
+      "prompt": "Create a 20% off code SPRING20 for the Pro plan that expires on Sunday",
+      "tools": [
+        "list_products",
+        "create_discount"
+      ]
+    },
+    {
+      "prompt": "Is this license key valid, and how many activations does it have left?",
+      "tools": [
+        "validate_license_key",
+        "list_license_key_instances"
+      ]
+    },
+    {
+      "prompt": "Make a checkout link for the Team plan with jane@example.com filled in",
+      "tools": [
+        "list_products",
+        "create_checkout"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Lemon Squeezy?",
+      "a": "Yes. Awwtomation hosts a Lemon Squeezy MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Lemon Squeezy to Claude?",
+      "a": "Connect Lemon Squeezy in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Lemon Squeezy with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Lemon Squeezy. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Lemon Squeezy?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What does Awwtomation need to connect Lemon Squeezy?",
+      "a": "One API key. In your Lemon Squeezy dashboard open Settings, then API, create a key and copy it straight away, because it is shown only once. Paste it into Awwtomation, then choose which of your stores the connection is for. There is no OAuth app, redirect URL or review, and the key is stored encrypted and used only on Awwtomation's servers."
+    },
+    {
+      "q": "Can I connect more than one Lemon Squeezy store?",
+      "a": "Yes. After the key is checked, Awwtomation lists every store it reaches and you put each one in its own workspace, because each store has its own currency, products and payouts. A connection only ever reaches its own store: a request that names an order, customer or subscription from another store is refused before anything is sent."
+    },
+    {
+      "q": "Does it work with a test mode key?",
+      "a": "Yes. A key made while test mode is on sees only test orders, subscriptions and customers, which is a safe way to watch what an agent does. Make a key with test mode off for your real sales. Awwtomation shows which kind you connected, and keys expire a year after they are made."
+    }
+  ]
+}

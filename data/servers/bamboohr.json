@@ -1,0 +1,1165 @@
+{
+  "slug": "bamboohr",
+  "name": "BambooHR",
+  "logo": "/connections/bamboo-hr.webp",
+  "category": "ops",
+  "categoryLabel": "Operations",
+  "color": "#5fa318",
+  "seoTitle": "BambooHR MCP Server: Connect BambooHR to Claude & ChatGPT",
+  "description": "BambooHR MCP server for Claude and ChatGPT. Employee records, time off balances, timesheets, job applicants and performance goals from one HR account.",
+  "h1": "BambooHR MCP server",
+  "tagline": "Employee records, time off balances, timesheets, job applicants and performance goals from one HR account.",
+  "heroSub": "Pull the employee directory, check who's out, approve or deny time off requests, add training records, and move candidates through the hiring pipeline, without opening the HR tab.",
+  "answer": "Yes, BambooHR works with MCP. Connect BambooHR to Awwtomation with the API key or token BambooHR issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 142 BambooHR tools, read-only until you allow writes.",
+  "intro": [
+    "Every read and write call across employees, time off, time tracking, hiring, goals and reporting, plus the record changes you can watch for.",
+    "Teams use it to keep projects, people and schedules moving without switching tabs: the assistant reads BambooHR, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "Paste your Company subdomain and an API key from BambooHR (click your name in the lower-left of any page → API Keys → Add New Key). No OAuth app or client secret, and the key scopes the connection to that one company.",
+  "boundaryStep": "Pay and job info edits, time off request status changes and application status changes all run as soon as the AI calls them. Tick BambooHR on the Awwtomation consent screen only for clients that should see HR data, and keep headcount-reporting teammates on read-only.",
+  "stats": {
+    "tools": 142,
+    "read": 66,
+    "write": 76,
+    "groups": 12,
+    "triggers": 15
+  },
+  "groups": [
+    "Time tracking",
+    "Goals",
+    "Training",
+    "Employees",
+    "Time off",
+    "Applicant tracking",
+    "Files",
+    "Reports",
+    "Meta",
+    "Benefits payroll",
+    "Webhooks",
+    "Employee tables"
+  ],
+  "tools": [
+    {
+      "name": "bamboohr_create_goal",
+      "group": "Goals",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a goal for an employee (201 returns the goal)."
+    },
+    {
+      "name": "bamboohr_list_employee_goals",
+      "group": "Goals",
+      "access": "read",
+      "curated": true,
+      "summary": "List an employee's performance goals (returns {goals:[...]})."
+    },
+    {
+      "name": "bamboohr_update_goal",
+      "group": "Goals",
+      "access": "write",
+      "curated": true,
+      "summary": "Update a goal (v1)."
+    },
+    {
+      "name": "bamboohr_create_employee_training_record",
+      "group": "Training",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a new training record for the specified employee (employeeId is a PATH param, not a body field)."
+    },
+    {
+      "name": "bamboohr_list_employee_training_records",
+      "group": "Training",
+      "access": "read",
+      "curated": true,
+      "summary": "List all training records for a specific employee."
+    },
+    {
+      "name": "bamboohr_list_training_types",
+      "group": "Training",
+      "access": "read",
+      "curated": true,
+      "summary": "List all training types configured for the company."
+    },
+    {
+      "name": "bamboohr_add_employee",
+      "group": "Employees",
+      "access": "write",
+      "curated": true,
+      "summary": "Create (add) a new employee."
+    },
+    {
+      "name": "bamboohr_get_changed_employees",
+      "group": "Employees",
+      "access": "read",
+      "curated": true,
+      "summary": "List employee IDs that changed since a timestamp."
+    },
+    {
+      "name": "bamboohr_get_employee",
+      "group": "Employees",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a single employee by ID."
+    },
+    {
+      "name": "bamboohr_get_employee_directory",
+      "group": "Employees",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the company employee directory: all employees the caller can see, with the set of fields enabled for the directory."
+    },
+    {
+      "name": "bamboohr_list_employees",
+      "group": "Employees",
+      "access": "read",
+      "curated": true,
+      "summary": "List employees as a cursor-paginated collection."
+    },
+    {
+      "name": "bamboohr_update_employee",
+      "group": "Employees",
+      "access": "write",
+      "curated": true,
+      "summary": "Update an existing employee (partial/PATCH-style)."
+    },
+    {
+      "name": "bamboohr_add_time_off_request",
+      "group": "Time off",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a time off request for an employee (PUT, no trailing slash)."
+    },
+    {
+      "name": "bamboohr_change_time_off_request_status",
+      "group": "Time off",
+      "access": "write",
+      "curated": true,
+      "summary": "Update (approve/deny/cancel) the status of an existing time off request (PUT)."
+    },
+    {
+      "name": "bamboohr_estimate_time_off_balance",
+      "group": "Time off",
+      "access": "read",
+      "curated": true,
+      "summary": "Estimate/calculate an employee's time off balances as of a date (the 'calculator' / future-balance projection)."
+    },
+    {
+      "name": "bamboohr_get_whos_out",
+      "group": "Time off",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a date-sorted list of who is out (employee time off) plus company holidays for a period."
+    },
+    {
+      "name": "bamboohr_list_time_off_requests",
+      "group": "Time off",
+      "access": "read",
+      "curated": true,
+      "summary": "List time off requests overlapping a date window."
+    },
+    {
+      "name": "bamboohr_change_application_status",
+      "group": "Applicant tracking",
+      "access": "write",
+      "curated": true,
+      "summary": "Update the status of a job application."
+    },
+    {
+      "name": "bamboohr_get_application",
+      "group": "Applicant tracking",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the full details of a single job application by ID: applicant info (name, contact, address, education, social profiles), job/position details, status with full change history, custom questions and answers, attachments metadata (resume, cover letter as file IDs), application history, ratings, comments, emails, events, references, and desired salary."
+    },
+    {
+      "name": "bamboohr_get_custom_report_by_id",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Execute a saved custom report by its integer id and return its data using the report's configured fields and filters."
+    },
+    {
+      "name": "bamboohr_list_applications",
+      "group": "Applicant tracking",
+      "access": "read",
+      "curated": true,
+      "summary": "List job applications (candidates) in the ATS."
+    },
+    {
+      "name": "bamboohr_list_company_files",
+      "group": "Files",
+      "access": "read",
+      "curated": true,
+      "summary": "List all company file categories and the file metadata within each that the caller may see."
+    },
+    {
+      "name": "bamboohr_list_custom_reports",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "List saved custom reports available in the account."
+    },
+    {
+      "name": "bamboohr_list_datasets",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "DEPRECATED v1."
+    },
+    {
+      "name": "bamboohr_list_employee_files",
+      "group": "Files",
+      "access": "read",
+      "curated": true,
+      "summary": "List an employee's file categories and the file metadata within each."
+    },
+    {
+      "name": "bamboohr_list_jobs",
+      "group": "Applicant tracking",
+      "access": "read",
+      "curated": true,
+      "summary": "List job opening summaries from the ATS."
+    },
+    {
+      "name": "bamboohr_query_dataset",
+      "group": "Reports",
+      "access": "write",
+      "curated": true,
+      "summary": "DEPRECATED v1 (v2 successor is POST /api/v2/datasets/{datasetName}/data, outside the /v1/ base, see notes)."
+    },
+    {
+      "name": "bamboohr_list_fields",
+      "group": "Meta",
+      "access": "read",
+      "curated": true,
+      "summary": "List every employee field available in the account (standard + custom)."
+    },
+    {
+      "name": "bamboohr_list_tables",
+      "group": "Meta",
+      "access": "read",
+      "curated": true,
+      "summary": "List the tabular (history-table) fields available in the account, e.g. jobInfo, compensation, employmentStatus."
+    },
+    {
+      "name": "bamboohr_list_time_off_policies",
+      "group": "Meta",
+      "access": "read",
+      "curated": true,
+      "summary": "List the time off policies configured in the account, each with its id, associated time-off type id, name, and accrual/eligibility configuration."
+    },
+    {
+      "name": "bamboohr_list_time_off_types",
+      "group": "Meta",
+      "access": "read",
+      "curated": true,
+      "summary": "List the time off types configured in the account (e.g. Vacation, Sick), each with its id, name, units (hours/days), icon, and color (hex, e.g. '4aada4')."
+    },
+    {
+      "name": "bamboohr_create_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a new event-based (permissioned) webhook."
+    },
+    {
+      "name": "bamboohr_list_webhook_monitor_fields",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": true,
+      "summary": "List the employee fields that can be monitored by a webhook (used to choose monitorFields when creating/updating)."
+    },
+    {
+      "name": "bamboohr_list_webhooks",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": true,
+      "summary": "List all webhooks owned by the authenticated API user (event-based / permissioned webhooks)."
+    },
+    {
+      "name": "bamboohr_add_employee_table_row",
+      "group": "Employee tables",
+      "access": "write",
+      "curated": true,
+      "summary": "Add (append) a new row to a tabular employee data table by submitting field name/value pairs (JSON or XML)."
+    },
+    {
+      "name": "bamboohr_get_employee_table_rows",
+      "group": "Employee tables",
+      "access": "read",
+      "curated": true,
+      "summary": "Get all rows of a tabular (two-dimensional / time-series) employee data table for one employee."
+    },
+    {
+      "name": "bamboohr_update_employee_table_row",
+      "group": "Employee tables",
+      "access": "write",
+      "curated": true,
+      "summary": "Update an existing row in a tabular employee data table by submitting the field name/value pairs to change (JSON or XML)."
+    },
+    {
+      "name": "bamboohr_add_hour_record",
+      "group": "Time tracking",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a single time tracking hour record (legacy Hours API)."
+    },
+    {
+      "name": "bamboohr_adjust_hour_record",
+      "group": "Time tracking",
+      "access": "write",
+      "curated": false,
+      "summary": "Adjust/edit an existing time tracking hour record (legacy Hours API)."
+    },
+    {
+      "name": "bamboohr_assign_employees_break_policy",
+      "group": "Time tracking",
+      "access": "write",
+      "curated": false,
+      "summary": "Assign (add) employees to a break policy without removing existing assignments."
+    },
+    {
+      "name": "bamboohr_bulk_upsert_hour_records",
+      "group": "Time tracking",
+      "access": "write",
+      "curated": false,
+      "summary": "Bulk add/edit time tracking hour records (legacy Hours API)."
+    },
+    {
+      "name": "bamboohr_clock_in",
+      "group": "Time tracking",
+      "access": "write",
+      "curated": false,
+      "summary": "Clock in an employee (Time Tracking add-on timesheets)."
+    },
+    {
+      "name": "bamboohr_clock_out",
+      "group": "Time tracking",
+      "access": "write",
+      "curated": false,
+      "summary": "Clock out a currently clocked-in employee (Time Tracking add-on timesheets)."
+    },
+    {
+      "name": "bamboohr_create_break",
+      "group": "Time tracking",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new break and associate it with the specified break policy."
+    },
+    {
+      "name": "bamboohr_create_break_policy",
+      "group": "Time tracking",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a break policy."
+    },
+    {
+      "name": "bamboohr_create_break_policy_suggestions",
+      "group": "Time tracking",
+      "access": "write",
+      "curated": false,
+      "summary": "Generate AI break-policy recommendations."
+    },
+    {
+      "name": "bamboohr_create_project",
+      "group": "Time tracking",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a time tracking project."
+    },
+    {
+      "name": "bamboohr_create_project_task",
+      "group": "Time tracking",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new task on the specified time tracking project."
+    },
+    {
+      "name": "bamboohr_create_shift_differential",
+      "group": "Time tracking",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a time tracking shift differential."
+    },
+    {
+      "name": "bamboohr_delete_break",
+      "group": "Time tracking",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a time tracking break by its UUID."
+    },
+    {
+      "name": "bamboohr_delete_break_policy",
+      "group": "Time tracking",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a break policy by its UUID."
+    },
+    {
+      "name": "bamboohr_delete_clock_entries",
+      "group": "Time tracking",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete one or more timesheet clock entries by ID (Time Tracking add-on)."
+    },
+    {
+      "name": "bamboohr_delete_hour_entries",
+      "group": "Time tracking",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete one or more timesheet hour entries by ID (Time Tracking add-on)."
+    },
+    {
+      "name": "bamboohr_delete_hour_record",
+      "group": "Time tracking",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a time tracking hour record by its id (legacy Hours API)."
+    },
+    {
+      "name": "bamboohr_delete_project",
+      "group": "Time tracking",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a time tracking project by its ID."
+    },
+    {
+      "name": "bamboohr_delete_project_task",
+      "group": "Time tracking",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a time tracking task by its ID."
+    },
+    {
+      "name": "bamboohr_delete_shift_differential",
+      "group": "Time tracking",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a time tracking shift differential by its ID."
+    },
+    {
+      "name": "bamboohr_get_break",
+      "group": "Time tracking",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a single time tracking break by its UUID."
+    },
+    {
+      "name": "bamboohr_get_break_policy",
+      "group": "Time tracking",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a single break policy by its UUID."
+    },
+    {
+      "name": "bamboohr_get_hour_record",
+      "group": "Time tracking",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a single time tracking hour record by its ID (legacy Hours API)."
+    },
+    {
+      "name": "bamboohr_get_project",
+      "group": "Time tracking",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a single time tracking project by its ID, including the list of assigned employees."
+    },
+    {
+      "name": "bamboohr_get_project_task",
+      "group": "Time tracking",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a single time tracking task by its ID."
+    },
+    {
+      "name": "bamboohr_get_shift_differential",
+      "group": "Time tracking",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a single time tracking shift differential by its ID."
+    },
+    {
+      "name": "bamboohr_list_break_assessments",
+      "group": "Time tracking",
+      "access": "read",
+      "curated": false,
+      "summary": "List break assessments (paginated)."
+    },
+    {
+      "name": "bamboohr_list_break_policies",
+      "group": "Time tracking",
+      "access": "read",
+      "curated": false,
+      "summary": "List all break policies (paginated)."
+    },
+    {
+      "name": "bamboohr_list_break_policy_breaks",
+      "group": "Time tracking",
+      "access": "read",
+      "curated": false,
+      "summary": "List the breaks belonging to a break policy (paginated)."
+    },
+    {
+      "name": "bamboohr_list_break_policy_employees",
+      "group": "Time tracking",
+      "access": "read",
+      "curated": false,
+      "summary": "List employees assigned to a specific break policy (paginated)."
+    },
+    {
+      "name": "bamboohr_list_employee_break_availabilities",
+      "group": "Time tracking",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve break availability information for an employee."
+    },
+    {
+      "name": "bamboohr_list_employee_break_policies",
+      "group": "Time tracking",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve break policies assigned to a specific employee."
+    },
+    {
+      "name": "bamboohr_list_project_tasks",
+      "group": "Time tracking",
+      "access": "read",
+      "curated": false,
+      "summary": "List tasks for a time tracking project (paginated)."
+    },
+    {
+      "name": "bamboohr_list_projects",
+      "group": "Time tracking",
+      "access": "read",
+      "curated": false,
+      "summary": "List time tracking projects (paginated)."
+    },
+    {
+      "name": "bamboohr_list_shift_differentials",
+      "group": "Time tracking",
+      "access": "read",
+      "curated": false,
+      "summary": "List time tracking shift differentials (paginated)."
+    },
+    {
+      "name": "bamboohr_list_timesheet_entries",
+      "group": "Time tracking",
+      "access": "read",
+      "curated": false,
+      "summary": "List timesheet entries for all employees or a filtered subset within a date range (Time Tracking add-on)."
+    },
+    {
+      "name": "bamboohr_replace_break_policy_breaks",
+      "group": "Time tracking",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace all breaks for a break policy."
+    },
+    {
+      "name": "bamboohr_set_break_policy_employees",
+      "group": "Time tracking",
+      "access": "write",
+      "curated": false,
+      "summary": "Set (replace) the employee assignments for a break policy."
+    },
+    {
+      "name": "bamboohr_store_clock_entries",
+      "group": "Time tracking",
+      "access": "write",
+      "curated": false,
+      "summary": "Bulk create or update timesheet clock entries (Time Tracking add-on)."
+    },
+    {
+      "name": "bamboohr_store_hour_entries",
+      "group": "Time tracking",
+      "access": "write",
+      "curated": false,
+      "summary": "Bulk create or update timesheet hour entries (Time Tracking add-on)."
+    },
+    {
+      "name": "bamboohr_sync_break_policy",
+      "group": "Time tracking",
+      "access": "write",
+      "curated": false,
+      "summary": "Full replacement of a break policy and its related data (breaks and employee assignments)."
+    },
+    {
+      "name": "bamboohr_unassign_employees_break_policy",
+      "group": "Time tracking",
+      "access": "write",
+      "curated": false,
+      "summary": "Unassign the specified employees from a break policy (removes their assignments without affecting the policy or other employees)."
+    },
+    {
+      "name": "bamboohr_update_break",
+      "group": "Time tracking",
+      "access": "write",
+      "curated": false,
+      "summary": "Partially update a time tracking break by its UUID (only provided fields change)."
+    },
+    {
+      "name": "bamboohr_update_break_policy",
+      "group": "Time tracking",
+      "access": "write",
+      "curated": false,
+      "summary": "Partially update a break policy by its UUID (only provided fields change)."
+    },
+    {
+      "name": "bamboohr_update_project",
+      "group": "Time tracking",
+      "access": "write",
+      "curated": false,
+      "summary": "Partially update a time tracking project by ID (only provided fields change)."
+    },
+    {
+      "name": "bamboohr_update_project_task",
+      "group": "Time tracking",
+      "access": "write",
+      "curated": false,
+      "summary": "Partially update a time tracking task by ID (at least one field required)."
+    },
+    {
+      "name": "bamboohr_update_shift_differential",
+      "group": "Time tracking",
+      "access": "write",
+      "curated": false,
+      "summary": "Partially update a time tracking shift differential by ID."
+    },
+    {
+      "name": "bamboohr_close_goal",
+      "group": "Goals",
+      "access": "write",
+      "curated": false,
+      "summary": "Close a goal, moving it to closed status (201 returns the updated goal)."
+    },
+    {
+      "name": "bamboohr_delete_goal_comment",
+      "group": "Goals",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a single comment from a goal."
+    },
+    {
+      "name": "bamboohr_get_can_create_goals",
+      "group": "Goals",
+      "access": "read",
+      "curated": false,
+      "summary": "Check whether the current API user is permitted to create goals for this employee."
+    },
+    {
+      "name": "bamboohr_get_goal_aggregate",
+      "group": "Goals",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a single goal with its full detail in one request: the goal plus its comments, alignment options, and the list of all persons who are shared on the goal or have commented on it."
+    },
+    {
+      "name": "bamboohr_get_goal_alignment_options",
+      "group": "Goals",
+      "access": "read",
+      "curated": false,
+      "summary": "List the options a goal can be aligned with for this employee (company/team/manager goals)."
+    },
+    {
+      "name": "bamboohr_get_goal_comments",
+      "group": "Goals",
+      "access": "read",
+      "curated": false,
+      "summary": "List the comments on a goal."
+    },
+    {
+      "name": "bamboohr_get_goal_share_options",
+      "group": "Goals",
+      "access": "read",
+      "curated": false,
+      "summary": "List the available people/options a goal can be shared with for this employee."
+    },
+    {
+      "name": "bamboohr_get_goals_aggregate",
+      "group": "Goals",
+      "access": "read",
+      "curated": false,
+      "summary": "Get aggregate goal info for an employee in one call: the list of all goals, type counts, goal comment counts, and employees shared with goals."
+    },
+    {
+      "name": "bamboohr_reopen_goal",
+      "group": "Goals",
+      "access": "write",
+      "curated": false,
+      "summary": "Reopen a previously closed goal, returning it to an active status."
+    },
+    {
+      "name": "bamboohr_update_goal_milestone_progress",
+      "group": "Goals",
+      "access": "write",
+      "curated": false,
+      "summary": "Update the progress of a single milestone within a milestone-based goal."
+    },
+    {
+      "name": "bamboohr_update_goal_progress",
+      "group": "Goals",
+      "access": "write",
+      "curated": false,
+      "summary": "Update the completion percentage of a simple (non-milestone) goal."
+    },
+    {
+      "name": "bamboohr_update_goal_shared_with",
+      "group": "Goals",
+      "access": "write",
+      "curated": false,
+      "summary": "Update who a goal is shared with."
+    },
+    {
+      "name": "bamboohr_create_training_category",
+      "group": "Training",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new training category."
+    },
+    {
+      "name": "bamboohr_create_training_type",
+      "group": "Training",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new training type."
+    },
+    {
+      "name": "bamboohr_delete_employee_training_record",
+      "group": "Training",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an existing employee training record by record ID (path takes the training record ID, not the employee ID; no 'employee/' segment)."
+    },
+    {
+      "name": "bamboohr_delete_training_category",
+      "group": "Training",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an existing training category by ID."
+    },
+    {
+      "name": "bamboohr_delete_training_type",
+      "group": "Training",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an existing training type by ID."
+    },
+    {
+      "name": "bamboohr_list_training_categories",
+      "group": "Training",
+      "access": "read",
+      "curated": false,
+      "summary": "List all training categories for the company."
+    },
+    {
+      "name": "bamboohr_update_employee_training_record",
+      "group": "Training",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an existing employee training record by record ID (NOTE: the path takes the training record ID, NOT the employee ID, and has no 'employee/' segment)."
+    },
+    {
+      "name": "bamboohr_update_training_category",
+      "group": "Training",
+      "access": "write",
+      "curated": false,
+      "summary": "Update the name of an existing training category by ID."
+    },
+    {
+      "name": "bamboohr_update_training_type",
+      "group": "Training",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an existing training type by ID."
+    },
+    {
+      "name": "bamboohr_create_employee_dependent",
+      "group": "Employees",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an employee dependent."
+    },
+    {
+      "name": "bamboohr_delete_employee",
+      "group": "Employees",
+      "access": "write",
+      "curated": false,
+      "summary": "Permanently delete an employee record and all associated data."
+    },
+    {
+      "name": "bamboohr_get_employee_dependent",
+      "group": "Employees",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a single employee dependent by its numeric dependent ID."
+    },
+    {
+      "name": "bamboohr_list_employee_dependents",
+      "group": "Employees",
+      "access": "read",
+      "curated": false,
+      "summary": "List employee dependents."
+    },
+    {
+      "name": "bamboohr_update_employee_dependent",
+      "group": "Employees",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an employee dependent by numeric dependent ID (full replace)."
+    },
+    {
+      "name": "bamboohr_add_time_off_history",
+      "group": "Time off",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a time off history item for an employee (used time or balance override)."
+    },
+    {
+      "name": "bamboohr_adjust_time_off_balance",
+      "group": "Time off",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a balance adjustment for an employee's time off type (recorded as an override history item)."
+    },
+    {
+      "name": "bamboohr_assign_time_off_policies",
+      "group": "Time off",
+      "access": "write",
+      "curated": false,
+      "summary": "Assign time off policies to an employee (PUT)."
+    },
+    {
+      "name": "bamboohr_list_employee_time_off_policies",
+      "group": "Time off",
+      "access": "read",
+      "curated": false,
+      "summary": "List the time off policies currently assigned to a specific employee."
+    },
+    {
+      "name": "bamboohr_add_application_comment",
+      "group": "Applicant tracking",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment to a job application."
+    },
+    {
+      "name": "bamboohr_add_company_file_category",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Create one or more company file categories (sections)."
+    },
+    {
+      "name": "bamboohr_add_employee_file_category",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Create one or more employee file categories (sections)."
+    },
+    {
+      "name": "bamboohr_delete_company_file",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Permanently delete a company file (irreversible)."
+    },
+    {
+      "name": "bamboohr_delete_employee_file",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Permanently delete an employee file (irreversible)."
+    },
+    {
+      "name": "bamboohr_get_company_report",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "DEPRECATED."
+    },
+    {
+      "name": "bamboohr_get_dataset_field_options",
+      "group": "Reports",
+      "access": "write",
+      "curated": false,
+      "summary": "DEPRECATED v1."
+    },
+    {
+      "name": "bamboohr_get_dataset_fields",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "DEPRECATED v1."
+    },
+    {
+      "name": "bamboohr_list_application_statuses",
+      "group": "Applicant tracking",
+      "access": "read",
+      "curated": false,
+      "summary": "List the applicant/application statuses configured for the company."
+    },
+    {
+      "name": "bamboohr_list_company_locations",
+      "group": "Applicant tracking",
+      "access": "read",
+      "curated": false,
+      "summary": "List company locations available for use in job opening creation."
+    },
+    {
+      "name": "bamboohr_list_hiring_leads",
+      "group": "Applicant tracking",
+      "access": "read",
+      "curated": false,
+      "summary": "List the employees who can be assigned as a hiring lead on a job opening."
+    },
+    {
+      "name": "bamboohr_request_custom_report",
+      "group": "Reports",
+      "access": "write",
+      "curated": false,
+      "summary": "DEPRECATED."
+    },
+    {
+      "name": "bamboohr_update_company_file",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Update metadata for an existing company file: rename it, move it to another category, or toggle employee visibility."
+    },
+    {
+      "name": "bamboohr_update_employee_file",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Update metadata for an existing employee file: rename it, move it to another category, or toggle employee visibility."
+    },
+    {
+      "name": "bamboohr_list_list_field_details",
+      "group": "Meta",
+      "access": "read",
+      "curated": false,
+      "summary": "Get details for all list/multi-select fields in the account."
+    },
+    {
+      "name": "bamboohr_list_users",
+      "group": "Meta",
+      "access": "read",
+      "curated": false,
+      "summary": "List all BambooHR users (login accounts) in the account, keyed by user id, with employeeId, firstName, lastName, email, status, and lastLogin."
+    },
+    {
+      "name": "bamboohr_update_list_field_values",
+      "group": "Meta",
+      "access": "write",
+      "curated": false,
+      "summary": "Add, update, or archive the option values of a single manageable list field."
+    },
+    {
+      "name": "bamboohr_delete_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a webhook by id."
+    },
+    {
+      "name": "bamboohr_get_webhook",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the full configuration of a single webhook owned by the authenticated user, including name, url, format, monitored fields (monitorFields) and post fields (postFields) when applicable, events, creation datetime, and last-sent datetime."
+    },
+    {
+      "name": "bamboohr_list_benefit_coverages",
+      "group": "Benefits payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "List all benefit coverage levels configured in the company (e.g. Employee Only, Employee + Spouse, Employee + Family)."
+    },
+    {
+      "name": "bamboohr_list_benefit_deduction_types",
+      "group": "Benefits payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "List all payroll benefit deduction types available in the system."
+    },
+    {
+      "name": "bamboohr_list_company_benefits",
+      "group": "Benefits payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "List all active (non-deleted) company benefit plans for the account with summary-level info: plan name, category/type, vendor and deduction IDs, effective dates, and catch-up eligibility flags."
+    },
+    {
+      "name": "bamboohr_list_employee_benefits",
+      "group": "Benefits payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "List current and scheduled-future benefit enrollment records grouped by employee: enrollment status, deduction date ranges, currency, occurrences per year, cost-sharing details, and annual maximums."
+    },
+    {
+      "name": "bamboohr_list_member_benefit_events",
+      "group": "Benefits payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "List benefit coverage events for all members (employees and dependents)."
+    },
+    {
+      "name": "bamboohr_list_member_benefits",
+      "group": "Benefits payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "List a paginated set of benefit enrollment records for all company members (employees and dependents) for a given calendar year, showing plan enrollments and the date ranges/statuses during which each was held."
+    },
+    {
+      "name": "bamboohr_update_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Update (full replacement) a webhook by id."
+    },
+    {
+      "name": "bamboohr_delete_employee_table_row",
+      "group": "Employee tables",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a specific row from an employee's tabular data table."
+    },
+    {
+      "name": "bamboohr_get_changed_employee_table_rows",
+      "group": "Employee tables",
+      "access": "read",
+      "curated": false,
+      "summary": "Get tabular table data for all employees that has CHANGED since a given timestamp (an optimization to avoid downloading every employee's full table)."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Employee record updated",
+      "description": "A field on an employee record changes, such as job title, manager, department or pay."
+    },
+    {
+      "label": "Watched employee field changed",
+      "description": "A field you are watching changes and the new value is delivered with the change."
+    },
+    {
+      "label": "Employee added",
+      "description": "A new employee record is created in BambooHR, such as a new hire being onboarded."
+    },
+    {
+      "label": "Employee removed",
+      "description": "An employee record is deleted from BambooHR."
+    },
+    {
+      "label": "Job or pay details changed",
+      "description": "An employee's job info, compensation or employment status row changes."
+    },
+    {
+      "label": "Job application received",
+      "description": "A candidate submits an application to one of your open job postings."
+    },
+    {
+      "label": "Time off request submitted",
+      "description": "An employee submits a new time off request."
+    },
+    {
+      "label": "Time off request approved",
+      "description": "A pending time off request moves to approved."
+    },
+    {
+      "label": "Time off request denied",
+      "description": "A pending time off request is denied or cancelled."
+    },
+    {
+      "label": "Job opening posted",
+      "description": "A new job opening is created or its status changes in the hiring pipeline."
+    },
+    {
+      "label": "Employee out of office",
+      "description": "Someone new appears on the who's out calendar for the days ahead."
+    },
+    {
+      "label": "Timesheet entry logged",
+      "description": "An employee clocks in or logs hours against a timesheet."
+    }
+  ],
+  "fields": [
+    {
+      "label": "Company subdomain",
+      "required": true
+    },
+    {
+      "label": "API key",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://documentation.bamboohr.com/docs/getting-started",
+  "prompts": [
+    {
+      "prompt": "Run the headcount by department report and tell me what changed since April",
+      "tools": [
+        "list_custom_reports",
+        "get_custom_report_by_id",
+        "get_changed_employees"
+      ],
+      "answer": "Headcount is 148 now, up from 139 in April. Engineering grew most, from 38 to 43. Support added 2, Sales added 2 and Marketing is flat. Four people left over that period."
+    },
+    {
+      "prompt": "Approve every pending time off request for the support team this month",
+      "tools": [
+        "list_time_off_requests",
+        "get_employee_directory",
+        "change_time_off_request_status"
+      ],
+      "answer": "Done. 6 pending time off requests from the support team this month are now approved, covering 19 days in total. Dana's three-day request overlaps with Sam's, but the support floor stays staffed."
+    },
+    {
+      "prompt": "Log the security onboarding training for everyone who finished it last week",
+      "tools": [
+        "list_training_types",
+        "get_employee_directory",
+        "create_employee_training_record"
+      ],
+      "answer": "Done. 23 employees who finished security onboarding last week now have the training logged, dated Monday. 2 people on the list were not found in the directory, so I skipped them."
+    },
+    {
+      "prompt": "Which of our open job applications are for roles whose hiring manager is out next week?",
+      "tools": [
+        "list_jobs",
+        "list_applications",
+        "get_whos_out"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for BambooHR?",
+      "a": "Yes. Awwtomation hosts a BambooHR MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect BambooHR to Claude?",
+      "a": "Connect BambooHR in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use BambooHR with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick BambooHR. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in BambooHR?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Where do I find the API key, and do I need to set up an OAuth app?",
+      "a": "There is no OAuth app, redirect URL or client secret to configure. Click your name in the lower-left of any BambooHR page, go to API Keys and choose Add New Key, BambooHR shows the key on one screen. Paste it into the API key field along with your Company subdomain; calls then run server-side over HTTPS using HTTP Basic with the key as the username, and there is nothing to re-authenticate later."
+    },
+    {
+      "q": "What can the agent change, not just read?",
+      "a": "Writes run across most of the account: adding and updating employee records, appending or editing rows in tabular tables such as job info, compensation and employment status, submitting time off requests and approving, denying or cancelling them, creating and updating goals, logging training records, moving job applications to a new status, and creating webhooks. It can also estimate a time off balance as of a future date before a decision is made. Those writes run as soon as the AI calls them, so tick BambooHR on the consent screen only for clients that should make them, and keep other teammates on read-only."
+    },
+    {
+      "q": "Does it see every employee, or only what the key's owner can see?",
+      "a": "The key's own permissions set the ceiling. The directory tool returns the employees the caller can see with the fields enabled for the directory, and the company and employee file tools return only the file metadata the caller may see. Webhook listings are limited to webhooks owned by the authenticated API user. Generate the key from an account with the access you actually want the agent to have."
+    }
+  ]
+}

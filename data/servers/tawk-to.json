@@ -1,0 +1,156 @@
+{
+  "slug": "tawk-to",
+  "name": "tawk.to",
+  "logo": "/connections/tawk.webp",
+  "category": "support",
+  "categoryLabel": "Customer support",
+  "color": "#3ea442",
+  "seoTitle": "tawk.to MCP Server: Connect tawk.to to Claude & ChatGPT",
+  "description": "Hosted tawk.to MCP server for Claude, ChatGPT and Cursor. Chat transcripts, ticket queues, agent details and every tawk.to property your API key can reach.",
+  "h1": "tawk.to MCP server",
+  "tagline": "Chat transcripts, ticket queues, agent details and every tawk.to property your API key can reach",
+  "heroSub": "Ask for last week's chat volume, pull the open ticket queue for one property, or check which websites a key can actually reach, all without opening the dashboard.",
+  "answer": "Yes, tawk.to works with MCP. Connect tawk.to to Awwtomation with the API key or token tawk.to issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 4 tawk.to tools, read-only until you allow writes.",
+  "intro": [
+    "Every tool and trigger your agent can call across the account, properties, chats and tickets modules.",
+    "Teams use it to triage and answer tickets without switching tabs: the assistant reads tawk.to, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "Paste one value: the REST API key you create in your tawk.to dashboard. No OAuth app, redirect URL, client secret or re-authentication. The connection is locked to the account that key belongs to.",
+  "boundaryStep": "Adding a property or removing a member takes effect the moment the AI calls it. Tick tawk.to on the Awwtomation consent screen only for clients that need it, and keep teammates who report on chats and tickets on read-only. The rest of the REST surface stays searchable.",
+  "stats": {
+    "tools": 4,
+    "read": 4,
+    "write": 0,
+    "groups": 4,
+    "triggers": 5
+  },
+  "groups": [
+    "Account",
+    "Chats",
+    "Properties",
+    "Tickets"
+  ],
+  "tools": [
+    {
+      "name": "tawk_get_current_agent",
+      "group": "Account",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the authenticated agent, the owner of this API key."
+    },
+    {
+      "name": "tawk_list_chats",
+      "group": "Chats",
+      "access": "read",
+      "curated": true,
+      "summary": "List (filtered) chats for a property."
+    },
+    {
+      "name": "tawk_list_properties",
+      "group": "Properties",
+      "access": "read",
+      "curated": true,
+      "summary": "List every tawk.to property (website/workspace) this API key can access."
+    },
+    {
+      "name": "tawk_list_tickets",
+      "group": "Tickets",
+      "access": "read",
+      "curated": true,
+      "summary": "List (filtered) tickets/conversations for a property."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Chat started",
+      "description": "A visitor opens a new chat on your site."
+    },
+    {
+      "label": "Chat ended",
+      "description": "A chat closes and its transcript becomes available."
+    },
+    {
+      "label": "Ticket created",
+      "description": "A new support ticket is raised in the property."
+    },
+    {
+      "label": "Ticket closed",
+      "description": "A ticket leaves the open queue and is marked resolved."
+    },
+    {
+      "label": "Property added",
+      "description": "A new website or workspace is added to the account."
+    }
+  ],
+  "fields": [
+    {
+      "label": "REST API key",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://help.tawk.to/article/rest-api",
+  "prompts": [
+    {
+      "prompt": "Break down last week's chat volume across every property we run",
+      "tools": [
+        "list_properties",
+        "list_chats"
+      ],
+      "answer": "Last week's 412 chats were split across three properties: Help Site 238, Storefront 141 and Docs 33. Chats peaked on Tuesday with 96. Average waiting time was 38 seconds."
+    },
+    {
+      "prompt": "Pull all tickets still open on the storefront property since Monday",
+      "tools": [
+        "list_properties",
+        "list_tickets"
+      ],
+      "answer": "Nineteen tickets have been open on the storefront property since Monday. Seven are about delayed orders, five about returns and the rest about product questions. The oldest is from Monday at 8:42 AM."
+    },
+    {
+      "prompt": "Find Friday's ended chats on the help site that never became a ticket",
+      "tools": [
+        "list_properties",
+        "list_chats",
+        "list_tickets"
+      ],
+      "answer": "Friday had 27 ended chats on the help site, and 8 never turned into a ticket. Most were quick password reset questions. Two were longer billing conversations that might deserve a follow up."
+    },
+    {
+      "prompt": "Whose API key is this and which tawk.to sites does it actually reach",
+      "tools": [
+        "get_current_agent",
+        "list_properties"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for tawk.to?",
+      "a": "Yes. Awwtomation hosts a tawk.to MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect tawk.to to Claude?",
+      "a": "Connect tawk.to in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use tawk.to with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick tawk.to. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in tawk.to?",
+      "a": "Only if you allow it. The tawk.to tools are read-only. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Do I need approval before I can connect tawk.to?",
+      "a": "Yes. tawk.to's REST API is still an invite-only beta, so you request access first and approval usually lands in about 24 to 48 hours. Once you're approved, create your key in the tawk.to dashboard and paste it into the REST API key field. Nothing else in the setup changes."
+    },
+    {
+      "q": "What does the connection actually reach in my account?",
+      "a": "The typed tools cover four areas: the authenticated agent who owns the key, the properties (websites and workspaces) that key can access, the chats on a property, and the tickets and conversations on a property. Everything is scoped to the single account the key belongs to, so it cannot see another organization's properties. Beyond those, one universal tawk_call tool can reach any other tawk.to REST method for that same account."
+    },
+    {
+      "q": "Can the agent write back to tawk.to, or is it read-only?",
+      "a": "The four typed tools are all reads. Write work happens through the universal tawk_call tool, which covers the rest of the REST surface: creating properties, managing members and webhooks, widgets, Knowledge Base articles and chat statistics. Those writes run as soon as the AI calls them; for reporting and nothing else, keep teammates on read-only."
+    }
+  ]
+}

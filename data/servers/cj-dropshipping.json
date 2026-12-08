@@ -1,0 +1,867 @@
+{
+  "slug": "cj-dropshipping",
+  "name": "CJ Dropshipping",
+  "logo": "/connections/cj-dropshipping.svg",
+  "category": "ecom",
+  "categoryLabel": "Ecommerce",
+  "color": "#e86c00",
+  "seoTitle": "CJ Dropshipping MCP Server: Connect to Claude & ChatGPT",
+  "description": "Hosted CJ Dropshipping MCP server for Claude, ChatGPT and Cursor. Orders, product catalog, warehouse stock, freight quotes. Read-only to start, free plan.",
+  "h1": "CJ Dropshipping MCP server",
+  "tagline": "Orders, product catalog, warehouse stock, freight quotes, disputes and stores connected to your CJ account.",
+  "heroSub": "Search the catalog, check per-warehouse stock, quote freight before you order, then create, pay and track fulfillment orders, and raise a dispute when a parcel goes missing.",
+  "answer": "Yes, CJ Dropshipping works with MCP. Connect CJ Dropshipping to Awwtomation with the API key or token CJ Dropshipping issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 100 CJ Dropshipping tools, read-only until you allow writes.",
+  "intro": [
+    "Every catalog, order, inventory, logistics, dispute and store operation the connection exposes, plus the events your agent can watch.",
+    "Teams use it to run the store without switching tabs: the assistant reads CJ Dropshipping, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "In My CJ, open Apps, install the API app, then Authorization → Add API, set Type to API Key and copy it. Paste it into the API Key field. No client secret, no redirect URL, and it stays locked to that CJ account.",
+  "boundaryStep": "Paying an order from the prepaid balance or deleting an unpaid one runs the moment the AI calls it. Tick CJ Dropshipping on the Awwtomation consent screen only for clients that should place orders. Teammates start on read-only, so they stay on catalog, stock and order lookups.",
+  "stats": {
+    "tools": 100,
+    "read": 60,
+    "write": 40,
+    "groups": 18,
+    "triggers": 14
+  },
+  "groups": [
+    "Orders",
+    "Products",
+    "Private inventory orders",
+    "Private inventory outbound",
+    "Shops",
+    "Disputes",
+    "Merge orders",
+    "Private inventory",
+    "Logistics",
+    "Webhooks",
+    "Addresses",
+    "Inventory"
+  ],
+  "tools": [
+    {
+      "name": "cjdropshipping_change_order_logistics",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Change an existing order's shipping service."
+    },
+    {
+      "name": "cjdropshipping_change_order_warehouse",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Re-assign an unshipped CJ order to a different CJ warehouse (e.g. switch a US order from the CN warehouse to the US warehouse for faster delivery)."
+    },
+    {
+      "name": "cjdropshipping_confirm_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Confirm a created CJ order so it moves into the payment/fulfilment flow."
+    },
+    {
+      "name": "cjdropshipping_create_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "CREATE A CJ FULFILMENT ORDER (V3, the current version; use this one)."
+    },
+    {
+      "name": "cjdropshipping_delete_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "DELETE an unpaid CJ order."
+    },
+    {
+      "name": "cjdropshipping_get_order",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one CJ order in full: status, the shipping address, every line item (lineItemId, vid, sku, quantity, price), amounts, the chosen logistics service and the tracking number once shipped."
+    },
+    {
+      "name": "cjdropshipping_get_orders_batch",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "Fetch up to 100 order details in ONE call, far cheaper than looping cjdropshipping_get_order, and the right choice for any bulk sync."
+    },
+    {
+      "name": "cjdropshipping_get_proof_of_delivery",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "Get carrier proof-of-delivery evidence (e.g. delivery photos/signature records) for up to 100 orders at once."
+    },
+    {
+      "name": "cjdropshipping_list_order_logistics_options",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "List the shipping services an EXISTING order can switch to, with price and transit time."
+    },
+    {
+      "name": "cjdropshipping_list_orders",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "List the connected account's CJ orders, newest first, with optional status and payment-date filters."
+    },
+    {
+      "name": "cjdropshipping_add_to_my_product",
+      "group": "Products",
+      "access": "write",
+      "curated": true,
+      "summary": "Add a CJ catalog product to the connected account's \"My Products\" list (the CJ-side equivalent of favouriting/importing it so it can be listed to a store)."
+    },
+    {
+      "name": "cjdropshipping_get_product",
+      "group": "Products",
+      "access": "read",
+      "curated": true,
+      "summary": "Get ONE product in full, including every variant and its per-country stock, the tool to call before ordering."
+    },
+    {
+      "name": "cjdropshipping_list_categories",
+      "group": "Products",
+      "access": "read",
+      "curated": true,
+      "summary": "List CJ's full three-level product category tree."
+    },
+    {
+      "name": "cjdropshipping_list_global_warehouses",
+      "group": "Products",
+      "access": "read",
+      "curated": true,
+      "summary": "List every CJ global warehouse available for sourcing/shipping: [ { areaId, areaEn (e.g. \"US Warehouse\"), countryCode, nameEn, valueEn, disabled, id } ]."
+    },
+    {
+      "name": "cjdropshipping_list_my_products",
+      "group": "Products",
+      "access": "read",
+      "curated": true,
+      "summary": "List the products the connected account has added to \"My Products\" in CJ."
+    },
+    {
+      "name": "cjdropshipping_list_product_reviews",
+      "group": "Products",
+      "access": "read",
+      "curated": true,
+      "summary": "List buyer reviews for one CJ product."
+    },
+    {
+      "name": "cjdropshipping_list_products",
+      "group": "Products",
+      "access": "read",
+      "curated": true,
+      "summary": "List CJ catalog products with structured filters."
+    },
+    {
+      "name": "cjdropshipping_search_products",
+      "group": "Products",
+      "access": "read",
+      "curated": true,
+      "summary": "SEARCH the CJ product catalog (V2, Elasticsearch-backed), the best tool for \"find me products like X\"."
+    },
+    {
+      "name": "cjdropshipping_list_shops",
+      "group": "Shops",
+      "access": "read",
+      "curated": true,
+      "summary": "List the stores connected to this CJ account: [ { id, name, aliasName, type (shopify / ebay / tiktok / …), status (0 deleted, 1 authorized, 2 deactivated, 3 auth failed, 4 auth expired, 5 in transition), countryCode, storeCountry, currencyCode, marketplace, syncInventory, trackUrlTemplate, … } ]."
+    },
+    {
+      "name": "cjdropshipping_create_dispute",
+      "group": "Disputes",
+      "access": "write",
+      "curated": true,
+      "summary": "STEP 3: OPEN a dispute (refund or reissue claim) on a CJ order."
+    },
+    {
+      "name": "cjdropshipping_get_dispute",
+      "group": "Disputes",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one dispute in full: its status, reason, requested outcome, refund type, message thread, evidence and the disputed line items with amounts."
+    },
+    {
+      "name": "cjdropshipping_list_disputable_items",
+      "group": "Disputes",
+      "access": "read",
+      "curated": true,
+      "summary": "STEP 1 of raising a dispute: list the line items of a CJ order that are eligible for a refund/reissue claim, with their lineItemId, quantity and price."
+    },
+    {
+      "name": "cjdropshipping_list_disputes",
+      "group": "Disputes",
+      "access": "read",
+      "curated": true,
+      "summary": "List the account's disputes, optionally narrowed to one order, dispute id or store order number."
+    },
+    {
+      "name": "cjdropshipping_preview_dispute",
+      "group": "Disputes",
+      "access": "read",
+      "curated": true,
+      "summary": "STEP 2: preview what a dispute for these line items would allow, the maximum refundable product price, postage and IOSS tax (maxProductPrice, maxPostage, maxAmount), the permitted expectResultOptionList, the resolved product details, and disputeReasonList[] { disputeReasonId, reasonName } whose id you must pass to cjdropshipping_create_dispute."
+    },
+    {
+      "name": "cjdropshipping_calculate_freight",
+      "group": "Logistics",
+      "access": "read",
+      "curated": true,
+      "summary": "CALCULATE SHIPPING OPTIONS between two countries for one or more variants, call this BEFORE creating an order, because its `logisticName` values are the only ones cjdropshipping_create_order accepts (an invented name fails with 1605001 'Logistic invalid')."
+    },
+    {
+      "name": "cjdropshipping_calculate_freight_detailed",
+      "group": "Logistics",
+      "access": "read",
+      "curated": true,
+      "summary": "PRECISE freight quote that accounts for real weight, volume, destination address and product logistics attributes, use it when cjdropshipping_calculate_freight is too coarse."
+    },
+    {
+      "name": "cjdropshipping_track_shipment",
+      "group": "Logistics",
+      "access": "read",
+      "curated": true,
+      "summary": "Track one or more shipments by tracking number."
+    },
+    {
+      "name": "cjdropshipping_get_balance",
+      "group": "Payment",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the connected CJ account's prepaid wallet balance (USD)."
+    },
+    {
+      "name": "cjdropshipping_get_inventory_by_product",
+      "group": "Inventory",
+      "access": "read",
+      "curated": true,
+      "summary": "Get stock for an ENTIRE product in one call: data.inventories[] is the product-level per-warehouse roll-up and data.variantInventories[] breaks it down per variant ({ vid, inventory[] { countryCode, totalInventory, cjInventory, factoryInventory, verifiedWarehouse, stock[] } })."
+    },
+    {
+      "name": "cjdropshipping_get_inventory_by_sku",
+      "group": "Inventory",
+      "access": "read",
+      "curated": true,
+      "summary": "Check stock by SKU or SPU across every CJ warehouse."
+    },
+    {
+      "name": "cjdropshipping_get_inventory_by_variant",
+      "group": "Inventory",
+      "access": "read",
+      "curated": true,
+      "summary": "Check stock for ONE variant across every CJ warehouse."
+    },
+    {
+      "name": "cjdropshipping_pay_order_from_balance",
+      "group": "Payment",
+      "access": "write",
+      "curated": true,
+      "summary": "PAY a single CJ order from the account's prepaid balance."
+    },
+    {
+      "name": "cjdropshipping_pay_order_from_balance_v2",
+      "group": "Payment",
+      "access": "write",
+      "curated": true,
+      "summary": "PAY a PARENT/shipment order (V2) from the prepaid balance, the version to use after the cart flow (cjdropshipping_create_parent_order) and for private-inventory (SY) orders."
+    },
+    {
+      "name": "cjdropshipping_get_settings",
+      "group": "Settings",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the connected CJ account's profile and API settings: openId, openName, openEmail, the daily quota limits per endpoint (setting.quotaLimits[] with quotaUrl / quotaLimit / quotaType where 0=total 1=year 2=quarter 3=month 4=day 5=hour), the account QPS limit (setting.qpsLimit), the currently configured webhook callback URLs (callback.product / .order), the account tier (root: NO_PERMISSION | GENERAL | VIP | ADMIN) and whether this is a sandbox account (isSandbox)."
+    },
+    {
+      "name": "cjdropshipping_get_variant",
+      "group": "Variants",
+      "access": "read",
+      "curated": true,
+      "summary": "Get ONE variant by its variant id (vid), optionally with live inventory."
+    },
+    {
+      "name": "cjdropshipping_list_variants",
+      "group": "Variants",
+      "access": "read",
+      "curated": true,
+      "summary": "List every variant (SKU) of one product without the rest of the product payload."
+    },
+    {
+      "name": "cjdropshipping_get_warehouse_detail",
+      "group": "Warehouse",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one CJ warehouse's full detail by its storage id: { id, name, areaId, areaCountryCode, address1/address2, contacts, phone, city, province, logisticsBrandList: [ { id, name } ] }."
+    },
+    {
+      "name": "cjdropshipping_add_orders_to_cart",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Move one or more created CJ orders into the CJ cart, the first step of the cart-based checkout flow (addCart → addCartConfirm → saveGenerateParentOrder → pay)."
+    },
+    {
+      "name": "cjdropshipping_confirm_orders_in_cart",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Confirm the orders currently in the CJ cart."
+    },
+    {
+      "name": "cjdropshipping_create_order_v2",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a CJ order using the older V2 endpoint."
+    },
+    {
+      "name": "cjdropshipping_create_parent_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Generate the payable PARENT order for a shipment (step 3 of the cart checkout flow)."
+    },
+    {
+      "name": "cjdropshipping_sandbox_simulate_payment",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "SANDBOX ONLY: mark a sandbox order as paid without any real money moving."
+    },
+    {
+      "name": "cjdropshipping_sandbox_update_order_status",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "SANDBOX ONLY: force a sandbox order into a chosen status so you can exercise downstream flows end-to-end."
+    },
+    {
+      "name": "cjdropshipping_sandbox_update_tracking_number",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "SANDBOX ONLY: attach an arbitrary tracking number to a sandbox order so tracking webhooks and lookups can be tested."
+    },
+    {
+      "name": "cjdropshipping_update_pod_images",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace the print-on-demand artwork on order line items before production starts."
+    },
+    {
+      "name": "cjdropshipping_create_sourcing_request",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Ask CJ to SOURCE a product that isn't in the CJ catalog yet: submit a name, image and (ideally) the URL of the product on another marketplace, and CJ's sourcing team quotes it."
+    },
+    {
+      "name": "cjdropshipping_get_sourcing_requests",
+      "group": "Products",
+      "access": "read",
+      "curated": false,
+      "summary": "Check the status/result of previously submitted sourcing requests (read-only despite being a POST)."
+    },
+    {
+      "name": "cjdropshipping_list_product_videos",
+      "group": "Products",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the marketing/demo videos attached to a CJ product (read-only despite being a POST)."
+    },
+    {
+      "name": "cjdropshipping_private_inventory_add_to_cart",
+      "group": "Private inventory orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Add SKUs to the private-inventory (stock-up) cart."
+    },
+    {
+      "name": "cjdropshipping_private_inventory_confirm_with_costs",
+      "group": "Private inventory orders",
+      "access": "read",
+      "curated": false,
+      "summary": "Convenience: confirmation AND full cost breakdown in one call, the fastest way to quote a private-inventory stock-up."
+    },
+    {
+      "name": "cjdropshipping_private_inventory_create_order",
+      "group": "Private inventory orders",
+      "access": "write",
+      "curated": false,
+      "summary": "STEP 4: CREATE the private-inventory (SY) stock-up order."
+    },
+    {
+      "name": "cjdropshipping_private_inventory_get_cart",
+      "group": "Private inventory orders",
+      "access": "read",
+      "curated": false,
+      "summary": "Read the private-inventory cart."
+    },
+    {
+      "name": "cjdropshipping_private_inventory_get_confirmation",
+      "group": "Private inventory orders",
+      "access": "read",
+      "curated": false,
+      "summary": "STEP 1 of buying private inventory (stocking up): confirm a set of SKUs and get back the warehouses that can hold them, availableStorehouseList[].storageId is the value every later step needs."
+    },
+    {
+      "name": "cjdropshipping_private_inventory_get_costs",
+      "group": "Private inventory orders",
+      "access": "read",
+      "curated": false,
+      "summary": "STEP 3: price a private-inventory stock-up, product cost, freight and the integrated total for a chosen warehouse (and optionally a chosen carrier)."
+    },
+    {
+      "name": "cjdropshipping_private_inventory_list_logistics",
+      "group": "Private inventory orders",
+      "access": "read",
+      "curated": false,
+      "summary": "STEP 2: list the shipping services available for a private-inventory stock-up from a chosen warehouse."
+    },
+    {
+      "name": "cjdropshipping_private_inventory_list_orders",
+      "group": "Private inventory orders",
+      "access": "read",
+      "curated": false,
+      "summary": "List private-inventory (SY) stock-up orders with status and date filters."
+    },
+    {
+      "name": "cjdropshipping_private_inventory_remove_from_cart",
+      "group": "Private inventory orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove SKUs from the private-inventory cart."
+    },
+    {
+      "name": "cjdropshipping_get_shop_product",
+      "group": "Shops",
+      "access": "read",
+      "curated": false,
+      "summary": "Get full detail (including variants and their CJ links) for up to 10 store products at once."
+    },
+    {
+      "name": "cjdropshipping_link_product",
+      "group": "Shops",
+      "access": "write",
+      "curated": false,
+      "summary": "LINK one CJ product to one of your store products, variant by variant, so orders for that store product can be fulfilled by CJ."
+    },
+    {
+      "name": "cjdropshipping_list_product_links",
+      "group": "Shops",
+      "access": "read",
+      "curated": false,
+      "summary": "List the CJ↔store product links (connections) for a shop, which CJ variant each of your store variants maps to, plus the default warehouse area and logistics chosen for it."
+    },
+    {
+      "name": "cjdropshipping_list_shop_products",
+      "group": "Shops",
+      "access": "read",
+      "curated": false,
+      "summary": "Paged list of the account's store products with their CJ-link status."
+    },
+    {
+      "name": "cjdropshipping_outbound_cancel_order",
+      "group": "Private inventory outbound",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel an unfinished outbound order and release its locked inventory."
+    },
+    {
+      "name": "cjdropshipping_outbound_create_order",
+      "group": "Private inventory outbound",
+      "access": "write",
+      "curated": false,
+      "summary": "STEP 4: create (or update) a private-inventory OUTBOUND order, ship units you already own out of the CJ warehouse to a customer."
+    },
+    {
+      "name": "cjdropshipping_outbound_get_order",
+      "group": "Private inventory outbound",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one outbound order's full detail, its address, product lines and lock state."
+    },
+    {
+      "name": "cjdropshipping_outbound_get_progress",
+      "group": "Private inventory outbound",
+      "access": "read",
+      "curated": false,
+      "summary": "Poll the async progress of outbound-order creation/submission: inventory-lock results, lock failures, and submit/payment status."
+    },
+    {
+      "name": "cjdropshipping_outbound_list_addresses",
+      "group": "Private inventory outbound",
+      "access": "read",
+      "curated": false,
+      "summary": "STEP 1 of shipping stock OUT of private inventory: list the address candidates for the connected account."
+    },
+    {
+      "name": "cjdropshipping_outbound_list_products",
+      "group": "Private inventory outbound",
+      "access": "read",
+      "curated": false,
+      "summary": "STEP 2: list the private-inventory units that can actually be shipped out of a warehouse."
+    },
+    {
+      "name": "cjdropshipping_outbound_refresh_products",
+      "group": "Private inventory outbound",
+      "access": "read",
+      "curated": false,
+      "summary": "STEP 3 (recommended): re-check live availability for the exact lines you are about to submit, so the create call does not fail on a stale quantity."
+    },
+    {
+      "name": "cjdropshipping_outbound_submit_order",
+      "group": "Private inventory outbound",
+      "access": "write",
+      "curated": false,
+      "summary": "STEP 5: submit a created outbound order for warehouse processing."
+    },
+    {
+      "name": "cjdropshipping_save_shop_product",
+      "group": "Shops",
+      "access": "write",
+      "curated": false,
+      "summary": "Upsert one of YOUR store's products into CJ so it can be linked to a CJ product."
+    },
+    {
+      "name": "cjdropshipping_save_shop_variants",
+      "group": "Shops",
+      "access": "write",
+      "curated": false,
+      "summary": "Upsert your store's product VARIANTS into CJ in one batch."
+    },
+    {
+      "name": "cjdropshipping_unlink_product",
+      "group": "Shops",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a CJ↔store product link."
+    },
+    {
+      "name": "cjdropshipping_cancel_dispute",
+      "group": "Disputes",
+      "access": "write",
+      "curated": false,
+      "summary": "Withdraw an open dispute."
+    },
+    {
+      "name": "cjdropshipping_get_merge_match_progress",
+      "group": "Merge orders",
+      "access": "read",
+      "curated": false,
+      "summary": "Poll the progress of the auto-match job started by cjdropshipping_match_mergeable_orders."
+    },
+    {
+      "name": "cjdropshipping_get_merge_match_result",
+      "group": "Merge orders",
+      "access": "read",
+      "curated": false,
+      "summary": "Read the result of the auto-match job: the groups of orders CJ suggests merging, with their store order info and available shipping options."
+    },
+    {
+      "name": "cjdropshipping_get_merge_submit_progress",
+      "group": "Merge orders",
+      "access": "read",
+      "curated": false,
+      "summary": "Poll the progress of the merge-submit job started by cjdropshipping_submit_merge_orders."
+    },
+    {
+      "name": "cjdropshipping_get_merge_submit_result",
+      "group": "Merge orders",
+      "access": "read",
+      "curated": false,
+      "summary": "Read the outcome of the merge-submit job: { successGroupCount, successOrderCount, newOrderCodeList[] (the merged order codes), failGroupCount, failOrderCount, mergeFailOrderGroupList[] { errorCode, orderCodes[] } }."
+    },
+    {
+      "name": "cjdropshipping_get_warehouse_order_media",
+      "group": "Private inventory",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch the warehouse's inbound photos/videos for private-inventory stock orders (proof of what physically arrived)."
+    },
+    {
+      "name": "cjdropshipping_list_private_inventory_batches",
+      "group": "Private inventory",
+      "access": "read",
+      "curated": false,
+      "summary": "List the individual stock BATCHES behind one private-inventory SKU (each batch has its own arrival, unit price and remaining quantity)."
+    },
+    {
+      "name": "cjdropshipping_list_private_inventory_movements",
+      "group": "Private inventory",
+      "access": "read",
+      "curated": false,
+      "summary": "Paged inventory-movement ledger for private inventory: every inbound, outbound and adjustment record for a SKU, with the business order that caused it."
+    },
+    {
+      "name": "cjdropshipping_list_private_inventory_products",
+      "group": "Private inventory",
+      "access": "read",
+      "curated": false,
+      "summary": "List the connected account's PRIVATE INVENTORY (stock the merchant has pre-purchased and stored in a CJ warehouse) grouped by product/SPU."
+    },
+    {
+      "name": "cjdropshipping_list_private_inventory_skus",
+      "group": "Private inventory",
+      "access": "read",
+      "curated": false,
+      "summary": "Paged, filterable view of private-inventory SKU detail across warehouses."
+    },
+    {
+      "name": "cjdropshipping_list_private_inventory_skus_by_product",
+      "group": "Private inventory",
+      "access": "read",
+      "curated": false,
+      "summary": "List the private-inventory SKUs held under one product."
+    },
+    {
+      "name": "cjdropshipping_match_mergeable_orders",
+      "group": "Merge orders",
+      "access": "write",
+      "curated": false,
+      "summary": "ASYNC step 1 of order merging: ask CJ to find orders that share a destination and can be combined into one shipment (saving postage)."
+    },
+    {
+      "name": "cjdropshipping_submit_merge_orders",
+      "group": "Merge orders",
+      "access": "write",
+      "curated": false,
+      "summary": "ASYNC step 2: actually MERGE a group of orders into one combined order."
+    },
+    {
+      "name": "cjdropshipping_calculate_partner_freight",
+      "group": "Logistics",
+      "access": "read",
+      "curated": false,
+      "summary": "Freight quote for a merchant-partner order shaped like a real order payload (full destination address + products)."
+    },
+    {
+      "name": "cjdropshipping_get_supplier_logistics_template",
+      "group": "Logistics",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the self-shipment logistics template (the carrier options and rates a supplier ships with) for one or more SPUs."
+    },
+    {
+      "name": "cjdropshipping_list_subscribed_products",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "List the products currently subscribed to change notifications, optionally filtered by SPU or product id."
+    },
+    {
+      "name": "cjdropshipping_set_webhooks",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Configure where CJ pushes event callbacks."
+    },
+    {
+      "name": "cjdropshipping_subscribe_products",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Subscribe to product/stock change notifications for specific products, or for the whole catalog."
+    },
+    {
+      "name": "cjdropshipping_unsubscribe_products",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Stop product/stock notifications for specific products."
+    },
+    {
+      "name": "cjdropshipping_create_address",
+      "group": "Addresses",
+      "access": "write",
+      "curated": false,
+      "summary": "Save a new address to the account's address book."
+    },
+    {
+      "name": "cjdropshipping_get_cogs_order_data",
+      "group": "Shipping info",
+      "access": "read",
+      "curated": false,
+      "summary": "Get COGS (cost-of-goods-sold) basic data for a list of CJ order codes, the per-order product cost, shipping cost and totals used for profit reporting."
+    },
+    {
+      "name": "cjdropshipping_list_addresses",
+      "group": "Addresses",
+      "access": "read",
+      "curated": false,
+      "summary": "List the connected account's saved address book."
+    },
+    {
+      "name": "cjdropshipping_update_address",
+      "group": "Addresses",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a saved address."
+    },
+    {
+      "name": "cjdropshipping_update_shipping_label",
+      "group": "Shipping info",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace a previously uploaded label / tracking number on a platform-logistics order."
+    },
+    {
+      "name": "cjdropshipping_upload_shipping_label",
+      "group": "Shipping info",
+      "access": "write",
+      "curated": false,
+      "summary": "Upload YOUR OWN carrier label + tracking number for a platform-logistics order (shopLogisticsType 1) so the CJ warehouse can ship it."
+    },
+    {
+      "name": "cjdropshipping_create_makeup_payment",
+      "group": "Makeup",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a payment order for selected make-up bills."
+    },
+    {
+      "name": "cjdropshipping_list_makeup_bills",
+      "group": "Makeup",
+      "access": "read",
+      "curated": false,
+      "summary": "List outstanding MAKE-UP (supplement) bills, the extra charges CJ raises after an order ships, e.g. a shipping-fee shortfall."
+    },
+    {
+      "name": "cjdropshipping_update_account_profile",
+      "group": "Settings",
+      "access": "write",
+      "curated": false,
+      "summary": "Update the CJ developer account's display profile, the openName and openEmail shown by cjdropshipping_get_settings."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Order status changed",
+      "description": "A CJ order moves to a new status such as processing, shipped, or delivered."
+    },
+    {
+      "label": "Tracking updated",
+      "description": "Tracking information changes on a shipment, including new scans and final delivery."
+    },
+    {
+      "label": "Product changed",
+      "description": "A CJ product you sell is updated, price, variants, images, or availability."
+    },
+    {
+      "label": "Stock level changed",
+      "description": "Warehouse stock for a product you sell goes up or down."
+    },
+    {
+      "label": "Extra payment requested",
+      "description": "CJ asks for an additional payment on an order, such as a shipping top-up."
+    },
+    {
+      "label": "Private stock order changed",
+      "description": "A private-inventory stock order changes state."
+    },
+    {
+      "label": "Order paid",
+      "description": "An order is paid for in the CJ account and moves into fulfilment."
+    },
+    {
+      "label": "Product added to My Products",
+      "description": "A product is added to the account's curated My Products list."
+    },
+    {
+      "label": "New supplier product",
+      "description": "CJ adds a new product to its supplier catalog in a category you follow."
+    },
+    {
+      "label": "Dispute opened",
+      "description": "A refund or reissue claim is raised against an order."
+    },
+    {
+      "label": "Store product linked",
+      "description": "A product is added to, or linked from, a connected storefront."
+    },
+    {
+      "label": "Private stock order created",
+      "description": "A new private-inventory stock order is created."
+    }
+  ],
+  "fields": [
+    {
+      "label": "API Key",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://developers.cjdropshipping.com/en/api/api2/api/auth.html",
+  "prompts": [
+    {
+      "prompt": "Which orders shipped last week and where are those parcels now",
+      "tools": [
+        "list_orders",
+        "get_orders_batch",
+        "track_shipment"
+      ],
+      "answer": "11 orders shipped last week. 7 are in transit, 3 are delivered, and 1 is held at customs in Frankfurt. The oldest, CJ-48120, left 8 days ago and is out for delivery in Texas."
+    },
+    {
+      "prompt": "Move my unshipped orders headed to Germany onto a cheaper shipping service",
+      "tools": [
+        "list_orders",
+        "list_order_logistics_options",
+        "change_order_logistics"
+      ],
+      "answer": "Done. 6 unshipped orders headed to Germany now use CJPacket Ordinary instead of the previous service. The new option is about $2.10 cheaper per parcel and takes roughly 2 days longer."
+    },
+    {
+      "prompt": "Quote shipping to Canada for this hoodie, then create and pay the order",
+      "tools": [
+        "calculate_freight",
+        "create_order",
+        "pay_order_from_balance"
+      ],
+      "answer": "Done. Shipping to Canada for the hoodie is $7.80 with CJPacket. The order is created for $18.40 in goods and paid from your balance, total $26.20. It is now awaiting shipment."
+    },
+    {
+      "prompt": "Which products in my Shopify store are out of stock at CJ right now",
+      "tools": [
+        "list_shops",
+        "list_my_products",
+        "get_inventory_by_product"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for CJ Dropshipping?",
+      "a": "Yes. Awwtomation hosts a CJ Dropshipping MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect CJ Dropshipping to Claude?",
+      "a": "Connect CJ Dropshipping in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use CJ Dropshipping with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick CJ Dropshipping. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in CJ Dropshipping?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What do I need from CJ Dropshipping to connect?",
+      "a": "One API Key. In My CJ, open Apps and install the API app if you have not already, then go to Authorization, click Add API, set Type to API Key, and copy the value into the API Key field on the connect form. There is no OAuth popup, no redirect URL and no client secret to find. Awwtomation exchanges that key for a short-lived access token server-side and renews it automatically, so you never handle token refresh."
+    },
+    {
+      "q": "Can it see the Shopify, eBay and TikTok stores linked to my CJ account?",
+      "a": "Yes. cjdropshipping_list_shops returns every storefront connected to the account with its type, marketplace, country code, currency and tracking URL template, plus a status code that separates an authorized store from one that is deactivated, expired or failed auth. It also reports each store's inventory-sync setting. The connection is locked to the single CJ account whose key you pasted, so it reaches that account's stores and nothing beyond them."
+    },
+    {
+      "q": "How does the agent stay inside CJ's API quotas?",
+      "a": "Ask it to call cjdropshipping_get_settings first. That returns the account's own limits, quotaLimits[] per endpoint with quotaUrl, quotaLimit and quotaType (hour, day, month, quarter, year or total), along with the account QPS limit, the tier (NO_PERMISSION, GENERAL, VIP or ADMIN) and an isSandbox flag if the key belongs to a sandbox account. For bulk work, cjdropshipping_get_orders_batch pulls up to 100 order details in a single call instead of looping cjdropshipping_get_order."
+    }
+  ]
+}

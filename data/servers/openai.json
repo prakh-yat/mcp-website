@@ -1,0 +1,2395 @@
+{
+  "slug": "openai",
+  "name": "OpenAI",
+  "logo": "/connections/openai.svg",
+  "category": "content",
+  "categoryLabel": "Content & AI media",
+  "color": "#7b34ce",
+  "seoTitle": "OpenAI MCP Server: Connect OpenAI to Claude & ChatGPT",
+  "description": "Hosted OpenAI MCP server for Claude, ChatGPT and Cursor. Use OpenAI models for text, images and audio, and manage your files. Starts read-only. Free plan.",
+  "h1": "OpenAI MCP server",
+  "tagline": "Use OpenAI models for text, images and audio, and manage your files, vector stores, batches, agents and API usage.",
+  "heroSub": "Ask for an answer, a picture or a transcript and get it in the chat. Your AI picks a model your key can use, waits for slow work to end, and tells you plainly when a refusal means your credit has run out.",
+  "answer": "Yes, OpenAI works with MCP. Connect OpenAI to Awwtomation with the API key or token OpenAI issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 318 OpenAI tools, read-only until you allow writes.",
+  "intro": [
+    "Every current route in OpenAI's REST API, from responses and images to vector stores, managed agents and organization administration, plus tools that read files and generated audio, wait for background work, and add up your costs. Anything that costs money waits for your approval.",
+    "Teams use it to research, create and publish content without switching tabs: the assistant reads OpenAI, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "Paste an API key from platform.openai.com/api-keys. It starts with sk-. Awwtomation checks it by listing the models it can use, which costs nothing. To see usage, costs, projects and audit logs as well, add an Admin key under More options.",
+  "boundaryStep": "Generating text, images, audio and embeddings spends your OpenAI API credit, so those calls, along with uploads, changes and deletes, are writes that wait until an owner or admin allows write actions. New connections start read-only, which still lets your AI list models, read files and check safety scores. Tick OpenAI on the Awwtomation consent screen only for clients that need it.",
+  "stats": {
+    "tools": 318,
+    "read": 145,
+    "write": 173,
+    "groups": 26,
+    "triggers": 6
+  },
+  "groups": [
+    "Admin: projects",
+    "Agents",
+    "Admin: people and roles",
+    "Admin: usage and limits",
+    "Admin: organization",
+    "Vector stores",
+    "Fine tuning",
+    "Files",
+    "Audio",
+    "Skills",
+    "Containers",
+    "Conversations"
+  ],
+  "tools": [
+    {
+      "name": "openai_list_projects",
+      "group": "Admin: projects",
+      "access": "read",
+      "curated": true,
+      "summary": "List the projects in this organization, with id, name and status."
+    },
+    {
+      "name": "openai_create_agent_session",
+      "group": "Agents",
+      "access": "write",
+      "curated": true,
+      "summary": "Start a managed agent session, and optionally give it first input."
+    },
+    {
+      "name": "openai_list_agent_session_items",
+      "group": "Agents",
+      "access": "read",
+      "curated": true,
+      "summary": "Read what a managed agent session said and did: messages and tool calls, in order."
+    },
+    {
+      "name": "openai_list_agents",
+      "group": "Agents",
+      "access": "read",
+      "curated": true,
+      "summary": "List the managed agents in this project, with id, name and model."
+    },
+    {
+      "name": "openai_read_agent_session_events",
+      "group": "Agents",
+      "access": "read",
+      "curated": true,
+      "summary": "Read live events from a managed agent session for a few seconds."
+    },
+    {
+      "name": "openai_list_users",
+      "group": "Admin: people and roles",
+      "access": "read",
+      "curated": true,
+      "summary": "List the people in this organization, with role and email."
+    },
+    {
+      "name": "openai_get_usage_completions",
+      "group": "Admin: usage and limits",
+      "access": "read",
+      "curated": true,
+      "summary": "Get token and request counts for text models, by bucket."
+    },
+    {
+      "name": "openai_summarize_costs",
+      "group": "Admin: usage and limits",
+      "access": "read",
+      "curated": true,
+      "summary": "Add up what this organization spent on the API over a period, split by what it was spent on."
+    },
+    {
+      "name": "openai_add_file_to_vector_store",
+      "group": "Vector stores",
+      "access": "write",
+      "curated": true,
+      "summary": "Add one document to a vector store in one step, so file search can use it."
+    },
+    {
+      "name": "openai_create_vector_store",
+      "group": "Vector stores",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a searchable document collection."
+    },
+    {
+      "name": "openai_list_vector_stores",
+      "group": "Vector stores",
+      "access": "read",
+      "curated": true,
+      "summary": "List vector stores in this project: the searchable document collections used by file search."
+    },
+    {
+      "name": "openai_search_vector_store",
+      "group": "Vector stores",
+      "access": "write",
+      "curated": true,
+      "summary": "Search one vector store and get the matching passages."
+    },
+    {
+      "name": "openai_delete_file",
+      "group": "Files",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete an uploaded file."
+    },
+    {
+      "name": "openai_download_content",
+      "group": "Files",
+      "access": "read",
+      "curated": true,
+      "summary": "Read the content of something other than an uploaded file."
+    },
+    {
+      "name": "openai_download_file",
+      "group": "Files",
+      "access": "read",
+      "curated": true,
+      "summary": "Read what is inside an uploaded or generated file: batch results, fine-tuning data, documents."
+    },
+    {
+      "name": "openai_list_files",
+      "group": "Files",
+      "access": "read",
+      "curated": true,
+      "summary": "List files uploaded to this project, with id, filename, purpose, size and status."
+    },
+    {
+      "name": "openai_upload_file",
+      "group": "Files",
+      "access": "write",
+      "curated": true,
+      "summary": "Upload a file so models, batches, vector stores or fine-tuning can use it."
+    },
+    {
+      "name": "openai_create_speech",
+      "group": "Audio",
+      "access": "write",
+      "curated": true,
+      "summary": "Turn text into spoken audio."
+    },
+    {
+      "name": "openai_create_transcription",
+      "group": "Audio",
+      "access": "write",
+      "curated": true,
+      "summary": "Turn speech in an audio file into text."
+    },
+    {
+      "name": "openai_count_response_input_tokens",
+      "group": "Responses",
+      "access": "read",
+      "curated": true,
+      "summary": "Count how many input tokens a request would use, before spending anything on it."
+    },
+    {
+      "name": "openai_create_response",
+      "group": "Responses",
+      "access": "write",
+      "curated": true,
+      "summary": "Ask an OpenAI model something and get its answer: the main way to generate text, read images and files, search the web, or run hosted tools."
+    },
+    {
+      "name": "openai_get_response",
+      "group": "Responses",
+      "access": "read",
+      "curated": true,
+      "summary": "Read a stored or background response: status, output_text, output and usage."
+    },
+    {
+      "name": "openai_wait_for_job",
+      "group": "Responses",
+      "access": "read",
+      "curated": true,
+      "summary": "Wait for slow OpenAI work to end, and get the result."
+    },
+    {
+      "name": "openai_create_chat_completion",
+      "group": "Chat",
+      "access": "write",
+      "curated": true,
+      "summary": "Generate a reply with the older Chat Completions format, for code that already uses messages."
+    },
+    {
+      "name": "openai_create_batch",
+      "group": "Batches",
+      "access": "write",
+      "curated": true,
+      "summary": "Start a batch job that runs a JSONL file of requests within 24 hours at batch prices."
+    },
+    {
+      "name": "openai_get_batch",
+      "group": "Batches",
+      "access": "read",
+      "curated": true,
+      "summary": "Check one batch job: status, request counts, and output_file_id and error_file_id when done."
+    },
+    {
+      "name": "openai_list_batches",
+      "group": "Batches",
+      "access": "read",
+      "curated": true,
+      "summary": "List batch jobs, newest first, with status, input and output file ids and request counts."
+    },
+    {
+      "name": "openai_list_models",
+      "group": "Models",
+      "access": "read",
+      "curated": true,
+      "summary": "List every model this key can use, with id and owner."
+    },
+    {
+      "name": "openai_create_image",
+      "group": "Images",
+      "access": "write",
+      "curated": true,
+      "summary": "Generate an image from a text prompt, shown right in the chat."
+    },
+    {
+      "name": "openai_edit_image",
+      "group": "Images",
+      "access": "write",
+      "curated": true,
+      "summary": "Change or extend one or more images from a text prompt, shown right in the chat."
+    },
+    {
+      "name": "openai_create_embedding",
+      "group": "Embeddings",
+      "access": "write",
+      "curated": true,
+      "summary": "Turn text into vectors for search or clustering."
+    },
+    {
+      "name": "openai_create_moderation",
+      "group": "Moderations",
+      "access": "read",
+      "curated": true,
+      "summary": "Check text or images against OpenAI's safety categories."
+    },
+    {
+      "name": "openai_list_audit_logs",
+      "group": "Admin: audit logs",
+      "access": "read",
+      "curated": true,
+      "summary": "Read the organization's audit log: who did what and when."
+    },
+    {
+      "name": "openai_activate_project_certificates",
+      "group": "Admin: projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Activate certificates at the project level."
+    },
+    {
+      "name": "openai_add_project_group",
+      "group": "Admin: projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Grants a group access to a project."
+    },
+    {
+      "name": "openai_add_project_user",
+      "group": "Admin: projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Adds an user to the project."
+    },
+    {
+      "name": "openai_archive_project",
+      "group": "Admin: projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Archives a project in the organization."
+    },
+    {
+      "name": "openai_assign_project_group_role",
+      "group": "Admin: projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Assigns a project role to a group within a project."
+    },
+    {
+      "name": "openai_assign_project_user_role",
+      "group": "Admin: projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Assigns a project role to an user within a project."
+    },
+    {
+      "name": "openai_create_project",
+      "group": "Admin: projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new project in the organization."
+    },
+    {
+      "name": "openai_create_project_role",
+      "group": "Admin: projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a custom role for a project."
+    },
+    {
+      "name": "openai_create_project_service_account",
+      "group": "Admin: projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new service account in the project."
+    },
+    {
+      "name": "openai_create_project_spend_alert",
+      "group": "Admin: projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a project spend alert."
+    },
+    {
+      "name": "openai_create_service_account_api_key",
+      "group": "Admin: projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates an API key for a service account in the project."
+    },
+    {
+      "name": "openai_deactivate_project_certificates",
+      "group": "Admin: projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Deactivate certificates at the project level."
+    },
+    {
+      "name": "openai_delete_project_api_key",
+      "group": "Admin: projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes an API key from the project, including keys owned by service accounts."
+    },
+    {
+      "name": "openai_delete_project_model_permissions",
+      "group": "Admin: projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes model permissions for a project."
+    },
+    {
+      "name": "openai_delete_project_role",
+      "group": "Admin: projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a custom role from a project."
+    },
+    {
+      "name": "openai_delete_project_service_account",
+      "group": "Admin: projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a service account from the project."
+    },
+    {
+      "name": "openai_delete_project_spend_alert",
+      "group": "Admin: projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a project spend alert."
+    },
+    {
+      "name": "openai_delete_project_spend_limit",
+      "group": "Admin: projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a project's hard spend limit."
+    },
+    {
+      "name": "openai_get_project",
+      "group": "Admin: projects",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a project."
+    },
+    {
+      "name": "openai_get_project_api_key",
+      "group": "Admin: projects",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves an API key in the project."
+    },
+    {
+      "name": "openai_get_project_data_retention",
+      "group": "Admin: projects",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves project data retention controls."
+    },
+    {
+      "name": "openai_get_project_group",
+      "group": "Admin: projects",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a project's group."
+    },
+    {
+      "name": "openai_get_project_group_role",
+      "group": "Admin: projects",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a project role assigned to a group."
+    },
+    {
+      "name": "openai_get_project_hosted_tool_permissions",
+      "group": "Admin: projects",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns hosted tool permissions for a project."
+    },
+    {
+      "name": "openai_get_project_model_permissions",
+      "group": "Admin: projects",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns model permissions for a project."
+    },
+    {
+      "name": "openai_get_project_role",
+      "group": "Admin: projects",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a project role."
+    },
+    {
+      "name": "openai_get_project_service_account",
+      "group": "Admin: projects",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a service account in the project."
+    },
+    {
+      "name": "openai_get_project_spend_alert",
+      "group": "Admin: projects",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a project spend alert."
+    },
+    {
+      "name": "openai_get_project_spend_limit",
+      "group": "Admin: projects",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a project's hard spend limit."
+    },
+    {
+      "name": "openai_get_project_user",
+      "group": "Admin: projects",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves an user in the project."
+    },
+    {
+      "name": "openai_get_project_user_role",
+      "group": "Admin: projects",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a project role assigned to an user."
+    },
+    {
+      "name": "openai_list_project_api_keys",
+      "group": "Admin: projects",
+      "access": "read",
+      "curated": false,
+      "summary": "List the API keys in one project, with who owns them and when they were last used."
+    },
+    {
+      "name": "openai_list_project_certificates",
+      "group": "Admin: projects",
+      "access": "read",
+      "curated": false,
+      "summary": "List certificates for this project."
+    },
+    {
+      "name": "openai_list_project_group_roles",
+      "group": "Admin: projects",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists the project roles assigned to a group within a project."
+    },
+    {
+      "name": "openai_list_project_groups",
+      "group": "Admin: projects",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists the groups that have access to a project."
+    },
+    {
+      "name": "openai_list_project_rate_limits",
+      "group": "Admin: projects",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns the rate limits per model for a project."
+    },
+    {
+      "name": "openai_list_project_roles",
+      "group": "Admin: projects",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists the roles configured for a project."
+    },
+    {
+      "name": "openai_list_project_service_accounts",
+      "group": "Admin: projects",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of service accounts in the project."
+    },
+    {
+      "name": "openai_list_project_spend_alerts",
+      "group": "Admin: projects",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists project spend alerts."
+    },
+    {
+      "name": "openai_list_project_user_roles",
+      "group": "Admin: projects",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists the project roles assigned to an user within a project."
+    },
+    {
+      "name": "openai_list_project_users",
+      "group": "Admin: projects",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of users in the project."
+    },
+    {
+      "name": "openai_remove_project_group",
+      "group": "Admin: projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Revokes a group's access to a project."
+    },
+    {
+      "name": "openai_remove_project_user",
+      "group": "Admin: projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes an user from the project."
+    },
+    {
+      "name": "openai_unassign_project_group_role",
+      "group": "Admin: projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Unassigns a project role from a group within a project."
+    },
+    {
+      "name": "openai_unassign_project_user_role",
+      "group": "Admin: projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Unassigns a project role from an user within a project."
+    },
+    {
+      "name": "openai_update_project",
+      "group": "Admin: projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Modifies a project in the organization."
+    },
+    {
+      "name": "openai_update_project_api_key",
+      "group": "Admin: projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the scopes and/or expiration of an existing API key in the project, including a service-account-owned key."
+    },
+    {
+      "name": "openai_update_project_data_retention",
+      "group": "Admin: projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates project data retention controls."
+    },
+    {
+      "name": "openai_update_project_hosted_tool_permissions",
+      "group": "Admin: projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates hosted tool permissions for a project."
+    },
+    {
+      "name": "openai_update_project_model_permissions",
+      "group": "Admin: projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates model permissions for a project."
+    },
+    {
+      "name": "openai_update_project_rate_limit",
+      "group": "Admin: projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a project rate limit."
+    },
+    {
+      "name": "openai_update_project_role",
+      "group": "Admin: projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an existing project role."
+    },
+    {
+      "name": "openai_update_project_service_account",
+      "group": "Admin: projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a service account in the project."
+    },
+    {
+      "name": "openai_update_project_spend_alert",
+      "group": "Admin: projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a project spend alert."
+    },
+    {
+      "name": "openai_update_project_spend_limit",
+      "group": "Admin: projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or replace a project's hard spend limit."
+    },
+    {
+      "name": "openai_update_project_user",
+      "group": "Admin: projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Modifies an user's role in the project."
+    },
+    {
+      "name": "openai_create_agent",
+      "group": "Agents",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a reusable agent without storing credentials."
+    },
+    {
+      "name": "openai_create_agent_automation",
+      "group": "Agents",
+      "access": "write",
+      "curated": false,
+      "summary": "Saves an active automation without invoking it immediately."
+    },
+    {
+      "name": "openai_create_agent_environment",
+      "group": "Agents",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates an OpenAI-hosted environment before creating a session."
+    },
+    {
+      "name": "openai_create_agent_environment_file",
+      "group": "Agents",
+      "access": "write",
+      "curated": false,
+      "summary": "Copies inline bytes or a Files API file into a connected execution environment, replacing an existing regular file at the same path."
+    },
+    {
+      "name": "openai_create_agent_environment_template",
+      "group": "Agents",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates reusable environment configuration without returning confidential setup commands or environment values."
+    },
+    {
+      "name": "openai_create_agent_session_events",
+      "group": "Agents",
+      "access": "write",
+      "curated": false,
+      "summary": "Submits message, cancellation, tool-result, or computer-use approval-response events to a managed agent session."
+    },
+    {
+      "name": "openai_create_vault",
+      "group": "Agents",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a vault for the current project."
+    },
+    {
+      "name": "openai_create_vault_credential",
+      "group": "Agents",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a vault credential."
+    },
+    {
+      "name": "openai_delete_agent",
+      "group": "Agents",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a reusable agent."
+    },
+    {
+      "name": "openai_delete_agent_automation",
+      "group": "Agents",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes the automation and prevents future invocations without deleting its target session."
+    },
+    {
+      "name": "openai_delete_agent_environment_template",
+      "group": "Agents",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes reusable environment configuration and all confidential template inputs."
+    },
+    {
+      "name": "openai_delete_agent_session",
+      "group": "Agents",
+      "access": "write",
+      "curated": false,
+      "summary": "Removes a managed agent session from the public API and returns a deletion confirmation."
+    },
+    {
+      "name": "openai_delete_agent_session_artifact",
+      "group": "Agents",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes an immutable session artifact without deleting its live environment file or original Files API object."
+    },
+    {
+      "name": "openai_delete_vault",
+      "group": "Agents",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a vault and all its credentials."
+    },
+    {
+      "name": "openai_delete_vault_credential",
+      "group": "Agents",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a vault credential."
+    },
+    {
+      "name": "openai_get_agent",
+      "group": "Agents",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a reusable agent by ID."
+    },
+    {
+      "name": "openai_get_agent_automation",
+      "group": "Agents",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a project-owned automation."
+    },
+    {
+      "name": "openai_get_agent_automation_invocation",
+      "group": "Agents",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a delivery record for a project-owned automation."
+    },
+    {
+      "name": "openai_get_agent_environment",
+      "group": "Agents",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves an execution environment's connection status and safe installed metadata."
+    },
+    {
+      "name": "openai_get_agent_environment_template",
+      "group": "Agents",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves reusable environment configuration without returning confidential values."
+    },
+    {
+      "name": "openai_get_agent_session",
+      "group": "Agents",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one managed agent session: status, agent, environment and timing."
+    },
+    {
+      "name": "openai_get_agent_session_artifact",
+      "group": "Agents",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves immutable metadata for one durable session artifact."
+    },
+    {
+      "name": "openai_get_agent_session_subagent",
+      "group": "Agents",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a subagent belonging to this session."
+    },
+    {
+      "name": "openai_get_agent_session_subagent_turn",
+      "group": "Agents",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a turn belonging to this subagent."
+    },
+    {
+      "name": "openai_get_agent_session_turn",
+      "group": "Agents",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a turn's current status, timestamps, usage, and error."
+    },
+    {
+      "name": "openai_get_vault",
+      "group": "Agents",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a vault by its ID."
+    },
+    {
+      "name": "openai_get_vault_credential",
+      "group": "Agents",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves vault credential metadata without returning secret values."
+    },
+    {
+      "name": "openai_invoke_agent_automation",
+      "group": "Agents",
+      "access": "write",
+      "curated": false,
+      "summary": "Queues a manual delivery without changing the saved schedule."
+    },
+    {
+      "name": "openai_list_agent_automation_invocations",
+      "group": "Agents",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists delivery records for a project-owned automation."
+    },
+    {
+      "name": "openai_list_agent_automations",
+      "group": "Agents",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists project-owned automations, optionally filtered by target session."
+    },
+    {
+      "name": "openai_list_agent_environment_files",
+      "group": "Agents",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists live files on a connected execution environment with optional directory filtering and opaque cursor pagination."
+    },
+    {
+      "name": "openai_list_agent_environment_templates",
+      "group": "Agents",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists reusable environment templates without returning confidential values."
+    },
+    {
+      "name": "openai_list_agent_environments",
+      "group": "Agents",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists OpenAI-hosted environments owned by the authenticated principal."
+    },
+    {
+      "name": "openai_list_agent_session_artifacts",
+      "group": "Agents",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists immutable artifacts published by completed hosted session turns."
+    },
+    {
+      "name": "openai_list_agent_session_subagent_items",
+      "group": "Agents",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists this subagent's own items across all of its turns."
+    },
+    {
+      "name": "openai_list_agent_session_subagent_turn_items",
+      "group": "Agents",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists items belonging to one turn of this subagent."
+    },
+    {
+      "name": "openai_list_agent_session_subagent_turns",
+      "group": "Agents",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists all turns of this subagent, including turns after a resume."
+    },
+    {
+      "name": "openai_list_agent_session_subagents",
+      "group": "Agents",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists subagents in a session, including nested and closed subagents."
+    },
+    {
+      "name": "openai_list_agent_session_traces",
+      "group": "Agents",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists published root-turn traces as OTLP JSON, ordered by turn creation time and ID."
+    },
+    {
+      "name": "openai_list_agent_session_turn_items",
+      "group": "Agents",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists items belonging to one root-agent turn, including its interactions with subagents."
+    },
+    {
+      "name": "openai_list_agent_session_turns",
+      "group": "Agents",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists turns by creation time and turn ID."
+    },
+    {
+      "name": "openai_list_agent_sessions",
+      "group": "Agents",
+      "access": "read",
+      "curated": false,
+      "summary": "List managed agent sessions in this project, with status and agent."
+    },
+    {
+      "name": "openai_list_vault_credentials",
+      "group": "Agents",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists a vault's credentials using ID-based pagination without returning secret values."
+    },
+    {
+      "name": "openai_list_vaults",
+      "group": "Agents",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists vaults using ID-based pagination."
+    },
+    {
+      "name": "openai_pause_agent_automation",
+      "group": "Agents",
+      "access": "write",
+      "curated": false,
+      "summary": "Pauses future scheduled delivery without stopping an active session."
+    },
+    {
+      "name": "openai_resume_agent_automation",
+      "group": "Agents",
+      "access": "write",
+      "curated": false,
+      "summary": "Resumes scheduled delivery; one-time automations without a pending invocation require a future run_at."
+    },
+    {
+      "name": "openai_rotate_vault_credential",
+      "group": "Agents",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates credential metadata or rotates its write-only secret."
+    },
+    {
+      "name": "openai_update_agent",
+      "group": "Agents",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a reusable agent."
+    },
+    {
+      "name": "openai_update_agent_automation",
+      "group": "Agents",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates supplied fields; target and metadata replace the whole field."
+    },
+    {
+      "name": "openai_update_agent_environment_template",
+      "group": "Agents",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates reusable environment configuration without returning confidential values."
+    },
+    {
+      "name": "openai_update_agent_session",
+      "group": "Agents",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates session tools, metadata, model, reasoning effort, or service tier."
+    },
+    {
+      "name": "openai_update_vault",
+      "group": "Agents",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the name or metadata of an active vault."
+    },
+    {
+      "name": "openai_add_group_user",
+      "group": "Admin: people and roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Adds an user to a group."
+    },
+    {
+      "name": "openai_assign_group_role",
+      "group": "Admin: people and roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Assigns an organization role to a group within the organization."
+    },
+    {
+      "name": "openai_assign_user_role",
+      "group": "Admin: people and roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Assigns an organization role to an user within the organization."
+    },
+    {
+      "name": "openai_create_group",
+      "group": "Admin: people and roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a new group in the organization."
+    },
+    {
+      "name": "openai_create_role",
+      "group": "Admin: people and roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a custom role for the organization."
+    },
+    {
+      "name": "openai_delete_group",
+      "group": "Admin: people and roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a group from the organization."
+    },
+    {
+      "name": "openai_delete_invite",
+      "group": "Admin: people and roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an invite."
+    },
+    {
+      "name": "openai_delete_role",
+      "group": "Admin: people and roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a custom role from the organization."
+    },
+    {
+      "name": "openai_get_group",
+      "group": "Admin: people and roles",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a group."
+    },
+    {
+      "name": "openai_get_group_role",
+      "group": "Admin: people and roles",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves an organization role assigned to a group."
+    },
+    {
+      "name": "openai_get_group_user",
+      "group": "Admin: people and roles",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves an user in a group."
+    },
+    {
+      "name": "openai_get_invite",
+      "group": "Admin: people and roles",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves an invite."
+    },
+    {
+      "name": "openai_get_role",
+      "group": "Admin: people and roles",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves an organization role."
+    },
+    {
+      "name": "openai_get_user",
+      "group": "Admin: people and roles",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves an user by their identifier."
+    },
+    {
+      "name": "openai_get_user_role",
+      "group": "Admin: people and roles",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves an organization role assigned to an user."
+    },
+    {
+      "name": "openai_invite_user",
+      "group": "Admin: people and roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an invite for an user to the organization."
+    },
+    {
+      "name": "openai_list_group_roles",
+      "group": "Admin: people and roles",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists the organization roles assigned to a group within the organization."
+    },
+    {
+      "name": "openai_list_group_users",
+      "group": "Admin: people and roles",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists the users assigned to a group."
+    },
+    {
+      "name": "openai_list_groups",
+      "group": "Admin: people and roles",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists all groups in the organization."
+    },
+    {
+      "name": "openai_list_invites",
+      "group": "Admin: people and roles",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of invites in the organization."
+    },
+    {
+      "name": "openai_list_roles",
+      "group": "Admin: people and roles",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists the roles configured for the organization."
+    },
+    {
+      "name": "openai_list_user_roles",
+      "group": "Admin: people and roles",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists the organization roles assigned to an user within the organization."
+    },
+    {
+      "name": "openai_remove_group_user",
+      "group": "Admin: people and roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Removes an user from a group."
+    },
+    {
+      "name": "openai_remove_user",
+      "group": "Admin: people and roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes an user from the organization."
+    },
+    {
+      "name": "openai_unassign_group_role",
+      "group": "Admin: people and roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Unassigns an organization role from a group within the organization."
+    },
+    {
+      "name": "openai_unassign_user_role",
+      "group": "Admin: people and roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Unassigns an organization role from an user within the organization."
+    },
+    {
+      "name": "openai_update_group",
+      "group": "Admin: people and roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a group's information."
+    },
+    {
+      "name": "openai_update_role",
+      "group": "Admin: people and roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an existing organization role."
+    },
+    {
+      "name": "openai_update_user",
+      "group": "Admin: people and roles",
+      "access": "write",
+      "curated": false,
+      "summary": "Modifies an user's role in the organization."
+    },
+    {
+      "name": "openai_create_spend_alert",
+      "group": "Admin: usage and limits",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates an organization spend alert."
+    },
+    {
+      "name": "openai_delete_spend_alert",
+      "group": "Admin: usage and limits",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes an organization spend alert."
+    },
+    {
+      "name": "openai_delete_spend_limit",
+      "group": "Admin: usage and limits",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete the organization's hard spend limit."
+    },
+    {
+      "name": "openai_get_costs",
+      "group": "Admin: usage and limits",
+      "access": "read",
+      "curated": false,
+      "summary": "Get what this organization spent, in day-long buckets."
+    },
+    {
+      "name": "openai_get_data_retention",
+      "group": "Admin: usage and limits",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves organization data retention controls."
+    },
+    {
+      "name": "openai_get_spend_alert",
+      "group": "Admin: usage and limits",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves an organization spend alert."
+    },
+    {
+      "name": "openai_get_spend_limit",
+      "group": "Admin: usage and limits",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the organization's hard spend limit."
+    },
+    {
+      "name": "openai_get_usage_audio_speeches",
+      "group": "Admin: usage and limits",
+      "access": "read",
+      "curated": false,
+      "summary": "Get audio speeches usage details for the organization."
+    },
+    {
+      "name": "openai_get_usage_audio_transcriptions",
+      "group": "Admin: usage and limits",
+      "access": "read",
+      "curated": false,
+      "summary": "Get audio transcriptions usage details for the organization."
+    },
+    {
+      "name": "openai_get_usage_code_interpreter_sessions",
+      "group": "Admin: usage and limits",
+      "access": "read",
+      "curated": false,
+      "summary": "Get code interpreter sessions usage details for the organization."
+    },
+    {
+      "name": "openai_get_usage_decisions",
+      "group": "Admin: usage and limits",
+      "access": "read",
+      "curated": false,
+      "summary": "Get Decisions API usage details for the organization."
+    },
+    {
+      "name": "openai_get_usage_embeddings",
+      "group": "Admin: usage and limits",
+      "access": "read",
+      "curated": false,
+      "summary": "Get embeddings usage details for the organization."
+    },
+    {
+      "name": "openai_get_usage_file_search_calls",
+      "group": "Admin: usage and limits",
+      "access": "read",
+      "curated": false,
+      "summary": "Get file search calls usage details for the organization."
+    },
+    {
+      "name": "openai_get_usage_images",
+      "group": "Admin: usage and limits",
+      "access": "read",
+      "curated": false,
+      "summary": "Get images usage details for the organization."
+    },
+    {
+      "name": "openai_get_usage_moderations",
+      "group": "Admin: usage and limits",
+      "access": "read",
+      "curated": false,
+      "summary": "Get moderations usage details for the organization."
+    },
+    {
+      "name": "openai_get_usage_vector_stores",
+      "group": "Admin: usage and limits",
+      "access": "read",
+      "curated": false,
+      "summary": "Get vector stores usage details for the organization."
+    },
+    {
+      "name": "openai_get_usage_web_search_calls",
+      "group": "Admin: usage and limits",
+      "access": "read",
+      "curated": false,
+      "summary": "Get web search calls usage details for the organization."
+    },
+    {
+      "name": "openai_list_spend_alerts",
+      "group": "Admin: usage and limits",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists organization spend alerts."
+    },
+    {
+      "name": "openai_update_data_retention",
+      "group": "Admin: usage and limits",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates organization data retention controls."
+    },
+    {
+      "name": "openai_update_spend_alert",
+      "group": "Admin: usage and limits",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an organization spend alert."
+    },
+    {
+      "name": "openai_update_spend_limit",
+      "group": "Admin: usage and limits",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or replace the organization's hard spend limit."
+    },
+    {
+      "name": "openai_activate_certificates",
+      "group": "Admin: organization",
+      "access": "write",
+      "curated": false,
+      "summary": "Activate certificates at the organization level."
+    },
+    {
+      "name": "openai_create_admin_api_key",
+      "group": "Admin: organization",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an organization admin API key Needs the Admin key on this connection."
+    },
+    {
+      "name": "openai_create_external_key",
+      "group": "Admin: organization",
+      "access": "write",
+      "curated": false,
+      "summary": "Add an external key config for an organization Needs the Admin key on this connection."
+    },
+    {
+      "name": "openai_create_external_storage",
+      "group": "Admin: organization",
+      "access": "write",
+      "curated": false,
+      "summary": "Register one customer-managed external storage configuration."
+    },
+    {
+      "name": "openai_deactivate_certificates",
+      "group": "Admin: organization",
+      "access": "write",
+      "curated": false,
+      "summary": "Deactivate certificates at the organization level."
+    },
+    {
+      "name": "openai_delete_admin_api_key",
+      "group": "Admin: organization",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an organization admin API key Needs the Admin key on this connection."
+    },
+    {
+      "name": "openai_delete_certificate",
+      "group": "Admin: organization",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a certificate from the organization."
+    },
+    {
+      "name": "openai_delete_external_key",
+      "group": "Admin: organization",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an external key config for the user's organization Needs the Admin key on this connection."
+    },
+    {
+      "name": "openai_delete_external_storage",
+      "group": "Admin: organization",
+      "access": "write",
+      "curated": false,
+      "summary": "Disconnect a customer-managed external storage configuration."
+    },
+    {
+      "name": "openai_get_admin_api_key",
+      "group": "Admin: organization",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a single organization API key Needs the Admin key on this connection."
+    },
+    {
+      "name": "openai_get_certificate",
+      "group": "Admin: organization",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a certificate that has been uploaded to the organization."
+    },
+    {
+      "name": "openai_get_external_key",
+      "group": "Admin: organization",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a stored external key registration for the user's organization."
+    },
+    {
+      "name": "openai_get_external_storage",
+      "group": "Admin: organization",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one customer-managed external storage configuration."
+    },
+    {
+      "name": "openai_list_admin_api_keys",
+      "group": "Admin: organization",
+      "access": "read",
+      "curated": false,
+      "summary": "List organization API keys Needs the Admin key on this connection."
+    },
+    {
+      "name": "openai_list_certificates",
+      "group": "Admin: organization",
+      "access": "read",
+      "curated": false,
+      "summary": "List uploaded certificates for this organization."
+    },
+    {
+      "name": "openai_list_external_keys",
+      "group": "Admin: organization",
+      "access": "read",
+      "curated": false,
+      "summary": "List the external key configs registered on the user's organization Needs the Admin key on this connection."
+    },
+    {
+      "name": "openai_list_external_storage",
+      "group": "Admin: organization",
+      "access": "read",
+      "curated": false,
+      "summary": "List the organization's customer-managed external storage configurations."
+    },
+    {
+      "name": "openai_update_certificate",
+      "group": "Admin: organization",
+      "access": "write",
+      "curated": false,
+      "summary": "Modify a certificate."
+    },
+    {
+      "name": "openai_upload_certificate",
+      "group": "Admin: organization",
+      "access": "write",
+      "curated": false,
+      "summary": "Upload a certificate to the organization."
+    },
+    {
+      "name": "openai_validate_external_key",
+      "group": "Admin: organization",
+      "access": "write",
+      "curated": false,
+      "summary": "Validate an external key config for the user's organization Needs the Admin key on this connection."
+    },
+    {
+      "name": "openai_validate_external_storage",
+      "group": "Admin: organization",
+      "access": "write",
+      "curated": false,
+      "summary": "Validate one customer-managed external storage configuration."
+    },
+    {
+      "name": "openai_cancel_vector_store_file_batch",
+      "group": "Vector stores",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel a vector store file batch."
+    },
+    {
+      "name": "openai_create_vector_store_file",
+      "group": "Vector stores",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a vector store file by attaching a File to a vector store."
+    },
+    {
+      "name": "openai_create_vector_store_file_batch",
+      "group": "Vector stores",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a vector store file batch."
+    },
+    {
+      "name": "openai_delete_vector_store",
+      "group": "Vector stores",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a vector store."
+    },
+    {
+      "name": "openai_delete_vector_store_file",
+      "group": "Vector stores",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a vector store file."
+    },
+    {
+      "name": "openai_get_vector_store",
+      "group": "Vector stores",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a vector store."
+    },
+    {
+      "name": "openai_get_vector_store_file",
+      "group": "Vector stores",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a vector store file."
+    },
+    {
+      "name": "openai_get_vector_store_file_batch",
+      "group": "Vector stores",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a vector store file batch."
+    },
+    {
+      "name": "openai_get_vector_store_file_content",
+      "group": "Vector stores",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve the parsed contents of a vector store file."
+    },
+    {
+      "name": "openai_list_vector_store_file_batch_files",
+      "group": "Vector stores",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of vector store files in a batch."
+    },
+    {
+      "name": "openai_list_vector_store_files",
+      "group": "Vector stores",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of vector store files."
+    },
+    {
+      "name": "openai_update_vector_store",
+      "group": "Vector stores",
+      "access": "write",
+      "curated": false,
+      "summary": "Modifies a vector store."
+    },
+    {
+      "name": "openai_update_vector_store_file",
+      "group": "Vector stores",
+      "access": "write",
+      "curated": false,
+      "summary": "Update attributes on a vector store file."
+    },
+    {
+      "name": "openai_cancel_fine_tuning_job",
+      "group": "Fine tuning",
+      "access": "write",
+      "curated": false,
+      "summary": "Immediately cancel a fine-tune job."
+    },
+    {
+      "name": "openai_create_checkpoint_permission",
+      "group": "Fine tuning",
+      "access": "write",
+      "curated": false,
+      "summary": "NOTE: Calling this endpoint requires an admin API key."
+    },
+    {
+      "name": "openai_create_fine_tuning_job",
+      "group": "Fine tuning",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a fine-tuning job which begins the process of creating a new model from a given dataset."
+    },
+    {
+      "name": "openai_delete_checkpoint_permission",
+      "group": "Fine tuning",
+      "access": "write",
+      "curated": false,
+      "summary": "NOTE: This endpoint requires an admin API key."
+    },
+    {
+      "name": "openai_get_fine_tuning_job",
+      "group": "Fine tuning",
+      "access": "read",
+      "curated": false,
+      "summary": "Get info about a fine-tuning job."
+    },
+    {
+      "name": "openai_list_checkpoint_permissions",
+      "group": "Fine tuning",
+      "access": "read",
+      "curated": false,
+      "summary": "NOTE: This endpoint requires an admin API key."
+    },
+    {
+      "name": "openai_list_fine_tuning_job_checkpoints",
+      "group": "Fine tuning",
+      "access": "read",
+      "curated": false,
+      "summary": "List checkpoints for a fine-tuning job."
+    },
+    {
+      "name": "openai_list_fine_tuning_job_events",
+      "group": "Fine tuning",
+      "access": "read",
+      "curated": false,
+      "summary": "Get status updates for a fine-tuning job."
+    },
+    {
+      "name": "openai_list_fine_tuning_jobs",
+      "group": "Fine tuning",
+      "access": "read",
+      "curated": false,
+      "summary": "List fine-tuning jobs in this organization, with status and the resulting model."
+    },
+    {
+      "name": "openai_pause_fine_tuning_job",
+      "group": "Fine tuning",
+      "access": "write",
+      "curated": false,
+      "summary": "Pause a fine-tune job."
+    },
+    {
+      "name": "openai_resume_fine_tuning_job",
+      "group": "Fine tuning",
+      "access": "write",
+      "curated": false,
+      "summary": "Resume a fine-tune job."
+    },
+    {
+      "name": "openai_run_grader",
+      "group": "Fine tuning",
+      "access": "write",
+      "curated": false,
+      "summary": "Run a grader."
+    },
+    {
+      "name": "openai_validate_grader",
+      "group": "Fine tuning",
+      "access": "read",
+      "curated": false,
+      "summary": "Validate a grader."
+    },
+    {
+      "name": "openai_add_upload_part",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Adds a Part to an Upload object."
+    },
+    {
+      "name": "openai_cancel_upload",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancels the Upload."
+    },
+    {
+      "name": "openai_complete_upload",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Completes the Upload."
+    },
+    {
+      "name": "openai_create_upload",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates an intermediate Upload object that you can add Parts to."
+    },
+    {
+      "name": "openai_get_file",
+      "group": "Files",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one file's details: name, purpose, size, status and expiry."
+    },
+    {
+      "name": "openai_create_skill",
+      "group": "Skills",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new skill."
+    },
+    {
+      "name": "openai_create_skill_version",
+      "group": "Skills",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new immutable skill version."
+    },
+    {
+      "name": "openai_create_voice",
+      "group": "Audio",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a voice from a text prompt or from a consent recording and an audio sample."
+    },
+    {
+      "name": "openai_create_voice_consent",
+      "group": "Audio",
+      "access": "write",
+      "curated": false,
+      "summary": "Upload a voice consent recording."
+    },
+    {
+      "name": "openai_delete_skill",
+      "group": "Skills",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a skill by its ID."
+    },
+    {
+      "name": "openai_delete_skill_version",
+      "group": "Skills",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a skill version."
+    },
+    {
+      "name": "openai_delete_voice",
+      "group": "Audio",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a voice created from a text prompt or an audio sample."
+    },
+    {
+      "name": "openai_delete_voice_consent",
+      "group": "Audio",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a voice consent recording."
+    },
+    {
+      "name": "openai_get_skill",
+      "group": "Skills",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a skill by its ID."
+    },
+    {
+      "name": "openai_get_skill_version",
+      "group": "Skills",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a specific skill version."
+    },
+    {
+      "name": "openai_get_voice_consent",
+      "group": "Audio",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a voice consent recording."
+    },
+    {
+      "name": "openai_list_skill_versions",
+      "group": "Skills",
+      "access": "read",
+      "curated": false,
+      "summary": "List skill versions for a skill."
+    },
+    {
+      "name": "openai_list_skills",
+      "group": "Skills",
+      "access": "read",
+      "curated": false,
+      "summary": "List all skills for the current project."
+    },
+    {
+      "name": "openai_list_voice_consents",
+      "group": "Audio",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns a list of voice consent recordings."
+    },
+    {
+      "name": "openai_set_skill_default_version",
+      "group": "Skills",
+      "access": "write",
+      "curated": false,
+      "summary": "Update the default version pointer for a skill."
+    },
+    {
+      "name": "openai_update_voice_consent",
+      "group": "Audio",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a voice consent recording (metadata only)."
+    },
+    {
+      "name": "openai_add_container_file",
+      "group": "Containers",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Container File You can send either a multipart/form-data request with the raw file content, or a JSON request with a file ID."
+    },
+    {
+      "name": "openai_cancel_response",
+      "group": "Responses",
+      "access": "write",
+      "curated": false,
+      "summary": "Stop a background response that is still running."
+    },
+    {
+      "name": "openai_compact_response",
+      "group": "Responses",
+      "access": "write",
+      "curated": false,
+      "summary": "Compact a conversation."
+    },
+    {
+      "name": "openai_create_container",
+      "group": "Containers",
+      "access": "write",
+      "curated": false,
+      "summary": "Create Container Spends your OpenAI API credit."
+    },
+    {
+      "name": "openai_create_conversation",
+      "group": "Conversations",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a stored conversation that keeps its state between responses."
+    },
+    {
+      "name": "openai_create_conversation_items",
+      "group": "Conversations",
+      "access": "write",
+      "curated": false,
+      "summary": "Create items in a conversation with the given ID."
+    },
+    {
+      "name": "openai_create_webhook_endpoint",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a webhook endpoint for the authenticated project."
+    },
+    {
+      "name": "openai_delete_container",
+      "group": "Containers",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete Container Get container_id from openai_list_containers."
+    },
+    {
+      "name": "openai_delete_container_file",
+      "group": "Containers",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete Container File Get container_id from openai_list_containers."
+    },
+    {
+      "name": "openai_delete_conversation",
+      "group": "Conversations",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a conversation."
+    },
+    {
+      "name": "openai_delete_conversation_item",
+      "group": "Conversations",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an item from a conversation with the given IDs."
+    },
+    {
+      "name": "openai_delete_response",
+      "group": "Responses",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a stored response."
+    },
+    {
+      "name": "openai_delete_webhook_endpoint",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a webhook endpoint for the authenticated project."
+    },
+    {
+      "name": "openai_get_container",
+      "group": "Containers",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve Container Get container_id from openai_list_containers."
+    },
+    {
+      "name": "openai_get_container_file",
+      "group": "Containers",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve Container File Get container_id from openai_list_containers."
+    },
+    {
+      "name": "openai_get_conversation",
+      "group": "Conversations",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a conversation Get conversation_id from openai_create_conversation."
+    },
+    {
+      "name": "openai_get_conversation_item",
+      "group": "Conversations",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a single item from a conversation with the given IDs."
+    },
+    {
+      "name": "openai_get_webhook_endpoint",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a webhook endpoint for the authenticated project."
+    },
+    {
+      "name": "openai_list_container_files",
+      "group": "Containers",
+      "access": "read",
+      "curated": false,
+      "summary": "List Container files Get container_id from openai_list_containers."
+    },
+    {
+      "name": "openai_list_containers",
+      "group": "Containers",
+      "access": "read",
+      "curated": false,
+      "summary": "List Containers"
+    },
+    {
+      "name": "openai_list_conversation_items",
+      "group": "Conversations",
+      "access": "read",
+      "curated": false,
+      "summary": "List the messages and tool results in a conversation."
+    },
+    {
+      "name": "openai_list_response_input_items",
+      "group": "Responses",
+      "access": "read",
+      "curated": false,
+      "summary": "List what went into a stored response: its input messages and tool results."
+    },
+    {
+      "name": "openai_list_webhook_endpoints",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns webhook endpoints for the authenticated project in newest-first order."
+    },
+    {
+      "name": "openai_list_webhook_event_types",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns webhook event types visible to the authenticated project."
+    },
+    {
+      "name": "openai_rotate_webhook_endpoint_secret",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Rotates the signing secret for a webhook endpoint in the authenticated project."
+    },
+    {
+      "name": "openai_test_webhook_endpoint",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Sends a sample event to a webhook endpoint for the authenticated project."
+    },
+    {
+      "name": "openai_update_conversation",
+      "group": "Conversations",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a conversation Get conversation_id from openai_create_conversation."
+    },
+    {
+      "name": "openai_update_webhook_endpoint",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a webhook endpoint for the authenticated project."
+    },
+    {
+      "name": "openai_accept_realtime_call",
+      "group": "Realtime",
+      "access": "write",
+      "curated": false,
+      "summary": "Accept an incoming SIP call and configure the realtime session that will handle it."
+    },
+    {
+      "name": "openai_create_realtime_call",
+      "group": "Realtime",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new Realtime API call over WebRTC and receive the SDP answer needed to complete the peer connection."
+    },
+    {
+      "name": "openai_create_realtime_client_secret",
+      "group": "Realtime",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Realtime client secret with an associated session configuration."
+    },
+    {
+      "name": "openai_create_realtime_translation_client_secret",
+      "group": "Realtime",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Realtime translation client secret with an associated translation session configuration."
+    },
+    {
+      "name": "openai_hang_up_realtime_call",
+      "group": "Realtime",
+      "access": "write",
+      "curated": false,
+      "summary": "End an active Realtime API call, whether it was initiated over SIP or WebRTC."
+    },
+    {
+      "name": "openai_refer_realtime_call",
+      "group": "Realtime",
+      "access": "write",
+      "curated": false,
+      "summary": "Transfer an active SIP call to a new destination using the SIP REFER verb."
+    },
+    {
+      "name": "openai_reject_realtime_call",
+      "group": "Realtime",
+      "access": "write",
+      "curated": false,
+      "summary": "Decline an incoming SIP call by returning a SIP status code to the caller."
+    },
+    {
+      "name": "openai_accept_live_session",
+      "group": "Live",
+      "access": "write",
+      "curated": false,
+      "summary": "Accept an incoming SIP call."
+    },
+    {
+      "name": "openai_cancel_chatkit_session",
+      "group": "Chat kit",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel an active ChatKit session and return its most recent metadata."
+    },
+    {
+      "name": "openai_create_chatkit_session",
+      "group": "Chat kit",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a ChatKit session."
+    },
+    {
+      "name": "openai_create_live_session",
+      "group": "Live",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Live WebRTC session or place an outbound SIP call."
+    },
+    {
+      "name": "openai_delete_chat_completion",
+      "group": "Chat",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a stored chat completion."
+    },
+    {
+      "name": "openai_delete_chatkit_thread",
+      "group": "Chat kit",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a ChatKit thread along with its items and stored attachments."
+    },
+    {
+      "name": "openai_fork_live_session",
+      "group": "Live",
+      "access": "write",
+      "curated": false,
+      "summary": "Fork a stored Live session onto a new WebRTC connection."
+    },
+    {
+      "name": "openai_get_chat_completion",
+      "group": "Chat",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a stored chat completion."
+    },
+    {
+      "name": "openai_get_chatkit_thread",
+      "group": "Chat kit",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a ChatKit thread by its identifier."
+    },
+    {
+      "name": "openai_hang_up_live_session",
+      "group": "Live",
+      "access": "write",
+      "curated": false,
+      "summary": "End a SIP call identified by session_id."
+    },
+    {
+      "name": "openai_list_chat_completion_messages",
+      "group": "Chat",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the messages in a stored chat completion."
+    },
+    {
+      "name": "openai_list_chat_completions",
+      "group": "Chat",
+      "access": "read",
+      "curated": false,
+      "summary": "List stored Chat Completions."
+    },
+    {
+      "name": "openai_list_chatkit_thread_items",
+      "group": "Chat kit",
+      "access": "read",
+      "curated": false,
+      "summary": "List items that belong to a ChatKit thread."
+    },
+    {
+      "name": "openai_list_chatkit_threads",
+      "group": "Chat kit",
+      "access": "read",
+      "curated": false,
+      "summary": "List ChatKit threads with optional pagination and user filters."
+    },
+    {
+      "name": "openai_refer_live_session",
+      "group": "Live",
+      "access": "write",
+      "curated": false,
+      "summary": "Transfer a SIP call to another destination."
+    },
+    {
+      "name": "openai_reject_live_session",
+      "group": "Live",
+      "access": "write",
+      "curated": false,
+      "summary": "Reject an incoming SIP call."
+    },
+    {
+      "name": "openai_update_chat_completion",
+      "group": "Chat",
+      "access": "write",
+      "curated": false,
+      "summary": "Modify a stored chat completion."
+    },
+    {
+      "name": "openai_cancel_batch",
+      "group": "Batches",
+      "access": "write",
+      "curated": false,
+      "summary": "Stop a batch job."
+    },
+    {
+      "name": "openai_create_content_provenance_check",
+      "group": "Safety",
+      "access": "write",
+      "curated": false,
+      "summary": "Check whether an image or audio file contains known OpenAI provenance signals."
+    },
+    {
+      "name": "openai_delete_fine_tuned_model",
+      "group": "Models",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a fine-tuned model."
+    },
+    {
+      "name": "openai_get_model",
+      "group": "Models",
+      "access": "read",
+      "curated": false,
+      "summary": "Check one model id: whether this key can use it, its owner and creation date."
+    },
+    {
+      "name": "openai_get_safety_alert",
+      "group": "Safety",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a safety alert belonging to the authenticated API project."
+    },
+    {
+      "name": "openai_get_safety_case",
+      "group": "Safety",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a safety case by ID."
+    },
+    {
+      "name": "openai_create_decision",
+      "group": "Decisions",
+      "access": "write",
+      "curated": false,
+      "summary": "Use this endpoint to quickly answer classification or scoring questions about some input."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Batch started or finished",
+      "description": "A batch job starts, finishes, fails, expires or is cancelled."
+    },
+    {
+      "label": "File added or removed",
+      "description": "A file is uploaded to the project, or deleted or expires."
+    },
+    {
+      "label": "Fine-tuning job started or finished",
+      "description": "A fine-tuning job starts, finishes, fails or is cancelled."
+    },
+    {
+      "label": "Vector store added or changed",
+      "description": "A vector store is added or removed, or its files change."
+    },
+    {
+      "label": "Agent session started or changed",
+      "description": "A managed agent session starts, goes idle, needs an action or fails."
+    },
+    {
+      "label": "Agent added or removed",
+      "description": "A managed agent is added to the project, or removed from it."
+    }
+  ],
+  "fields": [
+    {
+      "label": "API key",
+      "required": true
+    },
+    {
+      "label": "Admin key",
+      "required": false
+    },
+    {
+      "label": "Organization ID",
+      "required": false
+    },
+    {
+      "label": "Project ID",
+      "required": false
+    },
+    {
+      "label": "Data region",
+      "required": false
+    }
+  ],
+  "docsUrl": "https://developers.openai.com/api/reference/overview",
+  "prompts": [
+    {
+      "prompt": "List the models my key can use, then ask the newest one to summarize this contract",
+      "tools": [
+        "list_models",
+        "create_response"
+      ],
+      "answer": "Your key can use 14 models, with the newest being GPT-5. I asked it to summarize the contract: a 12-month term, net 30 payment, auto-renewal with 60 days' notice, and liability capped at fees paid."
+    },
+    {
+      "prompt": "Make an image of a red ceramic mug on a white background and show it to me",
+      "tools": [
+        "create_image"
+      ],
+      "answer": "Here is your image: a glossy red ceramic mug centered on a clean white background, softly lit with a gentle shadow underneath. It is a 1024 by 1024 render."
+    },
+    {
+      "prompt": "Transcribe the recording at this link and pull out the action items",
+      "tools": [
+        "create_transcription",
+        "create_response"
+      ],
+      "answer": "The recording is 14 minutes long. Action items: Sam sends the revised quote Friday, Priya books the vendor demo, and the team confirms launch scope by Monday."
+    },
+    {
+      "prompt": "Put this handbook in a vector store and find what it says about refunds",
+      "tools": [
+        "add_file_to_vector_store",
+        "search_vector_store"
+      ]
+    },
+    {
+      "prompt": "Run this list of questions as a batch and show me the results when they are ready",
+      "tools": [
+        "upload_file",
+        "create_batch",
+        "wait_for_job",
+        "download_file"
+      ]
+    },
+    {
+      "prompt": "How much did we spend on the API this month, split by project?",
+      "tools": [
+        "summarize_costs"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for OpenAI?",
+      "a": "Yes. Awwtomation hosts an OpenAI MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect OpenAI to Claude?",
+      "a": "Connect OpenAI in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use OpenAI with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick OpenAI. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in OpenAI?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What does the OpenAI MCP server need to connect?",
+      "a": "An API key from your OpenAI API account, made at platform.openai.com/api-keys. Paste it into Awwtomation. There is no app to review and nothing to deploy."
+    },
+    {
+      "q": "Does my ChatGPT plan cover this?",
+      "a": "No. OpenAI bills ChatGPT and the API separately. API calls spend credit you add in the billing section of the API dashboard, and if there is none your AI gets a refusal that says so. Connecting and listing models cost nothing."
+    },
+    {
+      "q": "Will my AI spend my OpenAI credit?",
+      "a": "Only if you let it. New Awwtomation connections start read-only, so your AI can look around but cannot generate anything until an owner or admin allows write actions. Each tool that spends credit says so."
+    }
+  ]
+}

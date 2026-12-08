@@ -1,0 +1,1480 @@
+{
+  "slug": "smartsheet",
+  "name": "Smartsheet",
+  "logo": "/connections/smartsheet.svg",
+  "category": "ops",
+  "categoryLabel": "Operations",
+  "color": "#041c4e",
+  "seoTitle": "Smartsheet MCP Server: Connect to Claude & ChatGPT",
+  "description": "Hosted Smartsheet MCP server for Claude, ChatGPT and Cursor. Find sheets by name, read and update rows by column, add comments and files. Starts read-only.",
+  "h1": "Smartsheet MCP server",
+  "tagline": "Find sheets by name, read and update rows by column, add comments and files, and work with reports, dashboards, workspaces and sharing.",
+  "heroSub": "Ask which tasks in your project plan are overdue, add this week's leads as new rows, change a status by column name, attach the signed contract and share the sheet with your team, all from your AI client.",
+  "answer": "Yes, Smartsheet works with MCP. Connect Smartsheet to Awwtomation with the API key or token Smartsheet issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 186 Smartsheet tools, read-only until you allow writes.",
+  "intro": [
+    "Every Smartsheet API call a user's token can make, from sheets, rows, columns and cell history to attachments, comments, proofs, reports, dashboards, workspaces, sharing, webhooks and admin, plus everyday tools that read and write rows by column name.",
+    "Teams use it to keep projects, people and schedules moving without switching tabs: the assistant reads Smartsheet, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "In Smartsheet open Account, Personal settings, API access and generate an access token, then copy it into Awwtomation. Awwtomation works out by itself whether your account is in the US, Europe, Australia or Smartsheet Gov. The Smartsheet API needs a Business or Enterprise plan.",
+  "boundaryStep": "Adding, changing and deleting rows, columns, sheets and shares, sending email and creating webhooks wait until an owner or admin allows write actions; new connections start read-only. An access token carries everything its Smartsheet user can do, so the read-only switch is what keeps it to reading.",
+  "stats": {
+    "tools": 186,
+    "read": 79,
+    "write": 107,
+    "groups": 29,
+    "triggers": 24
+  },
+  "groups": [
+    "Reports",
+    "Sheets",
+    "Proofs",
+    "Users",
+    "Attachments",
+    "Rows",
+    "Dashboards",
+    "Folders",
+    "Update requests",
+    "Workspaces",
+    "Discussions",
+    "Sheet summary"
+  ],
+  "tools": [
+    {
+      "name": "smartsheet_get_report",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Get report."
+    },
+    {
+      "name": "smartsheet_list_reports",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "List reports."
+    },
+    {
+      "name": "smartsheet_copy_sheet",
+      "group": "Sheets",
+      "access": "write",
+      "curated": true,
+      "summary": "Copy sheet."
+    },
+    {
+      "name": "smartsheet_create_sheet_in_folder",
+      "group": "Sheets",
+      "access": "write",
+      "curated": true,
+      "summary": "Create sheet in folder."
+    },
+    {
+      "name": "smartsheet_create_sheet_in_workspace",
+      "group": "Sheets",
+      "access": "write",
+      "curated": true,
+      "summary": "Create sheet in workspace."
+    },
+    {
+      "name": "smartsheet_describe_sheet",
+      "group": "Sheets",
+      "access": "read",
+      "curated": true,
+      "summary": "What a sheet looks like before reading or writing it: every column with its id, type (TEXT_NUMBER, DATE, CHECKBOX, PICKLIST, CONTACT_LIST...), allowed picklist values and whether Smartsheet fills it in itself, plus the row count, link and summary fields."
+    },
+    {
+      "name": "smartsheet_export_csv",
+      "group": "Sheets",
+      "access": "read",
+      "curated": true,
+      "summary": "A whole sheet or report as CSV text (the first row is the column names), cut off at 150,000 characters."
+    },
+    {
+      "name": "smartsheet_get_sheet",
+      "group": "Sheets",
+      "access": "read",
+      "curated": true,
+      "summary": "Get sheet."
+    },
+    {
+      "name": "smartsheet_list_sheets",
+      "group": "Sheets",
+      "access": "read",
+      "curated": true,
+      "summary": "List sheets."
+    },
+    {
+      "name": "smartsheet_update_sheet",
+      "group": "Sheets",
+      "access": "write",
+      "curated": true,
+      "summary": "Update sheet."
+    },
+    {
+      "name": "smartsheet_get_current_user",
+      "group": "Users",
+      "access": "read",
+      "curated": true,
+      "summary": "Get current user."
+    },
+    {
+      "name": "smartsheet_add_records",
+      "group": "Rows",
+      "access": "write",
+      "curated": true,
+      "summary": "Add rows to a sheet by column NAME: records [{ \"Task\": \"Draft brief\", \"Due\": \"2026-11-01\", \"Owner\": \"sam@example.com\" }]."
+    },
+    {
+      "name": "smartsheet_add_rows",
+      "group": "Rows",
+      "access": "write",
+      "curated": true,
+      "summary": "Add rows."
+    },
+    {
+      "name": "smartsheet_attach_to_row",
+      "group": "Attachments",
+      "access": "write",
+      "curated": true,
+      "summary": "Attach file or URL to row."
+    },
+    {
+      "name": "smartsheet_delete_rows",
+      "group": "Rows",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete rows."
+    },
+    {
+      "name": "smartsheet_get_attachment",
+      "group": "Attachments",
+      "access": "read",
+      "curated": true,
+      "summary": "Get attachment."
+    },
+    {
+      "name": "smartsheet_get_records",
+      "group": "Rows",
+      "access": "read",
+      "curated": true,
+      "summary": "Read a sheet's rows as records keyed by column NAME: [{ _rowId, _rowNumber, \"Task\": \"...\", \"Due\": \"2026-11-01\", \"Done\": false }]."
+    },
+    {
+      "name": "smartsheet_get_row",
+      "group": "Rows",
+      "access": "read",
+      "curated": true,
+      "summary": "Get row."
+    },
+    {
+      "name": "smartsheet_update_records",
+      "group": "Rows",
+      "access": "write",
+      "curated": true,
+      "summary": "Change cells in existing rows by column NAME: updates [{ rowId, values: { \"Status\": \"Done\", \"Done\": true } }]."
+    },
+    {
+      "name": "smartsheet_update_rows",
+      "group": "Rows",
+      "access": "write",
+      "curated": true,
+      "summary": "Update rows."
+    },
+    {
+      "name": "smartsheet_get_dashboard",
+      "group": "Dashboards",
+      "access": "read",
+      "curated": true,
+      "summary": "Get Dashboard."
+    },
+    {
+      "name": "smartsheet_list_dashboards",
+      "group": "Dashboards",
+      "access": "read",
+      "curated": true,
+      "summary": "List dashboards."
+    },
+    {
+      "name": "smartsheet_create_folder_in_workspace",
+      "group": "Workspaces",
+      "access": "write",
+      "curated": true,
+      "summary": "Create folder in workspace."
+    },
+    {
+      "name": "smartsheet_create_update_request",
+      "group": "Update requests",
+      "access": "write",
+      "curated": true,
+      "summary": "Create an update request."
+    },
+    {
+      "name": "smartsheet_list_folder_children",
+      "group": "Folders",
+      "access": "read",
+      "curated": true,
+      "summary": "List folder children."
+    },
+    {
+      "name": "smartsheet_list_workspace_children",
+      "group": "Workspaces",
+      "access": "read",
+      "curated": true,
+      "summary": "List workspace children."
+    },
+    {
+      "name": "smartsheet_list_workspaces",
+      "group": "Workspaces",
+      "access": "read",
+      "curated": true,
+      "summary": "List workspaces."
+    },
+    {
+      "name": "smartsheet_create_row_discussion",
+      "group": "Discussions",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a discussion on a row."
+    },
+    {
+      "name": "smartsheet_list_discussions",
+      "group": "Discussions",
+      "access": "read",
+      "curated": true,
+      "summary": "List discussions."
+    },
+    {
+      "name": "smartsheet_add_columns",
+      "group": "Columns",
+      "access": "write",
+      "curated": true,
+      "summary": "Add columns."
+    },
+    {
+      "name": "smartsheet_list_columns",
+      "group": "Columns",
+      "access": "read",
+      "curated": true,
+      "summary": "List columns."
+    },
+    {
+      "name": "smartsheet_list_shares",
+      "group": "Sharing",
+      "access": "read",
+      "curated": true,
+      "summary": "List asset shares."
+    },
+    {
+      "name": "smartsheet_share_asset",
+      "group": "Sharing",
+      "access": "write",
+      "curated": true,
+      "summary": "Share asset."
+    },
+    {
+      "name": "smartsheet_add_comment",
+      "group": "Comments",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a comment."
+    },
+    {
+      "name": "smartsheet_find",
+      "group": "Search",
+      "access": "read",
+      "curated": true,
+      "summary": "Find a sheet, report, dashboard, workspace or folder by its NAME and get its numeric id."
+    },
+    {
+      "name": "smartsheet_search",
+      "group": "Search",
+      "access": "read",
+      "curated": true,
+      "summary": "Search everything."
+    },
+    {
+      "name": "smartsheet_import_sheet_into_workspace",
+      "group": "Imports",
+      "access": "write",
+      "curated": true,
+      "summary": "Import sheet into workspace."
+    },
+    {
+      "name": "smartsheet_add_report_columns",
+      "group": "Reports",
+      "access": "write",
+      "curated": false,
+      "summary": "Add report columns."
+    },
+    {
+      "name": "smartsheet_add_report_scope",
+      "group": "Reports",
+      "access": "write",
+      "curated": false,
+      "summary": "Add report scope."
+    },
+    {
+      "name": "smartsheet_create_report",
+      "group": "Reports",
+      "access": "write",
+      "curated": false,
+      "summary": "Create report."
+    },
+    {
+      "name": "smartsheet_delete_report",
+      "group": "Reports",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete report."
+    },
+    {
+      "name": "smartsheet_delete_report_column",
+      "group": "Reports",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete report column."
+    },
+    {
+      "name": "smartsheet_get_report_column",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Get report column."
+    },
+    {
+      "name": "smartsheet_get_report_definition",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Get report definition."
+    },
+    {
+      "name": "smartsheet_get_report_path",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Get report path."
+    },
+    {
+      "name": "smartsheet_get_report_publish_status",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets a report's publish settings."
+    },
+    {
+      "name": "smartsheet_get_report_scope",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "List report scope."
+    },
+    {
+      "name": "smartsheet_list_report_columns",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "List report columns."
+    },
+    {
+      "name": "smartsheet_remove_report_scope",
+      "group": "Reports",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove report scope."
+    },
+    {
+      "name": "smartsheet_send_report_via_email",
+      "group": "Reports",
+      "access": "write",
+      "curated": false,
+      "summary": "Send report via email."
+    },
+    {
+      "name": "smartsheet_set_report_publish_status",
+      "group": "Reports",
+      "access": "write",
+      "curated": false,
+      "summary": "Set a report's publish status."
+    },
+    {
+      "name": "smartsheet_update_report_column",
+      "group": "Reports",
+      "access": "write",
+      "curated": false,
+      "summary": "Update report column."
+    },
+    {
+      "name": "smartsheet_update_report_definition",
+      "group": "Reports",
+      "access": "write",
+      "curated": false,
+      "summary": "Update report definition."
+    },
+    {
+      "name": "smartsheet_delete_sheet",
+      "group": "Sheets",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete sheet."
+    },
+    {
+      "name": "smartsheet_get_sheet_path",
+      "group": "Sheets",
+      "access": "read",
+      "curated": false,
+      "summary": "Get sheet path."
+    },
+    {
+      "name": "smartsheet_get_sheet_publish_status",
+      "group": "Sheets",
+      "access": "read",
+      "curated": false,
+      "summary": "Get sheet publish status."
+    },
+    {
+      "name": "smartsheet_get_sheet_version",
+      "group": "Sheets",
+      "access": "read",
+      "curated": false,
+      "summary": "Get sheet version."
+    },
+    {
+      "name": "smartsheet_list_organization_sheets",
+      "group": "Sheets",
+      "access": "read",
+      "curated": false,
+      "summary": "List org sheets."
+    },
+    {
+      "name": "smartsheet_move_sheet",
+      "group": "Sheets",
+      "access": "write",
+      "curated": false,
+      "summary": "Move sheet."
+    },
+    {
+      "name": "smartsheet_send_sheet_via_email",
+      "group": "Sheets",
+      "access": "write",
+      "curated": false,
+      "summary": "Send sheet via email."
+    },
+    {
+      "name": "smartsheet_set_sheet_publish_status",
+      "group": "Sheets",
+      "access": "write",
+      "curated": false,
+      "summary": "Set sheet publish status."
+    },
+    {
+      "name": "smartsheet_attach_to_proof",
+      "group": "Proofs",
+      "access": "write",
+      "curated": false,
+      "summary": "Attach file to proof."
+    },
+    {
+      "name": "smartsheet_create_proof",
+      "group": "Proofs",
+      "access": "write",
+      "curated": false,
+      "summary": "Create proof."
+    },
+    {
+      "name": "smartsheet_create_proof_discussion",
+      "group": "Proofs",
+      "access": "write",
+      "curated": false,
+      "summary": "Create proof discussion."
+    },
+    {
+      "name": "smartsheet_create_proof_requests",
+      "group": "Proofs",
+      "access": "write",
+      "curated": false,
+      "summary": "Create proof request."
+    },
+    {
+      "name": "smartsheet_create_proof_version",
+      "group": "Proofs",
+      "access": "write",
+      "curated": false,
+      "summary": "Create proof version."
+    },
+    {
+      "name": "smartsheet_delete_proof",
+      "group": "Proofs",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete proof."
+    },
+    {
+      "name": "smartsheet_delete_proof_requests",
+      "group": "Proofs",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete proof requests."
+    },
+    {
+      "name": "smartsheet_delete_proof_version",
+      "group": "Proofs",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete proof version."
+    },
+    {
+      "name": "smartsheet_get_proof",
+      "group": "Proofs",
+      "access": "read",
+      "curated": false,
+      "summary": "Get proof."
+    },
+    {
+      "name": "smartsheet_list_proof_attachments",
+      "group": "Proofs",
+      "access": "read",
+      "curated": false,
+      "summary": "List proof attachments."
+    },
+    {
+      "name": "smartsheet_list_proof_discussions",
+      "group": "Proofs",
+      "access": "read",
+      "curated": false,
+      "summary": "List proof discussions."
+    },
+    {
+      "name": "smartsheet_list_proof_request_actions",
+      "group": "Proofs",
+      "access": "read",
+      "curated": false,
+      "summary": "List proof request actions."
+    },
+    {
+      "name": "smartsheet_list_proof_versions",
+      "group": "Proofs",
+      "access": "read",
+      "curated": false,
+      "summary": "List proof versions."
+    },
+    {
+      "name": "smartsheet_list_proofs",
+      "group": "Proofs",
+      "access": "read",
+      "curated": false,
+      "summary": "List proofs."
+    },
+    {
+      "name": "smartsheet_update_proof",
+      "group": "Proofs",
+      "access": "write",
+      "curated": false,
+      "summary": "Update proof status."
+    },
+    {
+      "name": "smartsheet_add_user",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Add user."
+    },
+    {
+      "name": "smartsheet_deactivate_user",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Deactivate user."
+    },
+    {
+      "name": "smartsheet_downgrade_user_seat",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Downgrade user."
+    },
+    {
+      "name": "smartsheet_get_user",
+      "group": "Users",
+      "access": "read",
+      "curated": false,
+      "summary": "Get user."
+    },
+    {
+      "name": "smartsheet_list_user_plans",
+      "group": "Users",
+      "access": "read",
+      "curated": false,
+      "summary": "List user plans."
+    },
+    {
+      "name": "smartsheet_list_users",
+      "group": "Users",
+      "access": "read",
+      "curated": false,
+      "summary": "List users."
+    },
+    {
+      "name": "smartsheet_reactivate_user",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Reactivate user."
+    },
+    {
+      "name": "smartsheet_remove_user",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove user from organization."
+    },
+    {
+      "name": "smartsheet_remove_user_from_plan",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove user from plan."
+    },
+    {
+      "name": "smartsheet_update_user",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Update user."
+    },
+    {
+      "name": "smartsheet_update_user_profile_image",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Update user profile image."
+    },
+    {
+      "name": "smartsheet_upgrade_user_seat",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Upgrade user."
+    },
+    {
+      "name": "smartsheet_attach_to_comment",
+      "group": "Attachments",
+      "access": "write",
+      "curated": false,
+      "summary": "Attach file or URL to comment."
+    },
+    {
+      "name": "smartsheet_attach_to_sheet",
+      "group": "Attachments",
+      "access": "write",
+      "curated": false,
+      "summary": "Attach file or URL to sheet."
+    },
+    {
+      "name": "smartsheet_copy_rows",
+      "group": "Rows",
+      "access": "write",
+      "curated": false,
+      "summary": "Copy rows to another sheet."
+    },
+    {
+      "name": "smartsheet_delete_attachment",
+      "group": "Attachments",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete attachment."
+    },
+    {
+      "name": "smartsheet_delete_attachment_versions",
+      "group": "Attachments",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete all versions."
+    },
+    {
+      "name": "smartsheet_list_attachment_versions",
+      "group": "Attachments",
+      "access": "read",
+      "curated": false,
+      "summary": "List versions."
+    },
+    {
+      "name": "smartsheet_list_discussion_attachments",
+      "group": "Attachments",
+      "access": "read",
+      "curated": false,
+      "summary": "List discussion attachments."
+    },
+    {
+      "name": "smartsheet_list_row_attachments",
+      "group": "Attachments",
+      "access": "read",
+      "curated": false,
+      "summary": "List row attachments."
+    },
+    {
+      "name": "smartsheet_list_sheet_attachments",
+      "group": "Attachments",
+      "access": "read",
+      "curated": false,
+      "summary": "List attachments."
+    },
+    {
+      "name": "smartsheet_move_rows",
+      "group": "Rows",
+      "access": "write",
+      "curated": false,
+      "summary": "Move rows to another sheet."
+    },
+    {
+      "name": "smartsheet_send_rows_via_email",
+      "group": "Rows",
+      "access": "write",
+      "curated": false,
+      "summary": "Send rows via email."
+    },
+    {
+      "name": "smartsheet_sort_rows",
+      "group": "Rows",
+      "access": "write",
+      "curated": false,
+      "summary": "Sort rows in sheet."
+    },
+    {
+      "name": "smartsheet_upload_attachment_version",
+      "group": "Attachments",
+      "access": "write",
+      "curated": false,
+      "summary": "Attach new version."
+    },
+    {
+      "name": "smartsheet_copy_dashboard",
+      "group": "Dashboards",
+      "access": "write",
+      "curated": false,
+      "summary": "Copy dashboard."
+    },
+    {
+      "name": "smartsheet_delete_dashboard",
+      "group": "Dashboards",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete dashboard."
+    },
+    {
+      "name": "smartsheet_get_dashboard_path",
+      "group": "Dashboards",
+      "access": "read",
+      "curated": false,
+      "summary": "Get dashboard path."
+    },
+    {
+      "name": "smartsheet_get_dashboard_publish_status",
+      "group": "Dashboards",
+      "access": "read",
+      "curated": false,
+      "summary": "Get dashboard publish status."
+    },
+    {
+      "name": "smartsheet_move_dashboard",
+      "group": "Dashboards",
+      "access": "write",
+      "curated": false,
+      "summary": "Move dashboard."
+    },
+    {
+      "name": "smartsheet_set_dashboard_publish_status",
+      "group": "Dashboards",
+      "access": "write",
+      "curated": false,
+      "summary": "Set dashboard publish status."
+    },
+    {
+      "name": "smartsheet_update_dashboard",
+      "group": "Dashboards",
+      "access": "write",
+      "curated": false,
+      "summary": "Update dashboard."
+    },
+    {
+      "name": "smartsheet_change_update_request",
+      "group": "Update requests",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an update request."
+    },
+    {
+      "name": "smartsheet_copy_folder",
+      "group": "Folders",
+      "access": "write",
+      "curated": false,
+      "summary": "Copy folder."
+    },
+    {
+      "name": "smartsheet_copy_workspace",
+      "group": "Workspaces",
+      "access": "write",
+      "curated": false,
+      "summary": "Copy workspace."
+    },
+    {
+      "name": "smartsheet_create_folder_in_folder",
+      "group": "Folders",
+      "access": "write",
+      "curated": false,
+      "summary": "Create folder."
+    },
+    {
+      "name": "smartsheet_create_workspace",
+      "group": "Workspaces",
+      "access": "write",
+      "curated": false,
+      "summary": "Create workspace."
+    },
+    {
+      "name": "smartsheet_delete_folder",
+      "group": "Folders",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete folder."
+    },
+    {
+      "name": "smartsheet_delete_sent_update_request",
+      "group": "Update requests",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete sent update request."
+    },
+    {
+      "name": "smartsheet_delete_update_request",
+      "group": "Update requests",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an update request."
+    },
+    {
+      "name": "smartsheet_delete_workspace",
+      "group": "Workspaces",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete workspace."
+    },
+    {
+      "name": "smartsheet_get_folder",
+      "group": "Folders",
+      "access": "read",
+      "curated": false,
+      "summary": "Get folder metadata."
+    },
+    {
+      "name": "smartsheet_get_folder_path",
+      "group": "Folders",
+      "access": "read",
+      "curated": false,
+      "summary": "Get folder path."
+    },
+    {
+      "name": "smartsheet_get_sent_update_request",
+      "group": "Update requests",
+      "access": "read",
+      "curated": false,
+      "summary": "Get sent update request."
+    },
+    {
+      "name": "smartsheet_get_update_request",
+      "group": "Update requests",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an update request."
+    },
+    {
+      "name": "smartsheet_get_workspace",
+      "group": "Workspaces",
+      "access": "read",
+      "curated": false,
+      "summary": "Get workspace metadata."
+    },
+    {
+      "name": "smartsheet_list_sent_update_requests",
+      "group": "Update requests",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists sent update requests."
+    },
+    {
+      "name": "smartsheet_list_update_requests",
+      "group": "Update requests",
+      "access": "read",
+      "curated": false,
+      "summary": "List update requests."
+    },
+    {
+      "name": "smartsheet_move_folder",
+      "group": "Folders",
+      "access": "write",
+      "curated": false,
+      "summary": "Move folder."
+    },
+    {
+      "name": "smartsheet_update_folder",
+      "group": "Folders",
+      "access": "write",
+      "curated": false,
+      "summary": "Update folder."
+    },
+    {
+      "name": "smartsheet_update_workspace",
+      "group": "Workspaces",
+      "access": "write",
+      "curated": false,
+      "summary": "Update workspace."
+    },
+    {
+      "name": "smartsheet_add_image_to_summary_field",
+      "group": "Sheet summary",
+      "access": "write",
+      "curated": false,
+      "summary": "Add image to sheet summary."
+    },
+    {
+      "name": "smartsheet_add_summary_fields",
+      "group": "Sheet summary",
+      "access": "write",
+      "curated": false,
+      "summary": "Add summary fields."
+    },
+    {
+      "name": "smartsheet_create_sheet_discussion",
+      "group": "Discussions",
+      "access": "write",
+      "curated": false,
+      "summary": "Create discussion."
+    },
+    {
+      "name": "smartsheet_create_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Create webhook."
+    },
+    {
+      "name": "smartsheet_delete_discussion",
+      "group": "Discussions",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a discussion."
+    },
+    {
+      "name": "smartsheet_delete_summary_fields",
+      "group": "Sheet summary",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete summary fields."
+    },
+    {
+      "name": "smartsheet_delete_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete webhook."
+    },
+    {
+      "name": "smartsheet_get_discussion",
+      "group": "Discussions",
+      "access": "read",
+      "curated": false,
+      "summary": "Get discussion."
+    },
+    {
+      "name": "smartsheet_get_sheet_summary",
+      "group": "Sheet summary",
+      "access": "read",
+      "curated": false,
+      "summary": "Get sheet summary."
+    },
+    {
+      "name": "smartsheet_get_webhook",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Get webhook."
+    },
+    {
+      "name": "smartsheet_list_row_discussions",
+      "group": "Discussions",
+      "access": "read",
+      "curated": false,
+      "summary": "List discussions with a row."
+    },
+    {
+      "name": "smartsheet_list_summary_fields",
+      "group": "Sheet summary",
+      "access": "read",
+      "curated": false,
+      "summary": "Get summary fields."
+    },
+    {
+      "name": "smartsheet_list_webhooks",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "List webhooks."
+    },
+    {
+      "name": "smartsheet_reset_webhook_shared_secret",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Reset shared secret."
+    },
+    {
+      "name": "smartsheet_update_summary_fields",
+      "group": "Sheet summary",
+      "access": "write",
+      "curated": false,
+      "summary": "Update summary fields."
+    },
+    {
+      "name": "smartsheet_update_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Update webhook."
+    },
+    {
+      "name": "smartsheet_add_alternate_emails",
+      "group": "Alternate email address",
+      "access": "write",
+      "curated": false,
+      "summary": "Add alternate emails."
+    },
+    {
+      "name": "smartsheet_add_favorites",
+      "group": "Favorites",
+      "access": "write",
+      "curated": false,
+      "summary": "Add favorites."
+    },
+    {
+      "name": "smartsheet_create_group",
+      "group": "Groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Add group."
+    },
+    {
+      "name": "smartsheet_delete_alternate_email",
+      "group": "Alternate email address",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete alternate email."
+    },
+    {
+      "name": "smartsheet_delete_column",
+      "group": "Columns",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete column."
+    },
+    {
+      "name": "smartsheet_delete_favorite",
+      "group": "Favorites",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete favorite."
+    },
+    {
+      "name": "smartsheet_delete_favorites_by_type",
+      "group": "Favorites",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete multiple favorites."
+    },
+    {
+      "name": "smartsheet_delete_group",
+      "group": "Groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete group."
+    },
+    {
+      "name": "smartsheet_delete_share",
+      "group": "Sharing",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete asset share."
+    },
+    {
+      "name": "smartsheet_get_alternate_email",
+      "group": "Alternate email address",
+      "access": "read",
+      "curated": false,
+      "summary": "Get alternate email."
+    },
+    {
+      "name": "smartsheet_get_column",
+      "group": "Columns",
+      "access": "read",
+      "curated": false,
+      "summary": "Get column."
+    },
+    {
+      "name": "smartsheet_get_favorite",
+      "group": "Favorites",
+      "access": "read",
+      "curated": false,
+      "summary": "Is favorite."
+    },
+    {
+      "name": "smartsheet_get_group",
+      "group": "Groups",
+      "access": "read",
+      "curated": false,
+      "summary": "Get group."
+    },
+    {
+      "name": "smartsheet_get_share",
+      "group": "Sharing",
+      "access": "read",
+      "curated": false,
+      "summary": "Get asset share."
+    },
+    {
+      "name": "smartsheet_list_alternate_emails",
+      "group": "Alternate email address",
+      "access": "read",
+      "curated": false,
+      "summary": "List alternate emails."
+    },
+    {
+      "name": "smartsheet_list_favorites",
+      "group": "Favorites",
+      "access": "read",
+      "curated": false,
+      "summary": "Get favorites."
+    },
+    {
+      "name": "smartsheet_list_groups",
+      "group": "Groups",
+      "access": "read",
+      "curated": false,
+      "summary": "List org groups."
+    },
+    {
+      "name": "smartsheet_make_alternate_email_primary",
+      "group": "Alternate email address",
+      "access": "write",
+      "curated": false,
+      "summary": "Make alternate email primary."
+    },
+    {
+      "name": "smartsheet_update_column",
+      "group": "Columns",
+      "access": "write",
+      "curated": false,
+      "summary": "Update column."
+    },
+    {
+      "name": "smartsheet_update_group",
+      "group": "Groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Update group."
+    },
+    {
+      "name": "smartsheet_update_share",
+      "group": "Sharing",
+      "access": "write",
+      "curated": false,
+      "summary": "Update asset share."
+    },
+    {
+      "name": "smartsheet_delete_automation_rule",
+      "group": "Automation rules",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an automation rule."
+    },
+    {
+      "name": "smartsheet_delete_comment",
+      "group": "Comments",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a comment."
+    },
+    {
+      "name": "smartsheet_get_automation_rule",
+      "group": "Automation rules",
+      "access": "read",
+      "curated": false,
+      "summary": "Get an automation rule."
+    },
+    {
+      "name": "smartsheet_get_comment",
+      "group": "Comments",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a comment."
+    },
+    {
+      "name": "smartsheet_list_automation_rules",
+      "group": "Automation rules",
+      "access": "read",
+      "curated": false,
+      "summary": "List all automation rules."
+    },
+    {
+      "name": "smartsheet_update_automation_rule",
+      "group": "Automation rules",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an automation rule."
+    },
+    {
+      "name": "smartsheet_update_comment",
+      "group": "Comments",
+      "access": "write",
+      "curated": false,
+      "summary": "Edit a comment."
+    },
+    {
+      "name": "smartsheet_create_cross_sheet_reference",
+      "group": "Cross sheet references",
+      "access": "write",
+      "curated": false,
+      "summary": "Create cross-sheet references."
+    },
+    {
+      "name": "smartsheet_get_cross_sheet_reference",
+      "group": "Cross sheet references",
+      "access": "read",
+      "curated": false,
+      "summary": "Get cross-sheet reference."
+    },
+    {
+      "name": "smartsheet_list_cross_sheet_references",
+      "group": "Cross sheet references",
+      "access": "read",
+      "curated": false,
+      "summary": "List cross-sheet references."
+    },
+    {
+      "name": "smartsheet_search_sheet",
+      "group": "Search",
+      "access": "read",
+      "curated": false,
+      "summary": "Search sheet."
+    },
+    {
+      "name": "smartsheet_add_group_members",
+      "group": "Group members",
+      "access": "write",
+      "curated": false,
+      "summary": "Add group members."
+    },
+    {
+      "name": "smartsheet_add_image_to_cell",
+      "group": "Cell images",
+      "access": "write",
+      "curated": false,
+      "summary": "Add image to cell."
+    },
+    {
+      "name": "smartsheet_get_contact",
+      "group": "Contacts",
+      "access": "read",
+      "curated": false,
+      "summary": "Get contact."
+    },
+    {
+      "name": "smartsheet_import_sheet_into_folder",
+      "group": "Imports",
+      "access": "write",
+      "curated": false,
+      "summary": "Import sheet into folder."
+    },
+    {
+      "name": "smartsheet_list_contacts",
+      "group": "Contacts",
+      "access": "read",
+      "curated": false,
+      "summary": "List contacts."
+    },
+    {
+      "name": "smartsheet_list_events",
+      "group": "Events",
+      "access": "read",
+      "curated": false,
+      "summary": "List events."
+    },
+    {
+      "name": "smartsheet_list_filtered_events",
+      "group": "Events",
+      "access": "read",
+      "curated": false,
+      "summary": "List filtered events."
+    },
+    {
+      "name": "smartsheet_list_image_urls",
+      "group": "Cell images",
+      "access": "read",
+      "curated": false,
+      "summary": "List image URLs."
+    },
+    {
+      "name": "smartsheet_remove_group_member",
+      "group": "Group members",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete group members."
+    },
+    {
+      "name": "smartsheet_get_cell_history",
+      "group": "Cells",
+      "access": "read",
+      "curated": false,
+      "summary": "List cell history."
+    },
+    {
+      "name": "smartsheet_get_server_info",
+      "group": "Server info",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets application constants."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Row added",
+      "description": "A new row is added to a sheet you choose."
+    },
+    {
+      "label": "Row changed",
+      "description": "A row in a sheet you choose is edited, moved or indented."
+    },
+    {
+      "label": "Row deleted",
+      "description": "A row is deleted from a sheet you choose."
+    },
+    {
+      "label": "Cell changed",
+      "description": "A cell value changes in a sheet you choose (or only in the columns you pick)."
+    },
+    {
+      "label": "Column added",
+      "description": "A new column is added to a sheet you choose."
+    },
+    {
+      "label": "Column changed",
+      "description": "A column in a sheet you choose is renamed or its type or options change."
+    },
+    {
+      "label": "Column deleted",
+      "description": "A column is deleted from a sheet you choose."
+    },
+    {
+      "label": "Comment added",
+      "description": "Someone comments on a row or on a sheet you choose."
+    },
+    {
+      "label": "Discussion started",
+      "description": "A new conversation starts on a row or on a sheet you choose."
+    },
+    {
+      "label": "Attachment added",
+      "description": "A file or link is attached to a sheet you choose, or to one of its rows or comments."
+    },
+    {
+      "label": "Sheet settings changed",
+      "description": "A sheet you choose is renamed or its settings change."
+    },
+    {
+      "label": "User seat changed",
+      "description": "A user in your Smartsheet plan moves to a different seat type (System Admins only)."
+    }
+  ],
+  "fields": [
+    {
+      "label": "API access token",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://help.smartsheet.com/articles/2482389-generate-API-key",
+  "prompts": [
+    {
+      "prompt": "Which tasks in our launch plan are overdue or at risk, and who owns each one?",
+      "tools": [
+        "find",
+        "get_records"
+      ],
+      "answer": "Five launch plan tasks are overdue or at risk. Overdue: legal review (Sam, due Dec 1) and press kit (Lena, due Dec 3). At risk: landing page build (Raj), QA sign off (Mia) and pricing page (Omar)."
+    },
+    {
+      "prompt": "Add these five new leads to the Sales pipeline sheet with their company, owner and next step",
+      "tools": [
+        "find",
+        "describe_sheet",
+        "add_records"
+      ],
+      "answer": "Done. Five leads were added to the Sales pipeline sheet with company, owner and next step filled in. Rows 48 to 52 now hold Orbit Labs, Kestrel Foods, Nimbus Health, Vantage Rail and Pico Studio."
+    },
+    {
+      "prompt": "Mark the design review task as done and set its status to Complete",
+      "tools": [
+        "get_records",
+        "update_records"
+      ],
+      "answer": "Done. The design review task is marked complete and its status now reads Complete. The row's due date and owner, Mia Torres, were left as they were."
+    },
+    {
+      "prompt": "Attach this signed contract to the Acme row and leave a comment for the account owner",
+      "tools": [
+        "attach_to_row",
+        "create_row_discussion"
+      ]
+    },
+    {
+      "prompt": "Share the marketing calendar with sam@example.com as an editor",
+      "tools": [
+        "find",
+        "share_asset"
+      ]
+    },
+    {
+      "prompt": "Export the budget report as CSV and tell me which lines are over plan",
+      "tools": [
+        "find",
+        "export_csv"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Smartsheet?",
+      "a": "Yes. Awwtomation hosts a Smartsheet MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Smartsheet to Claude?",
+      "a": "Connect Smartsheet in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Smartsheet with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Smartsheet. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Smartsheet?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What do I need to connect the Smartsheet MCP server?",
+      "a": "A Smartsheet API access token on a Business or Enterprise plan. In Smartsheet select Account (your picture at the bottom left), then Personal settings, API access and Generate new access token, name it Awwtomation and copy it right away: Smartsheet shows it only once. Awwtomation checks it, finds your region and stores it encrypted."
+    },
+    {
+      "q": "Does it work with Smartsheet in Europe, Australia or Smartsheet Gov?",
+      "a": "Yes. Each region is a separate Smartsheet with its own address and its own tokens. Awwtomation tries your token on each one and remembers the region that accepts it, so you never pick a region and every request goes straight to the right place."
+    },
+    {
+      "q": "Can the AI use column names instead of column ids?",
+      "a": "Yes. Smartsheet's API addresses every cell by a numeric column id, so Awwtomation adds tools that work by column name: smartsheet_get_records reads rows as simple records with filters, and smartsheet_add_records and smartsheet_update_records write them, converting checkboxes, dropdown lists, contacts and formulas for you. smartsheet_find turns a sheet's name into its id."
+    }
+  ]
+}

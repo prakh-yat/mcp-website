@@ -1,0 +1,322 @@
+{
+  "slug": "patreon",
+  "name": "Patreon",
+  "logo": "/connections/patreon.webp",
+  "category": "content",
+  "categoryLabel": "Content & AI media",
+  "color": "#7b34ce",
+  "seoTitle": "Patreon MCP Server: Connect Patreon to Claude & ChatGPT",
+  "description": "Hosted Patreon MCP server for Claude, ChatGPT and Cursor. Members and their payments, tiers, benefits and what is owed, posts. Starts read-only. Free plan.",
+  "h1": "Patreon MCP server",
+  "tagline": "Members and their payments, tiers, benefits and what is owed, posts, webhooks, livestreams and the creators you support yourself.",
+  "heroSub": "See how many patrons you have on each tier, find everyone whose last payment was declined, look a member up by name or email, read your posts, and have Patreon call your own tools when someone joins or leaves.",
+  "answer": "Yes, Patreon works with MCP. Connect Patreon to Awwtomation with the API key or token Patreon issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 23 Patreon tools, read-only until you allow writes.",
+  "intro": [
+    "Every endpoint in Patreon's API, with a member search and member totals that Patreon itself does not offer, and answers that come back as plain records rather than bare ids.",
+    "Teams use it to research, create and publish content without switching tabs: the assistant reads Patreon, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "On Patreon's Clients & API Keys page, create a client and copy its Creator's Access Token, Creator's Refresh Token, Client ID and Client Secret into Awwtomation. With all four, Awwtomation keeps the token renewed. The connection locks to your creator page.",
+  "boundaryStep": "Patreon's API can only write webhooks and livestreams, so the AI cannot post, change tiers or message patrons. update_live starts or ends a stream that patrons see at once. New connections start read-only, and only clients ticked on the Awwtomation consent screen reach Patreon.",
+  "stats": {
+    "tools": 23,
+    "read": 18,
+    "write": 5,
+    "groups": 7,
+    "triggers": 9
+  },
+  "groups": [
+    "Campaigns",
+    "Composites",
+    "Lives",
+    "Webhooks",
+    "Identity",
+    "Members",
+    "Posts"
+  ],
+  "tools": [
+    {
+      "name": "patreon_get_campaign",
+      "group": "Campaigns",
+      "access": "read",
+      "curated": true,
+      "summary": "Read the creator page: name, summary, currency, patron count, how it charges, links."
+    },
+    {
+      "name": "patreon_list_benefits",
+      "group": "Campaigns",
+      "access": "read",
+      "curated": true,
+      "summary": "List the benefits promised to patrons: title, type, whether published, the next due date, and how many deliverables are delivered, due today and still owed."
+    },
+    {
+      "name": "patreon_list_campaigns",
+      "group": "Campaigns",
+      "access": "read",
+      "curated": true,
+      "summary": "List the creator pages (campaigns) the connected person owns, with id, name, link, currency and patron count."
+    },
+    {
+      "name": "patreon_list_tiers",
+      "group": "Campaigns",
+      "access": "read",
+      "curated": true,
+      "summary": "List the membership tiers, cheapest first: id, title, price in cents, description, patron count, whether published, seats left, and the benefits on each."
+    },
+    {
+      "name": "patreon_campaign_overview",
+      "group": "Composites",
+      "access": "read",
+      "curated": true,
+      "summary": "The creator page at a glance, in one call: name, currency, patron count, tiers cheapest first, benefits, the latest posts and any webhooks."
+    },
+    {
+      "name": "patreon_create_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": true,
+      "summary": "Have Patreon POST to an address when members or posts change."
+    },
+    {
+      "name": "patreon_delete_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete a webhook made by this connection's Patreon client."
+    },
+    {
+      "name": "patreon_find_members",
+      "group": "Composites",
+      "access": "read",
+      "curated": true,
+      "summary": "Find members, which Patreon's API cannot do itself: searches by part of a name or email, patron_status, tier, last_charge_status or min_amount_cents, in any mix."
+    },
+    {
+      "name": "patreon_list_webhooks",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": true,
+      "summary": "List the webhooks this connection's Patreon client made: id, address, triggers, whether paused, failures in a row."
+    },
+    {
+      "name": "patreon_member_overview",
+      "group": "Composites",
+      "access": "read",
+      "curated": true,
+      "summary": "One member in full: status, charges, amounts, tiers, user and payment history, newest first."
+    },
+    {
+      "name": "patreon_member_summary",
+      "group": "Composites",
+      "access": "read",
+      "curated": true,
+      "summary": "Count the members: how many are active, declined, former or never paid, by tier and last charge status, with totals in cents."
+    },
+    {
+      "name": "patreon_update_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": true,
+      "summary": "Change a webhook's address or triggers, or turn it back on."
+    },
+    {
+      "name": "patreon_get_identity",
+      "group": "Identity",
+      "access": "read",
+      "curated": true,
+      "summary": "Show the Patreon user this connection signed in as: name, email, profile link and whether they run a creator page, with their campaign."
+    },
+    {
+      "name": "patreon_get_member",
+      "group": "Members",
+      "access": "read",
+      "curated": true,
+      "summary": "Read one member: status, charges, amounts in cents, tiers and user."
+    },
+    {
+      "name": "patreon_get_post",
+      "group": "Posts",
+      "access": "read",
+      "curated": true,
+      "summary": "Read one post: title, body (may hold HTML), link, whether public or paid, publish date, embed and the tiers that can see it."
+    },
+    {
+      "name": "patreon_list_members",
+      "group": "Members",
+      "access": "read",
+      "curated": true,
+      "summary": "List the people on this creator page: name, email, patron_status (active_patron, declined_patron, former_patron, or empty for someone who never paid), last charge, next charge, amount in cents, lifetime paid and tiers."
+    },
+    {
+      "name": "patreon_list_posts",
+      "group": "Posts",
+      "access": "read",
+      "curated": true,
+      "summary": "List the posts on this creator page: id, title, link, whether public or paid, publish date, and the tiers that can see it."
+    },
+    {
+      "name": "patreon_list_deliverables",
+      "group": "Campaigns",
+      "access": "read",
+      "curated": false,
+      "summary": "See who is owed what: each benefit with its deliverables, each showing delivered, not_delivered or wont_deliver, its due date and the member."
+    },
+    {
+      "name": "patreon_create_live",
+      "group": "Lives",
+      "access": "write",
+      "curated": false,
+      "summary": "Schedule or start a livestream on the creator page."
+    },
+    {
+      "name": "patreon_get_live",
+      "group": "Lives",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one livestream: state (pre_live, live, live_ended), title, scheduled time, and the RTMP address and stream key to stream with."
+    },
+    {
+      "name": "patreon_list_live_access_rules",
+      "group": "Lives",
+      "access": "read",
+      "curated": false,
+      "summary": "List who a livestream can be opened to: access rule ids with their type (tier, patron, public) and tier."
+    },
+    {
+      "name": "patreon_update_live",
+      "group": "Lives",
+      "access": "write",
+      "curated": false,
+      "summary": "Start or end a livestream."
+    },
+    {
+      "name": "patreon_list_my_memberships",
+      "group": "Identity",
+      "access": "read",
+      "curated": false,
+      "summary": "List the creators the CONNECTED person supports as a patron: each membership with its status, amount in cents, tiers and campaign."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "New member",
+      "description": "Someone joins your page, as a free or paid member. It can fire again if they leave and come back before ever paying."
+    },
+    {
+      "label": "Member changed",
+      "description": "A membership changes, including every payment attempt on it."
+    },
+    {
+      "label": "Member removed",
+      "description": "A membership with no past payment is deleted."
+    },
+    {
+      "label": "New paid pledge",
+      "description": "A member starts paying. Not fired for free members or gifts."
+    },
+    {
+      "label": "Pledge upgraded or downgraded",
+      "description": "A member changes what they pay."
+    },
+    {
+      "label": "Pledge cancelled",
+      "description": "A member stops paying. Not fired for free or gifted memberships."
+    },
+    {
+      "label": "Post published",
+      "description": "A post goes live on your page."
+    },
+    {
+      "label": "Post updated",
+      "description": "A post on your page is edited."
+    },
+    {
+      "label": "Post deleted",
+      "description": "A post on your page is removed."
+    }
+  ],
+  "fields": [
+    {
+      "label": "Creator's Access Token",
+      "required": true
+    },
+    {
+      "label": "Creator's Refresh Token",
+      "required": false
+    },
+    {
+      "label": "Client ID",
+      "required": false
+    },
+    {
+      "label": "Client Secret",
+      "required": false
+    }
+  ],
+  "docsUrl": "https://docs.patreon.com/#clients-and-api-keys",
+  "prompts": [
+    {
+      "prompt": "How many active patrons do I have on each tier, and what does that add up to?",
+      "tools": [
+        "member_summary"
+      ],
+      "answer": "You have 412 active patrons: 268 on Supporter at $5, 112 on Insider at $15 and 32 on Producer at $50. That adds up to $4,620 a month before fees."
+    },
+    {
+      "prompt": "Who has a declined payment right now? List their names, tiers and last charge dates",
+      "tools": [
+        "find_members"
+      ],
+      "answer": "4 patrons have a declined payment. Mia Chen (Insider, last charged Jan 3), Tom Reyes (Supporter, Jan 5), Lena Park (Supporter, Jan 5) and Joe Walsh (Producer, Jan 8)."
+    },
+    {
+      "prompt": "Look up ana@northwind.co and show her tier, what she has paid and her payment history",
+      "tools": [
+        "find_members",
+        "member_overview"
+      ],
+      "answer": "Ana is on the Insider tier at $15 a month and has paid $210 in total. Her payments have all succeeded, with the latest on Feb 1, and she has been a patron for 14 months."
+    },
+    {
+      "prompt": "Give me an overview of my page: tiers cheapest first, what each includes, and my latest posts",
+      "tools": [
+        "campaign_overview"
+      ]
+    },
+    {
+      "prompt": "Call https://example.com/hooks/patreon whenever someone starts or cancels a paid pledge",
+      "tools": [
+        "create_webhook"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Patreon?",
+      "a": "Yes. Awwtomation hosts a Patreon MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Patreon to Claude?",
+      "a": "Connect Patreon in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Patreon with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Patreon. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Patreon?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "How do I connect Patreon to Claude or ChatGPT?",
+      "a": "Open Patreon's Clients & API Keys page while signed in as the creator and click Create Client. Choose client API version 2. The page then shows four values. Copy them into Awwtomation, which checks them and locks the connection to your creator page. Your AI client then reaches Patreon through your one Awwtomation URL."
+    },
+    {
+      "q": "Why does Awwtomation ask for four values?",
+      "a": "Patreon's access tokens expire, and renewing one takes the refresh token, Client ID and Client Secret. With all four, Awwtomation renews the token for you. The access token alone also works, but the connection stops when it expires. Use a client just for Awwtomation, because each renewal replaces the tokens shown on that page."
+    },
+    {
+      "q": "Can the AI post, change my tiers or message my patrons?",
+      "a": "No. Patreon's API has no calls for those. Members, tiers, benefits and posts are read only through any client. The only things it can write are webhooks and livestreams, and new connections start read-only until an owner or admin allows write actions."
+    }
+  ]
+}

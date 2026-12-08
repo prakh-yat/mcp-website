@@ -1,0 +1,2972 @@
+{
+  "slug": "rippling",
+  "name": "Rippling",
+  "logo": "/connections/rippling.svg",
+  "category": "pay",
+  "categoryLabel": "Payments & finance",
+  "color": "#7a005d",
+  "seoTitle": "Rippling MCP Server: Connect Rippling to Claude & ChatGPT",
+  "description": "Hosted Rippling MCP server for Claude and ChatGPT. See who works where and who is out, handle time off and time entries. Read-only to start, free plan.",
+  "h1": "Rippling MCP server",
+  "tagline": "See who works where and who is out, handle time off and time entries, total a payroll run and run saved reports in Rippling.",
+  "heroSub": "Ask how many people you have by department, who is out next week and what a payroll run came to, all from your AI client, with SSNs and bank numbers masked.",
+  "answer": "Yes, Rippling works with MCP. Connect Rippling to Awwtomation with the API key or token Rippling issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 459 Rippling tools, read-only until you allow writes.",
+  "intro": [
+    "Every customer operation in Rippling's API reference, from workers, departments and time off to time entries, shifts, hiring, Global Payroll, spend, devices, custom objects and workflows, plus the older payroll and reporting endpoints and summaries for the questions people ask most.",
+    "Teams use it to reconcile money in and money out without switching tabs: the assistant reads Rippling, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "In Rippling open Developer, then API credentials, and choose New API token. Name it, tick the scopes for what your AI should reach, and copy the token: Rippling shows it once. Add it to Awwtomation's Rippling form and click Connect. The token sees what the person who made it can see, so an admin should make it.",
+  "boundaryStep": "Approving time off, adding earnings, creating a draft payroll run, starting a hire and running a workflow happen the moment the AI calls them, and they affect real people and real pay. Each of those tools tells the AI to confirm with you first. Connections start read-only.",
+  "stats": {
+    "tools": 459,
+    "read": 279,
+    "write": 180,
+    "groups": 22,
+    "triggers": 10
+  },
+  "groups": [
+    "Developer",
+    "Time",
+    "Org structure",
+    "Custom objects",
+    "V1 payroll",
+    "People",
+    "V1 base",
+    "V1 time attendance",
+    "It",
+    "Hiring",
+    "Compensation",
+    "Time off"
+  ],
+  "tools": [
+    {
+      "name": "rippling_create_time_entry",
+      "group": "Time",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a new time entry."
+    },
+    {
+      "name": "rippling_list_time_cards",
+      "group": "Time",
+      "access": "read",
+      "curated": true,
+      "summary": "List time cards."
+    },
+    {
+      "name": "rippling_list_time_entries",
+      "group": "Time",
+      "access": "read",
+      "curated": true,
+      "summary": "List time entries."
+    },
+    {
+      "name": "rippling_list_companies",
+      "group": "Org structure",
+      "access": "read",
+      "curated": true,
+      "summary": "List companies."
+    },
+    {
+      "name": "rippling_list_departments",
+      "group": "Org structure",
+      "access": "read",
+      "curated": true,
+      "summary": "List departments."
+    },
+    {
+      "name": "rippling_list_legal_entities",
+      "group": "Org structure",
+      "access": "read",
+      "curated": true,
+      "summary": "List legal entities."
+    },
+    {
+      "name": "rippling_list_teams",
+      "group": "Org structure",
+      "access": "read",
+      "curated": true,
+      "summary": "List teams."
+    },
+    {
+      "name": "rippling_list_work_locations",
+      "group": "Org structure",
+      "access": "read",
+      "curated": true,
+      "summary": "List work locations."
+    },
+    {
+      "name": "rippling_create_custom_object_record",
+      "group": "Custom objects",
+      "access": "write",
+      "curated": true,
+      "summary": "Create or update a custom object record."
+    },
+    {
+      "name": "rippling_list_custom_object_records",
+      "group": "Custom objects",
+      "access": "read",
+      "curated": true,
+      "summary": "List custom object records."
+    },
+    {
+      "name": "rippling_list_custom_objects",
+      "group": "Custom objects",
+      "access": "read",
+      "curated": true,
+      "summary": "List custom objects."
+    },
+    {
+      "name": "rippling_find_worker",
+      "group": "People",
+      "access": "read",
+      "curated": true,
+      "summary": "Find people by name or work email and get their worker id."
+    },
+    {
+      "name": "rippling_get_current_user",
+      "group": "People",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve my SSO information."
+    },
+    {
+      "name": "rippling_get_worker",
+      "group": "People",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve a specific worker."
+    },
+    {
+      "name": "rippling_list_employment_types",
+      "group": "People",
+      "access": "read",
+      "curated": true,
+      "summary": "List employment types."
+    },
+    {
+      "name": "rippling_list_users",
+      "group": "People",
+      "access": "read",
+      "curated": true,
+      "summary": "List users."
+    },
+    {
+      "name": "rippling_list_worker_changes",
+      "group": "People",
+      "access": "read",
+      "curated": true,
+      "summary": "List worker changes."
+    },
+    {
+      "name": "rippling_list_workers",
+      "group": "People",
+      "access": "read",
+      "curated": true,
+      "summary": "List workers."
+    },
+    {
+      "name": "rippling_worker_overview",
+      "group": "People",
+      "access": "read",
+      "curated": true,
+      "summary": "One person at a glance: role, manager, department, teams, time off balances and recent time off requests."
+    },
+    {
+      "name": "rippling_workforce_overview",
+      "group": "People",
+      "access": "read",
+      "curated": true,
+      "summary": "The company at a glance: its name and headcount by status, department, employment type and country."
+    },
+    {
+      "name": "rippling_list_app_users",
+      "group": "It",
+      "access": "read",
+      "curated": true,
+      "summary": "List app users."
+    },
+    {
+      "name": "rippling_list_devices",
+      "group": "It",
+      "access": "read",
+      "curated": true,
+      "summary": "List devices."
+    },
+    {
+      "name": "rippling_list_supergroup_members",
+      "group": "It",
+      "access": "read",
+      "curated": true,
+      "summary": "List supergroup members."
+    },
+    {
+      "name": "rippling_create_draft_hires",
+      "group": "Hiring",
+      "access": "write",
+      "curated": true,
+      "summary": "Create bulk draft hire."
+    },
+    {
+      "name": "rippling_list_job_requisitions",
+      "group": "Hiring",
+      "access": "read",
+      "curated": true,
+      "summary": "List job requisitions."
+    },
+    {
+      "name": "rippling_list_compensations",
+      "group": "Compensation",
+      "access": "read",
+      "curated": true,
+      "summary": "List compensations."
+    },
+    {
+      "name": "rippling_create_leave_request",
+      "group": "Time off",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a new leave request."
+    },
+    {
+      "name": "rippling_get_leave_request",
+      "group": "Time off",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve a specific leave request."
+    },
+    {
+      "name": "rippling_list_leave_balances",
+      "group": "Time off",
+      "access": "read",
+      "curated": true,
+      "summary": "List leave balances."
+    },
+    {
+      "name": "rippling_list_leave_requests",
+      "group": "Time off",
+      "access": "read",
+      "curated": true,
+      "summary": "List leave requests."
+    },
+    {
+      "name": "rippling_list_leave_types",
+      "group": "Time off",
+      "access": "read",
+      "curated": true,
+      "summary": "List leave types."
+    },
+    {
+      "name": "rippling_update_leave_request",
+      "group": "Time off",
+      "access": "write",
+      "curated": true,
+      "summary": "Update a leave request."
+    },
+    {
+      "name": "rippling_who_is_out",
+      "group": "Time off",
+      "access": "read",
+      "curated": true,
+      "summary": "Who has time off between two dates, with name, type and dates."
+    },
+    {
+      "name": "rippling_list_card_transactions",
+      "group": "Spend",
+      "access": "read",
+      "curated": true,
+      "summary": "List card transactions."
+    },
+    {
+      "name": "rippling_list_payroll_runs",
+      "group": "Payroll",
+      "access": "read",
+      "curated": true,
+      "summary": "List payroll-runs."
+    },
+    {
+      "name": "rippling_list_reimbursements",
+      "group": "Spend",
+      "access": "read",
+      "curated": true,
+      "summary": "List reimbursements."
+    },
+    {
+      "name": "rippling_list_worker_payroll_records",
+      "group": "Payroll",
+      "access": "read",
+      "curated": true,
+      "summary": "List worker-payroll-records."
+    },
+    {
+      "name": "rippling_payroll_run_summary",
+      "group": "Payroll",
+      "access": "read",
+      "curated": true,
+      "summary": "Totals for one Global Payroll run: gross and net by currency, how many workers, and the run's state and dates."
+    },
+    {
+      "name": "rippling_get_report",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve a report."
+    },
+    {
+      "name": "rippling_get_report_run",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve a report run."
+    },
+    {
+      "name": "rippling_run_report",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Run a saved Rippling report and wait for it, up to about half a minute."
+    },
+    {
+      "name": "rippling_add_agent_session_message",
+      "group": "Developer",
+      "access": "write",
+      "curated": false,
+      "summary": "Send an agent session message."
+    },
+    {
+      "name": "rippling_apply_site_file_operations",
+      "group": "Developer",
+      "access": "write",
+      "curated": false,
+      "summary": "Apply file operations to a site bundle."
+    },
+    {
+      "name": "rippling_capture_agent_session_resume_state",
+      "group": "Developer",
+      "access": "write",
+      "curated": false,
+      "summary": "Capture an agent session resume state."
+    },
+    {
+      "name": "rippling_create_agent",
+      "group": "Developer",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new agent."
+    },
+    {
+      "name": "rippling_create_agent_deployment",
+      "group": "Developer",
+      "access": "write",
+      "curated": false,
+      "summary": "Deploy an agent source revision."
+    },
+    {
+      "name": "rippling_create_agent_session",
+      "group": "Developer",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an agent session."
+    },
+    {
+      "name": "rippling_create_agent_source_revision",
+      "group": "Developer",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an agent source revision."
+    },
+    {
+      "name": "rippling_create_custom_app",
+      "group": "Developer",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new CustomApp."
+    },
+    {
+      "name": "rippling_create_custom_page",
+      "group": "Developer",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new CustomPage."
+    },
+    {
+      "name": "rippling_create_custom_setting",
+      "group": "Developer",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new Setting."
+    },
+    {
+      "name": "rippling_create_function",
+      "group": "Developer",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new function."
+    },
+    {
+      "name": "rippling_create_function_deployment",
+      "group": "Developer",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new function deployment."
+    },
+    {
+      "name": "rippling_create_function_dev_bundle",
+      "group": "Developer",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new function dev bundle."
+    },
+    {
+      "name": "rippling_create_function_execution",
+      "group": "Developer",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new function execution."
+    },
+    {
+      "name": "rippling_create_next_package_version",
+      "group": "Developer",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a package version from a published version."
+    },
+    {
+      "name": "rippling_create_package",
+      "group": "Developer",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new package."
+    },
+    {
+      "name": "rippling_create_package_sandbox_link",
+      "group": "Developer",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a package sandbox link."
+    },
+    {
+      "name": "rippling_create_package_version",
+      "group": "Developer",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new package version."
+    },
+    {
+      "name": "rippling_create_sandbox",
+      "group": "Developer",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new sandbox."
+    },
+    {
+      "name": "rippling_create_site",
+      "group": "Developer",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new site."
+    },
+    {
+      "name": "rippling_create_site_upload_batch",
+      "group": "Developer",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a presigned staged upload batch."
+    },
+    {
+      "name": "rippling_create_workflow",
+      "group": "Developer",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a workflow."
+    },
+    {
+      "name": "rippling_create_workflow_execution",
+      "group": "Developer",
+      "access": "write",
+      "curated": false,
+      "summary": "Execute a workflow."
+    },
+    {
+      "name": "rippling_delete_agent",
+      "group": "Developer",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an agent."
+    },
+    {
+      "name": "rippling_delete_custom_app",
+      "group": "Developer",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a CustomApp."
+    },
+    {
+      "name": "rippling_delete_custom_page",
+      "group": "Developer",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a CustomPage."
+    },
+    {
+      "name": "rippling_delete_custom_setting",
+      "group": "Developer",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a Setting."
+    },
+    {
+      "name": "rippling_delete_package",
+      "group": "Developer",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a package."
+    },
+    {
+      "name": "rippling_delete_sandbox",
+      "group": "Developer",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a sandbox."
+    },
+    {
+      "name": "rippling_delete_site",
+      "group": "Developer",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a site."
+    },
+    {
+      "name": "rippling_delete_workflow",
+      "group": "Developer",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a workflow."
+    },
+    {
+      "name": "rippling_execute_workflow_action",
+      "group": "Developer",
+      "access": "write",
+      "curated": false,
+      "summary": "Execute a workflow action from Rippling Functions."
+    },
+    {
+      "name": "rippling_get_agent",
+      "group": "Developer",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve an agent."
+    },
+    {
+      "name": "rippling_get_agent_deployment",
+      "group": "Developer",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve an agent deployment."
+    },
+    {
+      "name": "rippling_get_agent_session",
+      "group": "Developer",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve an agent session."
+    },
+    {
+      "name": "rippling_get_agent_source_revision",
+      "group": "Developer",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve an agent source revision."
+    },
+    {
+      "name": "rippling_get_custom_app",
+      "group": "Developer",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a specific CustomApp."
+    },
+    {
+      "name": "rippling_get_custom_page",
+      "group": "Developer",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a specific CustomPage."
+    },
+    {
+      "name": "rippling_get_custom_setting",
+      "group": "Developer",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a specific Setting."
+    },
+    {
+      "name": "rippling_get_function",
+      "group": "Developer",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a specific function."
+    },
+    {
+      "name": "rippling_get_function_deployment",
+      "group": "Developer",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a specific function deployment."
+    },
+    {
+      "name": "rippling_get_function_execution",
+      "group": "Developer",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a specific function execution."
+    },
+    {
+      "name": "rippling_get_managed_package_install",
+      "group": "Developer",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a managed package install."
+    },
+    {
+      "name": "rippling_get_package",
+      "group": "Developer",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a specific package."
+    },
+    {
+      "name": "rippling_get_package_install",
+      "group": "Developer",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a package install."
+    },
+    {
+      "name": "rippling_get_package_sandbox_link",
+      "group": "Developer",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a package sandbox link."
+    },
+    {
+      "name": "rippling_get_package_uninstall",
+      "group": "Developer",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a package uninstall."
+    },
+    {
+      "name": "rippling_get_package_upgrade",
+      "group": "Developer",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a package upgrade."
+    },
+    {
+      "name": "rippling_get_package_version",
+      "group": "Developer",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a package version."
+    },
+    {
+      "name": "rippling_get_package_version_component_update",
+      "group": "Developer",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a package version component update."
+    },
+    {
+      "name": "rippling_get_sandbox",
+      "group": "Developer",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a specific sandbox."
+    },
+    {
+      "name": "rippling_get_site",
+      "group": "Developer",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a specific site."
+    },
+    {
+      "name": "rippling_get_workflow",
+      "group": "Developer",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a workflow."
+    },
+    {
+      "name": "rippling_get_workflow_execution",
+      "group": "Developer",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a workflow execution."
+    },
+    {
+      "name": "rippling_install_managed_package",
+      "group": "Developer",
+      "access": "write",
+      "curated": false,
+      "summary": "Start a managed package install."
+    },
+    {
+      "name": "rippling_install_package",
+      "group": "Developer",
+      "access": "write",
+      "curated": false,
+      "summary": "Start a package install."
+    },
+    {
+      "name": "rippling_list_agent_deployments",
+      "group": "Developer",
+      "access": "read",
+      "curated": false,
+      "summary": "List agent deployments."
+    },
+    {
+      "name": "rippling_list_agent_session_events",
+      "group": "Developer",
+      "access": "read",
+      "curated": false,
+      "summary": "List agent session events."
+    },
+    {
+      "name": "rippling_list_agent_sessions",
+      "group": "Developer",
+      "access": "read",
+      "curated": false,
+      "summary": "List agent sessions."
+    },
+    {
+      "name": "rippling_list_agent_source_revisions",
+      "group": "Developer",
+      "access": "read",
+      "curated": false,
+      "summary": "List agent source revisions."
+    },
+    {
+      "name": "rippling_list_agents",
+      "group": "Developer",
+      "access": "read",
+      "curated": false,
+      "summary": "List agents."
+    },
+    {
+      "name": "rippling_list_available_package_upgrades",
+      "group": "Developer",
+      "access": "read",
+      "curated": false,
+      "summary": "List package versions available for upgrade."
+    },
+    {
+      "name": "rippling_list_custom_apps",
+      "group": "Developer",
+      "access": "read",
+      "curated": false,
+      "summary": "List CustomApp."
+    },
+    {
+      "name": "rippling_list_custom_pages",
+      "group": "Developer",
+      "access": "read",
+      "curated": false,
+      "summary": "List CustomPage."
+    },
+    {
+      "name": "rippling_list_custom_settings",
+      "group": "Developer",
+      "access": "read",
+      "curated": false,
+      "summary": "List Setting."
+    },
+    {
+      "name": "rippling_list_function_deployment_logs",
+      "group": "Developer",
+      "access": "read",
+      "curated": false,
+      "summary": "List function deployment logs."
+    },
+    {
+      "name": "rippling_list_function_deployments",
+      "group": "Developer",
+      "access": "read",
+      "curated": false,
+      "summary": "List function deployments."
+    },
+    {
+      "name": "rippling_list_function_execution_logs",
+      "group": "Developer",
+      "access": "read",
+      "curated": false,
+      "summary": "List function execution logs."
+    },
+    {
+      "name": "rippling_list_function_executions",
+      "group": "Developer",
+      "access": "read",
+      "curated": false,
+      "summary": "List function executions."
+    },
+    {
+      "name": "rippling_list_functions",
+      "group": "Developer",
+      "access": "read",
+      "curated": false,
+      "summary": "List functions."
+    },
+    {
+      "name": "rippling_list_package_versions",
+      "group": "Developer",
+      "access": "read",
+      "curated": false,
+      "summary": "List package versions."
+    },
+    {
+      "name": "rippling_list_packages",
+      "group": "Developer",
+      "access": "read",
+      "curated": false,
+      "summary": "List packages."
+    },
+    {
+      "name": "rippling_list_sandbox_entry_roles",
+      "group": "Developer",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the company and administrator role used to enter a developer sandbox."
+    },
+    {
+      "name": "rippling_list_sandboxes",
+      "group": "Developer",
+      "access": "read",
+      "curated": false,
+      "summary": "List sandboxes."
+    },
+    {
+      "name": "rippling_list_site_files",
+      "group": "Developer",
+      "access": "read",
+      "curated": false,
+      "summary": "List files in the active bundle."
+    },
+    {
+      "name": "rippling_list_sites",
+      "group": "Developer",
+      "access": "read",
+      "curated": false,
+      "summary": "List Sites."
+    },
+    {
+      "name": "rippling_list_workflows",
+      "group": "Developer",
+      "access": "read",
+      "curated": false,
+      "summary": "List workflows."
+    },
+    {
+      "name": "rippling_publish_package_version",
+      "group": "Developer",
+      "access": "write",
+      "curated": false,
+      "summary": "Publish a package version."
+    },
+    {
+      "name": "rippling_uninstall_package",
+      "group": "Developer",
+      "access": "write",
+      "curated": false,
+      "summary": "Start a package uninstall."
+    },
+    {
+      "name": "rippling_update_agent",
+      "group": "Developer",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an agent."
+    },
+    {
+      "name": "rippling_update_custom_app",
+      "group": "Developer",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a CustomApp."
+    },
+    {
+      "name": "rippling_update_custom_page",
+      "group": "Developer",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a CustomPage."
+    },
+    {
+      "name": "rippling_update_custom_setting",
+      "group": "Developer",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a Setting."
+    },
+    {
+      "name": "rippling_update_function",
+      "group": "Developer",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a function."
+    },
+    {
+      "name": "rippling_update_package",
+      "group": "Developer",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a package."
+    },
+    {
+      "name": "rippling_update_package_version",
+      "group": "Developer",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a package version."
+    },
+    {
+      "name": "rippling_update_package_version_components",
+      "group": "Developer",
+      "access": "write",
+      "curated": false,
+      "summary": "Start a package version component update."
+    },
+    {
+      "name": "rippling_update_site",
+      "group": "Developer",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a site."
+    },
+    {
+      "name": "rippling_update_workflow",
+      "group": "Developer",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a workflow."
+    },
+    {
+      "name": "rippling_upgrade_package",
+      "group": "Developer",
+      "access": "write",
+      "curated": false,
+      "summary": "Start a package upgrade."
+    },
+    {
+      "name": "rippling_assign_unassigned_shift",
+      "group": "Time",
+      "access": "write",
+      "curated": false,
+      "summary": "Assign a worker to an unassigned shift."
+    },
+    {
+      "name": "rippling_create_job_assignment",
+      "group": "Time",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new job assignment."
+    },
+    {
+      "name": "rippling_create_job_code",
+      "group": "Time",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new job code."
+    },
+    {
+      "name": "rippling_create_job_dimension",
+      "group": "Time",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new job dimension."
+    },
+    {
+      "name": "rippling_create_kiosk_badge",
+      "group": "Time",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new kiosk badge."
+    },
+    {
+      "name": "rippling_create_schedule",
+      "group": "Time",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new schedule."
+    },
+    {
+      "name": "rippling_create_shift_assignment",
+      "group": "Time",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new shift assignment."
+    },
+    {
+      "name": "rippling_create_shift_input",
+      "group": "Time",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new shift input."
+    },
+    {
+      "name": "rippling_create_unassigned_shift",
+      "group": "Time",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new unassigned shift."
+    },
+    {
+      "name": "rippling_create_worker_time_split",
+      "group": "Time",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new worker time split."
+    },
+    {
+      "name": "rippling_delete_job_assignment",
+      "group": "Time",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a job assignment."
+    },
+    {
+      "name": "rippling_delete_job_code",
+      "group": "Time",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a job code."
+    },
+    {
+      "name": "rippling_delete_job_dimension",
+      "group": "Time",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a job dimension."
+    },
+    {
+      "name": "rippling_delete_kiosk_badge",
+      "group": "Time",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a kiosk badge."
+    },
+    {
+      "name": "rippling_delete_scheduled_job_assignment",
+      "group": "Time",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a scheduled job assignment."
+    },
+    {
+      "name": "rippling_delete_shift_input",
+      "group": "Time",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a shift input."
+    },
+    {
+      "name": "rippling_delete_time_entry",
+      "group": "Time",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a time entry."
+    },
+    {
+      "name": "rippling_delete_worker_time_split",
+      "group": "Time",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a worker time split."
+    },
+    {
+      "name": "rippling_get_break_policy",
+      "group": "Time",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a specific break policy."
+    },
+    {
+      "name": "rippling_get_break_type",
+      "group": "Time",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a specific break type."
+    },
+    {
+      "name": "rippling_get_job_assignment",
+      "group": "Time",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a specific job assignment."
+    },
+    {
+      "name": "rippling_get_job_code",
+      "group": "Time",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a specific job code."
+    },
+    {
+      "name": "rippling_get_job_dimension",
+      "group": "Time",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a specific job dimension."
+    },
+    {
+      "name": "rippling_get_job_pay_rate_exception",
+      "group": "Time",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a specific job pay rate exception."
+    },
+    {
+      "name": "rippling_get_kiosk_badge",
+      "group": "Time",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a specific kiosk badge."
+    },
+    {
+      "name": "rippling_get_schedule",
+      "group": "Time",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a specific schedule."
+    },
+    {
+      "name": "rippling_get_scheduled_job_assignment",
+      "group": "Time",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a specific scheduled job assignment."
+    },
+    {
+      "name": "rippling_get_shift_assignment",
+      "group": "Time",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a specific shift assignment."
+    },
+    {
+      "name": "rippling_get_shift_input",
+      "group": "Time",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a specific shift input."
+    },
+    {
+      "name": "rippling_get_time_card",
+      "group": "Time",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a specific time card."
+    },
+    {
+      "name": "rippling_get_time_entry",
+      "group": "Time",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a specific time entry."
+    },
+    {
+      "name": "rippling_get_unassigned_shift",
+      "group": "Time",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a specific unassigned shift."
+    },
+    {
+      "name": "rippling_get_worker_time_split",
+      "group": "Time",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a specific worker time split."
+    },
+    {
+      "name": "rippling_list_break_policies",
+      "group": "Time",
+      "access": "read",
+      "curated": false,
+      "summary": "List break policies."
+    },
+    {
+      "name": "rippling_list_break_types",
+      "group": "Time",
+      "access": "read",
+      "curated": false,
+      "summary": "List break types."
+    },
+    {
+      "name": "rippling_list_job_assignment_change_log",
+      "group": "Time",
+      "access": "read",
+      "curated": false,
+      "summary": "List attribute change logs."
+    },
+    {
+      "name": "rippling_list_job_assignments",
+      "group": "Time",
+      "access": "read",
+      "curated": false,
+      "summary": "List job assignments."
+    },
+    {
+      "name": "rippling_list_job_code_change_log",
+      "group": "Time",
+      "access": "read",
+      "curated": false,
+      "summary": "List attribute change logs."
+    },
+    {
+      "name": "rippling_list_job_codes",
+      "group": "Time",
+      "access": "read",
+      "curated": false,
+      "summary": "List job codes."
+    },
+    {
+      "name": "rippling_list_job_dimensions",
+      "group": "Time",
+      "access": "read",
+      "curated": false,
+      "summary": "List job dimensions."
+    },
+    {
+      "name": "rippling_list_job_pay_rate_exception_change_log",
+      "group": "Time",
+      "access": "read",
+      "curated": false,
+      "summary": "List attribute change logs."
+    },
+    {
+      "name": "rippling_list_job_pay_rate_exceptions",
+      "group": "Time",
+      "access": "read",
+      "curated": false,
+      "summary": "List job pay rate exceptions."
+    },
+    {
+      "name": "rippling_list_kiosk_badges",
+      "group": "Time",
+      "access": "read",
+      "curated": false,
+      "summary": "List kiosk badges."
+    },
+    {
+      "name": "rippling_list_scheduled_job_assignments",
+      "group": "Time",
+      "access": "read",
+      "curated": false,
+      "summary": "List scheduled job assignments."
+    },
+    {
+      "name": "rippling_list_schedules",
+      "group": "Time",
+      "access": "read",
+      "curated": false,
+      "summary": "List schedules."
+    },
+    {
+      "name": "rippling_list_shift_assignments",
+      "group": "Time",
+      "access": "read",
+      "curated": false,
+      "summary": "List shift assignments."
+    },
+    {
+      "name": "rippling_list_shift_inputs",
+      "group": "Time",
+      "access": "read",
+      "curated": false,
+      "summary": "List shift inputs."
+    },
+    {
+      "name": "rippling_list_unassigned_shifts",
+      "group": "Time",
+      "access": "read",
+      "curated": false,
+      "summary": "List unassigned shifts."
+    },
+    {
+      "name": "rippling_list_worker_time_splits",
+      "group": "Time",
+      "access": "read",
+      "curated": false,
+      "summary": "List worker time splits."
+    },
+    {
+      "name": "rippling_update_job_assignment",
+      "group": "Time",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a job assignment."
+    },
+    {
+      "name": "rippling_update_job_code",
+      "group": "Time",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a job code."
+    },
+    {
+      "name": "rippling_update_job_dimension",
+      "group": "Time",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a job dimension."
+    },
+    {
+      "name": "rippling_update_kiosk_badge",
+      "group": "Time",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a kiosk badge."
+    },
+    {
+      "name": "rippling_update_schedule",
+      "group": "Time",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a schedule."
+    },
+    {
+      "name": "rippling_update_shift_assignment",
+      "group": "Time",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a shift assignment."
+    },
+    {
+      "name": "rippling_update_shift_assignment_custom_fields",
+      "group": "Time",
+      "access": "write",
+      "curated": false,
+      "summary": "Update custom fields for a shift assignment."
+    },
+    {
+      "name": "rippling_update_shift_input",
+      "group": "Time",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a shift input."
+    },
+    {
+      "name": "rippling_update_time_entry",
+      "group": "Time",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a time entry."
+    },
+    {
+      "name": "rippling_update_unassigned_shift",
+      "group": "Time",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an unassigned shift."
+    },
+    {
+      "name": "rippling_update_unassigned_shift_custom_fields",
+      "group": "Time",
+      "access": "write",
+      "curated": false,
+      "summary": "Update custom fields for an unassigned shift."
+    },
+    {
+      "name": "rippling_update_worker_time_split",
+      "group": "Time",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a worker time split."
+    },
+    {
+      "name": "rippling_create_business_structure_path",
+      "group": "Org structure",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new business-structure-path."
+    },
+    {
+      "name": "rippling_create_department",
+      "group": "Org structure",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new department."
+    },
+    {
+      "name": "rippling_create_level",
+      "group": "Org structure",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new level."
+    },
+    {
+      "name": "rippling_create_team",
+      "group": "Org structure",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new team."
+    },
+    {
+      "name": "rippling_create_title",
+      "group": "Org structure",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new title."
+    },
+    {
+      "name": "rippling_create_track",
+      "group": "Org structure",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new track."
+    },
+    {
+      "name": "rippling_create_work_location",
+      "group": "Org structure",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new work location."
+    },
+    {
+      "name": "rippling_delete_business_structure_path",
+      "group": "Org structure",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a business-structure-path."
+    },
+    {
+      "name": "rippling_delete_level",
+      "group": "Org structure",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a level."
+    },
+    {
+      "name": "rippling_delete_team",
+      "group": "Org structure",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a team."
+    },
+    {
+      "name": "rippling_delete_title",
+      "group": "Org structure",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a title."
+    },
+    {
+      "name": "rippling_delete_track",
+      "group": "Org structure",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a track."
+    },
+    {
+      "name": "rippling_delete_work_location",
+      "group": "Org structure",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a work location."
+    },
+    {
+      "name": "rippling_get_business_structure_path",
+      "group": "Org structure",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a specific business-structure-path."
+    },
+    {
+      "name": "rippling_get_company_legal_entity",
+      "group": "Org structure",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a specific company legal entity."
+    },
+    {
+      "name": "rippling_get_department",
+      "group": "Org structure",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a specific department."
+    },
+    {
+      "name": "rippling_get_job_function",
+      "group": "Org structure",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a specific job function."
+    },
+    {
+      "name": "rippling_get_legal_entity",
+      "group": "Org structure",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a specific legal entity."
+    },
+    {
+      "name": "rippling_get_level",
+      "group": "Org structure",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a specific level."
+    },
+    {
+      "name": "rippling_get_location_factor",
+      "group": "Org structure",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a specific location factor."
+    },
+    {
+      "name": "rippling_get_team",
+      "group": "Org structure",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a specific team."
+    },
+    {
+      "name": "rippling_get_title",
+      "group": "Org structure",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a specific title."
+    },
+    {
+      "name": "rippling_get_track",
+      "group": "Org structure",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a specific track."
+    },
+    {
+      "name": "rippling_get_work_location",
+      "group": "Org structure",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a specific work location."
+    },
+    {
+      "name": "rippling_list_business_structure_paths",
+      "group": "Org structure",
+      "access": "read",
+      "curated": false,
+      "summary": "List business-structure-paths."
+    },
+    {
+      "name": "rippling_list_company_legal_entities",
+      "group": "Org structure",
+      "access": "read",
+      "curated": false,
+      "summary": "List company legal entities."
+    },
+    {
+      "name": "rippling_list_job_functions",
+      "group": "Org structure",
+      "access": "read",
+      "curated": false,
+      "summary": "List job functions."
+    },
+    {
+      "name": "rippling_list_levels",
+      "group": "Org structure",
+      "access": "read",
+      "curated": false,
+      "summary": "List levels."
+    },
+    {
+      "name": "rippling_list_location_factors",
+      "group": "Org structure",
+      "access": "read",
+      "curated": false,
+      "summary": "List location factors."
+    },
+    {
+      "name": "rippling_list_titles",
+      "group": "Org structure",
+      "access": "read",
+      "curated": false,
+      "summary": "List titles."
+    },
+    {
+      "name": "rippling_list_tracks",
+      "group": "Org structure",
+      "access": "read",
+      "curated": false,
+      "summary": "List tracks."
+    },
+    {
+      "name": "rippling_update_department",
+      "group": "Org structure",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a department."
+    },
+    {
+      "name": "rippling_update_level",
+      "group": "Org structure",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a level."
+    },
+    {
+      "name": "rippling_update_team",
+      "group": "Org structure",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a team."
+    },
+    {
+      "name": "rippling_update_title",
+      "group": "Org structure",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a title."
+    },
+    {
+      "name": "rippling_update_track",
+      "group": "Org structure",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a track."
+    },
+    {
+      "name": "rippling_update_work_location",
+      "group": "Org structure",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a work location."
+    },
+    {
+      "name": "rippling_bulk_create_custom_object_records",
+      "group": "Custom objects",
+      "access": "write",
+      "curated": false,
+      "summary": "Bulk create or update custom object records."
+    },
+    {
+      "name": "rippling_bulk_delete_custom_object_records",
+      "group": "Custom objects",
+      "access": "write",
+      "curated": false,
+      "summary": "Bulk delete custom object records."
+    },
+    {
+      "name": "rippling_bulk_update_custom_object_records",
+      "group": "Custom objects",
+      "access": "write",
+      "curated": false,
+      "summary": "Bulk Update custom object records."
+    },
+    {
+      "name": "rippling_create_custom_object",
+      "group": "Custom objects",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new custom object."
+    },
+    {
+      "name": "rippling_create_custom_object_field",
+      "group": "Custom objects",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new custom object field."
+    },
+    {
+      "name": "rippling_create_metadata_deployment_run",
+      "group": "Custom objects",
+      "access": "write",
+      "curated": false,
+      "summary": "Start an async metadata deployment run."
+    },
+    {
+      "name": "rippling_create_metadata_validation_run",
+      "group": "Custom objects",
+      "access": "write",
+      "curated": false,
+      "summary": "Start an async metadata validation run."
+    },
+    {
+      "name": "rippling_create_object_category",
+      "group": "Custom objects",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new object category."
+    },
+    {
+      "name": "rippling_delete_custom_object",
+      "group": "Custom objects",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a custom object."
+    },
+    {
+      "name": "rippling_delete_custom_object_field",
+      "group": "Custom objects",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a custom object field."
+    },
+    {
+      "name": "rippling_delete_custom_object_record",
+      "group": "Custom objects",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a custom object record."
+    },
+    {
+      "name": "rippling_delete_object_category",
+      "group": "Custom objects",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an object category."
+    },
+    {
+      "name": "rippling_deploy_metadata_components",
+      "group": "Custom objects",
+      "access": "write",
+      "curated": false,
+      "summary": "Deploy a metadata component package."
+    },
+    {
+      "name": "rippling_extract_metadata_components",
+      "group": "Custom objects",
+      "access": "read",
+      "curated": false,
+      "summary": "Extract existing metadata components."
+    },
+    {
+      "name": "rippling_extract_metadata_components_by_identifiers",
+      "group": "Custom objects",
+      "access": "read",
+      "curated": false,
+      "summary": "Extract metadata components by identifier."
+    },
+    {
+      "name": "rippling_get_custom_object",
+      "group": "Custom objects",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a specific custom object."
+    },
+    {
+      "name": "rippling_get_custom_object_field",
+      "group": "Custom objects",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a specific custom object field."
+    },
+    {
+      "name": "rippling_get_custom_object_list_view",
+      "group": "Custom objects",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a custom object list view."
+    },
+    {
+      "name": "rippling_get_custom_object_record",
+      "group": "Custom objects",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a specific custom object record."
+    },
+    {
+      "name": "rippling_get_custom_object_record_by_external_id",
+      "group": "Custom objects",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a specific custom object record by its external_id."
+    },
+    {
+      "name": "rippling_get_custom_object_record_detail",
+      "group": "Custom objects",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve record details."
+    },
+    {
+      "name": "rippling_get_metadata_deployment_run",
+      "group": "Custom objects",
+      "access": "read",
+      "curated": false,
+      "summary": "Get async metadata deployment run status."
+    },
+    {
+      "name": "rippling_get_metadata_schema",
+      "group": "Custom objects",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a metadata schema."
+    },
+    {
+      "name": "rippling_get_metadata_validation_run",
+      "group": "Custom objects",
+      "access": "read",
+      "curated": false,
+      "summary": "Get async metadata validation run status."
+    },
+    {
+      "name": "rippling_get_object_category",
+      "group": "Custom objects",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a specific object category."
+    },
+    {
+      "name": "rippling_list_custom_object_fields",
+      "group": "Custom objects",
+      "access": "read",
+      "curated": false,
+      "summary": "List custom object fields."
+    },
+    {
+      "name": "rippling_list_custom_object_list_views",
+      "group": "Custom objects",
+      "access": "read",
+      "curated": false,
+      "summary": "List custom object list views."
+    },
+    {
+      "name": "rippling_list_custom_object_record_reference_options",
+      "group": "Custom objects",
+      "access": "read",
+      "curated": false,
+      "summary": "List record detail reference options."
+    },
+    {
+      "name": "rippling_list_custom_object_related_records",
+      "group": "Custom objects",
+      "access": "read",
+      "curated": false,
+      "summary": "List record detail related records."
+    },
+    {
+      "name": "rippling_list_metadata_types",
+      "group": "Custom objects",
+      "access": "read",
+      "curated": false,
+      "summary": "List supported metadata types."
+    },
+    {
+      "name": "rippling_list_object_categories",
+      "group": "Custom objects",
+      "access": "read",
+      "curated": false,
+      "summary": "List object categories."
+    },
+    {
+      "name": "rippling_list_platform_capabilities",
+      "group": "Custom objects",
+      "access": "read",
+      "curated": false,
+      "summary": "List platform capabilities."
+    },
+    {
+      "name": "rippling_query_custom_object_records",
+      "group": "Custom objects",
+      "access": "read",
+      "curated": false,
+      "summary": "List custom object records by query."
+    },
+    {
+      "name": "rippling_update_custom_object",
+      "group": "Custom objects",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a custom object."
+    },
+    {
+      "name": "rippling_update_custom_object_field",
+      "group": "Custom objects",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a custom object field."
+    },
+    {
+      "name": "rippling_update_custom_object_record",
+      "group": "Custom objects",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a custom object record."
+    },
+    {
+      "name": "rippling_update_object_category",
+      "group": "Custom objects",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an object category."
+    },
+    {
+      "name": "rippling_validate_metadata_components",
+      "group": "Custom objects",
+      "access": "read",
+      "curated": false,
+      "summary": "Validate metadata components."
+    },
+    {
+      "name": "rippling_add_payroll_run_employee_earnings_v1",
+      "group": "V1 payroll",
+      "access": "write",
+      "curated": false,
+      "summary": "Payroll Earnings."
+    },
+    {
+      "name": "rippling_create_401k_tiered_match_v1",
+      "group": "V1 payroll",
+      "access": "write",
+      "curated": false,
+      "summary": "Tiered Match 401K."
+    },
+    {
+      "name": "rippling_create_employee_401k_deduction_v1",
+      "group": "V1 payroll",
+      "access": "write",
+      "curated": false,
+      "summary": "Employee 401k Deduction."
+    },
+    {
+      "name": "rippling_create_rnd_credit_filing_v1",
+      "group": "V1 payroll",
+      "access": "write",
+      "curated": false,
+      "summary": "Create R&D Credit Filing."
+    },
+    {
+      "name": "rippling_delete_401k_tiered_match_v1",
+      "group": "V1 payroll",
+      "access": "write",
+      "curated": false,
+      "summary": "Tiered Match 401k."
+    },
+    {
+      "name": "rippling_get_401k_tiered_match_v1",
+      "group": "V1 payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "Tiered Match 401K."
+    },
+    {
+      "name": "rippling_get_annual_employee_payroll_info_v1",
+      "group": "V1 payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "Annual Payroll Information."
+    },
+    {
+      "name": "rippling_get_company_payroll_activity_v1",
+      "group": "V1 payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "Payroll Activity."
+    },
+    {
+      "name": "rippling_get_company_payroll_status_v1",
+      "group": "V1 payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "Current Company Payroll Status."
+    },
+    {
+      "name": "rippling_get_employee_401k_deduction_v1",
+      "group": "V1 payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "Employee 401k Deduction."
+    },
+    {
+      "name": "rippling_get_employee_tax_info_v1",
+      "group": "V1 payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "Tax Info For Role."
+    },
+    {
+      "name": "rippling_get_payroll_run_employee_v1",
+      "group": "V1 payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "Employee in a Payroll Run."
+    },
+    {
+      "name": "rippling_get_subject_wages_for_run_v1",
+      "group": "V1 payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "Subject Wage For Run."
+    },
+    {
+      "name": "rippling_list_401k_tiered_matches_v1",
+      "group": "V1 payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "Tiered Matches 401K."
+    },
+    {
+      "name": "rippling_list_company_deductions_v1",
+      "group": "V1 payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "Company Deductions."
+    },
+    {
+      "name": "rippling_list_earning_types_v1",
+      "group": "V1 payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "Earning Types."
+    },
+    {
+      "name": "rippling_list_employee_deductions_v1",
+      "group": "V1 payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "Employee Deductions."
+    },
+    {
+      "name": "rippling_list_employee_earnings_v1",
+      "group": "V1 payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "Earnings For Role."
+    },
+    {
+      "name": "rippling_list_pay_schedules_v1",
+      "group": "V1 payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "Company Pay Schedules."
+    },
+    {
+      "name": "rippling_list_payroll_run_employees_v1",
+      "group": "V1 payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "Employees in a Payroll Run."
+    },
+    {
+      "name": "rippling_list_payroll_runs_for_date_range_v1",
+      "group": "V1 payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "Company Payroll Runs For Date Range."
+    },
+    {
+      "name": "rippling_list_payroll_runs_v1",
+      "group": "V1 payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "Company Payroll Runs."
+    },
+    {
+      "name": "rippling_list_rnd_credits_v1",
+      "group": "V1 payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve R&D credits."
+    },
+    {
+      "name": "rippling_list_upcoming_pay_periods_v1",
+      "group": "V1 payroll",
+      "access": "read",
+      "curated": false,
+      "summary": "Upcoming pay periods."
+    },
+    {
+      "name": "rippling_replace_401k_tiered_match_v1",
+      "group": "V1 payroll",
+      "access": "write",
+      "curated": false,
+      "summary": "Tiered Match 401K."
+    },
+    {
+      "name": "rippling_update_401k_tiered_match_v1",
+      "group": "V1 payroll",
+      "access": "write",
+      "curated": false,
+      "summary": "Tiered Match 401K."
+    },
+    {
+      "name": "rippling_update_company_deduction_v1",
+      "group": "V1 payroll",
+      "access": "write",
+      "curated": false,
+      "summary": "Company Deduction."
+    },
+    {
+      "name": "rippling_update_employee_401k_deduction_v1",
+      "group": "V1 payroll",
+      "access": "write",
+      "curated": false,
+      "summary": "Employee 401k Deduction."
+    },
+    {
+      "name": "rippling_cancel_leave_request_v1",
+      "group": "V1 base",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel Leave Request."
+    },
+    {
+      "name": "rippling_create_business_partner",
+      "group": "People",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new business partner."
+    },
+    {
+      "name": "rippling_create_business_partner_group",
+      "group": "People",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new business partner group."
+    },
+    {
+      "name": "rippling_create_employee_document",
+      "group": "People",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new employee document."
+    },
+    {
+      "name": "rippling_create_group_v1",
+      "group": "V1 base",
+      "access": "write",
+      "curated": false,
+      "summary": "Groups."
+    },
+    {
+      "name": "rippling_create_leave_request_v1",
+      "group": "V1 base",
+      "access": "write",
+      "curated": false,
+      "summary": "Leave Request."
+    },
+    {
+      "name": "rippling_delete_business_partner",
+      "group": "People",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a business partner."
+    },
+    {
+      "name": "rippling_delete_business_partner_group",
+      "group": "People",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a business partner group."
+    },
+    {
+      "name": "rippling_delete_group_v1",
+      "group": "V1 base",
+      "access": "write",
+      "curated": false,
+      "summary": "Group."
+    },
+    {
+      "name": "rippling_get_business_partner",
+      "group": "People",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a specific business partner."
+    },
+    {
+      "name": "rippling_get_business_partner_group",
+      "group": "People",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a specific business partner group."
+    },
+    {
+      "name": "rippling_get_company_legal_entity_worker",
+      "group": "People",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a specific company-legal-entity-worker."
+    },
+    {
+      "name": "rippling_get_current_company_v1",
+      "group": "V1 base",
+      "access": "read",
+      "curated": false,
+      "summary": "Current Company."
+    },
+    {
+      "name": "rippling_get_current_user_v1",
+      "group": "V1 base",
+      "access": "read",
+      "curated": false,
+      "summary": "Current User."
+    },
+    {
+      "name": "rippling_get_employee_v1",
+      "group": "V1 base",
+      "access": "read",
+      "curated": false,
+      "summary": "Employee."
+    },
+    {
+      "name": "rippling_get_employment_type",
+      "group": "People",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a specific employment type."
+    },
+    {
+      "name": "rippling_get_group_v1",
+      "group": "V1 base",
+      "access": "read",
+      "curated": false,
+      "summary": "Group."
+    },
+    {
+      "name": "rippling_get_leave_balance_v1",
+      "group": "V1 base",
+      "access": "read",
+      "curated": false,
+      "summary": "Leave Balance."
+    },
+    {
+      "name": "rippling_get_user",
+      "group": "People",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a specific user."
+    },
+    {
+      "name": "rippling_get_worker_change",
+      "group": "People",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a specific worker change."
+    },
+    {
+      "name": "rippling_list_business_partner_groups",
+      "group": "People",
+      "access": "read",
+      "curated": false,
+      "summary": "List business partner groups."
+    },
+    {
+      "name": "rippling_list_business_partners",
+      "group": "People",
+      "access": "read",
+      "curated": false,
+      "summary": "List business partners."
+    },
+    {
+      "name": "rippling_list_company_activity_v1",
+      "group": "V1 base",
+      "access": "read",
+      "curated": false,
+      "summary": "Company Activity."
+    },
+    {
+      "name": "rippling_list_company_leave_types_v1",
+      "group": "V1 base",
+      "access": "read",
+      "curated": false,
+      "summary": "Company Leave Types."
+    },
+    {
+      "name": "rippling_list_company_legal_entity_workers",
+      "group": "People",
+      "access": "read",
+      "curated": false,
+      "summary": "List company-legal-entity-workers."
+    },
+    {
+      "name": "rippling_list_custom_fields",
+      "group": "People",
+      "access": "read",
+      "curated": false,
+      "summary": "List custom fields."
+    },
+    {
+      "name": "rippling_list_custom_fields_v1",
+      "group": "V1 base",
+      "access": "read",
+      "curated": false,
+      "summary": "Custom Fields."
+    },
+    {
+      "name": "rippling_list_departments_v1",
+      "group": "V1 base",
+      "access": "read",
+      "curated": false,
+      "summary": "Departments."
+    },
+    {
+      "name": "rippling_list_employees_including_terminated_v1",
+      "group": "V1 base",
+      "access": "read",
+      "curated": false,
+      "summary": "Employees (Including Terminated)."
+    },
+    {
+      "name": "rippling_list_employees_v1",
+      "group": "V1 base",
+      "access": "read",
+      "curated": false,
+      "summary": "Employees."
+    },
+    {
+      "name": "rippling_list_entitlements",
+      "group": "People",
+      "access": "read",
+      "curated": false,
+      "summary": "List entitlements."
+    },
+    {
+      "name": "rippling_list_groups_v1",
+      "group": "V1 base",
+      "access": "read",
+      "curated": false,
+      "summary": "Groups."
+    },
+    {
+      "name": "rippling_list_leave_balances_v1",
+      "group": "V1 base",
+      "access": "read",
+      "curated": false,
+      "summary": "Leave Balances."
+    },
+    {
+      "name": "rippling_list_leave_requests_v1",
+      "group": "V1 base",
+      "access": "read",
+      "curated": false,
+      "summary": "Leave Requests."
+    },
+    {
+      "name": "rippling_list_levels_v1",
+      "group": "V1 base",
+      "access": "read",
+      "curated": false,
+      "summary": "Levels."
+    },
+    {
+      "name": "rippling_list_teams_v1",
+      "group": "V1 base",
+      "access": "read",
+      "curated": false,
+      "summary": "Teams."
+    },
+    {
+      "name": "rippling_list_work_locations_v1",
+      "group": "V1 base",
+      "access": "read",
+      "curated": false,
+      "summary": "Work Locations."
+    },
+    {
+      "name": "rippling_list_worker_change_fields",
+      "group": "People",
+      "access": "read",
+      "curated": false,
+      "summary": "List worker change fields."
+    },
+    {
+      "name": "rippling_process_leave_request_v1",
+      "group": "V1 base",
+      "access": "write",
+      "curated": false,
+      "summary": "Process Leave Request."
+    },
+    {
+      "name": "rippling_push_ats_candidate_v1",
+      "group": "V1 base",
+      "access": "write",
+      "curated": false,
+      "summary": "New Candidate."
+    },
+    {
+      "name": "rippling_replace_group_v1",
+      "group": "V1 base",
+      "access": "write",
+      "curated": false,
+      "summary": "Group."
+    },
+    {
+      "name": "rippling_update_group_v1",
+      "group": "V1 base",
+      "access": "write",
+      "curated": false,
+      "summary": "Group."
+    },
+    {
+      "name": "rippling_update_leave_request_v1",
+      "group": "V1 base",
+      "access": "write",
+      "curated": false,
+      "summary": "Leave Request."
+    },
+    {
+      "name": "rippling_bulk_create_time_entries_v1",
+      "group": "V1 time attendance",
+      "access": "write",
+      "curated": false,
+      "summary": "Bulk Create Time Entries."
+    },
+    {
+      "name": "rippling_bulk_update_time_entries_v1",
+      "group": "V1 time attendance",
+      "access": "write",
+      "curated": false,
+      "summary": "Bulk Update Time Entries."
+    },
+    {
+      "name": "rippling_create_dimension_v1",
+      "group": "V1 time attendance",
+      "access": "write",
+      "curated": false,
+      "summary": "Dimension."
+    },
+    {
+      "name": "rippling_create_job_code_v1",
+      "group": "V1 time attendance",
+      "access": "write",
+      "curated": false,
+      "summary": "Job code."
+    },
+    {
+      "name": "rippling_create_time_entry_v1",
+      "group": "V1 time attendance",
+      "access": "write",
+      "curated": false,
+      "summary": "Time Entry."
+    },
+    {
+      "name": "rippling_delete_dimension_v1",
+      "group": "V1 time attendance",
+      "access": "write",
+      "curated": false,
+      "summary": "Dimension."
+    },
+    {
+      "name": "rippling_delete_job_code_v1",
+      "group": "V1 time attendance",
+      "access": "write",
+      "curated": false,
+      "summary": "Job Code."
+    },
+    {
+      "name": "rippling_delete_time_entry_v1",
+      "group": "V1 time attendance",
+      "access": "write",
+      "curated": false,
+      "summary": "Time Entry."
+    },
+    {
+      "name": "rippling_get_dimension_v1",
+      "group": "V1 time attendance",
+      "access": "read",
+      "curated": false,
+      "summary": "Dimension."
+    },
+    {
+      "name": "rippling_get_job_code_v1",
+      "group": "V1 time attendance",
+      "access": "read",
+      "curated": false,
+      "summary": "Job Code."
+    },
+    {
+      "name": "rippling_get_pay_schedules_to_pay_periods_v1",
+      "group": "V1 time attendance",
+      "access": "read",
+      "curated": false,
+      "summary": "Pay Schedules to Pay Periods Map."
+    },
+    {
+      "name": "rippling_get_time_entry_v1",
+      "group": "V1 time attendance",
+      "access": "read",
+      "curated": false,
+      "summary": "Time Entry."
+    },
+    {
+      "name": "rippling_get_timecard_v1",
+      "group": "V1 time attendance",
+      "access": "read",
+      "curated": false,
+      "summary": "Timecard."
+    },
+    {
+      "name": "rippling_list_dimensions_v1",
+      "group": "V1 time attendance",
+      "access": "read",
+      "curated": false,
+      "summary": "Dimensions for Company."
+    },
+    {
+      "name": "rippling_list_employee_pay_periods_v1",
+      "group": "V1 time attendance",
+      "access": "read",
+      "curated": false,
+      "summary": "Pay Periods for an Employee."
+    },
+    {
+      "name": "rippling_list_employee_time_entries_v1",
+      "group": "V1 time attendance",
+      "access": "read",
+      "curated": false,
+      "summary": "Time Entries for an Employee."
+    },
+    {
+      "name": "rippling_list_employee_timecards_v1",
+      "group": "V1 time attendance",
+      "access": "read",
+      "curated": false,
+      "summary": "Timecards for an Employee."
+    },
+    {
+      "name": "rippling_list_job_codes_for_dimension_v1",
+      "group": "V1 time attendance",
+      "access": "read",
+      "curated": false,
+      "summary": "Job Codes for a Dimension."
+    },
+    {
+      "name": "rippling_list_pay_period_time_entries_v1",
+      "group": "V1 time attendance",
+      "access": "read",
+      "curated": false,
+      "summary": "Time Entries for a Pay Period."
+    },
+    {
+      "name": "rippling_list_pay_period_timecards_v1",
+      "group": "V1 time attendance",
+      "access": "read",
+      "curated": false,
+      "summary": "Timecards for a Pay Period."
+    },
+    {
+      "name": "rippling_update_dimension_v1",
+      "group": "V1 time attendance",
+      "access": "write",
+      "curated": false,
+      "summary": "Dimension."
+    },
+    {
+      "name": "rippling_update_job_code_v1",
+      "group": "V1 time attendance",
+      "access": "write",
+      "curated": false,
+      "summary": "Job Code."
+    },
+    {
+      "name": "rippling_update_time_entry_v1",
+      "group": "V1 time attendance",
+      "access": "write",
+      "curated": false,
+      "summary": "Time Entry."
+    },
+    {
+      "name": "rippling_create_software_deployment",
+      "group": "It",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new software deployment."
+    },
+    {
+      "name": "rippling_delete_software_deployment",
+      "group": "It",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a software deployment."
+    },
+    {
+      "name": "rippling_get_app_user",
+      "group": "It",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a specific app user."
+    },
+    {
+      "name": "rippling_get_device",
+      "group": "It",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a specific device."
+    },
+    {
+      "name": "rippling_get_device_order",
+      "group": "It",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a specific device order."
+    },
+    {
+      "name": "rippling_get_software_deployment",
+      "group": "It",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a specific software deployment."
+    },
+    {
+      "name": "rippling_get_supergroup",
+      "group": "It",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a specific supergroup."
+    },
+    {
+      "name": "rippling_list_device_orders",
+      "group": "It",
+      "access": "read",
+      "curated": false,
+      "summary": "List device orders."
+    },
+    {
+      "name": "rippling_list_permission_profile_members",
+      "group": "It",
+      "access": "read",
+      "curated": false,
+      "summary": "Check the authenticated caller's live assignment to an active permission profile, not its data-access grants."
+    },
+    {
+      "name": "rippling_list_software_deployments",
+      "group": "It",
+      "access": "read",
+      "curated": false,
+      "summary": "List software deployments."
+    },
+    {
+      "name": "rippling_list_supergroup_exclusion_members",
+      "group": "It",
+      "access": "read",
+      "curated": false,
+      "summary": "List supergroup exclusion members."
+    },
+    {
+      "name": "rippling_list_supergroup_inclusion_members",
+      "group": "It",
+      "access": "read",
+      "curated": false,
+      "summary": "List supergroup inclusion members."
+    },
+    {
+      "name": "rippling_list_supergroups",
+      "group": "It",
+      "access": "read",
+      "curated": false,
+      "summary": "List supergroups."
+    },
+    {
+      "name": "rippling_update_software_deployment",
+      "group": "It",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a software deployment."
+    },
+    {
+      "name": "rippling_update_supergroup_exclusion_members",
+      "group": "It",
+      "access": "write",
+      "curated": false,
+      "summary": "Update supergroup exclusion members."
+    },
+    {
+      "name": "rippling_update_supergroup_inclusion_members",
+      "group": "It",
+      "access": "write",
+      "curated": false,
+      "summary": "Update supergroup inclusion members."
+    },
+    {
+      "name": "rippling_create_background_check_candidate",
+      "group": "Hiring",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new background check candidate."
+    },
+    {
+      "name": "rippling_create_draft_transition",
+      "group": "Hiring",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new draft transition."
+    },
+    {
+      "name": "rippling_create_hire",
+      "group": "Hiring",
+      "access": "write",
+      "curated": false,
+      "summary": "Create hire."
+    },
+    {
+      "name": "rippling_create_job_requisition",
+      "group": "Hiring",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new job requisition."
+    },
+    {
+      "name": "rippling_delete_background_check_candidate",
+      "group": "Hiring",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a background check candidate."
+    },
+    {
+      "name": "rippling_get_background_check_candidate",
+      "group": "Hiring",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a specific background check candidate."
+    },
+    {
+      "name": "rippling_get_draft_transition",
+      "group": "Hiring",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a specific draft transition."
+    },
+    {
+      "name": "rippling_get_headcount_position",
+      "group": "Hiring",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a specific headcount position."
+    },
+    {
+      "name": "rippling_get_headcount_priority",
+      "group": "Hiring",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a specific headcount priority."
+    },
+    {
+      "name": "rippling_get_hire_requirements",
+      "group": "Hiring",
+      "access": "read",
+      "curated": false,
+      "summary": "Get hire requirements."
+    },
+    {
+      "name": "rippling_list_background_check_candidates",
+      "group": "Hiring",
+      "access": "read",
+      "curated": false,
+      "summary": "List background check candidates."
+    },
+    {
+      "name": "rippling_list_candidate_applications",
+      "group": "Hiring",
+      "access": "read",
+      "curated": false,
+      "summary": "List candidate applications."
+    },
+    {
+      "name": "rippling_list_candidates",
+      "group": "Hiring",
+      "access": "read",
+      "curated": false,
+      "summary": "List candidates."
+    },
+    {
+      "name": "rippling_list_headcount_positions",
+      "group": "Hiring",
+      "access": "read",
+      "curated": false,
+      "summary": "List headcount positions."
+    },
+    {
+      "name": "rippling_list_headcount_priorities",
+      "group": "Hiring",
+      "access": "read",
+      "curated": false,
+      "summary": "List headcount priorities."
+    },
+    {
+      "name": "rippling_update_background_check_candidate",
+      "group": "Hiring",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a background check candidate."
+    },
+    {
+      "name": "rippling_create_variable_compensation_payout",
+      "group": "Compensation",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new variable compensation payout."
+    },
+    {
+      "name": "rippling_create_variable_compensation_payout_label",
+      "group": "Compensation",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new variable compensation payout label."
+    },
+    {
+      "name": "rippling_create_variable_compensation_payout_type",
+      "group": "Compensation",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new variable compensation payout type."
+    },
+    {
+      "name": "rippling_create_variable_compensation_payout_write",
+      "group": "Compensation",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new variable compensation payout write."
+    },
+    {
+      "name": "rippling_delete_variable_compensation_payout_type",
+      "group": "Compensation",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a variable compensation payout type."
+    },
+    {
+      "name": "rippling_get_compensation",
+      "group": "Compensation",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a specific compensation."
+    },
+    {
+      "name": "rippling_get_compensation_bands_detail",
+      "group": "Compensation",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a specific compensation bands detail."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Person added or changed",
+      "description": "A worker is added, or their role, status or other details change."
+    },
+    {
+      "label": "Employment change recorded",
+      "description": "Rippling records a change to a worker, such as a new title, manager or status."
+    },
+    {
+      "label": "Time off requested or decided",
+      "description": "A time off request is made, approved, rejected or cancelled."
+    },
+    {
+      "label": "Time entry added or changed",
+      "description": "A time entry is added or changes."
+    },
+    {
+      "label": "Payroll run added or changed",
+      "description": "A Global Payroll run is added, or its state or dates change."
+    },
+    {
+      "label": "Department added or changed",
+      "description": "A department is added, removed or renamed."
+    },
+    {
+      "label": "Job requisition added or changed",
+      "description": "A job requisition is opened or changes."
+    },
+    {
+      "label": "New card transaction",
+      "description": "A new transaction appears on a Rippling card."
+    },
+    {
+      "label": "Reimbursement added or changed",
+      "description": "A reimbursement is submitted or changes."
+    },
+    {
+      "label": "Device added or changed",
+      "description": "A device is added to Rippling or its details change."
+    }
+  ],
+  "fields": [
+    {
+      "label": "Rippling API token",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://developer.rippling.com/documentation/rest-api/essentials/api-tokens",
+  "prompts": [
+    {
+      "prompt": "How many people do we have, by department and country?",
+      "tools": [
+        "workforce_overview"
+      ],
+      "answer": "You have 148 people across 6 departments and 4 countries. Engineering is the largest at 52, then Sales at 31. 112 are in the US, 21 in the UK, 10 in Canada and 5 in Germany."
+    },
+    {
+      "prompt": "Who is out over the next two weeks?",
+      "tools": [
+        "who_is_out"
+      ],
+      "answer": "7 people are out over the next two weeks. Marcus is on leave until Friday, Lena has vacation Mar 10 to 14, and Priya and Sam overlap on Mar 12."
+    },
+    {
+      "prompt": "Tell me about Ada: her manager, her team and her time off balance",
+      "tools": [
+        "find_worker",
+        "worker_overview"
+      ],
+      "answer": "Ada is a Senior Designer on the Product team, reporting to Marcus Dev. The team has 8 people, and Ada has 11 days of time off left this year."
+    },
+    {
+      "prompt": "Which time off requests are waiting for a decision, and approve Sam's",
+      "tools": [
+        "who_is_out",
+        "update_leave_request"
+      ]
+    },
+    {
+      "prompt": "What did our last Global Payroll run come to, by currency?",
+      "tools": [
+        "list_payroll_runs",
+        "payroll_run_summary"
+      ]
+    },
+    {
+      "prompt": "Who changed title or manager this month?",
+      "tools": [
+        "list_worker_changes"
+      ]
+    },
+    {
+      "prompt": "Run our saved headcount report",
+      "tools": [
+        "run_report"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Rippling?",
+      "a": "Yes. Awwtomation hosts a Rippling MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Rippling to Claude?",
+      "a": "Connect Rippling in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Rippling with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Rippling. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Rippling?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What do I need to connect Rippling?",
+      "a": "A Rippling account that can create API tokens, on a company with API access. You make the token under Developer, API credentials, tick the scopes you want, and paste it into Awwtomation. No app to build."
+    },
+    {
+      "q": "Who should make the token?",
+      "a": "An admin who can see what your AI should reach. A token sees only what the person who made it can see, within the scopes ticked on it. Rippling revokes it if that person leaves, or after 30 days without use, and the token cannot be moved to someone else."
+    },
+    {
+      "q": "Can the AI see SSNs, bank details and pay?",
+      "a": "SSNs and other tax ids, bank numbers and secret settings come back masked in every tool. Lists of people leave out dates of birth, demographics and home addresses. Pay is only there if your token has the compensations scope and its owner can see pay, and the AI's summaries leave it out unless you ask."
+    }
+  ]
+}

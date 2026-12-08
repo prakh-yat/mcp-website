@@ -1,0 +1,108 @@
+{
+  "slug": "opencode",
+  "name": "OpenCode",
+  "logo": "https://cdn.simpleicons.org/opencode/191919",
+  "group": "editor",
+  "seoTitle": "OpenCode MCP Server Setup: Add 320+ Business Tools",
+  "description": "Add Awwtomation MCP to OpenCode as a remote server in opencode.json. OpenCode runs the OAuth sign-in on first use and reaches 320+ business tools. No API keys.",
+  "h1": "OpenCode MCP server for Shopify, Stripe and the rest of your business tools",
+  "heroSub": "Add one entry to opencode.json and OpenCode signs in with OAuth the first time it needs it. Your terminal agent can then read real orders, payments, issues and analytics. No API keys and no headers to manage.",
+  "quickAnswer": "To add an MCP server to OpenCode, add an entry under the mcp key in opencode.json with type remote, url https://app.awwtomation.com/mcp and enabled true. Then start OpenCode or run opencode mcp auth awwtomation and approve the sign-in.",
+  "surfaces": [
+    {
+      "name": "OpenCode, one repository",
+      "where": "opencode.json in the project root",
+      "status": "supported",
+      "auth": "OAuth, started automatically on first use"
+    },
+    {
+      "name": "OpenCode, every project",
+      "where": "Your global OpenCode config",
+      "status": "supported",
+      "auth": "The same entry and the same sign-in"
+    }
+  ],
+  "steps": [
+    {
+      "title": "Connect your tools in Awwtomation",
+      "text": "Sign in at app.awwtomation.com and connect the tools you want, for example Shopify, HubSpot or Stripe. Connections start read-only."
+    },
+    {
+      "title": "Add the server",
+      "text": "Add awwtomation under the mcp key. If the file already has an mcp block, add it beside the existing entries. Leave out headers: there is no API key.",
+      "code": {
+        "label": "opencode.json",
+        "value": "{\n  \"$schema\": \"https://opencode.ai/config.json\",\n  \"mcp\": {\n    \"awwtomation\": {\n      \"type\": \"remote\",\n      \"url\": \"https://app.awwtomation.com/mcp\",\n      \"enabled\": true\n    }\n  }\n}"
+      }
+    },
+    {
+      "title": "Sign in",
+      "text": "Start OpenCode and it prompts you to authenticate the first time it uses Awwtomation. You can also start the sign-in yourself.",
+      "code": {
+        "label": "Terminal",
+        "value": "opencode mcp auth awwtomation"
+      }
+    },
+    {
+      "title": "Approve the connectors",
+      "text": "Your browser opens the Awwtomation consent screen. Tick only the connectors OpenCode should reach, then authorize."
+    },
+    {
+      "title": "Confirm it is connected",
+      "text": "List your MCP servers and their sign-in status, then ask OpenCode to run list_connections.",
+      "code": {
+        "label": "Terminal",
+        "value": "opencode mcp list"
+      }
+    }
+  ],
+  "highlights": [
+    {
+      "title": "Tools carry the server name",
+      "text": "OpenCode prefixes each tool with the server name, so Awwtomation's tools appear as awwtomation_ followed by the tool name."
+    },
+    {
+      "title": "Tokens stay on your machine",
+      "text": "OpenCode keeps MCP sign-in tokens in ~/.local/share/opencode/mcp-auth.json. Run opencode mcp logout awwtomation to remove them."
+    },
+    {
+      "title": "Debug a stuck sign-in",
+      "text": "opencode mcp debug awwtomation shows the auth status, tests the connection and tries the OAuth discovery flow."
+    }
+  ],
+  "prompts": [
+    "Write a seed script from five real Stripe products and prices.",
+    "Pull three recent Shopify orders so I can type the order model.",
+    "Draft release notes from the Linear issues closed this cycle.",
+    "List the DNS records for the staging zone in Cloudflare.",
+    "Which events does the signup funnel fire in Mixpanel, in order?",
+    "Does the Postman collection match the routes in this folder?"
+  ],
+  "faq": [
+    {
+      "q": "Does OpenCode support remote MCP servers?",
+      "a": "Yes. OpenCode's config takes MCP servers with type remote and a url. If the server needs sign-in, OpenCode detects it and runs the OAuth flow, using dynamic client registration when the server supports it."
+    },
+    {
+      "q": "How do I add an MCP server to OpenCode?",
+      "a": "Add an entry under the mcp key in opencode.json with type set to remote, url set to https://app.awwtomation.com/mcp and enabled set to true. Then start OpenCode, or run opencode mcp auth awwtomation, and approve the sign-in."
+    },
+    {
+      "q": "Do I need to add an Authorization header?",
+      "a": "No. Awwtomation signs in with OAuth, so there is no API key or bearer token to put in headers. Leave the headers block out."
+    },
+    {
+      "q": "Can I limit Awwtomation to one repository?",
+      "a": "Yes. Put the entry in opencode.json in that project's root. Put it in your global OpenCode config to make it available in every project."
+    },
+    {
+      "q": "How do I sign out in OpenCode?",
+      "a": "Run opencode mcp logout awwtomation. It removes the stored credentials from ~/.local/share/opencode/mcp-auth.json."
+    }
+  ],
+  "related": [
+    "claude-code",
+    "codex",
+    "zcode"
+  ]
+}

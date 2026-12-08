@@ -1,0 +1,78 @@
+{
+  "slug": "klaviyo",
+  "jaPath": "/jp/klaviyo-mcp/",
+  "seoTitle": "Klaviyo MCPサーバー：ClaudeやChatGPTでメール配信を分析",
+  "description": "Klaviyoの購読者プロファイル、リスト、セグメント、メールとSMSのキャンペーン、フローをClaudeやChatGPTで扱えるMCPサーバーです。開封率の確認やリストへの追加を会話で頼めます。",
+  "h1": "Klaviyo MCPサーバー",
+  "tagline": "購読者のプロファイル、リストとセグメント、メールとSMSのキャンペーン、フロー、商品カタログにAIが届きます。",
+  "heroSub": "キャンペーンの開封率やクリック率を取り出し、プロファイルをリストに加え、新しい配信の下書きを作り、ある顧客がどのセグメントに入るかも確かめられます。Klaviyoの管理画面を開く必要はありません。",
+  "answer": "Klaviyo MCPサーバーは、Klaviyoのプロファイル、キャンペーン、フローをClaudeやChatGPTから扱えるようにするものです。AwwtomationにKlaviyoのPrivate API keyを登録し、AIクライアントにhttps://app.awwtomation.com/mcpを追加すると、308のKlaviyoツールが使えます。配信や削除は、書き込みを許可するまで動きません。",
+  "intro": [
+    "プロファイル、リスト、セグメント、キャンペーン、フロー、指標、クーポン、カタログの操作を308ツール（読み取り188、書き込み120）にまとめ、23のAPIモジュールに分けています。最初に読み込まれるのは厳選した35個です。プロファイルの作成、リストへの登録、キャンペーンの予約など20種類のイベントも監視できます。",
+    "EC事業者やCRM担当者なら、月ごとの配信成果の比較、優良顧客セグメントのリスト化、休眠顧客向けキャンペーンの下書きをチャットで済ませられます。Shopifyの注文データと合わせれば、メール施策と売上を並べて確認できます。"
+  ],
+  "connectStep": "Klaviyoアカウントで発行したPrivate API keyを、接続フォームのただ1つの入力欄に貼り付けます。キーはパスワードとして保存され、定期的な再認証はありません。接続が届くのは、そのキーを発行したアカウントだけです。",
+  "boundaryStep": "キャンペーンの送信や、リストからのプロファイル削除は、AIが呼び出した時点で実行されます。Awwtomationの同意画面でKlaviyoを選ぶのは顧客に届く操作を任せるAIクライアントだけにし、レポートを見るだけのメンバーは読み取り専用にしておきましょう。",
+  "groups": {
+    "Catalogs": "カタログ",
+    "Profiles": "プロファイル",
+    "Campaigns": "キャンペーン",
+    "Tags": "タグ",
+    "Metrics": "指標",
+    "Flows": "フロー",
+    "Coupons": "クーポン",
+    "Lists": "リスト",
+    "Templates": "テンプレート",
+    "Client": "クライアントAPI",
+    "Segments": "セグメント",
+    "Forms": "フォーム"
+  },
+  "prompts": [
+    {
+      "prompt": "8月に送ったキャンペーンすべての開封率とクリック率を見せてください。",
+      "tools": ["get_campaigns", "query_campaign_values"],
+      "answer": "8月の配信は6本でした。最も良かったのはBack to Schoolで開封率52%、クリック率4.8%、最も開封率が低かったのはFlash Saleの33%です。"
+    },
+    {
+      "prompt": "Repeat BuyersセグメントのメンバーをVIPリストに入れてください。",
+      "tools": ["get_segments", "get_profiles_for_segment", "get_lists", "add_profiles_to_list"],
+      "answer": "Repeat Buyersセグメントの486件をVIPリストに追加しました。リストの登録者は1,120件になりました。"
+    },
+    {
+      "prompt": "休眠顧客向けのウィンバックキャンペーンを、9月のテンプレートで作ってください。",
+      "tools": ["get_segments", "get_templates", "create_campaign"],
+      "answer": "休眠顧客セグメント（2,310件）を対象に、9月のテンプレートを使ったウィンバックキャンペーンを下書きで作成しました。件名は「We miss you」です。"
+    },
+    {
+      "prompt": "受信者1人あたりの売上が週刊ニュースレターより高いフローはどれですか？",
+      "tools": ["get_flows", "query_flow_values", "query_campaign_values"],
+      "answer": "各フローの受信者あたり売上を週刊ニュースレターの値と比べ、上回っているフローを高い順に並べました。"
+    }
+  ],
+  "faq": [
+    {
+      "q": "KlaviyoのMCPサーバーはありますか？",
+      "a": "あります。AwwtomationがKlaviyo MCPサーバーをホストしているため、インストールやサーバーの運用は必要ありません。AIクライアントにAwwtomationを一度追加し、サインインすれば使えます。"
+    },
+    {
+      "q": "KlaviyoをClaudeに接続する方法は？",
+      "a": "まずAwwtomationでKlaviyoを接続します。次にClaudeの「カスタマイズ」>「コネクタ」でカスタムコネクタを追加してhttps://app.awwtomation.com/mcpを入力し、OAuthで許可します。Claude Codeなら「claude mcp add --transport http awwtomation https://app.awwtomation.com/mcp」を1回実行するだけです。"
+    },
+    {
+      "q": "ChatGPTでKlaviyoを使えますか？",
+      "a": "使えます。Web版ChatGPTの「プラグイン」で「カスタム MCP サーバーを追加」を選び、URLを入力して認証をOAuthにします。開発者モードは不要です。読み書きの両方ができるのはBusiness・Enterprise・Eduで、Proは読み取りと取得に限られます。CursorやWindsurf、Codexなど他のMCPクライアントでも使えます。"
+    },
+    {
+      "q": "AIが勝手にキャンペーンを送信することはありますか？",
+      "a": "書き込みを許可しない限りありません。Freeプランは読み取り専用です。有料プランでも新しい接続は読み取り専用で始まり、オーナーか管理者が書き込み操作をオンにするまで送信や変更はできません。チームメンバーごと・接続ごとに「アクセスなし」「読み取り」「読み取りと書き込み」も設定できます。"
+    },
+    {
+      "q": "Klaviyoの接続はOAuthですか？キーを貼り付けますか？",
+      "a": "キーを貼り付けます。接続フォームの入力欄はPrivate API keyの1つだけで、Klaviyoアカウントからコピーした値を入れます。定期的な再認証はなく、接続はキーを発行したアカウントにしか届きません。"
+    },
+    {
+      "q": "KlaviyoのAPIはどこまで使えますか？",
+      "a": "23のAPIモジュールにわたる308の操作で、読み取り188、書き込み120です。大きいのはカタログ、プロファイル、キャンペーン、タグ、指標、フローで、クーポン、リスト、テンプレート、セグメント、フォーム、イベント、Webhookも含まれます。"
+    }
+  ]
+}

@@ -1,0 +1,1305 @@
+{
+  "slug": "razorpay",
+  "name": "Razorpay",
+  "logo": "/connections/razorpay.webp",
+  "category": "pay",
+  "categoryLabel": "Payments & finance",
+  "color": "#3395ff",
+  "seoTitle": "Razorpay MCP Server: Connect Razorpay to Claude & ChatGPT",
+  "description": "Razorpay MCP server for Claude and ChatGPT. Payments, refunds, subscriptions, invoices, disputes and RazorpayX payouts for one merchant account. Free plan.",
+  "h1": "Razorpay MCP server",
+  "tagline": "Payments, refunds, subscriptions, invoices, disputes and RazorpayX payouts for one merchant account.",
+  "heroSub": "Capture authorized payments, issue and cancel invoices, update or cancel subscriptions, split Route transfers, and move money out through RazorpayX payouts. A test-mode key keeps it in the sandbox.",
+  "answer": "Yes, Razorpay works with MCP. Connect Razorpay to Awwtomation with the API key or token Razorpay issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 162 Razorpay tools, read-only until you allow writes.",
+  "intro": [
+    "Every payment, order, subscription, invoice, dispute, Route transfer, RazorpayX and webhook operation the connection exposes, plus the events it can watch.",
+    "Teams use it to reconcile money in and money out without switching tabs: the assistant reads Razorpay, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "Paste your Key ID and Key Secret from Dashboard → Account & Settings → API Keys. No OAuth app or token refresh. An rzp_test_ key points at the sandbox, rzp_live_ at production, and the key locks it to one account.",
+  "boundaryStep": "A payout, a capture or a permanent virtual account closure runs as soon as the AI calls it. Tick Razorpay on the Awwtomation consent screen only for clients that should move money, and keep reporting teammates on read-only. Other modules stay searchable.",
+  "stats": {
+    "tools": 162,
+    "read": 75,
+    "write": 87,
+    "groups": 16,
+    "triggers": 25
+  },
+  "groups": [
+    "Partners v2",
+    "Subscriptions",
+    "Payments",
+    "Razorpayx payouts",
+    "Customers tokens",
+    "Webhooks disputes",
+    "Items cards iins",
+    "Invoices",
+    "Razorpayx contacts funds",
+    "Transfers",
+    "Virtual accounts",
+    "Orders"
+  ],
+  "tools": [
+    {
+      "name": "razorpay_cancel_subscription",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": true,
+      "summary": "Cancels a subscription."
+    },
+    {
+      "name": "razorpay_create_plan",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a billing plan that subscriptions are linked to."
+    },
+    {
+      "name": "razorpay_create_subscription",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a subscription against an existing plan."
+    },
+    {
+      "name": "razorpay_fetch_plans",
+      "group": "Subscriptions",
+      "access": "read",
+      "curated": true,
+      "summary": "Fetches all plans."
+    },
+    {
+      "name": "razorpay_fetch_subscription",
+      "group": "Subscriptions",
+      "access": "read",
+      "curated": true,
+      "summary": "Fetches a single subscription by its id."
+    },
+    {
+      "name": "razorpay_fetch_subscriptions",
+      "group": "Subscriptions",
+      "access": "read",
+      "curated": true,
+      "summary": "Fetches all subscriptions."
+    },
+    {
+      "name": "razorpay_update_subscription",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": true,
+      "summary": "Updates an existing subscription."
+    },
+    {
+      "name": "razorpay_capture_payment",
+      "group": "Payments",
+      "access": "write",
+      "curated": true,
+      "summary": "Capture an authorized payment to actually move the funds; uncaptured authorized payments are auto-refunded after the authorization window."
+    },
+    {
+      "name": "razorpay_fetch_payment",
+      "group": "Payments",
+      "access": "read",
+      "curated": true,
+      "summary": "Fetch a single payment by its id."
+    },
+    {
+      "name": "razorpay_fetch_payment_methods",
+      "group": "Payments",
+      "access": "read",
+      "curated": true,
+      "summary": "Fetch the payment methods enabled for the merchant account, returning maps of available methods (cards, netbanking banks, wallets, UPI, EMI options, etc.)."
+    },
+    {
+      "name": "razorpay_fetch_payments",
+      "group": "Payments",
+      "access": "read",
+      "curated": true,
+      "summary": "Fetch all payments for the account, returning a collection with item count and entity array."
+    },
+    {
+      "name": "razorpay_update_payment",
+      "group": "Payments",
+      "access": "write",
+      "curated": true,
+      "summary": "Update the notes (key-value metadata) on a payment."
+    },
+    {
+      "name": "razorpay_create_payout",
+      "group": "Razorpayx payouts",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a RazorpayX payout that moves money from your RazorpayX account to a recipient's fund account."
+    },
+    {
+      "name": "razorpay_fetch_payout",
+      "group": "Razorpayx payouts",
+      "access": "read",
+      "curated": true,
+      "summary": "Fetches the details of a single payout by its id."
+    },
+    {
+      "name": "razorpay_fetch_payouts",
+      "group": "Razorpayx payouts",
+      "access": "read",
+      "curated": true,
+      "summary": "Fetches all payouts for a RazorpayX account."
+    },
+    {
+      "name": "razorpay_accept_dispute",
+      "group": "Webhooks disputes",
+      "access": "write",
+      "curated": true,
+      "summary": "Accept a dispute, acknowledging it as valid."
+    },
+    {
+      "name": "razorpay_contest_dispute",
+      "group": "Webhooks disputes",
+      "access": "write",
+      "curated": true,
+      "summary": "Contest (challenge) a dispute with a summary and supporting evidence."
+    },
+    {
+      "name": "razorpay_create_customer",
+      "group": "Customers tokens",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a new customer in Razorpay."
+    },
+    {
+      "name": "razorpay_create_webhook",
+      "group": "Webhooks disputes",
+      "access": "write",
+      "curated": true,
+      "summary": "Create an account-level (merchant) webhook."
+    },
+    {
+      "name": "razorpay_fetch_customer",
+      "group": "Customers tokens",
+      "access": "read",
+      "curated": true,
+      "summary": "Fetches a single customer by its id."
+    },
+    {
+      "name": "razorpay_fetch_customers",
+      "group": "Customers tokens",
+      "access": "read",
+      "curated": true,
+      "summary": "Fetches all customers for the account."
+    },
+    {
+      "name": "razorpay_fetch_dispute",
+      "group": "Webhooks disputes",
+      "access": "read",
+      "curated": true,
+      "summary": "Fetch a single dispute by its id."
+    },
+    {
+      "name": "razorpay_fetch_disputes",
+      "group": "Webhooks disputes",
+      "access": "read",
+      "curated": true,
+      "summary": "Fetch all disputes raised against your payments."
+    },
+    {
+      "name": "razorpay_fetch_webhooks",
+      "group": "Webhooks disputes",
+      "access": "read",
+      "curated": true,
+      "summary": "Fetch all account-level (merchant) webhooks."
+    },
+    {
+      "name": "razorpay_update_customer",
+      "group": "Customers tokens",
+      "access": "write",
+      "curated": true,
+      "summary": "Updates an existing customer identified by customerId."
+    },
+    {
+      "name": "razorpay_cancel_invoice",
+      "group": "Invoices",
+      "access": "write",
+      "curated": true,
+      "summary": "Cancels an issued invoice identified by invoiceId, moving it to the cancelled state so it can no longer be paid."
+    },
+    {
+      "name": "razorpay_close_virtual_account",
+      "group": "Virtual accounts",
+      "access": "write",
+      "curated": true,
+      "summary": "Close (deactivate) a virtual account so it stops accepting further payments; closing is permanent and the receivers can no longer be credited."
+    },
+    {
+      "name": "razorpay_create_contact",
+      "group": "Razorpayx contacts funds",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a RazorpayX contact, the entity that a fund account and subsequent payouts reference."
+    },
+    {
+      "name": "razorpay_create_fund_account",
+      "group": "Razorpayx contacts funds",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a RazorpayX fund account linked to an existing contact via 'contact_id'."
+    },
+    {
+      "name": "razorpay_create_invoice",
+      "group": "Invoices",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a new invoice."
+    },
+    {
+      "name": "razorpay_create_payment_transfer",
+      "group": "Transfers",
+      "access": "write",
+      "curated": true,
+      "summary": "Create one or more Route transfers from a captured payment, splitting its amount across linked accounts."
+    },
+    {
+      "name": "razorpay_create_transfer",
+      "group": "Transfers",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a direct Route transfer from your account balance to a linked account (not tied to any payment)."
+    },
+    {
+      "name": "razorpay_create_virtual_account",
+      "group": "Virtual accounts",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a virtual account (Smart Collect Customer Identifier) that accepts inbound payments via bank transfer, UPI/VPA, or QR code."
+    },
+    {
+      "name": "razorpay_fetch_contacts",
+      "group": "Razorpayx contacts funds",
+      "access": "read",
+      "curated": true,
+      "summary": "Fetch all RazorpayX contacts, with optional filters."
+    },
+    {
+      "name": "razorpay_fetch_invoice",
+      "group": "Invoices",
+      "access": "read",
+      "curated": true,
+      "summary": "Fetches a single invoice by its id."
+    },
+    {
+      "name": "razorpay_fetch_invoices",
+      "group": "Invoices",
+      "access": "read",
+      "curated": true,
+      "summary": "Fetches a list of invoices."
+    },
+    {
+      "name": "razorpay_fetch_transfers",
+      "group": "Transfers",
+      "access": "read",
+      "curated": true,
+      "summary": "Fetch all Route transfers created by your account."
+    },
+    {
+      "name": "razorpay_fetch_virtual_account",
+      "group": "Virtual accounts",
+      "access": "read",
+      "curated": true,
+      "summary": "Fetch a single virtual account by its id."
+    },
+    {
+      "name": "razorpay_fetch_virtual_accounts",
+      "group": "Virtual accounts",
+      "access": "read",
+      "curated": true,
+      "summary": "Fetch all virtual accounts (Customer Identifiers) created on the account."
+    },
+    {
+      "name": "razorpay_issue_invoice",
+      "group": "Invoices",
+      "access": "write",
+      "curated": true,
+      "summary": "Issues a draft invoice, transitioning it from draft to issued and making it payable."
+    },
+    {
+      "name": "razorpay_create_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a new order, which acts as a server-side container that ties a payment to a fixed amount and currency before the customer pays."
+    },
+    {
+      "name": "razorpay_fetch_order",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves the details of a single order by its id."
+    },
+    {
+      "name": "razorpay_fetch_order_payments",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves all payments made against a specific order, identified by orderId."
+    },
+    {
+      "name": "razorpay_fetch_orders",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves a paginated list of all orders on the account, newest first."
+    },
+    {
+      "name": "razorpay_update_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Modifies an existing order identified by orderId."
+    },
+    {
+      "name": "razorpay_cancel_payment_link",
+      "group": "Payment links",
+      "access": "write",
+      "curated": true,
+      "summary": "Cancels a payment link identified by paymentLinkId."
+    },
+    {
+      "name": "razorpay_close_qr_code",
+      "group": "QR codes",
+      "access": "write",
+      "curated": true,
+      "summary": "Closes an active QR Code identified by qrCodeId so it can no longer accept payments."
+    },
+    {
+      "name": "razorpay_create_payment_link",
+      "group": "Payment links",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a new payment link that can be shared with a customer via SMS, email, or WhatsApp to collect a payment."
+    },
+    {
+      "name": "razorpay_create_payment_refund",
+      "group": "Refunds",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a refund for a captured payment identified by paymentId."
+    },
+    {
+      "name": "razorpay_create_qr_code",
+      "group": "QR codes",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a QR Code that customers can scan to pay."
+    },
+    {
+      "name": "razorpay_fetch_payment_link",
+      "group": "Payment links",
+      "access": "read",
+      "curated": true,
+      "summary": "Fetches a single payment link by its id."
+    },
+    {
+      "name": "razorpay_fetch_payment_links",
+      "group": "Payment links",
+      "access": "read",
+      "curated": true,
+      "summary": "Fetches a collection of payment links."
+    },
+    {
+      "name": "razorpay_fetch_payment_refunds",
+      "group": "Refunds",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves all refunds issued against a specific payment identified by paymentId."
+    },
+    {
+      "name": "razorpay_fetch_qr_code",
+      "group": "QR codes",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves the details of a single QR Code by its id."
+    },
+    {
+      "name": "razorpay_fetch_qr_codes",
+      "group": "QR codes",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves a list of all QR Codes."
+    },
+    {
+      "name": "razorpay_fetch_refund",
+      "group": "Refunds",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves the details of a single refund by its refundId."
+    },
+    {
+      "name": "razorpay_fetch_refunds",
+      "group": "Refunds",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves all refunds across the account, most recent first."
+    },
+    {
+      "name": "razorpay_fetch_settlement",
+      "group": "Settlements",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves a single settlement by its id."
+    },
+    {
+      "name": "razorpay_fetch_settlements",
+      "group": "Settlements",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves all settlements for the account."
+    },
+    {
+      "name": "razorpay_notify_payment_link",
+      "group": "Payment links",
+      "access": "write",
+      "curated": true,
+      "summary": "Sends or resends the payment link notification to the customer over a specific medium."
+    },
+    {
+      "name": "razorpay_cancel_scheduled_subscription_changes",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancels any scheduled (pending) changes on a subscription, reverting the queued update so the subscription continues unchanged."
+    },
+    {
+      "name": "razorpay_create_account",
+      "group": "Partners v2",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a sub-merchant account under the partner (Razorpay Partners/Onboarding API, v2)."
+    },
+    {
+      "name": "razorpay_create_document",
+      "group": "Partners v2",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates/uploads a document to Razorpay (v1 Documents API), returning a document id (doc_*) that can be referenced by other APIs (e.g. dispute evidence)."
+    },
+    {
+      "name": "razorpay_create_stakeholder",
+      "group": "Partners v2",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a stakeholder for a sub-merchant account."
+    },
+    {
+      "name": "razorpay_create_subscription_addon",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates an one-time add-on charge on a subscription, billed alongside the next invoice."
+    },
+    {
+      "name": "razorpay_create_subscription_registration_link",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a subscription registration (authorization) link used to collect the customer's authorization for future recurring charges."
+    },
+    {
+      "name": "razorpay_delete_account",
+      "group": "Partners v2",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a sub-merchant account by its account id."
+    },
+    {
+      "name": "razorpay_delete_addon",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes an add-on by its id, removing the pending charge before it is billed."
+    },
+    {
+      "name": "razorpay_delete_subscription_offer",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Removes (unlinks) an offer that was linked to a subscription."
+    },
+    {
+      "name": "razorpay_edit_account",
+      "group": "Partners v2",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an existing sub-merchant account identified by accountId."
+    },
+    {
+      "name": "razorpay_edit_stakeholder",
+      "group": "Partners v2",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an existing stakeholder (stakeholderId, sth_*) under a sub-merchant account."
+    },
+    {
+      "name": "razorpay_fetch_account",
+      "group": "Partners v2",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves the details of a previously created sub-merchant account by its account id."
+    },
+    {
+      "name": "razorpay_fetch_account_documents",
+      "group": "Partners v2",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetches the list of documents that have been uploaded for a sub-merchant account."
+    },
+    {
+      "name": "razorpay_fetch_account_product",
+      "group": "Partners v2",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetches a specific product configuration (productId, acc_prd_*) for a sub-merchant account."
+    },
+    {
+      "name": "razorpay_fetch_account_stakeholders",
+      "group": "Partners v2",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetches all stakeholders associated with a sub-merchant account."
+    },
+    {
+      "name": "razorpay_fetch_addon",
+      "group": "Subscriptions",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetches a single add-on by its id."
+    },
+    {
+      "name": "razorpay_fetch_addons",
+      "group": "Subscriptions",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetches all add-ons created across subscriptions."
+    },
+    {
+      "name": "razorpay_fetch_document",
+      "group": "Partners v2",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetches the metadata of a previously uploaded document by its id."
+    },
+    {
+      "name": "razorpay_fetch_plan",
+      "group": "Subscriptions",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetches a single plan by its id."
+    },
+    {
+      "name": "razorpay_fetch_product_tnc",
+      "group": "Partners v2",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetches the latest Terms and Conditions for a given product."
+    },
+    {
+      "name": "razorpay_fetch_stakeholder",
+      "group": "Partners v2",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetches a single stakeholder by id (sth_*) under a sub-merchant account."
+    },
+    {
+      "name": "razorpay_fetch_stakeholder_documents",
+      "group": "Partners v2",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetches the documents uploaded for a specific stakeholder (stakeholderId, sth_*) under a sub-merchant account."
+    },
+    {
+      "name": "razorpay_fetch_subscription_pending_update",
+      "group": "Subscriptions",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetches the scheduled (pending) update for a subscription, i.e. changes queued to take effect at the next cycle via update_subscription with schedule_change_at='cycle_end'."
+    },
+    {
+      "name": "razorpay_pause_subscription",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Pauses an active subscription so no further charges occur until resumed."
+    },
+    {
+      "name": "razorpay_request_product_configuration",
+      "group": "Partners v2",
+      "access": "write",
+      "curated": false,
+      "summary": "Requests a product configuration (e.g. payment_gateway, route, payment_links) for a sub-merchant account."
+    },
+    {
+      "name": "razorpay_resume_subscription",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Resumes a paused subscription so billing continues."
+    },
+    {
+      "name": "razorpay_update_account_product",
+      "group": "Partners v2",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a product configuration (productId, acc_prd_*) for a sub-merchant account."
+    },
+    {
+      "name": "razorpay_upload_account_document",
+      "group": "Partners v2",
+      "access": "write",
+      "curated": false,
+      "summary": "Uploads a KYC/business document for a sub-merchant account."
+    },
+    {
+      "name": "razorpay_upload_stakeholder_document",
+      "group": "Partners v2",
+      "access": "write",
+      "curated": false,
+      "summary": "Uploads a KYC document for a stakeholder (stakeholderId, sth_*) under a sub-merchant account."
+    },
+    {
+      "name": "razorpay_create_payment_json",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a server-to-server (S2S) payment via the JSON flow, charging a card/method directly without the standard checkout."
+    },
+    {
+      "name": "razorpay_create_recurring_payment",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a server-to-server recurring (subsequent) payment against a saved token / mandate without customer interaction."
+    },
+    {
+      "name": "razorpay_create_upi_payment",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a server-to-server UPI payment (collect request or intent) without the standard checkout."
+    },
+    {
+      "name": "razorpay_fetch_payment_bank_transfer",
+      "group": "Payments",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch the bank transfer details associated with a payment that was made into a virtual account via bank transfer (NEFT/RTGS/IMPS)."
+    },
+    {
+      "name": "razorpay_fetch_payment_card",
+      "group": "Payments",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch the card details used for a card payment, returning a card entity with masked last4, network, type, issuer, and international flag."
+    },
+    {
+      "name": "razorpay_fetch_payment_downtime",
+      "group": "Payments",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch the details of a single payment downtime by its id (e.g. down_xxxxx), returning status, method, severity, begin/end times, and the affected instrument."
+    },
+    {
+      "name": "razorpay_fetch_payment_downtimes",
+      "group": "Payments",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch all current payment downtimes across instruments (e.g. UPI, netbanking, card networks), returning a collection of downtime entities with status (scheduled/started/resolved), method, and affected instruments."
+    },
+    {
+      "name": "razorpay_fetch_payment_upi_transfer",
+      "group": "Payments",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch the UPI transfer details associated with a payment made into a virtual account via UPI."
+    },
+    {
+      "name": "razorpay_generate_payment_otp",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Trigger generation/sending of the OTP for an S2S card payment that is in the authentication step."
+    },
+    {
+      "name": "razorpay_resend_payment_otp",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Request a resend of the OTP for an in-flight S2S card payment when the customer did not receive the first one."
+    },
+    {
+      "name": "razorpay_submit_payment_otp",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Submit the OTP entered by the customer to complete authentication for an S2S card payment."
+    },
+    {
+      "name": "razorpay_validate_vpa",
+      "group": "Payments",
+      "access": "write",
+      "curated": false,
+      "summary": "Validate a customer's UPI VPA (Virtual Payment Address, e.g. user@bank) before initiating a UPI collect request, confirming it exists and resolving the customer name."
+    },
+    {
+      "name": "razorpay_cancel_payout",
+      "group": "Razorpayx payouts",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancels a payout that is in the queued state."
+    },
+    {
+      "name": "razorpay_cancel_payout_link",
+      "group": "Razorpayx payouts",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancels a payout link."
+    },
+    {
+      "name": "razorpay_create_fund_account_validation",
+      "group": "Razorpayx payouts",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a fund account validation to verify a recipient's bank account (penny-testing / penny-drop) before paying out to it."
+    },
+    {
+      "name": "razorpay_create_payout_link",
+      "group": "Razorpayx payouts",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a payout link that lets a recipient enter their own bank/UPI details to receive money, without you knowing their fund account up front."
+    },
+    {
+      "name": "razorpay_fetch_fund_account_validation",
+      "group": "Razorpayx payouts",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetches a single fund account validation by its id."
+    },
+    {
+      "name": "razorpay_fetch_fund_account_validations",
+      "group": "Razorpayx payouts",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetches all fund account validation transactions you have created."
+    },
+    {
+      "name": "razorpay_fetch_payout_link",
+      "group": "Razorpayx payouts",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetches a single payout link by its id."
+    },
+    {
+      "name": "razorpay_fetch_payout_links",
+      "group": "Razorpayx payouts",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetches all payout links."
+    },
+    {
+      "name": "razorpay_fetch_transaction",
+      "group": "Razorpayx payouts",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetches a single account transaction by its id."
+    },
+    {
+      "name": "razorpay_fetch_transactions",
+      "group": "Razorpayx payouts",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetches all transactions on a RazorpayX (current/business) account, covering both credits (incoming bank transfers) and debits (payouts)."
+    },
+    {
+      "name": "razorpay_cancel_customer_token",
+      "group": "Customers tokens",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancels a saved token (tokenId, token_xxx) for the given customerId, primarily used to cancel recurring tokens / mandates so no further charges can be made against them."
+    },
+    {
+      "name": "razorpay_create_account_webhook",
+      "group": "Webhooks disputes",
+      "access": "write",
+      "curated": false,
+      "summary": "Partner API: create a webhook scoped to a sub-merchant account (v2)."
+    },
+    {
+      "name": "razorpay_create_token",
+      "group": "Customers tokens",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a token directly (global tokens endpoint) for saving a payment instrument against a customer, commonly used to set up recurring payments / mandates."
+    },
+    {
+      "name": "razorpay_delete_account_webhook",
+      "group": "Webhooks disputes",
+      "access": "write",
+      "curated": false,
+      "summary": "Partner API: delete a webhook of a sub-merchant account (v2)."
+    },
+    {
+      "name": "razorpay_delete_customer_token",
+      "group": "Customers tokens",
+      "access": "write",
+      "curated": false,
+      "summary": "Permanently deletes a saved token (tokenId, token_xxx) belonging to the given customerId."
+    },
+    {
+      "name": "razorpay_delete_token",
+      "group": "Customers tokens",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a token using the global tokens endpoint."
+    },
+    {
+      "name": "razorpay_fetch_account_webhook",
+      "group": "Webhooks disputes",
+      "access": "read",
+      "curated": false,
+      "summary": "Partner API: fetch a single webhook of a sub-merchant account by id (v2)."
+    },
+    {
+      "name": "razorpay_fetch_account_webhooks",
+      "group": "Webhooks disputes",
+      "access": "read",
+      "curated": false,
+      "summary": "Partner API: fetch all webhooks for a sub-merchant account (v2)."
+    },
+    {
+      "name": "razorpay_fetch_customer_token",
+      "group": "Customers tokens",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetches a single saved token by tokenId (token_xxx) for the given customerId."
+    },
+    {
+      "name": "razorpay_fetch_customer_tokens",
+      "group": "Customers tokens",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetches all saved tokens (cards, UPI mandates, emandates, etc.) for the given customerId."
+    },
+    {
+      "name": "razorpay_fetch_token",
+      "group": "Customers tokens",
+      "access": "write",
+      "curated": false,
+      "summary": "Fetches details of a token using the global tokens endpoint."
+    },
+    {
+      "name": "razorpay_process_payment_alternate_provider_token",
+      "group": "Customers tokens",
+      "access": "write",
+      "curated": false,
+      "summary": "Processes a payment using a token on an alternate payment aggregator or payment gateway (service provider token transactional data)."
+    },
+    {
+      "name": "razorpay_update_account_webhook",
+      "group": "Webhooks disputes",
+      "access": "write",
+      "curated": false,
+      "summary": "Partner API: update a webhook of a sub-merchant account (v2, PATCH)."
+    },
+    {
+      "name": "razorpay_update_webhook",
+      "group": "Webhooks disputes",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an existing account-level (merchant) webhook (full update via PUT)."
+    },
+    {
+      "name": "razorpay_create_item",
+      "group": "Items cards iins",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a reusable item (a named priced line entity) that can be attached to invoices and payment links."
+    },
+    {
+      "name": "razorpay_delete_item",
+      "group": "Items cards iins",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes the item identified by itemId."
+    },
+    {
+      "name": "razorpay_fetch_business_iins",
+      "group": "Items cards iins",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists IINs filtered by business/eligibility criteria (the SDK's iins.all)."
+    },
+    {
+      "name": "razorpay_fetch_card",
+      "group": "Items cards iins",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetches the details of a card by its card id."
+    },
+    {
+      "name": "razorpay_fetch_iin",
+      "group": "Items cards iins",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetches the issuer/network details for a card IIN (the first 6-9 digits / BIN of the card number) passed as the iin path param."
+    },
+    {
+      "name": "razorpay_fetch_item",
+      "group": "Items cards iins",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetches the details of a single item by its id."
+    },
+    {
+      "name": "razorpay_fetch_items",
+      "group": "Items cards iins",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetches a collection of all items created on the account."
+    },
+    {
+      "name": "razorpay_request_card_reference",
+      "group": "Items cards iins",
+      "access": "write",
+      "curated": false,
+      "summary": "Requests the network reference id (PAR / card fingerprint) for a card so the same physical card can be recognized across different tokens and payments."
+    },
+    {
+      "name": "razorpay_update_item",
+      "group": "Items cards iins",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an existing item identified by itemId."
+    },
+    {
+      "name": "razorpay_activate_fund_account",
+      "group": "Razorpayx contacts funds",
+      "access": "write",
+      "curated": false,
+      "summary": "Activate or deactivate a RazorpayX fund account by id."
+    },
+    {
+      "name": "razorpay_add_virtual_account_allowed_payer",
+      "group": "Virtual accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Add an allowed payer (Tested Penny-drop Verification / TPV) to a virtual account so it only accepts inbound bank transfers from the specified source account; payments from any other account are auto-refunded."
+    },
+    {
+      "name": "razorpay_add_virtual_account_receiver",
+      "group": "Virtual accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Add an additional receiver to an existing virtual account so it can accept payments through more channels."
+    },
+    {
+      "name": "razorpay_delete_invoice",
+      "group": "Invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a draft invoice by invoiceId."
+    },
+    {
+      "name": "razorpay_delete_virtual_account_allowed_payer",
+      "group": "Virtual accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a previously added allowed payer (TPV restriction) from a virtual account, identified by the virtual account id and the allowed-payer id (format `ba_...`) returned when the payer was added."
+    },
+    {
+      "name": "razorpay_fetch_contact",
+      "group": "Razorpayx contacts funds",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch a single RazorpayX contact by its id."
+    },
+    {
+      "name": "razorpay_fetch_fund_account",
+      "group": "Razorpayx contacts funds",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch a single RazorpayX fund account by its id."
+    },
+    {
+      "name": "razorpay_fetch_fund_accounts",
+      "group": "Razorpayx contacts funds",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch all RazorpayX fund accounts, optionally filtered by 'contact_id' (to list only one contact's fund accounts) and 'account_type'."
+    },
+    {
+      "name": "razorpay_fetch_payment_transfers",
+      "group": "Transfers",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch all Route transfers created from a specific payment."
+    },
+    {
+      "name": "razorpay_fetch_transfer",
+      "group": "Transfers",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch a single Route transfer by its id."
+    },
+    {
+      "name": "razorpay_fetch_transfer_reversals",
+      "group": "Transfers",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch all reversals for a specific Route transfer."
+    },
+    {
+      "name": "razorpay_fetch_virtual_account_payments",
+      "group": "Virtual accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch payments received into a specific virtual account."
+    },
+    {
+      "name": "razorpay_notify_invoice",
+      "group": "Invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Sends a notification to the customer for an issued invoice over the given medium."
+    },
+    {
+      "name": "razorpay_reverse_transfer",
+      "group": "Transfers",
+      "access": "write",
+      "curated": false,
+      "summary": "Reverse a Route transfer, pulling funds back from the linked account to your account."
+    },
+    {
+      "name": "razorpay_update_contact",
+      "group": "Razorpayx contacts funds",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an existing RazorpayX contact by id."
+    },
+    {
+      "name": "razorpay_update_invoice",
+      "group": "Invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an existing invoice identified by invoiceId."
+    },
+    {
+      "name": "razorpay_update_transfer",
+      "group": "Transfers",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an existing Route transfer's settlement hold."
+    },
+    {
+      "name": "razorpay_update_order_fulfillment",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the fulfillment details (e.g. shipping/AWB and order fulfillment status) for a Magic Checkout order identified by orderId."
+    },
+    {
+      "name": "razorpay_view_order_rto_review",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Triggers the RTO (Return To Origin) risk review for a Magic Checkout order identified by orderId."
+    },
+    {
+      "name": "razorpay_create_ondemand_settlement",
+      "group": "Settlements",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates an instant (on-demand) settlement, transferring funds from your Razorpay balance to your bank account immediately instead of waiting for the regular settlement cycle."
+    },
+    {
+      "name": "razorpay_fetch_ondemand_settlement",
+      "group": "Settlements",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a single on-demand (instant) settlement by its id."
+    },
+    {
+      "name": "razorpay_fetch_ondemand_settlements",
+      "group": "Settlements",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves all on-demand (instant) settlements for the account."
+    },
+    {
+      "name": "razorpay_fetch_payment_refund",
+      "group": "Refunds",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves a specific refund (refundId) scoped to a specific payment (paymentId)."
+    },
+    {
+      "name": "razorpay_fetch_qr_code_payments",
+      "group": "QR codes",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves all payments made against a specific QR Code identified by qrCodeId."
+    },
+    {
+      "name": "razorpay_fetch_settlement_recon_report",
+      "group": "Settlements",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieves the settlement reconciliation report for a given day (or month), listing every transaction (payments, refunds, adjustments, transfers) that was part of settlements."
+    },
+    {
+      "name": "razorpay_update_payment_link",
+      "group": "Payment links",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an existing payment link identified by paymentLinkId."
+    },
+    {
+      "name": "razorpay_update_qr_code",
+      "group": "QR codes",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the notes (user-defined key-value metadata) on an existing QR Code identified by qrCodeId."
+    },
+    {
+      "name": "razorpay_update_refund",
+      "group": "Refunds",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates the notes (key-value metadata) on an existing refund identified by refundId."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Payment authorized",
+      "description": "A customer's payment is authorised and awaiting capture."
+    },
+    {
+      "label": "Payment captured",
+      "description": "A payment is captured and the money is confirmed."
+    },
+    {
+      "label": "Payment failed",
+      "description": "A customer's payment attempt fails."
+    },
+    {
+      "label": "Order paid",
+      "description": "An order is fully paid."
+    },
+    {
+      "label": "Refund created",
+      "description": "A refund is initiated on a payment."
+    },
+    {
+      "label": "Refund processed",
+      "description": "A refund completes and the money reaches the customer."
+    },
+    {
+      "label": "Refund failed",
+      "description": "A refund fails to go through."
+    },
+    {
+      "label": "Dispute opened",
+      "description": "A customer raises a chargeback or dispute."
+    },
+    {
+      "label": "Dispute closed",
+      "description": "A dispute is resolved and closed."
+    },
+    {
+      "label": "Settlement paid out",
+      "description": "A settlement is paid into your bank account."
+    },
+    {
+      "label": "Invoice paid",
+      "description": "An invoice is paid in full."
+    },
+    {
+      "label": "Invoice expired",
+      "description": "An invoice passes its expiry date unpaid."
+    }
+  ],
+  "fields": [
+    {
+      "label": "Key ID",
+      "required": true
+    },
+    {
+      "label": "Key Secret",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://razorpay.com/docs/api/",
+  "prompts": [
+    {
+      "prompt": "Show me every dispute opened this month and the payments behind them",
+      "tools": [
+        "fetch_disputes",
+        "fetch_dispute",
+        "fetch_payment"
+      ],
+      "answer": "11 disputes were opened this month. 7 are under review and 4 need a response. The largest is for payment pay_Nk3 at INR 18,400, and most trace back to card-not-present purchases."
+    },
+    {
+      "prompt": "Capture every authorized payment from yesterday over ₹5,000",
+      "tools": [
+        "fetch_payments",
+        "fetch_payment",
+        "capture_payment"
+      ],
+      "answer": "Done. 9 authorized payments from yesterday over INR 5,000 were captured, totaling INR 1,12,400. One payment under that threshold was left alone."
+    },
+    {
+      "prompt": "Create a ₹999/month plan and start Priya on a subscription for it",
+      "tools": [
+        "create_plan",
+        "create_customer",
+        "create_subscription"
+      ],
+      "answer": "Done. The INR 999 monthly plan is created, Priya is added as a customer, and her subscription is started. The first charge happens on the start date."
+    },
+    {
+      "prompt": "Which RazorpayX payouts went to contacts I set up this quarter",
+      "tools": [
+        "fetch_contacts",
+        "fetch_payouts",
+        "fetch_payout"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Razorpay?",
+      "a": "Yes. Awwtomation hosts a Razorpay MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Razorpay to Claude?",
+      "a": "Connect Razorpay in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Razorpay with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Razorpay. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Razorpay?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Do I need to create an OAuth app or a redirect URL to connect Razorpay?",
+      "a": "No. The connect form asks for two values, Key ID and Key Secret, which Razorpay shows when you generate API keys under Dashboard → Account & Settings → API Keys. There is no OAuth app, no redirect URL and no token refresh to maintain. Awwtomation authenticates server-side over HTTPS using HTTP Basic."
+    },
+    {
+      "q": "Can I connect a Test Mode account instead of a live one?",
+      "a": "Yes. Razorpay issues separate keys per mode, so a Test Mode key (rzp_test_…) points the server at the sandbox and a Live Mode key (rzp_live_…) points it at production. The mode is decided entirely by which key you paste, not by a setting on the Awwtomation side. Connecting a test key first is the safest way to watch what an agent actually does before real money is involved."
+    },
+    {
+      "q": "Does this cover RazorpayX banking, or only the payment gateway?",
+      "a": "Both. Alongside orders, payments, refunds, settlements, customers and tokens, items, invoices, payment links, plans, subscriptions, Smart Collect virtual accounts, QR codes, Route transfers, disputes, webhooks and Partner onboarding, the connection includes the RazorpayX banking APIs. That covers contacts, fund accounts and payouts, so an agent can create a contact, attach a fund account to it and send a payout without leaving the same connection."
+    }
+  ]
+}

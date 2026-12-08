@@ -1,0 +1,1106 @@
+{
+  "slug": "gumroad",
+  "name": "Gumroad",
+  "logo": "/connections/gumroad.svg",
+  "category": "pay",
+  "categoryLabel": "Payments & finance",
+  "color": "#ce74bb",
+  "seoTitle": "Gumroad MCP Server: Connect Gumroad to Claude & ChatGPT",
+  "description": "Hosted Gumroad MCP server for Claude, ChatGPT and Cursor. Sales, products, memberships, license keys, discount codes. Read-only to start, free plan.",
+  "h1": "Gumroad MCP server",
+  "tagline": "Sales, products, memberships, license keys, discount codes, audience emails and payouts in the Gumroad store you connect.",
+  "heroSub": "Ask how your products sold this month, look up a customer who wrote in, refund a sale, create a discount code, draft a launch email and check when your next payout lands, in the Gumroad account you already sell from.",
+  "answer": "Yes, Gumroad works with MCP. Connect Gumroad to Awwtomation with the API key or token Gumroad issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 132 Gumroad tools, read-only until you allow writes.",
+  "intro": [
+    "Every route in Gumroad's API, including the ones its docs page does not list yet, with the everyday selling tools loaded by default and the rest, from storefront pages and tracked links to upsells, tax forms and webhooks, one search away.",
+    "Teams use it to reconcile money in and money out without switching tabs: the assistant reads Gumroad, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "In Gumroad open Settings, then Advanced, create an application named Awwtomation with http://127.0.0.1 as the Redirect URI, click Generate access token and copy it into Awwtomation. It works on every Gumroad account and needs no approval. Awwtomation checks whose account it is and locks the connection to it.",
+  "boundaryStep": "Refunds, product changes, license changes and emails are writes and wait until an owner or admin allows write actions; new connections start read-only. A refund moves real money and a sent email cannot be recalled, so keep teammates who only report on read-only.",
+  "stats": {
+    "tools": 132,
+    "read": 57,
+    "write": 75,
+    "groups": 24,
+    "triggers": 13
+  },
+  "groups": [
+    "Products",
+    "Variants",
+    "Sales",
+    "Emails",
+    "Offer codes",
+    "User",
+    "UTM links",
+    "Licenses",
+    "Marketing",
+    "Pages",
+    "Upsells",
+    "Builds"
+  ],
+  "tools": [
+    {
+      "name": "gumroad_create_product",
+      "group": "Products",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a product."
+    },
+    {
+      "name": "gumroad_disable_product",
+      "group": "Products",
+      "access": "write",
+      "curated": true,
+      "summary": "Unpublish a product: buyers can no longer purchase it, and existing customers keep access."
+    },
+    {
+      "name": "gumroad_enable_product",
+      "group": "Products",
+      "access": "write",
+      "curated": true,
+      "summary": "Publish a draft or unpublished product so buyers can purchase it."
+    },
+    {
+      "name": "gumroad_get_product",
+      "group": "Products",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one product in full: price in cents, description, files, content pages, variants, custom fields, tags and sales counts."
+    },
+    {
+      "name": "gumroad_list_categories",
+      "group": "Products",
+      "access": "read",
+      "curated": true,
+      "summary": "List Gumroad's product categories."
+    },
+    {
+      "name": "gumroad_list_products",
+      "group": "Products",
+      "access": "read",
+      "curated": true,
+      "summary": "List the seller's products, newest first, 10 per page: id, name, price in cents, published state, sales count and revenue."
+    },
+    {
+      "name": "gumroad_update_product",
+      "group": "Products",
+      "access": "write",
+      "curated": true,
+      "summary": "Change a product."
+    },
+    {
+      "name": "gumroad_create_variant",
+      "group": "Variants",
+      "access": "write",
+      "curated": true,
+      "summary": "Add a variant to a variant category."
+    },
+    {
+      "name": "gumroad_list_variant_categories",
+      "group": "Variants",
+      "access": "read",
+      "curated": true,
+      "summary": "List a product's variant categories (a category is a choice like Size; its variants are the options like Small)."
+    },
+    {
+      "name": "gumroad_list_variants",
+      "group": "Variants",
+      "access": "read",
+      "curated": true,
+      "summary": "List the variants in a variant category: id, name, price difference in cents, purchase limit."
+    },
+    {
+      "name": "gumroad_get_sale",
+      "group": "Sales",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one sale in full."
+    },
+    {
+      "name": "gumroad_get_sales_summary",
+      "group": "Sales",
+      "access": "read",
+      "curated": true,
+      "summary": "Sales totals for a date range in one call, optionally split by product, day, week, month or hour."
+    },
+    {
+      "name": "gumroad_list_sales",
+      "group": "Sales",
+      "access": "read",
+      "curated": true,
+      "summary": "List successful sales, newest first, 10 per page."
+    },
+    {
+      "name": "gumroad_mark_sale_as_shipped",
+      "group": "Sales",
+      "access": "write",
+      "curated": true,
+      "summary": "Mark a physical product's sale as shipped, with an optional tracking link."
+    },
+    {
+      "name": "gumroad_refund_sale",
+      "group": "Sales",
+      "access": "write",
+      "curated": true,
+      "summary": "Refund a sale."
+    },
+    {
+      "name": "gumroad_resend_sale_receipt",
+      "group": "Sales",
+      "access": "write",
+      "curated": true,
+      "summary": "Email the purchase receipt to the buyer again."
+    },
+    {
+      "name": "gumroad_create_email",
+      "group": "Emails",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a draft audience email."
+    },
+    {
+      "name": "gumroad_create_offer_code",
+      "group": "Offer codes",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a discount code."
+    },
+    {
+      "name": "gumroad_delete_offer_code",
+      "group": "Offer codes",
+      "access": "write",
+      "curated": true,
+      "summary": "Permanently delete a discount code."
+    },
+    {
+      "name": "gumroad_get_user",
+      "group": "User",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the connected Gumroad seller: user_id, name, bio, email, profile url and picture."
+    },
+    {
+      "name": "gumroad_list_emails",
+      "group": "Emails",
+      "access": "read",
+      "curated": true,
+      "summary": "List the seller's audience emails, 10 per page."
+    },
+    {
+      "name": "gumroad_list_offer_codes",
+      "group": "Offer codes",
+      "access": "read",
+      "curated": true,
+      "summary": "List a product's discount codes."
+    },
+    {
+      "name": "gumroad_list_store_offer_codes",
+      "group": "Offer codes",
+      "access": "read",
+      "curated": true,
+      "summary": "List every discount code in the store, across all products, including scheduled and expired ones."
+    },
+    {
+      "name": "gumroad_send_email",
+      "group": "Emails",
+      "access": "write",
+      "curated": true,
+      "summary": "Send a draft email to its whole audience now."
+    },
+    {
+      "name": "gumroad_disable_license",
+      "group": "Licenses",
+      "access": "write",
+      "curated": true,
+      "summary": "Turn a license key off so it no longer verifies."
+    },
+    {
+      "name": "gumroad_enable_license",
+      "group": "Licenses",
+      "access": "write",
+      "curated": true,
+      "summary": "Turn a disabled license key back on."
+    },
+    {
+      "name": "gumroad_rotate_license",
+      "group": "Licenses",
+      "access": "write",
+      "curated": true,
+      "summary": "Replace a license key with a new one."
+    },
+    {
+      "name": "gumroad_verify_license",
+      "group": "Licenses",
+      "access": "read",
+      "curated": true,
+      "summary": "Check a license key without using it up: whether it is valid and enabled, how many times it was used, and the purchase behind it."
+    },
+    {
+      "name": "gumroad_create_resource_subscription",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a webhook: Gumroad POSTs each event of that type to post_url, form-encoded."
+    },
+    {
+      "name": "gumroad_list_workflows",
+      "group": "Workflows",
+      "access": "read",
+      "curated": true,
+      "summary": "List the seller's active email workflows, newest first."
+    },
+    {
+      "name": "gumroad_add_file_to_product",
+      "group": "Composites",
+      "access": "write",
+      "curated": true,
+      "summary": "Upload a file buyers receive and add it to a product, keeping the product's other files."
+    },
+    {
+      "name": "gumroad_find_customer",
+      "group": "Composites",
+      "access": "read",
+      "curated": true,
+      "summary": "Everything about one buyer in one call, by email: their most recent sales (up to 30), total paid per currency in cents, refunds, and their subscriptions."
+    },
+    {
+      "name": "gumroad_get_product_overview",
+      "group": "Composites",
+      "access": "read",
+      "curated": true,
+      "summary": "One product at a glance in one call: details, price in cents, sales count and revenue, its discount codes, newest reviews and, for a membership, its first subscribers."
+    },
+    {
+      "name": "gumroad_get_upcoming_payouts",
+      "group": "Payouts",
+      "access": "read",
+      "curated": true,
+      "summary": "See what will be paid next: up to 2 upcoming payouts with their amounts."
+    },
+    {
+      "name": "gumroad_list_payouts",
+      "group": "Payouts",
+      "access": "read",
+      "curated": true,
+      "summary": "List the seller's payouts, newest first: id, amount, currency, status and dates."
+    },
+    {
+      "name": "gumroad_list_subscribers",
+      "group": "Subscribers",
+      "access": "read",
+      "curated": true,
+      "summary": "List a membership product's active subscribers, 100 per page."
+    },
+    {
+      "name": "gumroad_delete_product",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Permanently delete a product."
+    },
+    {
+      "name": "gumroad_edit_product_custom_html",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Change one snippet of a product's custom HTML page."
+    },
+    {
+      "name": "gumroad_get_product_custom_html",
+      "group": "Products",
+      "access": "read",
+      "curated": false,
+      "summary": "Read a product's custom HTML landing page, with its sha256 for safe edits."
+    },
+    {
+      "name": "gumroad_list_product_reviews",
+      "group": "Products",
+      "access": "read",
+      "curated": false,
+      "summary": "List reviews shown on a product's page, newest first, up to 100 per page."
+    },
+    {
+      "name": "gumroad_list_product_skus",
+      "group": "Products",
+      "access": "read",
+      "curated": false,
+      "summary": "List a product's SKUs (the combinations of its variants, for physical products)."
+    },
+    {
+      "name": "gumroad_preview_product_custom_html",
+      "group": "Products",
+      "access": "read",
+      "curated": false,
+      "summary": "Clean a product page's HTML the way Gumroad would and return the result without saving."
+    },
+    {
+      "name": "gumroad_search_comparable_products",
+      "group": "Products",
+      "access": "read",
+      "curated": false,
+      "summary": "Find comparable products on Gumroad for pricing research, by words, category or both."
+    },
+    {
+      "name": "gumroad_update_bundle_contents",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Set which products are inside a bundle."
+    },
+    {
+      "name": "gumroad_update_product_sections",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Choose which profile sections show on a product's page and in what order."
+    },
+    {
+      "name": "gumroad_create_variant_category",
+      "group": "Variants",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a variant category (a choice like Size) to a product."
+    },
+    {
+      "name": "gumroad_delete_variant",
+      "group": "Variants",
+      "access": "write",
+      "curated": false,
+      "summary": "Permanently delete a variant."
+    },
+    {
+      "name": "gumroad_delete_variant_category",
+      "group": "Variants",
+      "access": "write",
+      "curated": false,
+      "summary": "Permanently delete a variant category and its variants."
+    },
+    {
+      "name": "gumroad_get_variant",
+      "group": "Variants",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one variant of a product."
+    },
+    {
+      "name": "gumroad_get_variant_category",
+      "group": "Variants",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one variant category of a product."
+    },
+    {
+      "name": "gumroad_update_variant",
+      "group": "Variants",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a variant's name, price difference in cents or purchase limit."
+    },
+    {
+      "name": "gumroad_update_variant_category",
+      "group": "Variants",
+      "access": "write",
+      "curated": false,
+      "summary": "Rename a variant category."
+    },
+    {
+      "name": "gumroad_export_sales",
+      "group": "Sales",
+      "access": "read",
+      "curated": false,
+      "summary": "Email the seller a CSV of their sales."
+    },
+    {
+      "name": "gumroad_restore_sale_access",
+      "group": "Sales",
+      "access": "write",
+      "curated": false,
+      "summary": "Give a buyer back the access that gumroad_revoke_sale_access took away."
+    },
+    {
+      "name": "gumroad_revoke_sale_access",
+      "group": "Sales",
+      "access": "write",
+      "curated": false,
+      "summary": "Take away a buyer's access to what they purchased, without refunding."
+    },
+    {
+      "name": "gumroad_delete_email",
+      "group": "Emails",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an audience email."
+    },
+    {
+      "name": "gumroad_edit_profile_custom_html",
+      "group": "User",
+      "access": "write",
+      "curated": false,
+      "summary": "Change one snippet of the profile's custom HTML page without resending it all."
+    },
+    {
+      "name": "gumroad_get_email",
+      "group": "Emails",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one audience email: subject, HTML message, audience, state and counts."
+    },
+    {
+      "name": "gumroad_get_offer_code",
+      "group": "Offer codes",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one of a product's discount codes."
+    },
+    {
+      "name": "gumroad_get_profile_custom_html",
+      "group": "User",
+      "access": "read",
+      "curated": false,
+      "summary": "Read the custom HTML landing page on the seller's public profile, with its sha256 for safe edits."
+    },
+    {
+      "name": "gumroad_get_profile_layout",
+      "group": "User",
+      "access": "read",
+      "curated": false,
+      "summary": "See the seller's default profile layout: its tabs and the sections inside them with each section's heading."
+    },
+    {
+      "name": "gumroad_get_store_offer_code",
+      "group": "Offer codes",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one discount code by id, without needing its product."
+    },
+    {
+      "name": "gumroad_get_store_theme",
+      "group": "User",
+      "access": "read",
+      "curated": false,
+      "summary": "See the store theme showing on the seller's storefront and product pages: background colour, highlight colour and font."
+    },
+    {
+      "name": "gumroad_preview_email",
+      "group": "Emails",
+      "access": "write",
+      "curated": false,
+      "summary": "Send a test copy of an email to the seller's own address only."
+    },
+    {
+      "name": "gumroad_preview_profile_custom_html",
+      "group": "User",
+      "access": "read",
+      "curated": false,
+      "summary": "Clean profile HTML the way Gumroad would and return the result without saving anything."
+    },
+    {
+      "name": "gumroad_schedule_email",
+      "group": "Emails",
+      "access": "write",
+      "curated": false,
+      "summary": "Schedule a draft email, or change when a scheduled one goes out."
+    },
+    {
+      "name": "gumroad_unschedule_email",
+      "group": "Emails",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel a scheduled email and turn it back into a draft."
+    },
+    {
+      "name": "gumroad_update_offer_code",
+      "group": "Offer codes",
+      "access": "write",
+      "curated": false,
+      "summary": "Change one of a product's discount codes: its purchase limit, minimum order in cents, automatic sale settings or dates."
+    },
+    {
+      "name": "gumroad_update_profile_custom_html",
+      "group": "User",
+      "access": "write",
+      "curated": false,
+      "summary": "Publish or clear the custom HTML landing page on the seller's public profile."
+    },
+    {
+      "name": "gumroad_update_store_offer_code",
+      "group": "Offer codes",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a discount code by id: its purchase limit, minimum order in cents, automatic sale settings or dates."
+    },
+    {
+      "name": "gumroad_update_user",
+      "group": "User",
+      "access": "write",
+      "curated": false,
+      "summary": "Change the seller's public profile name, bio or search-engine text."
+    },
+    {
+      "name": "gumroad_create_utm_link",
+      "group": "UTM links",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a tracked link for a campaign."
+    },
+    {
+      "name": "gumroad_delete_utm_link",
+      "group": "UTM links",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a tracked link."
+    },
+    {
+      "name": "gumroad_disable_utm_link",
+      "group": "UTM links",
+      "access": "write",
+      "curated": false,
+      "summary": "Turn a tracked link off."
+    },
+    {
+      "name": "gumroad_enable_utm_link",
+      "group": "UTM links",
+      "access": "write",
+      "curated": false,
+      "summary": "Turn a tracked link back on."
+    },
+    {
+      "name": "gumroad_get_utm_link",
+      "group": "UTM links",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one tracked link."
+    },
+    {
+      "name": "gumroad_list_utm_links",
+      "group": "UTM links",
+      "access": "read",
+      "curated": false,
+      "summary": "List the seller's tracked links (UTM links) with their clicks and sales."
+    },
+    {
+      "name": "gumroad_update_utm_link",
+      "group": "UTM links",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a tracked link."
+    },
+    {
+      "name": "gumroad_approve_marketing_action",
+      "group": "Marketing",
+      "access": "write",
+      "curated": false,
+      "summary": "Approve a launch post's copy, optionally with new copy."
+    },
+    {
+      "name": "gumroad_cancel_marketing_action",
+      "group": "Marketing",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel a launch post that has not gone out."
+    },
+    {
+      "name": "gumroad_count_license_use",
+      "group": "Licenses",
+      "access": "write",
+      "curated": false,
+      "summary": "Check a license key AND add one to its use count, as an app does when a customer activates it."
+    },
+    {
+      "name": "gumroad_create_marketing_action",
+      "group": "Marketing",
+      "access": "write",
+      "curated": false,
+      "summary": "Open a launch post for a channel from gumroad_get_marketing_recommendations."
+    },
+    {
+      "name": "gumroad_decrement_license_uses",
+      "group": "Licenses",
+      "access": "write",
+      "curated": false,
+      "summary": "Take one off a license key's use count, for example when a customer deactivates a device."
+    },
+    {
+      "name": "gumroad_execute_marketing_action",
+      "group": "Marketing",
+      "access": "write",
+      "curated": false,
+      "summary": "Post an approved launch post publicly on the seller's channel."
+    },
+    {
+      "name": "gumroad_get_marketing_action",
+      "group": "Marketing",
+      "access": "read",
+      "curated": false,
+      "summary": "See a launch post and how posting went."
+    },
+    {
+      "name": "gumroad_get_marketing_recommendations",
+      "group": "Marketing",
+      "access": "write",
+      "curated": false,
+      "summary": "Prepare launch post suggestions per channel for a product."
+    },
+    {
+      "name": "gumroad_create_page",
+      "group": "Pages",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a storefront page."
+    },
+    {
+      "name": "gumroad_create_upsell",
+      "group": "Upsells",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an upsell or cross-sell shown at checkout."
+    },
+    {
+      "name": "gumroad_delete_page",
+      "group": "Pages",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a storefront page."
+    },
+    {
+      "name": "gumroad_delete_upsell",
+      "group": "Upsells",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an upsell or cross-sell."
+    },
+    {
+      "name": "gumroad_get_page",
+      "group": "Pages",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one storefront page by its slug, including its rendered HTML."
+    },
+    {
+      "name": "gumroad_get_upsell",
+      "group": "Upsells",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one upsell or cross-sell."
+    },
+    {
+      "name": "gumroad_list_pages",
+      "group": "Pages",
+      "access": "read",
+      "curated": false,
+      "summary": "List the seller's storefront pages (extra pages with their own slug, apart from the profile root)."
+    },
+    {
+      "name": "gumroad_list_upsells",
+      "group": "Upsells",
+      "access": "read",
+      "curated": false,
+      "summary": "List the seller's upsells and cross-sells."
+    },
+    {
+      "name": "gumroad_update_page",
+      "group": "Pages",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a storefront page."
+    },
+    {
+      "name": "gumroad_update_upsell",
+      "group": "Upsells",
+      "access": "write",
+      "curated": false,
+      "summary": "Change an upsell or cross-sell."
+    },
+    {
+      "name": "gumroad_abort_file_upload",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel a manual upload."
+    },
+    {
+      "name": "gumroad_add_product_cover",
+      "group": "Product media",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a cover to a product from a public image or video url, or a YouTube or Vimeo link."
+    },
+    {
+      "name": "gumroad_add_workflow_email",
+      "group": "Workflows",
+      "access": "write",
+      "curated": false,
+      "summary": "Add an email step to a workflow."
+    },
+    {
+      "name": "gumroad_complete_file_upload",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Step 2 of a manual upload: finish it with every part's ETag."
+    },
+    {
+      "name": "gumroad_create_custom_field",
+      "group": "Custom fields",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a question to a product's checkout."
+    },
+    {
+      "name": "gumroad_create_direct_upload",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Reserve an image or video upload and get its url and signed id, for gumroad_set_product_thumbnail or gumroad_add_media."
+    },
+    {
+      "name": "gumroad_delete_custom_field",
+      "group": "Custom fields",
+      "access": "write",
+      "curated": false,
+      "summary": "Permanently delete a checkout question."
+    },
+    {
+      "name": "gumroad_delete_product_cover",
+      "group": "Product media",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a cover from a product."
+    },
+    {
+      "name": "gumroad_delete_product_thumbnail",
+      "group": "Product media",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a product's thumbnail."
+    },
+    {
+      "name": "gumroad_delete_resource_subscription",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a webhook."
+    },
+    {
+      "name": "gumroad_deploy_product_build",
+      "group": "Builds",
+      "access": "write",
+      "curated": false,
+      "summary": "Deploy a new build of a product's hosted web app from a zip already uploaded through gumroad_start_file_upload and gumroad_complete_file_upload."
+    },
+    {
+      "name": "gumroad_get_help_article",
+      "group": "Store",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one Gumroad help article as plain text."
+    },
+    {
+      "name": "gumroad_get_product_build",
+      "group": "Builds",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one hosted web app build of a product and its status."
+    },
+    {
+      "name": "gumroad_get_refund_policy",
+      "group": "Store",
+      "access": "read",
+      "curated": false,
+      "summary": "Read the store's account-level refund policy."
+    },
+    {
+      "name": "gumroad_get_workflow",
+      "group": "Workflows",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one workflow with its email steps and delivery statistics."
+    },
+    {
+      "name": "gumroad_list_custom_fields",
+      "group": "Custom fields",
+      "access": "read",
+      "curated": false,
+      "summary": "List the extra questions a product asks at checkout."
+    },
+    {
+      "name": "gumroad_list_help_articles",
+      "group": "Store",
+      "access": "read",
+      "curated": false,
+      "summary": "Search Gumroad's own help center, to check how a feature really works before answering."
+    },
+    {
+      "name": "gumroad_list_product_builds",
+      "group": "Builds",
+      "access": "read",
+      "curated": false,
+      "summary": "List a product's hosted web app builds."
+    },
+    {
+      "name": "gumroad_list_resource_subscriptions",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "List the webhooks for one event type."
+    },
+    {
+      "name": "gumroad_promote_product_build",
+      "group": "Builds",
+      "access": "write",
+      "curated": false,
+      "summary": "Make a build the live version of a product's hosted web app."
+    },
+    {
+      "name": "gumroad_set_product_thumbnail",
+      "group": "Product media",
+      "access": "write",
+      "curated": false,
+      "summary": "Set a product's thumbnail from a public image url."
+    },
+    {
+      "name": "gumroad_start_file_upload",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Step 1 of a manual large-file upload: returns upload_id, key, file_url and a pre-signed url per 100 MB part."
+    },
+    {
+      "name": "gumroad_test_resource_subscription",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Send a sample event marked test true to a webhook's post_url."
+    },
+    {
+      "name": "gumroad_update_custom_field",
+      "group": "Custom fields",
+      "access": "write",
+      "curated": false,
+      "summary": "Change whether a checkout question must be answered."
+    },
+    {
+      "name": "gumroad_update_refund_policy",
+      "group": "Store",
+      "access": "write",
+      "curated": false,
+      "summary": "Change the store's account-level refund policy."
+    },
+    {
+      "name": "gumroad_update_workflow_email",
+      "group": "Workflows",
+      "access": "write",
+      "curated": false,
+      "summary": "Change one email step."
+    },
+    {
+      "name": "gumroad_add_media",
+      "group": "Media",
+      "access": "write",
+      "curated": false,
+      "summary": "Add an image to the media library from a public url Gumroad downloads, up to 10 MB, not SVG."
+    },
+    {
+      "name": "gumroad_delete_media",
+      "group": "Media",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an image from the media library."
+    },
+    {
+      "name": "gumroad_download_tax_form",
+      "group": "Tax",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a tax form's PDF as base64."
+    },
+    {
+      "name": "gumroad_get_earnings",
+      "group": "Tax",
+      "access": "read",
+      "curated": false,
+      "summary": "Annual earnings as reported in the Tax Center, in cents: gross, fees, taxes, affiliate credit and net."
+    },
+    {
+      "name": "gumroad_get_payout",
+      "group": "Payouts",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one payout, with the sales, refunds and disputes behind it."
+    },
+    {
+      "name": "gumroad_list_media",
+      "group": "Media",
+      "access": "read",
+      "curated": false,
+      "summary": "List images in the seller's media library, newest first."
+    },
+    {
+      "name": "gumroad_list_tax_forms",
+      "group": "Tax",
+      "access": "read",
+      "curated": false,
+      "summary": "List the seller's 1099 tax forms."
+    },
+    {
+      "name": "gumroad_get_public_product",
+      "group": "Public",
+      "access": "read",
+      "curated": false,
+      "summary": "Read any seller's public product page as data: price, covers, description, reviews, variants."
+    },
+    {
+      "name": "gumroad_get_public_profile",
+      "group": "Public",
+      "access": "read",
+      "curated": false,
+      "summary": "Read any creator's public profile as data: name, bio, avatar, social links and listed products."
+    },
+    {
+      "name": "gumroad_get_subscriber",
+      "group": "Subscribers",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one subscriber: status, dates, charge count and license key."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "New sale",
+      "description": "A buyer completes a purchase."
+    },
+    {
+      "label": "Sale refunded",
+      "description": "A sale is refunded in full or in part."
+    },
+    {
+      "label": "Sale disputed",
+      "description": "A buyer disputes a charge."
+    },
+    {
+      "label": "Dispute won",
+      "description": "A disputed charge is decided in your favour."
+    },
+    {
+      "label": "Membership cancelled",
+      "description": "A subscriber cancels a membership."
+    },
+    {
+      "label": "Membership changed",
+      "description": "A subscriber upgrades or downgrades a membership."
+    },
+    {
+      "label": "Membership ended",
+      "description": "A membership ends after a cancellation, failed payments or its fixed period."
+    },
+    {
+      "label": "Membership restarted",
+      "description": "A subscriber restarts a cancelled membership."
+    },
+    {
+      "label": "New payout",
+      "description": "A new payout appears on your account."
+    },
+    {
+      "label": "Product added",
+      "description": "A new product appears in your store."
+    },
+    {
+      "label": "Discount code created",
+      "description": "A new discount code is added to your store."
+    },
+    {
+      "label": "Email sent",
+      "description": "An audience email goes out."
+    }
+  ],
+  "fields": [
+    {
+      "label": "Access token",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://gumroad.com/help/article/280-create-application-api.html",
+  "prompts": [
+    {
+      "prompt": "How did my Gumroad products sell last month? Break it down by product",
+      "tools": [
+        "get_sales_summary"
+      ],
+      "answer": "Last month you earned $8,640 from 412 sales. The Design Template Pack led at $4,200 from 140 sales, then the Notion Planner at $2,850 and the Photo Presets at $1,590."
+    },
+    {
+      "prompt": "A customer at pat@example.com says they never got their download. What did they buy, and can you send the receipt again?",
+      "tools": [
+        "find_customer",
+        "resend_sale_receipt"
+      ],
+      "answer": "Pat bought the Notion Planner on the 4th for $29 and the receipt shows delivered. Done. I resent the receipt to pat@example.com with the download link included."
+    },
+    {
+      "prompt": "Refund the last sale to pat@example.com in full",
+      "tools": [
+        "find_customer",
+        "refund_sale"
+      ],
+      "answer": "Done. Pat's last sale, the Notion Planner at $29, is refunded in full. The receipt shows a $29 refund and access to the download has been removed."
+    },
+    {
+      "prompt": "Create a 20% off code called SPRING20 for my icon pack, limited to 50 uses",
+      "tools": [
+        "list_products",
+        "create_offer_code"
+      ]
+    },
+    {
+      "prompt": "Is this license key valid, and how many times has it been used?",
+      "tools": [
+        "list_products",
+        "verify_license"
+      ]
+    },
+    {
+      "prompt": "Add this PDF to my course and draft an email telling my customers about it",
+      "tools": [
+        "add_file_to_product",
+        "create_email"
+      ]
+    },
+    {
+      "prompt": "When is my next payout, and how much will it be?",
+      "tools": [
+        "get_upcoming_payouts"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Gumroad?",
+      "a": "Yes. Awwtomation hosts a Gumroad MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Gumroad to Claude?",
+      "a": "Connect Gumroad in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Gumroad with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Gumroad. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Gumroad?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What does Awwtomation need to connect a Gumroad account?",
+      "a": "One access token. In Gumroad open Settings, then Advanced, create an application named Awwtomation with http://127.0.0.1 as the Redirect URI, and click Generate access token. Copy the Access Token into Awwtomation, which checks whose account it is, stores it encrypted and locks the connection to that account. The Application ID and Application Secret look similar but are not the token. Gumroad reviews nothing, and the token never reaches your AI client."
+    },
+    {
+      "q": "Why does Gumroad ask me to create an application just to get a token?",
+      "a": "That is how Gumroad issues API access. The application is only a holder for your token: the Redirect URI is not used when you generate a token yourself, which is why Gumroad's own help page suggests http://127.0.0.1. It takes about a minute."
+    },
+    {
+      "q": "Does the token expire?",
+      "a": "No. A Gumroad access token lasts until it is revoked. Deleting the application in Gumroad stops it, and you would then generate a new one and update the connection in Awwtomation."
+    }
+  ]
+}

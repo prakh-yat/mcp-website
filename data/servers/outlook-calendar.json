@@ -1,0 +1,990 @@
+{
+  "slug": "outlook-calendar",
+  "name": "Outlook Calendar",
+  "logo": "/connections/outlook-calendar.svg",
+  "category": "ops",
+  "categoryLabel": "Operations",
+  "color": "#1848b7",
+  "seoTitle": "Outlook Calendar MCP Server: Connect to Claude & ChatGPT",
+  "description": "Hosted Outlook Calendar MCP server for Claude and ChatGPT. Outlook Calendar end to end: your schedule, events and invitations. Starts read-only. Free plan.",
+  "h1": "Outlook Calendar MCP server",
+  "tagline": "Outlook Calendar end to end: your schedule, events and invitations, recurring meetings, Teams links, free time across people, rooms, sharing, categories and working hours.",
+  "heroSub": "See what this week holds, book a meeting with a Teams link at a time that suits everyone, move a call without losing its guests, and accept or decline invitations with a note.",
+  "answer": "Yes, Outlook Calendar works with MCP. Connect Outlook Calendar to Awwtomation with a browser sign-in (OAuth), then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 114 Outlook Calendar tools, read-only until you allow writes.",
+  "intro": [
+    "All of Outlook Calendar in Microsoft Graph for a signed-in account, from calendars, events and recurring series to invitations, free/busy, sharing, reminders and Microsoft Places rooms, plus the calendar events Awwtomation can watch.",
+    "Teams use it to keep projects, people and schedules moving without switching tabs: the assistant reads Outlook Calendar, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "Register an app in the Microsoft Entra admin center with Any Entra ID Tenant + Personal Microsoft accounts, add Awwtomation's Redirect URI under Authentication as a Web platform, copy the Application (client) ID and a client secret Value into Awwtomation, then click Sign in with Microsoft and approve access on Microsoft's own page.",
+  "boundaryStep": "create_event, update_event, cancel_event and delete_event act the moment the AI calls them, and Outlook emails the attendees right away. New connections start read-only, only clients ticked on the Awwtomation consent screen reach your calendar, and other people's calendars stay out of reach unless they shared them with you.",
+  "stats": {
+    "tools": 114,
+    "read": 63,
+    "write": 51,
+    "groups": 12,
+    "triggers": 14
+  },
+  "groups": [
+    "Events",
+    "Places",
+    "Place maps",
+    "Attachments",
+    "Calendar groups",
+    "Calendars",
+    "Categories",
+    "Extensions",
+    "Sharing",
+    "Subscriptions",
+    "Settings",
+    "Scheduling"
+  ],
+  "tools": [
+    {
+      "name": "outlook_calendar_accept_event",
+      "group": "Events",
+      "access": "write",
+      "curated": true,
+      "summary": "Accept a meeting invitation."
+    },
+    {
+      "name": "outlook_calendar_batch_read",
+      "group": "Events",
+      "access": "read",
+      "curated": true,
+      "summary": "Run up to 20 read (GET) requests in one Microsoft Graph $batch, e.g. several events by id: [{ \"url\": \"/me/events/ID1?$select=subject,start,end\" }, ...]."
+    },
+    {
+      "name": "outlook_calendar_cancel_event",
+      "group": "Events",
+      "access": "write",
+      "curated": true,
+      "summary": "Cancel a meeting you organize and email attendees a cancellation, with an optional comment."
+    },
+    {
+      "name": "outlook_calendar_create_event",
+      "group": "Events",
+      "access": "write",
+      "curated": true,
+      "summary": "Create an event or meeting (default calendar when calendarId is omitted)."
+    },
+    {
+      "name": "outlook_calendar_decline_event",
+      "group": "Events",
+      "access": "write",
+      "curated": true,
+      "summary": "Decline a meeting invitation, optionally proposing another time (proposedNewTime: { \"start\": ..., \"end\": ..."
+    },
+    {
+      "name": "outlook_calendar_delete_event",
+      "group": "Events",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete an event (it goes to Deleted Items)."
+    },
+    {
+      "name": "outlook_calendar_forward_event",
+      "group": "Events",
+      "access": "write",
+      "curated": true,
+      "summary": "Forward a meeting invitation to new people (toRecipients) with an optional comment."
+    },
+    {
+      "name": "outlook_calendar_get_agenda",
+      "group": "Events",
+      "access": "read",
+      "curated": true,
+      "summary": "Everything on the user's calendars for a day or a period, every calendar merged and sorted by start (recurring meetings expanded): subject, time, location, organizer, attendees and responses, join link, and which calendar."
+    },
+    {
+      "name": "outlook_calendar_get_event",
+      "group": "Events",
+      "access": "read",
+      "curated": true,
+      "summary": "Read one event in full: subject, body (plain text; bodyFormat html for HTML), start and end in the mailbox's time zone, location, organizer, attendees and their responses, recurrence, the online meeting join link, categories, iCalUId."
+    },
+    {
+      "name": "outlook_calendar_list_calendar_view",
+      "group": "Events",
+      "access": "read",
+      "curated": true,
+      "summary": "What is on a calendar between two times, sorted by start: single events plus every occurrence of recurring meetings."
+    },
+    {
+      "name": "outlook_calendar_list_event_instances",
+      "group": "Events",
+      "access": "read",
+      "curated": true,
+      "summary": "The occurrences of a recurring meeting between two dates (changed ones included, cancelled ones not)."
+    },
+    {
+      "name": "outlook_calendar_list_events",
+      "group": "Events",
+      "access": "read",
+      "curated": true,
+      "summary": "List a calendar's events as stored: single events and recurring series (a weekly meeting is one row with its recurrence)."
+    },
+    {
+      "name": "outlook_calendar_reschedule_event",
+      "group": "Events",
+      "access": "write",
+      "curated": true,
+      "summary": "Move an event to a new time, keeping its length unless newEnd is given."
+    },
+    {
+      "name": "outlook_calendar_search_events",
+      "group": "Events",
+      "access": "read",
+      "curated": true,
+      "summary": "Find events by words: every event (recurring occurrences included) in a window whose subject, location, organizer, attendees, categories or notes contain all the words."
+    },
+    {
+      "name": "outlook_calendar_tentatively_accept_event",
+      "group": "Events",
+      "access": "write",
+      "curated": true,
+      "summary": "Tentatively accept a meeting invitation, optionally proposing another time (proposedNewTime)."
+    },
+    {
+      "name": "outlook_calendar_update_attendees",
+      "group": "Events",
+      "access": "write",
+      "curated": true,
+      "summary": "Add or remove people (or rooms) on a meeting you organize and keep everyone else."
+    },
+    {
+      "name": "outlook_calendar_update_event",
+      "group": "Events",
+      "access": "write",
+      "curated": true,
+      "summary": "Change an event: time, subject, body, location, attendees, reminder, showAs, categories."
+    },
+    {
+      "name": "outlook_calendar_find_available_rooms",
+      "group": "Places",
+      "access": "read",
+      "curated": true,
+      "summary": "Meeting rooms that are free for a time: lists the organization's rooms (Microsoft Places), optionally by room list, capacity or building, and checks each one's free/busy."
+    },
+    {
+      "name": "outlook_calendar_list_rooms",
+      "group": "Places",
+      "access": "read",
+      "curated": true,
+      "summary": "List the organization's meeting rooms: displayName, emailAddress (to book it, invite this address or pass it as room), capacity, building, floor, audio and video devices, accessibility."
+    },
+    {
+      "name": "outlook_calendar_attach_files",
+      "group": "Attachments",
+      "access": "write",
+      "curated": true,
+      "summary": "Attach files of any size (up to 150 MB each) to an event: small ones directly, larger ones through an upload session."
+    },
+    {
+      "name": "outlook_calendar_list_event_attachments",
+      "group": "Attachments",
+      "access": "read",
+      "curated": true,
+      "summary": "List an event's attachments: id, name, contentType, size, isInline (file contents are left out)."
+    },
+    {
+      "name": "outlook_calendar_read_attachment",
+      "group": "Attachments",
+      "access": "read",
+      "curated": true,
+      "summary": "Read an event attachment: the text of documents (Word .docx, PowerPoint .pptx, Excel .xlsx, .txt, .csv, .html, .json, .ics), or an image (returned as the image)."
+    },
+    {
+      "name": "outlook_calendar_create_calendar",
+      "group": "Calendars",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a new calendar."
+    },
+    {
+      "name": "outlook_calendar_get_calendar",
+      "group": "Calendars",
+      "access": "read",
+      "curated": true,
+      "summary": "Read one calendar: name, color, owner, whether the user can edit or share it, and its online meeting providers."
+    },
+    {
+      "name": "outlook_calendar_list_calendars",
+      "group": "Calendars",
+      "access": "read",
+      "curated": true,
+      "summary": "List the user's calendars: their own and the ones others shared with them (once added in Outlook), with id, name, color, owner, canEdit and isDefaultCalendar."
+    },
+    {
+      "name": "outlook_calendar_list_calendar_permissions",
+      "group": "Sharing",
+      "access": "read",
+      "curated": true,
+      "summary": "Who a calendar is shared with or delegated to, and their role: id, emailAddress, role, allowedRoles (the roles that person can be given), isRemovable, isInsideOrganization."
+    },
+    {
+      "name": "outlook_calendar_list_categories",
+      "group": "Categories",
+      "access": "read",
+      "curated": true,
+      "summary": "List the user's Outlook categories (name and color) that can be put on events: use a category's displayName in an event's categories."
+    },
+    {
+      "name": "outlook_calendar_share_calendar",
+      "group": "Sharing",
+      "access": "write",
+      "curated": true,
+      "summary": "Share a calendar with someone, or make them a delegate of the default calendar."
+    },
+    {
+      "name": "outlook_calendar_get_mailbox_settings",
+      "group": "Settings",
+      "access": "read",
+      "curated": true,
+      "summary": "The mailbox's calendar settings: time zone, working hours (days, start, end, time zone), date and time formats, language, and how delegates receive meeting messages."
+    },
+    {
+      "name": "outlook_calendar_find_free_time",
+      "group": "Scheduling",
+      "access": "read",
+      "curated": true,
+      "summary": "Free time slots of a given length: when the user (and, for work or school accounts, the attendees) has nothing busy, inside working hours by default."
+    },
+    {
+      "name": "outlook_calendar_find_meeting_times",
+      "group": "Scheduling",
+      "access": "read",
+      "curated": true,
+      "summary": "Suggest times when the user and the attendees (and optionally a room) are all free."
+    },
+    {
+      "name": "outlook_calendar_get_schedule",
+      "group": "Scheduling",
+      "access": "read",
+      "curated": true,
+      "summary": "Free/busy for people, rooms or distribution lists over a time window: each one's busy blocks (status, and subject and location where allowed), working hours and an availabilityView string."
+    },
+    {
+      "name": "outlook_calendar_count_events",
+      "group": "Events",
+      "access": "read",
+      "curated": false,
+      "summary": "Count a calendar's events (single events and recurring series; occurrences are not counted)."
+    },
+    {
+      "name": "outlook_calendar_dismiss_event_reminder",
+      "group": "Events",
+      "access": "write",
+      "curated": false,
+      "summary": "Dismiss an event's reminder (it stops reminding)."
+    },
+    {
+      "name": "outlook_calendar_get_event_calendar",
+      "group": "Events",
+      "access": "read",
+      "curated": false,
+      "summary": "Which calendar an event is on: the calendar's id, name, color and owner."
+    },
+    {
+      "name": "outlook_calendar_list_calendar_view_changes",
+      "group": "Events",
+      "access": "read",
+      "curated": false,
+      "summary": "Track what changed on a calendar between two dates: the first round returns every event, later rounds only events added, changed or deleted since (deleted ones carry @removed)."
+    },
+    {
+      "name": "outlook_calendar_permanently_delete_event",
+      "group": "Events",
+      "access": "write",
+      "curated": false,
+      "summary": "Permanently delete an event: it skips Deleted Items and the user cannot recover it."
+    },
+    {
+      "name": "outlook_calendar_snooze_event_reminder",
+      "group": "Events",
+      "access": "write",
+      "curated": false,
+      "summary": "Snooze an event's reminder until a new time."
+    },
+    {
+      "name": "outlook_calendar_create_check_in",
+      "group": "Places",
+      "access": "write",
+      "curated": false,
+      "summary": "Check in to a booked desk, room or workspace, so the reservation is not released automatically."
+    },
+    {
+      "name": "outlook_calendar_create_place",
+      "group": "Places",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a building, floor, section, desk, room or workspace in Microsoft Places."
+    },
+    {
+      "name": "outlook_calendar_delete_place",
+      "group": "Places",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a place from Microsoft Places (Exchange administrators)."
+    },
+    {
+      "name": "outlook_calendar_get_check_in",
+      "group": "Places",
+      "access": "read",
+      "curated": false,
+      "summary": "Whether someone checked in to a place for a reservation: pass the place id and the reservation event's iCalUId."
+    },
+    {
+      "name": "outlook_calendar_get_place",
+      "group": "Places",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one place (building, floor, section, desk, room, workspace) by its id: its own fields, e.g. a room's capacity, emailAddress and devices."
+    },
+    {
+      "name": "outlook_calendar_get_room_list",
+      "group": "Places",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one room list (displayName, emailAddress, address)."
+    },
+    {
+      "name": "outlook_calendar_list_buildings",
+      "group": "Places",
+      "access": "read",
+      "curated": false,
+      "summary": "List the organization's buildings in Microsoft Places."
+    },
+    {
+      "name": "outlook_calendar_list_desks",
+      "group": "Places",
+      "access": "read",
+      "curated": false,
+      "summary": "List the organization's desks in Microsoft Places."
+    },
+    {
+      "name": "outlook_calendar_list_floors",
+      "group": "Places",
+      "access": "read",
+      "curated": false,
+      "summary": "List the organization's floors in Microsoft Places."
+    },
+    {
+      "name": "outlook_calendar_list_place_descendants",
+      "group": "Places",
+      "access": "read",
+      "curated": false,
+      "summary": "Every place of one type under a place, e.g. all rooms in a building or all desks on a floor (up to 2,500)."
+    },
+    {
+      "name": "outlook_calendar_list_room_list_rooms",
+      "group": "Places",
+      "access": "read",
+      "curated": false,
+      "summary": "List the rooms in one room list (often one building): displayName, emailAddress, capacity."
+    },
+    {
+      "name": "outlook_calendar_list_room_list_workspaces",
+      "group": "Places",
+      "access": "read",
+      "curated": false,
+      "summary": "List the workspaces in one room list: displayName, emailAddress, capacity."
+    },
+    {
+      "name": "outlook_calendar_list_room_lists",
+      "group": "Places",
+      "access": "read",
+      "curated": false,
+      "summary": "List the organization's room lists (groups of rooms, often one per building): displayName and emailAddress."
+    },
+    {
+      "name": "outlook_calendar_list_sections",
+      "group": "Places",
+      "access": "read",
+      "curated": false,
+      "summary": "List the organization's sections (areas of a floor) in Microsoft Places."
+    },
+    {
+      "name": "outlook_calendar_list_workspaces",
+      "group": "Places",
+      "access": "read",
+      "curated": false,
+      "summary": "List the organization's bookable workspaces (desk pools): displayName, emailAddress, capacity, mode."
+    },
+    {
+      "name": "outlook_calendar_update_place",
+      "group": "Places",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a place's details (name, capacity, tags, address, devices...)."
+    },
+    {
+      "name": "outlook_calendar_delete_building_map",
+      "group": "Place maps",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a building's map from Microsoft Places (Exchange administrators)."
+    },
+    {
+      "name": "outlook_calendar_delete_level_fixture",
+      "group": "Place maps",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a fixture from a building map level (Exchange administrators)."
+    },
+    {
+      "name": "outlook_calendar_delete_level_section",
+      "group": "Place maps",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a section from a building map level (Exchange administrators)."
+    },
+    {
+      "name": "outlook_calendar_delete_level_unit",
+      "group": "Place maps",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an unit from a building map level (Exchange administrators)."
+    },
+    {
+      "name": "outlook_calendar_get_building_map",
+      "group": "Place maps",
+      "access": "read",
+      "curated": false,
+      "summary": "A building's map in Microsoft Places."
+    },
+    {
+      "name": "outlook_calendar_ingest_building_map",
+      "group": "Place maps",
+      "access": "write",
+      "curated": false,
+      "summary": "Upload a building's indoor map to Microsoft Places: the IMDF map files as one base64 ZIP (file)."
+    },
+    {
+      "name": "outlook_calendar_list_building_footprints",
+      "group": "Place maps",
+      "access": "read",
+      "curated": false,
+      "summary": "A building map's footprints (IMDF footprint features: the building's outline)."
+    },
+    {
+      "name": "outlook_calendar_list_building_levels",
+      "group": "Place maps",
+      "access": "read",
+      "curated": false,
+      "summary": "A building map's levels (IMDF level features, one per floor): their ids for the unit, fixture and section tools."
+    },
+    {
+      "name": "outlook_calendar_list_level_fixtures",
+      "group": "Place maps",
+      "access": "read",
+      "curated": false,
+      "summary": "The fixtures (furniture, equipment) on one level of a building map."
+    },
+    {
+      "name": "outlook_calendar_list_level_sections",
+      "group": "Place maps",
+      "access": "read",
+      "curated": false,
+      "summary": "The sections (zones) on one level of a building map."
+    },
+    {
+      "name": "outlook_calendar_list_level_units",
+      "group": "Place maps",
+      "access": "read",
+      "curated": false,
+      "summary": "The units (rooms, offices) on one level of a building map, each linked to its place."
+    },
+    {
+      "name": "outlook_calendar_upsert_level_fixture",
+      "group": "Place maps",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or update a fixture on a building map level (IMDF; Exchange administrators)."
+    },
+    {
+      "name": "outlook_calendar_upsert_level_section",
+      "group": "Place maps",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or update a section on a building map level (IMDF; Exchange administrators)."
+    },
+    {
+      "name": "outlook_calendar_upsert_level_unit",
+      "group": "Place maps",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or update an unit on a building map level, e.g. link it to a room: { \"placeId\": \"ROOM_PLACE_ID\" } (IMDF; Exchange administrators)."
+    },
+    {
+      "name": "outlook_calendar_add_event_attachment",
+      "group": "Attachments",
+      "access": "write",
+      "curated": false,
+      "summary": "Attach a file under 3 MB (or a link) to an event."
+    },
+    {
+      "name": "outlook_calendar_count_calendar_groups",
+      "group": "Calendar groups",
+      "access": "read",
+      "curated": false,
+      "summary": "Count the user's calendar groups."
+    },
+    {
+      "name": "outlook_calendar_count_event_attachments",
+      "group": "Attachments",
+      "access": "read",
+      "curated": false,
+      "summary": "Count an event's attachments."
+    },
+    {
+      "name": "outlook_calendar_count_group_calendars",
+      "group": "Calendar groups",
+      "access": "read",
+      "curated": false,
+      "summary": "Count the calendars in a calendar group."
+    },
+    {
+      "name": "outlook_calendar_create_calendar_group",
+      "group": "Calendar groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a calendar group."
+    },
+    {
+      "name": "outlook_calendar_create_event_attachment_upload_session",
+      "group": "Attachments",
+      "access": "write",
+      "curated": false,
+      "summary": "Start uploading a file of 3 MB to 150 MB to an event."
+    },
+    {
+      "name": "outlook_calendar_create_group_calendar",
+      "group": "Calendar groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a calendar inside a calendar group."
+    },
+    {
+      "name": "outlook_calendar_delete_calendar_group",
+      "group": "Calendar groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a calendar group (not the default one)."
+    },
+    {
+      "name": "outlook_calendar_delete_event_attachment",
+      "group": "Attachments",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove an attachment from an event."
+    },
+    {
+      "name": "outlook_calendar_get_calendar_group",
+      "group": "Calendar groups",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one calendar group."
+    },
+    {
+      "name": "outlook_calendar_get_event_attachment",
+      "group": "Attachments",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one attachment's details, and a small file's base64 contentBytes (large contents are left out)."
+    },
+    {
+      "name": "outlook_calendar_get_event_attachment_content",
+      "group": "Attachments",
+      "access": "read",
+      "curated": false,
+      "summary": "The raw content of an event attachment: a text file or an attached email as text; for PDFs, images and Office files use outlook_calendar_read_attachment, which decodes what it can."
+    },
+    {
+      "name": "outlook_calendar_list_calendar_groups",
+      "group": "Calendar groups",
+      "access": "read",
+      "curated": false,
+      "summary": "List the user's calendar groups (how Outlook groups calendars, e.g. My Calendars, Other Calendars): id and name."
+    },
+    {
+      "name": "outlook_calendar_list_group_calendars",
+      "group": "Calendar groups",
+      "access": "read",
+      "curated": false,
+      "summary": "List the calendars in one calendar group."
+    },
+    {
+      "name": "outlook_calendar_update_calendar_group",
+      "group": "Calendar groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Rename a calendar group: { \"name\": \"New name\" }."
+    },
+    {
+      "name": "outlook_calendar_count_calendars",
+      "group": "Calendars",
+      "access": "read",
+      "curated": false,
+      "summary": "Count the user's calendars."
+    },
+    {
+      "name": "outlook_calendar_delete_calendar",
+      "group": "Calendars",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a calendar and the events on it."
+    },
+    {
+      "name": "outlook_calendar_list_calendar_changes",
+      "group": "Calendars",
+      "access": "read",
+      "curated": false,
+      "summary": "Track which calendars were added, renamed or deleted: the first round returns every calendar, later rounds only the changes (deleted ones carry @removed)."
+    },
+    {
+      "name": "outlook_calendar_permanently_delete_calendar",
+      "group": "Calendars",
+      "access": "write",
+      "curated": false,
+      "summary": "Permanently delete a calendar and its events: they cannot be recovered."
+    },
+    {
+      "name": "outlook_calendar_update_calendar",
+      "group": "Calendars",
+      "access": "write",
+      "curated": false,
+      "summary": "Rename a calendar or change its color."
+    },
+    {
+      "name": "outlook_calendar_count_calendar_permissions",
+      "group": "Sharing",
+      "access": "read",
+      "curated": false,
+      "summary": "Count a calendar's sharing entries."
+    },
+    {
+      "name": "outlook_calendar_count_categories",
+      "group": "Categories",
+      "access": "read",
+      "curated": false,
+      "summary": "Count the user's Outlook categories."
+    },
+    {
+      "name": "outlook_calendar_count_event_extensions",
+      "group": "Extensions",
+      "access": "read",
+      "curated": false,
+      "summary": "Count the open extensions on an event."
+    },
+    {
+      "name": "outlook_calendar_create_category",
+      "group": "Categories",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an Outlook category: { \"displayName\": \"Client meetings\", \"color\": \"preset4\" }."
+    },
+    {
+      "name": "outlook_calendar_create_event_extension",
+      "group": "Extensions",
+      "access": "write",
+      "curated": false,
+      "summary": "Store custom data on an event as an open extension: { \"extensionName\": \"Com.Contoso.Referral\", ...your fields }."
+    },
+    {
+      "name": "outlook_calendar_create_subscription",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Have Microsoft call an HTTPS webhook when events change."
+    },
+    {
+      "name": "outlook_calendar_delete_category",
+      "group": "Categories",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an Outlook category."
+    },
+    {
+      "name": "outlook_calendar_delete_event_extension",
+      "group": "Extensions",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an open extension from an event."
+    },
+    {
+      "name": "outlook_calendar_delete_subscription",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a subscription: Microsoft stops calling its webhook."
+    },
+    {
+      "name": "outlook_calendar_get_calendar_permission",
+      "group": "Sharing",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one sharing entry of a calendar: who, role, allowedRoles."
+    },
+    {
+      "name": "outlook_calendar_get_category",
+      "group": "Categories",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one Outlook category (name and color)."
+    },
+    {
+      "name": "outlook_calendar_get_event_extension",
+      "group": "Extensions",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one open extension on an event, by its extensionName."
+    },
+    {
+      "name": "outlook_calendar_get_subscription",
+      "group": "Subscriptions",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one subscription (resource, changeType, notificationUrl, expirationDateTime)."
+    },
+    {
+      "name": "outlook_calendar_list_event_extensions",
+      "group": "Extensions",
+      "access": "read",
+      "curated": false,
+      "summary": "List the open extensions (custom app data) stored on an event."
+    },
+    {
+      "name": "outlook_calendar_list_subscriptions",
+      "group": "Subscriptions",
+      "access": "read",
+      "curated": false,
+      "summary": "List the change-notification subscriptions this app holds for the signed-in user."
+    },
+    {
+      "name": "outlook_calendar_reauthorize_subscription",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Reauthorize a subscription after Microsoft sent a reauthorizationRequired lifecycle notification."
+    },
+    {
+      "name": "outlook_calendar_remove_calendar_permission",
+      "group": "Sharing",
+      "access": "write",
+      "curated": false,
+      "summary": "Stop sharing a calendar with someone, or remove a delegate."
+    },
+    {
+      "name": "outlook_calendar_renew_subscription",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Renew a subscription before it expires: { \"expirationDateTime\": \"...\" } (under 7 days ahead for calendar), or change its notificationUrl."
+    },
+    {
+      "name": "outlook_calendar_update_calendar_permission",
+      "group": "Sharing",
+      "access": "write",
+      "curated": false,
+      "summary": "Change the role of someone a calendar is shared with, e.g. { \"role\": \"write\" }."
+    },
+    {
+      "name": "outlook_calendar_update_category",
+      "group": "Categories",
+      "access": "write",
+      "curated": false,
+      "summary": "Change an Outlook category's color: { \"color\": \"preset7\" } (the name cannot change)."
+    },
+    {
+      "name": "outlook_calendar_update_event_extension",
+      "group": "Extensions",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an open extension on an event: the fields sent replace the stored data."
+    },
+    {
+      "name": "outlook_calendar_list_supported_languages",
+      "group": "Settings",
+      "access": "read",
+      "curated": false,
+      "summary": "The languages and locales the mailbox supports."
+    },
+    {
+      "name": "outlook_calendar_list_supported_time_zones",
+      "group": "Settings",
+      "access": "read",
+      "curated": false,
+      "summary": "The time zones the mailbox's server supports, as Windows names (alias and displayName)."
+    },
+    {
+      "name": "outlook_calendar_list_supported_time_zones_by_standard",
+      "group": "Settings",
+      "access": "read",
+      "curated": false,
+      "summary": "The supported time zones in one naming standard: Windows (Pacific Standard Time) or Iana."
+    },
+    {
+      "name": "outlook_calendar_update_mailbox_settings",
+      "group": "Settings",
+      "access": "write",
+      "curated": false,
+      "summary": "Change the mailbox's time zone, working hours, date or time format, or how delegates receive meeting messages."
+    },
+    {
+      "name": "outlook_calendar_list_reminders",
+      "group": "Scheduling",
+      "access": "read",
+      "curated": false,
+      "summary": "The reminders that fire between two times: each event's subject, start, end, location and when its reminder fires."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Event created",
+      "description": "A new event or meeting invitation lands on the connected calendar."
+    },
+    {
+      "label": "Event changed",
+      "description": "An event's time, title, place, attendees or responses change."
+    },
+    {
+      "label": "Event deleted",
+      "description": "An event is deleted from the connected calendar."
+    },
+    {
+      "label": "Meeting invitation received",
+      "description": "Someone else invites the connected account to a meeting."
+    },
+    {
+      "label": "Meeting cancelled",
+      "description": "The organizer cancels a meeting the connected account was invited to."
+    },
+    {
+      "label": "Attendee responded",
+      "description": "Someone accepts, declines or tentatively accepts a meeting you organize."
+    },
+    {
+      "label": "Online meeting scheduled",
+      "description": "A meeting with a Teams or other online meeting link is added to the calendar."
+    },
+    {
+      "label": "Out of office scheduled",
+      "description": "An event that shows the person as out of office is added to the calendar."
+    },
+    {
+      "label": "Event starting soon",
+      "description": "A meeting on the calendar is about to begin."
+    },
+    {
+      "label": "Calendar added",
+      "description": "A new calendar is created in, or shared with, the connected account."
+    },
+    {
+      "label": "Calendar sharing changed",
+      "description": "Someone is given access to a calendar, or their access changes or is removed."
+    },
+    {
+      "label": "Category created",
+      "description": "A new color category is added in Outlook."
+    }
+  ],
+  "fields": [
+    {
+      "label": "Application (client) ID",
+      "required": true
+    },
+    {
+      "label": "Client secret Value",
+      "required": true
+    },
+    {
+      "label": "Directory (tenant) ID",
+      "required": false
+    },
+    {
+      "label": "Someone else's calendar",
+      "required": false
+    },
+    {
+      "label": "Extra access",
+      "required": false
+    }
+  ],
+  "docsUrl": "https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app",
+  "prompts": [
+    {
+      "prompt": "What is on my calendar this week, and where are the gaps?",
+      "tools": [
+        "get_agenda",
+        "find_free_time"
+      ],
+      "answer": "This week you have 14 meetings across 5 days. Wednesday is packed, with 6 back to back. Your best gaps are Tuesday 1 to 4 PM and Thursday morning until 11:30."
+    },
+    {
+      "prompt": "Book a 30 minute call with Priya and Sam next week when all three of us are free, with a Teams link",
+      "tools": [
+        "find_free_time",
+        "create_event"
+      ],
+      "answer": "Done. Your 30 minute call with Priya and Sam is booked for Tuesday at 2:00 PM, when all three of you are free, with a Teams link in the invite."
+    },
+    {
+      "prompt": "Move tomorrow's design review to Thursday at 2pm and keep everyone invited",
+      "tools": [
+        "search_events",
+        "reschedule_event"
+      ],
+      "answer": "Done. Tomorrow's design review moved to Thursday at 2:00 PM, and all 6 attendees are still invited with updated times."
+    },
+    {
+      "prompt": "Accept Dana's planning meeting and decline Friday's all hands with a note that I am on leave",
+      "tools": [
+        "search_events",
+        "accept_event",
+        "decline_event"
+      ]
+    },
+    {
+      "prompt": "Find a free meeting room for eight people tomorrow at 10am for an hour",
+      "tools": [
+        "find_available_rooms"
+      ]
+    },
+    {
+      "prompt": "Share my calendar with my assistant so they can add and change events",
+      "tools": [
+        "share_calendar"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Outlook Calendar?",
+      "a": "Yes. Awwtomation hosts an Outlook Calendar MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Outlook Calendar to Claude?",
+      "a": "Connect Outlook Calendar in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Outlook Calendar with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Outlook Calendar. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Outlook Calendar?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "How do I connect Outlook Calendar to Awwtomation?",
+      "a": "Sign in with Microsoft and approve access on Microsoft's own page, so your password never reaches Awwtomation. Today that sign-in runs through an app you register once in the Microsoft Entra admin center: pick Any Entra ID Tenant + Personal Microsoft accounts, add Awwtomation's Redirect URI under Authentication as a Web platform, then copy the Application (client) ID and a client secret Value into the connect form. Tokens renew on their own after that."
+    },
+    {
+      "q": "Does it work with personal Outlook.com accounts?",
+      "a": "Yes. Work or school accounts on Microsoft 365 and personal Microsoft accounts (Outlook.com, Hotmail, Live) both connect, and the everyday calendar, event, invitation, sharing and category tools work for both. Microsoft keeps a few things to work or school accounts: other people's free/busy (get_schedule, find_meeting_times), rooms and Microsoft Places, and naming another person's calendar. A calendar someone shared with a personal account still shows up in list_calendars."
+    },
+    {
+      "q": "Does it get time zones and recurring meetings right?",
+      "a": "Yes. Times come back in the time zone set in your Outlook, or in one you name, and the AI can write plain local times, IANA or Windows zone names, or words like today, tomorrow, this week and next month. Windows across a daylight saving change land on the right hour. Recurring meetings take a plain RRULE or words like weekly or weekdays, and list_calendar_view returns each occurrence."
+    }
+  ]
+}

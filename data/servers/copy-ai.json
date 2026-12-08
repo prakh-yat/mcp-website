@@ -1,0 +1,213 @@
+{
+  "slug": "copy-ai",
+  "name": "Copy.ai",
+  "logo": "/connections/copy-ai.webp",
+  "category": "content",
+  "categoryLabel": "Content & AI media",
+  "color": "#7b34ce",
+  "seoTitle": "Copy.ai MCP Server: Connect Copy.ai to Claude & ChatGPT",
+  "description": "Hosted Copy.ai MCP server for Claude, ChatGPT and Cursor. Run your Copy.ai workflows and get the output back, review past runs and the credits they used.",
+  "h1": "Copy.ai MCP server",
+  "tagline": "Run your Copy.ai workflows and get the output back, review past runs and the credits they used, and manage webhooks.",
+  "heroSub": "Run a prospect research workflow for a list of companies and read the results in your chat, find out why last week's runs failed, or get a webhook when a run finishes.",
+  "answer": "Yes, Copy.ai works with MCP. Connect Copy.ai to Awwtomation with the API key or token Copy.ai issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 13 Copy.ai tools, read-only until you allow writes.",
+  "intro": [
+    "Every endpoint of Copy.ai's API, plus tools that start a run and wait for its output, learn a workflow's input names from its earlier runs, and add up credits, so a run is never started twice by accident.",
+    "Teams use it to research, create and publish content without switching tabs: the assistant reads Copy.ai, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "Paste an API key from Copy.ai: click Configuration in the left sidebar, then View API Keys, then Create. The key is shown once. Awwtomation checks it with a read that spends no credits. A key reaches one workspace, so there is nothing else to choose. Copy.ai's pricing page lists API access on its Enterprise plan.",
+  "boundaryStep": "Running a workflow and changing webhooks are writes and wait until an owner or admin allows write actions; new connections start read-only. Every run spends workflow credits from your Copy.ai plan, so tick Copy.ai on the Awwtomation consent screen only for clients that need it.",
+  "stats": {
+    "tools": 13,
+    "read": 7,
+    "write": 6,
+    "groups": 2,
+    "triggers": 4
+  },
+  "groups": [
+    "Workflow runs",
+    "Webhooks"
+  ],
+  "tools": [
+    {
+      "name": "copy_ai_get_workflow_inputs",
+      "group": "Workflow runs",
+      "access": "read",
+      "curated": true,
+      "summary": "Find out what a Copy.ai workflow takes before running it."
+    },
+    {
+      "name": "copy_ai_get_workflow_run",
+      "group": "Workflow runs",
+      "access": "read",
+      "curated": true,
+      "summary": "Read one workflow run: status, done, input, output, metadata, created_at and credits spent."
+    },
+    {
+      "name": "copy_ai_list_workflow_runs",
+      "group": "Workflow runs",
+      "access": "read",
+      "curated": true,
+      "summary": "List the runs of one workflow, a page at a time."
+    },
+    {
+      "name": "copy_ai_run_workflow",
+      "group": "Workflow runs",
+      "access": "write",
+      "curated": true,
+      "summary": "Run a Copy.ai workflow and wait for its output: the usual way to run one."
+    },
+    {
+      "name": "copy_ai_run_workflow_batch",
+      "group": "Workflow runs",
+      "access": "write",
+      "curated": true,
+      "summary": "Run one Copy.ai workflow for up to 10 sets of inputs, one run each, and wait for the outputs."
+    },
+    {
+      "name": "copy_ai_start_workflow_run",
+      "group": "Workflow runs",
+      "access": "write",
+      "curated": true,
+      "summary": "Start one run of a Copy.ai workflow and return straight away with its run_id, before any output exists."
+    },
+    {
+      "name": "copy_ai_summarize_workflow_runs",
+      "group": "Workflow runs",
+      "access": "read",
+      "curated": true,
+      "summary": "Add up the recent runs of one Copy.ai workflow: how many by status, credits spent, and the ids of failed runs."
+    },
+    {
+      "name": "copy_ai_wait_for_workflow_run",
+      "group": "Workflow runs",
+      "access": "read",
+      "curated": true,
+      "summary": "Wait for a Copy.ai workflow run that has already started, up to wait_seconds (default 40, at most 45), and return its status, done, output and credits."
+    },
+    {
+      "name": "copy_ai_delete_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": true,
+      "summary": "Remove a webhook, so Copy.ai stops sending those events to its link."
+    },
+    {
+      "name": "copy_ai_ensure_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": true,
+      "summary": "Make sure Copy.ai sends an event to a link: reuses a webhook with the same url, event and workflow, or registers one."
+    },
+    {
+      "name": "copy_ai_get_webhook",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": true,
+      "summary": "Read one webhook: webhook_id, url, event_type, workflow_id and scope."
+    },
+    {
+      "name": "copy_ai_list_webhooks",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": true,
+      "summary": "List the webhooks registered for the Copy.ai workspace, a page at a time."
+    },
+    {
+      "name": "copy_ai_register_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": true,
+      "summary": "Ask Copy.ai to POST to a link when a workflow event happens."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Workflow run started",
+      "description": "A run of any workflow in the workspace starts."
+    },
+    {
+      "label": "Workflow run finished",
+      "description": "A workflow run finishes, with its output and the credits it used."
+    },
+    {
+      "label": "Workflow run failed",
+      "description": "A workflow run fails after its retries."
+    },
+    {
+      "label": "Credit limit reached",
+      "description": "The workspace reaches its workflow credit limit, so new runs will be refused."
+    }
+  ],
+  "fields": [
+    {
+      "label": "API key",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://support.fullcast.com/apidocs/quick-start-guide",
+  "prompts": [
+    {
+      "prompt": "Run my prospect research workflow for Acme and show me what comes back",
+      "tools": [
+        "get_workflow_inputs",
+        "run_workflow"
+      ],
+      "answer": "Your prospect research workflow ran for Acme. It returned a company summary, a recent funding round, 3 key decision makers and 2 suggested talking points. Acme has about 400 employees and sells logistics software."
+    },
+    {
+      "prompt": "Run this workflow once for each of these five companies and put the results in a table",
+      "tools": [
+        "get_workflow_inputs",
+        "run_workflow_batch",
+        "wait_for_workflow_run"
+      ],
+      "answer": "All five runs finished. The table has one row per company: summary, industry, size and a suggested opener. Beacon Cloud and Lumen Software were the strongest fits. Every run completed without errors."
+    },
+    {
+      "prompt": "How many runs of this workflow failed this month, and how many credits has it used?",
+      "tools": [
+        "summarize_workflow_runs",
+        "get_workflow_run"
+      ],
+      "answer": "This month the workflow ran 312 times, and 9 failed, a 97% success rate. Most failures were timeouts on a slow web step. It has used 1,860 credits so far."
+    },
+    {
+      "prompt": "Tell my endpoint whenever a workflow run fails, and show me the webhooks already set up",
+      "tools": [
+        "list_webhooks",
+        "ensure_webhook"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Copy.ai?",
+      "a": "Yes. Awwtomation hosts a Copy.ai MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Copy.ai to Claude?",
+      "a": "Connect Copy.ai in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Copy.ai with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Copy.ai. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Copy.ai?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What does the Copy.ai MCP server need to connect?",
+      "a": "One Copy.ai API key. In Copy.ai click Configuration, then View API Keys, then Create, and paste the key. No developer app is needed. Copy.ai's pricing page lists API access on its Enterprise plan, so if you do not see API Keys, ask your Copy.ai contact. A key reaches one workspace; for a second workspace, add a second connection."
+    },
+    {
+      "q": "How does the AI know which workflow to run?",
+      "a": "You tell it. Copy.ai's API has no way to list workflows, so give the AI the workflow's id: open the workflow in Copy.ai, then its API tab, and copy the end of the API endpoint link, or the whole link. The API also does not describe a workflow's inputs, so get_workflow_inputs reads the names its earlier runs used. For a workflow that has never run, tell the AI the input names."
+    },
+    {
+      "q": "What does a run cost?",
+      "a": "Each run spends workflow credits from your Copy.ai plan. The amount depends on the workflow's steps, and every result shows what that run used. Reading runs and managing webhooks spend none. The API does not report your balance. When the workspace reaches its credit limit, Copy.ai refuses new runs and the AI tells you why."
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "server": "xero",
+  "serverName": "Xero",
+  "logo": "/connections/xero.svg",
+  "color": "#179dbc",
+  "client": "claude",
+  "clientName": "Claude",
+  "seoTitle": "Connect Xero to Claude (MCP): Setup, Tools & Prompts",
+  "description": "Connect Xero to Claude with one hosted MCP URL: read-only access, the full Xero tool catalogue and tested prompts. Start free.",
+  "h1": "Connect Xero to Claude",
+  "keyword": "how to connect xero to claude?",
+  "answer": "Connect Xero in Awwtomation, add https://app.awwtomation.com/mcp to Claude as a remote MCP server with OAuth, approve the consent screen, then ask a read-only question. No local install; Xero credentials stay on Awwtomation's server.",
+  "connectStep": "Register your own Xero OAuth app, paste its Client ID and Client Secret, authorize once in the browser, then pick which organizations the connection covers and the workspace each belongs to.",
+  "steps": [
+    {
+      "title": "Open Connectors",
+      "text": "In Claude (desktop app or claude.ai) go to Customize, then Connectors, click + and choose Add custom connector."
+    },
+    {
+      "title": "Paste the Awwtomation URL",
+      "text": "Paste the server URL exactly as shown and click Continue. Check the name Claude fills in. There is no token to create or paste.",
+      "code": {
+        "label": "Server URL",
+        "value": "https://app.awwtomation.com/mcp"
+      }
+    },
+    {
+      "title": "Pick automatic registration",
+      "text": "Leave the sign-in method on OAuth and pick Automatic registration (DCR) for the OAuth client. On some forms that option reads Register automatically. Then click Add. Awwtomation supports DCR, not CIMD."
+    },
+    {
+      "title": "Sign in and pick tools",
+      "text": "Claude opens the Awwtomation consent screen. Sign in and tick only the connectors this client should reach."
+    },
+    {
+      "title": "Ask a read-only question",
+      "text": "Start a chat, enable the connector from the tools menu and ask the first-check prompt below."
+    }
+  ],
+  "prompts": [
+    {
+      "role": "first_check",
+      "text": "Which invoices are more than 30 days overdue, and who do I chase?",
+      "tools": [
+        "xero_get_invoices",
+        "xero_get_contacts"
+      ]
+    },
+    {
+      "role": "prompt",
+      "text": "Show aged receivables by contact.",
+      "tools": [
+        "xero_get_report_aged_receivables_by_contact"
+      ]
+    },
+    {
+      "role": "prompt",
+      "text": "Profit and loss this month against last month, with the biggest movers explained.",
+      "tools": [
+        "xero_get_report_profit_and_loss"
+      ]
+    },
+    {
+      "role": "prompt",
+      "text": "Do any payments logged this month not match an invoice or credit note?",
+      "tools": [
+        "xero_get_payments",
+        "xero_get_invoices",
+        "xero_get_credit_notes"
+      ]
+    }
+  ],
+  "nativePrompt": {
+    "text": "Show aged receivables by contact. Turn the answer into a short brief I can paste into Slack.",
+    "why": "Claude is where a report becomes a brief for the team.",
+    "tools": [
+      "xero_get_report_aged_receivables_by_contact"
+    ]
+  },
+  "writeExample": {
+    "text": "Email invoice INV-0042 to the customer.",
+    "tools": [
+      "xero_get_invoice",
+      "xero_email_invoice"
+    ]
+  },
+  "multiAccount": "One Xero connection can cover several organizations; you pick them when you authorize.",
+  "troubleshooting": [
+    "Xero tools are missing: the Awwtomation consent screen was approved without Xero ticked. Sign in again from Claude and tick Xero.",
+    "Answers come from the wrong Xero account: the connection was authorized against another one. Ask Claude to run list_connections to see which Xero account it reached.",
+    "Claude says it has no tool for the job: the tool sits outside the curated default set. Ask Claude to use xero_search_tools to find it."
+  ],
+  "faq": [
+    {
+      "q": "Is there an official Xero connector for Claude?",
+      "a": "Xero's official MCP server exist. Awwtomation adds several Xero accounts behind one URL, read-only teammates, and Xero next to every other tool you connect."
+    },
+    {
+      "q": "Can Claude change my Xero data?",
+      "a": "Only if you allow it. Connections start read-only; write tools are switched on per client on the consent screen."
+    },
+    {
+      "q": "Can I connect more than one Xero account?",
+      "a": "One Xero connection can cover several organizations; you pick them when you authorize. Every connection appears under one Awwtomation URL, so the assistant can compare accounts in one answer."
+    },
+    {
+      "q": "What does it cost?",
+      "a": "The Free plan covers read-only tools and two connections. Paid plans add workspaces, connections and write actions."
+    },
+    {
+      "q": "Which Claude plan do I need?",
+      "a": "Any Claude plan. Anthropic lists custom connectors on Free, Pro, Max, Ultra, Team and Enterprise. Free allows one, and Awwtomation only needs one. On Team and Enterprise, an Owner adds it under Organization settings, then Connectors, before members connect."
+    }
+  ]
+}

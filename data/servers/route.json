@@ -1,0 +1,193 @@
+{
+  "slug": "route",
+  "name": "Route",
+  "logo": "/connections/route.svg",
+  "category": "ecom",
+  "categoryLabel": "Ecommerce",
+  "color": "#7b34ce",
+  "seoTitle": "Route MCP Server: Connect Route to Claude & ChatGPT",
+  "description": "Hosted Route MCP server for Claude and ChatGPT. Send Route your orders and packages, check where a package is, and price shipping protection from your AI.",
+  "h1": "Route MCP server",
+  "tagline": "Send Route your orders and packages, check where a package is, and price shipping protection from your AI.",
+  "heroSub": "Sync an order with Route, add each package as it ships, correct or cancel either one, look up a package's status, and see what protection would cost for a cart.",
+  "answer": "Yes, Route works with MCP. Connect Route to Awwtomation with the API key or token Route issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 12 Route tools, read-only until you allow writes.",
+  "intro": [
+    "Every order, shipment and quote call Route publishes for merchants, plus a lookup for the courier code each shipment needs.",
+    "Teams use it to run the store without switching tabs: the assistant reads Route, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "Paste your Secret API token, from the Admin section of the Route dashboard or the email Route sent when your account was made. The token belongs to one merchant account, so there is nothing else to choose. Use the Test-Secret token to try things first.",
+  "boundaryStep": "With a live token, creating an order makes a real order in Route, and canceling one changes what Route protects. Route has no read-only token, so use a read-only connection in Awwtomation to limit the AI to tracking and quotes.",
+  "stats": {
+    "tools": 12,
+    "read": 4,
+    "write": 8,
+    "groups": 3,
+    "triggers": 0
+  },
+  "groups": [
+    "Shipments",
+    "Orders",
+    "Quotes"
+  ],
+  "tools": [
+    {
+      "name": "route_cancel_shipment",
+      "group": "Shipments",
+      "access": "write",
+      "curated": true,
+      "summary": "Cancel a shipment in Route, or take some items out of it."
+    },
+    {
+      "name": "route_create_shipment",
+      "group": "Shipments",
+      "access": "write",
+      "curated": true,
+      "summary": "Add a package to an order once it has a carrier tracking number."
+    },
+    {
+      "name": "route_find_courier",
+      "group": "Shipments",
+      "access": "read",
+      "curated": true,
+      "summary": "Find the courier_id Route uses for a courier, before route_create_shipment or route_update_shipment."
+    },
+    {
+      "name": "route_get_shipment",
+      "group": "Shipments",
+      "access": "read",
+      "curated": true,
+      "summary": "Read one package's tracking status from Route."
+    },
+    {
+      "name": "route_track_packages",
+      "group": "Shipments",
+      "access": "read",
+      "curated": true,
+      "summary": "Check up to 10 packages in one call."
+    },
+    {
+      "name": "route_update_shipment",
+      "group": "Shipments",
+      "access": "write",
+      "curated": true,
+      "summary": "Change what is in a package, or its courier."
+    },
+    {
+      "name": "route_cancel_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Tell Route an order was canceled, or that protection was removed from it."
+    },
+    {
+      "name": "route_create_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Send a store order to Route so it can be protected and claims can be filed against it."
+    },
+    {
+      "name": "route_update_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Replace an order Route already has, after the store's order changed."
+    },
+    {
+      "name": "route_get_quote",
+      "group": "Quotes",
+      "access": "read",
+      "curated": true,
+      "summary": "Price Route protection for a cart before an order exists."
+    },
+    {
+      "name": "route_create_order_v1",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "The older way to send an order to Route."
+    },
+    {
+      "name": "route_update_order_v1",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Change an order Route already has, using the older version of the call."
+    }
+  ],
+  "triggers": [],
+  "fields": [
+    {
+      "label": "Secret API token",
+      "required": true
+    },
+    {
+      "label": "Merchant ID",
+      "required": false
+    }
+  ],
+  "docsUrl": "https://docs.route.com/docs/protect-v2/5w41yjkjx9z88-authentication",
+  "prompts": [
+    {
+      "prompt": "Where is the package with this tracking number on order 11003271211",
+      "tools": [
+        "get_shipment"
+      ],
+      "answer": "That package is in transit with UPS. It left the Memphis hub this morning and is due Thursday. Tracking has 4 scan events, and the last was at 6:12 AM."
+    },
+    {
+      "prompt": "Price protection for this cart, send the order to Route, then add its package and tracking number",
+      "tools": [
+        "get_quote",
+        "create_order",
+        "create_shipment"
+      ],
+      "answer": "Done. Protection was priced at $2.45 for this cart, the order was sent to Route, and the package was added with its tracking number."
+    },
+    {
+      "prompt": "Two items from order 2210 moved to a second box, so update the first shipment and add the new one",
+      "tools": [
+        "update_shipment",
+        "create_shipment"
+      ],
+      "answer": "Done. The first shipment on order 2210 now holds 3 items, and a second shipment was added for the 2 items that moved into the second box."
+    },
+    {
+      "prompt": "Order 1042 was canceled, so cancel its shipment and the order in Route",
+      "tools": [
+        "cancel_shipment",
+        "cancel_order"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Route?",
+      "a": "Yes. Awwtomation hosts a Route MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Route to Claude?",
+      "a": "Connect Route in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Route with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Route. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Route?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What do I need to connect Route?",
+      "a": "One token. Copy the Secret API token from the Admin section of the Route dashboard, or from the email Route sent when your account was made, and paste it into Awwtomation. There is no app to register and no redirect URL. The Test-Secret token, which starts with test-, works too, and Route flags the orders it creates as test orders."
+    },
+    {
+      "q": "How many Route operations can the agent call?",
+      "a": "10 operations, which is every order, shipment and quote call Route publishes: 8 write and 2 read. 8 load into your AI client by default, along with two helpers: one checks several packages at once, and one finds the courier code a shipment needs. The two older order calls stay searchable."
+    },
+    {
+      "q": "Can the agent list my orders or read my claims?",
+      "a": "No. Route publishes no call to list orders or shipments, read an order, or read or file a claim, so no connector can offer them. The agent reads one package at a time, and it needs the tracking number and your store's order number to do it. Use the Route dashboard for claims."
+    }
+  ]
+}

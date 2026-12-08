@@ -1,0 +1,600 @@
+{
+  "slug": "nosto",
+  "name": "Nosto",
+  "logo": "/connections/nosto.svg",
+  "category": "ecom",
+  "categoryLabel": "Ecommerce",
+  "color": "#ee5fb3",
+  "seoTitle": "Nosto MCP Server: Connect Nosto to Claude & ChatGPT",
+  "description": "Nosto MCP server for Claude and ChatGPT. Product recommendations, onsite search, catalog updates, orders, segments and shopper data for one Nosto store.",
+  "h1": "Nosto MCP server",
+  "tagline": "Product recommendations, onsite search, catalog updates, orders, segments and shopper data for one Nosto store.",
+  "heroSub": "See your best sellers, search your catalog the way shoppers do, change a product's price, look up what Nosto knows about a shopper, and record orders from your AI client.",
+  "answer": "Yes, Nosto works with MCP. Connect Nosto to Awwtomation with the API key or token Nosto issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 64 Nosto tools, read-only until you allow writes.",
+  "intro": [
+    "Nosto's documented GraphQL, Search, product, customer, GDPR and Search Templates calls are all here, and your AI never has to write GraphQL. Jobs that take several calls, like searching as one shopper would see it, run as one.",
+    "Teams use it to run the store without switching tabs: the assistant reads Nosto, combines it with your other connected tools, and answers in one reply."
+  ],
+  "connectStep": "In the Nosto admin, copy your account ID from the top right corner, under your shop name. Then open Account Settings, Authentication Tokens, and click Decrypt on the API_APPS row. Paste both here. Other tokens go under More options, and each one opens another part of Nosto. Nosto's help says tokens are created by its support or by some extensions, so if a row is missing, ask Nosto support.",
+  "boundaryStep": "Product updates, exchange rates and Search Templates deployments reach your live store the moment the AI calls them, and erasing a customer's data cannot be undone. Nosto tokens have no read-only setting, so choose read-only access in Awwtomation to keep a connection to reading. Each connection reaches one Nosto store.",
+  "stats": {
+    "tools": 64,
+    "read": 24,
+    "write": 40,
+    "groups": 16,
+    "triggers": 0
+  },
+  "groups": [
+    "Sessions",
+    "Search templates",
+    "Products",
+    "Customers",
+    "Analytics",
+    "Orders",
+    "Recommendations",
+    "Search",
+    "Composites",
+    "Identities",
+    "GDPR",
+    "Graphql"
+  ],
+  "tools": [
+    {
+      "name": "nosto_get_session",
+      "group": "Sessions",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a session's segments and affinities: top brands, categories, product types and SKU attributes with scores."
+    },
+    {
+      "name": "nosto_new_session",
+      "group": "Sessions",
+      "access": "write",
+      "curated": true,
+      "summary": "Start a new shopper session and get its id, which the other session and order tools take as id."
+    },
+    {
+      "name": "nosto_set_session_cart",
+      "group": "Sessions",
+      "access": "write",
+      "curated": true,
+      "summary": "Replace the cart held on a session, without counting a page view."
+    },
+    {
+      "name": "nosto_view_front_page",
+      "group": "Sessions",
+      "access": "write",
+      "curated": true,
+      "summary": "Record that a shopper viewed the home page and get the recommendations set up for it."
+    },
+    {
+      "name": "nosto_view_product_page",
+      "group": "Sessions",
+      "access": "write",
+      "curated": true,
+      "summary": "Record that a shopper viewed a product and get the recommendations set up for the product page."
+    },
+    {
+      "name": "nosto_discontinue_products",
+      "group": "Products",
+      "access": "write",
+      "curated": true,
+      "summary": "Discontinue products so they stop appearing across Nosto at once."
+    },
+    {
+      "name": "nosto_get_product",
+      "group": "Products",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one product as Nosto holds it, with its attributes and SKUs."
+    },
+    {
+      "name": "nosto_list_products",
+      "group": "Products",
+      "access": "read",
+      "curated": true,
+      "summary": "List the products Nosto holds for this store, to check what Nosto knows about the catalog."
+    },
+    {
+      "name": "nosto_recrawl_products",
+      "group": "Products",
+      "access": "write",
+      "curated": true,
+      "summary": "Ask Nosto's crawler to read product pages again and refresh its copy."
+    },
+    {
+      "name": "nosto_update_products",
+      "group": "Products",
+      "access": "write",
+      "curated": true,
+      "summary": "Update one or more products in Nosto with its GraphQL token."
+    },
+    {
+      "name": "nosto_upsert_products",
+      "group": "Products",
+      "access": "write",
+      "curated": true,
+      "summary": "Send full product records to Nosto with the Products API."
+    },
+    {
+      "name": "nosto_blacklist_emails",
+      "group": "Customers",
+      "access": "write",
+      "curated": true,
+      "summary": "Stop Nosto's triggered emails, such as cart abandonment, to these addresses."
+    },
+    {
+      "name": "nosto_update_marketing_consent",
+      "group": "Customers",
+      "access": "write",
+      "curated": true,
+      "summary": "Grant or revoke marketing permission for an email address."
+    },
+    {
+      "name": "nosto_get_order",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one order by its order number or external reference."
+    },
+    {
+      "name": "nosto_get_related_recommendations",
+      "group": "Recommendations",
+      "access": "read",
+      "curated": true,
+      "summary": "Get cross-sell products related to one or more products."
+    },
+    {
+      "name": "nosto_get_search_recommendations",
+      "group": "Recommendations",
+      "access": "read",
+      "curated": true,
+      "summary": "Get recommendations for a whole search term, for a search results page."
+    },
+    {
+      "name": "nosto_get_toplist_recommendations",
+      "group": "Recommendations",
+      "access": "read",
+      "curated": true,
+      "summary": "Get best sellers or most viewed products over a time window."
+    },
+    {
+      "name": "nosto_place_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Record a placed order in Nosto as a conversion."
+    },
+    {
+      "name": "nosto_search_autocomplete",
+      "group": "Search",
+      "access": "read",
+      "curated": true,
+      "summary": "Get search-as-you-type suggestions for a partial term: matching keywords, categories, popular searches and products."
+    },
+    {
+      "name": "nosto_search_category",
+      "group": "Search",
+      "access": "read",
+      "curated": true,
+      "summary": "List the products in a category with Nosto's Search and Categories engine, in merchandised order."
+    },
+    {
+      "name": "nosto_search_products",
+      "group": "Search",
+      "access": "read",
+      "curated": true,
+      "summary": "Search this store's products the way shoppers do, with Nosto's merchandising rules applied."
+    },
+    {
+      "name": "nosto_update_order_status",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Change the status of an order Nosto already has, for example to paid, shipped or fraud."
+    },
+    {
+      "name": "nosto_get_identity",
+      "group": "Identities",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a shopper's identity by email: the attributes Nosto holds for that address, which drive segments."
+    },
+    {
+      "name": "nosto_get_identity_recommendations",
+      "group": "Identities",
+      "access": "read",
+      "curated": true,
+      "summary": "Get personalized product recommendations for a shopper by email, based on their history."
+    },
+    {
+      "name": "nosto_list_all_products",
+      "group": "Composites",
+      "access": "read",
+      "curated": true,
+      "summary": "Read many products at once, page after page, for a catalog check or export."
+    },
+    {
+      "name": "nosto_patch_product",
+      "group": "Composites",
+      "access": "write",
+      "curated": true,
+      "summary": "Change a few fields on one product, such as its price, without looking up what Nosto requires."
+    },
+    {
+      "name": "nosto_personalized_search",
+      "group": "Composites",
+      "access": "read",
+      "curated": true,
+      "summary": "Search this store's products the way one shopper would see them."
+    },
+    {
+      "name": "nosto_upsert_identity",
+      "group": "Identities",
+      "access": "write",
+      "curated": true,
+      "summary": "Create or update a shopper's identity attributes by email."
+    },
+    {
+      "name": "nosto_get_affinities",
+      "group": "Segments",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the top brands, categories, product types and SKU attributes Nosto scores for this account."
+    },
+    {
+      "name": "nosto_graphql_query",
+      "group": "Graphql",
+      "access": "read",
+      "curated": true,
+      "summary": "Run any read on Nosto's main GraphQL API, for a field no other tool selects."
+    },
+    {
+      "name": "nosto_list_segments",
+      "group": "Segments",
+      "access": "read",
+      "curated": true,
+      "summary": "List the segments set up in this Nosto account, such as First-Time Customers and Loyal Customers."
+    },
+    {
+      "name": "nosto_get_ai_recommendations",
+      "group": "AI",
+      "access": "read",
+      "curated": true,
+      "summary": "Ask Nosto's LIM skill for products that fit what a shopper wants, in plain language."
+    },
+    {
+      "name": "nosto_upsert_categories",
+      "group": "Categories",
+      "access": "write",
+      "curated": true,
+      "summary": "Create or update categories in Nosto."
+    },
+    {
+      "name": "nosto_set_session_customer",
+      "group": "Sessions",
+      "access": "write",
+      "curated": false,
+      "summary": "Attach a logged-in customer to a session, without counting a page view."
+    },
+    {
+      "name": "nosto_update_session",
+      "group": "Sessions",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a session with any mix of cart, customer and event."
+    },
+    {
+      "name": "nosto_view_cart_page",
+      "group": "Sessions",
+      "access": "write",
+      "curated": false,
+      "summary": "Record that a shopper viewed the cart or checkout and get the recommendations set up for the cart page."
+    },
+    {
+      "name": "nosto_view_category_page",
+      "group": "Sessions",
+      "access": "write",
+      "curated": false,
+      "summary": "Record that a shopper viewed a category and get the recommendations set up for the category page."
+    },
+    {
+      "name": "nosto_view_general_layout_page",
+      "group": "Sessions",
+      "access": "write",
+      "curated": false,
+      "summary": "Record a page view and get the recommendations set up for the general layout, which appear on every page."
+    },
+    {
+      "name": "nosto_view_landing_page",
+      "group": "Sessions",
+      "access": "write",
+      "curated": false,
+      "summary": "Record that a shopper viewed a landing page and get the recommendations set up for it."
+    },
+    {
+      "name": "nosto_view_not_found_page",
+      "group": "Sessions",
+      "access": "write",
+      "curated": false,
+      "summary": "Record that a shopper hit a 404 page and get the recommendations set up for it."
+    },
+    {
+      "name": "nosto_view_other_page",
+      "group": "Sessions",
+      "access": "write",
+      "curated": false,
+      "summary": "Record a view of any other page type and get the recommendations set up for it."
+    },
+    {
+      "name": "nosto_view_search_page",
+      "group": "Sessions",
+      "access": "write",
+      "curated": false,
+      "summary": "Record that a shopper searched and get the recommendations set up for the search page."
+    },
+    {
+      "name": "nosto_create_template_deployment",
+      "group": "Search templates",
+      "access": "write",
+      "curated": false,
+      "summary": "Put Search Templates live from a built folder in Nosto's storage, for example build."
+    },
+    {
+      "name": "nosto_get_template_file",
+      "group": "Search templates",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one Search Templates source file."
+    },
+    {
+      "name": "nosto_list_template_deployments",
+      "group": "Search templates",
+      "access": "read",
+      "curated": false,
+      "summary": "List Search Templates deployments."
+    },
+    {
+      "name": "nosto_list_template_files",
+      "group": "Search templates",
+      "access": "read",
+      "curated": false,
+      "summary": "List the source files of this store's Search Templates."
+    },
+    {
+      "name": "nosto_put_template_file",
+      "group": "Search templates",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or replace one Search Templates source file."
+    },
+    {
+      "name": "nosto_redeploy_template_deployment",
+      "group": "Search templates",
+      "access": "write",
+      "curated": false,
+      "summary": "Make an earlier Search Templates deployment live again."
+    },
+    {
+      "name": "nosto_rollback_template_deployment",
+      "group": "Search templates",
+      "access": "write",
+      "curated": false,
+      "summary": "Take the current Search Templates deployment down, returning to the previous one."
+    },
+    {
+      "name": "nosto_unblacklist_emails",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Let Nosto's triggered emails reach these addresses again."
+    },
+    {
+      "name": "nosto_unblacklist_emails_alt_path",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "The address Nosto's docs print for removing emails from the blacklist."
+    },
+    {
+      "name": "nosto_update_marketing_consent_alt_path",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "The address Nosto's docs print for marketing consent."
+    },
+    {
+      "name": "nosto_get_order_recommendations",
+      "group": "Orders",
+      "access": "read",
+      "curated": false,
+      "summary": "Get products that go with an order, for an order follow-up."
+    },
+    {
+      "name": "nosto_get_random_recommendations",
+      "group": "Recommendations",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a random selection of products, mostly useful for testing a layout."
+    },
+    {
+      "name": "nosto_record_category_click",
+      "group": "Analytics",
+      "access": "write",
+      "curated": false,
+      "summary": "Tell Nosto a shopper clicked a product on a category page."
+    },
+    {
+      "name": "nosto_record_category_impression",
+      "group": "Analytics",
+      "access": "write",
+      "curated": false,
+      "summary": "Tell Nosto which category products a shopper was shown."
+    },
+    {
+      "name": "nosto_record_search_click",
+      "group": "Analytics",
+      "access": "write",
+      "curated": false,
+      "summary": "Tell Nosto a shopper clicked a search result."
+    },
+    {
+      "name": "nosto_record_search_impression",
+      "group": "Analytics",
+      "access": "write",
+      "curated": false,
+      "summary": "Tell Nosto which search results a shopper was shown, so its search analytics count them."
+    },
+    {
+      "name": "nosto_search_graphql",
+      "group": "Search",
+      "access": "read",
+      "curated": false,
+      "summary": "Run any read on Nosto's Search GraphQL API, for search options no other tool exposes such as rules, boosts or explain."
+    },
+    {
+      "name": "nosto_graphql",
+      "group": "Graphql",
+      "access": "write",
+      "curated": false,
+      "summary": "Run any GraphQL document on Nosto's main GraphQL API, mutations included, when no named tool fits."
+    },
+    {
+      "name": "nosto_redact_customer",
+      "group": "GDPR",
+      "access": "write",
+      "curated": false,
+      "summary": "Erase all personal data for an email address."
+    },
+    {
+      "name": "nosto_request_data_takeout",
+      "group": "GDPR",
+      "access": "write",
+      "curated": false,
+      "summary": "Start a personal data takeout for an email address."
+    },
+    {
+      "name": "nosto_update_exchange_rates",
+      "group": "Store",
+      "access": "write",
+      "curated": false,
+      "summary": "Set the exchange rates Nosto uses for a multi-currency store."
+    },
+    {
+      "name": "nosto_update_settings",
+      "group": "Store",
+      "access": "write",
+      "curated": false,
+      "summary": "Change this Nosto account's store settings: title, language, home page address, currencies and the default variant."
+    }
+  ],
+  "triggers": [],
+  "fields": [
+    {
+      "label": "Account ID",
+      "required": true
+    },
+    {
+      "label": "Apps token",
+      "required": false
+    },
+    {
+      "label": "Search token (optional)",
+      "required": false
+    },
+    {
+      "label": "Products token (optional)",
+      "required": false
+    },
+    {
+      "label": "Email token (optional)",
+      "required": false
+    },
+    {
+      "label": "Rates token (optional)",
+      "required": false
+    },
+    {
+      "label": "Settings token (optional)",
+      "required": false
+    },
+    {
+      "label": "LIM token (optional)",
+      "required": false
+    }
+  ],
+  "docsUrl": "https://docs.nosto.com/techdocs/apis/rest",
+  "prompts": [
+    {
+      "prompt": "What were my best sellers over the last week, with prices and links?",
+      "tools": [
+        "get_toplist_recommendations"
+      ],
+      "answer": "Last week's best sellers: Trail Runner Jacket (EUR 89), Merino Beanie (EUR 24), Everyday Backpack (EUR 59), Wool Socks 3-pack (EUR 18) and Rain Shell (EUR 74). Each is linked to its product page."
+    },
+    {
+      "prompt": "Search my store for green jackets and show which filters shoppers get",
+      "tools": [
+        "search_products"
+      ],
+      "answer": "Searching for green jackets returned 14 products, led by the Trail Runner Jacket in forest green. Shoppers get filters for size, brand, price range and color, with 6 colors available."
+    },
+    {
+      "prompt": "Change the price of product 5358 to 49 euros and tell me if Nosto refused it",
+      "tools": [
+        "patch_product"
+      ],
+      "answer": "Nosto accepted the change. Product 5358 is now priced at EUR 49.00, and the update is live in recommendations and search results."
+    },
+    {
+      "prompt": "What attributes does Nosto hold for jane@example.com, and what would it recommend to her?",
+      "tools": [
+        "get_identity",
+        "get_identity_recommendations"
+      ]
+    },
+    {
+      "prompt": "List my segments and the brands and categories Nosto scores highest",
+      "tools": [
+        "list_segments",
+        "get_affinities"
+      ]
+    },
+    {
+      "prompt": "Discontinue products 101 and 102 so they stop showing in recommendations",
+      "tools": [
+        "discontinue_products"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Nosto?",
+      "a": "Yes. Awwtomation hosts a Nosto MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Nosto to Claude?",
+      "a": "Connect Nosto in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Nosto with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Nosto. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Nosto?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What do I need to connect Nosto?",
+      "a": "Your account ID, shown in the top right corner of the Nosto admin, and at least one token from Account Settings, Authentication Tokens. Click Decrypt on a row to see its token. The API_APPS token covers products, recommendations, identities, orders, segments and sessions. There is no app to register."
+    },
+    {
+      "q": "Why does Nosto have so many tokens?",
+      "a": "Nosto gives each part of its API its own token. API_APPS is the main one. API_SEARCH adds private search fields and Search Templates, API_PRODUCTS sends full product records, API_EMAIL handles the email blacklist, consent and GDPR requests, API_RATES sets exchange rates, API_SETTINGS changes store settings, and API_LIM reaches the LIM skill. Paste the ones you have, and a tool whose token is missing tells you which one it needs."
+    },
+    {
+      "q": "What if a token is not listed in my account?",
+      "a": "Nosto's help says tokens are created by its support or by some extensions, and to ask support if you need one. Nosto's API docs ask you to say which API you want, why, and how many requests you expect. Add the token by connecting again once it appears."
+    }
+  ]
+}
