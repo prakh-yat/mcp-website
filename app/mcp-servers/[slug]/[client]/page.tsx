@@ -217,7 +217,7 @@ export default async function GuidePage({ params }: P) {
       )}
 
       <Faq items={g.faq} title={`${g.serverName} and ${g.clientName} questions`} tone="paper" />
-      <Close title={`Connect ${g.serverName} to ${g.clientName}`} sub="Free plan, read-only to start, no card needed." />
+      <Close title={`Connect ${g.serverName} to ${g.clientName}`} sub="Free Common plan, read-only to start, no card needed." />
     </>
   );
 }

@@ -12,7 +12,7 @@ export function GET() {
     "> Hosted MCP servers for business tools. Connect a provider account once, then use it from Claude, ChatGPT, Cursor and other remote MCP clients with OAuth sign-in. Connections start read-only, tool calls are never metered, and there is a free plan.",
     "",
     "## Key pages",
-    `- [Pricing](${abs("/pricing/")}): Free, Starter, Studio, Scale and Enterprise plans, priced on workspaces and connections.`,
+    `- [Pricing](${abs("/pricing/")}): Free, Starter, Studio, Legendary and Enterprise plans, priced on workspaces and connections.`,
     `- [MCP servers](${abs("/mcp-servers/")}): every hosted server, with its tools.`,
     `- [AI clients](${abs("/ai-clients/")}): the MCP clients Awwtomation works with.`,
     `- [FAQ](${abs("/faq/")}): setup, security, clients and plans.`,

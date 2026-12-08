@@ -45,7 +45,7 @@ Smithery now helps you find MCP servers, while Awwtomation hosts MCP servers for
 | Who runs the servers | Awwtomation | Each listed publisher, including Arcade |
 | Accounts and API keys | Awwtomation account with Google or email sign-in | Smithery accounts and API keys shut down |
 | CLI and SDKs | Not needed | Marked deprecated |
-| Paid plans | Starter $39 to Scale $199 a month, Enterprise from $600 | None, and charges since August 5, 2026 were refunded |
+| Paid plans | Rare $39 to Legendary $199 a month, Enterprise from $600 | None, and charges since August 5, 2026 were refunded |
 | Tool call billing | Never metered | Set by whoever hosts each server |
 | Credentials | Encrypted with AES-256-GCM, never passed to the AI client | Held by each server you connect to |
 | Several accounts of one tool | One connection per account, grouped in workspaces | Depends on each server |
@@ -91,15 +91,15 @@ Browsing the registry is free. The real cost now sits with whoever hosts each se
 
 | Plan | Price a month | Workspaces | Connections | Members | Usage history |
 |---|---|---|---|---|---|
-| Free | $0 | 1 | 2 | 1 | 7 days |
-| Starter | $39 | 3 | 15 | 2 | 90 days |
-| Studio | $89 | 10 | 60 | 8 | 180 days |
-| Scale | $199 | 25 | 150 | 20 | 1 year |
+| Common | $0 | 1 | 2 | 1 | 7 days |
+| Rare | $39 | 3 | 15 | 2 | 90 days |
+| Epic | $89 | 10 | 60 | 8 | 180 days |
+| Legendary | $199 | 25 | 150 | 20 | 1 year |
 | Enterprise | From $600 | Custom | Custom | Custom | Custom |
 
-Free is read-only, and write actions start on Starter. Tool calls are never metered, billed or capped on any plan.
+Common is read-only, and write actions start on Rare. Tool calls are never metered, billed or capped on any plan.
 
-Extra connections cost $4 a month and extra workspaces $12. Annual billing gives 2 months free, and the 14-day Studio trial needs no card. The [Awwtomation pricing page](/pricing/) lists every limit.
+Extra connections cost $4 a month and extra workspaces $12. Annual billing gives 2 months free, and the 14-day Epic trial needs no card. The [Awwtomation pricing page](/pricing/) lists every limit.
 
 ## Integrations and tool coverage
 
@@ -131,7 +131,7 @@ Smithery shipped a full fix on June 15, 2025, and GitGuardian found no evidence 
 - Clients sign in with OAuth 2.1 and PKCE, and you tick which connections each client may reach. There are no personal access tokens to paste.
 - Every connection starts read-only until an owner or admin allows writes for it. Each teammate gets No access, Read, or Read and write per connection.
 - Once writes are on, they run when the model calls them. There is no approval step.
-- Scale and Enterprise add an IP allowlist. SSO is on request for Enterprise, and no SOC 2 report is claimed.
+- Legendary and Enterprise add an IP allowlist. SSO is on request for Enterprise, and no SOC 2 report is claimed.
 
 The [Awwtomation security overview](/legal/security-overview/) covers the rest.
 
@@ -183,7 +183,7 @@ If a client config still points at a Smithery URL, it stopped working on October
 
 - Find every client config that used run.tools or server.smithery.ai URLs.
 - For business tools, check the Awwtomation catalog. For other servers, use the vendor's official MCP URL.
-- Start the 14-day Studio trial. No card is needed.
+- Start the 14-day Epic trial. No card is needed.
 - Connect each provider account once. Two Shopify stores means two connections.
 - Add the hosted MCP URL to your client and tick the connections it may reach. The [setup guides](/setup-guides/) cover each AI client.
 - Keep the Smithery registry bookmarked for finding new servers.

@@ -191,7 +191,7 @@ Agencies hit three problems that solo users do not:
 
 Awwtomation was built with this case in mind. You create a workspace per client and connect that client's accounts, and each workspace keeps its own connections and usage data. Connections start read-only, and each teammate gets No access, Read, or Read and write per connection. Tool calls are never metered, though each SEO vendor's own API limits still apply.
 
-Ten clients with three connections each fits Studio at $89 a month, which includes 10 workspaces and 60 connections. It does not run scheduled reports, so someone still asks the question. See the [analytics and SEO stack](/mcp-servers/seo-content/) and how it works for [agencies](/industries/agencies/).
+Ten clients with three connections each fits Epic at $89 a month, which includes 10 workspaces and 60 connections. It does not run scheduled reports, so someone still asks the question. See the [analytics and SEO stack](/mcp-servers/seo-content/) and how it works for [agencies](/industries/agencies/).
 
 > "In the Acme workspace, compare Search Console clicks for the last 90 days with Ahrefs organic keywords, and list five quick wins for the monthly report."
 
@@ -211,7 +211,7 @@ For more ways marketers use these servers day to day, see our [MCP use cases for
 
 Start with Search Console and Google Analytics, since they hold your own data, then add the keyword tool you already pay for.
 
-Awwtomation's Free plan includes two read-only connections, enough for Search Console and GA4 on one site. Paid plans add workspaces, teammates and write actions from $39 a month. Compare plans on the [pricing page](/pricing/), or read our wider guide to the [best MCP servers](/blog/best-mcp-servers/) beyond SEO.
+Awwtomation's free Common plan includes two read-only connections, enough for Search Console and GA4 on one site. Paid plans add workspaces, teammates and write actions from $39 a month. Compare plans on the [pricing page](/pricing/), or read our wider guide to the [best MCP servers](/blog/best-mcp-servers/) beyond SEO.
 
 ## Sources
 

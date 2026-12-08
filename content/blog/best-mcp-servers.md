@@ -209,7 +209,7 @@ The most common mistake is connecting too many servers at once.
 
 Start with two or three official servers for the tools you use daily, keep them read-only for a week, and add more only when a real task needs them.
 
-If your stack is mostly business SaaS, a hosted provider saves you a dozen separate sign-ins. Awwtomation's Free plan includes two read-only connections, and paid plans start at $39 a month with write actions you turn on per connection. Every plan includes every integration. See the [pricing page](/pricing/).
+If your stack is mostly business SaaS, a hosted provider saves you a dozen separate sign-ins. Awwtomation's free Common plan includes two read-only connections, and paid plans start at $39 a month with write actions you turn on per connection. Every plan includes every integration. See the [pricing page](/pricing/).
 
 ## Sources
 

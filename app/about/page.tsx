@@ -35,7 +35,7 @@ const DATA = [
   "OAuth refresh tokens and client secrets are stored only as SHA-256 hashes, and access tokens expire after an hour.",
   "Every record belongs to a tenant, and every request is checked against the tenant that owns the connection.",
   "Unauthenticated requests to the MCP endpoint are rate limited per IP address.",
-  "On Scale and Enterprise, the account owner can turn on an IP allowlist of up to 50 IPv4 or IPv6 entries.",
+  "On Legendary and Enterprise, the account owner can turn on an IP allowlist of up to 50 IPv4 or IPv6 entries.",
   "Telemetry keeps method, tool name, outcome, latency, size, client and a hashed network address. Provider responses are not stored.",
   "Every subprocessor is named, with what it handles and where, and a Data Processing Agreement is published."
 ];

@@ -168,7 +168,7 @@ Connected AI matters when a job depends on live data from several tools, such as
 
 Marketing vendors opened their data this way in 2026. HubSpot made its remote MCP server generally available on April 13, 2026. Meta hosts an Ads MCP server, and Klaviyo runs a remote one with a read-only switch.
 
-Awwtomation hosts MCP servers for 320+ business tools behind one hosted MCP URL. Claude or ChatGPT can then read your ad accounts, GA4, Search Console and email platform in one conversation. Connections start read-only, the Free plan covers 2 of them, and tool calls are never metered. Browse the [MCP server catalog](/mcp-servers/) or compare [plans and pricing](/pricing/).
+Awwtomation hosts MCP servers for 320+ business tools behind one hosted MCP URL. Claude or ChatGPT can then read your ad accounts, GA4, Search Console and email platform in one conversation. Connections start read-only, the free Common plan covers 2 of them, and tool calls are never metered. Browse the [MCP server catalog](/mcp-servers/) or compare [plans and pricing](/pricing/).
 
 ## Sources
 

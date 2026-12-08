@@ -50,7 +50,7 @@ The first two rows decide which product you need: what it is, and who connects t
 | Data sync | No | Yes, Managed Sync |
 | Published pricing | Yes, $0 to $199 a month, Enterprise from $600 | No dollar prices |
 | How it charges | Flat plan, tool calls never metered | Usage scales with connected customer orgs |
-| Free option | Free plan and 14-day Studio trial, no card | Free trial, length not stated |
+| Free option | Common plan and 14-day Epic trial, no card | Free trial, length not stated |
 | Compliance | No SOC 2 report claimed | SOC 2 Type II and GDPR, HIPAA on Enterprise |
 | Self-hosting | No | Yes, on Enterprise |
 
@@ -108,13 +108,13 @@ The comparison table on the same page labels the tiers Pro and Enterprise, and b
 
 | Plan | Price (USD/mo) | Workspaces | Connections | Members |
 |---|---|---|---|---|
-| Free | $0 | 1 | 2 | 1 |
-| Starter | $39 | 3 | 15 | 2 |
-| Studio | $89 | 10 | 60 | 8 |
-| Scale | $199 | 25 | 150 | 20 |
+| Common | $0 | 1 | 2 | 1 |
+| Rare | $39 | 3 | 15 | 2 |
+| Epic | $89 | 10 | 60 | 8 |
+| Legendary | $199 | 25 | 150 | 20 |
 | Enterprise | From $600 | Custom | Custom | Custom |
 
-Tool calls are never metered, billed or capped. Free is read-only, extra connections cost $4 a month, extra workspaces cost $12 a month, and annual billing gives 2 months free. See the [full plan limits](/pricing/).
+Tool calls are never metered, billed or capped. Common is read-only, extra connections cost $4 a month, extra workspaces cost $12 a month, and annual billing gives 2 months free. See the [full plan limits](/pricing/).
 
 **The core difference:** Paragon's bill tracks your customer count, because it runs inside your product. Awwtomation's bill tracks your own workspaces, connections and members. With Paragon, also budget dev time to embed the Connect Portal and host the MCP server.
 
@@ -145,7 +145,7 @@ Paragon guards many customer accounts inside your product. Awwtomation guards on
 - Each AI client reaches only the connections you tick when it signs in.
 - Paid connections start read-only. An owner or admin turns on write actions per connection, and each teammate gets No access, Read, or Read and write.
 - Allowed writes run when the model calls them, with no approval step.
-- Scale and Enterprise add an IP allowlist. SSO is available on request for Enterprise, and no SOC 2 report is claimed.
+- Legendary and Enterprise add an IP allowlist. SSO is available on request for Enterprise, and no SOC 2 report is claimed.
 
 Details live in the [security overview](/legal/security-overview/) and the [subprocessor list](/legal/subprocessors/).
 

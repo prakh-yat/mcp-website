@@ -85,7 +85,7 @@ https://beta.mcp.developers.biz.moneyforward.com/mcp/ca/v3
 3. ブラウザにマネーフォワード クラウドのログイン画面が開くので、サインインして連携を許可します。
 4. 新しいチャットで入力欄の「+」からコネクタの一覧を開き、いま追加したものをオンにします。
 
-無料のFreeプランで追加できるカスタムコネクタは1つだけです。TeamやEnterpriseでは、組織のオーナーが組織設定の「コネクタ」から追加します。設定画面の詳しい見方は[ClaudeでMCPを設定する方法](/jp/blog/claude-mcp-setup/)にまとめました。
+無料のCommonプランで追加できるカスタムコネクタは1つだけです。TeamやEnterpriseでは、組織のオーナーが組織設定の「コネクタ」から追加します。設定画面の詳しい見方は[ClaudeでMCPを設定する方法](/jp/blog/claude-mcp-setup/)にまとめました。
 
 ### Claude Code
 
@@ -135,7 +135,7 @@ Awwtomation MCPのカタログにはマネーフォワードのコネクタが�
 
 マネーフォワードの公式サーバーとAwwtomationのURL（`https://app.awwtomation.com/mcp`）は、同じAIクライアントに両方とも登録できます。[Slack](/jp/slack-mcp/)、[Notion](/jp/notion-mcp/)、[HubSpot](/jp/hubspot-mcp/)、[Gmail](/jp/gmail-mcp/)をはじめ、320以上のビジネスツールがAwwtomationの1つのURLの先にそろっています。試算表で売掛金の残高を見てから、HubSpotで同じ取引先の商談がどこまで進んでいるかを確かめる、といった流れを1つの会話で進められます。
 
-AwwtomationのFreeプランは読み取り専用で、接続は2つまでです。有料プランでも、新しく作った接続は読み取り専用から始まり、書き込みはオーナーか管理者が接続ごとにオンにします。新規アカウントはカード登録なしでStudioプランを14日間試すことができ、期間が終わるとFreeプランに切り替わります。料金の詳細は[料金プラン](/jp/mcp-pricing/)にあります。
+AwwtomationのCommonプランは読み取り専用で、接続は2つまでです。有料プランでも、新しく作った接続は読み取り専用から始まり、書き込みはオーナーか管理者が接続ごとにオンにします。新規アカウントはカード登録なしでStudioプランを14日間試すことができ、期間が終わるとCommonプランに切り替わります。料金の詳細は[料金プラン](/jp/mcp-pricing/)にあります。
 
 ## 参考資料
 

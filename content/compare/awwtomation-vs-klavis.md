@@ -24,7 +24,7 @@ faq:
   - q: "Is Klavis AI open source?"
     a: "Yes. The Klavis MCP servers and Strata are open source under the Apache-2.0 license, and you can self-host them with Docker or pipx. The repo is now archived and read-only, so you can fork it but should not expect fixes. Awwtomation is a hosted service and is not open source."
   - q: "Does Awwtomation charge per tool call like Klavis?"
-    a: "No. Klavis meters tool calls, with 500 to 100,000 included per month and per-call overage after that. Awwtomation never meters, bills or caps tool calls on any plan. You pay a flat monthly price, from $0 on Free to $199 on Scale, with Enterprise from $600."
+    a: "No. Klavis meters tool calls, with 500 to 100,000 included per month and per-call overage after that. Awwtomation never meters, bills or caps tool calls on any plan. You pay a flat monthly price, from $0 on Common to $199 on Legendary, with Enterprise from $600."
   - q: "Can Awwtomation replace Klavis inside my own SaaS product?"
     a: "No. Klavis let developers create server instances per user and white-label the OAuth flow. Awwtomation connects your own team's accounts to your own AI clients and is not an embedded integration platform. If your product needs per-user integrations for its customers, look at Nango or Composio instead."
 ---
@@ -90,13 +90,13 @@ A 12-month contract can save up to 20%, and AWS infrastructure costs may apply o
 
 | Plan | Price per month | Workspaces | Connections | Members |
 |---|---|---|---|---|
-| Free | $0 | 1 | 2 | 1 |
-| Starter | $39 | 3 | 15 | 2 |
-| Studio | $89 | 10 | 60 | 8 |
-| Scale | $199 | 25 | 150 | 20 |
+| Common | $0 | 1 | 2 | 1 |
+| Rare | $39 | 3 | 15 | 2 |
+| Epic | $89 | 10 | 60 | 8 |
+| Legendary | $199 | 25 | 150 | 20 |
 | Enterprise | From $600 | Custom | Custom | Custom |
 
-Awwtomation never meters, bills or caps tool calls. Free is read-only, extra connections cost $4 a month, extra workspaces cost $12 a month, and annual billing gives 2 months free. Full limits are on the [pricing page](/pricing/).
+Awwtomation never meters, bills or caps tool calls. Common is read-only, extra connections cost $4 a month, extra workspaces cost $12 a month, and annual billing gives 2 months free. Full limits are on the [pricing page](/pricing/).
 
 **A worked example.** An agent that makes 20,000 tool calls a month on Klavis Pro pays $99 plus 10,000 extra calls at $0.02, or $299 in total. The same calls on any Awwtomation plan cost the plan price and nothing more. On the other hand, Klavis's user-account limits suit apps with many end users, which Awwtomation is not built for.
 
@@ -138,7 +138,7 @@ Klavis handles auth for developers in code. Awwtomation gives a team read and wr
 - Each AI client reaches only the connections you tick when it signs in.
 - Paid connections start read-only. An owner or admin turns on write actions per connection, and each teammate gets No access, Read, or Read and write.
 - Allowed writes run when the model calls them, with no approval step.
-- Scale and Enterprise add an IP allowlist. SSO is on request for Enterprise, and no SOC 2 report is claimed.
+- Legendary and Enterprise add an IP allowlist. SSO is on request for Enterprise, and no SOC 2 report is claimed.
 
 Read the [security overview](/legal/security-overview/) for the full details.
 

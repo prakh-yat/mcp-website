@@ -45,7 +45,7 @@ Zapier MCP wins on app count and automation, and Awwtomation wins on flat pricin
 | How tools load | Curated set first, the rest through tool search | Agentic mode with meta-tools, or managed mode with one tool per action |
 | Billing | Flat plans, tool calls never metered | Zapier tasks: none until January 5, 2027, then 1 per successful call |
 | Free plan | $0, read-only, 2 connections | Zapier Free, 100 tasks a month |
-| First paid plan | Starter, $39 a month | Professional, $19.99 a month billed yearly for 750 tasks |
+| First paid plan | Rare, $39 a month | Professional, $19.99 a month billed yearly for 750 tasks |
 | Workflows and schedules | No | Yes, through Zaps |
 | Transport | Streamable HTTP | Streamable HTTP only |
 | Client sign-in | OAuth, no tokens to paste | OAuth or a long-lived connection token |
@@ -111,25 +111,25 @@ Older comparisons may say each call costs two tasks. That was the rule in Zapier
 
 | Plan | Price a month | Workspaces | Connections | Members | Usage history |
 |---|---|---|---|---|---|
-| Free | $0 | 1 | 2 | 1 | 7 days |
-| Starter | $39 | 3 | 15 | 2 | 90 days |
-| Studio | $89 | 10 | 60 | 8 | 180 days |
-| Scale | $199 | 25 | 150 | 20 | 1 year |
+| Common | $0 | 1 | 2 | 1 | 7 days |
+| Rare | $39 | 3 | 15 | 2 | 90 days |
+| Epic | $89 | 10 | 60 | 8 | 180 days |
+| Legendary | $199 | 25 | 150 | 20 | 1 year |
 | Enterprise | From $600 | Custom | Custom | Custom | Custom |
 
-Free is read-only, and Starter adds write actions. Tool calls are never metered, billed or capped.
+Common is read-only, and Rare adds write actions. Tool calls are never metered, billed or capped.
 
-Extra connections cost $4 a month and extra workspaces $12. Annual billing gives 2 months free, and the 14-day Studio trial needs no card. See [Awwtomation pricing](/pricing/) for the full plan details.
+Extra connections cost $4 a month and extra workspaces $12. Annual billing gives 2 months free, and the 14-day Epic trial needs no card. See [Awwtomation pricing](/pricing/) for the full plan details.
 
 ### Cost at different volumes
 
 These examples use Zapier's yearly prices and the 1-task rule that starts January 5, 2027. They assume no Zaps share the task pool.
 
-- **Up to 100 calls a month:** Zapier Free costs $0. Awwtomation Free is read-only.
-- **750 calls:** Zapier Professional at $19.99 beats Awwtomation Starter at $39.
+- **Up to 100 calls a month:** Zapier Free costs $0. Awwtomation Common is read-only.
+- **750 calls:** Zapier Professional at $19.99 beats Awwtomation Rare at $39.
 - **1,500 calls:** both cost $39 a month.
-- **10,000 calls:** Zapier Professional costs $129. Awwtomation Starter stays at $39.
-- **50,000 calls:** Zapier Professional costs $289. Awwtomation Starter still costs $39 if 15 connections are enough.
+- **10,000 calls:** Zapier Professional costs $129. Awwtomation Rare stays at $39.
+- **50,000 calls:** Zapier Professional costs $289. Awwtomation Rare still costs $39 if 15 connections are enough.
 
 Agents often make several calls to answer one question, so volume climbs faster than people expect. For now, though, Zapier MCP calls cost no tasks, which makes Zapier the cheaper place to experiment until January 5, 2027.
 
@@ -163,7 +163,7 @@ Zapier brings SOC 2 Type II and SAML SSO, while Awwtomation gives finer read and
 - Clients sign in with OAuth 2.1, PKCE and Dynamic Client Registration. Removing a teammate or connection takes effect on the next request.
 - Every connection starts read-only. Owners or admins allow writes per connection and set each teammate to No access, Read, or Read and write.
 - Once writes are on, they run when the model calls them. There is no approval step.
-- Scale and Enterprise add an IP allowlist. SSO is on request for Enterprise, and no SOC 2 report is claimed.
+- Legendary and Enterprise add an IP allowlist. SSO is on request for Enterprise, and no SOC 2 report is claimed.
 
 Read the [Awwtomation security overview](/legal/security-overview/) for detail.
 
@@ -211,7 +211,7 @@ You can run both side by side, so moving is low risk.
 
 - Keep Zaps and niche apps on Zapier while you test.
 - List the apps your prompts call most and check each one in the Awwtomation catalog.
-- Start the 14-day Studio trial, with no card.
+- Start the 14-day Epic trial, with no card.
 - Connect each provider account once. Two Shopify stores means two connections.
 - Add the hosted MCP URL as a custom connector and tick which connections each client may reach. The [setup guides](/setup-guides/) cover each AI client.
 - Rerun your usual prompts, then allow writes on the connections that need them.

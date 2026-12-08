@@ -114,7 +114,7 @@ With Awwtomation, every connected tool is served from `https://app.awwtomation.c
 Before you rely on it, note the limits on both sides:
 
 - On Pro, expect reads only, because OpenAI limits Pro to read and fetch permissions.
-- Awwtomation's Free plan is read-only with two connections. Writes need a paid plan, and an owner or admin turns on Allow write actions per connection.
+- Awwtomation's free Common plan is read-only with two connections. Writes need a paid plan, and an owner or admin turns on Allow write actions per connection.
 - Awwtomation has no approval step for writes. ChatGPT's own confirmation is the check, so read each one before you approve it.
 
 ## How to get ChatGPT to call the right tool
@@ -158,7 +158,7 @@ Start with a built-in app if one covers your tool, and move to a hosted URL when
 
 A vendor's own MCP server is a good middle step when you need one tool that has no app. A hosted URL saves you from adding and maintaining a plugin per vendor.
 
-To try the hosted route, Awwtomation's Free plan includes two read-only connections, and tool calls are not metered on any plan. See [plans and limits](/pricing/) for workspaces and write access. Claude follows different rules, covered in [connecting Claude to business tools](/blog/how-to-connect-claude-to-business-tools/).
+To try the hosted route, Awwtomation's free Common plan includes two read-only connections, and tool calls are not metered on any plan. See [plans and limits](/pricing/) for workspaces and write access. Claude follows different rules, covered in [connecting Claude to business tools](/blog/how-to-connect-claude-to-business-tools/).
 
 ## Sources
 

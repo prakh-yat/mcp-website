@@ -22,7 +22,7 @@ faq:
   - q: "Does Composio MCP work with Claude and Cursor?"
     a: "Composio says its MCP servers work with clients such as Claude Desktop and Cursor. New organizations require an x-api-key header on MCP requests by default, and Composio's docs note that Anthropic's hosted MCP connector cannot send it. Awwtomation uses OAuth sign-in instead, so clients connect without any key to paste."
   - q: "Is Composio SOC 2 compliant?"
-    a: "Yes. Composio says it is SOC 2 Type II attested and ISO/IEC 27001:2022 certified, and its Enterprise plan adds SSO, SCIM and customer-managed keys. Awwtomation does not claim a SOC 2 report. It encrypts provider credentials with AES-256-GCM, never passes them to the AI client, and offers an IP allowlist on Scale and Enterprise."
+    a: "Yes. Composio says it is SOC 2 Type II attested and ISO/IEC 27001:2022 certified, and its Enterprise plan adds SSO, SCIM and customer-managed keys. Awwtomation does not claim a SOC 2 report. It encrypts provider credentials with AES-256-GCM, never passes them to the AI client, and offers an IP allowlist on Legendary and Enterprise."
   - q: "Is Awwtomation a good Composio alternative?"
     a: "It is if your team wants business tools inside Claude, ChatGPT or Cursor without writing code, plus a flat price with tool calls that are never metered. It is not if you are building an agent in code, need triggers, or need Composio's much larger app catalog. Many teams run both in the same AI client."
   - q: "Can I use Awwtomation and Composio together?"
@@ -44,13 +44,13 @@ Composio is the broader developer platform, and Awwtomation is the simpler, flat
 | Catalog | 320+ business tools | 2,000+ apps |
 | How you connect | One hosted MCP URL, added as a custom connector with OAuth sign-in | Python or TypeScript SDK, REST API, or MCP server URLs |
 | Free plan | $0, read-only, 2 connections | Hobby: $0, 100,000 tool calls a month |
-| First paid plan | Starter, $39 a month | Pro, $29 a month with a $29 usage credit |
+| First paid plan | Rare, $39 a month | Pro, $29 a month with a $29 usage credit |
 | Tool call billing | Never metered, billed or capped | $0.0003 per call past 100,000, more on Composio-managed apps |
 | Several accounts of one tool | One connection per account, grouped in workspaces | Per user ID in your code, unlimited connected accounts |
 | Write control | Read-only until an admin allows writes per connection | Allowed tools set when you create an MCP server |
 | Team access | No access, Read, or Read and write per teammate and connection | 3 members on Hobby, unlimited on Pro, SCIM on Enterprise |
 | Triggers | No | Yes, 50,000 trigger events a month on Hobby |
-| IP allowlist | Included on Scale and Enterprise | $0.0001 per call on Pro, included on Enterprise |
+| IP allowlist | Included on Legendary and Enterprise | $0.0001 per call on Pro, included on Enterprise |
 | SSO | On request for Enterprise | Enterprise, over SAML or OIDC |
 | Compliance | No SOC 2 report claimed | SOC 2 Type II and ISO/IEC 27001:2022 |
 
@@ -92,19 +92,19 @@ Awwtomation plans are priced by workspaces, connections and members, never by ca
 
 | Plan | Price a month | Workspaces | Connections | Members | Usage history |
 |---|---|---|---|---|---|
-| Free | $0 | 1 | 2 | 1 | 7 days |
-| Starter | $39 | 3 | 15 | 2 | 90 days |
-| Studio | $89 | 10 | 60 | 8 | 180 days |
-| Scale | $199 | 25 | 150 | 20 | 1 year |
+| Common | $0 | 1 | 2 | 1 | 7 days |
+| Rare | $39 | 3 | 15 | 2 | 90 days |
+| Epic | $89 | 10 | 60 | 8 | 180 days |
+| Legendary | $199 | 25 | 150 | 20 | 1 year |
 | Enterprise | From $600 | Custom | Custom | Custom | Custom |
 
-Free is read-only, and write actions start on Starter. Extra connections cost $4 a month and extra workspaces $12.
+Common is read-only, and write actions start on Rare. Extra connections cost $4 a month and extra workspaces $12.
 
-Annual billing gives 2 months free, and the 14-day Studio trial needs no card. See the [Awwtomation pricing page](/pricing/) for every limit.
+Annual billing gives 2 months free, and the 14-day Epic trial needs no card. See the [Awwtomation pricing page](/pricing/) for every limit.
 
 ### What the difference looks like in practice
 
-- **Light use:** Composio Hobby covers 100,000 calls a month for $0. Awwtomation Free is read-only with 2 connections, so Composio is cheaper here.
+- **Light use:** Composio Hobby covers 100,000 calls a month for $0. Awwtomation Common is read-only with 2 connections, so Composio is cheaper here.
 - **Business apps on managed OAuth:** 50,000 QuickBooks and Google Ads calls a month through Composio-managed apps leaves 30,000 billable calls at $0.01. That is about $300 of usage before the $29 credit.
 - **Heavy use on your own OAuth apps:** 1,000,000 calls a month means 900,000 billable calls at $0.0003, or about $270 a month on Pro before add-ons.
 - **On Awwtomation:** the bill stays at your plan price at any call volume. What moves you up a plan is the number of connections, workspaces and members you need.
@@ -131,9 +131,9 @@ Composio has the stronger compliance record, while Awwtomation gives non-develop
 
 - Provider credentials are encrypted at rest with AES-256-GCM and never passed to the AI client.
 - Clients sign in with OAuth 2.1 and PKCE, and you tick which connections each client may reach. There are no personal access tokens to paste.
-- Free is read-only for everyone. On paid plans, each connection stays read-only until an owner or admin turns on **Allow write actions** for it.
+- Common is read-only for everyone. On paid plans, each connection stays read-only until an owner or admin turns on **Allow write actions** for it.
 - Each teammate gets No access, Read, or Read and write per connection. Once writes are on, they run when the model calls them, with no approval step.
-- Scale and Enterprise add an IP allowlist of up to 50 IPv4 or IPv6 entries or CIDR ranges.
+- Legendary and Enterprise add an IP allowlist of up to 50 IPv4 or IPv6 entries or CIDR ranges.
 
 Sign-in is Google, or email and password with an emailed one-time code. SSO is available on request for Enterprise, and Awwtomation claims no SOC 2 report. The [Awwtomation security overview](/legal/security-overview/) has the detail.
 
@@ -187,7 +187,7 @@ Moving only touches the MCP connections in your AI clients. Agent code that call
 
 - List the apps and accounts your team reaches through Composio MCP in chat clients.
 - Check each one in the Awwtomation catalog before you switch.
-- Start the 14-day Studio trial. No card is needed.
+- Start the 14-day Epic trial. No card is needed.
 - Create a workspace per client or brand, then connect each provider account once.
 - Add the hosted MCP URL to each client and tick the connections it may reach. The [setup guides](/setup-guides/) cover each client.
 - Test with reads, then allow writes on the connections that need them.

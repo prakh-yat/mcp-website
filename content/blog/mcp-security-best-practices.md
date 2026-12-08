@@ -209,9 +209,9 @@ Awwtomation hosts MCP servers for business tools, so some of these controls sit 
 - **Credentials.** Provider credentials are encrypted at rest with AES-256-GCM and never passed to the AI client.
 - **Sign-in.** Clients connect with OAuth 2.1 and PKCE, using protected resource metadata (RFC 9728), authorization server metadata (RFC 8414) and Dynamic Client Registration. There are no personal access tokens to paste.
 - **Per-client reach.** Each client signs in separately, and you tick which connections it may reach.
-- **Read first.** Free is read-only. On paid plans every connection starts read-only, and an owner or admin turns on "Allow write actions" per connection. Teammates get No access, Read, or Read and write per connection.
+- **Read first.** Common is read-only. On paid plans every connection starts read-only, and an owner or admin turns on "Allow write actions" per connection. Teammates get No access, Read, or Read and write per connection.
 - **Fast removal.** Removing a teammate or a connection takes effect on the next request.
-- **Network limits.** Scale and Enterprise plans add an IP allowlist of up to 50 entries.
+- **Network limits.** Legendary and Enterprise plans add an IP allowlist of up to 50 entries.
 
 Where we are weaker, plainly: there is no approval step once writes are on, so keep your client's confirmation prompt enabled. We claim no SOC 2 report, SSO is only on request for Enterprise, and we negotiate MCP revisions up to 2025-11-25, so Client ID Metadata Documents are not yet supported. Read the [security overview](/legal/security-overview/) and the [subprocessor list](/legal/subprocessors/) for detail, and compare plan limits on the [pricing page](/pricing/).
 

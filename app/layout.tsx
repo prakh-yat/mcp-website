@@ -18,7 +18,7 @@ const notoJp = Noto_Sans_JP({ variable: "--font-noto-jp", weight: ["400", "500",
 
 const title = "Awwtomation MCP · Hosted MCP Servers for Business Tools";
 const description =
-  "Connect Shopify, HubSpot, Google Analytics, Stripe and 320+ tools to Claude, ChatGPT and Cursor with one hosted MCP URL. Read-only by default. Free plan.";
+  "Connect Shopify, HubSpot, Google Analytics, Stripe and 320+ tools to Claude, ChatGPT and Cursor with one hosted MCP URL. Read-only by default. Free Common plan.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

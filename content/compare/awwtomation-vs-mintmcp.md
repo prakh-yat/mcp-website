@@ -18,7 +18,7 @@ faq:
   - q: "What is MintMCP?"
     a: "MintMCP is an enterprise gateway that sits between AI agents and the systems they use. It now operates as Mintive. Admins approve MCP servers, bundle tools by role, trace every call to a person and agent, and export logs to a SIEM. It also routes model calls through an LLM gateway and screens tool calls with Mint Guard."
   - q: "Does MintMCP have a free plan or free trial?"
-    a: "MintMCP offers a 14-day free trial with no credit card, but it lists no free plan. To keep using it after the trial, you go through the quote process. Awwtomation has a Free plan at $0 with read-only tools, one workspace and two connections, plus a 14-day Studio trial that needs no card."
+    a: "MintMCP offers a 14-day free trial with no credit card, but it lists no free plan. To keep using it after the trial, you go through the quote process. Awwtomation has a free Common plan at $0 with read-only tools, one workspace and two connections, plus a 14-day Epic trial that needs no card."
   - q: "Is MintMCP SOC 2 compliant?"
     a: "Yes. Mintive, formerly MintMCP, states it is SOC 2 Type II audited and penetration tested, and that it meets HIPAA standards. It also offers US or EU data residency and encryption with your own keys. Awwtomation does not claim a SOC 2 report, so MintMCP is the better pick if your security team requires one."
   - q: "Can MintMCP host my own MCP servers?"
@@ -72,7 +72,7 @@ Both products give AI clients a hosted MCP endpoint. Almost everything else diff
 | Published pricing | Yes, $0 to $199 a month, Enterprise from $600 | No, quote only |
 | How it charges | Flat plan with limits on workspaces, connections and members | Per active AI agent user, plus platform fees |
 | Tool calls | Never metered, billed or capped | Platform fees scale with usage |
-| Free option | Free plan and a 14-day Studio trial, no card | 14-day free trial, no card. No free plan listed |
+| Free option | Common plan and a 14-day Epic trial, no card | 14-day free trial, no card. No free plan listed |
 | Catalog | 320+ business tools | 281 servers in its directory, from a registry of 10,000+ |
 | Your own or STDIO servers | No | Yes, behind SSO and OAuth |
 | Model gateway | No | Yes, with per-team budgets |
@@ -91,17 +91,17 @@ Awwtomation charges a flat, published monthly price, while MintMCP builds each p
 
 | Plan | Price (USD/mo) | Workspaces | Connections | Members | Usage history |
 |---|---|---|---|---|---|
-| Free | $0 | 1 | 2 | 1 | 7 days |
-| Starter | $39 | 3 | 15 | 2 | 90 days |
-| Studio | $89 | 10 | 60 | 8 | 180 days |
-| Scale | $199 | 25 | 150 | 20 | 1 year |
+| Common | $0 | 1 | 2 | 1 | 7 days |
+| Rare | $39 | 3 | 15 | 2 | 90 days |
+| Epic | $89 | 10 | 60 | 8 | 180 days |
+| Legendary | $199 | 25 | 150 | 20 | 1 year |
 | Enterprise | From $600 | Custom | Custom | Custom | Custom |
 
 - Tool calls are never metered, billed or capped, on any plan.
-- Free is read-only. Write actions start on Starter.
+- Common is read-only. Write actions start on Rare.
 - Add-ons cost $4 a month per extra connection and $12 a month per extra workspace.
 - Annual billing gives 2 months free.
-- The 14-day Studio trial needs no card. After it, the account moves to Free, and anything over the Free limits is locked for 90 days, not deleted.
+- The 14-day Epic trial needs no card. After it, the account moves to Free, and anything over the Free limits is locked for 90 days, not deleted.
 
 Every limit is listed on the [Awwtomation pricing page](/pricing/).
 
@@ -155,10 +155,10 @@ MintMCP offers a fuller enterprise security stack, while Awwtomation offers simp
 - Provider credentials are encrypted at rest with AES-256-GCM and never passed to the AI client.
 - Clients sign in with OAuth 2.1 and PKCE, using protected resource metadata (RFC 9728), authorization server metadata (RFC 8414) and Dynamic Client Registration. There are no personal access tokens to paste.
 - Each AI client reaches only the connections you tick when it signs in.
-- Free is read-only for everyone. On paid plans every connection starts read-only, and an owner or admin turns on write actions per connection.
+- Common is read-only for everyone. On paid plans every connection starts read-only, and an owner or admin turns on write actions per connection.
 - Each teammate gets No access, Read, or Read and write per connection. Allowed writes run when the model calls them, with no approval step.
 - Removing a teammate or a connection takes effect on the next request.
-- Scale and Enterprise add an IP allowlist with up to 50 entries. SSO is available on request for Enterprise.
+- Legendary and Enterprise add an IP allowlist with up to 50 entries. SSO is available on request for Enterprise.
 
 For the full picture, read the [security overview](/legal/security-overview/) and the [list of subprocessors](/legal/subprocessors/).
 
@@ -185,7 +185,7 @@ Awwtomation is the better choice when you want business tools in your AI client 
 - **You want writes off by default.** Every paid connection starts read-only until an owner or admin allows writes.
 - **You work in storefronts, ad accounts and books.** Shopify, Klaviyo, Meta Ads, Google Ads and Xero are all in the catalog.
 - **You use several AI clients.** Claude, ChatGPT custom MCP servers, Cursor, Codex, Windsurf and other [supported AI clients](/ai-clients/) connect to the same URL.
-- **You want to start without a sales call.** The Free plan and the 14-day Studio trial need no card.
+- **You want to start without a sales call.** The Common plan and the 14-day Epic trial need no card.
 
 Know the limits too. Awwtomation is a newer brand with less third-party validation. Its catalog is smaller than the largest platforms, and it does not run prompts on a schedule or on triggers.
 

@@ -20,13 +20,14 @@ export type PricingPlan = {
 export const ANNUAL_MONTHS_BILLED = 10;
 
 function annualPerMonth(monthlyUsd: number): number {
-  return Math.round(((monthlyUsd * ANNUAL_MONTHS_BILLED) / 12) * 100) / 100;
+  // Shown as a whole number, rounded down: $32.50 reads $32.
+  return Math.floor((monthlyUsd * ANNUAL_MONTHS_BILLED) / 12);
 }
 
 export const PRICING_PLANS: PricingPlan[] = [
   {
     tier: "FREE",
-    title: "Free",
+    title: "Common",
     monthlyUsd: 0,
     annualMonthlyUsd: 0,
     tagline: "For trying Awwtomation with one live workspace, free for good.",
@@ -42,7 +43,7 @@ export const PRICING_PLANS: PricingPlan[] = [
   },
   {
     tier: "STARTER",
-    title: "Starter",
+    title: "Rare",
     monthlyUsd: 39,
     annualMonthlyUsd: annualPerMonth(39),
     tagline: "For one operator looking after a few accounts.",
@@ -60,11 +61,11 @@ export const PRICING_PLANS: PricingPlan[] = [
   },
   {
     tier: "STUDIO",
-    title: "Studio",
+    title: "Epic",
     monthlyUsd: 89,
     annualMonthlyUsd: annualPerMonth(89),
     tagline: "For a small agency, or a brand with several stores.",
-    inheritsFrom: "Starter",
+    inheritsFrom: "Rare",
     highlight: true,
     features: [
       "10 workspaces",
@@ -78,11 +79,11 @@ export const PRICING_PLANS: PricingPlan[] = [
   },
   {
     tier: "SCALE",
-    title: "Scale",
+    title: "Legendary",
     monthlyUsd: 199,
     annualMonthlyUsd: annualPerMonth(199),
     tagline: "Oversight and control for an agency that keeps growing.",
-    inheritsFrom: "Studio",
+    inheritsFrom: "Epic",
     features: [
       "25 workspaces",
       "150 connections",
@@ -98,7 +99,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     title: "Enterprise",
     fromMonthlyUsd: 600,
     tagline: "Security review, procurement and a scope set with you.",
-    inheritsFrom: "Scale",
+    inheritsFrom: "Legendary",
     features: [
       "Custom workspaces and connections",
       "SSO and audit support",
@@ -129,10 +130,10 @@ export const PRICING_TABLE_TIERS: PricingTableTier[] = [
 ];
 
 export const PRICING_TABLE_TIER_LABELS: Record<PricingTableTier, string> = {
-  FREE: "Free",
-  STARTER: "Starter",
-  STUDIO: "Studio",
-  SCALE: "Scale",
+  FREE: "Common",
+  STARTER: "Rare",
+  STUDIO: "Epic",
+  SCALE: "Legendary",
   ENTERPRISE: "Enterprise"
 };
 
@@ -251,8 +252,8 @@ export const PRICING_TABLE_GROUPS: PricingTableGroup[] = [
       },
       {
         label: "14-day trial, no card",
-        note: "Every new account starts on Studio for 14 days, one trial per email and company domain, then moves to Free.",
-        // The trial is a one-off per account and always runs on Studio, so it
+        note: "Every new account starts on Epic for 14 days, one trial per email and company domain, then moves to Common.",
+        // The trial is a one-off per account and always runs on Epic, so it
         // belongs in one column rather than reading as a perk of every plan.
         values: { FREE: false, STARTER: false, STUDIO: "14 days", SCALE: false, ENTERPRISE: false }
       }
@@ -288,7 +289,7 @@ export const PRICING_TABLE_GROUPS: PricingTableGroup[] = [
       },
       {
         label: "Write actions",
-        note: "Free is read-only: write and destructive tools are not exposed at all. On paid plans a new connection starts read-only until an owner or admin allows write actions on it.",
+        note: "Common is read-only: write and destructive tools are not exposed at all. On paid plans a new connection starts read-only until an owner or admin allows write actions on it.",
         values: PAID_ONLY
       },
       {
@@ -444,17 +445,17 @@ export const PRICING_FAQ = [
   {
     question: "How does the free trial work?",
     answer:
-      "Every new account gets 14 days on Studio with no credit card, one trial per email and company domain. At the end you move to the permanent free plan, which keeps your oldest workspace, its two oldest connections, and read-only tools. Nothing is deleted straight away: anything above those limits is locked for 90 days and comes straight back when you subscribe."
+      "Every new account gets 14 days on Epic with no credit card, one trial per email and company domain. At the end you move to the permanent Common plan, which keeps your oldest workspace, its two oldest connections, and read-only tools. Nothing is deleted straight away: anything above those limits is locked for 90 days and comes straight back when you subscribe."
   },
   {
-    question: "What is on the free plan?",
+    question: "What is on the Common plan?",
     answer:
-      "One workspace, two connections, one member, seven days of usage history, and read-only tools, with the curated set loaded and the rest of the catalog searchable. It runs indefinitely with no card. Write actions start on Starter."
+      "One workspace, two connections, one member, seven days of usage history, and read-only tools, with the curated set loaded and the rest of the catalog searchable. It runs indefinitely with no card. Write actions start on Rare."
   },
   {
     question: "Can I add connections or workspaces without upgrading?",
     answer:
-      "Yes. Extra connections are $4 per month and extra workspaces are $12 per month on Starter, Studio and Scale alike. Capacity you add is available immediately and prorated for the rest of the period."
+      "Yes. Extra connections are $4 per month and extra workspaces are $12 per month on Rare, Epic and Legendary alike. Capacity you add is available immediately and prorated for the rest of the period."
   },
   {
     question: "How does annual billing work?",

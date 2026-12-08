@@ -167,7 +167,7 @@ kintoneはAwwtomation MCPのカタログに入っていません。Awwtomation�
 
 一方、kintoneと並行して[Slack](/jp/slack-mcp/)、[Notion](/jp/notion-mcp/)、[Gmail](/jp/gmail-mcp/)、[Airtable（英語）](/mcp-servers/airtable/)などを使っているなら、それらはAwwtomationの1つのURL（`https://app.awwtomation.com/mcp`）からまとめて呼び出せます。Claude DesktopやClaude Codeには、kintoneのローカルサーバーとAwwtomationを同時に登録しておけます。
 
-Awwtomationはクラウド上で動くサーバーで、AIクライアントはOAuthでサインインし、同意画面でどのコネクタを使わせるかを選びます。接続先サービスの認証情報はAwwtomationのサーバー側で暗号化して保管されるため、kintoneのAPIトークンのように手元の設定ファイルへ書き込む必要はありません。Freeプランは読み取り専用で、2接続まで使えます。詳しくは[料金プラン](/jp/mcp-pricing/)をご覧ください。
+Awwtomationはクラウド上で動くサーバーで、AIクライアントはOAuthでサインインし、同意画面でどのコネクタを使わせるかを選びます。接続先サービスの認証情報はAwwtomationのサーバー側で暗号化して保管されるため、kintoneのAPIトークンのように手元の設定ファイルへ書き込む必要はありません。Commonプランは読み取り専用で、2接続まで使えます。詳しくは[料金プラン](/jp/mcp-pricing/)をご覧ください。
 
 ## 参考資料
 

@@ -1153,3 +1153,57 @@ a.card:hover .link svg { transform: translateX(3px); }
   .hub__wire::after { animation: none; display: none; }
   .hub[data-seen] .hub__client a, .hub[data-seen] .hub__card, .hub[data-seen] .hub__beam { opacity: 1; animation: none; }
 }
+
+/* Home: industries bento (components/home-sections.tsx). Solid tone blocks, no gradients. */
+.bento { display: grid; gap: 12px; grid-template-columns: 1fr; }
+@media (min-width: 760px) { .bento { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1040px) {
+  .bento { grid-template-columns: repeat(6, 1fr); grid-auto-rows: minmax(150px, auto); }
+  .bento__tile--xl { grid-column: span 4; grid-row: span 2; }
+  .bento__tile--tall { grid-column: span 2; grid-row: span 2; }
+  .bento__tile--sm { grid-column: span 2; }
+  .bento__tile--wide { grid-column: span 2; }
+}
+.bento__tile { border-radius: var(--r); overflow: hidden; position: relative; isolation: isolate; }
+.bento__tile::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: linear-gradient(to right, rgb(15 15 15 / 6%) 1px, transparent 1px), linear-gradient(to bottom, rgb(15 15 15 / 6%) 1px, transparent 1px); background-size: 34px 34px; opacity: 0.7; }
+.bento__tile[data-tone="purple"]::before, .bento__tile[data-tone="indigo"]::before, .bento__tile[data-tone="green"]::before { background-image: linear-gradient(to right, rgb(255 255 255 / 8%) 1px, transparent 1px), linear-gradient(to bottom, rgb(255 255 255 / 8%) 1px, transparent 1px); }
+.bento__link { display: flex; flex-direction: column; gap: 12px; height: 100%; padding: clamp(22px, 2.4vw, 32px); color: inherit; transition: transform 0.35s var(--ease); }
+.bento__tile:hover .bento__go { transform: translate(3px, -3px); }
+.bento__kicker { font-family: var(--font-mono, ui-monospace, monospace); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.bento__title { font-family: var(--font-display); font-weight: 900; font-size: clamp(1.35rem, 1.9vw, 1.9rem); line-height: 1.02; letter-spacing: -0.025em; max-width: 22ch; }
+.bento__tile--xl .bento__title { font-size: clamp(1.8rem, 3vw, 2.9rem); }
+.bento__text { font-size: 0.98rem; line-height: 1.5; color: var(--soft); max-width: 52ch; }
+.bento__prompt { display: flex; gap: 10px; align-items: flex-start; padding: 14px 16px; border-radius: 16px; background: rgb(255 255 255 / 0.82); color: var(--ink); font-size: 0.92rem; line-height: 1.45; max-width: 58ch; box-shadow: 0 10px 24px -18px rgb(15 15 15 / 45%); }
+.bento__you { flex: none; padding: 2px 8px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 0.7rem; font-weight: 700; }
+.bento__foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 6px; }
+.bento__logos { display: flex; }
+.bento__logos img { width: 34px; height: 34px; border-radius: 10px; background: #fff; padding: 5px; object-fit: contain; box-shadow: 0 0 0 2px var(--ground, #fff); }
+.bento__logos img + img { margin-left: -8px; }
+.bento__go { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 999px; background: var(--btn); color: var(--btn-on); transition: transform 0.35s var(--ease); }
+
+/* Home: blog resources. A featured ink block and a numbered list of recent guides. */
+.reads { display: grid; gap: 12px; }
+@media (min-width: 1000px) { .reads { grid-template-columns: 1.05fr 1fr; } }
+.reads__lead { border-radius: var(--r); position: relative; overflow: hidden; isolation: isolate; }
+.reads__lead::after { content: ""; position: absolute; right: -60px; bottom: -60px; width: 220px; height: 220px; border-radius: 999px; background: var(--yellow); z-index: -1; }
+.reads__leadlink { display: flex; flex-direction: column; gap: 16px; height: 100%; padding: clamp(26px, 3vw, 40px); color: inherit; }
+.reads__leadtitle { font-family: var(--font-display); font-weight: 900; font-size: clamp(1.7rem, 2.6vw, 2.6rem); line-height: 1.02; letter-spacing: -0.03em; max-width: 20ch; }
+.reads__leadtext { color: var(--soft); font-size: 1rem; line-height: 1.55; max-width: 48ch; }
+.reads__cta { margin-top: auto; align-self: flex-start; padding: 10px 18px; border-radius: 999px; background: var(--yellow); color: var(--ink); font-weight: 700; font-size: 0.92rem; transition: transform 0.3s var(--ease); }
+.reads__leadlink:hover .reads__cta { transform: translateX(4px); }
+.reads__list { display: grid; gap: 10px; }
+.reads__item { display: flex; gap: 16px; align-items: flex-start; padding: 18px 20px; border-radius: var(--r); background: #fff; box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); transition: transform 0.3s var(--ease), box-shadow 0.3s; }
+.reads__item:hover { transform: translateX(4px); box-shadow: inset 0 0 0 1px var(--line-2), var(--shadow); }
+.reads__num { font-family: var(--font-display); font-weight: 900; font-size: 1.6rem; line-height: 1; letter-spacing: -0.03em; color: var(--purple); min-width: 2ch; }
+.reads__body { display: grid; gap: 6px; }
+.reads__title { font-weight: 700; font-size: 1.02rem; line-height: 1.3; }
+.reads__meta { font-size: 0.8rem; color: var(--mute); }
+.reads__lead .reads__meta { color: var(--soft); }
+.reads__tag { justify-self: start; align-self: flex-start; padding: 3px 10px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.02em; color: var(--ink); background: var(--fog); }
+.reads__tag[data-tag="yellow"] { background: var(--yellow); }
+.reads__tag[data-tag="lavender"] { background: var(--lavender); }
+.reads__tag[data-tag="sky"] { background: var(--sky); }
+.reads__tag[data-tag="sage"] { background: #d6e6da; }
+.reads__tag[data-tag="magenta"] { background: #fdd2fc; }
+.reads__tag[data-tag="orange"] { background: #ffd8c7; }
+@media (prefers-reduced-motion: reduce) { .bento__go, .reads__cta, .reads__item { transition: none; } }

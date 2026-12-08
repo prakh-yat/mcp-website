@@ -106,11 +106,11 @@ const NOTE: Record<string, string> = {
   "Pooled account-wide, spread across workspaces however you like.": "アカウント全体で共有し、ワークスペースに自由に割り振れます。",
   "Not metered, not billed, and not capped on any plan.": "どのプランでも計測・課金・上限の対象外です。",
   "Pay for 10 months, get 12.": "10か月分の料金で12か月使えます。",
-  "Every new account starts on Studio for 14 days, one trial per email and company domain, then moves to Free.": "新しいアカウントはすべてStudioで14日間始まります。トライアルはメールアドレスと会社のドメインごとに1回で、終了後はFreeに移ります。",
+  "Every new account starts on Epic for 14 days, one trial per email and company domain, then moves to Common.": "新しいアカウントはすべてStudioで14日間始まります。トライアルはメールアドレスと会社のドメインごとに1回で、終了後はCommonに移ります。",
   "Nothing to deploy, host, or keep running.": "デプロイやホスティング、稼働の維持は不要です。",
   "Every operation a provider supports stays reachable, not just the curated set.": "厳選セットだけでなく、提供元が対応するすべての操作を使えます。",
   "The owner loads every tool up front for a chosen teammate and connection.": "オーナーが、選んだメンバーと接続にすべてのツールを最初から読み込ませます。",
-  "Free is read-only: write and destructive tools are not exposed at all. On paid plans a new connection starts read-only until an owner or admin allows write actions on it.": "Freeは読み取り専用で、書き込みや削除のツールは一切表示されません。有料プランでも、新しい接続はオーナーか管理者が書き込みを許可するまで読み取り専用です。",
+  "Common is read-only: write and destructive tools are not exposed at all. On paid plans a new connection starts read-only until an owner or admin allows write actions on it.": "Commonは読み取り専用で、書き込みや削除のツールは一切表示されません。有料プランでも、新しい接続はオーナーか管理者が書き込みを許可するまで読み取り専用です。",
   "Load only the tools the current task needs.": "いまの作業に必要なツールだけを読み込みます。",
   "Each account for the same provider needs its own workspace.": "同じサービスのアカウントは、1つずつ別のワークスペースに接続します。",
   "Claude, ChatGPT, Cursor, Codex, Windsurf, Zed, Cline, and more.": "Claude、ChatGPT、Cursor、Codex、Windsurf、Zed、Clineなど。",
@@ -183,15 +183,15 @@ const FAQ: Record<string, { q: string; a: string }> = {
   },
   "How does the free trial work?": {
     q: "無料トライアルはどのような仕組みですか？",
-    a: "新しいアカウントはすべて、クレジットカードなしでStudioを14日間使えます。トライアルはメールアドレスと会社のドメインごとに1回です。終了後は無期限のFreeプランに移り、最も古いワークスペースと、その中で最も古い2つの接続、読み取り専用のツールが残ります。すぐに削除されるものはありません。上限を超えた分は90日間ロックされ、有料プランに申し込むとそのまま戻ります。"
+    a: "新しいアカウントはすべて、クレジットカードなしでStudioを14日間使えます。トライアルはメールアドレスと会社のドメインごとに1回です。終了後は無期限のCommonプランに移り、最も古いワークスペースと、その中で最も古い2つの接続、読み取り専用のツールが残ります。すぐに削除されるものはありません。上限を超えた分は90日間ロックされ、有料プランに申し込むとそのまま戻ります。"
   },
-  "What is on the free plan?": {
-    q: "Freeプランでは何が使えますか？",
+  "What is on the Common plan?": {
+    q: "Commonプランでは何が使えますか？",
     a: "ワークスペース1つ、接続2つ、メンバー1人、7日間の利用履歴、読み取り専用のツールです。厳選セットが読み込まれ、それ以外のカタログも検索できます。カードは不要で、期限もありません。書き込み操作はStarterから使えます。"
   },
   "Can I add connections or workspaces without upgrading?": {
     q: "プランを上げずに接続やワークスペースを増やせますか？",
-    a: "はい。Starter、Studio、Scaleのどれでも、接続は1つ$4/月、ワークスペースは1つ$12/月で追加できます。追加した分はすぐに使え、料金は残りの期間に応じて日割りになります。"
+    a: "はい。Rare、Epic、Scaleのどれでも、接続は1つ$4/月、ワークスペースは1つ$12/月で追加できます。追加した分はすぐに使え、料金は残りの期間に応じて日割りになります。"
   },
   "How does annual billing work?": {
     q: "年払いはどのような仕組みですか？",

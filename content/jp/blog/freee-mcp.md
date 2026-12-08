@@ -66,7 +66,7 @@ Claudeでは、コネクタディレクトリからfreeeを選ぶのがもっと
 2. 「接続」を押すとfreeeのログイン画面に移るので、サインインしてアクセスを認めます。
 3. 会話で使うときは、入力欄の「+」からコネクタのメニューを開いてfreeeを有効にします。
 
-ディレクトリ経由で入れたfreeeは、Freeプランに設けられたカスタムコネクタ1つの上限には数えられません。
+ディレクトリ経由で入れたfreeeは、Commonプランに設けられたカスタムコネクタ1つの上限には数えられません。
 
 ディレクトリを通さずURLで登録したいときは、「コネクタ」画面の「+」から「カスタムコネクタを追加」を選び、名前を`freee`、URLを`https://mcp.freee.co.jp/mcp`として保存します。続けて連携ボタンを押し、freee側での認可を済ませます。
 
@@ -156,9 +156,9 @@ freee-mcpのツールは、操作の土台を整えるものと、freee APIを�
 
 Awwtomation MCPのカタログにfreeeは含まれていないため、freeeへの接続は前述の公式サーバーで行ってください。Awwtomationで扱える会計ソフトは[QuickBooks（英語）](/mcp-servers/quickbooks/)、[Xero（英語）](/mcp-servers/xero/)、MYOB、FreshBooks、Sage、Zoho Books、Waveです。会計事務所での活用例は[会計・記帳業務向けのページ（英語）](/industries/accounting/)にあります。
 
-freeeと、それ以外の業務ツールを同じAIから使いたい場合は、freeeの公式サーバーに加えてAwwtomationのURL（`https://app.awwtomation.com/mcp`）も登録します。Awwtomationは[Slack](/jp/slack-mcp/)、[Notion](/jp/notion-mcp/)、[HubSpot](/jp/hubspot-mcp/)をはじめ320を超えるビジネスツールを1本のURLにまとめており、AIクライアントからはOAuthでサインインするだけで使えます。ClaudeのFreeプランでも、freeeをディレクトリから、Awwtomationをカスタムコネクタの1枠で追加すれば両方を並べられます。
+freeeと、それ以外の業務ツールを同じAIから使いたい場合は、freeeの公式サーバーに加えてAwwtomationのURL（`https://app.awwtomation.com/mcp`）も登録します。Awwtomationは[Slack](/jp/slack-mcp/)、[Notion](/jp/notion-mcp/)、[HubSpot](/jp/hubspot-mcp/)をはじめ320を超えるビジネスツールを1本のURLにまとめており、AIクライアントからはOAuthでサインインするだけで使えます。ClaudeのCommonプランでも、freeeをディレクトリから、Awwtomationをカスタムコネクタの1枠で追加すれば両方を並べられます。
 
-料金面では、AwwtomationのFreeプランが読み取り専用で2接続まで使えます。新規登録時にはStudioプランをカード不要で14日間試せます。プランごとの違いは[料金プラン](/jp/mcp-pricing/)で確認できます。
+料金面では、AwwtomationのCommonプランが読み取り専用で2接続まで使えます。新規登録時にはStudioプランをカード不要で14日間試せます。プランごとの違いは[料金プラン](/jp/mcp-pricing/)で確認できます。
 
 ## 参考資料
 

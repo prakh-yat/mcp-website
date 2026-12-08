@@ -178,7 +178,7 @@ Most bad answers trace back to a vague prompt or an unchecked number, not to the
 
 Start with one report you already build by hand, connect only the tools it needs, and stay read-only until the answers match your own. Then add a second use case.
 
-Awwtomation hosts MCP servers for 320+ business tools, including Meta Ads, Google Ads, GA4, Search Console, Klaviyo, HubSpot and Buffer. The Free plan is read-only with 2 connections, which covers most of the reads above. On paid plans, each connection starts read-only until an owner or admin allows writes, and tool calls are never metered. Compare [plans and pricing](/pricing/), or use the [setup guides](/setup-guides/) to connect your AI client.
+Awwtomation hosts MCP servers for 320+ business tools, including Meta Ads, Google Ads, GA4, Search Console, Klaviyo, HubSpot and Buffer. The free Common plan is read-only with 2 connections, which covers most of the reads above. On paid plans, each connection starts read-only until an owner or admin allows writes, and tool calls are never metered. Compare [plans and pricing](/pricing/), or use the [setup guides](/setup-guides/) to connect your AI client.
 
 ## Sources
 

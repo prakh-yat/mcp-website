@@ -127,7 +127,7 @@ In Claude Code, the same URL takes one command: `claude mcp add --transport http
 Know the limits before you choose this route:
 
 - On Claude Free, the hosted URL takes your one custom connector, but that slot then covers every tool behind it.
-- Awwtomation's Free plan is read-only with two connections. Write actions need a paid plan, and an owner or admin turns on Allow write actions for each connection.
+- Awwtomation's free Common plan is read-only with two connections. Write actions need a paid plan, and an owner or admin turns on Allow write actions for each connection.
 - Once writes are allowed, they run when Claude calls them. Awwtomation has no approval step, so keep Claude's own approval prompts for write tools.
 - It is not a workflow builder. Nothing runs on a schedule, and a tool runs only when Claude calls it in a chat.
 
@@ -185,7 +185,7 @@ Choose the directory when one or two listed connectors cover your work, and a ho
 
 A vendor's own server is the right call when you want that vendor's exact tools and support, as with Microsoft's server for ad reporting. A hosted URL saves you from managing a connector per vendor, and it fits Claude Free's single slot.
 
-To try the hosted route, Awwtomation's Free plan includes two read-only connections, and tool calls are not metered on any plan. [Compare plans and limits](/pricing/) for workspaces, connections and write access.
+To try the hosted route, Awwtomation's free Common plan includes two read-only connections, and tool calls are not metered on any plan. [Compare plans and limits](/pricing/) for workspaces, connections and write access.
 
 Using ChatGPT too? [Adding an MCP connector to ChatGPT](/blog/how-to-connect-chatgpt-to-business-tools/) follows different plan rules.
 

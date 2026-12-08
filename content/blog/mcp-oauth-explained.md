@@ -201,10 +201,10 @@ For a person, the flow is short. You sign in to Awwtomation with Google, or with
 
 - Provider credentials, such as those for Shopify or Xero, are encrypted at rest with AES-256-GCM and never passed to the AI client.
 - Removing a teammate or a connection takes effect on the next request.
-- The Free plan is read-only. On paid plans every connection starts read-only, and an owner or admin turns on "Allow write actions" per connection.
+- The free Common plan is read-only. On paid plans every connection starts read-only, and an owner or admin turns on "Allow write actions" per connection.
 - Each teammate can have No access, Read, or Read and write on each connection.
 - Once writes are allowed, they run when the model calls them, with no extra approval step, so turn them on deliberately.
-- Scale and Enterprise add an IP allowlist of up to 50 IPv4 or IPv6 entries or CIDR ranges.
+- Legendary and Enterprise add an IP allowlist of up to 50 IPv4 or IPv6 entries or CIDR ranges.
 
 Read the [security overview](/legal/security-overview/) and the [list of subprocessors](/legal/subprocessors/) for detail. Compare plans on the [pricing page](/pricing/), or pick your AI client in the [setup guides](/setup-guides/).
 

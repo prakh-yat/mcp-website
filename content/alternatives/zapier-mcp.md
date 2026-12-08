@@ -135,7 +135,7 @@ Zapier MCP has no price of its own. Every successful tool call draws on the task
 
 | Plan | Billed yearly | Billed monthly | Tasks a month | Users |
 |---|---|---|---|---|
-| Free | $0 | $0 | 100 | 1 |
+| Common | $0 | $0 | 100 | 1 |
 | Professional | $19.99/mo | $29.99/mo | 750 | 1 |
 | Team | $69/mo | $103.50/mo | 2,000 | 25 |
 | Enterprise | Custom | Custom | Custom | Unlimited |
@@ -161,7 +161,7 @@ Assume 20 people each make about 500 tool calls a month, or roughly 25 per worki
 
 | Tool | Plan that fits | Monthly cost | Trade-off |
 |---|---|---|---|
-| Awwtomation MCP | Scale | $199, or $1,990 a year billed annually | 20 members, 150 connections; calls not metered |
+| Awwtomation MCP | Legendary | $199, or $1,990 a year billed annually | 20 members, 150 connections; calls not metered |
 | Zapier MCP | Team, 10,000 tasks | $169 billed yearly, $253.50 monthly | From January 5, 2027; Zaps share the pool |
 | Arcade | Team | About $125 | $25 fee plus $0.01 per call; a developer sets it up |
 | n8n Cloud | Pro, billed yearly | €50 | Fits if each call runs one workflow; you build them all |

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Btn, Check, Close, Faq, Head, JsonLd, Mark, StartBtn, TextLink } from "@/components/ui";
 import { Plans } from "@/components/pricing";
 import { ClientHub, FeaturePin, FloatLogos, HeroChat, LogoStrip, type ChatStep } from "@/components/home";
+import { BlogResources, IndustriesBento } from "@/components/home-sections";
 import { aiClient, servers } from "@/lib/data";
 import { faqLd, meta } from "@/lib/seo";
 
@@ -197,7 +198,7 @@ export default function Home() {
     },
     {
       title: "Only from networks you trust",
-      body: "On Scale and Enterprise, limit access to the office, a VPN or a build server. Requests from any other address are refused before they reach a tool.",
+      body: "On Legendary and Enterprise, limit access to the office, a VPN or a build server. Requests from any other address are refused before they reach a tool.",
       visual: (
         <div className="mini">
           <p className="mini__h">Allowed networks</p>
@@ -236,7 +237,7 @@ export default function Home() {
           </div>
           <p className="fact">
             <span className="row" style={{ gap: 6 }}>
-              <Check /> Free plan with two connections
+              <Check /> Free Common plan with two connections
             </span>
             <span className="row" style={{ gap: 6 }}>
               <Check /> Nothing to install or host
@@ -298,6 +299,10 @@ export default function Home() {
           <StartBtn label="Connect your AI" />
         </div>
       </section>
+
+      <IndustriesBento />
+
+      <BlogResources />
 
       <section className="sec wrap" data-tone="fog" aria-labelledby="price-title" id="pricing">
         <div className="head--row">

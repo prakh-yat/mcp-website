@@ -162,7 +162,7 @@ Awwtomation MCPにはNotebookLM（Gemini Notebook）のコネクタがありま�
 
 役に立つのは、ノートブックに入れる前の資料を扱う場面です。[連携一覧](/jp/mcp-integration/)には、資料の置き場所になりやすい[Googleドライブ（英語）](/mcp-servers/google-drive/)、[Googleドキュメント（英語）](/mcp-servers/google-docs/)、[Notion](/jp/notion-mcp/)が入っています。GoogleドライブとGoogleドキュメントは自社のGoogle CloudのOAuthクライアントを使って、Notionはインテグレーションのシークレットを使って接続します。これらの認証情報はAwwtomationのサーバー側で暗号化して保管され、AIクライアントの側は`https://app.awwtomation.com/mcp`というURLにOAuthでサインインするだけで済みます。
 
-1つのAIクライアントに、Googleの公式MCPサーバーとAwwtomationの両方を登録して使い分けることもできます。まず試すなら、0ドルのFreeプランで2つまで接続でき、この段階では読み取りだけが許可されます。ほかのプランは[料金プラン](/jp/mcp-pricing/)で確認できます。
+1つのAIクライアントに、Googleの公式MCPサーバーとAwwtomationの両方を登録して使い分けることもできます。まず試すなら、0ドルのCommonプランで2つまで接続でき、この段階では読み取りだけが許可されます。ほかのプランは[料金プラン](/jp/mcp-pricing/)で確認できます。
 
 ## 参考資料
 

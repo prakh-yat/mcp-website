@@ -165,7 +165,7 @@ Awwtomation MCPのカタログにAWSは入っていないため、Awwtomationか
 
 AWS以外の開発基盤であれば話は別で、[Cloudflare（英語）](/mcp-servers/cloudflare/)、[Vercel（英語）](/mcp-servers/vercel/)、[Supabase（英語）](/mcp-servers/supabase/)、[GitHub](/jp/github-mcp/)にはAwwtomationのコネクタがあります。Awwtomationは`https://app.awwtomation.com/mcp`という1つのURLで提供されるリモートのサーバーで、AIクライアントからOAuthでサインインします。AWS MCP Serverと並べて、Claude Codeなど同じクライアントに両方登録してかまいません。
 
-権限の考え方はIAMに近いものがあります。Freeプランは読み取り専用で、有料プランでも新しい接続は読み取り専用から始まり、書き込みはオーナーか管理者が接続ごとに有効にします。さらにチームメンバーごと・接続ごとに「アクセスなし」「読み取り」「読み書き」を割り当てられ、Scale以上のプランではIPアドレスの許可リストも使えます。プランの比較は[料金プラン](/jp/mcp-pricing/)にあります。
+権限の考え方はIAMに近いものがあります。Commonプランは読み取り専用で、有料プランでも新しい接続は読み取り専用から始まり、書き込みはオーナーか管理者が接続ごとに有効にします。さらにチームメンバーごと・接続ごとに「アクセスなし」「読み取り」「読み書き」を割り当てられ、Scale以上のプランではIPアドレスの許可リストも使えます。プランの比較は[料金プラン](/jp/mcp-pricing/)にあります。
 
 ## 参考資料
 

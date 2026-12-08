@@ -21,11 +21,11 @@ faq:
   - q: "How does the AI know which account to use?"
     a: "It reads the labels. A multi-account server can offer a tool that lists every connection the client can reach, with its workspace and name. The model matches your wording to those labels, so name workspaces the way you speak, such as Acme US, and say the account in each request."
   - q: "Can different teammates see different client accounts?"
-    a: "In Awwtomation, yes, on paid plans. Each teammate gets access per workspace and is set to No access, Read, or Read and write for each connection. Each AI client also reaches only the connections ticked when it signed in. The Free plan has one workspace and one member."
+    a: "In Awwtomation, yes, on paid plans. Each teammate gets access per workspace and is set to No access, Read, or Read and write for each connection. Each AI client also reaches only the connections ticked when it signed in. The free Common plan has one workspace and one member."
   - q: "Do I need a separate MCP URL for each store or client?"
     a: "Not with Awwtomation. Every connection in every workspace sits behind one hosted MCP URL, and each AI client reaches only the connections you tick when it signs in. With single-account connectors, you usually add one connector per vendor and switch accounts inside it, which can mean a new authorization each time."
   - q: "Does adding more accounts raise the cost per tool call?"
-    a: "Not on Awwtomation. Tool calls are never metered, billed or capped on any plan, so cost depends on workspaces and connections instead. Starter at $39 a month includes 3 workspaces and 15 connections, and extra connections cost $4 a month each. Count your accounts before you pick a plan."
+    a: "Not on Awwtomation. Tool calls are never metered, billed or capped on any plan, so cost depends on workspaces and connections instead. Rare at $39 a month includes 3 workspaces and 15 connections, and extra connections cost $4 a month each. Count your accounts before you pick a plan."
 ---
 One store, one CRM and one ad account is the easy case for MCP. It gets harder when you run three Shopify stores, or an agency with twenty clients who each have their own Google Ads, Klaviyo and GA4.
 
@@ -117,7 +117,7 @@ Awwtomation keeps every provider account as its own connection inside a workspac
 - Connect each provider account once, so two stores on the [Shopify MCP server](/mcp-servers/shopify/) are two connections.
 - When an AI client signs in, you tick which connections it may reach. A `list_connections` tool shows the model what it was granted.
 - On paid plans, each teammate gets access per workspace and is set to No access, Read, or Read and write per connection.
-- Every connection starts read-only. An owner or admin turns on Allow write actions per connection, and the Free plan stays read-only.
+- Every connection starts read-only. An owner or admin turns on Allow write actions per connection, and the free Common plan stays read-only.
 - Removing a teammate or a connection takes effect on the next request.
 
 There are two limits to weigh. Once writes are allowed, they run when the model calls them, with no approval step. And Free has one workspace and one member, so multi-client setups start on a paid plan.
@@ -159,15 +159,15 @@ On Awwtomation you pay for workspaces and connections, not usage, because tool c
 
 | Plan | Price per month | Workspaces | Connections | Members |
 |---|---|---|---|---|
-| Free | $0 | 1 | 2 | 1 |
-| Starter | $39 | 3 | 15 | 2 |
-| Studio | $89 | 10 | 60 | 8 |
-| Scale | $199 | 25 | 150 | 20 |
+| Common | $0 | 1 | 2 | 1 |
+| Rare | $39 | 3 | 15 | 2 |
+| Epic | $89 | 10 | 60 | 8 |
+| Legendary | $199 | 25 | 150 | 20 |
 | Enterprise | From $600 | Custom | Custom | Custom |
 
 Extra connections cost $4 a month, and extra workspaces cost $12 a month. Annual billing gives two months free.
 
-Count before you choose. An agency with eight clients on three tools each needs eight workspaces and twenty-four connections, which fits Studio. See [plans and limits](/pricing/) for the full comparison.
+Count before you choose. An agency with eight clients on three tools each needs eight workspaces and twenty-four connections, which fits Epic. See [plans and limits](/pricing/) for the full comparison.
 
 Awwtomation is not a workflow tool, so nothing runs on a schedule, and its catalog is smaller than the biggest automation platforms. The [checklist for choosing an MCP provider](/blog/how-to-choose-an-mcp-provider/) covers what else to weigh.
 

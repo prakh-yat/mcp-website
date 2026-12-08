@@ -153,7 +153,7 @@ Know the limits before you choose it:
 - **No approval step.** Once writes are allowed on a connection, they run when the model calls them. Any confirmation comes from your AI client.
 - **A smaller catalog than Zapier.** Our [Awwtomation vs Zapier MCP](/compare/awwtomation-vs-zapier-mcp/) comparison covers the trade-offs.
 
-Where it helps is access control. Free is read-only for everyone. On paid plans, each connection starts read-only until an owner or admin turns on write actions. Each teammate can also be set to no access, read, or read and write per connection.
+Where it helps is access control. Common is read-only for everyone. On paid plans, each connection starts read-only until an owner or admin turns on write actions. Each teammate can also be set to no access, read, or read and write per connection.
 
 ## How to keep AI changes safe
 
@@ -182,7 +182,7 @@ For AI tools beyond automation, see our roundup of the [best AI marketing tools]
 
 ## Start with the split, not the tool
 
-Keep customer journeys in Klaviyo or HubSpot and cross-app jobs in Zapier, Make or n8n. Then add an assistant for the questions in between. Awwtomation's Free plan gives you 2 read-only connections to test that last part, and tool calls are never metered on any plan. See [plans and pricing](/pricing/).
+Keep customer journeys in Klaviyo or HubSpot and cross-app jobs in Zapier, Make or n8n. Then add an assistant for the questions in between. Awwtomation's free Common plan gives you 2 read-only connections to test that last part, and tool calls are never metered on any plan. See [plans and pricing](/pricing/).
 
 ## Sources
 

@@ -26,7 +26,7 @@ faq:
   - q: "Can I use Nango and Awwtomation together?"
     a: "Yes. A SaaS team could use Nango for the integrations its customers use, and Awwtomation so its own staff can use Claude, ChatGPT or Cursor with internal tools such as Shopify, HubSpot or Xero. Each tool then does the job it was built for, and neither gets in the way of the other."
   - q: "Does Awwtomation charge per tool call?"
-    a: "No. Awwtomation never meters, bills or caps tool calls on any plan. You pay a flat monthly price, from $0 on Free to $199 on Scale, with Enterprise from $600. Nango, by contrast, bills compute time for tool calls, syncs and webhooks, plus each connection and data egress."
+    a: "No. Awwtomation never meters, bills or caps tool calls on any plan. You pay a flat monthly price, from $0 on Common to $199 on Legendary, with Enterprise from $600. Nango, by contrast, bills compute time for tool calls, syncs and webhooks, plus each connection and data egress."
 ---
 
 Nango gives developers auth, a request proxy, syncs and ready-made tools for 1,600+ APIs, and it serves MCP through agent sessions. Awwtomation MCP hosts business tools behind one URL for a team's own AI clients. Most searches for a Nango alternative come from one of those two camps, so this guide starts by telling them apart.
@@ -78,7 +78,7 @@ Nango charges for usage across your customers' connections, while Awwtomation ch
 
 | Plan | Price | What you get |
 |---|---|---|
-| Free | $0 a month | Auth for APIs and MCP, tools and syncs, within 10 connections, 10 compute hours and 10 GB of transfer. Hard caps reset monthly |
+| Common | $0 a month | Auth for APIs and MCP, tools and syncs, within 10 connections, 10 compute hours and 10 GB of transfer. Hard caps reset monthly |
 | Pay-as-you-go | $50 a month | $50 in usage credits each month, then usage rates |
 | Enterprise | Custom | Commitment discounts, self-hosting or BYOC, MSA and SLA |
 
@@ -97,13 +97,13 @@ Enterprise commitments can cut the connection rate to $0.01 per month at scale. 
 
 | Plan | Price (USD/mo) | Workspaces | Connections | Members |
 |---|---|---|---|---|
-| Free | $0 | 1 | 2 | 1 |
-| Starter | $39 | 3 | 15 | 2 |
-| Studio | $89 | 10 | 60 | 8 |
-| Scale | $199 | 25 | 150 | 20 |
+| Common | $0 | 1 | 2 | 1 |
+| Rare | $39 | 3 | 15 | 2 |
+| Epic | $89 | 10 | 60 | 8 |
+| Legendary | $199 | 25 | 150 | 20 |
 | Enterprise | From $600 | Custom | Custom | Custom |
 
-Tool calls are never metered, billed or capped on any plan. Free is read-only, add-ons cost $4 a month per connection and $12 a month per workspace, and annual billing gives 2 months free. See the [Awwtomation pricing page](/pricing/).
+Tool calls are never metered, billed or capped on any plan. Common is read-only, add-ons cost $4 a month per connection and $12 a month per workspace, and annual billing gives 2 months free. See the [Awwtomation pricing page](/pricing/).
 
 **The core difference:** Nango's bill grows with your customers and their usage. Awwtomation's bill stays flat for your own team, however many calls your agents make.
 
@@ -151,7 +151,7 @@ Nango scopes access per agent session inside your product. Awwtomation scopes it
 - Each AI client reaches only the connections you tick when it signs in.
 - Paid connections start read-only. An owner or admin turns on write actions per connection, and each teammate gets No access, Read, or Read and write.
 - Allowed writes run when the model calls them, with no approval step.
-- Removing a teammate takes effect on the next request. Scale and Enterprise add an IP allowlist, and SSO is available on request for Enterprise.
+- Removing a teammate takes effect on the next request. Legendary and Enterprise add an IP allowlist, and SSO is available on request for Enterprise.
 
 Awwtomation claims no SOC 2 report. Read the [security overview](/legal/security-overview/) for the full controls.
 

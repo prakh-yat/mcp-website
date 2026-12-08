@@ -46,7 +46,7 @@ Pipedream is the bigger, code-first platform, and Awwtomation is the no-build op
 | Code steps | None | Node.js, Python, Go and Bash |
 | Triggers and schedules | None | HTTP, schedule, app events, email and RSS |
 | Free plan | $0, read-only, 2 connections | Daily credit cap, Connect in development only |
-| First paid plan | Starter, $39 a month | Basic, $29 a month billed yearly or $45 monthly (September 2026) |
+| First paid plan | Rare, $39 a month | Basic, $29 a month billed yearly or $45 monthly (September 2026) |
 | Usage billing | Tool calls never metered | 1 credit per 30 seconds of compute at 256MB |
 | End-user billing | Not applicable | Unique external users on Connect |
 | Several accounts of one tool | One connection per account, grouped in workspaces | Per external user, managed in your code |
@@ -91,19 +91,19 @@ Pipedream bills by compute credits, and by end users on Connect, while Awwtomati
 
 | Plan | Price a month | Workspaces | Connections | Members | Usage history |
 |---|---|---|---|---|---|
-| Free | $0 | 1 | 2 | 1 | 7 days |
-| Starter | $39 | 3 | 15 | 2 | 90 days |
-| Studio | $89 | 10 | 60 | 8 | 180 days |
-| Scale | $199 | 25 | 150 | 20 | 1 year |
+| Common | $0 | 1 | 2 | 1 | 7 days |
+| Rare | $39 | 3 | 15 | 2 | 90 days |
+| Epic | $89 | 10 | 60 | 8 | 180 days |
+| Legendary | $199 | 25 | 150 | 20 | 1 year |
 | Enterprise | From $600 | Custom | Custom | Custom | Custom |
 
-Free is read-only, and write actions start on Starter. Tool calls are never metered, billed or capped on any plan.
+Common is read-only, and write actions start on Rare. Tool calls are never metered, billed or capped on any plan.
 
-Extra connections cost $4 a month and extra workspaces $12. Annual billing gives 2 months free, and the 14-day Studio trial needs no card. The [Awwtomation pricing page](/pricing/) lists every limit.
+Extra connections cost $4 a month and extra workspaces $12. Annual billing gives 2 months free, and the 14-day Epic trial needs no card. The [Awwtomation pricing page](/pricing/) lists every limit.
 
 ### What this means in practice
 
-- **Solo use:** Pipedream's personal MCP is free, while Awwtomation Free is read-only. Pipedream wins here.
+- **Solo use:** Pipedream's personal MCP is free, while Awwtomation Common is read-only. Pipedream wins here.
 - **A team sharing client accounts:** Awwtomation keeps shared connections in workspaces with per-member access, on one flat bill. Pipedream's free MCP is for personal use.
 - **Building for your own users:** Pipedream Connect is the right tool, billed on credits and external users. Awwtomation does not offer embedded sign-in.
 - **Heavy daily use in AI clients:** Awwtomation's bill does not change with call volume. On Pipedream, costs follow compute and, on Connect, user counts.
@@ -138,7 +138,7 @@ Pipedream offers more compliance options, while Awwtomation gives non-developers
 - Clients sign in with OAuth 2.1 and PKCE, and you tick which connections each client may reach. No personal access tokens are involved.
 - Every connection starts read-only until an owner or admin allows writes for it. Each teammate gets No access, Read, or Read and write per connection.
 - Once writes are on, they run when the model calls them. There is no approval step.
-- Scale and Enterprise add an IP allowlist. SSO is on request for Enterprise, and no SOC 2 report is claimed.
+- Legendary and Enterprise add an IP allowlist. SSO is on request for Enterprise, and no SOC 2 report is claimed.
 
 Read the [Awwtomation security overview](/legal/security-overview/) for detail.
 
@@ -192,7 +192,7 @@ Moving only changes how your AI clients reach business tools. Workflows and Conn
 
 - List the apps you reach through Pipedream MCP and the tools your prompts rely on.
 - Check each one in the Awwtomation catalog.
-- Start the 14-day Studio trial. No card is needed.
+- Start the 14-day Epic trial. No card is needed.
 - Create a workspace per client or brand and connect each provider account once.
 - Add the hosted MCP URL to your client and tick the connections it may reach. The [setup guides](/setup-guides/) cover each client.
 - Run the same prompts side by side before you switch off Pipedream MCP.

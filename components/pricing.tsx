@@ -14,7 +14,8 @@ const P_JA: typeof P_EN = { period: "請求の周期", monthly: "月払い", yea
 type Billing = "monthly" | "yearly";
 
 const price = (p: PricingPlan, b: Billing) => (typeof p.monthlyUsd !== "number" ? null : b === "yearly" && typeof p.annualMonthlyUsd === "number" ? p.annualMonthlyUsd : p.monthlyUsd);
-const fmt = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(2));
+// Whole dollars, rounded down: a yearly $32.50 a month reads $32.
+const fmt = (n: number) => String(Math.floor(n));
 
 /** Five plans from Free to Enterprise, with a monthly or yearly price. Studio is the one to beat. */
 export function Plans() {

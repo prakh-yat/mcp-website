@@ -158,14 +158,14 @@ claude mcp add --transport http awwtomation https://app.awwtomation.com/mcp
 
 ### この方法で変わること
 
-- **1枠で全部のツール**：Claude Freeでもカスタムコネクタ1つで、接続したすべてのツールを使えます。ただし、Awwtomation側のFreeプランは2接続までです。
+- **1枠で全部のツール**：Claude Freeでもカスタムコネクタ1つで、接続したすべてのツールを使えます。ただし、Awwtomation側のCommonプランは2接続までです。
 - **厳選セットの外にも届く**：ツールごとに厳選セットを最初に読み込み、残りは`hubspot_search_tools`などの検索ツールから使えます。HubSpotは600ツールのうち55個が厳選セットです。Shopifyのカタログには`shopify_create_order_refund`や`shopify_cancel_order`もあり、Shopify公式のコネクタでブロックされている操作も扱えます。
 - **認証情報はClaudeに渡らない**：各ツールの認証情報はAES-256-GCMで暗号化して保管され、Claudeが持つのはAwwtomationへのサインインだけです。
 - **呼び出し回数で課金されない**：ツール呼び出しはどのプランでも従量課金されません。
 
 ### この方法が向かないケース
 
-- 書き込みには有料プランが必要です。AwwtomationのFreeプランは読み取り専用で、有料プランでもオーナーか管理者が接続ごとに書き込み操作をオンにするまでは読み取り専用です。
+- 書き込みには有料プランが必要です。AwwtomationのCommonプランは読み取り専用で、有料プランでもオーナーか管理者が接続ごとに書き込み操作をオンにするまでは読み取り専用です。
 - ツール側の準備に手間がかかることがあります。Shopify公式のコネクタはクリックして承認するだけですが、AwwtomationではクライアントIDとシークレットを持つShopifyアプリが必要です。
 - 書き込みを許可した接続では、Claudeが呼んだ時点で書き込みが実行されます。Awwtomationに承認待ちの仕組みはないので、確認の役割はClaudeの承認プロンプトが担います。返金のような操作に「常に許可」を選ばないでください。
 - ワークフロービルダーではないため、決まった時刻に何かを実行することはありません。ツールが動くのは、チャットの中でClaudeが呼び出したときだけです。
@@ -222,7 +222,7 @@ Claude Desktopには、MCPでつなぐ方法が3種類あります。Claudeア�
 
 使うツールが1〜2個でディレクトリのコネクタで足りるならディレクトリ、たくさんのツールを1か所にまとめたいならホスト型のURLが向いています。Microsoftの広告レポート用サーバーのように、ベンダー自身のツールとサポートがほしいときは、ベンダーのサーバーを選びます。
 
-ホスト型を試すなら、AwwtomationのFreeプランで読み取り専用の接続を2つまで無料で使えます。新規アカウントはStudioプランの14日間無料トライアルから始まり、カードの登録は不要です。プランごとの違いは[料金プラン](/jp/mcp-pricing/)をご覧ください。ChatGPTも使う場合は、プランの条件と手順が異なるので[ChatGPTでMCPを使う設定方法](/jp/blog/chatgpt-mcp-setup/)を参照してください。Claude Codeでの詳しい使い方は[Claude CodeでMCPを使う方法](/jp/blog/claude-code-mcp/)、Claudeと相性のよいサーバーは[Claudeにおすすめのコネクタ・MCPサーバー](/jp/blog/best-mcp-servers-for-claude/)で紹介しています。
+ホスト型を試すなら、AwwtomationのCommonプランで読み取り専用の接続を2つまで無料で使えます。新規アカウントはStudioプランの14日間無料トライアルから始まり、カードの登録は不要です。プランごとの違いは[料金プラン](/jp/mcp-pricing/)をご覧ください。ChatGPTも使う場合は、プランの条件と手順が異なるので[ChatGPTでMCPを使う設定方法](/jp/blog/chatgpt-mcp-setup/)を参照してください。Claude Codeでの詳しい使い方は[Claude CodeでMCPを使う方法](/jp/blog/claude-code-mcp/)、Claudeと相性のよいサーバーは[Claudeにおすすめのコネクタ・MCPサーバー](/jp/blog/best-mcp-servers-for-claude/)で紹介しています。
 
 ## 参考資料
 
