@@ -15,12 +15,12 @@ const COLS = [
   {
     h: "Stacks",
     l: [
-      ["Ecommerce", "/mcp-servers/ecommerce/"],
-      ["Advertising", "/mcp-servers/advertising/"],
-      ["Analytics and SEO", "/mcp-servers/analytics-seo/"],
-      ["Payments and finance", "/mcp-servers/payments-finance/"],
-      ["CRM, email and SMS", "/mcp-servers/crm-email-sms/"],
-      ["Support", "/mcp-servers/support/"]
+      ["Shopify store", "/mcp-servers/shopify-store/"],
+      ["Marketplace seller", "/mcp-servers/marketplace-seller/"],
+      ["Paid ads", "/mcp-servers/paid-ads/"],
+      ["Agency reporting", "/mcp-servers/agency-reporting/"],
+      ["B2B sales", "/mcp-servers/b2b-sales/"],
+      ["Finance", "/mcp-servers/finance/"]
     ]
   },
   {

@@ -50,7 +50,7 @@ Nothing in this guide runs on its own. A person sends the prompt, the model call
 
 ## Paid media use cases
 
-For paid media, MCP is most useful for the weekly review: every ad account in one table, with the changes flagged. It also makes room for audits that usually get skipped because they take an afternoon. The [advertising MCP stack](/mcp-servers/advertising/) shows how Meta Ads, Google Ads, TikTok Ads, GA4 and the store answer together.
+For paid media, MCP is most useful for the weekly review: every ad account in one table, with the changes flagged. It also makes room for audits that usually get skipped because they take an afternoon. The [advertising MCP stack](/mcp-servers/paid-ads/) shows how Meta Ads, Google Ads, TikTok Ads, GA4 and the store answer together.
 
 ### Weekly cross-platform review
 
@@ -76,7 +76,7 @@ Fatigue shows up as a trend. Ask for weekly rows rather than a single 28-day tot
 
 ## SEO and analytics use cases
 
-For SEO, MCP turns Search Console, GA4 and your rank tracker into one source you can question in plain language. The [analytics and SEO MCP stack](/mcp-servers/analytics-seo/) pairs Search Console and GA4 with Ahrefs, Semrush and Microsoft Clarity.
+For SEO, MCP turns Search Console, GA4 and your rank tracker into one source you can question in plain language. The [analytics and SEO MCP stack](/mcp-servers/seo-content/) pairs Search Console and GA4 with Ahrefs, Semrush and Microsoft Clarity.
 
 ### Content decay
 
@@ -100,7 +100,7 @@ The cause the model names is a hypothesis. The last line of the prompt makes it 
 
 ## Email and SMS use cases
 
-For email and SMS, MCP is best at audits: finding which flows and campaigns earn money and which ones quietly stopped. The [CRM, email and SMS stack](/mcp-servers/crm-email-sms/) covers HubSpot, Klaviyo, ActiveCampaign, Mailchimp and Postscript.
+For email and SMS, MCP is best at audits: finding which flows and campaigns earn money and which ones quietly stopped. The [CRM, email and SMS stack](/mcp-servers/email-sms/) covers HubSpot, Klaviyo, ActiveCampaign, Mailchimp and Postscript.
 
 ### Klaviyo flow audit
 
@@ -122,7 +122,7 @@ The ranking is the model's judgment from the fields it read. It is not your lead
 
 ## Social and content use cases
 
-For social and content, MCP is most useful for finding what already worked and turning it into drafts a person approves. The [content and social MCP stack](/mcp-servers/content-social/) connects WordPress, Webflow and Buffer with Search Console and GA4.
+For social and content, MCP is most useful for finding what already worked and turning it into drafts a person approves. The [content and social MCP stack](/mcp-servers/social-creator/) connects WordPress, Webflow and Buffer with Search Console and GA4.
 
 ### Top posts to next month's ideas
 

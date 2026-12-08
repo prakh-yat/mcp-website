@@ -37,14 +37,29 @@ export const jaClientPath = (slug: JaClientSlug) => JA_CLIENTS[slug];
 
 /** Japanese names for the directory's categories. */
 export const JA_CATEGORY: Record<string, string> = {
-  ecom: "EC・ネットショップ",
-  crm: "CRM・メッセージ",
-  analytics: "アクセス解析・SEO",
+  stores: "EC・マーケットプレイス",
+  shipping: "配送・返品",
+  reviews: "レビュー・ロイヤルティ",
   ads: "広告",
-  pay: "決済・会計",
-  ops: "業務・プロジェクト管理",
-  content: "コンテンツ・AIメディア",
+  affiliates: "アフィリエイト・クリエイター",
+  seo: "SEO・ローカル",
+  analytics: "アクセス・プロダクト解析",
+  data: "データ・BI",
+  social: "SNS",
+  email: "メールマーケティング",
+  messaging: "SMS・メッセージ",
+  crm: "CRM・営業",
   support: "カスタマーサポート",
+  payments: "決済・請求",
+  accounting: "会計・経費",
+  hr: "人事・給与・採用",
+  projects: "プロジェクト・タスク",
+  workspace: "ドキュメント・ファイル・会議",
+  forms: "フォーム・予約・電子署名",
+  websites: "Webサイト・CMS",
+  courses: "講座・コミュニティ",
+  ai: "AI・動画・デザイン",
+  developer: "開発者ツール",
   more: "その他のツール"
 };
 

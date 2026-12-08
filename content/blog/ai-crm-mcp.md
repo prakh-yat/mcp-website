@@ -147,7 +147,7 @@ Awwtomation serves 320+ business tools from one hosted MCP URL, including [HubSp
 
 Every connection starts read-only, and Free stays read-only. On paid plans an owner turns on writes per connection, and there is no separate approval step after that, so keep your client's confirmation prompt on. Our catalog is smaller than Zapier's or Composio's, and we support MCP revisions up to 2025-11-25.
 
-Browse the [CRM, email and SMS stack](/mcp-servers/crm-email-sms/), follow the [HubSpot and Claude setup guide](/mcp-servers/hubspot/claude/), or compare plans on the [pricing page](/pricing/).
+Browse the [CRM, email and SMS stack](/mcp-servers/email-sms/), follow the [HubSpot and Claude setup guide](/mcp-servers/hubspot/claude/), or compare plans on the [pricing page](/pricing/).
 
 ## Sources
 

@@ -191,7 +191,7 @@ Agencies hit three problems that solo users do not:
 
 Awwtomation was built with this case in mind. You create a workspace per client and connect that client's accounts, and each workspace keeps its own connections and usage data. Connections start read-only, and each teammate gets No access, Read, or Read and write per connection. Tool calls are never metered, though each SEO vendor's own API limits still apply.
 
-Ten clients with three connections each fits Studio at $89 a month, which includes 10 workspaces and 60 connections. It does not run scheduled reports, so someone still asks the question. See the [analytics and SEO stack](/mcp-servers/analytics-seo/) and how it works for [agencies](/industries/agencies/).
+Ten clients with three connections each fits Studio at $89 a month, which includes 10 workspaces and 60 connections. It does not run scheduled reports, so someone still asks the question. See the [analytics and SEO stack](/mcp-servers/seo-content/) and how it works for [agencies](/industries/agencies/).
 
 > "In the Acme workspace, compare Search Console clicks for the last 90 days with Ahrefs organic keywords, and list five quick wins for the monthly report."
 

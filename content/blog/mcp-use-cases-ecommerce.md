@@ -165,7 +165,7 @@ Start with one read-only connection and the daily brief prompt, and check the nu
 
 A hosted service fits better once you want the store next to email, ads, analytics and support in one chat. Awwtomation serves 320+ business tools from one hosted MCP URL, including [Shopify](/mcp-servers/shopify/), [Klaviyo](/mcp-servers/klaviyo/) and [Gorgias](/mcp-servers/gorgias/). Each store is its own connection, and workspaces keep brands or clients apart. The Free plan is read-only with 2 connections. On paid plans, writes stay off until an owner turns them on per connection, and there is no extra approval step after that, so keep your client's confirmation prompt on.
 
-See the full [ecommerce MCP stack](/mcp-servers/ecommerce/), read how [ecommerce teams use Awwtomation](/industries/ecommerce/), or follow the [Shopify and Claude setup guide](/mcp-servers/shopify/claude/).
+See the full [ecommerce MCP stack](/mcp-servers/shopify-store/), read how [ecommerce teams use Awwtomation](/industries/ecommerce/), or follow the [Shopify and Claude setup guide](/mcp-servers/shopify/claude/).
 
 ## Sources
 
