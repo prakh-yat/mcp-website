@@ -1,3 +1,4 @@
+import { NOINDEX } from "@/lib/site";
 import type { Metadata, Viewport } from "next";
 import { Archivo, Figtree, Geist_Mono, Noto_Sans_JP } from "next/font/google";
 import "./globals.css";
@@ -28,7 +29,7 @@ export const metadata: Metadata = {
   openGraph: { title, description, url: SITE_URL, siteName: SITE_NAME, type: "website" },
   twitter: { card: "summary_large_image", title, description },
   icons: { icon: "/favicon.png" },
-  robots: { index: true, follow: true }
+  robots: NOINDEX ? { index: false, follow: false, googleBot: { index: false, follow: false } } : { index: true, follow: true }
 };
 export const viewport: Viewport = { themeColor: "#ffffff" };
 

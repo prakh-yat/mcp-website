@@ -3,6 +3,12 @@ export default {
   trailingSlash: true,
   images: { unoptimized: true },
   poweredByHeader: false,
+  // Every response says noindex while the site is pre-launch (SITE_NOINDEX, see lib/site.ts), so pages
+  // with their own metadata, llms.txt and the sitemap stay out of search results too.
+  async headers() {
+    if (process.env.SITE_NOINDEX === "false") return [];
+    return [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }];
+  },
   // The stacks were rebuilt around jobs (Dec 2026): old stack pages point to their successors.
   async redirects() {
     return [
