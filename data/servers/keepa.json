@@ -1,0 +1,234 @@
+{
+  "slug": "keepa",
+  "name": "Keepa",
+  "logo": "/connections/keepa.png",
+  "category": "stores",
+  "categoryLabel": "Stores & marketplaces",
+  "color": "#256a93",
+  "seoTitle": "Keepa MCP Server: Connect Keepa to Claude & ChatGPT",
+  "description": "Hosted Keepa MCP server for Claude and ChatGPT. Amazon price and sales rank history, product search, the product finder, deals and sellers.",
+  "h1": "Keepa MCP server",
+  "tagline": "Amazon price and sales rank history, product search and finder, deals, sellers and price tracking.",
+  "heroSub": "Ask what a product sold for last quarter, find products by rank and price, spot deals and watch competitors' sellers, across 12 Amazon marketplaces.",
+  "answer": "Yes, Keepa works with MCP. Connect Keepa to Awwtomation with your Keepa API access key, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 19 Keepa tools, read-only until you allow writes.",
+  "intro": [
+    "Every request type in Keepa's API, from product history and search to the product finder, categories, best sellers, deals, sellers and tracking.",
+    "Sellers use it to research products without switching tabs: the assistant reads Keepa, combines it with your Amazon and store tools, and answers in one reply."
+  ],
+  "connectStep": "Paste your private API access key from keepa.com, under API. It needs a paid Keepa API subscription. No OAuth app or redirect URL.",
+  "boundaryStep": "Only clients you tick on the Awwtomation consent screen reach Keepa. Every call spends tokens from your subscription. Changing price tracking is a write and stays off until an owner or admin turns writes on.",
+  "stats": {
+    "tools": 19,
+    "read": 15,
+    "write": 4,
+    "groups": 6,
+    "triggers": 0
+  },
+  "groups": [
+    "Account",
+    "Categories",
+    "Deals",
+    "Products",
+    "Sellers",
+    "Tracking"
+  ],
+  "tools": [
+    {
+      "name": "keepa_get_token_status",
+      "group": "Account",
+      "access": "read",
+      "curated": true,
+      "summary": "Check the API key's token balance, refill rate and refill time."
+    },
+    {
+      "name": "keepa_get_best_sellers",
+      "group": "Categories",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the best-seller ASIN list (up to 100,000, ordered by sales rank) for a category node id or a product group name."
+    },
+    {
+      "name": "keepa_get_categories",
+      "group": "Categories",
+      "access": "read",
+      "curated": true,
+      "summary": "Look up categories by node id (up to 10, comma-separated): name, children, product count."
+    },
+    {
+      "name": "keepa_search_categories",
+      "group": "Categories",
+      "access": "read",
+      "curated": true,
+      "summary": "Search Amazon category names and get their category node ids."
+    },
+    {
+      "name": "keepa_browse_deals",
+      "group": "Deals",
+      "access": "read",
+      "curated": true,
+      "summary": "Browse price drops (deals) across a marketplace with filters on category, price, percent off and rank."
+    },
+    {
+      "name": "keepa_get_lightning_deals",
+      "group": "Deals",
+      "access": "read",
+      "curated": true,
+      "summary": "Get current Amazon lightning deals, or one ASIN's lightning deal."
+    },
+    {
+      "name": "keepa_find_products",
+      "group": "Products",
+      "access": "read",
+      "curated": true,
+      "summary": "Product Finder: list ASINs matching filters on price, rank, category, brand, ratings, offers and more."
+    },
+    {
+      "name": "keepa_get_products",
+      "group": "Products",
+      "access": "read",
+      "curated": true,
+      "summary": "Get Keepa product data for up to 100 ASINs: title, brand, categories, current and historical prices (Amazon, new, used, Buy Box), sales rank, offers count and m"
+    },
+    {
+      "name": "keepa_get_products_by_code",
+      "group": "Products",
+      "access": "read",
+      "curated": true,
+      "summary": "Get Keepa product data by UPC, EAN or ISBN-13 codes instead of ASINs (up to 100, comma-separated)."
+    },
+    {
+      "name": "keepa_search_products",
+      "group": "Products",
+      "access": "read",
+      "curated": true,
+      "summary": "Search Amazon products by keyword, like the Amazon search box."
+    },
+    {
+      "name": "keepa_get_sellers",
+      "group": "Sellers",
+      "access": "read",
+      "curated": true,
+      "summary": "Get Amazon seller profiles (up to 100 ids): name, ratings, feedback, and with storefront=1 the ASINs they list."
+    },
+    {
+      "name": "keepa_get_top_sellers",
+      "group": "Sellers",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the marketplace's top sellers by storefront size."
+    },
+    {
+      "name": "keepa_add_tracking",
+      "group": "Tracking",
+      "access": "write",
+      "curated": true,
+      "summary": "Start tracking ASINs for price or rank thresholds; Keepa notifies when one is crossed."
+    },
+    {
+      "name": "keepa_get_tracking_notifications",
+      "group": "Tracking",
+      "access": "read",
+      "curated": true,
+      "summary": "Get recent tracking notifications."
+    },
+    {
+      "name": "keepa_list_tracking",
+      "group": "Tracking",
+      "access": "read",
+      "curated": true,
+      "summary": "List every tracked ASIN."
+    },
+    {
+      "name": "keepa_get_tracking",
+      "group": "Tracking",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one tracked ASIN's tracking settings."
+    },
+    {
+      "name": "keepa_remove_all_tracking",
+      "group": "Tracking",
+      "access": "write",
+      "curated": false,
+      "summary": "Stop tracking every ASIN."
+    },
+    {
+      "name": "keepa_remove_tracking",
+      "group": "Tracking",
+      "access": "write",
+      "curated": false,
+      "summary": "Stop tracking one ASIN."
+    },
+    {
+      "name": "keepa_set_tracking_webhook",
+      "group": "Tracking",
+      "access": "write",
+      "curated": false,
+      "summary": "Set the URL Keepa posts tracking notifications to."
+    }
+  ],
+  "triggers": [],
+  "fields": [
+    {
+      "label": "API access key",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://keepa.com/#!api",
+  "prompts": [
+    {
+      "prompt": "What has B0C1EXAMPLE sold for on Amazon US over the last 90 days?",
+      "tools": [
+        "get_products"
+      ],
+      "answer": "Amazon's own price ranged from $24.99 to $31.49, averaging $27.80. It is $25.99 today, with sales rank #1,840 in Kitchen."
+    },
+    {
+      "prompt": "Find kitchen products under $30 with a sales rank better than 5,000",
+      "tools": [
+        "find_products"
+      ],
+      "answer": "412 products match. The top 50 by rank include 18 silicone utensil sets and 9 knife sharpeners."
+    },
+    {
+      "prompt": "Show today's biggest price drops in Home & Kitchen",
+      "tools": [
+        "browse_deals"
+      ],
+      "answer": "The largest drops today: a stand mixer down 38% to $179, an air fryer down 31% to $62, and a cookware set down 29% to $99."
+    },
+    {
+      "prompt": "How many Keepa tokens do I have left?",
+      "tools": [
+        "get_token_status"
+      ],
+      "answer": "1,140 tokens left, refilling at 20 a minute; full in about 3 minutes."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Keepa?",
+      "a": "Yes. Awwtomation hosts a Keepa MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Keepa to Claude?",
+      "a": "Connect Keepa in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Keepa with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Keepa. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Keepa?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What do I need to connect Keepa?",
+      "a": "Your private API access key from keepa.com, under API, with an active Keepa API subscription. There is no OAuth app to register."
+    },
+    {
+      "q": "Does it use my Keepa tokens?",
+      "a": "Yes. Each call spends tokens from your subscription, as it would from any Keepa client. The AI checks the balance for free and asks for lean data by default."
+    }
+  ]
+}

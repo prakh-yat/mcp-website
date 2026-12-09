@@ -1,0 +1,208 @@
+{
+  "slug": "sprout-social",
+  "name": "Sprout Social",
+  "logo": "/connections/sprout-social.png",
+  "category": "social",
+  "categoryLabel": "Social media",
+  "color": "#0ca750",
+  "seoTitle": "Sprout Social MCP Server: Connect Sprout Social to Claude & ChatGPT",
+  "description": "Hosted Sprout Social MCP server for Claude and ChatGPT. Profile and post analytics, inbox messages, listening, cases and post drafts.",
+  "h1": "Sprout Social MCP server",
+  "tagline": "Profile and post analytics, inbox messages, listening topics, cases and publishing posts.",
+  "heroSub": "Ask how each profile performed, which posts did best, what people say in listening and what is waiting in the inbox, all from the Sprout account you connect.",
+  "answer": "Yes, Sprout Social works with MCP. Connect Sprout Social to Awwtomation with your API token, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 15 Sprout Social tools, read-only until you allow writes.",
+  "intro": [
+    "Every Sprout Social API endpoint apart from media uploads: account metadata, profile and post analytics, inbox messages, listening topics, publishing posts and cases.",
+    "Teams use it to report without exporting: the assistant reads Sprout, combines it with your ads and analytics tools, and answers in one reply."
+  ],
+  "connectStep": "Paste an API token from Settings, then Global Features, then API in Sprout. Sprout's API comes with its Advanced plan. No OAuth app or redirect URL.",
+  "boundaryStep": "Only clients you tick on the Awwtomation consent screen reach Sprout Social. Reports, messages and listening are reads; creating a post is a write and stays off until an owner or admin turns writes on.",
+  "stats": {
+    "tools": 15,
+    "read": 14,
+    "write": 1,
+    "groups": 6,
+    "triggers": 0
+  },
+  "groups": [
+    "Analytics",
+    "Cases",
+    "Listening",
+    "Messages",
+    "Account",
+    "Publishing"
+  ],
+  "tools": [
+    {
+      "name": "sproutsocial_get_post_analytics",
+      "group": "Analytics",
+      "access": "read",
+      "curated": true,
+      "summary": "Sent posts with their text, link, sender, tags and lifetime metrics, filtered by profile and time."
+    },
+    {
+      "name": "sproutsocial_get_profile_analytics",
+      "group": "Analytics",
+      "access": "read",
+      "curated": true,
+      "summary": "Profile-level metrics (impressions, reactions, followers, engagements, …) per profile and day for a reporting period."
+    },
+    {
+      "name": "sproutsocial_list_cases",
+      "group": "Cases",
+      "access": "read",
+      "curated": true,
+      "summary": "Customer care cases filtered by update time, priority, status, queue or assignee."
+    },
+    {
+      "name": "sproutsocial_get_topic_metrics",
+      "group": "Listening",
+      "access": "read",
+      "curated": true,
+      "summary": "Aggregate metrics for a listening topic, optionally split by a dimension such as sentiment or network."
+    },
+    {
+      "name": "sproutsocial_list_topic_messages",
+      "group": "Listening",
+      "access": "read",
+      "curated": true,
+      "summary": "Messages a listening topic captured across networks, with engagement and sentiment."
+    },
+    {
+      "name": "sproutsocial_list_messages",
+      "group": "Messages",
+      "access": "read",
+      "curated": true,
+      "summary": "Inbox messages (received and replied) with metadata, filtered by group, profile and time."
+    },
+    {
+      "name": "sproutsocial_list_groups",
+      "group": "Account",
+      "access": "read",
+      "curated": true,
+      "summary": "List profile groups and the profiles in each."
+    },
+    {
+      "name": "sproutsocial_list_profiles",
+      "group": "Account",
+      "access": "read",
+      "curated": true,
+      "summary": "List the social profiles connected to the Sprout account, with their customer_profile_id, network and name."
+    },
+    {
+      "name": "sproutsocial_list_tags",
+      "group": "Account",
+      "access": "read",
+      "curated": true,
+      "summary": "List message tags (id, text, active)."
+    },
+    {
+      "name": "sproutsocial_list_topics",
+      "group": "Account",
+      "access": "read",
+      "curated": true,
+      "summary": "List listening topics, with the topic ids the listening tools take."
+    },
+    {
+      "name": "sproutsocial_list_users",
+      "group": "Account",
+      "access": "read",
+      "curated": true,
+      "summary": "List Sprout users on the account."
+    },
+    {
+      "name": "sproutsocial_list_case_queues",
+      "group": "Account",
+      "access": "read",
+      "curated": false,
+      "summary": "List case queues."
+    },
+    {
+      "name": "sproutsocial_list_teams",
+      "group": "Account",
+      "access": "read",
+      "curated": false,
+      "summary": "List teams."
+    },
+    {
+      "name": "sproutsocial_create_post",
+      "group": "Publishing",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a publishing post in Sprout: a draft, or scheduled for set times on chosen profiles."
+    },
+    {
+      "name": "sproutsocial_get_post",
+      "group": "Publishing",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a publishing post and its status."
+    }
+  ],
+  "triggers": [],
+  "fields": [
+    {
+      "label": "API token",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://api.sproutsocial.com/docs/",
+  "prompts": [
+    {
+      "prompt": "How did our Instagram and LinkedIn do last month?",
+      "tools": [
+        "list_profiles",
+        "get_profile_analytics"
+      ],
+      "answer": "Instagram had 412k impressions (+9%) and 8.1k engagements; LinkedIn 96k impressions (+22%) and 3.4k engagements. LinkedIn grew fastest."
+    },
+    {
+      "prompt": "Which five posts got the most engagement this quarter?",
+      "tools": [
+        "get_post_analytics"
+      ],
+      "answer": "The top post was the product launch reel (14.2k engagements), followed by the team photo on LinkedIn, two giveaway posts and a customer story."
+    },
+    {
+      "prompt": "What are people saying about our brand this week?",
+      "tools": [
+        "list_topics",
+        "get_topic_metrics"
+      ],
+      "answer": "1,240 mentions this week, 71% positive. Negative mentions spiked Tuesday around a delayed shipment."
+    },
+    {
+      "prompt": "Draft a LinkedIn post announcing our new warehouse",
+      "tools": [
+        "create_post"
+      ],
+      "answer": "Done. A draft post is saved in Sprout for the company LinkedIn page, ready for review."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Sprout Social?",
+      "a": "Yes. Awwtomation hosts a Sprout Social MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Sprout Social to Claude?",
+      "a": "Connect Sprout Social in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Sprout Social with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Sprout Social. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Sprout Social?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What do I need to connect Sprout Social?",
+      "a": "An API token from Settings, then Global Features, then API in Sprout, on a plan with API access. There is no OAuth app to register."
+    },
+    {
+      "q": "Can it publish posts?",
+      "a": "It creates drafts or scheduled posts in Sprout. Those are writes, so they only happen once you allow them, and drafts still go through your normal approval in Sprout."
+    }
+  ]
+}

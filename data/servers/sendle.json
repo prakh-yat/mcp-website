@@ -1,0 +1,224 @@
+{
+  "slug": "sendle",
+  "name": "Sendle",
+  "logo": "/connections/sendle.png",
+  "category": "shipping",
+  "categoryLabel": "Shipping & returns",
+  "color": "#ff6800",
+  "seoTitle": "Sendle MCP Server: Connect Sendle to Claude & ChatGPT",
+  "description": "Hosted Sendle MCP server for Claude and ChatGPT. Parcel quotes, booking, returns, tracking and manifests for small business shipping.",
+  "h1": "Sendle MCP server",
+  "tagline": "Parcel quotes, booking and cancelling orders, returns, tracking and manifests.",
+  "heroSub": "Quote a parcel, book it, track it, raise a return or manifest the day's drop-off, all in the Sendle account you connect.",
+  "answer": "Yes, Sendle works with MCP. Connect Sendle to Awwtomation with your Sendle ID and API key, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 17 Sendle tools, read-only until you allow writes.",
+  "intro": [
+    "Every operation in Sendle's API, from product quotes and orders to returns, tracking subscriptions and manifests.",
+    "Teams use it to ship without switching tabs: the assistant reads Sendle, combines it with your store and support tools, and answers in one reply."
+  ],
+  "connectStep": "Paste your Sendle ID and API key from Settings, then API in the Sendle dashboard. No OAuth app or redirect URL.",
+  "boundaryStep": "Only clients you tick on the Awwtomation consent screen reach Sendle. Booking an order charges the account and cancelling one stops the pickup, so writes stay off until an owner or admin turns them on. Quotes are reads.",
+  "stats": {
+    "tools": 17,
+    "read": 11,
+    "write": 6,
+    "groups": 6,
+    "triggers": 0
+  },
+  "groups": [
+    "Account",
+    "Manifests",
+    "Orders",
+    "Quotes",
+    "Returns",
+    "Tracking"
+  ],
+  "tools": [
+    {
+      "name": "sendle_ping",
+      "group": "Account",
+      "access": "read",
+      "curated": false,
+      "summary": "Basic API Test."
+    },
+    {
+      "name": "sendle_create_manifest",
+      "group": "Manifests",
+      "access": "write",
+      "curated": true,
+      "summary": "Create Shipping Manifest."
+    },
+    {
+      "name": "sendle_download_manifest",
+      "group": "Manifests",
+      "access": "read",
+      "curated": true,
+      "summary": "Download Shipping Manifest."
+    },
+    {
+      "name": "sendle_get_manifest_status",
+      "group": "Manifests",
+      "access": "read",
+      "curated": true,
+      "summary": "Get Shipping Manifest Status."
+    },
+    {
+      "name": "sendle_list_manifest_orders",
+      "group": "Manifests",
+      "access": "read",
+      "curated": true,
+      "summary": "Get Orders On Shipping Manifest."
+    },
+    {
+      "name": "sendle_list_manifests",
+      "group": "Manifests",
+      "access": "read",
+      "curated": true,
+      "summary": "Get All Shipping Manifests."
+    },
+    {
+      "name": "sendle_cancel_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Cancel An Order."
+    },
+    {
+      "name": "sendle_create_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Create An Order."
+    },
+    {
+      "name": "sendle_get_order",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "View An Order."
+    },
+    {
+      "name": "sendle_get_products",
+      "group": "Quotes",
+      "access": "read",
+      "curated": true,
+      "summary": "Get Products."
+    },
+    {
+      "name": "sendle_get_serviceable_products",
+      "group": "Quotes",
+      "access": "read",
+      "curated": true,
+      "summary": "Serviceable Products."
+    },
+    {
+      "name": "sendle_get_quote",
+      "group": "Quotes",
+      "access": "read",
+      "curated": false,
+      "summary": "Get A Quote (Deprecated)."
+    },
+    {
+      "name": "sendle_create_return",
+      "group": "Returns",
+      "access": "write",
+      "curated": true,
+      "summary": "Return An Order."
+    },
+    {
+      "name": "sendle_get_return",
+      "group": "Returns",
+      "access": "read",
+      "curated": true,
+      "summary": "View A Return Order."
+    },
+    {
+      "name": "sendle_subscribe_tracking",
+      "group": "Tracking",
+      "access": "write",
+      "curated": true,
+      "summary": "Subscribe To Tracking Events."
+    },
+    {
+      "name": "sendle_track_parcel",
+      "group": "Tracking",
+      "access": "read",
+      "curated": true,
+      "summary": "Track A Parcel."
+    },
+    {
+      "name": "sendle_unsubscribe_tracking",
+      "group": "Tracking",
+      "access": "write",
+      "curated": false,
+      "summary": "Unsubscribe From Tracking Events."
+    }
+  ],
+  "triggers": [],
+  "fields": [
+    {
+      "label": "Sendle ID",
+      "required": true
+    },
+    {
+      "label": "API key",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://developers.sendle.com/reference",
+  "prompts": [
+    {
+      "prompt": "What would it cost to send a 1.5 kg box from Brisbane to Perth?",
+      "tools": [
+        "get_products"
+      ],
+      "answer": "Sendle Standard drop-off is $14.95 (4 to 6 business days) and Standard pickup $16.45. Express is $24.30 (2 to 3 business days)."
+    },
+    {
+      "prompt": "Where is parcel S3ND73?",
+      "tools": [
+        "track_parcel"
+      ],
+      "answer": "S3ND73 is in transit. It was scanned at the Perth sort facility this morning and is due Thursday."
+    },
+    {
+      "prompt": "Book a return for order 4f2c… so the customer can send it back",
+      "tools": [
+        "create_return"
+      ],
+      "answer": "Done. A return label is ready for the customer, reference S3NDR41, and it is tracked like any other parcel."
+    },
+    {
+      "prompt": "Manifest today's parcels",
+      "tools": [
+        "create_manifest"
+      ],
+      "answer": "Done. 9 parcels are on today's manifest; the PDF is ready for the driver."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Sendle?",
+      "a": "Yes. Awwtomation hosts a Sendle MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Sendle to Claude?",
+      "a": "Connect Sendle in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Sendle with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Sendle. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Sendle?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What do I need to connect Sendle?",
+      "a": "Your Sendle ID and API key from Settings, then API in the Sendle dashboard. There is no OAuth app to register."
+    },
+    {
+      "q": "Can it book parcels?",
+      "a": "Yes. The AI can quote, book, cancel and return orders. Booking charges your Sendle account, so it only runs once you allow writes."
+    }
+  ]
+}

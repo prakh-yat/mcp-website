@@ -1,0 +1,182 @@
+{
+  "slug": "google-forms",
+  "name": "Google Forms",
+  "logo": "/connections/google-forms.svg",
+  "category": "forms",
+  "categoryLabel": "Forms, scheduling & e-sign",
+  "color": "#5b5ce6",
+  "seoTitle": "Google Forms MCP Server: Connect Google Forms to Claude & ChatGPT",
+  "description": "Hosted Google Forms MCP server for Claude and ChatGPT. Read responses, build and edit forms, and open or close them.",
+  "h1": "Google Forms MCP server",
+  "tagline": "Find forms, read and summarize responses, add and edit questions, and open or close forms for responses.",
+  "heroSub": "Ask what people answered, which option is winning and what changed this week, or have the assistant draft a new form and add the questions for you.",
+  "answer": "Yes, Google Forms works with MCP. Connect Google Forms to Awwtomation with a Google sign-in, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 11 Google Forms tools, read-only until you allow writes.",
+  "intro": [
+    "The whole Google Forms API: get, create and edit forms, publish settings, responses and response watches, plus finding forms by name through Google Drive.",
+    "Teams use it to turn survey answers into a summary in seconds, and to build or tweak forms by describing them instead of clicking through the editor."
+  ],
+  "connectStep": "Bring your own Google Cloud OAuth client: enable the Forms and Drive APIs, paste the OAuth Client ID and OAuth Client Secret, and authorize once. No form picker, it reaches what that Google account can open.",
+  "boundaryStep": "Only forms the signed-in Google account can open are reachable. Editing or closing a form changes what respondents see, so writes stay off until an owner or admin turns them on. Responses are read-only.",
+  "stats": {
+    "tools": 11,
+    "read": 5,
+    "write": 6,
+    "groups": 3,
+    "triggers": 0
+  },
+  "groups": [
+    "Forms",
+    "Responses",
+    "Watches"
+  ],
+  "tools": [
+    {
+      "name": "google_forms_create_form",
+      "group": "Forms",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a new form."
+    },
+    {
+      "name": "google_forms_get_form",
+      "group": "Forms",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a form: its title, description, settings, publish state, responderUri (the link people fill in) and every item (questions, sections, images) with their item"
+    },
+    {
+      "name": "google_forms_list_forms",
+      "group": "Forms",
+      "access": "read",
+      "curated": true,
+      "summary": "List the Google Forms this Google account can open, most recently changed first, with id (the formId every other tool takes), name, modified time, owner and lin"
+    },
+    {
+      "name": "google_forms_set_publish_settings",
+      "group": "Forms",
+      "access": "write",
+      "curated": true,
+      "summary": "Publish or unpublish a form and open or close it for responses (publishSettings.publishState.isPublished / isAcceptingResponses)."
+    },
+    {
+      "name": "google_forms_update_form",
+      "group": "Forms",
+      "access": "write",
+      "curated": true,
+      "summary": "Change a form with a list of requests applied in order: createItem (add a question, section, image or video at a location index), updateItem, moveItem, deleteIt"
+    },
+    {
+      "name": "google_forms_get_response",
+      "group": "Responses",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one response by its responseId, with every answer keyed by questionId and, for quizzes, the grade."
+    },
+    {
+      "name": "google_forms_list_responses",
+      "group": "Responses",
+      "access": "read",
+      "curated": true,
+      "summary": "List a form's responses, newest last, 5000 per page at most."
+    },
+    {
+      "name": "google_forms_create_watch",
+      "group": "Watches",
+      "access": "write",
+      "curated": false,
+      "summary": "Watch a form for new responses (eventType RESPONSES) or schema changes (SCHEMA), delivered to a Cloud Pub/Sub topic (target.topic.topicName, projects/{project}/"
+    },
+    {
+      "name": "google_forms_delete_watch",
+      "group": "Watches",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a watch so its notifications stop."
+    },
+    {
+      "name": "google_forms_list_watches",
+      "group": "Watches",
+      "access": "read",
+      "curated": false,
+      "summary": "List the push-notification watches this connection created on a form."
+    },
+    {
+      "name": "google_forms_renew_watch",
+      "group": "Watches",
+      "access": "write",
+      "curated": false,
+      "summary": "Renew a watch for another 7 days."
+    }
+  ],
+  "triggers": [],
+  "fields": [
+    {
+      "label": "OAuth Client ID",
+      "required": true
+    },
+    {
+      "label": "OAuth Client Secret",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://developers.google.com/workspace/forms/api/guides",
+  "prompts": [
+    {
+      "prompt": "Summarize this week's responses to our customer feedback form",
+      "tools": [
+        "list_forms",
+        "get_form",
+        "list_responses"
+      ],
+      "answer": "42 responses this week. 71% rated 4 or 5. The most common complaint is delivery time (12 mentions); 9 people asked for a mobile app."
+    },
+    {
+      "prompt": "Which answer is winning on the team lunch poll?",
+      "tools": [
+        "list_responses"
+      ],
+      "answer": "Thai is ahead with 14 of 31 votes, then pizza with 9 and sushi with 8."
+    },
+    {
+      "prompt": "Create an event RSVP form with name, email, dietary needs and a plus-one question",
+      "tools": [
+        "create_form",
+        "update_form"
+      ],
+      "answer": "Done. 'Event RSVP' has 4 questions and is accepting responses at its link."
+    },
+    {
+      "prompt": "Close the volunteer sign-up form",
+      "tools": [
+        "set_publish_settings"
+      ],
+      "answer": "The volunteer sign-up form is no longer accepting responses. It stays published, so you can reopen it any time."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Google Forms?",
+      "a": "Yes. Awwtomation hosts a Google Forms MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Google Forms to Claude?",
+      "a": "Connect Google Forms in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Google Forms with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Google Forms. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Google Forms?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Can it read responses from any of my forms?",
+      "a": "Yes, any form the Google account you sign in with can open. Answers come keyed by question, and the assistant reads the form once to label them."
+    },
+    {
+      "q": "Can it change or delete responses?",
+      "a": "No. Google's API only lets apps read responses. Editing forms and closing them for responses are writes, and stay off until you allow them."
+    }
+  ]
+}

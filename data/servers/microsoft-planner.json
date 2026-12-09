@@ -1,0 +1,337 @@
+{
+  "slug": "microsoft-planner",
+  "name": "Microsoft Planner",
+  "logo": "/connections/microsoft-planner.svg",
+  "category": "projects",
+  "categoryLabel": "Projects & tasks",
+  "color": "#7b4fd6",
+  "seoTitle": "Microsoft Planner MCP Server: Connect Microsoft Planner to Claude & ChatGPT",
+  "description": "Hosted Microsoft Planner MCP server for Claude and ChatGPT. Plans, buckets and tasks: assign, update and track work.",
+  "h1": "Microsoft Planner MCP server",
+  "tagline": "See plans and tasks, create and assign work, update progress and due dates, and keep buckets and checklists tidy.",
+  "heroSub": "Ask what is due this week, who is overloaded and what is blocked, or have the assistant create and assign the tasks from your meeting notes.",
+  "answer": "Yes, Microsoft Planner works with MCP. Connect Microsoft Planner to Awwtomation with a Microsoft sign-in, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 33 Microsoft Planner tools, read-only until you allow writes.",
+  "intro": [
+    "Every documented Planner operation in Microsoft Graph: plans, plan details and labels, buckets, tasks, task descriptions, checklists and board order.",
+    "Teams on Microsoft 365 use it to plan and track work without opening Planner: the assistant reads the board, makes the changes and confirms them in one reply."
+  ],
+  "connectStep": "Sign in with your work or school Microsoft account. Bring your own Entra app registration: paste its Application (client) ID and a client secret Value, then approve access on Microsoft's own page. Tasks permissions need no administrator.",
+  "boundaryStep": "Only plans in Microsoft 365 groups you belong to are reachable. Creating, changing or deleting tasks changes your team's board, so writes stay off until an owner or admin turns them on.",
+  "stats": {
+    "tools": 33,
+    "read": 19,
+    "write": 14,
+    "groups": 4,
+    "triggers": 0
+  },
+  "groups": [
+    "Board order",
+    "Buckets",
+    "Plans",
+    "Tasks"
+  ],
+  "tools": [
+    {
+      "name": "planner_get_assigned_to_board_format",
+      "group": "Board order",
+      "access": "read",
+      "curated": false,
+      "summary": "Where the task sits on the board grouped by assignee (orderHintsByAssignee, unassignedOrderHint)."
+    },
+    {
+      "name": "planner_get_bucket_board_format",
+      "group": "Board order",
+      "access": "read",
+      "curated": false,
+      "summary": "Where the task sits inside its bucket on the board (orderHint)."
+    },
+    {
+      "name": "planner_get_progress_board_format",
+      "group": "Board order",
+      "access": "read",
+      "curated": false,
+      "summary": "Where the task sits on the board grouped by progress (orderHint)."
+    },
+    {
+      "name": "planner_update_assigned_to_board_format",
+      "group": "Board order",
+      "access": "write",
+      "curated": false,
+      "summary": "Reorder the task on the board grouped by assignee."
+    },
+    {
+      "name": "planner_update_bucket_board_format",
+      "group": "Board order",
+      "access": "write",
+      "curated": false,
+      "summary": "Reorder the task inside its bucket (orderHint, e.g."
+    },
+    {
+      "name": "planner_update_progress_board_format",
+      "group": "Board order",
+      "access": "write",
+      "curated": false,
+      "summary": "Reorder the task on the board grouped by progress."
+    },
+    {
+      "name": "planner_create_bucket",
+      "group": "Buckets",
+      "access": "write",
+      "curated": true,
+      "summary": "Add a bucket (a column) to a plan."
+    },
+    {
+      "name": "planner_list_plan_buckets",
+      "group": "Buckets",
+      "access": "read",
+      "curated": true,
+      "summary": "List a plan's buckets (the board's columns): id, name, orderHint."
+    },
+    {
+      "name": "planner_update_bucket",
+      "group": "Buckets",
+      "access": "write",
+      "curated": true,
+      "summary": "Rename or reorder a bucket."
+    },
+    {
+      "name": "planner_delete_bucket",
+      "group": "Buckets",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a bucket and the tasks in it."
+    },
+    {
+      "name": "planner_get_bucket",
+      "group": "Buckets",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a bucket: name, planId and orderHint."
+    },
+    {
+      "name": "planner_list_buckets",
+      "group": "Buckets",
+      "access": "read",
+      "curated": false,
+      "summary": "List plannerBucket objects through the Planner root."
+    },
+    {
+      "name": "planner_create_plan",
+      "group": "Plans",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a plan in a Microsoft 365 group the signed-in user belongs to."
+    },
+    {
+      "name": "planner_get_plan",
+      "group": "Plans",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a plan: title, container (the group that owns it), owner, createdBy and createdDateTime."
+    },
+    {
+      "name": "planner_get_plan_details",
+      "group": "Plans",
+      "access": "read",
+      "curated": true,
+      "summary": "A plan's details: the names of its label categories (category1 to category25) and who it is shared with."
+    },
+    {
+      "name": "planner_list_group_plans",
+      "group": "Plans",
+      "access": "read",
+      "curated": true,
+      "summary": "List the plans that belong to one Microsoft 365 group (or team)."
+    },
+    {
+      "name": "planner_list_my_plans",
+      "group": "Plans",
+      "access": "read",
+      "curated": true,
+      "summary": "List the Planner plans shared with the signed-in user (plans in their Microsoft 365 groups)."
+    },
+    {
+      "name": "planner_delete_plan",
+      "group": "Plans",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a plan with all its buckets and tasks."
+    },
+    {
+      "name": "planner_list_plans",
+      "group": "Plans",
+      "access": "read",
+      "curated": false,
+      "summary": "List plannerPlan objects through the Planner root."
+    },
+    {
+      "name": "planner_list_user_plans",
+      "group": "Plans",
+      "access": "read",
+      "curated": false,
+      "summary": "List the plans shared with another user, by user id or email."
+    },
+    {
+      "name": "planner_update_plan",
+      "group": "Plans",
+      "access": "write",
+      "curated": false,
+      "summary": "Rename a plan."
+    },
+    {
+      "name": "planner_update_plan_details",
+      "group": "Plans",
+      "access": "write",
+      "curated": false,
+      "summary": "Rename label categories or change who a plan is shared with."
+    },
+    {
+      "name": "planner_create_task",
+      "group": "Tasks",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a task in a plan, optionally in a bucket, assigned to people, with dates and priority."
+    },
+    {
+      "name": "planner_delete_task",
+      "group": "Tasks",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete a task."
+    },
+    {
+      "name": "planner_get_task",
+      "group": "Tasks",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a task: title, planId, bucketId, percentComplete, priority, start and due dates, assignments, appliedCategories, checklist and reference counts."
+    },
+    {
+      "name": "planner_get_task_details",
+      "group": "Tasks",
+      "access": "read",
+      "curated": true,
+      "summary": "A task's description, checklist items (each with title and isChecked) and attached references (links)."
+    },
+    {
+      "name": "planner_list_my_tasks",
+      "group": "Tasks",
+      "access": "read",
+      "curated": true,
+      "summary": "List the Planner tasks assigned to the signed-in user, across all their plans, with planId, bucketId, percentComplete, priority and due dates."
+    },
+    {
+      "name": "planner_list_plan_tasks",
+      "group": "Tasks",
+      "access": "read",
+      "curated": true,
+      "summary": "List every task in a plan: id, title, bucketId, percentComplete (0 not started, 50 in progress, 100 done), priority (1 urgent, 3 important, 5 medium, 9 low), st"
+    },
+    {
+      "name": "planner_update_task",
+      "group": "Tasks",
+      "access": "write",
+      "curated": true,
+      "summary": "Change a task: title, bucketId (move it), percentComplete (100 completes it), priority, dates, assignments (a user id set to null unassigns), appliedCategories."
+    },
+    {
+      "name": "planner_update_task_details",
+      "group": "Tasks",
+      "access": "write",
+      "curated": true,
+      "summary": "Set a task's description, add or tick checklist items, or attach links."
+    },
+    {
+      "name": "planner_list_bucket_tasks",
+      "group": "Tasks",
+      "access": "read",
+      "curated": false,
+      "summary": "List the tasks in one bucket."
+    },
+    {
+      "name": "planner_list_tasks",
+      "group": "Tasks",
+      "access": "read",
+      "curated": false,
+      "summary": "List plannerTask objects through the Planner root."
+    },
+    {
+      "name": "planner_list_user_tasks",
+      "group": "Tasks",
+      "access": "read",
+      "curated": false,
+      "summary": "List the tasks assigned to another user, by user id or email."
+    }
+  ],
+  "triggers": [],
+  "fields": [
+    {
+      "label": "Application (client) ID",
+      "required": true
+    },
+    {
+      "label": "Client secret Value",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://learn.microsoft.com/en-us/graph/planner-concept-overview",
+  "prompts": [
+    {
+      "prompt": "What Planner tasks are due this week for me?",
+      "tools": [
+        "list_my_tasks"
+      ],
+      "answer": "You have 6 tasks due this week across 3 plans. Two are overdue: 'Draft launch email' (Marketing) and 'Review Q3 budget' (Finance)."
+    },
+    {
+      "prompt": "Turn these meeting notes into tasks in the Website plan and assign them",
+      "tools": [
+        "list_my_plans",
+        "list_plan_buckets",
+        "create_task"
+      ],
+      "answer": "Created 5 tasks in Website → To do: 3 for Priya and 2 for Tom, each due Friday."
+    },
+    {
+      "prompt": "Mark the homepage copy task as done",
+      "tools": [
+        "list_plan_tasks",
+        "update_task"
+      ],
+      "answer": "Done. 'Homepage copy' is now 100% complete."
+    },
+    {
+      "prompt": "Who has the most open tasks in the Launch plan?",
+      "tools": [
+        "list_plan_tasks"
+      ],
+      "answer": "Priya has 9 open tasks (3 urgent), Tom 5 and Ana 2. Four tasks are unassigned."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Microsoft Planner?",
+      "a": "Yes. Awwtomation hosts a Microsoft Planner MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Microsoft Planner to Claude?",
+      "a": "Connect Microsoft Planner in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Microsoft Planner with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Microsoft Planner. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Microsoft Planner?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Does it need my Planner ETags or ids?",
+      "a": "No. The connector reads each item's current version before an update or delete and sends it for you, and the list tools return the ids the other tools take."
+    },
+    {
+      "q": "Does it work with personal Microsoft accounts?",
+      "a": "No. Planner is part of Microsoft 365 for organizations, so sign in with a work or school account."
+    }
+  ]
+}

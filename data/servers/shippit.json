@@ -1,0 +1,318 @@
+{
+  "slug": "shippit",
+  "name": "Shippit",
+  "logo": "/connections/shippit.png",
+  "category": "shipping",
+  "categoryLabel": "Shipping & returns",
+  "color": "#5b21d9",
+  "seoTitle": "Shippit MCP Server: Connect Shippit to Claude & ChatGPT",
+  "description": "Hosted Shippit MCP server for Claude and ChatGPT. Carrier quotes, orders, labels, booking, tracking and proof of delivery in Australia.",
+  "h1": "Shippit MCP server",
+  "tagline": "Carrier quotes, orders, labels, booking, tracking, proof of delivery and delivery estimates.",
+  "heroSub": "Quote carriers for a parcel, create and book orders, pull labels and chase tracking or proof of delivery, all in the Shippit merchant account you connect.",
+  "answer": "Yes, Shippit works with MCP. Connect Shippit to Awwtomation with your API key, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 30 Shippit tools, read-only until you allow writes.",
+  "intro": [
+    "Every endpoint in Shippit's API v3, from quotes and orders to labels, booking, tracking, delivery estimates, merchant settings, the product catalogue and webhooks.",
+    "Teams use it to ship without switching tabs: the assistant reads Shippit, combines it with your store and support tools, and answers in one reply."
+  ],
+  "connectStep": "Paste your API key from Settings, then Integrations in Shippit. No OAuth app or redirect URL. One merchant account per connection.",
+  "boundaryStep": "Only clients you tick on the Awwtomation consent screen reach Shippit. Creating, booking or cancelling an order commits it with the courier, so writes stay off until an owner or admin turns them on. Quotes and estimates are reads.",
+  "stats": {
+    "tools": 30,
+    "read": 13,
+    "write": 17,
+    "groups": 9,
+    "triggers": 0
+  },
+  "groups": [
+    "Booking",
+    "Product catalogue",
+    "Consolidations",
+    "Labels",
+    "Merchant",
+    "Orders",
+    "Quotes",
+    "Tracking",
+    "Webhooks"
+  ],
+  "tools": [
+    {
+      "name": "shippit_book_orders",
+      "group": "Booking",
+      "access": "write",
+      "curated": true,
+      "summary": "Book labelled orders with their carriers."
+    },
+    {
+      "name": "shippit_get_manifest_document",
+      "group": "Booking",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve the manifest document for a booking."
+    },
+    {
+      "name": "shippit_create_catalogue_item",
+      "group": "Product catalogue",
+      "access": "write",
+      "curated": false,
+      "summary": "Add an item to the product catalogue, so orders can refer to it by SKU."
+    },
+    {
+      "name": "shippit_delete_catalogue_item",
+      "group": "Product catalogue",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove one catalogue item."
+    },
+    {
+      "name": "shippit_get_catalogue_item",
+      "group": "Product catalogue",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch one catalogue item by SKU (case-insensitive)."
+    },
+    {
+      "name": "shippit_update_catalogue_item",
+      "group": "Product catalogue",
+      "access": "write",
+      "curated": false,
+      "summary": "Change one catalogue item."
+    },
+    {
+      "name": "shippit_add_to_consolidation",
+      "group": "Consolidations",
+      "access": "write",
+      "curated": false,
+      "summary": "Add more orders to an existing consolidation."
+    },
+    {
+      "name": "shippit_create_consolidation",
+      "group": "Consolidations",
+      "access": "write",
+      "curated": false,
+      "summary": "Consolidate several existing orders into one parent consignment."
+    },
+    {
+      "name": "shippit_reverse_consolidation",
+      "group": "Consolidations",
+      "access": "write",
+      "curated": false,
+      "summary": "Undo a consolidation: every child order under the parent becomes separate again."
+    },
+    {
+      "name": "shippit_get_label",
+      "group": "Labels",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve the label and shipping documents for an order: URLs for the label PDF and one entry per parcel in parcel_labels."
+    },
+    {
+      "name": "shippit_get_parcel_label",
+      "group": "Labels",
+      "access": "read",
+      "curated": false,
+      "summary": "Download the label for one parcel of an order."
+    },
+    {
+      "name": "shippit_get_merchant",
+      "group": "Merchant",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve your merchant account settings: store and company names, contact, pickup address, preparation time and webhook URL."
+    },
+    {
+      "name": "shippit_recommend_store",
+      "group": "Merchant",
+      "access": "read",
+      "curated": true,
+      "summary": "Find the closest store to a delivery address, across every store under your company or the merchant_ids you list."
+    },
+    {
+      "name": "shippit_get_operating_hours",
+      "group": "Merchant",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve your store operating hours for each day of the week."
+    },
+    {
+      "name": "shippit_replace_operating_hours",
+      "group": "Merchant",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace your store operating hours."
+    },
+    {
+      "name": "shippit_update_merchant",
+      "group": "Merchant",
+      "access": "write",
+      "curated": false,
+      "summary": "Update your merchant account settings."
+    },
+    {
+      "name": "shippit_cancel_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Cancel an order."
+    },
+    {
+      "name": "shippit_create_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Create an order."
+    },
+    {
+      "name": "shippit_get_order",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve an order by its tracking number, with its state, courier and parcels."
+    },
+    {
+      "name": "shippit_update_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Update an order that has not been labelled yet."
+    },
+    {
+      "name": "shippit_create_group_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a group order that several orders can join before it ships as one."
+    },
+    {
+      "name": "shippit_finalise_group_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Close a group order to new orders."
+    },
+    {
+      "name": "shippit_get_quotes",
+      "group": "Quotes",
+      "access": "read",
+      "curated": true,
+      "summary": "Request quotes from every carrier that can service a delivery."
+    },
+    {
+      "name": "shippit_estimate_delivery_dates",
+      "group": "Tracking",
+      "access": "read",
+      "curated": true,
+      "summary": "Estimate delivery windows between two postcodes for each service level, with a confidence and a display string."
+    },
+    {
+      "name": "shippit_get_proof_of_delivery",
+      "group": "Tracking",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve proof of delivery (signature or photo) for a delivered order."
+    },
+    {
+      "name": "shippit_get_tracking",
+      "group": "Tracking",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve the status history of an order, newest first."
+    },
+    {
+      "name": "shippit_create_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a webhook that posts order status changes to a URL."
+    },
+    {
+      "name": "shippit_delete_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a webhook."
+    },
+    {
+      "name": "shippit_list_webhooks",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "List the webhooks configured for your account."
+    },
+    {
+      "name": "shippit_update_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a webhook."
+    }
+  ],
+  "triggers": [],
+  "fields": [
+    {
+      "label": "API key",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://developer.shippit.com/dev_guide/using_apis/using_apis.html",
+  "prompts": [
+    {
+      "prompt": "Quote a 3 kg parcel to Fitzroy VIC 3065",
+      "tools": [
+        "get_quotes"
+      ],
+      "answer": "Standard is $9.85 with CouriersPlease (2 to 4 days), Express $14.20 with Aramex (next business day), and on-demand $24.00 for same-day delivery."
+    },
+    {
+      "prompt": "Where is order PPDQ4810232?",
+      "tools": [
+        "get_tracking"
+      ],
+      "answer": "PPDQ4810232 is in transit with Aramex. It left the Sydney depot this morning and is due tomorrow."
+    },
+    {
+      "prompt": "Book every labelled order from today with the couriers",
+      "tools": [
+        "book_orders"
+      ],
+      "answer": "Done. 14 orders were booked across 3 couriers. Manifest MN-20261209-03 is ready to download."
+    },
+    {
+      "prompt": "Get proof of delivery for order PPDQ4790011",
+      "tools": [
+        "get_proof_of_delivery"
+      ],
+      "answer": "Delivered Monday at 2:14 pm and left at the front door, with a photo and the driver's note."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Shippit?",
+      "a": "Yes. Awwtomation hosts a Shippit MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Shippit to Claude?",
+      "a": "Connect Shippit in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Shippit with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Shippit. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Shippit?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What do I need to connect Shippit?",
+      "a": "Your API key from Settings, then Integrations in Shippit. There is no OAuth app to register."
+    },
+    {
+      "q": "Can it book orders with the courier?",
+      "a": "Yes. The AI can create orders, fetch labels and book them with book_orders. Those commit consignments, so they only run once you allow writes."
+    },
+    {
+      "q": "Can it quote without booking?",
+      "a": "Yes. get_quotes compares carriers for a parcel and estimate_delivery_dates gives delivery windows between two postcodes. Both only read."
+    }
+  ]
+}

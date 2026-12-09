@@ -1,0 +1,405 @@
+{
+  "slug": "starshipit",
+  "name": "Starshipit",
+  "logo": "/connections/starshipit.png",
+  "category": "shipping",
+  "categoryLabel": "Shipping & returns",
+  "color": "#0066f7",
+  "seoTitle": "Starshipit MCP Server: Connect Starshipit to Claude & ChatGPT",
+  "description": "Hosted Starshipit MCP server for Claude and ChatGPT. Orders, courier labels, rate quotes, manifests and tracking for AU and NZ stores.",
+  "h1": "Starshipit MCP server",
+  "tagline": "Orders, courier labels and packing slips, rate quotes, manifests and tracking.",
+  "heroSub": "Find unshipped orders, compare courier rates, print labels and packing slips, manifest the day and chase tracking, all in the Starshipit account you connect.",
+  "answer": "Yes, Starshipit works with MCP. Connect Starshipit to Awwtomation with your API Key and Subscription Key, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 42 Starshipit tools, read-only until you allow writes.",
+  "intro": [
+    "Every request in Starshipit's API, from orders and labels to rates, manifests, tracking, the address book and products.",
+    "Teams use it to clear the shipping queue without switching tabs: the assistant reads Starshipit, combines it with your store and support tools, and answers in one reply."
+  ],
+  "connectStep": "Paste your API Key and Subscription Key from Settings, then API in Starshipit. No OAuth app or redirect URL.",
+  "boundaryStep": "Only clients you tick on the Awwtomation consent screen reach Starshipit. Printing a label books a consignment with the courier and manifesting closes it out, so writes stay off until an owner or admin turns them on. Rate quotes are reads.",
+  "stats": {
+    "tools": 42,
+    "read": 16,
+    "write": 26,
+    "groups": 7,
+    "triggers": 0
+  },
+  "groups": [
+    "Address book",
+    "Manifests",
+    "Orders",
+    "Products",
+    "Rates",
+    "Labels & shipments",
+    "Tracking"
+  ],
+  "tools": [
+    {
+      "name": "starshipit_add_address",
+      "group": "Address book",
+      "access": "write",
+      "curated": false,
+      "summary": "Save address information for a new contact."
+    },
+    {
+      "name": "starshipit_delete_address",
+      "group": "Address book",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a contact from your address book Request Parameters Parameter Type Description address_ids object list List containing the unique identifier of the addre"
+    },
+    {
+      "name": "starshipit_list_addresses",
+      "group": "Address book",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a list of contacts that is stored in your address book."
+    },
+    {
+      "name": "starshipit_update_address",
+      "group": "Address book",
+      "access": "write",
+      "curated": false,
+      "summary": "Edit the address information for a saved contact."
+    },
+    {
+      "name": "starshipit_list_manifests",
+      "group": "Manifests",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieve a list of manifests."
+    },
+    {
+      "name": "starshipit_list_manifest_files",
+      "group": "Manifests",
+      "access": "read",
+      "curated": false,
+      "summary": "Retrieve a list of manifest files by manifest_id."
+    },
+    {
+      "name": "starshipit_manifest_by_carrier",
+      "group": "Manifests",
+      "access": "write",
+      "curated": false,
+      "summary": "Manifest all relevant records for a given carrier that are ready to be shipped."
+    },
+    {
+      "name": "starshipit_manifest_shipments",
+      "group": "Manifests",
+      "access": "write",
+      "curated": false,
+      "summary": "Retrieve a list of shipment ids based on the tracking numbers or order numbers that have been supplied."
+    },
+    {
+      "name": "starshipit_archive_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Archive a printed/shipped order Archive Order Request Attribute Type Description order_id integer The unique numeric identifier for the order Archive Order Resp"
+    },
+    {
+      "name": "starshipit_create_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a new unshipped order Create Order Request Attribute Type Description order object The order details object ( Create Order Model ) Create Order Response "
+    },
+    {
+      "name": "starshipit_get_order",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "Get order details by either order_id or order_number."
+    },
+    {
+      "name": "starshipit_get_orders_summary",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a summary of orders by status Request Parameters Parameter Description Example Value Accepted values order_status order status to show order summary of ship"
+    },
+    {
+      "name": "starshipit_list_printed_orders",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "Get recently printed or unmanifested orders Request Parameters Parameter Description Example Value Accepted Values since_created_date (optional) Show shipments "
+    },
+    {
+      "name": "starshipit_list_shipped_orders",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a list of all shipped orders (default: orders updated in the last 24 hours) Request Parameters Parameter Type Description since_last_updated (optional) stri"
+    },
+    {
+      "name": "starshipit_list_unshipped_orders",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a list of all unshipped orders (default: orders updated in the last 24 hours) Request Parameters Parameter Description Example Value Accepted values since_o"
+    },
+    {
+      "name": "starshipit_search_orders",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "Search printed order by order number, tracking number or name of the order Request Parameters Parameter Description Example Value Accepted Values phrase (option"
+    },
+    {
+      "name": "starshipit_update_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "You can use the Update Order API to update order information."
+    },
+    {
+      "name": "starshipit_assign_orders",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Assign unshipped orders by order_id or order_number from one account to another Assign Orders Request Attribute Type Description orders object list List of orde"
+    },
+    {
+      "name": "starshipit_batch_update_orders",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "You can use the batch update order api to update the carrier information on a list of unshipped orders."
+    },
+    {
+      "name": "starshipit_create_orders",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Create new unshipped orders (Maximum orders per API request: 50) Create Orders Request Attribute Type Description orders object list List of orders details ( Cr"
+    },
+    {
+      "name": "starshipit_delete_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an unshipped order."
+    },
+    {
+      "name": "starshipit_list_delivered_orders",
+      "group": "Orders",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a list of all delivered orders with a given order reference Request Parameters Parameter Description order_ref The order reference to filter delivered order"
+    },
+    {
+      "name": "starshipit_list_suggested_merges",
+      "group": "Orders",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a list of unshipped orders where there are multiple orders going to the same person at the same address."
+    },
+    {
+      "name": "starshipit_merge_orders",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Merger multiple unshipped orders to an unshipped orders Merge Orders Request Attribute Type Description parent_order_id integer The order_id of the unshipped or"
+    },
+    {
+      "name": "starshipit_restore_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Restore an archived order Restore Order Request Attribute Type Description order_id integer The unique numeric identifier for the order Restore Order Response A"
+    },
+    {
+      "name": "starshipit_update_orders",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "You can use the Update Orders API to update order information."
+    },
+    {
+      "name": "starshipit_list_products",
+      "group": "Products",
+      "access": "read",
+      "curated": true,
+      "summary": "Get Products"
+    },
+    {
+      "name": "starshipit_add_product",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Add Product"
+    },
+    {
+      "name": "starshipit_delete_all_products",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete All Products This cannot be undone."
+    },
+    {
+      "name": "starshipit_delete_products",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete Product This cannot be undone."
+    },
+    {
+      "name": "starshipit_update_product",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Update Product"
+    },
+    {
+      "name": "starshipit_get_rates",
+      "group": "Rates",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a quote for a shipment Get Rates Request Parameter Type Description sender object (nullable) Sender address details (Rate Sender Address Model) Pickup Addre"
+    },
+    {
+      "name": "starshipit_list_delivery_services",
+      "group": "Rates",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a list of available carrier delivery services Delivery Services Request Type Description order_id (optional) int Refresh the rate for a specified order ID r"
+    },
+    {
+      "name": "starshipit_get_rates_legacy",
+      "group": "Rates",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a quote for a shipment Request Parameters Parameter Type Description street string Street number and name of the delivery address post_code string Postal or"
+    },
+    {
+      "name": "starshipit_manifest_orders",
+      "group": "Labels & shipments",
+      "access": "write",
+      "curated": true,
+      "summary": "Finalise and manifest your printed orders."
+    },
+    {
+      "name": "starshipit_print_label",
+      "group": "Labels & shipments",
+      "access": "write",
+      "curated": true,
+      "summary": "Print a shipping label for a given order."
+    },
+    {
+      "name": "starshipit_print_labels",
+      "group": "Labels & shipments",
+      "access": "write",
+      "curated": true,
+      "summary": "Print shipping labels for given orders."
+    },
+    {
+      "name": "starshipit_print_packing_slips",
+      "group": "Labels & shipments",
+      "access": "write",
+      "curated": true,
+      "summary": "Create packing slips for single or multiple orders, or create packing summary to easily identity the quantities of each SKU to pick for all orders."
+    },
+    {
+      "name": "starshipit_clone_shipment",
+      "group": "Labels & shipments",
+      "access": "write",
+      "curated": false,
+      "summary": "Clone a printed or shipped order Clone Shipment Request Attribute Type Description order_id integer The shipped or printed order_id to clone to_return_shipment "
+    },
+    {
+      "name": "starshipit_replace_shipment",
+      "group": "Labels & shipments",
+      "access": "write",
+      "curated": false,
+      "summary": "Redo a printed or shipped order Replace Shipment Request Attribute Type Description order_id integer The shipped or printed order id to redo Replace Shipment Re"
+    },
+    {
+      "name": "starshipit_track_shipment",
+      "group": "Tracking",
+      "access": "read",
+      "curated": true,
+      "summary": "Get tracking details using a tracking number Request Parameters Parameter Type Description tracking_number (optional) string Tracking number used in the shipmen"
+    },
+    {
+      "name": "starshipit_create_tracking_only_order",
+      "group": "Tracking",
+      "access": "write",
+      "curated": false,
+      "summary": "This POST request is used to create tracking only orders."
+    }
+  ],
+  "triggers": [],
+  "fields": [
+    {
+      "label": "API Key",
+      "required": true
+    },
+    {
+      "label": "Subscription Key",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://api-docs.starshipit.com/",
+  "prompts": [
+    {
+      "prompt": "How many orders are waiting to ship, and which is oldest?",
+      "tools": [
+        "list_unshipped_orders"
+      ],
+      "answer": "23 orders are unshipped. The oldest is #10452 for Sam Lee in Wellington, 3 days old, waiting on a label."
+    },
+    {
+      "prompt": "Quote a 2 kg box from Melbourne to Paddington NSW 2021",
+      "tools": [
+        "get_rates"
+      ],
+      "answer": "Cheapest is AusPost Parcel Post at $11.40 (3 to 5 days). Express Post is $16.95 (next day) and CouriersPlease is $12.10 (2 to 3 days)."
+    },
+    {
+      "prompt": "Print labels for today's unshipped orders going to New Zealand",
+      "tools": [
+        "list_unshipped_orders",
+        "print_labels"
+      ],
+      "answer": "Done. 6 labels printed for the NZ orders with NZ Couriers; the PDF holds all six. Two orders had no weight set and were skipped."
+    },
+    {
+      "prompt": "Where is order 10418?",
+      "tools": [
+        "track_shipment"
+      ],
+      "answer": "Order 10418 shipped with Aramex on Tuesday and is out for delivery in Christchurch today."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Starshipit?",
+      "a": "Yes. Awwtomation hosts a Starshipit MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Starshipit to Claude?",
+      "a": "Connect Starshipit in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Starshipit with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Starshipit. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Starshipit?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What do I need to connect Starshipit?",
+      "a": "Your API Key and Subscription Key, both on Settings, then API in Starshipit. Generate them there if they are empty. There is no OAuth app to register."
+    },
+    {
+      "q": "Can it print labels and manifest?",
+      "a": "Yes. The AI can print a label or a batch of labels, print packing slips and manifest the day's shipments. Those book real consignments, so they only run once you allow writes."
+    },
+    {
+      "q": "Can it quote shipping without booking anything?",
+      "a": "Yes. get_rates quotes a parcel across your enabled couriers and list_delivery_services quotes an existing order. Both only read."
+    }
+  ]
+}

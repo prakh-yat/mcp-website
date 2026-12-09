@@ -1,0 +1,143 @@
+{
+  "slug": "jungle-scout",
+  "name": "Jungle Scout",
+  "logo": "/connections/jungle-scout.svg",
+  "category": "stores",
+  "categoryLabel": "Stores & marketplaces",
+  "color": "#4a2dff",
+  "seoTitle": "Jungle Scout MCP Server: Connect Jungle Scout to Claude & ChatGPT",
+  "description": "Hosted Jungle Scout MCP server for Claude and ChatGPT. Amazon product database, keyword research, sales estimates and share of voice.",
+  "h1": "Jungle Scout MCP server",
+  "tagline": "Amazon product database, keywords by ASIN and keyword, sales estimates, search volume and share of voice.",
+  "heroSub": "Find products by sales and price, see which keywords a competitor ranks for, estimate an ASIN's sales and check who owns page one, across 10 Amazon marketplaces.",
+  "answer": "Yes, Jungle Scout works with MCP. Connect Jungle Scout to Awwtomation with your API key name and key, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 6 Jungle Scout tools, read-only until you allow writes.",
+  "intro": [
+    "Every endpoint in Jungle Scout's API: the product database, keywords by ASIN and by keyword, sales estimates, historical search volume and share of voice.",
+    "Sellers use it to research without switching tabs: the assistant reads Jungle Scout, combines it with your Amazon and ads tools, and answers in one reply."
+  ],
+  "connectStep": "Paste an API key name and key from the Developer page in Jungle Scout. API access depends on your plan. No OAuth app or redirect URL.",
+  "boundaryStep": "Only clients you tick on the Awwtomation consent screen reach Jungle Scout. Every tool reads, so nothing in your account changes; calls count toward your plan's API quota.",
+  "stats": {
+    "tools": 6,
+    "read": 6,
+    "write": 0,
+    "groups": 2,
+    "triggers": 0
+  },
+  "groups": [
+    "Keywords",
+    "Products"
+  ],
+  "tools": [
+    {
+      "name": "junglescout_historical_search_volume",
+      "group": "Keywords",
+      "access": "read",
+      "curated": true,
+      "summary": "Weekly estimated exact-match search volume for one keyword between two dates."
+    },
+    {
+      "name": "junglescout_keywords_by_asin",
+      "group": "Keywords",
+      "access": "read",
+      "curated": true,
+      "summary": "Find the keywords up to 10 ASINs rank for, with search volume, trend, PPC bids, ease of ranking and each ASIN's organic and sponsored rank."
+    },
+    {
+      "name": "junglescout_keywords_by_keyword",
+      "group": "Keywords",
+      "access": "read",
+      "curated": true,
+      "summary": "Expand a seed keyword into related Amazon keywords with search volume, trend, PPC bids and competition."
+    },
+    {
+      "name": "junglescout_share_of_voice",
+      "group": "Keywords",
+      "access": "read",
+      "curated": true,
+      "summary": "Share of voice for a keyword: which brands and ASINs hold the organic and sponsored positions on the first page, with their share."
+    },
+    {
+      "name": "junglescout_sales_estimates",
+      "group": "Products",
+      "access": "read",
+      "curated": true,
+      "summary": "Daily estimated units sold and last known price for one ASIN between two dates."
+    },
+    {
+      "name": "junglescout_search_product_database",
+      "group": "Products",
+      "access": "read",
+      "curated": true,
+      "summary": "Search Jungle Scout's product database for Amazon products by keyword, category, seller type and ranges of price, sales, revenue, rank, reviews and more."
+    }
+  ],
+  "triggers": [],
+  "fields": [
+    {
+      "label": "Key name",
+      "required": true
+    },
+    {
+      "label": "API key",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://developer.junglescout.com/",
+  "prompts": [
+    {
+      "prompt": "Find yoga mats on Amazon US selling 300+ a month under $40",
+      "tools": [
+        "search_product_database"
+      ],
+      "answer": "86 products match. The top seller does about 4,100 units a month at $29.99; most of the top 20 are FBA and average 4.5 stars."
+    },
+    {
+      "prompt": "Which keywords does B0COMPETITOR rank for?",
+      "tools": [
+        "keywords_by_asin"
+      ],
+      "answer": "It ranks for 312 keywords. The biggest are \"yoga mat\" (412k exact searches, rank 6 organic) and \"non slip yoga mat\" (58k, rank 2)."
+    },
+    {
+      "prompt": "Estimate B0EXAMPLE's sales for the last 30 days",
+      "tools": [
+        "sales_estimates"
+      ],
+      "answer": "About 2,350 units in the last 30 days, 78 a day on average, peaking at 140 on the 28th during a price drop to $24.99."
+    },
+    {
+      "prompt": "Who owns page one for \"cork yoga block\"?",
+      "tools": [
+        "share_of_voice"
+      ],
+      "answer": "Three brands hold 61% of page-one share: one with 27% (mostly organic), another with 19% and a third with 15% (mostly sponsored)."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Jungle Scout?",
+      "a": "Yes. Awwtomation hosts a Jungle Scout MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Jungle Scout to Claude?",
+      "a": "Connect Jungle Scout in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Jungle Scout with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Jungle Scout. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Jungle Scout?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What do I need to connect Jungle Scout?",
+      "a": "An API key name and key from the Developer page in Jungle Scout, on a plan that includes API access. There is no OAuth app to register."
+    },
+    {
+      "q": "Can it change anything in my Jungle Scout account?",
+      "a": "No. Every Jungle Scout API call is a research read. Calls do count toward your plan's API quota."
+    }
+  ]
+}
