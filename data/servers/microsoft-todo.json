@@ -1,0 +1,289 @@
+{
+  "slug": "microsoft-todo",
+  "name": "Microsoft To Do",
+  "logo": "/connections/microsoft-todo.svg",
+  "category": "projects",
+  "categoryLabel": "Projects & tasks",
+  "color": "#2564cf",
+  "seoTitle": "Microsoft To Do MCP Server: Connect Microsoft To Do to Claude & ChatGPT",
+  "description": "Hosted Microsoft To Do MCP server for Claude and ChatGPT. Lists, tasks, steps, reminders and due dates.",
+  "h1": "Microsoft To Do MCP server",
+  "tagline": "Your To Do lists, tasks, steps, reminders and due dates, plus links back to the emails and files they came from.",
+  "heroSub": "Ask what is due today, add tasks as you talk, tick things off and plan your week, all in the To Do you already use on your phone and in Outlook.",
+  "answer": "Yes, Microsoft To Do works with MCP. Connect Microsoft To Do to Awwtomation with a Microsoft sign-in, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 26 Microsoft To Do tools, read-only until you allow writes.",
+  "intro": [
+    "Every documented To Do call in Microsoft Graph: lists, tasks, steps, linked resources, attachments and change tracking.",
+    "People use it to turn notes, emails and meetings into tasks without switching apps, and to get a clear plan for the day."
+  ],
+  "connectStep": "Sign in with your Microsoft account: work, school or personal. Bring your own Entra app registration: paste its Application (client) ID and a client secret Value, then approve access on Microsoft's own page.",
+  "boundaryStep": "Only your own To Do lists are reachable. Adding, changing or deleting tasks changes your lists on every device, so writes stay off until an owner or admin turns them on.",
+  "stats": {
+    "tools": 26,
+    "read": 12,
+    "write": 14,
+    "groups": 5,
+    "triggers": 0
+  },
+  "groups": [
+    "Attachments",
+    "Steps",
+    "Linked items",
+    "Lists",
+    "Tasks"
+  ],
+  "tools": [
+    {
+      "name": "todo_add_task_attachment",
+      "group": "Attachments",
+      "access": "write",
+      "curated": false,
+      "summary": "Attach a small file (under 3 MB) to a task."
+    },
+    {
+      "name": "todo_delete_task_attachment",
+      "group": "Attachments",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove an attachment from a task."
+    },
+    {
+      "name": "todo_get_task_attachment",
+      "group": "Attachments",
+      "access": "read",
+      "curated": false,
+      "summary": "One attachment with its base64 contentBytes."
+    },
+    {
+      "name": "todo_list_task_attachments",
+      "group": "Attachments",
+      "access": "read",
+      "curated": false,
+      "summary": "A task's file attachments: id, name, contentType, size."
+    },
+    {
+      "name": "todo_add_checklist_item",
+      "group": "Steps",
+      "access": "write",
+      "curated": true,
+      "summary": "Add a step to a task."
+    },
+    {
+      "name": "todo_list_checklist_items",
+      "group": "Steps",
+      "access": "read",
+      "curated": true,
+      "summary": "A task's steps (checklist items): id, displayName, isChecked."
+    },
+    {
+      "name": "todo_update_checklist_item",
+      "group": "Steps",
+      "access": "write",
+      "curated": true,
+      "summary": "Tick or rename a step."
+    },
+    {
+      "name": "todo_delete_checklist_item",
+      "group": "Steps",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a step."
+    },
+    {
+      "name": "todo_get_checklist_item",
+      "group": "Steps",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one step."
+    },
+    {
+      "name": "todo_add_linked_resource",
+      "group": "Linked items",
+      "access": "write",
+      "curated": false,
+      "summary": "Link a task to an item in another app."
+    },
+    {
+      "name": "todo_delete_linked_resource",
+      "group": "Linked items",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a linked resource."
+    },
+    {
+      "name": "todo_get_linked_resource",
+      "group": "Linked items",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one linked resource."
+    },
+    {
+      "name": "todo_list_linked_resources",
+      "group": "Linked items",
+      "access": "read",
+      "curated": false,
+      "summary": "Links from a task back to where it came from (an email, a document): webUrl, applicationName, displayName."
+    },
+    {
+      "name": "todo_update_linked_resource",
+      "group": "Linked items",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a linked resource."
+    },
+    {
+      "name": "todo_create_task_list",
+      "group": "Lists",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a To Do list."
+    },
+    {
+      "name": "todo_list_task_lists",
+      "group": "Lists",
+      "access": "read",
+      "curated": true,
+      "summary": "The signed-in user's To Do lists: id, displayName, isOwner, isShared and wellknownListName (defaultList is \"Tasks\", flaggedEmails holds flagged Outlook mail)."
+    },
+    {
+      "name": "todo_delete_task_list",
+      "group": "Lists",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a list and every task in it."
+    },
+    {
+      "name": "todo_get_task_list",
+      "group": "Lists",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one To Do list."
+    },
+    {
+      "name": "todo_list_task_lists_changes",
+      "group": "Lists",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists added, changed or deleted since the last call: pass the @odata.deltaLink you were given as query.cursor to continue."
+    },
+    {
+      "name": "todo_update_task_list",
+      "group": "Lists",
+      "access": "write",
+      "curated": false,
+      "summary": "Rename a list."
+    },
+    {
+      "name": "todo_create_task",
+      "group": "Tasks",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a task."
+    },
+    {
+      "name": "todo_delete_task",
+      "group": "Tasks",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete a task."
+    },
+    {
+      "name": "todo_get_task",
+      "group": "Tasks",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one task with its body, dates, recurrence and categories."
+    },
+    {
+      "name": "todo_list_tasks",
+      "group": "Tasks",
+      "access": "read",
+      "curated": true,
+      "summary": "Tasks in a list: id, title, status (notStarted, inProgress, completed, waitingOnOthers, deferred), importance (low, normal, high), dueDateTime, reminderDateTime"
+    },
+    {
+      "name": "todo_update_task",
+      "group": "Tasks",
+      "access": "write",
+      "curated": true,
+      "summary": "Change a task: status completed ticks it off; title, importance, dueDateTime, reminderDateTime, body, categories."
+    },
+    {
+      "name": "todo_list_tasks_changes",
+      "group": "Tasks",
+      "access": "read",
+      "curated": false,
+      "summary": "Tasks added, changed or deleted in a list since the last call: pass the @odata.deltaLink you were given as query.cursor to continue."
+    }
+  ],
+  "triggers": [],
+  "fields": [
+    {
+      "label": "Application (client) ID",
+      "required": true
+    },
+    {
+      "label": "Client secret Value",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://learn.microsoft.com/en-us/graph/todo-concept-overview",
+  "prompts": [
+    {
+      "prompt": "What is on my To Do list for today?",
+      "tools": [
+        "list_task_lists",
+        "list_tasks"
+      ],
+      "answer": "6 tasks are due today: 2 high importance (send the Q3 report, call the accountant) and 4 normal. 3 more are overdue from last week."
+    },
+    {
+      "prompt": "Add 'Book flights to Sydney' for Friday with a reminder at 9am",
+      "tools": [
+        "create_task"
+      ],
+      "answer": "Added to Tasks, due Friday with a 9:00 reminder."
+    },
+    {
+      "prompt": "Turn these meeting notes into tasks with steps",
+      "tools": [
+        "create_task",
+        "add_checklist_item"
+      ],
+      "answer": "Created 3 tasks with 7 steps in your Work list."
+    },
+    {
+      "prompt": "Mark the report task as done",
+      "tools": [
+        "list_tasks",
+        "update_task"
+      ],
+      "answer": "Done. 'Send the Q3 report' is completed."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Microsoft To Do?",
+      "a": "Yes. Awwtomation hosts a Microsoft To Do MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Microsoft To Do to Claude?",
+      "a": "Connect Microsoft To Do in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Microsoft To Do with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Microsoft To Do. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Microsoft To Do?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Does it work with a personal Microsoft account?",
+      "a": "Yes. To Do works with Outlook.com and other personal accounts as well as work and school accounts."
+    },
+    {
+      "q": "Can it see my flagged emails?",
+      "a": "Yes. Flagged Outlook emails appear in the To Do list named Flagged email, which the connector can read like any other list."
+    }
+  ]
+}

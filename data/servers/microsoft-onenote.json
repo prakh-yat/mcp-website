@@ -1,0 +1,316 @@
+{
+  "slug": "microsoft-onenote",
+  "name": "Microsoft OneNote",
+  "logo": "/connections/microsoft-onenote.svg",
+  "category": "workspace",
+  "categoryLabel": "Docs, files & meetings",
+  "color": "#7719aa",
+  "seoTitle": "Microsoft OneNote MCP Server: Connect Microsoft OneNote to Claude & ChatGPT",
+  "description": "Hosted Microsoft OneNote MCP server for Claude and ChatGPT. Search, read and write notes across your notebooks.",
+  "h1": "Microsoft OneNote MCP server",
+  "tagline": "Notebooks, sections and pages: find and summarize notes, create new pages and add to existing ones.",
+  "heroSub": "Ask what you wrote about a client last month, summarize a notebook, or have the assistant write meeting notes straight into the right section.",
+  "answer": "Yes, Microsoft OneNote works with MCP. Connect Microsoft OneNote to Awwtomation with a Microsoft sign-in, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 30 Microsoft OneNote tools, read-only until you allow writes.",
+  "intro": [
+    "Every documented OneNote call in Microsoft Graph: notebooks, section groups, sections, pages, page content and copies.",
+    "People use it to search years of notes in seconds and to file new notes where they belong without opening OneNote."
+  ],
+  "connectStep": "Sign in with your Microsoft account: work, school or personal. Bring your own Entra app registration: paste its Application (client) ID and a client secret Value, then approve access on Microsoft's own page.",
+  "boundaryStep": "Only your own notebooks are reachable. Creating or changing pages edits your notebooks on every device, so writes stay off until an owner or admin turns them on.",
+  "stats": {
+    "tools": 30,
+    "read": 18,
+    "write": 12,
+    "groups": 4,
+    "triggers": 0
+  },
+  "groups": [
+    "Notebooks",
+    "Pages",
+    "Section groups",
+    "Sections"
+  ],
+  "tools": [
+    {
+      "name": "onenote_create_notebook",
+      "group": "Notebooks",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a notebook."
+    },
+    {
+      "name": "onenote_list_notebooks",
+      "group": "Notebooks",
+      "access": "read",
+      "curated": true,
+      "summary": "The signed-in user's OneNote notebooks: id, displayName, isDefault, isShared, links (open in OneNote), lastModifiedDateTime."
+    },
+    {
+      "name": "onenote_copy_notebook",
+      "group": "Notebooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Copy a notebook (runs in the background; check with get_operation)."
+    },
+    {
+      "name": "onenote_get_notebook",
+      "group": "Notebooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one notebook."
+    },
+    {
+      "name": "onenote_get_notebook_from_url",
+      "group": "Notebooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Find a notebook from its OneNote or SharePoint web link."
+    },
+    {
+      "name": "onenote_get_operation",
+      "group": "Notebooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Status of a copy started by copy_notebook, copy_section_* or copy_page: status (running, completed, failed) and the new item's link."
+    },
+    {
+      "name": "onenote_list_recent_notebooks",
+      "group": "Notebooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Notebooks the user opened recently, with when."
+    },
+    {
+      "name": "onenote_create_page",
+      "group": "Pages",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a page in a section."
+    },
+    {
+      "name": "onenote_get_page",
+      "group": "Pages",
+      "access": "read",
+      "curated": true,
+      "summary": "A page's metadata: title, dates, links, parent section."
+    },
+    {
+      "name": "onenote_get_page_content",
+      "group": "Pages",
+      "access": "read",
+      "curated": true,
+      "summary": "The page's content as HTML: its text, lists, tables, images and the data-id of each element (used by update_page_content)."
+    },
+    {
+      "name": "onenote_list_pages",
+      "group": "Pages",
+      "access": "read",
+      "curated": true,
+      "summary": "Pages across all notebooks: id, title, createdDateTime, lastModifiedDateTime, parentSection."
+    },
+    {
+      "name": "onenote_list_section_pages",
+      "group": "Pages",
+      "access": "read",
+      "curated": true,
+      "summary": "Pages in one section: id, title, dates, order."
+    },
+    {
+      "name": "onenote_update_page_content",
+      "group": "Pages",
+      "access": "write",
+      "curated": true,
+      "summary": "Change a page in place with commands: append, insert, prepend or replace HTML at a target (body, title, or #data-id of an element from get_page_content)."
+    },
+    {
+      "name": "onenote_copy_page",
+      "group": "Pages",
+      "access": "write",
+      "curated": false,
+      "summary": "Copy a page into another section (runs in the background; check with get_operation)."
+    },
+    {
+      "name": "onenote_create_page_in_default_section",
+      "group": "Pages",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a page in the default notebook's default section."
+    },
+    {
+      "name": "onenote_delete_page",
+      "group": "Pages",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a page."
+    },
+    {
+      "name": "onenote_get_resource_content",
+      "group": "Pages",
+      "access": "read",
+      "curated": false,
+      "summary": "The file or image a page embeds, by its resource id from the page's HTML."
+    },
+    {
+      "name": "onenote_create_section_group",
+      "group": "Section groups",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a section group to a notebook."
+    },
+    {
+      "name": "onenote_get_section_group",
+      "group": "Section groups",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one section group."
+    },
+    {
+      "name": "onenote_list_child_section_groups",
+      "group": "Section groups",
+      "access": "read",
+      "curated": false,
+      "summary": "Section groups inside a section group."
+    },
+    {
+      "name": "onenote_list_notebook_section_groups",
+      "group": "Section groups",
+      "access": "read",
+      "curated": false,
+      "summary": "Section groups at the top of a notebook."
+    },
+    {
+      "name": "onenote_list_section_groups",
+      "group": "Section groups",
+      "access": "read",
+      "curated": false,
+      "summary": "All section groups."
+    },
+    {
+      "name": "onenote_create_section",
+      "group": "Sections",
+      "access": "write",
+      "curated": true,
+      "summary": "Add a section to a notebook."
+    },
+    {
+      "name": "onenote_list_notebook_sections",
+      "group": "Sections",
+      "access": "read",
+      "curated": true,
+      "summary": "Sections at the top of a notebook: id, displayName."
+    },
+    {
+      "name": "onenote_list_sections",
+      "group": "Sections",
+      "access": "read",
+      "curated": true,
+      "summary": "All sections across notebooks: id, displayName, parentNotebook."
+    },
+    {
+      "name": "onenote_copy_section_to_notebook",
+      "group": "Sections",
+      "access": "write",
+      "curated": false,
+      "summary": "Copy a section into a notebook (background; check with get_operation)."
+    },
+    {
+      "name": "onenote_copy_section_to_section_group",
+      "group": "Sections",
+      "access": "write",
+      "curated": false,
+      "summary": "Copy a section into a section group (background; check with get_operation)."
+    },
+    {
+      "name": "onenote_create_section_in_group",
+      "group": "Sections",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a section to a section group."
+    },
+    {
+      "name": "onenote_get_section",
+      "group": "Sections",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one section."
+    },
+    {
+      "name": "onenote_list_section_group_sections",
+      "group": "Sections",
+      "access": "read",
+      "curated": false,
+      "summary": "Sections inside a section group."
+    }
+  ],
+  "triggers": [],
+  "fields": [
+    {
+      "label": "Application (client) ID",
+      "required": true
+    },
+    {
+      "label": "Client secret Value",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://learn.microsoft.com/en-us/graph/integrate-with-onenote",
+  "prompts": [
+    {
+      "prompt": "Summarize my OneNote pages from this week",
+      "tools": [
+        "list_pages",
+        "get_page_content"
+      ],
+      "answer": "You wrote 5 pages this week: 2 client calls (Acme, Northline), a product roadmap draft, a hiring scorecard and a shopping list."
+    },
+    {
+      "prompt": "What did I note about Acme's renewal?",
+      "tools": [
+        "list_pages",
+        "get_page_content"
+      ],
+      "answer": "In 'Acme call 14 Nov' you noted they want a 2-year term at the current price and a decision by 15 December."
+    },
+    {
+      "prompt": "Write today's standup notes into my Team section",
+      "tools": [
+        "list_sections",
+        "create_page"
+      ],
+      "answer": "Created 'Standup 9 Dec' in Work › Team with the three updates and two blockers."
+    },
+    {
+      "prompt": "Add 'Follow up with legal' to the bottom of that page",
+      "tools": [
+        "update_page_content"
+      ],
+      "answer": "Added to the end of 'Standup 9 Dec'."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Microsoft OneNote?",
+      "a": "Yes. Awwtomation hosts a Microsoft OneNote MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Microsoft OneNote to Claude?",
+      "a": "Connect Microsoft OneNote in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Microsoft OneNote with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Microsoft OneNote. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Microsoft OneNote?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Does it work with a personal Microsoft account?",
+      "a": "Yes. Notebooks on personal OneDrive and on work or school OneDrive both work."
+    },
+    {
+      "q": "Can it edit existing pages?",
+      "a": "Yes. It can append, insert or replace parts of a page. It is a write, so it only runs once you allow writes."
+    }
+  ]
+}
