@@ -4,6 +4,7 @@ import { BrandMark, Btn, Close, Crumbs, Faq, Head, JsonLd, Mark, Pair, StartBtn,
 import { ChatPanel, PromptChat } from "@/components/blocks";
 import { FeaturePin } from "@/components/home";
 import { SIGNUP_URL } from "@/lib/site";
+import { docsFor } from "@/lib/docs";
 import { Steps } from "@/components/setup";
 import { CLIENT_LINES, H1_CLIENTS, extraFaq, neighbours, serverTitle, setupSteps } from "@/lib/server-seo";
 import { ToolExplorer } from "@/components/interactive";
@@ -55,6 +56,7 @@ export default async function ServerPage({ params }: P) {
   const explore = neighbours(servers(), s.slug, new Set(related.map((r) => r.slug)));
   const childGuides = guides().filter((g) => g.server === s.slug);
   const steps = setupSteps(s);
+  const docs = docsFor(s.slug);
   const faq = [...s.faq, ...extraFaq(s)];
   const clientCards = CLIENT_LINES.map(({ slug: c, line }) => {
     const client = aiClient(c);
@@ -144,6 +146,9 @@ export default async function ServerPage({ params }: P) {
             </p>
             <div className="actions">
               <StartBtn label={`Connect ${s.name}`} />
+              <Btn href={docs} variant="ghost">
+                {`${s.name} docs`}
+              </Btn>
               <Btn href="#tools" variant="ghost">
                 See the tools
               </Btn>
@@ -213,6 +218,11 @@ export default async function ServerPage({ params }: P) {
           </div>
           <div className="panel">
             <Steps steps={steps} />
+            <p className="mt">
+              <a className="under" href={docs}>
+                Read the full {s.name} setup guide in the Awwtomation docs
+              </a>
+            </p>
             {s.fields.length > 0 && (
               <div className="needs mt">
                 <h3 className="h3">What you need from {s.name}</h3>

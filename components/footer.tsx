@@ -8,6 +8,7 @@ const COLS = [
       ["MCP servers", "/mcp-servers/"],
       ["AI clients", "/ai-clients/"],
       ["Setup guides", "/setup-guides/"],
+      ["Documentation", "https://docs.awwtomation.com/docs/"],
       ["Pricing", "/pricing/"],
       ["Request an integration", "/request-integration/"]
     ]
@@ -62,6 +63,7 @@ const COLS_JA = [
       ["MCPサーバー一覧", "/jp/mcp-integration/"],
       ["MCPサーバーとは", "/jp/mcp-server/"],
       ["料金プラン", "/jp/mcp-pricing/"],
+      ["ドキュメント（英語）", "https://docs.awwtomation.com/docs/"],
       ["ClaudeでMCPを使う", "/jp/claude-mcp/"],
       ["ChatGPTでMCPを使う", "/jp/chatgpt-mcp/"]
     ]
