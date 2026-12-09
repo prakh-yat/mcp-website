@@ -15,18 +15,20 @@ export function languagesFor(path: string): Record<string, string> | undefined {
 }
 
 export function meta({ title, description, path, noTitleSuffix, keywords, article }: { title: string; description: string; path: string; noTitleSuffix?: boolean; keywords?: string[]; article?: { published: string; modified: string; section?: string } }): Metadata {
-  const t = noTitleSuffix ? { absolute: title } : title;
+  // Every page title ends "| Awwtomation": strip any existing brand suffix, then add it once.
+  const full = `${title.replace(/\s*[|·]\s*Awwtomation( MCP)?$/, "")} | Awwtomation`;
+  const t = { absolute: full };
   const locale: Locale = localeForPath(path);
   const languages = languagesFor(path);
   const loc = { locale: OG_LOCALES[locale], ...(routePairFor(path) ? { alternateLocale: [OG_LOCALES[locale === "ja" ? "en" : "ja"]] } : {}) };
   const og = article
-    ? { title, description, url: abs(path), siteName: SITE_NAME, type: "article" as const, ...loc, publishedTime: article.published, modifiedTime: article.modified, ...(article.section ? { section: article.section } : {}) }
-    : { title, description, url: abs(path), siteName: SITE_NAME, type: "website" as const, ...loc };
+    ? { title: full, description, url: abs(path), siteName: SITE_NAME, type: "article" as const, ...loc, publishedTime: article.published, modifiedTime: article.modified, ...(article.section ? { section: article.section } : {}) }
+    : { title: full, description, url: abs(path), siteName: SITE_NAME, type: "website" as const, ...loc };
   return {
     title: t, description, ...(keywords?.length ? { keywords } : {}),
     alternates: { canonical: abs(path), ...(languages ? { languages } : {}) },
     openGraph: og,
-    twitter: { card: "summary_large_image", title, description }
+    twitter: { card: "summary_large_image", title: full, description }
   };
 }
 export const crumbsLd = (items: { name: string; path: string }[]) => ({

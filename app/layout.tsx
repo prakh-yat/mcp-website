@@ -23,7 +23,7 @@ const description =
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: title, template: `%s · ${SITE_NAME}` },
+  title: { default: title, template: "%s | Awwtomation" },
   description,
   applicationName: SITE_NAME,
   openGraph: { title, description, url: SITE_URL, siteName: SITE_NAME, type: "website" },

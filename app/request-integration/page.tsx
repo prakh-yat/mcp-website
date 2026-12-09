@@ -1,5 +1,5 @@
 import { Crumbs, Faq, JsonLd, TextLink } from "@/components/ui";
-import { MailForm } from "@/components/mail-form";
+import { RequestForm } from "@/components/ghl-form";
 import { abs, crumbsLd, faqLd, meta } from "@/lib/seo";
 
 export const metadata = meta({
@@ -44,16 +44,7 @@ export default function Request() {
             </div>
           </div>
           <div data-enter-late="">
-            <MailForm
-              subject="MCP integration request"
-              cta="Send request"
-              fields={[
-                { name: "tool", label: "Tool name", required: true },
-                { name: "docs", label: "Link to its API docs" },
-                { name: "email", label: "Your email", type: "email", required: true },
-                { name: "jobs", label: "What should the AI do with it?", textarea: true }
-              ]}
-            />
+            <RequestForm />
           </div>
         </div>
       </section>
