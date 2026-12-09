@@ -4,10 +4,12 @@ import { BrandMark, Btn, Close, Crumbs, Faq, Head, JsonLd, Mark, Pair, StartBtn,
 import { ChatPanel, PromptChat } from "@/components/blocks";
 import { FeaturePin } from "@/components/home";
 import { SIGNUP_URL } from "@/lib/site";
+import { Steps } from "@/components/setup";
+import { CLIENT_LINES, H1_CLIENTS, extraFaq, neighbours, serverTitle, setupSteps } from "@/lib/server-seo";
 import { ToolExplorer } from "@/components/interactive";
 import { aiClient, guides, server, servers, stack, stacks } from "@/lib/data";
 import { StackPage } from "@/components/stack-page";
-import { abs, crumbsLd, faqLd, meta } from "@/lib/seo";
+import { abs, crumbsLd, faqLd, howToLd, meta } from "@/lib/seo";
 
 type P = { params: Promise<{ slug: string }> };
 
@@ -33,7 +35,7 @@ export async function generateMetadata({ params }: P) {
   if (st) return meta({ title: st.seo.title, description: st.seo.description, path: `/mcp-servers/${st.slug}/`, noTitleSuffix: true, keywords: st.seo.keywords });
   const s = server(slug);
   if (!s) return {};
-  return meta({ title: s.seoTitle, description: s.description, path: `/mcp-servers/${s.slug}/`, noTitleSuffix: true });
+  return meta({ title: serverTitle(s.name), description: s.description, path: `/mcp-servers/${s.slug}/`, noTitleSuffix: true });
 }
 
 export default async function ServerPage({ params }: P) {
@@ -50,7 +52,16 @@ export default async function ServerPage({ params }: P) {
   const first = s.prompts[0];
   const heroCalls = (first?.tools.length ? first.tools : s.tools.filter((t) => t.curated).slice(0, 3).map((t) => strip(t.name))).slice(0, 4);
   const related = servers().filter((x) => x.category === s.category && x.slug !== s.slug).slice(0, 8);
+  const explore = neighbours(servers(), s.slug, new Set(related.map((r) => r.slug)));
   const childGuides = guides().filter((g) => g.server === s.slug);
+  const steps = setupSteps(s);
+  const faq = [...s.faq, ...extraFaq(s)];
+  const clientCards = CLIENT_LINES.map(({ slug: c, line }) => {
+    const client = aiClient(c);
+    if (!client) return null;
+    const own = childGuides.find((g) => (g.client === "claude" ? "claude-desktop" : g.client) === c);
+    return { client, line: line(s.name), href: own ? `/mcp-servers/${s.slug}/${own.client}/` : `/ai-clients/${c}/`, own: Boolean(own) };
+  }).filter(Boolean) as { client: NonNullable<ReturnType<typeof aiClient>>; line: string; href: string; own: boolean }[];
   const claude = aiClient("claude-desktop")!;
   const writes = s.stats.write > 0;
   const slides = s.prompts.slice(0, 3).map((p) => {
@@ -85,9 +96,28 @@ export default async function ServerPage({ params }: P) {
     <>
       <JsonLd
         data={[
-          faqLd(s.faq),
-          crumbsLd([{ name: "Home", path: "/" }, { name: "MCP servers", path: "/mcp-servers/" }, { name: `${s.name} MCP`, path }]),
-          { "@context": "https://schema.org", "@type": "SoftwareApplication", name: `${s.name} MCP Server`, applicationCategory: "BusinessApplication", operatingSystem: "Web", url: abs(path), description: s.description, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } }
+          faqLd(faq),
+          crumbsLd([{ name: "Home", path: "/" }, { name: "MCP servers", path: "/mcp-servers/" }, { name: `${s.name} MCP server`, path }]),
+          {
+            "@context": "https://schema.org",
+            "@type": "SoftwareApplication",
+            name: `${s.name} MCP Server`,
+            applicationCategory: "BusinessApplication",
+            applicationSubCategory: "MCP server",
+            operatingSystem: "Web",
+            url: abs(path),
+            description: s.description,
+            featureList: s.tools.filter((t) => t.curated).slice(0, 12).map((t) => t.summary),
+            provider: { "@type": "Organization", name: "Awwtomation", url: abs("/") },
+            offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }
+          },
+          howToLd({ name: `How to connect the ${s.name} MCP server to Claude, ChatGPT and Codex`, description: s.answer, path, steps }),
+          {
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            name: `MCP servers like ${s.name}`,
+            itemListElement: [...related, ...explore].map((r, i) => ({ "@type": "ListItem", position: i + 1, name: `${r.name} MCP server`, url: abs(`/mcp-servers/${r.slug}/`) }))
+          }
         ]}
       />
 
@@ -98,9 +128,20 @@ export default async function ServerPage({ params }: P) {
             <Crumbs items={[{ name: "Home", path: "/" }, { name: "MCP servers", path: "/mcp-servers/" }, { name: s.name }]} />
             <Pair a={<Mark src={s.logo} alt={`${s.name} logo`} size={56} priority />} b={<BrandMark size={56} />} />
             <h1 className="h1 mt" id="hero-title">
-              {s.name} MCP server
+              {s.name} MCP server <span className="h1__for">{H1_CLIENTS}</span>
             </h1>
             <p className="lead">{s.heroSub}</p>
+            <p className="fact">
+              <span>{s.stats.tools} tools</span>
+              <span aria-hidden>·</span>
+              <span>
+                {s.stats.read} read, {s.stats.write} write
+              </span>
+              <span aria-hidden>·</span>
+              <span>Hosted, nothing to install</span>
+              <span aria-hidden>·</span>
+              <span>Free plan</span>
+            </p>
             <div className="actions">
               <StartBtn label={`Connect ${s.name}`} />
               <Btn href="#tools" variant="ghost">
@@ -119,6 +160,43 @@ export default async function ServerPage({ params }: P) {
         </div>
       </section>
 
+      {/* What it is: the short answer people search for, then what it covers */}
+      <section className="sec wrap" data-tone="paper" aria-labelledby="what-title">
+        <div className="split split--aside">
+          <div className="sticky">
+            <Head id="what-title" title={`What is the ${s.name} MCP server?`} sub={s.tagline} />
+          </div>
+          <div className="panel">
+            <p className="answer__p">{s.answer}</p>
+            {s.intro.map((p) => (
+              <p key={p} className="mt-s">
+                {p}
+              </p>
+            ))}
+            <dl className="facts mt">
+              <div>
+                <dt>Tools</dt>
+                <dd>{s.stats.tools}</dd>
+              </div>
+              <div>
+                <dt>Read</dt>
+                <dd>{s.stats.read}</dd>
+              </div>
+              <div>
+                <dt>Write</dt>
+                <dd>{s.stats.write}</dd>
+              </div>
+              {s.stats.triggers > 0 && (
+                <div>
+                  <dt>Triggers</dt>
+                  <dd>{s.stats.triggers}</dd>
+                </div>
+              )}
+            </dl>
+          </div>
+        </div>
+      </section>
+
       {/* Tools */}
       <section className="sec wrap" data-tone="paper" id="tools" aria-labelledby="tools-title">
         <Head id="tools-title" split title={`Supported ${s.name} tools`} sub="Read tools only look. Write tools change data, and stay off until an owner or admin allows writes on the connection." />
@@ -127,8 +205,57 @@ export default async function ServerPage({ params }: P) {
         </div>
       </section>
 
+      {/* Setup, as numbered steps (also the HowTo above) */}
+      <section className="sec wrap" data-tone="fog" id="setup" aria-labelledby="setup-title">
+        <div className="split split--aside">
+          <div className="sticky">
+            <Head id="setup-title" title={`How to connect ${s.name} to Claude, ChatGPT and Codex`} sub={`One ${s.name} connection in Awwtomation, one MCP URL in your AI client. Nothing to deploy and nothing to install.`} />
+          </div>
+          <div className="panel">
+            <Steps steps={steps} />
+            {s.fields.length > 0 && (
+              <div className="needs mt">
+                <h3 className="h3">What you need from {s.name}</h3>
+                <ul>
+                  {s.fields.map((f) => (
+                    <li key={f.label}>
+                      {f.label}
+                      {!f.required && <span className="tag">Optional</span>}
+                    </li>
+                  ))}
+                </ul>
+                {s.docsUrl && (
+                  <p className="mt-s">
+                    <a className="under" href={s.docsUrl} target="_blank" rel="noopener">
+                      Where to find these in {s.name}&rsquo;s documentation
+                    </a>
+                  </p>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
       {/* Sample prompts, answered in Claude */}
       {slides.length > 1 && <FeaturePin id="prompts" variant="prompts" title={`Ask Claude about ${s.name}`} cta={{ label: `Connect ${s.name}`, href: SIGNUP_URL }} features={slides} />}
+
+      {/* The same server in each AI client */}
+      <section className="sec wrap" data-tone="paper" aria-labelledby="clients-title">
+        <Head id="clients-title" title={`Use the ${s.name} MCP server in your AI client`} sub="One hosted endpoint, added once per client. The same tools and the same permissions, whichever app the question comes from." />
+        <div className="grid grid--4 mt">
+          {clientCards.map(({ client, line, href, own }) => (
+            <Link key={client.slug} href={href} className="card card--client">
+              <Pair a={<Mark src={s.logo} size={36} />} b={<Mark src={client.logo} size={36} />} />
+              <h3 className="h3 mt-s">
+                {s.name} MCP in {client.name}
+              </h3>
+              <p>{line}</p>
+              <span className="link mt-s">{own ? `${s.name} in ${client.name} guide` : `${client.name} setup`}</span>
+            </Link>
+          ))}
+        </div>
+      </section>
 
       {/* Guides and related */}
       <section className="sec wrap" data-tone="fog" aria-labelledby="more-title">
@@ -167,7 +294,7 @@ export default async function ServerPage({ params }: P) {
                 <Link key={r.slug} href={`/mcp-servers/${r.slug}/`} className="dir__item">
                   <Mark src={r.logo} size={44} />
                   <span>
-                    <strong>{r.name}</strong>
+                    <strong>{r.name} MCP server</strong>
                     <small>{r.tagline}</small>
                   </span>
                 </Link>
@@ -175,9 +302,25 @@ export default async function ServerPage({ params }: P) {
             </div>
           </>
         )}
+        {explore.length > 0 && (
+          <div style={{ marginTop: related.length || childGuides.length ? "clamp(56px, 6vw, 88px)" : undefined }}>
+            <Head title="Explore other MCP servers" sub="Every one runs on the same hosted URL, with the same read-only start." />
+            <div className="dir mt">
+              {explore.map((r) => (
+                <Link key={r.slug} href={`/mcp-servers/${r.slug}/`} className="dir__item">
+                  <Mark src={r.logo} size={44} />
+                  <span>
+                    <strong>{r.name} MCP server</strong>
+                    <small>{r.tagline}</small>
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
       </section>
 
-      <Faq items={s.faq} title={`${s.name} MCP questions`} tone="paper" />
+      <Faq items={faq} title={`${s.name} MCP server questions`} tone="paper" />
       <Close title={`Connect ${s.name} to your AI`} sub={`Read-only to start. Allow writes on the connection when the AI should change ${s.name} data.`} />
     </>
   );

@@ -28,7 +28,6 @@ export const metadata: Metadata = {
   applicationName: SITE_NAME,
   openGraph: { title, description, url: SITE_URL, siteName: SITE_NAME, type: "website" },
   twitter: { card: "summary_large_image", title, description },
-  icons: { icon: "/favicon.png" },
   robots: NOINDEX ? { index: false, follow: false, googleBot: { index: false, follow: false } } : { index: true, follow: true }
 };
 export const viewport: Viewport = { themeColor: "#ffffff" };
@@ -43,15 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <JsonLd
           data={[
             { "@context": "https://schema.org", "@type": "Organization", name: "Awwtomation", url: SITE_URL, logo: `${SITE_URL}/full-logo.svg` },
-            { "@context": "https://schema.org", "@type": "WebSite", name: SITE_NAME, url: SITE_URL },
-            {
-              "@context": "https://schema.org",
-              "@type": "SoftwareApplication",
-              name: SITE_NAME,
-              applicationCategory: "BusinessApplication",
-              operatingSystem: "Web",
-              offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }
-            }
+            { "@context": "https://schema.org", "@type": "WebSite", name: SITE_NAME, url: SITE_URL }
           ]}
         />
         <Header menus={menus()} menusJa={menusJa()} />

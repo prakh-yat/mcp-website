@@ -7,6 +7,7 @@ import { ClientHub, FeaturePin, FloatLogos, HeroChat, LogoStrip, type ChatStep }
 import { BlogResources, IndustriesBento } from "@/components/home-sections";
 import { aiClient, servers } from "@/lib/data";
 import { faqLd, meta } from "@/lib/seo";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 /** Full product logos (wordmarks) for the strip, in the order they first appear. */
 const WORDMARKS = ["shopify", "hubspot", "stripe", "klaviyo", "slack", "notion", "meta-ads", "xero", "quickbooks", "zendesk", "mailchimp", "salesforce", "intercom", "asana", "airtable", "google-ads", "pipedrive", "gorgias", "linear", "jira", "ahrefs", "pinterest", "etsy", "aliexpress"];
@@ -220,7 +221,12 @@ export default function Home() {
 
   return (
     <>
-      <JsonLd data={faqLd(FAQ)} />
+      <JsonLd
+        data={[
+          faqLd(FAQ),
+          { "@context": "https://schema.org", "@type": "SoftwareApplication", name: SITE_NAME, applicationCategory: "BusinessApplication", operatingSystem: "Web", url: SITE_URL, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } }
+        ]}
+      />
 
       {/* Hero: awwtomation's own pattern, a coloured ground with the grid, the promise on the left and the product at work on the right */}
       <section className="hero hero--grid hero--brand wrap" data-tone="sky" aria-labelledby="hero-title">
