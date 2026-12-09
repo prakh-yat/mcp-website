@@ -1,0 +1,196 @@
+{
+  "slug": "odoo",
+  "name": "Odoo",
+  "logo": "/connections/odoo.svg",
+  "category": "crm",
+  "categoryLabel": "CRM & sales",
+  "color": "#714b67",
+  "seoTitle": "Odoo MCP Server: Connect Odoo to Claude & ChatGPT",
+  "description": "Hosted Odoo MCP server for Claude and ChatGPT. Search, read and update any record: contacts, sales, invoices, stock and CRM.",
+  "h1": "Odoo MCP server",
+  "tagline": "Any installed Odoo app: contacts, CRM, sales, invoicing, inventory, purchase, projects and HR, through 12 record tools.",
+  "heroSub": "Ask about sales, invoices or stock, update a lead, or confirm an order, in plain words.",
+  "answer": "Yes, Odoo works with MCP. Connect Odoo to Awwtomation with an API key, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 12 Odoo tools, read-only until you allow writes.",
+  "intro": [
+    "Twelve tools that work on every installed Odoo model: search, count, read, group and total, create, update, delete, look up fields, and call a model action like confirming a sale order.",
+    "Businesses that run on Odoo use it to answer questions across apps without building reports."
+  ],
+  "connectStep": "Enter your Odoo address, database, login email and an API key from My Profile, then Account Security. Works with Odoo Online, Odoo.sh and self-hosted.",
+  "boundaryStep": "Calls run with the Odoo user's access rights. Creating, changing or deleting records stays off until an owner or admin turns writes on.",
+  "stats": {
+    "tools": 12,
+    "read": 8,
+    "write": 4,
+    "groups": 3,
+    "triggers": 0
+  },
+  "groups": [
+    "Models",
+    "Records",
+    "Server"
+  ],
+  "tools": [
+    {
+      "name": "odoo_get_model_fields",
+      "group": "Models",
+      "access": "read",
+      "curated": true,
+      "summary": "Describe a model's fields (fields_get): each field's type, label, whether it is required or read-only, and the options of selection fields."
+    },
+    {
+      "name": "odoo_list_models",
+      "group": "Models",
+      "access": "read",
+      "curated": true,
+      "summary": "List the models (tables) installed in this database from ir.model: model (technical name, e.g."
+    },
+    {
+      "name": "odoo_call_method",
+      "group": "Records",
+      "access": "write",
+      "curated": true,
+      "summary": "Call any public model method (execute_kw) with positional args and keyword args, e.g."
+    },
+    {
+      "name": "odoo_count_records",
+      "group": "Records",
+      "access": "read",
+      "curated": true,
+      "summary": "Count the records matching a domain (search_count)."
+    },
+    {
+      "name": "odoo_create_record",
+      "group": "Records",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a record (create) from field values; returns its id."
+    },
+    {
+      "name": "odoo_delete_records",
+      "group": "Records",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete records (unlink)."
+    },
+    {
+      "name": "odoo_name_search",
+      "group": "Records",
+      "access": "read",
+      "curated": true,
+      "summary": "Find records by their display name (name_search), as the Odoo search box does: returns [id, name] pairs."
+    },
+    {
+      "name": "odoo_read_group",
+      "group": "Records",
+      "access": "read",
+      "curated": true,
+      "summary": "Group and total records (read_group), e.g."
+    },
+    {
+      "name": "odoo_read_records",
+      "group": "Records",
+      "access": "read",
+      "curated": true,
+      "summary": "Read records by id (read), with the fields you name."
+    },
+    {
+      "name": "odoo_search_records",
+      "group": "Records",
+      "access": "read",
+      "curated": true,
+      "summary": "Search and read records (search_read)."
+    },
+    {
+      "name": "odoo_update_records",
+      "group": "Records",
+      "access": "write",
+      "curated": true,
+      "summary": "Change records (write): the same values are applied to every id given."
+    },
+    {
+      "name": "odoo_get_server_version",
+      "group": "Server",
+      "access": "read",
+      "curated": true,
+      "summary": "The Odoo server version (common.version)."
+    }
+  ],
+  "triggers": [],
+  "fields": [
+    {
+      "label": "Odoo address",
+      "required": true
+    },
+    {
+      "label": "Database",
+      "required": false
+    },
+    {
+      "label": "Login email",
+      "required": true
+    },
+    {
+      "label": "API key",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://www.odoo.com/documentation/18.0/developer/reference/external_api.html",
+  "prompts": [
+    {
+      "prompt": "What were our confirmed sales this month?",
+      "tools": [
+        "read_group"
+      ],
+      "answer": "$184,300 across 96 orders. Top customer: Northwind, $22,800."
+    },
+    {
+      "prompt": "Which invoices are overdue?",
+      "tools": [
+        "search_records"
+      ],
+      "answer": "11 overdue customer invoices totalling $26,450; 4 are over 60 days."
+    },
+    {
+      "prompt": "How many units of the blue mug are in stock?",
+      "tools": [
+        "name_search",
+        "search_records"
+      ],
+      "answer": "342 on hand in WH/Stock, 60 reserved for open orders."
+    },
+    {
+      "prompt": "Confirm quotation S00231",
+      "tools": [
+        "search_records",
+        "call_method"
+      ],
+      "answer": "S00231 confirmed; it is now a sales order and a delivery was created."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Odoo?",
+      "a": "Yes. Awwtomation hosts a Odoo MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Odoo to Claude?",
+      "a": "Connect Odoo in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Odoo with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Odoo. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Odoo?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Which Odoo versions work?",
+      "a": "Odoo 14 and later on Odoo Online, Odoo.sh or self-hosted. Odoo Online needs the Custom plan for API access."
+    },
+    {
+      "q": "Why only 12 tools?",
+      "a": "Odoo exposes every app through the same record API, so 12 tools cover every model you have installed, including custom ones."
+    }
+  ]
+}
