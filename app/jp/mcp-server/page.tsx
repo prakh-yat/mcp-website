@@ -11,7 +11,7 @@ const PATH = "/jp/mcp-server/";
 
 export const metadata = meta({
   title: "MCPサーバーとは？インストール不要のホスト型で業務ツールに接続",
-  description: "MCPサーバーの仕組みと、ローカル型・ホスト型の違いを解説。AwwtomationならShopifyやHubSpotなど320以上のツールのMCPサーバーを、URLを1つ追加するだけでClaudeやChatGPTから使えます。",
+  description: "MCPサーバーの仕組みと、ローカル型・ホスト型の違いを解説。AwwtomationならShopifyやHubSpotなど400以上のツールのMCPサーバーを、URLを1つ追加するだけでClaudeやChatGPTから使えます。",
   path: PATH,
   noTitleSuffix: true
 });
@@ -78,7 +78,7 @@ export default function JaMcpServer() {
             </h1>
           </div>
           <div>
-            <p className="lead">MCPサーバーは、AIが業務ツールのデータを読んだり操作したりするための入り口です。Awwtomationは320以上のツールのMCPサーバーをホストしているので、URLを1つ追加するだけでClaudeやChatGPTから使えます。</p>
+            <p className="lead">MCPサーバーは、AIが業務ツールのデータを読んだり操作したりするための入り口です。Awwtomationは400以上のツールのMCPサーバーをホストしているので、URLを1つ追加するだけでClaudeやChatGPTから使えます。</p>
             <div className="actions">
               <StartBtn label="無料で始める" />
               <Btn href="/jp/mcp-integration/" variant="ghost">

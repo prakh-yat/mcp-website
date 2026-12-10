@@ -168,7 +168,7 @@ MCPが向いている質問の例をもう2つ挙げます。
 
 ### Awwtomationで試す場合
 
-業務アプリが対象なら、Awwtomation MCPが320以上のツールのMCPサーバーを1つのURLでホストしています。
+業務アプリが対象なら、Awwtomation MCPが400以上のツールのMCPサーバーを1つのURLでホストしています。
 
 1. Awwtomationにサインインし、自社やクライアントごとのワークスペースを作ります。
 2. [連携一覧](/jp/mcp-integration/)から、[GA4](/jp/ga4-mcp/)や[Shopify](/jp/shopify-mcp/)などのアカウントを接続します。

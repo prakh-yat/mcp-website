@@ -27,7 +27,7 @@ faq:
   - q: "How do I get a server into the official MCP registry?"
     a: "You describe the server in a server.json file and publish it to the registry. First you prove you own the namespace: a GitHub account for io.github names, or a DNS or HTTP challenge for your own domain. The registry accepts public servers only. Once published, downstream directories such as GitHub's MCP Registry can pick the server up automatically."
   - q: "Is Awwtomation an MCP registry?"
-    a: "No. Awwtomation is not a registry or a directory, and it does not list servers built by others. It hosts its own MCP servers for 320+ business tools and serves every connection you make from one hosted MCP URL. Use the registries in this guide to discover servers, and a hosted provider when you would rather not run servers yourself."
+    a: "No. Awwtomation is not a registry or a directory, and it does not list servers built by others. It hosts its own MCP servers for 400+ business tools and serves every connection you make from one hosted MCP URL. Use the registries in this guide to discover servers, and a hosted provider when you would rather not run servers yourself."
 ---
 
 There are now more places to find MCP servers than good reasons to use most of them. Some are registries built for software to read. Some are lists kept by volunteers. Others are catalogs inside an AI client or a container platform.
@@ -176,7 +176,7 @@ Our [MCP security best practices](/blog/mcp-security-best-practices/) go deeper 
 
 Awwtomation is not an MCP registry or directory, and it does not list servers built by others.
 
-It hosts its own MCP servers for 320+ business tools, across ads, analytics, ecommerce, payments and CRM, and serves every connection from one hosted MCP URL. That gives you one publisher to vet instead of many.
+It hosts its own MCP servers for 400+ business tools, across ads, analytics, ecommerce, payments and CRM, and serves every connection from one hosted MCP URL. That gives you one publisher to vet instead of many.
 
 It has trade-offs: a smaller catalog than Zapier, Composio or Pipedream, no SOC 2 report, and a newer brand with less outside validation. If you are comparing hosted providers rather than directories, read [how to choose an MCP provider](/blog/how-to-choose-an-mcp-provider/) or browse the [Awwtomation server catalog](/mcp-servers/).
 

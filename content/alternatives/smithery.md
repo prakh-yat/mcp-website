@@ -77,7 +77,7 @@ The best Smithery alternatives are Awwtomation MCP, Arcade, the official MCP Reg
 
 ### Awwtomation MCP: best for business teams
 
-Awwtomation hosts MCP servers for 320+ business tools and serves every connection from one hosted MCP URL. Where Smithery listed many publishers' servers for the same app, Awwtomation runs one maintained connector per tool, so nobody has to vet community builds.
+Awwtomation hosts MCP servers for 400+ business tools and serves every connection from one hosted MCP URL. Where Smithery listed many publishers' servers for the same app, Awwtomation runs one maintained connector per tool, so nobody has to vet community builds.
 
 - **Best for:** marketers, operators and agencies who want AI clients working in tools like Shopify, HubSpot, Meta Ads and GA4.
 - **Pricing:** Free ($0, read-only, 2 connections), Starter $39/mo, Studio $89/mo, Scale $199/mo and Enterprise from $600/mo, with no metering of tool calls. See [Awwtomation pricing](/pricing/).

@@ -197,7 +197,7 @@ Shopify・HubSpot・GA4などのSaaSを扱うサーバーでは、質問がど�
 
 ### Awwtomationでホスト型MCPサーバーを使う場合
 
-Awwtomation MCPは、業務ツール向けのホスト型MCPサーバーです。EC・広告・アクセス解析・決済・CRM・サポートなど320以上のツールのサーバーを、1つのURLの後ろでまとめて運用しています。デプロイするものはありません。
+Awwtomation MCPは、業務ツール向けのホスト型MCPサーバーです。EC・広告・アクセス解析・決済・CRM・サポートなど400以上のツールのサーバーを、1つのURLの後ろでまとめて運用しています。デプロイするものはありません。
 
 ```
 https://app.awwtomation.com/mcp

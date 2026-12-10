@@ -164,7 +164,7 @@ codex mcp remove docs-search
 
 ## 例：CodexからAwwtomationを使う
 
-Awwtomation MCPは、320以上のビジネスツールを`https://app.awwtomation.com/mcp`というリモートMCP URL 1つで提供するホスト型MCPサーバーです。必要なのはURLとOAuthのサインインだけで、`bearer_token_env_var`やヘッダーの設定はいりません。通信方式はStreamable HTTPです。
+Awwtomation MCPは、400以上のビジネスツールを`https://app.awwtomation.com/mcp`というリモートMCP URL 1つで提供するホスト型MCPサーバーです。必要なのはURLとOAuthのサインインだけで、`bearer_token_env_var`やヘッダーの設定はいりません。通信方式はStreamable HTTPです。
 
 1. Awwtomationにサインインし、Codexで扱うツール（Shopify、Stripe、Linearなど）を接続します。作ったばかりの接続は読み取り専用です。
 2. `~/.codex/config.toml`に次の2行を書き足します。コマンドで済ませるなら`codex mcp add awwtomation --url https://app.awwtomation.com/mcp`です。

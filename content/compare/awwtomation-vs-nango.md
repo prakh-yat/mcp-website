@@ -42,7 +42,7 @@ The first rows decide most choices: who connects the accounts, and who writes th
 | What it is | Hosted MCP servers for business tools | Code-first integration platform for products and AI agents |
 | Who connects accounts | You and your team | Your product's end users |
 | Who builds | No build step, connections are ready-made | Your developers |
-| APIs covered | 320+ business tools | 1,600+ APIs |
+| APIs covered | 400+ business tools | 1,600+ APIs |
 | Ready-made tools | Curated set per tool, plus on-demand tool search | 27,000+ tools with built-in tool search |
 | MCP delivery | One stable hosted URL with OAuth sign-in | Per-session URL and bearer token created by your backend |
 | Session lifetime | No sessions to manage | 60 seconds to 15 days, then a new session |
@@ -66,7 +66,7 @@ The right Nango alternative depends on whether you are building integrations for
 - **Composio:** a tool and auth layer that claims 2,000+ apps, with developer SDKs and a free tier of 100,000 tool calls a month. Best for teams building agents that want a large tool library fast. See [Awwtomation vs Composio](/compare/awwtomation-vs-composio/).
 - **Pipedream Connect:** managed OAuth plus hosted MCP servers for 3,000+ apps, with workflows alongside. Best for developers who want embedded auth and a long app list. See [Awwtomation vs Pipedream](/compare/awwtomation-vs-pipedream/).
 - **Klavis AI:** open-source MCP integrations and the Strata server, now deprecated as the company shifts to RL environments. Best only for existing users who are planning a move. See [Awwtomation vs Klavis](/compare/awwtomation-vs-klavis/).
-- **Awwtomation:** hosted MCP for 320+ business tools on flat pricing. Best for teams that want their own accounts in Claude, ChatGPT or Cursor, not for products that serve end users.
+- **Awwtomation:** hosted MCP for 400+ business tools on flat pricing. Best for teams that want their own accounts in Claude, ChatGPT or Cursor, not for products that serve end users.
 
 For a wider shortlist of embedded platforms, Paragon's own roundup also names Workato Embedded, Tray Embedded, Prismatic and Cyclr.
 
@@ -130,7 +130,7 @@ Nango has also deprecated its older Connection MCP in favor of agent sessions. T
 ### Coverage
 
 - **Nango:** 1,600+ APIs and 27,000+ ready-made tools, plus a proxy to any endpoint of a supported API. Its catalog also includes official MCP servers such as Notion, Linear, HubSpot and Slack.
-- **Awwtomation:** 320+ business tools for stores, ads, analytics and SEO, payments and finance, CRM, email and SMS, support, ops and content. A curated set loads by default, and on-demand tool search reaches the rest of each provider's API.
+- **Awwtomation:** 400+ business tools for stores, ads, analytics and SEO, payments and finance, CRM, email and SMS, support, ops and content. A curated set loads by default, and on-demand tool search reaches the rest of each provider's API.
 
 If you can write code and need breadth, Nango wins. If you want working connections today, browse the [Awwtomation catalog](/mcp-servers/).
 
@@ -160,7 +160,7 @@ Awwtomation claims no SOC 2 report. Read the [security overview](/legal/security
 Nango is the better choice when you write code and your users, not your staff, connect the accounts.
 
 - **You build integrations into a product.** Nango is built for multi-tenant apps.
-- **You need breadth.** It covers 1,600+ APIs against Awwtomation's 320+ business tools.
+- **You need breadth.** It covers 1,600+ APIs against Awwtomation's 400+ business tools.
 - **You want control in code.** Write custom syncs, actions and tools.
 - **You need data sync** into your app or a RAG pipeline.
 - **You want source-available code**, plus BYOC or self-hosting on Enterprise.

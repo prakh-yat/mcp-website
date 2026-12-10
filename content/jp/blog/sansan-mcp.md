@@ -101,7 +101,7 @@ Sansanには、名刺や人物、タグといったデータを外部から扱�
 
 Awwtomation MCPのカタログにSansanは含まれていないため、Sansanのデータには必ずSansan株式会社のMCPサーバーを使ってください。
 
-Sansan MCPサーバーを登録したAIクライアントには、AwwtomationのURL（`https://app.awwtomation.com/mcp`）も追加できます。Awwtomationの1つのURLからは、[HubSpot](/jp/hubspot-mcp/)・[Salesforce（英語）](/mcp-servers/salesforce/)・Pipedrive・Zoho CRMといったCRMのほか、[Slack](/jp/slack-mcp/)や[Gmail](/jp/gmail-mcp/)など合わせて320以上のビジネスツールにつながります。Sansanで見つけた接点の履歴を、CRMに記録された商談の進み具合と1つのチャットで突き合わせる、といった使い方ができます。
+Sansan MCPサーバーを登録したAIクライアントには、AwwtomationのURL（`https://app.awwtomation.com/mcp`）も追加できます。Awwtomationの1つのURLからは、[HubSpot](/jp/hubspot-mcp/)・[Salesforce（英語）](/mcp-servers/salesforce/)・Pipedrive・Zoho CRMといったCRMのほか、[Slack](/jp/slack-mcp/)や[Gmail](/jp/gmail-mcp/)など合わせて400以上のビジネスツールにつながります。Sansanで見つけた接点の履歴を、CRMに記録された商談の進み具合と1つのチャットで突き合わせる、といった使い方ができます。
 
 AwwtomationのCommonプランは読み取り専用で、接続できるのは2つまでです。有料プランでも新しい接続は読み取り専用で始まるので、オーナーか管理者が接続ごとに書き込みを許可しない限り、CRMのデータが書き換わることはありません。プランごとの違いは[料金プラン](/jp/mcp-pricing/)で確認できます。
 

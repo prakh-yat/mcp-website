@@ -39,7 +39,7 @@ export function GET() {
     "## 日本語 (Japanese)",
     `- [Awwtomation（日本語）](${abs("/jp/")}): 業務ツールのためのホスト型MCPサーバー。`,
     `- [MCPサーバーとは](${abs("/jp/mcp-server/")}): ローカル型とホスト型の違いと、使い方。`,
-    `- [MCP連携一覧](${abs("/jp/mcp-integration/")}): 320以上のツールのMCPサーバー。`,
+    `- [MCP連携一覧](${abs("/jp/mcp-integration/")}): 400以上のツールのMCPサーバー。`,
     `- [料金プラン](${abs("/jp/mcp-pricing/")}): Free・Starter・Studio・Scale・Enterprise。`,
     `- [ClaudeでMCPを使う](${abs("/jp/claude-mcp/")}): Claudeへのカスタムコネクタの追加手順。`,
     `- [ChatGPTでMCPを使う](${abs("/jp/chatgpt-mcp/")}): ChatGPTへのカスタムMCPサーバーの追加手順。`,

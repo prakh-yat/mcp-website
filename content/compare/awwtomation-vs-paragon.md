@@ -42,7 +42,7 @@ The first two rows decide which product you need: what it is, and who connects t
 | What it is | Hosted MCP servers for business tools | Embedded integration platform for SaaS and AI products |
 | Who connects accounts | You and your team | Your product's end users, inside your app |
 | Main buyer | Operators, marketers and agencies | Engineering teams at SaaS and AI companies |
-| Catalog | 320+ business tools | 130+ integrations, plus custom connectors |
+| Catalog | 400+ business tools | 130+ integrations, plus custom connectors |
 | Actions for AI | Curated tools plus on-demand tool search | 1,000+ integration actions through ActionKit |
 | MCP delivery | One hosted URL, nothing to deploy | Open-source MCP server you host yourself |
 | End-user connect flow | No | Yes, Connect Portal or headless SDK |
@@ -123,7 +123,7 @@ Tool calls are never metered, billed or capped. Common is read-only, extra conne
 Paragon covers the apps a B2B product's customers use, while Awwtomation covers the apps a business runs on.
 
 - **Paragon:** 130+ integrations, custom connectors for any third-party API, and 1,000+ actions through ActionKit. The catalog leans toward CRMs, ticketing, email and chat.
-- **Awwtomation:** 320+ business tools for stores, ads, analytics and SEO, payments and finance, CRM, email and SMS, support, ops and content. A curated tool set loads by default, and on-demand tool search reaches the rest of each provider's API on every plan.
+- **Awwtomation:** 400+ business tools for stores, ads, analytics and SEO, payments and finance, CRM, email and SMS, support, ops and content. A curated tool set loads by default, and on-demand tool search reaches the rest of each provider's API on every plan.
 
 When a tool is missing, Paragon lets your engineers build a connector. With Awwtomation you ask for it instead. Check current coverage in the [Awwtomation catalog](/mcp-servers/).
 

@@ -1,0 +1,557 @@
+{
+  "slug": "bigbuy",
+  "name": "BigBuy",
+  "logo": "/connections/bigbuy.svg",
+  "category": "stores",
+  "categoryLabel": "Stores & marketplaces",
+  "color": "#1d1d1b",
+  "seoTitle": "BigBuy MCP Server: Connect BigBuy to Claude & ChatGPT",
+  "description": "Hosted BigBuy MCP server for Claude and ChatGPT. Dropshipping catalog, stock, wholesale prices, shipping, orders and tracking.",
+  "h1": "BigBuy MCP server",
+  "tagline": "The BigBuy dropshipping catalog, stock, wholesale prices, shipping options and costs, orders, tracking and your wallet.",
+  "heroSub": "Find products to sell, check stock and shipping costs, or place and track a dropship order, in plain words.",
+  "answer": "Yes, BigBuy works with MCP. Connect BigBuy to Awwtomation with an API key, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 61 BigBuy tools, read-only until you allow writes.",
+  "intro": [
+    "Every BigBuy API call (61 tools): products, variations, categories, attributes and images, stock by product and variation, wholesale prices, shipping options and costs, order checks, orders, tracking and your wallet balance.",
+    "Stores that dropship from BigBuy use it to source products and follow orders without the control panel."
+  ],
+  "connectStep": "In BigBuy open My account, Control panel, Synchronise with BigBuy, then API, and copy your key. Paste it; a sandbox key is found for you.",
+  "boundaryStep": "An order buys stock from BigBuy and ships it to your customer, so writes stay off until an owner or admin turns them on.",
+  "stats": {
+    "tools": 61,
+    "read": 58,
+    "write": 3,
+    "groups": 14,
+    "triggers": 4
+  },
+  "groups": [
+    "Account",
+    "Attributes",
+    "Categories",
+    "Languages",
+    "Manufacturers",
+    "Orders",
+    "Prices",
+    "Products",
+    "Shipping",
+    "Stock",
+    "Tags",
+    "Taxonomies",
+    "Tracking",
+    "Variations"
+  ],
+  "tools": [
+    {
+      "name": "bigbuy_get_purse",
+      "group": "Account",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the balance of your BigBuy wallet (purse, also called moneybox) in EUR."
+    },
+    {
+      "name": "bigbuy_get_auth_status",
+      "group": "Account",
+      "access": "read",
+      "curated": false,
+      "summary": "Check that the connection's BigBuy key works: code 200 and a message when it does."
+    },
+    {
+      "name": "bigbuy_get_attribute",
+      "group": "Attributes",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one attribute by id in one language: id, attributeGroup id and name."
+    },
+    {
+      "name": "bigbuy_get_attribute_all_languages",
+      "group": "Attributes",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one attribute by id in every language BigBuy has, one entry per isoCode."
+    },
+    {
+      "name": "bigbuy_get_attribute_group",
+      "group": "Attributes",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one attribute group by id in one language: id and name."
+    },
+    {
+      "name": "bigbuy_get_attribute_group_all_languages",
+      "group": "Attributes",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one attribute group by id in every language, one entry per isoCode."
+    },
+    {
+      "name": "bigbuy_list_attribute_groups",
+      "group": "Attributes",
+      "access": "read",
+      "curated": false,
+      "summary": "List attribute groups (such as Colour or Size): id, name and isoCode."
+    },
+    {
+      "name": "bigbuy_list_attributes",
+      "group": "Attributes",
+      "access": "read",
+      "curated": false,
+      "summary": "List product attributes (the values a variation is made of, such as a colour or a size): id, attributeGroup id, name and isoCode."
+    },
+    {
+      "name": "bigbuy_get_category",
+      "group": "Categories",
+      "access": "read",
+      "curated": false,
+      "summary": "Deprecated by BigBuy: use bigbuy_list_taxonomies."
+    },
+    {
+      "name": "bigbuy_get_category_all_languages",
+      "group": "Categories",
+      "access": "read",
+      "curated": false,
+      "summary": "Deprecated by BigBuy: use bigbuy_get_taxonomy_all_languages."
+    },
+    {
+      "name": "bigbuy_get_product_categories",
+      "group": "Categories",
+      "access": "read",
+      "curated": false,
+      "summary": "Deprecated by BigBuy: use bigbuy_get_product_taxonomies."
+    },
+    {
+      "name": "bigbuy_list_categories",
+      "group": "Categories",
+      "access": "read",
+      "curated": false,
+      "summary": "Deprecated by BigBuy: use bigbuy_list_taxonomies."
+    },
+    {
+      "name": "bigbuy_list_product_categories",
+      "group": "Categories",
+      "access": "read",
+      "curated": false,
+      "summary": "Deprecated by BigBuy: use bigbuy_list_products_taxonomies."
+    },
+    {
+      "name": "bigbuy_list_languages",
+      "group": "Languages",
+      "access": "read",
+      "curated": true,
+      "summary": "List the languages BigBuy writes product texts in: name and isoCode."
+    },
+    {
+      "name": "bigbuy_list_manufacturers",
+      "group": "Manufacturers",
+      "access": "read",
+      "curated": true,
+      "summary": "List brands (manufacturers): id, name, urlImage and reference."
+    },
+    {
+      "name": "bigbuy_get_manufacturer",
+      "group": "Manufacturers",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one brand (manufacturer) by id: name, urlImage and reference."
+    },
+    {
+      "name": "bigbuy_check_multishipping_order",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "Check an order that may ship from more than one BigBuy warehouse, without placing it: returns, per warehouse, the productReferences and totals in EUR, plus erro"
+    },
+    {
+      "name": "bigbuy_check_order",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "Check an order without placing it: BigBuy validates the address, carriers, products and stock and returns totalWithoutTaxesAndWithoutShippingCost, totalWithoutT"
+    },
+    {
+      "name": "bigbuy_create_multishipping_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Place a real order that BigBuy splits into one order per warehouse: it buys the products, charges the paymentMethod and ships them."
+    },
+    {
+      "name": "bigbuy_create_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Place a real order with BigBuy: it buys the products at your wholesale price plus shipping, charges the paymentMethod (moneybox takes it from your BigBuy wallet"
+    },
+    {
+      "name": "bigbuy_get_order",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one of your BigBuy orders by its BigBuy order id: status, internalReference, dateAdd, totalPaidTaxIncl and totalPaidTaxExcl, shipping cost, carriers, shippi"
+    },
+    {
+      "name": "bigbuy_get_order_by_reference",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "Find one of your BigBuy orders by your own internalReference (the one sent when it was created) and get its BigBuy id and totalPaidTaxIncl."
+    },
+    {
+      "name": "bigbuy_list_order_statuses",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "List the order statuses BigBuy uses: id and name."
+    },
+    {
+      "name": "bigbuy_get_order_delivery_notes",
+      "group": "Orders",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the delivery notes of one of your orders: reference, status, carrier, numberOfPackages and the products (reference and quantity) in each."
+    },
+    {
+      "name": "bigbuy_upload_order_invoice",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Upload your own sales invoice to an order BigBuy holds in PENDING INVOICE status (some shipments, such as those leaving the EU customs area, wait for it)."
+    },
+    {
+      "name": "bigbuy_list_product_prices",
+      "group": "Prices",
+      "access": "read",
+      "curated": true,
+      "summary": "List product prices: id, sku, wholesalePrice (your cost in EUR before tax), retailPrice and inShopsPrice."
+    },
+    {
+      "name": "bigbuy_list_variation_prices",
+      "group": "Prices",
+      "access": "read",
+      "curated": false,
+      "summary": "List variation prices: the same fields as bigbuy_list_product_prices, where id is the variation id."
+    },
+    {
+      "name": "bigbuy_get_product",
+      "group": "Products",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one product by id with its trade data: sku, ean13, wholesalePrice (your cost in EUR before tax), retailPrice, inShopsPrice, taxRate, manufacturer, taxonomy,"
+    },
+    {
+      "name": "bigbuy_get_product_images",
+      "group": "Products",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the images of one product: for each image, id, url, isCover, position and flags."
+    },
+    {
+      "name": "bigbuy_get_product_information",
+      "group": "Products",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the name and full HTML description of one product in one language: id, sku, name, description, url and isoCode."
+    },
+    {
+      "name": "bigbuy_get_product_information_by_sku",
+      "group": "Products",
+      "access": "read",
+      "curated": true,
+      "summary": "Find a product by its SKU (the reference used in orders, such as S1455910) and get its id, name and full description in one language."
+    },
+    {
+      "name": "bigbuy_list_new_products",
+      "group": "Products",
+      "access": "read",
+      "curated": true,
+      "summary": "List products that are new or were republished in the last 7 days, with the same fields as bigbuy_list_products."
+    },
+    {
+      "name": "bigbuy_list_products",
+      "group": "Products",
+      "access": "read",
+      "curated": true,
+      "summary": "List catalog products with their trade data: id, sku, ean13, wholesalePrice (your cost in EUR before tax), retailPrice and inShopsPrice (suggested selling price"
+    },
+    {
+      "name": "bigbuy_list_products_information",
+      "group": "Products",
+      "access": "read",
+      "curated": true,
+      "summary": "List product names and descriptions in one language: id, sku, name, description, url and isoCode."
+    },
+    {
+      "name": "bigbuy_get_product_compliance",
+      "group": "Products",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the safety and compliance data of one product under the EU General Product Safety Regulation: the responsible company and its contact details, label and war"
+    },
+    {
+      "name": "bigbuy_get_product_information_all_languages",
+      "group": "Products",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the name and description of one product in every language, one entry per isoCode."
+    },
+    {
+      "name": "bigbuy_list_products_images",
+      "group": "Products",
+      "access": "read",
+      "curated": false,
+      "summary": "List product images: for each product id, its images with id, url, isCover, position and the logo, whiteBackground and packaging flags."
+    },
+    {
+      "name": "bigbuy_get_lowest_shipping_cost",
+      "group": "Shipping",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the cheapest shipping cost for one product SKU to one country: shippingCost in EUR and the carrier (id, name)."
+    },
+    {
+      "name": "bigbuy_get_shipping_options",
+      "group": "Shipping",
+      "access": "read",
+      "curated": true,
+      "summary": "Price every shipping option for a set of products to a destination, before ordering: shippingOptions, each with shippingService (id, name, serviceName, delay, t"
+    },
+    {
+      "name": "bigbuy_list_lowest_shipping_costs_by_country",
+      "group": "Shipping",
+      "access": "read",
+      "curated": false,
+      "summary": "List the cheapest shipping cost of every catalog product to one country: reference, cost, carrierId and carrierName."
+    },
+    {
+      "name": "bigbuy_list_shipping_carriers",
+      "group": "Shipping",
+      "access": "read",
+      "curated": false,
+      "summary": "List the carriers BigBuy ships with: id, name, shippingServices (id, delay, name), the countries each delivers to, and the product references and category ids e"
+    },
+    {
+      "name": "bigbuy_get_product_stock",
+      "group": "Stock",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the stock of one product by id, split by handling days and warehouse: stocks entries with quantity, minHandlingDays and maxHandlingDays."
+    },
+    {
+      "name": "bigbuy_get_variation_stock",
+      "group": "Stock",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the stock of one variation by its variation id, split by handling days and warehouse."
+    },
+    {
+      "name": "bigbuy_list_products_stock",
+      "group": "Stock",
+      "access": "read",
+      "curated": true,
+      "summary": "List product stock, split by how soon each unit ships: for each product id and sku, stocks entries with quantity, minHandlingDays, maxHandlingDays and warehouse"
+    },
+    {
+      "name": "bigbuy_list_variations_stock",
+      "group": "Stock",
+      "access": "read",
+      "curated": false,
+      "summary": "List variation stock, split by handling days and warehouse: for each variation id and sku, stocks entries with quantity, minHandlingDays, maxHandlingDays and wa"
+    },
+    {
+      "name": "bigbuy_get_product_tags",
+      "group": "Tags",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the tags of one product."
+    },
+    {
+      "name": "bigbuy_get_tag",
+      "group": "Tags",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one tag by id in one language."
+    },
+    {
+      "name": "bigbuy_get_tag_all_languages",
+      "group": "Tags",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one tag by id in every language."
+    },
+    {
+      "name": "bigbuy_list_products_tags",
+      "group": "Tags",
+      "access": "read",
+      "curated": false,
+      "summary": "List the tags on products: id (the product), sku and tag (id and name)."
+    },
+    {
+      "name": "bigbuy_list_tags",
+      "group": "Tags",
+      "access": "read",
+      "curated": false,
+      "summary": "List product tags in one language: id, name, linkRewrite and language."
+    },
+    {
+      "name": "bigbuy_list_taxonomies",
+      "group": "Taxonomies",
+      "access": "read",
+      "curated": true,
+      "summary": "List BigBuy's category tree (taxonomies): id, name, url, parentTaxonomy and urlImages."
+    },
+    {
+      "name": "bigbuy_get_product_taxonomies",
+      "group": "Taxonomies",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the taxonomy of one product: id, product and taxonomy."
+    },
+    {
+      "name": "bigbuy_get_taxonomy_all_languages",
+      "group": "Taxonomies",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one taxonomy by id in every language: name and url per isoCode."
+    },
+    {
+      "name": "bigbuy_list_products_taxonomies",
+      "group": "Taxonomies",
+      "access": "read",
+      "curated": false,
+      "summary": "List which taxonomy each product sits in: id, product and taxonomy."
+    },
+    {
+      "name": "bigbuy_get_order_tracking",
+      "group": "Tracking",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the tracking of one BigBuy order: for each parcel, trackingNumber, carrier, statusDescription, statusDate and a translated description in the isoCode langua"
+    },
+    {
+      "name": "bigbuy_get_orders_tracking",
+      "group": "Tracking",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the tracking of several BigBuy orders at once: for each order id, its trackings (trackingNumber, carrier, statusDescription, statusDate)."
+    },
+    {
+      "name": "bigbuy_list_tracking_carriers",
+      "group": "Tracking",
+      "access": "read",
+      "curated": false,
+      "summary": "List the carriers tracking numbers can come from: id and name."
+    },
+    {
+      "name": "bigbuy_get_product_variations",
+      "group": "Variations",
+      "access": "read",
+      "curated": true,
+      "summary": "Get every variation of one product by the product id: variation id, sku, ean13, prices, extraWeight and size."
+    },
+    {
+      "name": "bigbuy_get_variation",
+      "group": "Variations",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the attribute ids of one variation by its variation id."
+    },
+    {
+      "name": "bigbuy_list_products_variations",
+      "group": "Variations",
+      "access": "read",
+      "curated": false,
+      "summary": "List product variations (the sizes, colours and so on a product comes in): id (the variation), sku, ean13, product (the parent id), wholesalePrice, retailPrice,"
+    },
+    {
+      "name": "bigbuy_list_variations",
+      "group": "Variations",
+      "access": "read",
+      "curated": false,
+      "summary": "List the attributes that make up each variation: id (the variation) and attributes (each an attribute id)."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "New product in the catalog",
+      "description": "BigBuy adds a product to its catalog."
+    },
+    {
+      "label": "Stock falls below a number",
+      "description": "BigBuy's stock of a product falls below the number you set."
+    },
+    {
+      "label": "Wholesale price changed",
+      "description": "The wholesale or suggested retail price of a BigBuy product changes."
+    },
+    {
+      "label": "Wallet balance falls below an amount",
+      "description": "The BigBuy wallet (moneybox) that pays for orders falls below the amount you set."
+    }
+  ],
+  "fields": [
+    {
+      "label": "API key",
+      "required": true
+    },
+    {
+      "label": "Environment",
+      "required": false
+    }
+  ],
+  "docsUrl": "https://api.bigbuy.eu/rest/doc",
+  "prompts": [
+    {
+      "prompt": "Which new products came into the BigBuy catalog this week?",
+      "tools": [
+        "list_new_products"
+      ],
+      "answer": "86 new products; most are kitchen and garden items."
+    },
+    {
+      "prompt": "How many units of SKU S3604563 are in stock?",
+      "tools": [
+        "get_product_stock"
+      ],
+      "answer": "412 units, ready to ship in 1 to 2 days."
+    },
+    {
+      "prompt": "What is the cheapest way to ship this product to Lyon?",
+      "tools": [
+        "get_lowest_shipping_cost"
+      ],
+      "answer": "€6.40 with Correos Express, 3 to 5 days."
+    },
+    {
+      "prompt": "Where is my order 4520193?",
+      "tools": [
+        "get_order_tracking"
+      ],
+      "answer": "Shipped with GLS on Monday, out for delivery today."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for BigBuy?",
+      "a": "Yes. Awwtomation hosts a BigBuy MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect BigBuy to Claude?",
+      "a": "Connect BigBuy in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use BigBuy with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick BigBuy. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in BigBuy?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Which BigBuy plan do I need?",
+      "a": "API access comes with a paid BigBuy pack that includes it, Ecommerce or higher. A key on an account without one is refused, and Awwtomation says so."
+    },
+    {
+      "q": "Can I check an order before placing it?",
+      "a": "Yes. The AI can check an order first, which returns the price and shipping without buying anything."
+    }
+  ]
+}

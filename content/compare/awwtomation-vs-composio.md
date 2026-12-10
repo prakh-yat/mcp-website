@@ -41,7 +41,7 @@ Composio is the broader developer platform, and Awwtomation is the simpler, flat
 |---|---|---|
 | What it is | Hosted MCP servers for business tools | Tool and auth platform for AI agents |
 | Built for | Operators, marketers, agencies and finance teams | Developers building agents and AI products |
-| Catalog | 320+ business tools | 2,000+ apps |
+| Catalog | 400+ business tools | 2,000+ apps |
 | How you connect | One hosted MCP URL, added as a custom connector with OAuth sign-in | Python or TypeScript SDK, REST API, or MCP server URLs |
 | Free plan | $0, read-only, 2 connections | Hobby: $0, 100,000 tool calls a month |
 | First paid plan | Rare, $39 a month | Pro, $29 a month with a $29 usage credit |
@@ -115,7 +115,7 @@ Composio covers far more apps, while Awwtomation covers fewer apps and keeps eac
 
 Composio lists 2,000+ apps. You can add your own custom MCP servers at no charge. A proxy call reaches API endpoints that Composio has not wrapped as tools, for a small surcharge on Pro.
 
-Awwtomation covers 320+ business tools across ecommerce, advertising, analytics and SEO, payments and finance, CRM, email and SMS, support, ops and projects, and content and social. Every plan includes every integration.
+Awwtomation covers 400+ business tools across ecommerce, advertising, analytics and SEO, payments and finance, CRM, email and SMS, support, ops and projects, and content and social. Every plan includes every integration.
 
 Each provider loads a curated tool set by default. The rest of its API stays reachable through on-demand tool search, so the model loads only what a task needs and context stays small. Every connected provider also gets `<provider>_search_tools`, `<provider>_describe_tool`, `<provider>_raw_operation` and `<provider>_connection_profile`, plus one account-level `list_connections` tool.
 
@@ -142,7 +142,7 @@ Sign-in is Google, or email and password with an emailed one-time code. SSO is a
 Composio is the better choice when the person setting it up writes code.
 
 - **You are building an agent.** SDKs for Python and TypeScript plug into LangChain, LangGraph, CrewAI, LlamaIndex, Mastra, AutoGen, the OpenAI Agents SDK and the Claude Agent SDK.
-- **You need breadth.** 2,000+ apps against Awwtomation's 320+ business tools.
+- **You need breadth.** 2,000+ apps against Awwtomation's 400+ business tools.
 - **Your users connect their own accounts.** Composio runs OAuth per end user, with unlimited connected accounts and a separate MCP URL per user.
 - **You need triggers.** Composio can push app events to your code. Awwtomation has no triggers or scheduled runs.
 - **You need certifications now.** SOC 2 Type II, ISO 27001 and a BAA option.

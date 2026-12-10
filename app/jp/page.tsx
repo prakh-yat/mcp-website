@@ -19,7 +19,7 @@ const wordmark = (slug: string) => {
 
 export const metadata = meta({
   title: "ホスト型MCPサーバー｜業務ツールをClaude・ChatGPTに接続",
-  description: "Shopify、HubSpot、GA4、Stripeなど320以上の業務ツールを、1つのMCP URLでClaude・ChatGPT・Cursorに接続。最初は読み取り専用で、無料プランから始められます。",
+  description: "Shopify、HubSpot、GA4、Stripeなど400以上の業務ツールを、1つのMCP URLでClaude・ChatGPT・Cursorに接続。最初は読み取り専用で、無料プランから始められます。",
   path: "/jp/",
   noTitleSuffix: true
 });
@@ -281,7 +281,7 @@ export default function JaHome() {
       <section className="sec sec--floaty" data-tone="paper" aria-labelledby="catalog-title">
         <FloatLogos logos={floating}>
           <h2 className="h2" id="catalog-title">
-            320以上の業務ツールをAIに接続
+            400以上の業務ツールをAIに接続
           </h2>
           <p className="lead">MCPサーバーを1台もデプロイ・保守することなく、ClaudeやChatGPT、Cursorからチームのツールへ安全にアクセスできます。</p>
           <div className="actions">

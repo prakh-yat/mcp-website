@@ -219,7 +219,7 @@ AIアプリ → ゲートウェイ → 多数のMCPサーバーやAPI
 
 Awwtomation MCPはこのサイトの運営元のサービスです。ベンダー自身のサーバーではないので、上の25選には入れていません。その前提で読んでください。
 
-Awwtomationは業務ツール向けのホスト型MCPサービスで、Shopify、Klaviyo、Meta Ads、GA4、Xero、QuickBooks、HubSpotなど320以上のツールを1つのURL（`https://app.awwtomation.com/mcp`）にまとめています。よく一緒に使われるツールはセットにしており、たとえば[Analytics & SEOのセット](/mcp-servers/seo-content/)では、GA4、Google Search Console、Ahrefs、Semrush、Microsoft Clarityを同じURLから使えます。
+Awwtomationは業務ツール向けのホスト型MCPサービスで、Shopify、Klaviyo、Meta Ads、GA4、Xero、QuickBooks、HubSpotなど400以上のツールを1つのURL（`https://app.awwtomation.com/mcp`）にまとめています。よく一緒に使われるツールはセットにしており、たとえば[Analytics & SEOのセット](/mcp-servers/seo-content/)では、GA4、Google Search Console、Ahrefs、Semrush、Microsoft Clarityを同じURLから使えます。
 
 **Awwtomationが向いているケース**
 

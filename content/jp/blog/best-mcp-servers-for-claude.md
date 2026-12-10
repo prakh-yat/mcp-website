@@ -134,7 +134,7 @@ OAuthのサーバーは、追加した後にClaude Codeで`/mcp`を開き、ブ�
 
 ディレクトリに公式のコネクタがない業務ツールは、まだ多くあります。また、ClaudeのCommonプランではカスタムコネクタが1つまでなので、ベンダーのサーバーを1つずつ追加するとすぐに枠が埋まります。
 
-Awwtomationは、320以上の連携をまとめたホスト型MCPサーバーです。Shopify、HubSpot、GA4、Google Ads、Meta Ads、Klaviyo、QuickBooks、Xeroなどを、1つのURL（`https://app.awwtomation.com/mcp`）から使えます。ディレクトリには載っていないため、Claudeでは「Custom」として表示されます。
+Awwtomationは、400以上の連携をまとめたホスト型MCPサーバーです。Shopify、HubSpot、GA4、Google Ads、Meta Ads、Klaviyo、QuickBooks、Xeroなどを、1つのURL（`https://app.awwtomation.com/mcp`）から使えます。ディレクトリには載っていないため、Claudeでは「Custom」として表示されます。
 
 | 項目 | 内容 |
 |---|---|

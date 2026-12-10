@@ -20,7 +20,7 @@ const wordmark = (slug: string) => {
 export const metadata = meta({
   title: "Hosted MCP Servers for Business Tools | Claude, ChatGPT, Cursor",
   description:
-    "Connect Shopify, HubSpot, Google Analytics, Stripe and 320+ business tools to Claude, ChatGPT and Cursor with one hosted MCP URL. Read-only by default, free plan.",
+    "Connect Shopify, HubSpot, Google Analytics, Stripe and 400+ business tools to Claude, ChatGPT and Cursor with one hosted MCP URL. Read-only by default, free plan.",
   path: "/",
   noTitleSuffix: true
 });
@@ -283,7 +283,7 @@ export default function Home() {
       <section className="sec sec--floaty" data-tone="paper" aria-labelledby="catalog-title">
         <FloatLogos logos={floating}>
           <h2 className="h2" id="catalog-title">
-            Connect your AI to 320+ business tools
+            Connect your AI to 400+ business tools
           </h2>
           <p className="lead">Give Claude, ChatGPT and Cursor secure access to the tools your team already runs on, without deploying or maintaining a single MCP server.</p>
           <div className="actions">

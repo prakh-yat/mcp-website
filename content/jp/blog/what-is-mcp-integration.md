@@ -152,7 +152,7 @@ API連携は、開発者があらかじめ決めた処理をプログラムが�
 
 ## AwwtomationでMCP連携を用意する場合
 
-Awwtomationはホスト型MCPサーバーです。320以上の連携を、1つのURL（`https://app.awwtomation.com/mcp`）から使えます。トランスポートはStreamable HTTPです。MCP接続に関わる仕様は次のとおりです。
+Awwtomationはホスト型MCPサーバーです。400以上の連携を、1つのURL（`https://app.awwtomation.com/mcp`）から使えます。トランスポートはStreamable HTTPです。MCP接続に関わる仕様は次のとおりです。
 
 - **サインインはOAuthのみです。** 貼り付けるAPIキーやトークンはありません。APIキーかローカル（stdio）のコマンドしか受け付けないクライアントからは、直接は接続できません。
 - **AIクライアントごとに接続を選びます。** 同意画面で、そのクライアントに使わせる接続だけにチェックを入れます。許可された範囲は`list_connections`で確認できます。

@@ -1,0 +1,993 @@
+{
+  "slug": "kaufland",
+  "name": "Kaufland",
+  "logo": "/connections/kaufland.svg",
+  "category": "stores",
+  "categoryLabel": "Stores & marketplaces",
+  "color": "#e10915",
+  "seoTitle": "Kaufland MCP Server: Connect Kaufland to Claude & ChatGPT",
+  "description": "Hosted Kaufland MCP server for Claude and ChatGPT. Offers, prices, orders, returns, shipping, buyer tickets and reports.",
+  "h1": "Kaufland MCP server",
+  "tagline": "Kaufland marketplace offers and prices, orders and order units, returns, shipping, buyer tickets, warehouses and reports.",
+  "heroSub": "Check new orders, update a price, or answer a buyer, across your Kaufland storefronts, in plain words.",
+  "answer": "Yes, Kaufland works with MCP. Connect Kaufland to Awwtomation with a Client Key and Secret Key, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 122 Kaufland tools, read-only until you allow writes.",
+  "intro": [
+    "Every Kaufland Seller API call (122 tools): offers and their status, the product catalog by EAN, product data, prices and the buy box, orders and order units, returns, shipping, warehouses, buyer tickets, promotions and reports.",
+    "Kaufland sellers across its European storefronts use it to run their shop without the Seller Portal."
+  ],
+  "connectStep": "In the Kaufland Seller Portal open Settings, then Shop API, and copy the Client Key and Secret Key. Paste both; your storefronts are found for you.",
+  "boundaryStep": "Changing an offer, a price or an order acts on your live shop, so writes stay off until an owner or admin turns them on.",
+  "stats": {
+    "tools": 122,
+    "read": 66,
+    "write": 56,
+    "groups": 15,
+    "triggers": 5
+  },
+  "groups": [
+    "Account",
+    "Catalog",
+    "Imports",
+    "Notifications",
+    "Offers",
+    "Orders",
+    "Pricing",
+    "Product Data",
+    "Promotions",
+    "Reports",
+    "Returns",
+    "Safety Contacts",
+    "Shipping",
+    "Tickets",
+    "Warehouses"
+  ],
+  "tools": [
+    {
+      "name": "kaufland_list_storefronts",
+      "group": "Account",
+      "access": "read",
+      "curated": true,
+      "summary": "The storefronts (countries) this seller has set up in the Seller Portal, whatever their status: codes such as de, at, cz, sk, pl, fr, it, es, nl."
+    },
+    {
+      "name": "kaufland_list_locales",
+      "group": "Account",
+      "access": "read",
+      "curated": false,
+      "summary": "Every value the locale parameter accepts (de-DE, cs-CZ, sk-SK, de-AT, pl-PL, fr-FR, it-IT, es-ES, nl-NL, en-US and more) for product data, categories and attrib"
+    },
+    {
+      "name": "kaufland_list_vat_indicators",
+      "group": "Account",
+      "access": "read",
+      "curated": false,
+      "summary": "Which vat_indicator values each storefront accepts and the VAT rate each stands for."
+    },
+    {
+      "name": "kaufland_ping",
+      "group": "Account",
+      "access": "read",
+      "curated": false,
+      "summary": "Check that the Kaufland Seller API answers and that this connection's keys sign requests correctly."
+    },
+    {
+      "name": "kaufland_get_product_by_ean",
+      "group": "Catalog",
+      "access": "read",
+      "curated": true,
+      "summary": "Look a catalog product up by EAN on a storefront."
+    },
+    {
+      "name": "kaufland_search_products",
+      "group": "Catalog",
+      "access": "read",
+      "curated": true,
+      "summary": "Search Kaufland's product catalog by text (q) on a storefront, to find products to sell or compare."
+    },
+    {
+      "name": "kaufland_get_attribute",
+      "group": "Catalog",
+      "access": "read",
+      "curated": false,
+      "summary": "One product data attribute by id_attribute on a storefront: its name, type, whether it takes several values, and its allowed values set."
+    },
+    {
+      "name": "kaufland_get_attribute_by_name",
+      "group": "Catalog",
+      "access": "read",
+      "curated": false,
+      "summary": "One product data attribute by its name (such as color or picture) on a storefront."
+    },
+    {
+      "name": "kaufland_get_attribute_values_file",
+      "group": "Catalog",
+      "access": "read",
+      "curated": false,
+      "summary": "A link to a CSV file with every allowed value of an attribute, in a locale."
+    },
+    {
+      "name": "kaufland_get_category",
+      "group": "Catalog",
+      "access": "read",
+      "curated": false,
+      "summary": "One category by id_category on a storefront, with its fees (variable_fee, fixed_fee) and VAT."
+    },
+    {
+      "name": "kaufland_get_category_tree",
+      "group": "Catalog",
+      "access": "read",
+      "curated": false,
+      "summary": "The whole category tree of a storefront, every category with its fields."
+    },
+    {
+      "name": "kaufland_get_product",
+      "group": "Catalog",
+      "access": "read",
+      "curated": false,
+      "summary": "One catalog product by id_product on a storefront: title, EANs, category, attributes and pictures."
+    },
+    {
+      "name": "kaufland_list_attributes",
+      "group": "Catalog",
+      "access": "read",
+      "curated": false,
+      "summary": "Every product data attribute on a storefront (title, description, picture, color, size and many more)."
+    },
+    {
+      "name": "kaufland_list_categories",
+      "group": "Catalog",
+      "access": "read",
+      "curated": false,
+      "summary": "Search categories by text (q), or list the children of id_parent, on a storefront."
+    },
+    {
+      "name": "kaufland_search_attribute_values",
+      "group": "Catalog",
+      "access": "read",
+      "curated": false,
+      "summary": "Search the allowed values of an attribute that has a fixed value set, by text (q), in a locale."
+    },
+    {
+      "name": "kaufland_search_attributes",
+      "group": "Catalog",
+      "access": "read",
+      "curated": false,
+      "summary": "Search product data attributes by text (q) on a storefront."
+    },
+    {
+      "name": "kaufland_suggest_categories",
+      "group": "Catalog",
+      "access": "read",
+      "curated": false,
+      "summary": "Guess the category for a product from item { title, description, manufacturer } and price in cents."
+    },
+    {
+      "name": "kaufland_get_inventory_command_file",
+      "group": "Imports",
+      "access": "read",
+      "curated": false,
+      "summary": "One inventory command file by id_import_file on a storefront, with status and counts."
+    },
+    {
+      "name": "kaufland_get_inventory_feed_file",
+      "group": "Imports",
+      "access": "read",
+      "curated": false,
+      "summary": "One inventory feed file by id_import_file on a storefront, with status and counts."
+    },
+    {
+      "name": "kaufland_get_order_command_file",
+      "group": "Imports",
+      "access": "read",
+      "curated": false,
+      "summary": "One order command file by id_import_file, with status and counts."
+    },
+    {
+      "name": "kaufland_list_inventory_command_files",
+      "group": "Imports",
+      "access": "read",
+      "curated": false,
+      "summary": "Inventory command files this seller sent for a storefront, with status."
+    },
+    {
+      "name": "kaufland_list_inventory_feed_files",
+      "group": "Imports",
+      "access": "read",
+      "curated": false,
+      "summary": "Inventory feed files this seller sent for a storefront, with status."
+    },
+    {
+      "name": "kaufland_list_order_command_files",
+      "group": "Imports",
+      "access": "read",
+      "curated": false,
+      "summary": "Order command files this seller sent, with status."
+    },
+    {
+      "name": "kaufland_upload_inventory_command_file",
+      "group": "Imports",
+      "access": "write",
+      "curated": false,
+      "summary": "Have Kaufland download an inventory command file (CSV or XML) from a public url: commands that add, change or delete individual units on a storefront."
+    },
+    {
+      "name": "kaufland_upload_inventory_feed_file",
+      "group": "Imports",
+      "access": "write",
+      "curated": false,
+      "summary": "Have Kaufland download an inventory feed (CSV or XML) from a public url and import it on a storefront."
+    },
+    {
+      "name": "kaufland_upload_order_command_file",
+      "group": "Imports",
+      "access": "write",
+      "curated": false,
+      "summary": "Have Kaufland download an order command CSV file from a public url: lines that mark order units sent (with carrier and tracking) or cancel them."
+    },
+    {
+      "name": "kaufland_create_subscription",
+      "group": "Notifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Subscribe a callback_url (https, it must answer Kaufland's verification request) to an event such as order_new, order_unit_status_changed, return_new or item_un"
+    },
+    {
+      "name": "kaufland_delete_subscription",
+      "group": "Notifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a push notification subscription."
+    },
+    {
+      "name": "kaufland_get_subscription",
+      "group": "Notifications",
+      "access": "read",
+      "curated": false,
+      "summary": "One push notification subscription by id_subscription."
+    },
+    {
+      "name": "kaufland_list_subscriptions",
+      "group": "Notifications",
+      "access": "read",
+      "curated": false,
+      "summary": "The seller's push notification subscriptions (callback_url per event)."
+    },
+    {
+      "name": "kaufland_update_subscription",
+      "group": "Notifications",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a subscription: is_active false to pause it and true to resume, or a new callback_url (verified straight away), fallback_email, event_name or storefront."
+    },
+    {
+      "name": "kaufland_create_unit",
+      "group": "Offers",
+      "access": "write",
+      "curated": true,
+      "summary": "Put a product on sale: create a unit (offer) for a product already in Kaufland's catalog, on one storefront."
+    },
+    {
+      "name": "kaufland_get_unit",
+      "group": "Offers",
+      "access": "read",
+      "curated": true,
+      "summary": "One unit (offer) by id_unit on a storefront: price, stock amount, status, condition, shipping group and warehouse."
+    },
+    {
+      "name": "kaufland_get_units_status",
+      "group": "Offers",
+      "access": "read",
+      "curated": true,
+      "summary": "Why units are or are not live: for up to 20 id_unit values, whether each is live and, if not, the reasons (reason_description explains codes you do not recognis"
+    },
+    {
+      "name": "kaufland_list_units",
+      "group": "Offers",
+      "access": "read",
+      "curated": true,
+      "summary": "The seller's units (offers: price, stock amount, condition, handling time, status) on one storefront."
+    },
+    {
+      "name": "kaufland_update_unit",
+      "group": "Offers",
+      "access": "write",
+      "curated": true,
+      "summary": "Change one unit: price (listing_price, minimum_price), stock (amount is the new total, not a change), handling_time, note, shipping group, warehouse, or status "
+    },
+    {
+      "name": "kaufland_bulk_update_units",
+      "group": "Offers",
+      "access": "write",
+      "curated": false,
+      "summary": "Change up to 150 units in one call: a list of { id_unit, unit_data } where unit_data takes the fields of kaufland_update_unit (price, amount as the new total, s"
+    },
+    {
+      "name": "kaufland_delete_unit",
+      "group": "Offers",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a unit (offer) from a storefront, taking it off sale."
+    },
+    {
+      "name": "kaufland_cancel_order_unit",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Cancel an order unit you cannot fulfil, with a reason: NoInventory, DelayedInventory, BuyerCancelled, ShippingAddressUndeliverable, UndeliverableRegion, WrongPr"
+    },
+    {
+      "name": "kaufland_get_order",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "One order by id_order with its order units, buyer and addresses."
+    },
+    {
+      "name": "kaufland_get_order_unit",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "One order unit by id_order_unit: status, price, the unit sold, buyer address and shipping."
+    },
+    {
+      "name": "kaufland_list_order_units",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "Order units, one per item bought, newest first."
+    },
+    {
+      "name": "kaufland_list_orders",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "Orders, with their order units."
+    },
+    {
+      "name": "kaufland_mark_order_unit_sent",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Mark an order unit as shipped: carrier_code from Kaufland's list (DHL, DPD, GLS, Hermes, UPS, Deutsche Post and many more; Other when there is no tracking) and "
+    },
+    {
+      "name": "kaufland_refund_order_unit",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Refund money to the buyer for one order unit: amount in integer cents and a reason (delivery_damage, delivery_delay, incomplete_delivery, incorrect_delivery, de"
+    },
+    {
+      "name": "kaufland_add_shipment",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Add another tracking number to an order unit already marked as sent, for a second parcel or a corrected number: id_order_unit and shipment_information { carrier"
+    },
+    {
+      "name": "kaufland_delete_order_invoice",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an invoice the seller uploaded to an order."
+    },
+    {
+      "name": "kaufland_fulfil_order_unit",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Mark an order unit as being fulfilled, moving it from open to need_to_be_sent."
+    },
+    {
+      "name": "kaufland_get_order_invoice",
+      "group": "Orders",
+      "access": "read",
+      "curated": false,
+      "summary": "One order invoice by id_order and id_invoice."
+    },
+    {
+      "name": "kaufland_list_order_invoices",
+      "group": "Orders",
+      "access": "read",
+      "curated": false,
+      "summary": "Invoices on orders: those the seller uploaded and those Kaufland issues itself as deemed supplier (DSM)."
+    },
+    {
+      "name": "kaufland_list_shipping_addresses",
+      "group": "Orders",
+      "access": "read",
+      "curated": false,
+      "summary": "Buyers' shipping addresses, filtered by order_ids or order_unit_ids (comma-separated, up to 100 each)."
+    },
+    {
+      "name": "kaufland_upload_order_invoice",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Upload an invoice to an order for the buyer: original_name (file name), mime_type (application/pdf) and data (the file as base64)."
+    },
+    {
+      "name": "kaufland_get_buybox",
+      "group": "Pricing",
+      "access": "read",
+      "curated": true,
+      "summary": "The ranked offers on one product (id_product) for one condition on a storefront: buybox_rank 1 wins the Buy Box."
+    },
+    {
+      "name": "kaufland_lookup_commission_rates",
+      "group": "Pricing",
+      "access": "read",
+      "curated": true,
+      "summary": "Kaufland's current commission estimate for up to 50 EANs on one storefront: status OK with commission_rate_estimate { variable_fee in percent, fixed_fee }, NOT_"
+    },
+    {
+      "name": "kaufland_get_assortment_insights",
+      "group": "Pricing",
+      "access": "read",
+      "curated": false,
+      "summary": "Assortment coverage insights: per product, the Buy Box price, sales and external rank, and demand signals from outside Kaufland."
+    },
+    {
+      "name": "kaufland_get_similar_products_buybox",
+      "group": "Pricing",
+      "access": "read",
+      "curated": false,
+      "summary": "A virtual Buy Box across up to 10 comparable products from other sellers that shoppers treat as interchangeable with yours (by id_product or ean)."
+    },
+    {
+      "name": "kaufland_list_similarity_groups",
+      "group": "Pricing",
+      "access": "read",
+      "curated": false,
+      "summary": "The seller's groups of comparable products on a storefront, each with the competitor price ladder."
+    },
+    {
+      "name": "kaufland_delete_product_data",
+      "group": "Product Data",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete the product data this seller supplied for an EAN in one locale."
+    },
+    {
+      "name": "kaufland_get_product_data",
+      "group": "Product Data",
+      "access": "read",
+      "curated": false,
+      "summary": "The product data this seller supplied for an EAN in one locale (titles, descriptions, pictures and other attributes)."
+    },
+    {
+      "name": "kaufland_get_product_data_file",
+      "group": "Product Data",
+      "access": "read",
+      "curated": false,
+      "summary": "One product data import file by id_import_file, with its status and counts."
+    },
+    {
+      "name": "kaufland_get_product_data_status",
+      "group": "Product Data",
+      "access": "read",
+      "curated": false,
+      "summary": "Where this seller's product data for an EAN stands in Kaufland's processing, in one locale, and any errors."
+    },
+    {
+      "name": "kaufland_get_variant_suggestion_file",
+      "group": "Product Data",
+      "access": "read",
+      "curated": false,
+      "summary": "One variant suggestion file by id_import_file, with its status."
+    },
+    {
+      "name": "kaufland_list_product_data_files",
+      "group": "Product Data",
+      "access": "read",
+      "curated": false,
+      "summary": "Product data CSV files this seller asked Kaufland to import, with status."
+    },
+    {
+      "name": "kaufland_list_variant_suggestion_files",
+      "group": "Product Data",
+      "access": "read",
+      "curated": false,
+      "summary": "Variant suggestion CSV files this seller sent, with status."
+    },
+    {
+      "name": "kaufland_replace_product_data",
+      "group": "Product Data",
+      "access": "write",
+      "curated": false,
+      "summary": "Add product data for one or more EANs, or replace what this seller supplied before, in one locale: ean (a list) and attributes { attribute name: value or list o"
+    },
+    {
+      "name": "kaufland_update_product_data",
+      "group": "Product Data",
+      "access": "write",
+      "curated": false,
+      "summary": "Add or overwrite some attributes of this seller's product data for one or more EANs, in one locale: ean (a list) and attributes { attribute name: value or list "
+    },
+    {
+      "name": "kaufland_upload_product_data_file",
+      "group": "Product Data",
+      "access": "write",
+      "curated": false,
+      "summary": "Have Kaufland download and import a product data CSV file from a public url."
+    },
+    {
+      "name": "kaufland_upload_variant_suggestion_file",
+      "group": "Product Data",
+      "access": "write",
+      "curated": false,
+      "summary": "Have Kaufland download a variant suggestion CSV file (which products are variants of each other) from a public url."
+    },
+    {
+      "name": "kaufland_create_volume_discounts",
+      "group": "Promotions",
+      "access": "write",
+      "curated": false,
+      "summary": "Create up to 500 volume discounts, all or nothing: lower prices when a shopper buys more of a product on a storefront."
+    },
+    {
+      "name": "kaufland_create_voucher",
+      "group": "Promotions",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a discount voucher on one storefront for new-condition products: title, discount_type PERCENTAGE (up to 85) or ABSOLUTE, discount_amount, begin_at and en"
+    },
+    {
+      "name": "kaufland_deactivate_vouchers",
+      "group": "Promotions",
+      "access": "write",
+      "curated": false,
+      "summary": "Deactivate vouchers: ids (a list) with status inactive, the only change allowed."
+    },
+    {
+      "name": "kaufland_delete_vouchers",
+      "group": "Promotions",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete 1 to 100 vouchers by id (a list)."
+    },
+    {
+      "name": "kaufland_get_voucher",
+      "group": "Promotions",
+      "access": "read",
+      "curated": false,
+      "summary": "One voucher by id_voucher with its settings and performance, without its products (kaufland_list_voucher_products)."
+    },
+    {
+      "name": "kaufland_list_volume_discounts",
+      "group": "Promotions",
+      "access": "read",
+      "curated": false,
+      "summary": "Volume (quantity tier) discounts with per threshold sales."
+    },
+    {
+      "name": "kaufland_list_voucher_products",
+      "group": "Promotions",
+      "access": "read",
+      "curated": false,
+      "summary": "The products of one voucher with per product redemptions, acos and roas."
+    },
+    {
+      "name": "kaufland_list_vouchers",
+      "group": "Promotions",
+      "access": "read",
+      "curated": false,
+      "summary": "Discount vouchers with their performance."
+    },
+    {
+      "name": "kaufland_set_volume_discounts_status",
+      "group": "Promotions",
+      "access": "write",
+      "curated": false,
+      "summary": "Change the status of up to 2000 volume discounts, named by id_volume_discount, id_product or ean (one kind for all): active (from new or inactive), inactive (fr"
+    },
+    {
+      "name": "kaufland_get_report",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "One report by id_report."
+    },
+    {
+      "name": "kaufland_list_reports",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "The seller's reports with their status; a report in the done state has a url to its CSV file."
+    },
+    {
+      "name": "kaufland_request_inventory_report",
+      "group": "Reports",
+      "access": "write",
+      "curated": true,
+      "summary": "Start an inventory report: a CSV of every item for sale on a storefront, usable as the base of an inventory file."
+    },
+    {
+      "name": "kaufland_request_sales_report",
+      "group": "Reports",
+      "access": "write",
+      "curated": true,
+      "summary": "Start a sales report for a storefront between date_from and date_to."
+    },
+    {
+      "name": "kaufland_request_bookings_report",
+      "group": "Reports",
+      "access": "write",
+      "curated": false,
+      "summary": "Start a bookings report (fees and payouts) for a storefront between date_from and date_to."
+    },
+    {
+      "name": "kaufland_request_buybox_opportunity_report",
+      "group": "Reports",
+      "access": "write",
+      "curated": false,
+      "summary": "Start a report of products where this seller could win the Buy Box, across all storefronts, with the predicted price needed."
+    },
+    {
+      "name": "kaufland_request_cancellations_report",
+      "group": "Reports",
+      "access": "write",
+      "curated": false,
+      "summary": "Start a report of cancelled orders on a storefront; cancellation_type seller_related keeps only those the seller caused."
+    },
+    {
+      "name": "kaufland_request_competitors_report",
+      "group": "Reports",
+      "access": "write",
+      "curated": false,
+      "summary": "Start a report comparing each listed item's price with the cheapest new and used offers on the storefront."
+    },
+    {
+      "name": "kaufland_request_eans_not_found_report",
+      "group": "Reports",
+      "access": "write",
+      "curated": false,
+      "summary": "Deprecated: use kaufland_request_invalid_items_report."
+    },
+    {
+      "name": "kaufland_request_import_errors_report",
+      "group": "Reports",
+      "access": "write",
+      "curated": false,
+      "summary": "Start a report of the errors in one product data import file (id_file_import from kaufland_list_product_data_files)."
+    },
+    {
+      "name": "kaufland_request_invalid_items_report",
+      "group": "Reports",
+      "access": "write",
+      "curated": false,
+      "summary": "Start a report of items that cannot be listed because product data is missing or incomplete, with the missing attributes, on a storefront."
+    },
+    {
+      "name": "kaufland_request_lost_buybox_report",
+      "group": "Reports",
+      "access": "write",
+      "curated": false,
+      "summary": "Start a report of products where this seller lost the Buy Box, across all storefronts, with the target price to win it back."
+    },
+    {
+      "name": "kaufland_request_price_competitiveness_report",
+      "group": "Reports",
+      "access": "write",
+      "curated": false,
+      "summary": "Start a price competitiveness report: each listed item's price against external prices, its own 6 month low and the Buy Box, on a storefront."
+    },
+    {
+      "name": "kaufland_request_product_data_changes_report",
+      "group": "Reports",
+      "access": "write",
+      "curated": false,
+      "summary": "Start a report of important changes Kaufland made to products this seller offers, on a storefront."
+    },
+    {
+      "name": "kaufland_accept_return_unit",
+      "group": "Returns",
+      "access": "write",
+      "curated": true,
+      "summary": "Accept an item that came back (status return_accepted)."
+    },
+    {
+      "name": "kaufland_get_return",
+      "group": "Returns",
+      "access": "read",
+      "curated": true,
+      "summary": "One return by id_return with its status and tracking."
+    },
+    {
+      "name": "kaufland_list_return_units",
+      "group": "Returns",
+      "access": "read",
+      "curated": true,
+      "summary": "Return units, one per item coming back, newest first."
+    },
+    {
+      "name": "kaufland_list_returns",
+      "group": "Returns",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns, newest first."
+    },
+    {
+      "name": "kaufland_reject_return_unit",
+      "group": "Returns",
+      "access": "write",
+      "curated": true,
+      "summary": "Reject a returned item, for example when the package held the wrong product."
+    },
+    {
+      "name": "kaufland_add_return_units",
+      "group": "Returns",
+      "access": "write",
+      "curated": false,
+      "summary": "Add order units of the same order to an existing return: a list of { id_order_unit, reason, note }."
+    },
+    {
+      "name": "kaufland_clarify_return_unit",
+      "group": "Returns",
+      "access": "write",
+      "curated": false,
+      "summary": "Put a returned item in clarification when there is a problem with it after it arrived."
+    },
+    {
+      "name": "kaufland_create_return",
+      "group": "Returns",
+      "access": "write",
+      "curated": false,
+      "summary": "Start a return for one or more order units of the same order: a list of { id_order_unit, reason, note } with note 5 to 100 characters."
+    },
+    {
+      "name": "kaufland_get_return_unit",
+      "group": "Returns",
+      "access": "read",
+      "curated": false,
+      "summary": "One return unit by id_return_unit."
+    },
+    {
+      "name": "kaufland_repair_return_unit",
+      "group": "Returns",
+      "access": "write",
+      "curated": false,
+      "summary": "Take a returned item in for repair (status return_in_repair), possible within the warranty even after the return period."
+    },
+    {
+      "name": "kaufland_delete_manufacturer_contact",
+      "group": "Safety Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove the seller's GPSR contact of one type for a manufacturer."
+    },
+    {
+      "name": "kaufland_delete_product_contact",
+      "group": "Safety Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove the seller's GPSR contact of one type for one product."
+    },
+    {
+      "name": "kaufland_list_manufacturer_contacts",
+      "group": "Safety Contacts",
+      "access": "read",
+      "curated": false,
+      "summary": "The seller's GPSR (EU product safety) contacts for a manufacturer: at most one manufacturer and one eu-responsible-person contact."
+    },
+    {
+      "name": "kaufland_list_product_contacts",
+      "group": "Safety Contacts",
+      "access": "read",
+      "curated": false,
+      "summary": "The seller's GPSR (EU product safety) contacts for one product by EAN: at most one per contact type."
+    },
+    {
+      "name": "kaufland_set_manufacturer_contact",
+      "group": "Safety Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or fully replace the seller's GPSR contact of one type (manufacturer or eu-responsible-person) for a manufacturer: name, postal_address and contact_info "
+    },
+    {
+      "name": "kaufland_set_product_contact",
+      "group": "Safety Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or fully replace the seller's GPSR contact of one type (manufacturer or eu-responsible-person) for one product by EAN: name, postal_address and contact_i"
+    },
+    {
+      "name": "kaufland_list_carriers",
+      "group": "Shipping",
+      "access": "read",
+      "curated": true,
+      "summary": "The carriers Kaufland knows, with the carrier_code values to use when marking an order unit sent."
+    },
+    {
+      "name": "kaufland_list_shipping_groups",
+      "group": "Shipping",
+      "access": "read",
+      "curated": true,
+      "summary": "The seller's shipping groups on a storefront: shipping costs and transport times by region."
+    },
+    {
+      "name": "kaufland_create_shipping_label",
+      "group": "Shipping",
+      "access": "write",
+      "curated": false,
+      "summary": "Buy a Kaufland Shipment Solutions (KSS) label for order units shipped in one package: ids_order_units, carriers (such as [\"GLS\"]) and package_measurements { wei"
+    },
+    {
+      "name": "kaufland_get_shipping_group",
+      "group": "Shipping",
+      "access": "read",
+      "curated": false,
+      "summary": "One shipping group by id_shipping_group on a storefront."
+    },
+    {
+      "name": "kaufland_get_ticket",
+      "group": "Tickets",
+      "access": "read",
+      "curated": true,
+      "summary": "One ticket by id_ticket."
+    },
+    {
+      "name": "kaufland_list_tickets",
+      "group": "Tickets",
+      "access": "read",
+      "curated": true,
+      "summary": "Customer service tickets."
+    },
+    {
+      "name": "kaufland_reply_to_ticket",
+      "group": "Tickets",
+      "access": "write",
+      "curated": true,
+      "summary": "Send the buyer a message on a ticket: text, interim_notice true to say you are still working on it (the ticket stays on your side), and optional ticket_message_"
+    },
+    {
+      "name": "kaufland_close_ticket",
+      "group": "Tickets",
+      "access": "write",
+      "curated": false,
+      "summary": "Close a ticket on the seller's side."
+    },
+    {
+      "name": "kaufland_list_ticket_messages",
+      "group": "Tickets",
+      "access": "read",
+      "curated": false,
+      "summary": "Ticket messages across all tickets, filtered by ts_created_from_iso."
+    },
+    {
+      "name": "kaufland_open_ticket",
+      "group": "Tickets",
+      "access": "write",
+      "curated": false,
+      "summary": "Open a ticket to the buyer about order units: id_order_unit (a list), reason (product_not_as_described, product_defect, product_not_delivered, product_return, c"
+    },
+    {
+      "name": "kaufland_list_warehouses",
+      "group": "Warehouses",
+      "access": "read",
+      "curated": true,
+      "summary": "The seller's warehouses with their address and which one is the default."
+    },
+    {
+      "name": "kaufland_create_warehouse",
+      "group": "Warehouses",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a warehouse: name, address { street, house_number, postcode, city, country, phone } and is_default."
+    },
+    {
+      "name": "kaufland_delete_warehouse",
+      "group": "Warehouses",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a warehouse that no units use and that is not the last one."
+    },
+    {
+      "name": "kaufland_get_warehouse",
+      "group": "Warehouses",
+      "access": "read",
+      "curated": false,
+      "summary": "One warehouse by id_warehouse."
+    },
+    {
+      "name": "kaufland_update_warehouse",
+      "group": "Warehouses",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace a warehouse's name, address and is_default (send every field)."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "New order",
+      "description": "A buyer places a new order on one of your Kaufland storefronts."
+    },
+    {
+      "label": "Item ready to ship",
+      "description": "An ordered item reaches the need to be sent status."
+    },
+    {
+      "label": "New return",
+      "description": "A buyer starts a return."
+    },
+    {
+      "label": "New buyer ticket",
+      "description": "A buyer opens a customer service ticket."
+    },
+    {
+      "label": "Stock falls below a number",
+      "description": "The stock amount of one of your offers falls below the number you set."
+    }
+  ],
+  "fields": [
+    {
+      "label": "Client Key",
+      "required": true
+    },
+    {
+      "label": "Secret Key",
+      "required": true
+    },
+    {
+      "label": "Default storefront",
+      "required": false
+    }
+  ],
+  "docsUrl": "https://sellerapi.kaufland.com",
+  "prompts": [
+    {
+      "prompt": "Which Kaufland orders came in today?",
+      "tools": [
+        "list_order_units"
+      ],
+      "answer": "23 order items, 18 on kaufland.de and 5 on kaufland.cz."
+    },
+    {
+      "prompt": "Am I winning the buy box for EAN 4006381333931?",
+      "tools": [
+        "get_buybox"
+      ],
+      "answer": "No. Another seller is €1.20 cheaper on kaufland.de."
+    },
+    {
+      "prompt": "Which returns are waiting for me?",
+      "tools": [
+        "list_return_units"
+      ],
+      "answer": "4 returns to review; 2 say the item arrived damaged."
+    },
+    {
+      "prompt": "Are there buyer tickets I have not answered?",
+      "tools": [
+        "list_tickets"
+      ],
+      "answer": "3 open tickets; the oldest is from Monday."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Kaufland?",
+      "a": "Yes. Awwtomation hosts a Kaufland MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Kaufland to Claude?",
+      "a": "Connect Kaufland in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Kaufland with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Kaufland. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Kaufland?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Does it work across Kaufland countries?",
+      "a": "Yes. Awwtomation finds the storefronts you sell on and picks your main one. The AI can name another, such as kaufland.cz or kaufland.pl."
+    },
+    {
+      "q": "Who can make the API keys?",
+      "a": "Any seller with a Kaufland Seller Portal login, under Settings, Shop API. The Secret Key is shown in full only once, so copy it straight away."
+    }
+  ]
+}

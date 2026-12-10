@@ -41,7 +41,7 @@ Pipedream is the bigger, code-first platform, and Awwtomation is the no-build op
 |---|---|---|
 | What it is | Hosted MCP servers for business tools | Workflow platform for developers, plus Connect for AI agents |
 | Built for | Operators, marketers, agencies and finance teams | Developers |
-| Catalog | 320+ business tools | 3,000+ APIs and 10,000+ pre-built tools |
+| Catalog | 400+ business tools | 3,000+ APIs and 10,000+ pre-built tools |
 | MCP access | One hosted MCP URL for every client | Hosted MCP, free for personal use, and Connect for your own apps |
 | Code steps | None | Node.js, Python, Go and Bash |
 | Triggers and schedules | None | HTTP, schedule, app events, email and RSS |
@@ -114,7 +114,7 @@ Pipedream covers far more apps, while Awwtomation covers fewer apps but keeps ea
 
 Pipedream reaches 3,000+ APIs with 10,000+ pre-built tools. Connect can also send proxy requests to API endpoints that have no pre-built tool. The MCP directory at mcp.pipedream.com lists the tools for each app, so check the apps you rely on.
 
-Awwtomation covers 320+ business tools across ecommerce, advertising, analytics and SEO, payments and finance, CRM, email and SMS, support, ops and projects, and content and social. Every plan includes every integration.
+Awwtomation covers 400+ business tools across ecommerce, advertising, analytics and SEO, payments and finance, CRM, email and SMS, support, ops and projects, and content and social. Every plan includes every integration.
 
 A curated tool set loads by default. The rest of each provider's API stays reachable through on-demand tool search, so only the tools a task needs are loaded.
 
@@ -147,7 +147,7 @@ Read the [Awwtomation security overview](/legal/security-overview/) for detail.
 Pipedream is the better choice when you want to build, not just connect.
 
 - **Workflows and code.** Multi-step workflows run on HTTP requests, schedules, app events, email or RSS, with code in Node.js, Python, Go or Bash. Awwtomation runs nothing on its own.
-- **App breadth.** 3,000+ APIs and 10,000+ tools, far beyond 320+ business tools.
+- **App breadth.** 3,000+ APIs and 10,000+ tools, far beyond 400+ business tools.
 - **Building for your users.** Connect handles OAuth for your end users inside your own product.
 - **Free personal MCP.** Individuals pay nothing for their own use.
 - **Compliance.** A SOC 2 Type 2 report on request and BAAs for health data.

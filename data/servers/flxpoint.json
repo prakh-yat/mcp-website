@@ -1,0 +1,1610 @@
+{
+  "slug": "flxpoint",
+  "name": "Flxpoint",
+  "logo": "/connections/flxpoint.png",
+  "category": "stores",
+  "categoryLabel": "Stores & marketplaces",
+  "color": "#607ae3",
+  "seoTitle": "Flxpoint MCP Server: Connect Flxpoint to Claude & ChatGPT",
+  "description": "Hosted Flxpoint MCP server for Claude and ChatGPT. Suppliers, inventory, listings, orders, routing, purchase orders and shipments.",
+  "h1": "Flxpoint MCP server",
+  "tagline": "Dropship automation: suppliers, inventory, products, listings, orders, routing, fulfillment requests, shipments and returns.",
+  "heroSub": "Check supplier stock, route an order, or follow a purchase order to shipment, in plain words.",
+  "answer": "Yes, Flxpoint works with MCP. Connect Flxpoint to Awwtomation with an API token, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 210 Flxpoint tools, read-only until you allow writes.",
+  "intro": [
+    "Flxpoint's current API (210 tools): suppliers, inventory, the product and listing builders, channels and listings, orders and routing, fulfillment requests to suppliers, shipments, returns and RMAs, invoices and webhooks.",
+    "Retailers who dropship through Flxpoint use it to follow stock and orders across suppliers."
+  ],
+  "connectStep": "Ask Flxpoint support for an Account API token, or use a Source or Channel token you already have. Paste it; the token type is found for you.",
+  "boundaryStep": "A fulfillment request sends a purchase order to a real supplier, so writes stay off until an owner or admin turns them on.",
+  "stats": {
+    "tools": 210,
+    "read": 85,
+    "write": 125,
+    "groups": 24,
+    "triggers": 5
+  },
+  "groups": [
+    "Account",
+    "Channels",
+    "Connections",
+    "Fulfillment Requests",
+    "Inbound Shipments",
+    "Inventory",
+    "Listing Builder",
+    "Listings",
+    "Mapping Sets",
+    "Mapping Templates",
+    "Orders",
+    "Product Builder",
+    "Products",
+    "Returns",
+    "Rmas",
+    "Routing",
+    "Shipments",
+    "Shipping",
+    "Source Invoices",
+    "Sources",
+    "Tags",
+    "Vendors",
+    "Webhooks",
+    "Workflows"
+  ],
+  "tools": [
+    {
+      "name": "flxpoint_get_account",
+      "group": "Account",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the Flxpoint account behind this token: id, company and brand name, subdomain and default routing group."
+    },
+    {
+      "name": "flxpoint_get_account_po_strategy",
+      "group": "Account",
+      "access": "read",
+      "curated": false,
+      "summary": "Read the account's default purchase order strategy (auto-processing, PO numbering, packing slips)."
+    },
+    {
+      "name": "flxpoint_get_account_settings",
+      "group": "Account",
+      "access": "read",
+      "curated": false,
+      "summary": "Read the account's setting values; findByHandles or findByCategoryHandle narrows it."
+    },
+    {
+      "name": "flxpoint_list_custom_aggregate_fields",
+      "group": "Account",
+      "access": "read",
+      "curated": false,
+      "summary": "List custom aggregate fields: account-defined values computed across sources, which flxpoint_update_inventory_variants can set through customAggregateFieldUpdat"
+    },
+    {
+      "name": "flxpoint_list_setting_definitions",
+      "group": "Account",
+      "access": "read",
+      "curated": false,
+      "summary": "Describe the settings Flxpoint offers (name, handle, value type, options, default), not their values."
+    },
+    {
+      "name": "flxpoint_list_users",
+      "group": "Account",
+      "access": "read",
+      "curated": false,
+      "summary": "List the account's users; filter by ids or emails."
+    },
+    {
+      "name": "flxpoint_update_account_settings",
+      "group": "Account",
+      "access": "write",
+      "curated": false,
+      "summary": "Change account settings: send a JSON array of setting objects, each with handle and value."
+    },
+    {
+      "name": "flxpoint_list_channels",
+      "group": "Channels",
+      "access": "read",
+      "curated": true,
+      "summary": "List your channels: the stores and marketplaces you sell on (sales channels and reseller channels)."
+    },
+    {
+      "name": "flxpoint_create_channel",
+      "group": "Channels",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a channel: name, listingStrategy (single, best or mli), pricingFactor (total or item) and pricingMarkup (basic, advanced or none) are required."
+    },
+    {
+      "name": "flxpoint_get_channel",
+      "group": "Channels",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one channel with its listing and pricing strategy."
+    },
+    {
+      "name": "flxpoint_get_channel_settings",
+      "group": "Channels",
+      "access": "read",
+      "curated": false,
+      "summary": "Read a channel's setting values; findByHandles narrows it."
+    },
+    {
+      "name": "flxpoint_replace_channel",
+      "group": "Channels",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace a channel's settings: send the whole channel as for flxpoint_create_channel."
+    },
+    {
+      "name": "flxpoint_replace_channel_locations",
+      "group": "Channels",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace all locations of a multi-location (mli) channel: channelLocations."
+    },
+    {
+      "name": "flxpoint_update_channel",
+      "group": "Channels",
+      "access": "write",
+      "curated": false,
+      "summary": "Update some channel fields, passed in the query string: name, description, primary, autoGeneratePoOnImport (create fulfillment requests as orders arrive) and th"
+    },
+    {
+      "name": "flxpoint_update_channel_settings",
+      "group": "Channels",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a channel's settings: send a JSON array of objects with value plus handle or settingId."
+    },
+    {
+      "name": "flxpoint_create_connection",
+      "group": "Connections",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a connection: connectionType, name and configs (flxpoint_list_connection_configs lists the fields for a type)."
+    },
+    {
+      "name": "flxpoint_get_connection",
+      "group": "Connections",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one connection."
+    },
+    {
+      "name": "flxpoint_list_connection_configs",
+      "group": "Connections",
+      "access": "read",
+      "curated": false,
+      "summary": "List the config fields a connection type needs: handle (from flxpoint_list_connection_types) is required."
+    },
+    {
+      "name": "flxpoint_list_connection_types",
+      "group": "Connections",
+      "access": "read",
+      "curated": false,
+      "summary": "List the connection types Flxpoint supports."
+    },
+    {
+      "name": "flxpoint_list_connections",
+      "group": "Connections",
+      "access": "read",
+      "curated": false,
+      "summary": "List connections: the stored logins and settings Flxpoint uses to reach a supplier's or store's systems (FTP, email, APIs)."
+    },
+    {
+      "name": "flxpoint_update_connection",
+      "group": "Connections",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a connection's type, name or configs."
+    },
+    {
+      "name": "flxpoint_acknowledge_fulfillment_request",
+      "group": "Fulfillment Requests",
+      "access": "write",
+      "curated": true,
+      "summary": "Acknowledge a fulfillment request as the supplier, with an optional confirmationNumber (your order number for it)."
+    },
+    {
+      "name": "flxpoint_cancel_fulfillment_request",
+      "group": "Fulfillment Requests",
+      "access": "write",
+      "curated": true,
+      "summary": "Cancel a fulfillment request."
+    },
+    {
+      "name": "flxpoint_count_fulfillment_requests",
+      "group": "Fulfillment Requests",
+      "access": "read",
+      "curated": true,
+      "summary": "Count fulfillment requests matching the filters of flxpoint_list_fulfillment_requests."
+    },
+    {
+      "name": "flxpoint_create_fulfillment_request",
+      "group": "Fulfillment Requests",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a fulfillment request (purchase order) to a source for items on an order: orderId, sourceId, shippingAddress, billingAddress and fulfillmentRequestItems "
+    },
+    {
+      "name": "flxpoint_get_fulfillment_request",
+      "group": "Fulfillment Requests",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one fulfillment request with its items, status, costs, addresses and confirmation number."
+    },
+    {
+      "name": "flxpoint_list_fulfillment_requests",
+      "group": "Fulfillment Requests",
+      "access": "read",
+      "curated": true,
+      "summary": "List fulfillment requests: the purchase orders Flxpoint sends to your sources (suppliers and warehouses) for each order, with items, costs, status and shipping."
+    },
+    {
+      "name": "flxpoint_adjust_fulfillment_request",
+      "group": "Fulfillment Requests",
+      "access": "write",
+      "curated": false,
+      "summary": "Partly acknowledge or cancel a fulfillment request item by item: items with sku or id and acknowledgedQuantity or cancelledQuantity."
+    },
+    {
+      "name": "flxpoint_claim_processing_fulfillment_requests",
+      "group": "Fulfillment Requests",
+      "access": "write",
+      "curated": false,
+      "summary": "Fetch the fulfillment requests waiting in Processing AND mark every one returned as Processed in the same step: if the answer is lost they stay marked."
+    },
+    {
+      "name": "flxpoint_commit_fulfillment_request_stock",
+      "group": "Fulfillment Requests",
+      "access": "write",
+      "curated": false,
+      "summary": "Commit (hold) source stock for a fulfillment request's items, lowering what is available to sell."
+    },
+    {
+      "name": "flxpoint_fail_fulfillment_request",
+      "group": "Fulfillment Requests",
+      "access": "write",
+      "curated": false,
+      "summary": "Mark a fulfillment request as failed while processing, with the error text (required)."
+    },
+    {
+      "name": "flxpoint_generate_packing_slip",
+      "group": "Fulfillment Requests",
+      "access": "write",
+      "curated": false,
+      "summary": "Generate the packing slip for a fulfillment request."
+    },
+    {
+      "name": "flxpoint_get_fulfillment_request_committed_stock",
+      "group": "Fulfillment Requests",
+      "access": "read",
+      "curated": false,
+      "summary": "Show the stock committed (held) at the source for a fulfillment request's items."
+    },
+    {
+      "name": "flxpoint_mark_fulfillment_request_processed",
+      "group": "Fulfillment Requests",
+      "access": "write",
+      "curated": false,
+      "summary": "Move a fulfillment request from Processing to Processed, for example once you sent it to the supplier yourself."
+    },
+    {
+      "name": "flxpoint_reconcile_fulfillment_request_stock",
+      "group": "Fulfillment Requests",
+      "access": "write",
+      "curated": false,
+      "summary": "Reconcile committed stock for a fulfillment request: releases stock for shipped, canceled or voided items and adjusts for changed quantities."
+    },
+    {
+      "name": "flxpoint_release_fulfillment_request_stock",
+      "group": "Fulfillment Requests",
+      "access": "write",
+      "curated": false,
+      "summary": "Release committed stock for a fulfillment request: all of it, or only onlyReleaseFulfillmentRequestItemIds or onlyReleaseFulfillmentRequestItemSkus."
+    },
+    {
+      "name": "flxpoint_start_processing_fulfillment_request",
+      "group": "Fulfillment Requests",
+      "access": "write",
+      "curated": false,
+      "summary": "Move a fulfillment request from Unprocessed to Processing, like the Process button in Flxpoint, which starts sending it to the supplier."
+    },
+    {
+      "name": "flxpoint_update_fulfillment_request",
+      "group": "Fulfillment Requests",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a fulfillment request's addresses, note, costs, hold time and package details."
+    },
+    {
+      "name": "flxpoint_update_fulfillment_request_accounting_sync",
+      "group": "Fulfillment Requests",
+      "access": "write",
+      "curated": false,
+      "summary": "Record that a fulfillment request was synced to your accounting system: accountingSynced, externalAccountingId, accountingError and items."
+    },
+    {
+      "name": "flxpoint_list_inbound_shipments",
+      "group": "Inbound Shipments",
+      "access": "read",
+      "curated": false,
+      "summary": "List inbound shipments (restocks on their way to your warehouse sources)."
+    },
+    {
+      "name": "flxpoint_receive_inbound_shipment",
+      "group": "Inbound Shipments",
+      "access": "write",
+      "curated": false,
+      "summary": "Receive a whole inbound shipment."
+    },
+    {
+      "name": "flxpoint_receive_inbound_shipment_items",
+      "group": "Inbound Shipments",
+      "access": "write",
+      "curated": false,
+      "summary": "Receive part of an inbound shipment: purchaseOrderId and items (quantity with purchaseOrderItemId or sku)."
+    },
+    {
+      "name": "flxpoint_get_inventory_variant",
+      "group": "Inventory",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one inventory variant with its stock, costs and identifiers."
+    },
+    {
+      "name": "flxpoint_list_inventory_variants",
+      "group": "Inventory",
+      "access": "read",
+      "curated": true,
+      "summary": "List inventory variants: each source's SKUs with quantity, cost, MSRP, MAP, shipping cost and dropship fee."
+    },
+    {
+      "name": "flxpoint_update_inventory_variants",
+      "group": "Inventory",
+      "access": "write",
+      "curated": true,
+      "summary": "Update existing inventory variants: quantity, cost, MSRP, MAP, shipping cost, dropship fee, list price, backorders, dimensions or archived."
+    },
+    {
+      "name": "flxpoint_delete_inventory_parent",
+      "group": "Inventory",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an inventory parent and all its variants from the source."
+    },
+    {
+      "name": "flxpoint_delete_inventory_variant",
+      "group": "Inventory",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete one inventory variant from its source."
+    },
+    {
+      "name": "flxpoint_find_inventory_parent",
+      "group": "Inventory",
+      "access": "read",
+      "curated": false,
+      "summary": "Find one inventory parent in a source by findBySku or findById; includeVariants=true adds its variants."
+    },
+    {
+      "name": "flxpoint_update_inventory_parent_tags",
+      "group": "Inventory",
+      "access": "write",
+      "curated": false,
+      "summary": "Add or remove tags on an inventory parent: add and remove are lists of tag names."
+    },
+    {
+      "name": "flxpoint_update_inventory_variant_tags",
+      "group": "Inventory",
+      "access": "write",
+      "curated": false,
+      "summary": "Add or remove tags on an inventory variant: add and remove are lists of tag names."
+    },
+    {
+      "name": "flxpoint_upsert_inventory_parents",
+      "group": "Inventory",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or update inventory parents (a source's products) with their variants, matched by SKU, up to 20 parents per call."
+    },
+    {
+      "name": "flxpoint_build_listing_from_product",
+      "group": "Listing Builder",
+      "access": "write",
+      "curated": false,
+      "summary": "Build a listing on a channel from a product variant, with an optional mappingTemplateId; rebuildIfExists=true rebuilds one that already exists."
+    },
+    {
+      "name": "flxpoint_count_pending_listing_builds",
+      "group": "Listing Builder",
+      "access": "read",
+      "curated": false,
+      "summary": "Count products waiting to be built into listings on a channel."
+    },
+    {
+      "name": "flxpoint_count_pending_listing_rebuilds",
+      "group": "Listing Builder",
+      "access": "read",
+      "curated": false,
+      "summary": "Count listings waiting to be rebuilt."
+    },
+    {
+      "name": "flxpoint_rebuild_listing_parent",
+      "group": "Listing Builder",
+      "access": "write",
+      "curated": false,
+      "summary": "Rebuild a listing parent from its product; rebuildVariants rebuilds its variants and skipCategories leaves categories alone."
+    },
+    {
+      "name": "flxpoint_rebuild_listing_variant",
+      "group": "Listing Builder",
+      "access": "write",
+      "curated": false,
+      "summary": "Rebuild a listing variant from its product, with an optional mappingTemplateId."
+    },
+    {
+      "name": "flxpoint_count_listing_variants",
+      "group": "Listings",
+      "access": "read",
+      "curated": true,
+      "summary": "Count listing variants matching the filters of flxpoint_list_listing_variants (channelId, updatedAfter, sync, publish, minimumQuantity, skus)."
+    },
+    {
+      "name": "flxpoint_list_listing_parents",
+      "group": "Listings",
+      "access": "read",
+      "curated": true,
+      "summary": "List listing parents on a channel."
+    },
+    {
+      "name": "flxpoint_list_listing_variants",
+      "group": "Listings",
+      "access": "read",
+      "curated": true,
+      "summary": "List listing variants: what each channel sells, with price, quantity and status."
+    },
+    {
+      "name": "flxpoint_acknowledge_listing_parents",
+      "group": "Listings",
+      "access": "write",
+      "curated": false,
+      "summary": "Answer a listing publish: after publishing parents that flxpoint_list_listing_parents returned with publish=true, report each result here with its externalListi"
+    },
+    {
+      "name": "flxpoint_acknowledge_listing_variants",
+      "group": "Listings",
+      "access": "write",
+      "curated": false,
+      "summary": "Answer a listing sync: after pushing listing variants that flxpoint_list_listing_variants returned with sync=true to your channel, report each result here, up t"
+    },
+    {
+      "name": "flxpoint_delete_listing_category",
+      "group": "Listings",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a listing category."
+    },
+    {
+      "name": "flxpoint_delete_listing_parent",
+      "group": "Listings",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a listing parent and its variants in Flxpoint."
+    },
+    {
+      "name": "flxpoint_delete_listing_variant",
+      "group": "Listings",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a listing variant in Flxpoint (and its parent when it was the last variant, unless deleteParentIfLastVariant=false)."
+    },
+    {
+      "name": "flxpoint_delete_orphaned_listing_categories",
+      "group": "Listings",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete every listing category on a channel that no listing uses."
+    },
+    {
+      "name": "flxpoint_get_listing_parent",
+      "group": "Listings",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one listing parent with its variants and channel data."
+    },
+    {
+      "name": "flxpoint_get_listing_variant",
+      "group": "Listings",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one listing variant with its price, quantity, status and channel data."
+    },
+    {
+      "name": "flxpoint_list_listing_categories",
+      "group": "Listings",
+      "access": "read",
+      "curated": false,
+      "summary": "List listing categories, optionally for one channel with filterByChannelId."
+    },
+    {
+      "name": "flxpoint_update_listing_parent_tags",
+      "group": "Listings",
+      "access": "write",
+      "curated": false,
+      "summary": "Add or remove tags on a listing parent: add and remove are lists of tag names."
+    },
+    {
+      "name": "flxpoint_update_listing_variant_tags",
+      "group": "Listings",
+      "access": "write",
+      "curated": false,
+      "summary": "Add or remove tags on a listing variant: add and remove are lists of tag names."
+    },
+    {
+      "name": "flxpoint_upsert_listing_parent",
+      "group": "Listings",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or update one listing parent with its variants on a channel, matched by SKU."
+    },
+    {
+      "name": "flxpoint_upsert_listing_variant",
+      "group": "Listings",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or update one listing variant on a channel, matched by SKU."
+    },
+    {
+      "name": "flxpoint_add_mapping_set_items",
+      "group": "Mapping Sets",
+      "access": "write",
+      "curated": false,
+      "summary": "Add entries to a mapping set: send a JSON array of objects with fromValue and toValue."
+    },
+    {
+      "name": "flxpoint_convert_mapping_set_value",
+      "group": "Mapping Sets",
+      "access": "read",
+      "curated": false,
+      "summary": "Look up what a value converts to in a mapping set: fromValue is required."
+    },
+    {
+      "name": "flxpoint_create_mapping_set",
+      "group": "Mapping Sets",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a mapping set: name is required."
+    },
+    {
+      "name": "flxpoint_delete_mapping_set",
+      "group": "Mapping Sets",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a mapping set and its entries."
+    },
+    {
+      "name": "flxpoint_delete_mapping_set_items",
+      "group": "Mapping Sets",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete entries from a mapping set: fromValues (a list) in the body."
+    },
+    {
+      "name": "flxpoint_get_mapping_set",
+      "group": "Mapping Sets",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one mapping set with its size."
+    },
+    {
+      "name": "flxpoint_get_mapping_set_item",
+      "group": "Mapping Sets",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one mapping set entry by itemId or fromValue."
+    },
+    {
+      "name": "flxpoint_list_mapping_lists",
+      "group": "Mapping Sets",
+      "access": "read",
+      "curated": false,
+      "summary": "List mapping lists (SKU exclusion lists); exclusionListForSourceId filters to one source."
+    },
+    {
+      "name": "flxpoint_list_mapping_sets",
+      "group": "Mapping Sets",
+      "access": "read",
+      "curated": false,
+      "summary": "List mapping sets (lookup tables that turn one value into another, such as a supplier's color names into yours), one page at a time with page."
+    },
+    {
+      "name": "flxpoint_update_mapping_set",
+      "group": "Mapping Sets",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a mapping set's name, description or exclusion settings (name is required)."
+    },
+    {
+      "name": "flxpoint_delete_mapping_template",
+      "group": "Mapping Templates",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a mapping template."
+    },
+    {
+      "name": "flxpoint_get_mapping_template",
+      "group": "Mapping Templates",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one mapping template with its field rules."
+    },
+    {
+      "name": "flxpoint_list_mapping_templates",
+      "group": "Mapping Templates",
+      "access": "read",
+      "curated": false,
+      "summary": "List mapping templates: field maps used to build products and listings and to read supplier files."
+    },
+    {
+      "name": "flxpoint_run_mapping_template",
+      "group": "Mapping Templates",
+      "access": "read",
+      "curated": false,
+      "summary": "Try a mapping template on objects you send: mappingEventId, fromObjects and toObjects."
+    },
+    {
+      "name": "flxpoint_upsert_mapping_template",
+      "group": "Mapping Templates",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or update a mapping template: eventId and name are required, fields holds the field rules."
+    },
+    {
+      "name": "flxpoint_create_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Create an order in Flxpoint as if a channel had sent it: orderNumber (unique per channel), shippingAddress and orderItems (sku and quantity each) are required."
+    },
+    {
+      "name": "flxpoint_get_order",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one order with its items, addresses, status, payment status and shipping method."
+    },
+    {
+      "name": "flxpoint_list_orders",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "List orders imported from your channels."
+    },
+    {
+      "name": "flxpoint_preview_order_checkout",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "Preview an order without saving it: send the same body as flxpoint_create_order and get back a mock order with the shipping cost your rules would charge."
+    },
+    {
+      "name": "flxpoint_route_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Route an order: Flxpoint applies your routing rules and creates fulfillment requests (purchase orders) to the chosen sources, which can go to real suppliers."
+    },
+    {
+      "name": "flxpoint_update_order_status",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Change an order's status (status: Open, Closed, Canceled, On Hold, Failed, No Shipping Method or Not Managed) with an optional updateNote."
+    },
+    {
+      "name": "flxpoint_add_order_item",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Add an item to an existing order: quantity plus productVariantId or listingVariantId, with price and discount."
+    },
+    {
+      "name": "flxpoint_link_unmanaged_order_items",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Link unmanaged order items to your catalog so Flxpoint can fulfil them."
+    },
+    {
+      "name": "flxpoint_update_order_accounting_sync",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Record that an order was synced to your accounting system: accountingSynced, externalAccountingId, accountingSyncError and items."
+    },
+    {
+      "name": "flxpoint_update_order_tags",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Add or remove tags on an order: add and remove are lists of tag names."
+    },
+    {
+      "name": "flxpoint_build_product_from_inventory",
+      "group": "Product Builder",
+      "access": "write",
+      "curated": false,
+      "summary": "Build a catalog product from an inventory variant: productBuilderId and mappingTemplateId choose the rules, fetchImages copies images, deleteExistingBuilderIssu"
+    },
+    {
+      "name": "flxpoint_build_product_from_issue",
+      "group": "Product Builder",
+      "access": "write",
+      "curated": false,
+      "summary": "Build the product for an existing builder issue, resolving it."
+    },
+    {
+      "name": "flxpoint_count_pending_product_builds",
+      "group": "Product Builder",
+      "access": "read",
+      "curated": false,
+      "summary": "Count inventory variants waiting to be built into products."
+    },
+    {
+      "name": "flxpoint_count_pending_product_rebuilds",
+      "group": "Product Builder",
+      "access": "read",
+      "curated": false,
+      "summary": "Count products waiting to be rebuilt."
+    },
+    {
+      "name": "flxpoint_delete_product_builder_issue",
+      "group": "Product Builder",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete one product builder issue."
+    },
+    {
+      "name": "flxpoint_delete_product_builder_issues",
+      "group": "Product Builder",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete the product builder issues of an inventoryVariantId or productVariantId."
+    },
+    {
+      "name": "flxpoint_get_product_builder_issue",
+      "group": "Product Builder",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one product builder issue with its match details."
+    },
+    {
+      "name": "flxpoint_list_product_builder_issues",
+      "group": "Product Builder",
+      "access": "read",
+      "curated": false,
+      "summary": "List product builder issues: inventory variants the builder could not turn into products, such as no match or a conflicting match."
+    },
+    {
+      "name": "flxpoint_list_product_builders",
+      "group": "Product Builder",
+      "access": "read",
+      "curated": false,
+      "summary": "List product builders: the rule sets that turn inventory from sources into catalog products."
+    },
+    {
+      "name": "flxpoint_rebuild_product_parent",
+      "group": "Product Builder",
+      "access": "write",
+      "curated": false,
+      "summary": "Rebuild a product parent from its inventory; rebuildVariants=true rebuilds its variants too."
+    },
+    {
+      "name": "flxpoint_rebuild_product_variant",
+      "group": "Product Builder",
+      "access": "write",
+      "curated": false,
+      "summary": "Rebuild a product variant from its inventory with the given productBuilderId and mappingTemplateId."
+    },
+    {
+      "name": "flxpoint_update_product_builder_issue",
+      "group": "Product Builder",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a product builder issue, for example its status or matched product: id and inventoryVariantId are required."
+    },
+    {
+      "name": "flxpoint_list_product_parents",
+      "group": "Products",
+      "access": "read",
+      "curated": true,
+      "summary": "List product parents (master catalog products)."
+    },
+    {
+      "name": "flxpoint_list_product_variants",
+      "group": "Products",
+      "access": "read",
+      "curated": true,
+      "summary": "List product variants: your master catalog items with price, sale price and identifiers."
+    },
+    {
+      "name": "flxpoint_delete_orphaned_product_categories",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete every product category that no product uses any more."
+    },
+    {
+      "name": "flxpoint_delete_product_category",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a product category."
+    },
+    {
+      "name": "flxpoint_delete_product_parent",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a product parent and its variants from the catalog."
+    },
+    {
+      "name": "flxpoint_delete_product_variant",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a product variant from the catalog (and its parent when it was the last variant, unless deleteParentIfLastVariant=false)."
+    },
+    {
+      "name": "flxpoint_find_product_parent",
+      "group": "Products",
+      "access": "read",
+      "curated": false,
+      "summary": "Find one product parent by findBySku or findById; includeVariants=true adds its variants."
+    },
+    {
+      "name": "flxpoint_get_product_variant",
+      "group": "Products",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one product variant with its price, identifiers, inventory links and price or quantity overwrites."
+    },
+    {
+      "name": "flxpoint_list_product_alternatives",
+      "group": "Products",
+      "access": "read",
+      "curated": false,
+      "summary": "List the product variants saved as alternatives to this product variant, with SKU, title, quantity, cost and price."
+    },
+    {
+      "name": "flxpoint_set_product_alternatives",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Save the alternatives of a product variant: send a JSON array of product variant ids from flxpoint_list_product_variants."
+    },
+    {
+      "name": "flxpoint_update_product_parent_tags",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Add or remove tags on a product parent: add and remove are lists of tag names."
+    },
+    {
+      "name": "flxpoint_update_product_variant_tags",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Add or remove tags on a product variant: add and remove are lists of tag names."
+    },
+    {
+      "name": "flxpoint_upsert_product_parent",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or update one product parent with its variants, matched by SKU."
+    },
+    {
+      "name": "flxpoint_upsert_product_variant",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or update one product variant, matched by SKU."
+    },
+    {
+      "name": "flxpoint_list_returns",
+      "group": "Returns",
+      "access": "read",
+      "curated": true,
+      "summary": "List returns: customers' returns on orders."
+    },
+    {
+      "name": "flxpoint_create_return",
+      "group": "Returns",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a return on an order: orderId or orderNumber, and items with returnQuantity, returnReason and returnCondition (plus orderItemId or sku)."
+    },
+    {
+      "name": "flxpoint_get_return",
+      "group": "Returns",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one return with its items and refunds."
+    },
+    {
+      "name": "flxpoint_sync_return_refund",
+      "group": "Returns",
+      "access": "write",
+      "curated": false,
+      "summary": "Push a return's refund to the channel invoice of its order."
+    },
+    {
+      "name": "flxpoint_update_return",
+      "group": "Returns",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a return's returnStatus, refundAdjustment or syncRefundChangesToOrder."
+    },
+    {
+      "name": "flxpoint_update_return_items",
+      "group": "Returns",
+      "access": "write",
+      "curated": false,
+      "summary": "Set refunded amounts on return items: send a JSON array of objects with id and refundedAmount."
+    },
+    {
+      "name": "flxpoint_list_rmas",
+      "group": "Rmas",
+      "access": "read",
+      "curated": true,
+      "summary": "List RMAs: returns raised with a source so it takes items back and credits you."
+    },
+    {
+      "name": "flxpoint_create_rma",
+      "group": "Rmas",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an RMA with a source for a return: returnId, rmaNumber and returnToAddress are required; items list what goes back (returnItemId and quantity)."
+    },
+    {
+      "name": "flxpoint_create_rma_shipment",
+      "group": "Rmas",
+      "access": "write",
+      "curated": false,
+      "summary": "Record a shipment going back to a source for an RMA: rmaId or rmaNumber, returnToAddress and shipment are required."
+    },
+    {
+      "name": "flxpoint_get_rma",
+      "group": "Rmas",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one RMA with its items, status and credit."
+    },
+    {
+      "name": "flxpoint_get_rma_shipment",
+      "group": "Rmas",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one RMA shipment."
+    },
+    {
+      "name": "flxpoint_list_rma_shipments",
+      "group": "Rmas",
+      "access": "read",
+      "curated": false,
+      "summary": "List RMA shipments (items shipped back to sources)."
+    },
+    {
+      "name": "flxpoint_mark_rma_shipment_sent",
+      "group": "Rmas",
+      "access": "write",
+      "curated": false,
+      "summary": "Mark an RMA shipment as sent."
+    },
+    {
+      "name": "flxpoint_receive_rma_shipment",
+      "group": "Rmas",
+      "access": "write",
+      "curated": false,
+      "summary": "Record what the source received from an RMA shipment: send a JSON array of objects with id, rmaItemId, receivedQuantity and voidedQuantity."
+    },
+    {
+      "name": "flxpoint_sync_rma_credit",
+      "group": "Rmas",
+      "access": "write",
+      "curated": false,
+      "summary": "Apply an RMA's credit to the source invoice."
+    },
+    {
+      "name": "flxpoint_update_rma",
+      "group": "Rmas",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an RMA's status, destination, return address, credit or accounting fields."
+    },
+    {
+      "name": "flxpoint_update_rma_items",
+      "group": "Rmas",
+      "access": "write",
+      "curated": false,
+      "summary": "Change RMA items: send a JSON array of objects with id plus approvedQuantity, deniedQuantity, quantity, cost, creditedAmount, returnCondition or note."
+    },
+    {
+      "name": "flxpoint_list_routing_groups",
+      "group": "Routing",
+      "access": "read",
+      "curated": true,
+      "summary": "List routing groups: the rule sets that decide which sources fulfil an order."
+    },
+    {
+      "name": "flxpoint_add_routing_group_sources",
+      "group": "Routing",
+      "access": "write",
+      "curated": false,
+      "summary": "Add sources to a routing group: send a JSON array of objects with sourceId, eligible, priority, shippingAddressId and suppressTracking."
+    },
+    {
+      "name": "flxpoint_get_routing_group",
+      "group": "Routing",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one routing group; includeSources, includeRules and includeSetting add its sources, rules and settings."
+    },
+    {
+      "name": "flxpoint_create_shipment",
+      "group": "Shipments",
+      "access": "write",
+      "curated": true,
+      "summary": "Add a shipment with tracking to a fulfillment request: fulfillmentRequestId (or purchaseOrderNumber with sourceId) and shipment with trackingNumber, carrier, me"
+    },
+    {
+      "name": "flxpoint_get_shipment",
+      "group": "Shipments",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one shipment with tracking, carrier, items and its channel sync state."
+    },
+    {
+      "name": "flxpoint_list_shipments",
+      "group": "Shipments",
+      "access": "read",
+      "curated": true,
+      "summary": "List shipments: the tracking sources send back for fulfillment requests."
+    },
+    {
+      "name": "flxpoint_delete_shipment_custom_fields",
+      "group": "Shipments",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete custom fields from a shipment: customFieldIds (a list) in the body."
+    },
+    {
+      "name": "flxpoint_delete_shipment_item_custom_fields",
+      "group": "Shipments",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete custom fields from one shipment item: customFieldIds (a list) in the body."
+    },
+    {
+      "name": "flxpoint_delete_shipment_items",
+      "group": "Shipments",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove items from a shipment: shipmentItemIds (a list) in the body."
+    },
+    {
+      "name": "flxpoint_flag_shipment_sync_errors",
+      "group": "Shipments",
+      "access": "write",
+      "curated": false,
+      "summary": "Record shipments that failed to sync to the channel: send a JSON array of shipment objects, each with id and syncError."
+    },
+    {
+      "name": "flxpoint_mark_shipments_synced",
+      "group": "Shipments",
+      "access": "write",
+      "curated": false,
+      "summary": "Mark shipments as synced to the channel and clear their sync errors: send a JSON array of shipment ids."
+    },
+    {
+      "name": "flxpoint_update_shipment",
+      "group": "Shipments",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a shipment's tracking number, carrier, method, items or custom fields: id is required, other fields you send are changed."
+    },
+    {
+      "name": "flxpoint_bulk_delete_channel_shipping_methods",
+      "group": "Shipping",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete several channel shipping methods: ids (a list) in the body."
+    },
+    {
+      "name": "flxpoint_create_channel_shipping_method",
+      "group": "Shipping",
+      "access": "write",
+      "curated": false,
+      "summary": "Map a channel's shipping method name to a shipping policy: channelId and name are required, shippingPolicyId is optional."
+    },
+    {
+      "name": "flxpoint_create_custom_package",
+      "group": "Shipping",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a custom package size: name, length, width, height, dimensionUnit, weight and weightUnit are all required."
+    },
+    {
+      "name": "flxpoint_create_shipping_policy",
+      "group": "Shipping",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a shipping policy (name)."
+    },
+    {
+      "name": "flxpoint_create_source_shipping_method",
+      "group": "Shipping",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a source shipping method: description and shippingPolicyId are required; sourceId, carrier, method and the codes say how the supplier ships it."
+    },
+    {
+      "name": "flxpoint_delete_channel_shipping_method",
+      "group": "Shipping",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a channel shipping method."
+    },
+    {
+      "name": "flxpoint_delete_shipping_policy",
+      "group": "Shipping",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a shipping policy."
+    },
+    {
+      "name": "flxpoint_delete_source_shipping_method",
+      "group": "Shipping",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a source shipping method."
+    },
+    {
+      "name": "flxpoint_get_shipping_policy",
+      "group": "Shipping",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one shipping policy."
+    },
+    {
+      "name": "flxpoint_list_channel_shipping_methods",
+      "group": "Shipping",
+      "access": "read",
+      "curated": false,
+      "summary": "List channel shipping methods: the shipping texts a channel sends with orders, each mapped to a shipping policy."
+    },
+    {
+      "name": "flxpoint_list_shipping_policies",
+      "group": "Shipping",
+      "access": "read",
+      "curated": false,
+      "summary": "List shipping policies: named shipping levels (such as Standard or Expedited) that tie a channel's shipping methods to the methods each source uses."
+    },
+    {
+      "name": "flxpoint_list_source_shipping_methods",
+      "group": "Shipping",
+      "access": "read",
+      "curated": false,
+      "summary": "List source shipping methods: how each source ships a shipping policy (carrier, method, codes)."
+    },
+    {
+      "name": "flxpoint_update_channel_shipping_method",
+      "group": "Shipping",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a channel shipping method's name or shippingPolicyId."
+    },
+    {
+      "name": "flxpoint_update_shipping_policy",
+      "group": "Shipping",
+      "access": "write",
+      "curated": false,
+      "summary": "Rename a shipping policy (name)."
+    },
+    {
+      "name": "flxpoint_update_source_shipping_method",
+      "group": "Shipping",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a source shipping method: description and shippingPolicyId are required, as on create."
+    },
+    {
+      "name": "flxpoint_list_source_invoices",
+      "group": "Source Invoices",
+      "access": "read",
+      "curated": true,
+      "summary": "List source invoices: what your suppliers billed for fulfillment requests and RMAs."
+    },
+    {
+      "name": "flxpoint_create_source_invoice",
+      "group": "Source Invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Record a supplier invoice for a fulfillment request (purchaseOrderId) or an RMA (rmaId): invoiceNumber, invoiceStatus, invoiceDate and invoiceItems."
+    },
+    {
+      "name": "flxpoint_get_source_invoice",
+      "group": "Source Invoices",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one source invoice with its items and totals."
+    },
+    {
+      "name": "flxpoint_update_source_invoice",
+      "group": "Source Invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a source invoice: status, totalCreditCost, items, accounting sync fields or vendorPayoutId."
+    },
+    {
+      "name": "flxpoint_list_sources",
+      "group": "Sources",
+      "access": "read",
+      "curated": true,
+      "summary": "List your sources: the suppliers, warehouses and data feeds that provide inventory and fulfil orders."
+    },
+    {
+      "name": "flxpoint_create_source",
+      "group": "Sources",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a source: name and typeHandle (data_source, internal_warehouse, external_warehouse or vendor_warehouse) are required."
+    },
+    {
+      "name": "flxpoint_get_source",
+      "group": "Sources",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one source; includeAddress, includeVendor, includeIntegrations and includeSettings add detail."
+    },
+    {
+      "name": "flxpoint_get_source_auto_create",
+      "group": "Sources",
+      "access": "read",
+      "curated": false,
+      "summary": "Read whether new inventory from this source automatically creates products and listings, and with which mapping template, product builder and channels."
+    },
+    {
+      "name": "flxpoint_get_source_business_hours",
+      "group": "Sources",
+      "access": "read",
+      "curated": false,
+      "summary": "Read a source's business hours."
+    },
+    {
+      "name": "flxpoint_get_source_po_strategy",
+      "group": "Sources",
+      "access": "read",
+      "curated": false,
+      "summary": "Read a source's purchase order strategy: auto-processing, PO number rules, custom field passing and packing slips."
+    },
+    {
+      "name": "flxpoint_get_source_settings",
+      "group": "Sources",
+      "access": "read",
+      "curated": false,
+      "summary": "Read a source's setting values; findByHandles or findByCategoryHandle narrows it."
+    },
+    {
+      "name": "flxpoint_update_source",
+      "group": "Sources",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a source."
+    },
+    {
+      "name": "flxpoint_update_source_auto_create",
+      "group": "Sources",
+      "access": "write",
+      "curated": false,
+      "summary": "Turn automatic product and listing creation on or off for a source: enabled, productMappingTemplateId, productBuilderId, autoPublishListings and channels."
+    },
+    {
+      "name": "flxpoint_update_source_po_strategy",
+      "group": "Sources",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a source's purchase order strategy, such as autoProcess (send fulfillment requests to the supplier automatically) and the PO number rules."
+    },
+    {
+      "name": "flxpoint_update_source_settings",
+      "group": "Sources",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a source's settings: send a JSON array of objects with value plus handle or settingId."
+    },
+    {
+      "name": "flxpoint_create_tag",
+      "group": "Tags",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a tag (name)."
+    },
+    {
+      "name": "flxpoint_delete_tag",
+      "group": "Tags",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a tag."
+    },
+    {
+      "name": "flxpoint_list_tags",
+      "group": "Tags",
+      "access": "read",
+      "curated": false,
+      "summary": "List the account's tags; q filters by part of the name."
+    },
+    {
+      "name": "flxpoint_rename_tag",
+      "group": "Tags",
+      "access": "write",
+      "curated": false,
+      "summary": "Rename a tag (name)."
+    },
+    {
+      "name": "flxpoint_get_vendor",
+      "group": "Vendors",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one vendor."
+    },
+    {
+      "name": "flxpoint_get_vendor_settings",
+      "group": "Vendors",
+      "access": "read",
+      "curated": false,
+      "summary": "Read a vendor's setting values; findByHandles narrows it."
+    },
+    {
+      "name": "flxpoint_list_vendors",
+      "group": "Vendors",
+      "access": "read",
+      "curated": false,
+      "summary": "List vendors: the companies behind your sources (one vendor can own several sources)."
+    },
+    {
+      "name": "flxpoint_update_vendor",
+      "group": "Vendors",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a vendor: name, description or vendorPortal access, passed in the query string."
+    },
+    {
+      "name": "flxpoint_update_vendor_settings",
+      "group": "Vendors",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a vendor's settings: send a JSON array of objects with settingId and value."
+    },
+    {
+      "name": "flxpoint_list_webhooks",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": true,
+      "summary": "List webhook configurations: where Flxpoint posts events such as imported orders or fulfillment requests."
+    },
+    {
+      "name": "flxpoint_create_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a webhook: webhookUrl and subscribedEvents are required."
+    },
+    {
+      "name": "flxpoint_get_webhook",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one webhook configuration."
+    },
+    {
+      "name": "flxpoint_list_webhook_event_logs",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "List delivery logs for a webhook: each event with its delivery status."
+    },
+    {
+      "name": "flxpoint_retry_webhook_events",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Send webhook events again: eventIds from flxpoint_list_webhook_event_logs, and isAutomatedRetry=false."
+    },
+    {
+      "name": "flxpoint_update_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a webhook's webhookUrl, notificationEmail, subscribedEvents or status (active, disabled, or deleted: there is no delete route)."
+    },
+    {
+      "name": "flxpoint_copy_workflow_live_to_draft",
+      "group": "Workflows",
+      "access": "write",
+      "curated": false,
+      "summary": "Copy a workflow's live rules over its draft, throwing away unpublished draft changes."
+    },
+    {
+      "name": "flxpoint_delete_mapping_rule",
+      "group": "Workflows",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a workflow mapping rule."
+    },
+    {
+      "name": "flxpoint_delete_workflow",
+      "group": "Workflows",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a workflow."
+    },
+    {
+      "name": "flxpoint_find_workflow",
+      "group": "Workflows",
+      "access": "write",
+      "curated": false,
+      "summary": "Get a workflow (the IF and THEN rules Flxpoint runs for an event such as pricing or routing) by id, or by eventHandle plus params; draft=true returns the draft "
+    },
+    {
+      "name": "flxpoint_get_workflow_metadata",
+      "group": "Workflows",
+      "access": "read",
+      "curated": false,
+      "summary": "Get workflow metadata: the events, objects, fields and operators you can use when writing rules."
+    },
+    {
+      "name": "flxpoint_list_mapping_rules",
+      "group": "Workflows",
+      "access": "read",
+      "curated": false,
+      "summary": "List workflow mapping rules; ids filters, fetchAll returns every rule and includeWorkflowRules (default true) adds their rules."
+    },
+    {
+      "name": "flxpoint_publish_workflow_draft",
+      "group": "Workflows",
+      "access": "write",
+      "curated": false,
+      "summary": "Publish a workflow: copy its draft rules over the live ones, so they start running on real orders, prices or listings."
+    },
+    {
+      "name": "flxpoint_run_mapping_rules",
+      "group": "Workflows",
+      "access": "read",
+      "curated": false,
+      "summary": "Run workflow mapping rules (mappingRuleIds, in that order) on objects you send, with an optional input value."
+    },
+    {
+      "name": "flxpoint_run_workflow",
+      "group": "Workflows",
+      "access": "read",
+      "curated": false,
+      "summary": "Run a saved workflow (by id, or eventHandle plus params) on objects you send and get them back as the workflow changed them; draft=true runs the draft rules."
+    },
+    {
+      "name": "flxpoint_test_date_format",
+      "group": "Workflows",
+      "access": "read",
+      "curated": false,
+      "summary": "Check a date format pattern (format) and see it applied."
+    },
+    {
+      "name": "flxpoint_test_workflow_rules",
+      "group": "Workflows",
+      "access": "read",
+      "curated": false,
+      "summary": "Try workflow rules on objects you send (rules and objects) and get back the changed objects with an explanation of each rule."
+    },
+    {
+      "name": "flxpoint_update_workflow",
+      "group": "Workflows",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace a workflow's rules: id is required and rules is the full rule list."
+    },
+    {
+      "name": "flxpoint_upsert_mapping_rule",
+      "group": "Workflows",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or update a workflow mapping rule: name, description, eventId, useOriginalInputValue, globalDataTypeId and rule are required."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "New order",
+      "description": "A new order is imported into Flxpoint from one of your sales channels."
+    },
+    {
+      "label": "New fulfillment request",
+      "description": "Flxpoint creates a fulfillment request (purchase order) to one of your sources."
+    },
+    {
+      "label": "Shipment added",
+      "description": "A source reports a shipment with tracking for one of your orders."
+    },
+    {
+      "label": "Return created",
+      "description": "A customer return is recorded in Flxpoint."
+    },
+    {
+      "label": "Low stock",
+      "description": "A source's stock for a SKU drops below the level you set."
+    }
+  ],
+  "fields": [
+    {
+      "label": "API token",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://www.apihelpcenter.flxpoint.com/docs",
+  "prompts": [
+    {
+      "prompt": "Which orders have not been routed to a supplier yet?",
+      "tools": [
+        "list_orders"
+      ],
+      "answer": "11 orders unrouted; 7 wait on stock from one source."
+    },
+    {
+      "prompt": "Which fulfillment requests are still unacknowledged?",
+      "tools": [
+        "list_fulfillment_requests"
+      ],
+      "answer": "5 requests sent to 2 suppliers, none acknowledged yet."
+    },
+    {
+      "prompt": "How much stock does SKU FX-2210 have across sources?",
+      "tools": [
+        "list_inventory_variants"
+      ],
+      "answer": "86 units across 3 sources; the main supplier has 60."
+    },
+    {
+      "prompt": "Which shipments came in today?",
+      "tools": [
+        "list_shipments"
+      ],
+      "answer": "19 shipments with tracking, all from 4 suppliers."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Flxpoint?",
+      "a": "Yes. Awwtomation hosts a Flxpoint MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Flxpoint to Claude?",
+      "a": "Connect Flxpoint in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Flxpoint with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Flxpoint. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Flxpoint?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Which Flxpoint plan do I need?",
+      "a": "Flxpoint has no free plan, and API access comes with a paid subscription. A token on an account without access is refused, and Awwtomation says so."
+    },
+    {
+      "q": "Does it work for Inventory Source customers?",
+      "a": "Yes. Inventory Source data is reached through Flxpoint's API, so connect with a Flxpoint token."
+    }
+  ]
+}

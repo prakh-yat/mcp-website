@@ -41,7 +41,7 @@ Smithery now helps you find MCP servers, while Awwtomation hosts MCP servers for
 |---|---|---|
 | What it is | Hosted MCP servers for business tools | Public MCP registry, part of Arcade.dev |
 | Hosts or proxies MCP connections | Yes, through one hosted MCP URL | No, since October 31, 2026 |
-| Catalog | 320+ business tools | 215 servers listed in December 2026 |
+| Catalog | 400+ business tools | 215 servers listed in December 2026 |
 | Who runs the servers | Awwtomation | Each listed publisher, including Arcade |
 | Accounts and API keys | Awwtomation account with Google or email sign-in | Smithery accounts and API keys shut down |
 | CLI and SDKs | Not needed | Marked deprecated |
@@ -103,13 +103,13 @@ Extra connections cost $4 a month and extra workspaces $12. Annual billing gives
 
 ## Integrations and tool coverage
 
-Smithery lists servers for many kinds of tools, while Awwtomation hosts 320+ business tools behind one URL.
+Smithery lists servers for many kinds of tools, while Awwtomation hosts 400+ business tools behind one URL.
 
 The registry has shrunk. Smithery's homepage claimed 23,519+ MCPs in September 2026, and in December 2026 its servers page listed 215.
 
 The list includes Arcade toolkits for apps such as Airtable, Asana and Attio, plus servers such as Upstash's Context7. Quality and upkeep depend on each publisher.
 
-Awwtomation covers 320+ business tools across ecommerce, advertising, analytics and SEO, payments and finance, CRM, email and SMS, support, ops and projects, and content and social. Every plan includes every integration, with one hosted server per provider.
+Awwtomation covers 400+ business tools across ecommerce, advertising, analytics and SEO, payments and finance, CRM, email and SMS, support, ops and projects, and content and social. Every plan includes every integration, with one hosted server per provider.
 
 A curated tool set loads by default. The rest of each provider's API stays reachable through on-demand tool search, so the model loads only what a task needs.
 
@@ -152,7 +152,7 @@ For more registries and hosts, see [Smithery alternatives](/alternatives/smither
 Awwtomation is the better choice when you need a hosted URL that works today for business tools.
 
 - **Hosting.** This is the part Smithery shut down. With Awwtomation there is nothing to deploy, host or keep running.
-- **One URL for 320+ business tools.** No hunting for a separate server for each app.
+- **One URL for 400+ business tools.** No hunting for a separate server for each app.
 - **Client work.** Workspaces per client or brand keep connections and usage data apart.
 - **Write control.** Connections start read-only, and writes are switched on per connection and per teammate.
 - **Flat price.** Tool calls are never metered.

@@ -213,7 +213,7 @@ export function menusJa(): Menu[] {
       key: "servers",
       label: "MCPサーバー",
       logoOnly: true,
-      all: { href: "/jp/mcp-integration/", label: "MCPサーバー一覧（320+）" },
+      all: { href: "/jp/mcp-integration/", label: "MCPサーバー一覧（400+）" },
       cats: [
         { id: "ja", label: "人気の連携", items: jaServers },
         {

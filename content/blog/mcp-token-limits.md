@@ -173,7 +173,7 @@ Most context problems come from a handful of habits.
 
 A hosted MCP service can make this problem worse or better, depending on how it loads tools. One that exposes every operation of every connected provider at once would blow past any client limit.
 
-Awwtomation serves 320+ business tools from one hosted MCP URL, and loads a curated tool set for each connected provider by default. The rest of each provider's API stays reachable through on-demand tool search on every plan. Each provider gets helper tools, `<provider>_search_tools`, `<provider>_describe_tool` and `<provider>_raw_operation`, so the model loads a definition only when a task needs it.
+Awwtomation serves 400+ business tools from one hosted MCP URL, and loads a curated tool set for each connected provider by default. The rest of each provider's API stays reachable through on-demand tool search on every plan. Each provider gets helper tools, `<provider>_search_tools`, `<provider>_describe_tool` and `<provider>_raw_operation`, so the model loads a definition only when a task needs it.
 
 You also control reach at sign-in. Each AI client signs in separately and you tick which connections it may use, so a support client never loads your ad accounts. Tool calls are never metered on our side, though your model provider still bills the tokens.
 

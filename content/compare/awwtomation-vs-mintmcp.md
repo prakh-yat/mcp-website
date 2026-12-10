@@ -22,7 +22,7 @@ faq:
   - q: "Is MintMCP SOC 2 compliant?"
     a: "Yes. Mintive, formerly MintMCP, states it is SOC 2 Type II audited and penetration tested, and that it meets HIPAA standards. It also offers US or EU data residency and encryption with your own keys. Awwtomation does not claim a SOC 2 report, so MintMCP is the better pick if your security team requires one."
   - q: "Can MintMCP host my own MCP servers?"
-    a: "Yes. MintMCP can host internal and open-source servers, including STDIO servers built to run on a laptop, and wraps them in SSO and OAuth. It can also reach servers inside your network over a private tunnel. Awwtomation cannot do this. It runs its own catalog of 320+ business tools and does not host custom servers."
+    a: "Yes. MintMCP can host internal and open-source servers, including STDIO servers built to run on a laptop, and wraps them in SSO and OAuth. It can also reach servers inside your network over a private tunnel. Awwtomation cannot do this. It runs its own catalog of 400+ business tools and does not host custom servers."
   - q: "What is the best MintMCP alternative for small teams?"
     a: "For small teams and agencies that mainly need business tools such as Shopify, Klaviyo, Google Ads or Xero, Awwtomation is a close fit. Prices are published, tool calls are never metered and you can start free without a sales call. If you need SOC 2, SSO through Okta or self-hosting, stay with MintMCP."
   - q: "Does Awwtomation charge per tool call?"
@@ -73,7 +73,7 @@ Both products give AI clients a hosted MCP endpoint. Almost everything else diff
 | How it charges | Flat plan with limits on workspaces, connections and members | Per active AI agent user, plus platform fees |
 | Tool calls | Never metered, billed or capped | Platform fees scale with usage |
 | Free option | Common plan and a 14-day Epic trial, no card | 14-day free trial, no card. No free plan listed |
-| Catalog | 320+ business tools | 281 servers in its directory, from a registry of 10,000+ |
+| Catalog | 400+ business tools | 281 servers in its directory, from a registry of 10,000+ |
 | Your own or STDIO servers | No | Yes, behind SSO and OAuth |
 | Model gateway | No | Yes, with per-team budgets |
 | AI clients | Claude, ChatGPT, Cursor, Codex, Windsurf, OpenCode, ZCode | Claude, ChatGPT, Cursor, GitHub Copilot, Microsoft 365 Copilot |
@@ -130,7 +130,7 @@ MintMCP covers more enterprise systems and can host your own servers, while Awwt
 
 ### Awwtomation
 
-- 320+ business tools across ecommerce, advertising, analytics and SEO, payments and finance, CRM, email and SMS, support, ops and projects, and content and social.
+- 400+ business tools across ecommerce, advertising, analytics and SEO, payments and finance, CRM, email and SMS, support, ops and projects, and content and social.
 - A curated tool set loads by default. The rest of each provider's API stays reachable through on-demand tool search, on every plan, which keeps the model's context small.
 - Each connected provider gets four helper tools: `<provider>_search_tools`, `<provider>_describe_tool`, `<provider>_raw_operation` and `<provider>_connection_profile`. One account-level `list_connections` tool shows what is connected.
 - Every plan includes every integration. Browse them in the [MCP server catalog](/mcp-servers/).

@@ -147,7 +147,7 @@ Claudeのカスタムコネクタは、ユーザーのPCではなくAnthropicの
 
 ## Awwtomationはmcp-remoteを使わずにつなぐ
 
-Awwtomationは、320以上のビジネスツールを`https://app.awwtomation.com/mcp`という1つのURLで提供するホスト型MCPサーバーです。通信はStreamable HTTPだけで、旧来のSSEは提供しておらず、AIクライアントはOAuthでのみサインインします。
+Awwtomationは、400以上のビジネスツールを`https://app.awwtomation.com/mcp`という1つのURLで提供するホスト型MCPサーバーです。通信はStreamable HTTPだけで、旧来のSSEは提供しておらず、AIクライアントはOAuthでのみサインインします。
 
 Awwtomationの接続ガイドに、mcp-remoteを使う手順は載っていません。URLで直接つなげるクライアントなら、それぞれのネイティブな登録方法を使ってください。
 

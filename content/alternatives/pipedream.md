@@ -83,7 +83,7 @@ The best Pipedream alternatives are Awwtomation MCP for teams working in AI clie
 
 ### Awwtomation MCP: best for teams using AI clients
 
-Awwtomation hosts MCP servers for 320+ business tools, from Shopify and Amazon to HubSpot, Google Ads and Xero. Each provider account is connected once and served from one hosted MCP URL, so there is nothing to deploy. It works in any client that supports remote MCP over Streamable HTTP with OAuth sign-in, including Claude, ChatGPT, Cursor, Codex and Windsurf.
+Awwtomation hosts MCP servers for 400+ business tools, from Shopify and Amazon to HubSpot, Google Ads and Xero. Each provider account is connected once and served from one hosted MCP URL, so there is nothing to deploy. It works in any client that supports remote MCP over Streamable HTTP with OAuth sign-in, including Claude, ChatGPT, Cursor, Codex and Windsurf.
 
 - **Best for:** teams that used Pipedream MCP so Claude or ChatGPT could read and act in business tools.
 - **Pricing:** Free ($0, read-only), Starter $39/mo, Studio $89/mo, Scale $199/mo and Enterprise from $600/mo. Tool calls are never metered. See [Awwtomation pricing](/pricing/).

@@ -194,7 +194,7 @@ MCPはタスクの計画を立てたり、処理を繰り返し実行したり�
 
 ### ホスト型サービスでまとめてつなぐ方法
 
-つなぎたいのが業務アプリなら、ホスト型MCPサーバーを使う方法もあります。Awwtomation MCPは、Shopify・HubSpot・GA4など320以上の業務ツールのMCPサーバーを、1つのURLにまとめて提供しています。
+つなぎたいのが業務アプリなら、ホスト型MCPサーバーを使う方法もあります。Awwtomation MCPは、Shopify・HubSpot・GA4など400以上の業務ツールのMCPサーバーを、1つのURLにまとめて提供しています。
 
 ```
 https://app.awwtomation.com/mcp

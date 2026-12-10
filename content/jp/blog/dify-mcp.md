@@ -78,7 +78,7 @@ MCPそのものの考え方は[MCPとは](/jp/blog/what-is-mcp/)、クライア�
 
 ## 例：AwwtomationをDifyのツールにする
 
-具体例として、AwwtomationのURLを登録する場合を見てみます。Awwtomationは、320以上のビジネスツールを`https://app.awwtomation.com/mcp`という1つのURLにまとめて提供するホスト型MCPサーバーで、Streamable HTTPで接続し、AIクライアントはOAuthでサインインします。クライアントの登録にはDCRを使うため、Dify側はDCRをオンにしたままで足ります。貼り付けるAPIキーは存在しないので、ヘッダー欄も使いません。
+具体例として、AwwtomationのURLを登録する場合を見てみます。Awwtomationは、400以上のビジネスツールを`https://app.awwtomation.com/mcp`という1つのURLにまとめて提供するホスト型MCPサーバーで、Streamable HTTPで接続し、AIクライアントはOAuthでサインインします。クライアントの登録にはDCRを使うため、Dify側はDCRをオンにしたままで足ります。貼り付けるAPIキーは存在しないので、ヘッダー欄も使いません。
 
 Awwtomationのクライアント別ガイドにDifyのページはありません。以下は、Difyのドキュメントにある画面に、リモートMCPの一般的な接続手順を重ねたものです。
 

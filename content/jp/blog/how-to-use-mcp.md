@@ -64,7 +64,7 @@ MCPサーバーには、動く場所の違いで3つの種類があります。
 
 選ぶ順番は、まず使っているツールが公式のリモートサーバーを公開しているかを確認し、なければホスト型のサーバーを探す、が基本です。ローカルサーバーはClaude DesktopやClaude Codeでは使えますが、Web版のClaudeやChatGPTでは使えません。違いは[リモートとローカルのMCPサーバーの比較](/blog/remote-vs-local-mcp-servers/)（英語）で説明しています。
 
-ホスト型の一例がAwwtomationで、320以上の連携を1つのURL（`https://app.awwtomation.com/mcp`）で提供しています。用途別の候補は[おすすめMCPサーバー](/jp/blog/best-mcp-servers/)をご覧ください。
+ホスト型の一例がAwwtomationで、400以上の連携を1つのURL（`https://app.awwtomation.com/mcp`）で提供しています。用途別の候補は[おすすめMCPサーバー](/jp/blog/best-mcp-servers/)をご覧ください。
 
 ## ステップ3：AIクライアントにURLを追加する
 

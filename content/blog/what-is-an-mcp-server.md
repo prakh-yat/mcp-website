@@ -186,7 +186,7 @@ Before you connect any server, ask five questions:
 - How do you revoke access later?
 - Does your AI app support its transport and sign-in?
 
-Awwtomation is one hosted provider for business tools. It runs MCP servers for 320+ tools across ecommerce, advertising, analytics, payments, CRM and support, all behind one hosted MCP URL, with nothing to deploy. Provider credentials are encrypted on its side and never reach the AI client.
+Awwtomation is one hosted provider for business tools. It runs MCP servers for 400+ tools across ecommerce, advertising, analytics, payments, CRM and support, all behind one hosted MCP URL, with nothing to deploy. Provider credentials are encrypted on its side and never reach the AI client.
 
 It does not cover local files or Git repos, so keep a local server for those. Browse the [MCP server catalog](/mcp-servers/) or see our picks of the [best MCP servers by use case](/blog/best-mcp-servers/).
 

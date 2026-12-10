@@ -144,7 +144,7 @@ The pattern that works is simple. The assistant investigates and proposes, a per
 
 Awwtomation is not a marketing automation tool. It does not schedule prompts or run anything on its own.
 
-What it does is host MCP servers for 320+ business tools, served from one hosted MCP URL. A person asks Claude, ChatGPT or another AI client a question. The model then reads the connected accounts and, where allowed, changes them. Every plan includes every integration.
+What it does is host MCP servers for 400+ business tools, served from one hosted MCP URL. A person asks Claude, ChatGPT or another AI client a question. The model then reads the connected accounts and, where allowed, changes them. Every plan includes every integration.
 
 Know the limits before you choose it:
 

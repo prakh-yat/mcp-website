@@ -234,7 +234,7 @@ Zapier connects apps with Zaps that run on triggers or schedules. It adds AI thr
 
 ### Awwtomation MCP
 
-Awwtomation is our product, so weigh this pick with that in mind. It hosts MCP servers for 320+ business tools, including Meta Ads, Google Ads, GA4, Search Console, Klaviyo and HubSpot, behind one hosted MCP URL. Claude, ChatGPT or another AI client can then read those accounts and, where you allow it, act on them.
+Awwtomation is our product, so weigh this pick with that in mind. It hosts MCP servers for 400+ business tools, including Meta Ads, Google Ads, GA4, Search Console, Klaviyo and HubSpot, behind one hosted MCP URL. Claude, ChatGPT or another AI client can then read those accounts and, where you allow it, act on them.
 
 - **Best for:** teams that want one AI assistant to answer across ads, analytics, email and CRM data.
 - **Pricing:** Common plan, read-only with 2 connections. Rare is $39 a month. Tool calls are never metered.

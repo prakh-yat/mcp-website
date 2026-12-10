@@ -175,7 +175,7 @@ To start, pick an AI app you already use, choose one tool you check every week a
 
 Developers can go further. Read the specification, pick an official SDK and build a small server for an internal system.
 
-If your tools are business apps, Awwtomation is one hosted option. It runs MCP servers for 320+ business tools, such as Shopify, HubSpot and GA4, behind one hosted MCP URL, and every connection starts read-only. Browse the [MCP server catalog](/mcp-servers/) or see [plans and pricing](/pricing/), including a free plan with two connections.
+If your tools are business apps, Awwtomation is one hosted option. It runs MCP servers for 400+ business tools, such as Shopify, HubSpot and GA4, behind one hosted MCP URL, and every connection starts read-only. Browse the [MCP server catalog](/mcp-servers/) or see [plans and pricing](/pricing/), including a free plan with two connections.
 
 ## Sources
 

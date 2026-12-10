@@ -163,7 +163,7 @@ RAGでは誤った回答で済むことが多いのに対し、MCPでは書き�
 
 ## Awwtomationで業務ツールの検索を使う場合
 
-Awwtomationはホスト型MCPサーバーで、NotionやConfluence、Zendesk、Jiraなど320以上の連携を、1つのURL（`https://app.awwtomation.com/mcp`）から提供します。上の表の検索ツールも、接続すればそのまま使えます。
+Awwtomationはホスト型MCPサーバーで、NotionやConfluence、Zendesk、Jiraなど400以上の連携を、1つのURL（`https://app.awwtomation.com/mcp`）から提供します。上の表の検索ツールも、接続すればそのまま使えます。
 
 各ツールでは、よく使う操作の厳選セットが最初から読み込まれ、それ以外の操作も`<provider>_search_tools`で探して呼び出せます。たとえばConfluenceでCQLを直接書きたい場合も、カタログから該当のツールを探せます。
 

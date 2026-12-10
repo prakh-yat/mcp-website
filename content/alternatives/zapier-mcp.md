@@ -70,7 +70,7 @@ The best Zapier MCP alternatives are Awwtomation MCP, Composio, Make, n8n, Activ
 
 ### Awwtomation MCP: best for business teams that use AI all day
 
-Awwtomation hosts MCP servers for 320+ business tools and serves every connection from one hosted MCP URL. A curated tool set loads by default, and the rest of each provider's API is reachable through on-demand tool search.
+Awwtomation hosts MCP servers for 400+ business tools and serves every connection from one hosted MCP URL. A curated tool set loads by default, and the rest of each provider's API is reachable through on-demand tool search.
 
 - **Best for:** agencies, ecommerce teams and marketers whose AI works in Shopify, Klaviyo, Google Ads, GA4, HubSpot or QuickBooks every day.
 - **Pricing:** Free ($0, read-only), Starter $39/mo, Studio $89/mo, Scale $199/mo and Enterprise from $600/mo. Tool calls are never metered, billed or capped. Annual billing gives 2 months free. See [Awwtomation pricing](/pricing/).

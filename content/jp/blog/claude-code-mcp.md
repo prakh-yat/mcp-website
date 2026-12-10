@@ -167,7 +167,7 @@ claude
 
 ## 例：AwwtomationをClaude Codeにつなぐ
 
-Awwtomation MCPは、320以上のビジネスツールへの接続を`https://app.awwtomation.com/mcp`という1つのリモートURLにまとめたホスト型MCPサーバーです。Streamable HTTPで動き、Claude CodeからはOAuthで認証するので、APIキーをコピーする作業はありません。
+Awwtomation MCPは、400以上のビジネスツールへの接続を`https://app.awwtomation.com/mcp`という1つのリモートURLにまとめたホスト型MCPサーバーです。Streamable HTTPで動き、Claude CodeからはOAuthで認証するので、APIキーをコピーする作業はありません。
 
 1. Awwtomationにサインインして、Claude Codeで扱いたいツール（Shopify、HubSpot、Stripeなど）を先に接続しておきます。
 2. ターミナルで次のコマンドを実行します。全プロジェクトで使うなら`--scope user`、リポジトリで共有するなら`--scope project`を`add`の後ろに足します。

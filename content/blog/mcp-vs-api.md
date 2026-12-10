@@ -160,7 +160,7 @@ Start with one question you answer by hand every week, and test whether an AI wi
 - Connect read-only and compare the answer with your usual report.
 - Keep scripts and API integrations for the fixed jobs.
 
-If the tools are business apps, Awwtomation hosts MCP servers for 320+ of them behind one hosted MCP URL, and tool calls are never metered. It is not a workflow builder and does not run scheduled jobs, so your scripts keep that work.
+If the tools are business apps, Awwtomation hosts MCP servers for 400+ of them behind one hosted MCP URL, and tool calls are never metered. It is not a workflow builder and does not run scheduled jobs, so your scripts keep that work.
 
 Try it with the [GA4 MCP server](/mcp-servers/google-analytics-4/), then follow the [setup guides](/setup-guides/) for your AI client. The free plan includes two read-only connections.
 

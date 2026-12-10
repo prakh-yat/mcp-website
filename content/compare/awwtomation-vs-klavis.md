@@ -43,7 +43,7 @@ Status matters most here: one product is active, and the other is a legacy line 
 | Status | Active product | MCP repo deprecated, archived November 5, 2026 |
 | Company focus | Hosted MCP for business tools | RL environments and training data for AI labs |
 | Main buyer | Agencies, operators and business teams | Developers and AI product teams |
-| Catalog | 320+ business tools | 100+ prebuilt integrations |
+| Catalog | 400+ business tools | 100+ prebuilt integrations |
 | Open source | No | Yes, Apache-2.0 |
 | Self-hosting | No, hosted only | Yes, Docker images or `pipx install strata-mcp` |
 | Tool discovery | Curated tools plus on-demand tool search | Strata progressive discovery |
@@ -67,7 +67,7 @@ The best Klavis alternative depends on who connects the accounts: your product's
 - **Nango:** a code-first integration platform for 1,600+ APIs that serves MCP through agent sessions your backend creates. Best for SaaS teams adding agent features for their own users. See [Awwtomation vs Nango](/compare/awwtomation-vs-nango/).
 - **Pipedream:** workflow automation plus Connect, with hosted MCP servers for 3,000+ apps that are free for personal use. Best for developers who want workflows and MCP in one account. See [Awwtomation vs Pipedream](/compare/awwtomation-vs-pipedream/).
 - **Smithery:** now a public directory of MCP servers under Arcade, after its hosted connections shut down on October 31, 2026. Best for finding a vendor's official MCP URL, not for hosting. See [Awwtomation vs Smithery](/compare/awwtomation-vs-smithery/).
-- **Awwtomation:** hosted MCP for 320+ business tools behind one URL, on flat pricing. Best for operators and agencies who want their own tools in Claude or ChatGPT without code.
+- **Awwtomation:** hosted MCP for 400+ business tools behind one URL, on flat pricing. Best for operators and agencies who want their own tools in Claude or ChatGPT without code.
 
 If your agent ships inside your own product, start with Composio or Nango. If your team just wants its own tools in an AI client, start with Awwtomation.
 
@@ -115,7 +115,7 @@ Strata walks an agent through four steps: find categories or actions, browse a c
 
 ### Awwtomation
 
-- 320+ business tools across ecommerce, advertising, analytics and SEO, payments and finance, CRM, email and SMS, support, ops and content.
+- 400+ business tools across ecommerce, advertising, analytics and SEO, payments and finance, CRM, email and SMS, support, ops and content.
 - A curated tool set loads by default, and on-demand tool search reaches the rest of each provider's API on every plan.
 - Each provider gets helper tools such as `<provider>_search_tools` and `<provider>_raw_operation`, plus an account-level `list_connections`.
 - Google Ads, Meta Ads, Google Analytics 4, Amazon Selling Partner and Xero are all in [the full Awwtomation catalog](/mcp-servers/).

@@ -8,7 +8,7 @@ import { abs, crumbsLd, faqLd, meta } from "@/lib/seo";
 
 export const metadata = meta({
   title: "MCP連携一覧｜Awwtomationのホスト型MCPサーバー",
-  description: "Shopify、HubSpot、Google広告、Stripeなど320以上の業務ツールに対応したホスト型MCPサーバーの一覧です。どれも1つのURLで、Claude・ChatGPT・Cursorに接続できます。",
+  description: "Shopify、HubSpot、Google広告、Stripeなど400以上の業務ツールに対応したホスト型MCPサーバーの一覧です。どれも1つのURLで、Claude・ChatGPT・Cursorに接続できます。",
   path: "/jp/mcp-integration/",
   noTitleSuffix: true
 });

@@ -6,7 +6,7 @@ import { crumbsLd, faqLd, meta } from "@/lib/seo";
 
 export const metadata = meta({
   title: "MCP Servers Directory: Hosted MCP Servers for Business Tools",
-  description: "Browse 320+ hosted MCP servers for Shopify, HubSpot, Google Ads, Stripe, AliExpress and more. Connect any of them to Claude, ChatGPT or Cursor with one URL.",
+  description: "Browse 400+ hosted MCP servers for Shopify, HubSpot, Google Ads, Stripe, AliExpress and more. Connect any of them to Claude, ChatGPT or Cursor with one URL.",
   path: "/mcp-servers/"
 });
 

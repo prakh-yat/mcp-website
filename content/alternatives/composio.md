@@ -69,7 +69,7 @@ The best Composio alternatives are Awwtomation MCP, Nango, Arcade, Zapier MCP, M
 
 ### Awwtomation MCP: best for business teams and agencies
 
-Awwtomation hosts MCP servers for 320+ business tools across ecommerce, advertising, analytics, payments, CRM, support and operations. You connect each provider account once, and every connection is served from one hosted MCP URL. There is nothing to deploy or keep running.
+Awwtomation hosts MCP servers for 400+ business tools across ecommerce, advertising, analytics, payments, CRM, support and operations. You connect each provider account once, and every connection is served from one hosted MCP URL. There is nothing to deploy or keep running.
 
 A curated tool set loads by default. The rest of each provider's API stays reachable through on-demand tool search, which keeps the model's context small.
 

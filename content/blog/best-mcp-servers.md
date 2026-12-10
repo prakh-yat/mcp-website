@@ -121,7 +121,7 @@ For business teams, the best MCP servers are the hosted ones from Notion, Slack,
 
 > "Summarize every Jira ticket tagged billing that changed this week, then post a three-line update in the finance channel."
 
-Many business tools still lack an official server, and agencies need the same tool for many clients. A hosted provider fills that gap. Awwtomation, which runs this site, hosts MCP servers for 320+ business tools behind one hosted MCP URL. Connections start read-only, workspaces keep clients apart, and tool calls are never metered. It is not a workflow builder or agent SDK, and its catalog is smaller than Zapier's, Composio's or Pipedream's. Browse the [hosted MCP server catalog](/mcp-servers/).
+Many business tools still lack an official server, and agencies need the same tool for many clients. A hosted provider fills that gap. Awwtomation, which runs this site, hosts MCP servers for 400+ business tools behind one hosted MCP URL. Connections start read-only, workspaces keep clients apart, and tool calls are never metered. It is not a workflow builder or agent SDK, and its catalog is smaller than Zapier's, Composio's or Pipedream's. Browse the [hosted MCP server catalog](/mcp-servers/).
 
 ## Best MCP servers for ecommerce
 

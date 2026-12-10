@@ -122,7 +122,7 @@ CLIが受け取ったアクセストークンは、ホームディレクトリ�
 
 ## AwwtomationをGemini CLIから使う
 
-Gemini CLIが動く環境なら、社内で使っている業務ツールをまとめてGeminiに渡す手段として、Awwtomationも選べます。Awwtomationは、320以上のビジネスツールを`https://app.awwtomation.com/mcp`という1つのURLにまとめたホスト型のMCPサーバーです。接続方式はStreamable HTTPで、AIクライアントはOAuthでサインインし、クライアントの登録には動的クライアント登録（DCR）を使います。
+Gemini CLIが動く環境なら、社内で使っている業務ツールをまとめてGeminiに渡す手段として、Awwtomationも選べます。Awwtomationは、400以上のビジネスツールを`https://app.awwtomation.com/mcp`という1つのURLにまとめたホスト型のMCPサーバーです。接続方式はStreamable HTTPで、AIクライアントはOAuthでサインインし、クライアントの登録には動的クライアント登録（DCR）を使います。
 
 Gemini CLIはどちらの仕組みにも対応していますが、Awwtomationのクライアント別ガイドにGemini CLIのページはまだありません。次の手順はリモートMCPの一般的な流れをGemini CLIに当てはめたものなので、最初は読み取りだけの依頼で結果を確かめてください。
 

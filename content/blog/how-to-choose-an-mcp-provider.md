@@ -173,7 +173,7 @@ Awwtomation is a hosted MCP provider for business tools, and here is how it answ
 |---|---|
 | Credentials | Encrypted at rest with AES-256-GCM, never passed to the AI client |
 | Revocation | Removing a teammate or a connection applies on the next request, with no personal access tokens |
-| Coverage | 320+ business tools, a curated tool set by default, the rest of each API through on-demand tool search |
+| Coverage | 400+ business tools, a curated tool set by default, the rest of each API through on-demand tool search |
 | Billing | Flat plans from $0, with tool calls never metered, billed or capped |
 | Multiple accounts | One connection per provider account, with workspaces per client or brand |
 | Clients and transport | Streamable HTTP with OAuth 2.1 and PKCE, no SSE |

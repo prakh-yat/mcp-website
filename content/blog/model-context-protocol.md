@@ -271,7 +271,7 @@ Start by choosing the revision your SDK supports, then build a small server and 
 - Add OAuth to any HTTP server that touches private data.
 - Watch the changelog and the deprecated features registry.
 
-If you want to use MCP with business tools rather than build servers, a hosted service saves the work. Awwtomation runs MCP servers for 320+ business tools behind one hosted MCP URL, over Streamable HTTP with OAuth sign-in, for [AI clients that support remote MCP](/ai-clients/).
+If you want to use MCP with business tools rather than build servers, a hosted service saves the work. Awwtomation runs MCP servers for 400+ business tools behind one hosted MCP URL, over Streamable HTTP with OAuth sign-in, for [AI clients that support remote MCP](/ai-clients/).
 
 ## Sources
 

@@ -41,7 +41,7 @@ Zapier MCP wins on app count and automation, and Awwtomation wins on flat pricin
 |---|---|---|
 | What it is | Hosted MCP servers for business tools | Zapier's MCP server for its app actions |
 | Built for | Teams working in business tools from AI clients | Zapier users and teams that need many apps |
-| App coverage | 320+ business tools | 10,000+ apps, 90,000+ triggers and actions |
+| App coverage | 400+ business tools | 10,000+ apps, 90,000+ triggers and actions |
 | How tools load | Curated set first, the rest through tool search | Agentic mode with meta-tools, or managed mode with one tool per action |
 | Billing | Flat plans, tool calls never metered | Zapier tasks: none until January 5, 2027, then 1 per successful call |
 | Free plan | $0, read-only, 2 connections | Zapier Free, 100 tasks a month |
@@ -139,7 +139,7 @@ Zapier covers far more apps, while Awwtomation covers fewer apps but keeps each 
 
 Zapier MCP reaches 10,000+ apps and 90,000+ triggers and actions. Its actions are pre-built steps, such as finding a contact or creating a record. When no built-in action fits, a newer tool can write a custom code action, which Zapier says is rolling out over time.
 
-Awwtomation covers 320+ business tools across ecommerce, advertising, analytics and SEO, payments and finance, CRM, email and SMS, support, ops and projects, and content and social. Every plan includes every integration.
+Awwtomation covers 400+ business tools across ecommerce, advertising, analytics and SEO, payments and finance, CRM, email and SMS, support, ops and projects, and content and social. Every plan includes every integration.
 
 A curated tool set loads first. The rest of each provider's API stays reachable through on-demand tool search, which keeps context small. Each connected provider also gets search, describe, raw operation and connection profile helper tools.
 

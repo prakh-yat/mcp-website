@@ -1,0 +1,842 @@
+{
+  "slug": "prodigi",
+  "name": "Prodigi",
+  "logo": "/connections/prodigi.svg",
+  "category": "stores",
+  "categoryLabel": "Stores & marketplaces",
+  "color": "#111111",
+  "seoTitle": "Prodigi MCP Server: Connect Prodigi to Claude & ChatGPT",
+  "description": "Hosted Prodigi MCP server for Claude and ChatGPT. Print orders, quotes, the product catalogue, artwork, mockups and invoices.",
+  "h1": "Prodigi MCP server",
+  "tagline": "Print-on-demand orders, quotes, the product catalogue, artwork assets, mockups, shipments, sales channels and invoices.",
+  "heroSub": "Quote a print, place an order, or check where a shipment is, in plain words.",
+  "answer": "Yes, Prodigi works with MCP. Connect Prodigi to Awwtomation with an API key, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 102 Prodigi tools, read-only until you allow writes.",
+  "intro": [
+    "Every Prodigi Print API call (102 tools): orders and order items, quotes for products and shipping, the catalogue and its variants, artwork assets and mockups, saved products, sales channels, shipments, invoices, branding and webhooks.",
+    "Sellers who print with Prodigi use it to price, place and follow print orders without the dashboard."
+  ],
+  "connectStep": "In the Prodigi dashboard open Settings, then API settings, and copy your API key. Paste it; a sandbox key is recognised as one.",
+  "boundaryStep": "An order is printed, shipped and charged to your Prodigi account, so writes stay off until an owner or admin turns them on.",
+  "stats": {
+    "tools": 102,
+    "read": 48,
+    "write": 54,
+    "groups": 12,
+    "triggers": 4
+  },
+  "groups": [
+    "Account",
+    "Assets",
+    "Billing",
+    "Branding",
+    "Catalogue",
+    "Mockups",
+    "Orders",
+    "Products",
+    "Quotes",
+    "Sales Channels",
+    "Shipments",
+    "Webhooks"
+  ],
+  "tools": [
+    {
+      "name": "prodigi_get_merchant",
+      "group": "Account",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the Prodigi account this key belongs to: id, contact email and status (active or suspended)."
+    },
+    {
+      "name": "prodigi_get_merchant_settings",
+      "group": "Account",
+      "access": "read",
+      "curated": false,
+      "summary": "Get account settings: defaultCurrency, orderEditWindow (the pause after submission during which orders can still be changed or cancelled) and the orderFailed em"
+    },
+    {
+      "name": "prodigi_set_ioss_number",
+      "group": "Account",
+      "access": "write",
+      "curated": false,
+      "summary": "Save or replace the account's EU IOSS number: body { \"number\" }."
+    },
+    {
+      "name": "prodigi_set_vat_number",
+      "group": "Account",
+      "access": "write",
+      "curated": false,
+      "summary": "Save or replace the account's VAT number: body { \"number\" }."
+    },
+    {
+      "name": "prodigi_set_voec_number",
+      "group": "Account",
+      "access": "write",
+      "curated": false,
+      "summary": "Save or replace the account's Norwegian VOEC number: body { \"number\" }."
+    },
+    {
+      "name": "prodigi_update_merchant",
+      "group": "Account",
+      "access": "write",
+      "curated": false,
+      "summary": "Edit the account profile."
+    },
+    {
+      "name": "prodigi_update_merchant_settings",
+      "group": "Account",
+      "access": "write",
+      "curated": false,
+      "summary": "Change the pause window after order submission (orderEditWindow { enabled, durationMinutes }) or the orderFailed email (emailNotifications { orderFailed })."
+    },
+    {
+      "name": "prodigi_get_asset",
+      "group": "Assets",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one saved asset: status, name, mimeType, sizeBytes, dimensions (widthPx, heightPx, dpi), tags, allowedActions and url, a time-limited download link that als"
+    },
+    {
+      "name": "prodigi_import_asset_from_url",
+      "group": "Assets",
+      "access": "write",
+      "curated": true,
+      "summary": "Save artwork from a public HTTPS link into the account's asset library: body { \"url\", \"name\"?, \"tags\"?"
+    },
+    {
+      "name": "prodigi_list_assets",
+      "group": "Assets",
+      "access": "read",
+      "curated": true,
+      "summary": "List artwork saved in the account: id, name, status (pending, processing, ready, failed), mimeType, sizeBytes, dimensions, tags and allowedActions."
+    },
+    {
+      "name": "prodigi_validate_asset",
+      "group": "Assets",
+      "access": "read",
+      "curated": true,
+      "summary": "Check whether saved artwork prints well on a SKU: body { \"catalogueVariantId\": \"GLOBAL-FAP-16X20\", \"printArea\"?: \"default\" }."
+    },
+    {
+      "name": "prodigi_create_asset_transformation",
+      "group": "Assets",
+      "access": "write",
+      "curated": false,
+      "summary": "Make a print, preview or thumbnail version of the whole artwork: body { \"purpose\": \"print\" | \"preview\" | \"thumbnail\" }."
+    },
+    {
+      "name": "prodigi_delete_asset",
+      "group": "Assets",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an asset from the account's library."
+    },
+    {
+      "name": "prodigi_list_asset_transformations",
+      "group": "Assets",
+      "access": "read",
+      "curated": false,
+      "summary": "List the generated print, preview and thumbnail versions of an asset."
+    },
+    {
+      "name": "prodigi_start_asset_upload",
+      "group": "Assets",
+      "access": "write",
+      "curated": false,
+      "summary": "Start uploading a file from this conversation: send filename, mimeType and sizeBytes, get back uploadUrl (data is null, no asset exists yet)."
+    },
+    {
+      "name": "prodigi_update_asset",
+      "group": "Assets",
+      "access": "write",
+      "curated": false,
+      "summary": "Rename an asset or replace its tags: body { \"name\"?, \"tags\"?"
+    },
+    {
+      "name": "prodigi_upload_asset_content",
+      "group": "Assets",
+      "access": "write",
+      "curated": false,
+      "summary": "Send a file's bytes for an upload started with prodigi_start_asset_upload."
+    },
+    {
+      "name": "prodigi_get_invoice_download_links",
+      "group": "Billing",
+      "access": "read",
+      "curated": true,
+      "summary": "Get download links for up to 100 invoices: body { \"invoiceIds\": [\"12345\"] }."
+    },
+    {
+      "name": "prodigi_list_invoices",
+      "group": "Billing",
+      "access": "read",
+      "curated": true,
+      "summary": "List the account's invoices, newest first: id, invoiceNumber, issuedAt, total, tax, currency, status and dueAt."
+    },
+    {
+      "name": "prodigi_download_invoice",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "Listed for completeness: this route answers with a redirect to the file itself, which cannot come back through this connection, so the call is not sent."
+    },
+    {
+      "name": "prodigi_create_branding_set",
+      "group": "Branding",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a branding set of parcel inserts: body { \"name\", \"components\": { \"postcard\": { \"assetId\" }, ..."
+    },
+    {
+      "name": "prodigi_delete_branding_set",
+      "group": "Branding",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a saved branding set."
+    },
+    {
+      "name": "prodigi_get_branding_set",
+      "group": "Branding",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one branding set: name, components (the artwork for each insert) and the stores it applies to."
+    },
+    {
+      "name": "prodigi_list_branding_sets",
+      "group": "Branding",
+      "access": "read",
+      "curated": false,
+      "summary": "List saved branding sets (branded postcards, flyers, packing slips and stickers added to parcels) and the stores each applies to."
+    },
+    {
+      "name": "prodigi_update_branding_set",
+      "group": "Branding",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a branding set's name, components or stores (channelIds)."
+    },
+    {
+      "name": "prodigi_get_catalogue_variant",
+      "group": "Catalogue",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one SKU: attributes, attributeOptions and combinations (valid choices such as frame colour), print areas with their sizes, manufacturing regions, production"
+    },
+    {
+      "name": "prodigi_list_catalogue_product_variants",
+      "group": "Catalogue",
+      "access": "read",
+      "curated": true,
+      "summary": "List a catalogue product's orderable SKUs with attributes, print areas, regions, dimensions (physical size) and sizeLabel."
+    },
+    {
+      "name": "prodigi_list_catalogue_products",
+      "group": "Catalogue",
+      "access": "read",
+      "curated": true,
+      "summary": "List Prodigi's printable range: id, name and category for each product (wall art, apparel, books and more)."
+    },
+    {
+      "name": "prodigi_search_catalogue",
+      "group": "Catalogue",
+      "access": "read",
+      "curated": true,
+      "summary": "Search Prodigi's printable range by words (q is required), for example \"framed print\" or \"hoodie\"."
+    },
+    {
+      "name": "prodigi_get_book_spine_width",
+      "group": "Catalogue",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the spine width a book needs for a page count and destination, to size artwork for its spine print area."
+    },
+    {
+      "name": "prodigi_get_catalogue_product",
+      "group": "Catalogue",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one catalogue product: description, attributes and where it is made and ships."
+    },
+    {
+      "name": "prodigi_list_catalogue_attributes",
+      "group": "Catalogue",
+      "access": "read",
+      "curated": false,
+      "summary": "List catalogue attributes (such as color, frame, finish) and their allowed values."
+    },
+    {
+      "name": "prodigi_list_catalogue_categories",
+      "group": "Catalogue",
+      "access": "read",
+      "curated": false,
+      "summary": "List catalogue categories, parents before children, with productCount (not counting subcategories)."
+    },
+    {
+      "name": "prodigi_create_mockup_from_variant",
+      "group": "Mockups",
+      "access": "write",
+      "curated": true,
+      "summary": "Render a picture of the artwork on a catalogue product: body { \"catalogueVariantId\", \"printArea\", \"scene\"?"
+    },
+    {
+      "name": "prodigi_get_asset_mockup",
+      "group": "Mockups",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one mockup: status, scene, the SKU or product it shows, allowedActions and, once completed, result.url (the image link) with its width and height."
+    },
+    {
+      "name": "prodigi_assign_mockup_to_product",
+      "group": "Mockups",
+      "access": "write",
+      "curated": false,
+      "summary": "Use a mockup as a saved product's preview picture: body { \"productId\" }."
+    },
+    {
+      "name": "prodigi_create_mockup_from_product",
+      "group": "Mockups",
+      "access": "write",
+      "curated": false,
+      "summary": "Render a mockup of the artwork on a saved product: body { \"productId\", \"productVariantId\"?, \"scene\"?"
+    },
+    {
+      "name": "prodigi_delete_asset_mockup",
+      "group": "Mockups",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a mockup of an asset."
+    },
+    {
+      "name": "prodigi_download_asset_mockup",
+      "group": "Mockups",
+      "access": "read",
+      "curated": false,
+      "summary": "Listed for completeness: this route answers with the image file itself, which cannot come back through this connection, so the call is not sent."
+    },
+    {
+      "name": "prodigi_list_asset_mockups",
+      "group": "Mockups",
+      "access": "read",
+      "curated": false,
+      "summary": "List the product mockups made from an asset, with status (pending, processing, completed, failed) and result.url, the finished image link."
+    },
+    {
+      "name": "prodigi_add_order_item",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Add an item to a draft order: sku (the catalogue variant id), quantity, and artwork in assets (a url or assetId per print area)."
+    },
+    {
+      "name": "prodigi_cancel_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Cancel an order that is draft, submitted or paused."
+    },
+    {
+      "name": "prodigi_create_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Create an order."
+    },
+    {
+      "name": "prodigi_get_order",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one order in full: status, allowedActions (submit, cancel, resume, update), recipient, items with their artwork, charges, shipments with tracking, totals, i"
+    },
+    {
+      "name": "prodigi_list_order_events",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "List an order's history events from earliest to latest (created, submitted, in production, shipped and so on)."
+    },
+    {
+      "name": "prodigi_list_order_shipments",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "List an order's shipments with carrier, service, trackingNumber, trackingUrl, status, the item ids in each, dispatch and delivery times and the estimated dispat"
+    },
+    {
+      "name": "prodigi_list_orders",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "List orders, newest first: id, merchantReference, status, allowedActions, shippingMethod, recipient, itemCount, shipmentCount and totals (the cost to your accou"
+    },
+    {
+      "name": "prodigi_report_order_issue",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Open a Prodigi support ticket about an order: reason damaged, incorrect, missing, quality, shipping or other, a description of the affected items, and links to "
+    },
+    {
+      "name": "prodigi_submit_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Submit a draft for fulfilment: Prodigi prints and ships it and charges the account."
+    },
+    {
+      "name": "prodigi_update_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Change a draft order: merchantReference, recipient, shippingMethod, branding, packingSlip or metadata."
+    },
+    {
+      "name": "prodigi_remove_order_item",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove an item from a draft order."
+    },
+    {
+      "name": "prodigi_resume_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Release an order from the account's pause window early, so it goes to production now and is printed, shipped and charged."
+    },
+    {
+      "name": "prodigi_update_order_item",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Change an item on a draft order: quantity, sizing, attributes, metadata, recipientCost or assets."
+    },
+    {
+      "name": "prodigi_list_products",
+      "group": "Products",
+      "access": "read",
+      "curated": true,
+      "summary": "List the account's saved products (its own product library, not Prodigi's catalogue): id, title, status (draft, active, archived) and the catalogue product each"
+    },
+    {
+      "name": "prodigi_add_product_variant",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a catalogue variant to a saved product: body { \"catalogueVariantId\", \"attributes\"?, \"sku\"?"
+    },
+    {
+      "name": "prodigi_bind_product_asset",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Attach saved artwork to a print area of a product: body { \"assetId\", \"printArea\": \"default\", \"placement\"?"
+    },
+    {
+      "name": "prodigi_clone_product",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Copy a saved product with its variants, artwork bindings and metadata."
+    },
+    {
+      "name": "prodigi_create_product",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Save a product to the library: body { \"title\", \"catalogueProductSlug\": \"prod-enhanced-matte-art\", \"description\"?, \"tags\"?, \"status\"?"
+    },
+    {
+      "name": "prodigi_delete_product",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a saved product from the library."
+    },
+    {
+      "name": "prodigi_get_product",
+      "group": "Products",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one saved product: title, description, tags, status and catalogue product."
+    },
+    {
+      "name": "prodigi_list_product_asset_bindings",
+      "group": "Products",
+      "access": "read",
+      "curated": false,
+      "summary": "List which saved assets are attached to which print areas of a product, with each binding id."
+    },
+    {
+      "name": "prodigi_list_product_variants",
+      "group": "Products",
+      "access": "read",
+      "curated": false,
+      "summary": "List a saved product's variants: id, catalogueVariantId (the SKU), your own sku, attributes, enabled and isDefault."
+    },
+    {
+      "name": "prodigi_list_variant_asset_overrides",
+      "group": "Products",
+      "access": "read",
+      "curated": false,
+      "summary": "List the artwork overrides of one saved product variant (artwork used instead of the product's binding)."
+    },
+    {
+      "name": "prodigi_publish_product",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Publish a saved product to a connected store: body { \"salesChannelId\", \"title\"?, \"description\"?"
+    },
+    {
+      "name": "prodigi_remove_product_variant",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a variant from a saved product."
+    },
+    {
+      "name": "prodigi_remove_variant_asset_overrides",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Clear every artwork override of a saved product variant, so it uses the product's own binding again."
+    },
+    {
+      "name": "prodigi_set_variant_asset_override",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Use different artwork on one variant of a saved product: body { \"assetId\" }."
+    },
+    {
+      "name": "prodigi_unbind_product_asset",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Detach artwork from a product's print area."
+    },
+    {
+      "name": "prodigi_unpublish_product",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Take a saved product off a connected store: body { \"salesChannelId\" }."
+    },
+    {
+      "name": "prodigi_update_product",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a saved product's title, description, tags or status (draft, active, archived)."
+    },
+    {
+      "name": "prodigi_update_product_variant",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a saved product variant's own sku, enabled or isDefault."
+    },
+    {
+      "name": "prodigi_validate_product",
+      "group": "Products",
+      "access": "read",
+      "curated": false,
+      "summary": "Check a saved product is ready: every SKU exists in the catalogue and artwork is attached."
+    },
+    {
+      "name": "prodigi_quote_order",
+      "group": "Quotes",
+      "access": "read",
+      "curated": true,
+      "summary": "Price a whole order before placing it: items, shipping and tax to an address, with every shipping option."
+    },
+    {
+      "name": "prodigi_quote_shipping",
+      "group": "Quotes",
+      "access": "read",
+      "curated": true,
+      "summary": "Get delivery options and costs for items to an address: body { \"items\", \"destination\": {address}, \"shippingMethod\"?"
+    },
+    {
+      "name": "prodigi_quote_item_prices",
+      "group": "Quotes",
+      "access": "read",
+      "curated": false,
+      "summary": "Estimate item costs for SKUs, using the account's default destination: body { \"items\": [{ \"catalogueVariantId\", \"quantity\" }], \"currency\"?"
+    },
+    {
+      "name": "prodigi_quote_tax",
+      "group": "Quotes",
+      "access": "read",
+      "curated": false,
+      "summary": "Estimate tax for items sent to an address: body { \"items\", \"destination\", \"shippingCost\"?"
+    },
+    {
+      "name": "prodigi_list_sales_channels",
+      "group": "Sales Channels",
+      "access": "read",
+      "curated": true,
+      "summary": "List connected stores and marketplaces: id, type (shopify, etsy, woocommerce, amazon, ebay, custom), name, status and allowedActions."
+    },
+    {
+      "name": "prodigi_create_listing",
+      "group": "Sales Channels",
+      "access": "write",
+      "curated": false,
+      "summary": "Put a saved product on a connected store: body { \"productId\", \"title\", \"description\"?, \"publishImmediately\"?"
+    },
+    {
+      "name": "prodigi_create_product_mapping",
+      "group": "Sales Channels",
+      "access": "write",
+      "curated": false,
+      "summary": "Map a store variant to a Prodigi SKU so its orders can be fulfilled: body { \"externalProductId\", \"externalVariantId\" (from prodigi_list_sales_channel_products),"
+    },
+    {
+      "name": "prodigi_delete_listing",
+      "group": "Sales Channels",
+      "access": "write",
+      "curated": false,
+      "summary": "Unpublish a listing and delete the product from the store; the store change runs in the background."
+    },
+    {
+      "name": "prodigi_delete_product_mapping",
+      "group": "Sales Channels",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a store variant's mapping to a Prodigi SKU; the synced store product stays."
+    },
+    {
+      "name": "prodigi_delete_sales_channel",
+      "group": "Sales Channels",
+      "access": "write",
+      "curated": false,
+      "summary": "Disconnect a store from Prodigi and delete the connection."
+    },
+    {
+      "name": "prodigi_disable_sales_channel",
+      "group": "Sales Channels",
+      "access": "write",
+      "curated": false,
+      "summary": "Turn off automatic fulfilment for a connected store, keeping its settings: new store orders are no longer sent to production by themselves."
+    },
+    {
+      "name": "prodigi_enable_sales_channel",
+      "group": "Sales Channels",
+      "access": "write",
+      "curated": false,
+      "summary": "Turn on automatic fulfilment for a connected store: from then on new store orders are printed, shipped and charged to the Prodigi account without review."
+    },
+    {
+      "name": "prodigi_get_listing",
+      "group": "Sales Channels",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one store listing: publishing status, the store's own id and link, and the saved product's title and description (not edits made in the store)."
+    },
+    {
+      "name": "prodigi_get_sales_channel",
+      "group": "Sales Channels",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one connected store: name, platform type, status and allowedActions."
+    },
+    {
+      "name": "prodigi_get_sales_channel_status",
+      "group": "Sales Channels",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a connected store's current connection status, to check it is still linked."
+    },
+    {
+      "name": "prodigi_list_auto_fulfil_rules",
+      "group": "Sales Channels",
+      "access": "read",
+      "curated": false,
+      "summary": "List the automatic fulfilment setting of each synced store product: id, storeProductId, name and enabled."
+    },
+    {
+      "name": "prodigi_list_listings",
+      "group": "Sales Channels",
+      "access": "read",
+      "curated": false,
+      "summary": "List a store's product listings and their publishing status (draft, publishing, published, failed, unpublished) with the store's own id and link."
+    },
+    {
+      "name": "prodigi_list_product_mappings",
+      "group": "Sales Channels",
+      "access": "read",
+      "curated": false,
+      "summary": "List which store variants are mapped to which Prodigi SKU and attribute choices, so store orders can be fulfilled."
+    },
+    {
+      "name": "prodigi_list_sales_channel_orders",
+      "group": "Sales Channels",
+      "access": "read",
+      "curated": false,
+      "summary": "List the orders Prodigi received from a connected store; the merchant reference carries the store's order id and number."
+    },
+    {
+      "name": "prodigi_list_sales_channel_products",
+      "group": "Sales Channels",
+      "access": "read",
+      "curated": false,
+      "summary": "List the products synced from a connected store, with their store product and variant ids, which prodigi_create_product_mapping needs."
+    },
+    {
+      "name": "prodigi_rename_sales_channel",
+      "group": "Sales Channels",
+      "access": "write",
+      "curated": false,
+      "summary": "Rename a connected store in Prodigi: body { \"name\" }."
+    },
+    {
+      "name": "prodigi_update_auto_fulfil_rule",
+      "group": "Sales Channels",
+      "access": "write",
+      "curated": false,
+      "summary": "Turn automatic fulfilment on or off for one store product: body { \"enabled\": true | false }."
+    },
+    {
+      "name": "prodigi_update_listing",
+      "group": "Sales Channels",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a store listing's title or description and republish it, keeping it draft or live as it was."
+    },
+    {
+      "name": "prodigi_get_shipment",
+      "group": "Shipments",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one shipment: carrier, service, trackingNumber, trackingUrl, status (pending, processing, dispatched, in_transit, shipped, delivered, cancelled, exception),"
+    },
+    {
+      "name": "prodigi_create_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Subscribe an HTTPS address to events such as order.submitted, order.failed, shipment.dispatched or asset.ready: body { \"url\", \"events\": [...], \"secret\"?"
+    },
+    {
+      "name": "prodigi_delete_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a webhook subscription so no more events are sent to it."
+    },
+    {
+      "name": "prodigi_get_webhook",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one webhook subscription: url, events and enabled."
+    },
+    {
+      "name": "prodigi_list_webhooks",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "List webhook subscriptions: id, url, events and enabled."
+    },
+    {
+      "name": "prodigi_ping_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Send a signed test event (type ping) to a webhook's address now."
+    },
+    {
+      "name": "prodigi_update_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a webhook's url, events (the list is replaced) or enabled; enabled false pauses deliveries."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "New order",
+      "description": "A new print order arrives in Prodigi from a store or the API."
+    },
+    {
+      "label": "New invoice",
+      "description": "Prodigi issues a new invoice to the account."
+    },
+    {
+      "label": "New saved product",
+      "description": "A new product is saved to the account's product library."
+    },
+    {
+      "label": "New store connected",
+      "description": "A new store or marketplace is connected to Prodigi."
+    }
+  ],
+  "fields": [
+    {
+      "label": "API key",
+      "required": true
+    },
+    {
+      "label": "Environment",
+      "required": false
+    }
+  ],
+  "docsUrl": "https://www.prodigi.com/print-api/docs/reference",
+  "prompts": [
+    {
+      "prompt": "What would 20 A3 art prints cost to ship to Berlin?",
+      "tools": [
+        "quote_order"
+      ],
+      "answer": "About €184 with standard shipping, 4 to 6 working days."
+    },
+    {
+      "prompt": "Which of my orders are still in production?",
+      "tools": [
+        "list_orders"
+      ],
+      "answer": "6 orders in production; 2 were placed yesterday."
+    },
+    {
+      "prompt": "Where is the shipment for order ord_8291?",
+      "tools": [
+        "list_order_shipments"
+      ],
+      "answer": "Shipped with DHL on Tuesday, due Friday."
+    },
+    {
+      "prompt": "Which canvas sizes can you print?",
+      "tools": [
+        "search_catalogue"
+      ],
+      "answer": "12 canvas sizes, from 8x10 inches up to 40x60 inches."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Prodigi?",
+      "a": "Yes. Awwtomation hosts a Prodigi MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Prodigi to Claude?",
+      "a": "Connect Prodigi in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Prodigi with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Prodigi. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Prodigi?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Does it work with a Prodigi sandbox key?",
+      "a": "Yes. Awwtomation recognises a sandbox key, and Prodigi never prints or charges sandbox orders. The account label shows sandbox or live."
+    },
+    {
+      "q": "Can it upload my artwork?",
+      "a": "Yes. The AI can import artwork from a link, which suits large print files, or upload a small file directly."
+    }
+  ]
+}

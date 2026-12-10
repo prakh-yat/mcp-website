@@ -1,0 +1,336 @@
+{
+  "slug": "spreadconnect",
+  "name": "Spreadconnect",
+  "logo": "/connections/spreadconnect.svg",
+  "category": "stores",
+  "categoryLabel": "Stores & marketplaces",
+  "color": "#6022dd",
+  "seoTitle": "Spreadconnect MCP Server: Connect Spreadconnect to Claude & ChatGPT",
+  "description": "Hosted Spreadconnect MCP server for Claude and ChatGPT. Print-on-demand articles, designs, product types, stock and orders.",
+  "h1": "Spreadconnect MCP server",
+  "tagline": "Print-on-demand articles and designs, product types and size charts, stock, orders, shipping types, shipments and webhooks.",
+  "heroSub": "Create a product from a design, check stock, or place and follow an order, in plain words.",
+  "answer": "Yes, Spreadconnect works with MCP. Connect Spreadconnect to Awwtomation with an API key, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 31 Spreadconnect tools, read-only until you allow writes.",
+  "intro": [
+    "Every Spreadconnect API call (31 tools): articles and designs, product types with their views, sizes, previews and size charts, stock, orders with shipping types and shipments, and webhook subscriptions.",
+    "Spreadshirt's print sellers use it to build products and follow orders without the Spreadconnect app."
+  ],
+  "connectStep": "In the Spreadconnect app open your API integration and copy its API key. Paste it, and pick Staging only for a test account.",
+  "boundaryStep": "A confirmed order is printed, shipped and charged to your account, so writes stay off until an owner or admin turns them on.",
+  "stats": {
+    "tools": 31,
+    "read": 18,
+    "write": 13,
+    "groups": 7,
+    "triggers": 3
+  },
+  "groups": [
+    "Account",
+    "Articles",
+    "Designs",
+    "Orders",
+    "Product Types",
+    "Stock",
+    "Webhooks"
+  ],
+  "tools": [
+    {
+      "name": "spreadconnect_get_authentication",
+      "group": "Account",
+      "access": "read",
+      "curated": true,
+      "summary": "Check the connection: returns merchantId, pointOfSaleId, pointOfSaleName and pointOfSaleType for the integration this API key belongs to."
+    },
+    {
+      "name": "spreadconnect_create_article",
+      "group": "Articles",
+      "access": "write",
+      "curated": true,
+      "summary": "Create an article (a product for sale) from a product type and a design."
+    },
+    {
+      "name": "spreadconnect_delete_article",
+      "group": "Articles",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete an article from this point of sale."
+    },
+    {
+      "name": "spreadconnect_get_article",
+      "group": "Articles",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one article with its variants (sku, product type, size, colour, d2cPrice and b2bPrice) and images."
+    },
+    {
+      "name": "spreadconnect_list_articles",
+      "group": "Articles",
+      "access": "read",
+      "curated": true,
+      "summary": "List the articles (your products for sale) in this point of sale: id, title, description, variants (one per size and colour, with sku, productTypeId, appearance"
+    },
+    {
+      "name": "spreadconnect_upload_design",
+      "group": "Designs",
+      "access": "write",
+      "curated": true,
+      "summary": "Upload a design image to reuse in articles, orders and previews."
+    },
+    {
+      "name": "spreadconnect_cancel_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Cancel an order."
+    },
+    {
+      "name": "spreadconnect_confirm_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Confirm a NEW order so Spreadconnect prints and ships it."
+    },
+    {
+      "name": "spreadconnect_create_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Create an order for article variants (orderItems by sku) or one-off designs (oneTimeItems)."
+    },
+    {
+      "name": "spreadconnect_get_order",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one order: state (NEW, CONFIRMED, PROCESSED, CANCELLED), orderItems with their own state (NEW, CHECKED, IN_PRODUCTION, SENT, CANCELLED, PRODUCTION_ISSUE), s"
+    },
+    {
+      "name": "spreadconnect_list_shipments",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "List an order's shipments: tracking codes and links (tracking[].code and url), shipping type and price, which order items are in each, closedDate and sentDate."
+    },
+    {
+      "name": "spreadconnect_list_shipping_types",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "List the shipping types available for an order: id, company, name, description and price."
+    },
+    {
+      "name": "spreadconnect_set_shipping_type",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Choose the shipping type for a NEW order."
+    },
+    {
+      "name": "spreadconnect_update_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Replace the details of an order that is still NEW: send the whole order as for spreadconnect_create_order (externalOrderReference, orderItems or oneTimeItems, s"
+    },
+    {
+      "name": "spreadconnect_get_category_tree",
+      "group": "Product Types",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the product type category tree (categories with their children), plus the feature, brand and gender filters, each with an id and a name."
+    },
+    {
+      "name": "spreadconnect_get_product_previews",
+      "group": "Product Types",
+      "access": "read",
+      "curated": true,
+      "summary": "Render preview images of a product type with uploaded designs on hotspots, without creating or changing anything."
+    },
+    {
+      "name": "spreadconnect_get_product_type",
+      "group": "Product Types",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one product type with the ids an article needs: sizes, appearances (colours) and views, plus printAreas per view in mm and inches, printType (print methods "
+    },
+    {
+      "name": "spreadconnect_get_size_chart",
+      "group": "Product Types",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a product type's size chart: sizeImageUrl (a drawing that names the measurements A, B and so on) and, for each size, every measurement in mm and inches."
+    },
+    {
+      "name": "spreadconnect_list_design_hotspots",
+      "group": "Product Types",
+      "access": "read",
+      "curated": true,
+      "summary": "List the hotspots an uploaded design can be printed on for a product type."
+    },
+    {
+      "name": "spreadconnect_list_product_type_categories",
+      "group": "Product Types",
+      "access": "read",
+      "curated": true,
+      "summary": "List the categories a product type belongs to, with the same ids and names as spreadconnect_get_category_tree."
+    },
+    {
+      "name": "spreadconnect_list_product_type_views",
+      "group": "Product Types",
+      "access": "read",
+      "curated": true,
+      "summary": "List a product type's views (FRONT, BACK and so on) with their recommended hotspots and a product image for each appearance."
+    },
+    {
+      "name": "spreadconnect_list_product_types",
+      "group": "Product Types",
+      "access": "read",
+      "curated": true,
+      "summary": "List the product types (blank products) you can print on: id, names and descriptions, brand, sizes, appearances (colours), views, price and currency."
+    },
+    {
+      "name": "spreadconnect_get_product_type_stock",
+      "group": "Stock",
+      "access": "read",
+      "curated": true,
+      "summary": "Get stock for every variant of a product type: variants with appearanceId, sizeId and stock."
+    },
+    {
+      "name": "spreadconnect_get_stock",
+      "group": "Stock",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the stock of one article variant by its sku (from an article's variants in spreadconnect_list_articles)."
+    },
+    {
+      "name": "spreadconnect_list_stock",
+      "group": "Stock",
+      "access": "read",
+      "curated": true,
+      "summary": "Get stock for every variant of this point of sale's articles: items maps each sku to the quantity available."
+    },
+    {
+      "name": "spreadconnect_create_subscription",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": true,
+      "summary": "Send one kind of event to a URL."
+    },
+    {
+      "name": "spreadconnect_delete_subscription",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete a webhook subscription; its URL stops getting that event."
+    },
+    {
+      "name": "spreadconnect_list_subscriptions",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": true,
+      "summary": "List the webhook subscriptions of this point of sale: id, eventType and url."
+    },
+    {
+      "name": "spreadconnect_simulate_order_cancelled",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Send a test Order.cancelled event for an order to your Order.cancelled subscriptions, without changing the order."
+    },
+    {
+      "name": "spreadconnect_simulate_order_processed",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Send a test Order.processed event for an order to your Order.processed subscriptions, without changing the order."
+    },
+    {
+      "name": "spreadconnect_simulate_shipment_sent",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Send a test Shipment.sent event for an order to your Shipment.sent subscriptions, without changing the order."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "New article",
+      "description": "A new article (a product for sale) is added to the Spreadconnect integration."
+    },
+    {
+      "label": "Stock falls below a number",
+      "description": "Stock of an article variant falls below the number you set."
+    },
+    {
+      "label": "New product type",
+      "description": "Spreadconnect adds a new blank product you can print on."
+    }
+  ],
+  "fields": [
+    {
+      "label": "API key",
+      "required": true
+    },
+    {
+      "label": "Environment",
+      "required": false
+    }
+  ],
+  "docsUrl": "https://api.spreadconnect.app/docs",
+  "prompts": [
+    {
+      "prompt": "Which t-shirt types can I print on?",
+      "tools": [
+        "list_product_types"
+      ],
+      "answer": "14 t-shirt types, from a basic tee to an organic heavyweight."
+    },
+    {
+      "prompt": "Is the navy organic hoodie in stock in size L?",
+      "tools": [
+        "get_product_type_stock"
+      ],
+      "answer": "Yes, in stock in all sizes from S to XXL."
+    },
+    {
+      "prompt": "What is the status of order 129384?",
+      "tools": [
+        "get_order"
+      ],
+      "answer": "Confirmed and in production since this morning."
+    },
+    {
+      "prompt": "Which articles have I set up?",
+      "tools": [
+        "list_articles"
+      ],
+      "answer": "38 articles; 6 were added this week."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Spreadconnect?",
+      "a": "Yes. Awwtomation hosts a Spreadconnect MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Spreadconnect to Claude?",
+      "a": "Connect Spreadconnect in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Spreadconnect with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Spreadconnect. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Spreadconnect?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Will the AI confirm an order by mistake?",
+      "a": "No. A new order is created as NEW unless the AI is told to confirm it, and only a confirmed order is printed and charged."
+    },
+    {
+      "q": "Does it work with a Spreadconnect staging account?",
+      "a": "Yes. Pick Staging when you connect. Staging is a separate test account with its own sign-up and API key."
+    }
+  ]
+}

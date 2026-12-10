@@ -133,7 +133,7 @@ MCPの設定や管理そのものを避けたいなら、マネーフォワー�
 
 Awwtomation MCPのカタログにはマネーフォワードのコネクタがありません。マネーフォワードのデータを扱うときは、ここまでに説明した公式のリモートMCPサーバーを使ってください。Awwtomationで接続できる会計ソフトは、[Xero（英語）](/mcp-servers/xero/)・[QuickBooks（英語）](/mcp-servers/quickbooks/)・MYOB・FreshBooks・Sage・Zoho Books・Waveです。
 
-マネーフォワードの公式サーバーとAwwtomationのURL（`https://app.awwtomation.com/mcp`）は、同じAIクライアントに両方とも登録できます。[Slack](/jp/slack-mcp/)、[Notion](/jp/notion-mcp/)、[HubSpot](/jp/hubspot-mcp/)、[Gmail](/jp/gmail-mcp/)をはじめ、320以上のビジネスツールがAwwtomationの1つのURLの先にそろっています。試算表で売掛金の残高を見てから、HubSpotで同じ取引先の商談がどこまで進んでいるかを確かめる、といった流れを1つの会話で進められます。
+マネーフォワードの公式サーバーとAwwtomationのURL（`https://app.awwtomation.com/mcp`）は、同じAIクライアントに両方とも登録できます。[Slack](/jp/slack-mcp/)、[Notion](/jp/notion-mcp/)、[HubSpot](/jp/hubspot-mcp/)、[Gmail](/jp/gmail-mcp/)をはじめ、400以上のビジネスツールがAwwtomationの1つのURLの先にそろっています。試算表で売掛金の残高を見てから、HubSpotで同じ取引先の商談がどこまで進んでいるかを確かめる、といった流れを1つの会話で進められます。
 
 AwwtomationのCommonプランは読み取り専用で、接続は2つまでです。有料プランでも、新しく作った接続は読み取り専用から始まり、書き込みはオーナーか管理者が接続ごとにオンにします。新規アカウントはカード登録なしでStudioプランを14日間試すことができ、期間が終わるとCommonプランに切り替わります。料金の詳細は[料金プラン](/jp/mcp-pricing/)にあります。
 
