@@ -3,23 +3,23 @@
   "name": "OpenAI dots",
   "logo": "/ai-clients/openai-dots.svg",
   "group": "personal",
-  "seoTitle": "OpenAI Dots MCP: Connect Your Dot to 400+ Tools",
-  "description": "Add Awwtomation MCP to ChatGPT as a custom MCP plugin for your OpenAI dot: one URL, an OAuth sign-in and 400+ business tools. No API keys to paste.",
-  "h1": "OpenAI dots MCP connector for Shopify, Stripe and the rest of your tools",
-  "heroSub": "Add one URL to ChatGPT as a custom MCP plugin and sign in with OAuth. Early tests show dots using custom MCP plugins, so yours can check orders, payments and invoices on a schedule. No API keys and no server to host.",
-  "quickAnswer": "OpenAI dots are always-on agents in ChatGPT that use plugins installed on your account. To give a dot MCP tools, add https://app.awwtomation.com/mcp at chatgpt.com/plugins as a custom MCP server with OAuth, then ask your dot to run list_connections. OpenAI's dots docs do not confirm custom MCP plugins, but two vendors report live tests where a dot used one.",
+  "seoTitle": "OpenAI Dots MCP Support and Compatibility",
+  "description": "Check what OpenAI documents about plugins in dots, how to verify a custom MCP connection, and what to do if your dot cannot see Awwtomation.",
+  "h1": "How to check whether your dot can use MCP tools",
+  "heroSub": "OpenAI documents shared plugin permissions across dots and ChatGPT. Custom MCP availability in a dot still needs a check on your account. Start with a read-only test.",
+  "quickAnswer": "Add Awwtomation as a custom MCP server in ChatGPT on the web first. Then ask your dot to run list_connections. OpenAI documents shared plugin permissions, but access to a specific custom MCP server needs to be verified in the dot.",
   "surfaces": [
     {
       "name": "ChatGPT on the web",
       "where": "Web, chatgpt.com/plugins",
       "status": "supported",
-      "auth": "OAuth sign-in in the browser"
+      "auth": "Add and authorize the custom server here"
     },
     {
-      "name": "ChatGPT desktop app",
-      "where": "macOS, Windows",
+      "name": "OpenAI dots",
+      "where": "ChatGPT",
       "status": "not-documented",
-      "auth": "Uses the plugin added on the web"
+      "auth": "Verify that the dot can call the custom plugin"
     },
     {
       "name": "ChatGPT mobile app",
@@ -46,10 +46,6 @@
       "text": "Sign in at app.awwtomation.com and connect the tools you want, for example Shopify, HubSpot or Stripe. Connections start read-only."
     },
     {
-      "title": "Check your plan and role",
-      "text": "Developer mode is no longer part of the setup. Pro accounts get read and fetch tools from a custom MCP server, nothing more. On Business Premium, an admin or owner creates and publishes the plugin. On Enterprise or Edu, admins and owners create it, and an admin can allow selected members to create one."
-    },
-    {
       "title": "Add a custom MCP server",
       "text": "Go to chatgpt.com/plugins, select the plus button, then Add custom MCP server. Name it Awwtomation and paste the URL below as the Server URL. There is no API key or token to paste.",
       "code": {
@@ -63,18 +59,10 @@
     },
     {
       "title": "Check your dot can see it",
-      "text": "OpenAI says plugin permissions are shared across dots, ChatGPT and Codex, and documents no separate install step. Ask your dot to run list_connections to confirm.",
+      "text": "Ask the dot to run list_connections. If Awwtomation does not appear or the call fails, check that the plugin works in a regular ChatGPT chat first.",
       "code": {
         "label": "Try this prompt",
         "value": "Run list_connections from Awwtomation and tell me which tools you can use."
-      }
-    },
-    {
-      "title": "Give it a recurring check",
-      "text": "Ask for a read-only report on a schedule, with the time zone, and ask your dot to confirm it.",
-      "code": {
-        "label": "Try this prompt",
-        "value": "Every weekday at 8 am Eastern, send me yesterday's Shopify sales and any failed Stripe payments. Confirm the schedule."
       }
     }
   ],
@@ -102,33 +90,31 @@
   ],
   "faq": [
     {
-      "q": "Can an OpenAI dot use an MCP server?",
-      "a": "A dot uses the plugins installed and enabled on your ChatGPT account, and ChatGPT adds a custom MCP server as a plugin. OpenAI's dots docs say only supported plugins and do not confirm custom MCP plugins. Two vendors, Marqeable and ClawCall, report live tests where a dot used one."
+      "q": "Can an OpenAI dot use a custom MCP server?",
+      "a": "OpenAI documents shared plugin permissions between ChatGPT and dots. Verify access to Awwtomation in the dot before using it for an ongoing workflow."
     },
     {
-      "q": "How do I add Awwtomation to my dot?",
-      "a": "Go to chatgpt.com/plugins, select the plus button, then Add custom MCP server. Name it Awwtomation, enter https://app.awwtomation.com/mcp, choose OAuth, accept the risk warning, select Create as a plugin and approve the sign-in. Then ask your dot to run list_connections."
+      "q": "Where do I install the Awwtomation custom plugin?",
+      "a": "Add it from Plugins in ChatGPT on the web. Check your workspace’s custom server permissions and complete OAuth there first."
     },
     {
-      "q": "Do I set Awwtomation up separately for my dot?",
-      "a": "No separate step is documented. OpenAI says plugin permissions are shared across dots, ChatGPT and Codex. Ask your dot to run list_connections to confirm it can see Awwtomation."
-    },
-    {
-      "q": "Can my dot change data in my tools, or only read it?",
-      "a": "On Pro, custom MCP servers get read and fetch tools only. Full MCP with write actions needs Business, Enterprise or Edu. In Awwtomation, connections start read-only and write tools are opt-in per client."
-    },
-    {
-      "q": "Which ChatGPT plans include dots?",
-      "a": "Pro outside the EEA, Switzerland and the UK, and Business Premium. Enterprise, Edu and Healthcare workspaces get a beta that an admin has to turn on."
-    },
-    {
-      "q": "Can I add Awwtomation from the ChatGPT mobile app, Slack or Teams?",
-      "a": "No. OpenAI says custom MCP servers are web only, and Slack, Teams and texting are only ways to message your dot. Add Awwtomation on chatgpt.com, then talk to your dot wherever you like."
+      "q": "What if custom MCP works in ChatGPT but my dot cannot use it?",
+      "a": "Use the custom plugin in ChatGPT for that task. Shared plugin settings do not guarantee the same features in every surface."
     }
   ],
   "related": [
     "chatgpt",
     "codex",
     "meta-muse"
-  ]
+  ],
+  "setupTitle": "Verify custom plugin access in your dot",
+  "example": {
+    "title": "Verify tool access before assigning a task",
+    "server": "shopify",
+    "text": "First check whether the dot lists the Shopify connection you granted in ChatGPT. Where it has access, test with a short sales lookup before relying on a recurring task.",
+    "prompt": "Use Awwtomation to list the business tool connections you can access. If Shopify is available, show yesterday’s order count for the named store."
+  },
+  "troubleshooting": "If the dot cannot find Awwtomation, verify that the custom server is available in ChatGPT first. If it works there but remains unavailable in the dot, run the workflow in ChatGPT.",
+  "documentation": "https://help.openai.com/en/articles/20001529-dots-privacy-security-and-safety-faqs",
+  "setupNote": "Your dot’s access depends on the plugins available to it. Use the steps below to check compatibility on your account."
 }

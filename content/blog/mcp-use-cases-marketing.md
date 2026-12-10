@@ -5,7 +5,7 @@ h1: "MCP for Marketing: Use Cases and Prompts for Every Channel"
 slug: "/blog/mcp-use-cases-marketing/"
 category: "Use cases"
 primary_keyword: "mcp for marketing"
-secondary_keywords: ["mcp marketing use cases", "best mcp servers for marketing", "mcp for marketing agencies", "ai marketing workflows", "marketing analytics mcp", "mcp server for marketing"]
+secondary_keywords: ["mcp marketing use cases", "best mcp servers for marketing", "ai marketing workflows", "marketing analytics mcp", "mcp server for marketing"]
 date: "2026-12-06"
 updated: "2026-12-08"
 summary: "MCP for marketing means connecting an AI client such as Claude or ChatGPT to your ad, analytics, email and social accounts through MCP servers, so it can answer questions from live data. The best first use cases are reports and audits you already do by hand, such as weekly ad reviews, content decay checks and flow audits."

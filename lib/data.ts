@@ -27,12 +27,14 @@ export type Guide = {
 };
 export type AiClient = {
   slug: string; name: string; logo: string; group: string; seoTitle: string; description: string; h1: string; heroSub: string; quickAnswer: string;
+  setupTitle: string; setupNote?: string; documentation?: string; example: { title: string; text: string; server: string; prompt: string }; troubleshooting: string;
   surfaces: { name: string; where: string; status: string; auth: string }[];
   steps: { title: string; text: string; code?: { label: string; value: string } }[];
   highlights: { title: string; text: string }[]; prompts: string[]; faq: { q: string; a: string }[]; related: string[];
 };
 export type Industry = {
   slug: string; name: string; seoTitle: string; description: string; h1: string; heroSub: string;
+  sections: { id: string; title: string; paragraphs: string[]; links: { label: string; href: string }[] }[];
   pains: { title: string; text: string }[]; workflows: { title: string; prompt: string; servers: string[]; outcome: string }[];
   servers: string[]; faq: { q: string; a: string }[];
 };

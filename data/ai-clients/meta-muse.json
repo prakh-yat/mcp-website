@@ -3,17 +3,17 @@
   "name": "Meta Muse",
   "logo": "/ai-clients/meta-muse.svg",
   "group": "personal",
-  "seoTitle": "Meta Muse MCP: Connect Muse to 400+ Business Tools",
-  "description": "Connect Meta Muse or Muse Code to Awwtomation MCP: one URL and an OAuth sign-in give the Muse connector 400+ business tools, from Shopify to QuickBooks.",
-  "h1": "Meta Muse MCP connector for Shopify, Meta Ads and the rest of your tools",
-  "heroSub": "Ask Muse in chat to create a Custom Connector, or add one URL to Muse Code's settings file, then sign in with OAuth. Muse can then read live orders, ad spend, invoices and tickets from the tools you already run. No API keys and no server to host.",
-  "quickAnswer": "To connect Meta Muse to an MCP server, ask Muse in chat to create a Custom Connector for a remote MCP server at https://app.awwtomation.com/mcp with OAuth, then approve the sign-in link it sends. In Muse Code, add the URL under mcp_servers in ~/.config/muse/settings.json and run muse mcp login awwtomation. One connector reaches every tool you connect.",
+  "seoTitle": "Meta Muse Code MCP Setup for Remote Servers",
+  "description": "Add a remote MCP server to Meta Muse Code using settings.json and OAuth. Check the distinction between Muse Code and the consumer Muse app before setting up.",
+  "h1": "How to add a remote MCP server to Muse Code",
+  "heroSub": "Muse Code supports remote MCP through its settings file. Add Awwtomation there and authorize only the connected accounts you want Muse Code to reach.",
+  "quickAnswer": "In Muse Code, add Awwtomation under mcp_servers in your user settings.json with streamable_http transport and the remote server URL. Run muse mcp login awwtomation to authorize it.",
   "surfaces": [
     {
       "name": "Muse app Custom Connectors",
       "where": "iOS, Android, muse.ai, WhatsApp, US",
       "status": "not-documented",
-      "auth": "OAuth sign-in link, reported by server operators"
+      "auth": "Custom MCP access is unconfirmed"
     },
     {
       "name": "Muse Code CLI",
@@ -34,18 +34,6 @@
       "text": "Sign in at app.awwtomation.com and connect the tools you want, for example Shopify, HubSpot or Stripe. Connections start read-only."
     },
     {
-      "title": "Muse app: ask for a Custom Connector",
-      "text": "In a Muse chat, send the message below. Meta's help center says you ask Muse to create a Custom Connector. It does not mention MCP or OAuth, so this route follows reports from MCP server operators.",
-      "code": {
-        "label": "Paste into chat",
-        "value": "Create a Custom Connector for a remote MCP server. Name: Awwtomation. Transport: remote streamable HTTP. URL: https://app.awwtomation.com/mcp. Auth: OAuth, there is no API key."
-      }
-    },
-    {
-      "title": "Muse app: open the sign-in link",
-      "text": "If Muse asks, confirm the server is a URL over HTTPS that signs in with OAuth. Do not paste a key. Muse replies with a sign-in link. Open it, sign in to Awwtomation, tick only the connectors Muse should reach and approve."
-    },
-    {
       "title": "Muse Code: add the server",
       "text": "Open ~/.config/muse/settings.json and add an awwtomation entry under mcp_servers. Keep \"schema_version\": 1 in the file, or every Muse Code command fails at startup. There is no header or key to add.",
       "code": {
@@ -55,7 +43,7 @@
     },
     {
       "title": "Muse Code: sign in",
-      "text": "Run the command below. Awwtomation's sign-in opens in your browser. Tick the connectors Muse Code may reach and approve. Muse Code keeps and refreshes the tokens. For a machine with no browser, Meta's docs say sign-in also works headless.",
+      "text": "Run the command below. Awwtomation's sign-in opens in your browser. Tick the connectors Muse Code may reach and approve. Muse Code keeps and refreshes the tokens. For a machine with no browser, Meta's docs say sign-in works headless.",
       "code": {
         "label": "Terminal",
         "value": "muse mcp login awwtomation"
@@ -94,33 +82,31 @@
   ],
   "faq": [
     {
-      "q": "Does Meta Muse support MCP servers?",
-      "a": "Muse Code does. Meta's docs show how to add a remote MCP server to its settings file and sign in with OAuth. In the Muse app, you ask Muse to create a Custom Connector. Meta does not call that MCP, but server operators report it connects to remote MCP servers with OAuth."
+      "q": "Does Muse Code support remote MCP?",
+      "a": "Yes. Meta documents Streamable HTTP servers in the mcp_servers block and OAuth sign-in through muse mcp login."
     },
     {
-      "q": "How do I add the Awwtomation connector to the Muse app?",
-      "a": "In a Muse chat, ask it to create a Custom Connector for a remote MCP server named Awwtomation, with the URL https://app.awwtomation.com/mcp and OAuth sign-in. Open the sign-in link Muse sends, tick the connectors it may use and approve."
+      "q": "Where does Muse Code store its MCP settings?",
+      "a": "Use ~/.config/muse/settings.json or the equivalent directory under XDG_CONFIG_HOME. Add the Awwtomation entry to the existing mcp_servers object."
     },
     {
-      "q": "How do I add Awwtomation to Muse Code?",
-      "a": "Add an awwtomation entry under mcp_servers in ~/.config/muse/settings.json with transport streamable_http and the URL https://app.awwtomation.com/mcp. Then run muse mcp login awwtomation and sign in in your browser."
-    },
-    {
-      "q": "What are the best MCP servers for Meta Muse?",
-      "a": "Muse can reach any remote MCP server that supports OAuth, so the best choice is the one that covers the tools you run. Awwtomation puts your business tools, such as Shopify, Meta Ads, QuickBooks and Stripe, behind one URL, so you add one connector instead of many."
-    },
-    {
-      "q": "Do I need an API key to connect Muse?",
-      "a": "No. Awwtomation uses OAuth sign-in, so Muse never holds a key. If Muse asks for a key or header, tell it the server uses OAuth. Your tool credentials are stored server-side."
-    },
-    {
-      "q": "Is Muse available outside the US?",
-      "a": "Meta's launch post names only the US: Muse is rolling out there on iOS, Android and muse.ai, and in WhatsApp. One third-party guide also lists Canada."
+      "q": "Do these steps apply to the consumer Muse app?",
+      "a": "The steps here apply to Muse Code. Treat custom MCP access in the consumer app as unconfirmed."
     }
   ],
   "related": [
     "grok",
     "openai-dots",
     "claude-web"
-  ]
+  ],
+  "setupTitle": "Configure Awwtomation in Muse Code",
+  "example": {
+    "title": "Review invoices in Muse Code",
+    "server": "quickbooks",
+    "text": "Test access with a read on one QuickBooks company. Ask for the cutoff date and company name in the answer so you can verify the invoice totals in that ledger.",
+    "prompt": "Use Awwtomation to list QuickBooks invoices that are more than 30 days overdue. Include company, invoice number and balance due."
+  },
+  "troubleshooting": "If Muse Code does not find the entry, check the user settings path and confirm the transport is streamable_http. Update Muse Code if your version lacks the MCP login command.",
+  "documentation": "https://dev.meta.ai/docs/muse-code/extending",
+  "setupNote": "These steps apply to Muse Code. The consumer Muse app’s custom MCP setup remains unconfirmed."
 }

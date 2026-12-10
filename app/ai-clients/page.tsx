@@ -1,25 +1,27 @@
 import Link from "next/link";
-import { Btn, Close, Crumbs, Faq, JsonLd, Mark, StartBtn } from "@/components/ui";
+import { Btn, Close, Crumbs, Faq, Head, JsonLd, Mark, StartBtn } from "@/components/ui";
 import { aiClients } from "@/lib/data";
-import { crumbsLd, faqLd, meta } from "@/lib/seo";
+import { abs, crumbsLd, faqLd, meta } from "@/lib/seo";
+import { MCP_URL } from "@/lib/site";
 
 export const metadata = meta({
-  title: "MCP Clients: Connect Claude, ChatGPT, Cursor & More",
-  description: "Setup guides for every MCP client: Claude Desktop, claude.ai, Claude Code, ChatGPT, Cursor, Windsurf, Codex, Meta Muse, ZCode and more. One URL for all.",
+  title: "MCP Clients and Setup Guides for AI Tools",
+  description: "Compare MCP clients for chat and coding, including Claude, ChatGPT, Cursor and Codex. Find setup steps, OAuth instructions and remote MCP compatibility.",
   path: "/ai-clients/"
 });
 
 const GROUPS: { id: string; title: string; sub: string }[] = [
   { id: "desktop", title: "Chat assistants", sub: "For reports, questions and everyday work with your data." },
   { id: "editor", title: "Coding agents and editors", sub: "For engineers who want real store, CRM or billing data next to the code." },
-  { id: "personal", title: "Personal agents", sub: "For assistants that run tasks for one person across their tools." }
+  { id: "personal", title: "Personal agents", sub: "Check which apps and account features support a custom remote server before connecting." }
 ];
 
 const FAQ = [
   { q: "What is an MCP client?", a: "The AI app that calls MCP servers: Claude, ChatGPT, Cursor and so on. It reads the list of tools a server offers and decides when to call them while it answers you." },
-  { q: "Does one URL really work in every client?", a: "Yes. Awwtomation exposes a single remote MCP URL with OAuth sign-in. Every client that supports remote servers adds the same URL and shows its own consent screen." },
+  { q: "Which MCP clients can use the Awwtomation URL?", a: "Use a client that supports remote MCP over HTTP and OAuth, such as Claude, Cursor or Codex. Some apps restrict custom servers to specific surfaces, plans or workspace roles. Each guide explains where to set it up." },
   { q: "Which client should I start with?", a: "Claude Desktop or claude.ai for analysis and reports, ChatGPT if your team already works there, and Claude Code or Cursor for engineering work that needs real data." },
-  { q: "Can different clients reach different tools?", a: "Yes. Each client signs in on its own, and you tick which connections it may use. Whether a connection can write is set on the connection itself and per teammate, so read-only stays read-only in every client." }
+  { q: "Can different clients reach different tools?", a: "Yes. Authorize each client separately and choose its connections. The permissions on each connection still apply, including read-only access." },
+  { q: "What’s the difference between a local and remote MCP server?", a: "A local MCP server runs as a process on your computer. A remote MCP server runs behind a URL, so the client reaches it over the internet. Awwtomation hosts a remote server for the business tools you connect." }
 ];
 
 const first = (t: string) => `${t.split(". ")[0].replace(/\.$/, "")}.`;
@@ -30,29 +32,33 @@ export default function ClientsHub() {
 
   return (
     <>
-      <JsonLd data={[faqLd(FAQ), crumbsLd([{ name: "Home", path: "/" }, { name: "AI clients", path: "/ai-clients/" }])]} />
+      <JsonLd data={[
+        crumbsLd([{ name: "Home", path: "/" }, { name: "AI clients", path: "/ai-clients/" }]),
+        faqLd(FAQ),
+        { "@context": "https://schema.org", "@type": "ItemList", name: "MCP client setup guides", itemListElement: all.map((client, index) => ({ "@type": "ListItem", position: index + 1, name: client.name, url: abs(`/ai-clients/${client.slug}/`) })) }
+      ]} />
 
       <section className="hero hero--grid wrap" data-tone="lavender" aria-labelledby="hero-title">
         <div className="head head--split" data-enter="">
           <div>
             <Crumbs items={[{ name: "Home", path: "/" }, { name: "AI clients" }]} />
             <h1 className="h-hero" id="hero-title">
-              Connect your business tools to every AI client
+              MCP clients for your business tools
             </h1>
           </div>
           <div>
-            <p className="lead">Claude, ChatGPT, Cursor, Codex and the rest all speak MCP. Add the Awwtomation URL to any of them and your connected tools come along, with the permissions you set.</p>
+            <p className="lead">Find out how to add a remote Model Context Protocol (MCP) server to Claude, ChatGPT, Cursor, Codex, and other AI clients. Each guide covers the setup, sign-in, and access limits for that client.</p>
             <div className="actions">
               <StartBtn />
-              <Btn href="/setup-guides/" variant="ghost">
-                Read the setup guides
+              <Btn href="#client-guides" variant="ghost">
+                Browse client guides
               </Btn>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="sec wrap" data-tone="paper" aria-label="AI clients">
+      <section className="sec wrap" data-tone="paper" id="client-guides" aria-label="MCP client setup guides">
         <div style={{ display: "grid", gap: "clamp(56px, 6vw, 88px)" }}>
           {groups.map((g) => (
             <div key={g.id} className="split split--aside split--top">
@@ -78,7 +84,22 @@ export default function ClientsHub() {
         </div>
       </section>
 
-      <Faq items={FAQ} title="MCP client questions" tone="fog" />
+      <section className="sec wrap" data-tone="fog" aria-labelledby="pick-client">
+        <div className="split split--aside split--top">
+          <Head id="pick-client" title="Which MCP client fits your work?" />
+          <div className="prose">
+            <p>Start with the app where you already do the work. Check three things before connecting it: support for a remote HTTP server, OAuth sign-in, and whether your account or workspace lets you add a custom server.</p>
+            <ul>
+              <li><strong>Reports and business questions.</strong> Use <Link href="/ai-clients/claude-web/">Claude on the web</Link> for a browser-based setup, <Link href="/ai-clients/claude-desktop/">Claude Desktop</Link> for the desktop app, or <Link href="/ai-clients/chatgpt/">ChatGPT</Link> if your plan and workspace allow custom MCP.</li>
+              <li><strong>Coding and troubleshooting.</strong> Use <Link href="/ai-clients/cursor/">Cursor</Link> for editor settings, <Link href="/ai-clients/claude-code/">Claude Code</Link> for a terminal setup, or <Link href="/ai-clients/codex/">Codex</Link> for a CLI or IDE workflow.</li>
+              <li><strong>A first connection.</strong> Connect one business tool in Awwtomation, add <code>{MCP_URL}</code> to your client and approve access. Ask the client to list the connections it can see before trying a report or an action.</li>
+            </ul>
+            <p>For instructions that start with a specific app, such as Shopify or Google Analytics, <Link href="/setup-guides/">browse the tool setup guides</Link>.</p>
+          </div>
+        </div>
+      </section>
+
+      <Faq items={FAQ} title="MCP client questions" tone="paper" />
       <Close title="Add your tools to the AI you already use" />
     </>
   );

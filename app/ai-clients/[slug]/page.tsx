@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Btn, Close, Crumbs, Head, JsonLd, Mark, Pair, BrandMark, StartBtn, TextLink } from "@/components/ui";
+import { Btn, Close, Crumbs, Faq, Head, JsonLd, Mark, Pair, BrandMark, StartBtn, TextLink } from "@/components/ui";
 import { ClientWindow } from "@/components/blocks";
-import { aiClient, aiClients, featured, guides } from "@/lib/data";
+import { Steps } from "@/components/setup";
+import { aiClient, aiClients, guides, pick } from "@/lib/data";
 import { crumbsLd, meta } from "@/lib/seo";
 
 type P = { params: Promise<{ slug: string }> };
@@ -16,14 +17,20 @@ export async function generateMetadata({ params }: P) {
 }
 
 const GUIDE_KEY: Record<string, string> = { "claude-desktop": "claude", "claude-web": "claude", "claude-connectors": "claude", chatgpt: "chatgpt", "claude-code": "claude-code" };
+const STATUS_LABELS: Record<string, string> = {
+  supported: "Supported",
+  advanced: "Additional requirements",
+  "not-available": "Unavailable",
+  "not-documented": "Unconfirmed",
+};
 
 export default async function ClientPage({ params }: P) {
   const c = aiClient((await params).slug);
   if (!c) notFound();
   const path = `/ai-clients/${c.slug}/`;
-  const tools = featured().slice(0, 4);
-  const related = c.related.map((r) => aiClient(r)).filter(Boolean) as NonNullable<ReturnType<typeof aiClient>>[];
+  const related = c.related.flatMap((slug) => { const client = aiClient(slug); return client ? [client] : []; });
   const clientGuides = guides().filter((g) => g.client === GUIDE_KEY[c.slug]);
+  const tools = pick([...new Set([c.example.server, ...clientGuides.map((g) => g.server), "shopify", "stripe", "hubspot"])]).slice(0, 4);
   const terminal = c.group === "editor";
   const code = c.steps.find((s) => s.code)?.code;
 
@@ -45,13 +52,17 @@ export default async function ClientPage({ params }: P) {
             <p className="lead">{c.heroSub}</p>
             <div className="actions">
               <StartBtn label={`Connect ${c.name}`} />
-              <Btn href={clientGuides.length ? "#guides" : "/mcp-servers/"} variant="ghost">
-                {clientGuides.length ? "See tool guides" : "Browse MCP servers"}
-              </Btn>
+              <Btn href="#setup" variant="ghost">See setup steps</Btn>
             </div>
           </div>
           <div data-enter-late="">
-            {terminal && code ? (
+            {c.setupNote ? (
+              <div className="card">
+                <h2 className="h3">Check compatibility first</h2>
+                <p className="muted">{c.setupNote}</p>
+                <p className="mt-s"><TextLink href="#compatibility">See supported apps and plans</TextLink></p>
+              </div>
+            ) : terminal && code ? (
               <div className="term" style={{ fontSize: "0.86rem", padding: "26px 28px", boxShadow: "var(--shadow-l)", whiteSpace: "pre", lineHeight: 1.75 }} role="img" aria-label={`Adding Awwtomation in ${c.name}`}>
                 <span className="dim">{`# ${code.label}`}</span>
                 {"\n"}
@@ -66,7 +77,52 @@ export default async function ClientPage({ params }: P) {
         </div>
       </section>
 
-      {/* Guides and related */}
+      <section className="sec wrap" data-tone="paper" id="setup" aria-labelledby="setup-title">
+        <div className="split split--aside split--top">
+          <div className="sticky">
+            <Head id="setup-title" title={c.setupTitle} />
+            <p className="lead mt-s">{c.quickAnswer}</p>
+            <p className="mt-s"><TextLink href="#compatibility">Check compatibility and permissions</TextLink></p>
+            {c.documentation && <p className="small mt-s"><Link className="under" href={c.documentation}>Official {c.name} documentation</Link></p>}
+          </div>
+          <Steps steps={c.steps} />
+        </div>
+      </section>
+
+      <section className="sec wrap" data-tone="fog" id="compatibility" aria-labelledby="compatibility-title">
+        <Head id="compatibility-title" title={`${c.name} MCP compatibility`} />
+        <div className="prose mt-l" style={{ maxWidth: "none" }}>
+          <div className="prose-table" role="region" aria-labelledby="compatibility-title" tabIndex={0}>
+            <table>
+              <thead><tr><th scope="col">App or plan</th><th scope="col">Where</th><th scope="col">Availability</th><th scope="col">Access and sign-in</th></tr></thead>
+              <tbody>
+                {c.surfaces.map((s) => (
+                  <tr key={s.name}>
+                    <th scope="row" style={{ background: "transparent" }}>{s.name}</th>
+                    <td>{s.where}</td>
+                    <td>{STATUS_LABELS[s.status] ?? s.status}</td>
+                    <td>{s.auth}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section className="sec wrap" data-tone="paper" aria-labelledby="example-title">
+        <div className="split split--aside split--top">
+          <Head id="example-title" title={c.example.title} />
+          <div className="prose">
+            <p>{c.example.text}</p>
+            <blockquote><p>{c.example.prompt}</p></blockquote>
+            <p><Link href={`/mcp-servers/${c.example.server}/`}>Explore the {tools[0]?.name} MCP server</Link></p>
+            <h3>If the tools do not appear</h3>
+            <p>{c.troubleshooting}</p>
+          </div>
+        </div>
+      </section>
+
       <section className="sec wrap" data-tone="fog" id="guides" aria-labelledby={clientGuides.length ? "guides-title" : "others-title"}>
         {clientGuides.length > 0 && (
           <div style={{ marginBottom: "clamp(56px, 6vw, 88px)" }}>
@@ -101,6 +157,7 @@ export default async function ClientPage({ params }: P) {
         </div>
       </section>
 
+      <Faq items={c.faq} title={`${c.name} MCP questions`} tone="paper" note={false} />
       <Close title={`Add your tools to ${c.name}`} />
     </>
   );

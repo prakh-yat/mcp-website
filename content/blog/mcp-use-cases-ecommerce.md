@@ -1,17 +1,17 @@
 ---
-title: "MCP for Ecommerce: Use Cases and Prompts for Every Team"
-description: "MCP for ecommerce lets Claude or ChatGPT read and update Shopify, email, ads and support tools. Use cases by team, real prompts and what to keep read-only."
-h1: "MCP for Ecommerce: Use Cases and Prompts by Team"
+title: "Shopify AI Workflows: MCP Prompts for Store Teams"
+description: "Use Shopify AI workflows to check stock, review sales and investigate support cases. See MCP prompts that pair Shopify with ads, email and helpdesk data."
+h1: "Shopify AI workflows and MCP prompts for store teams"
 slug: "/blog/mcp-use-cases-ecommerce/"
 category: "Use cases"
-primary_keyword: "mcp for ecommerce"
-secondary_keywords: ["ecommerce mcp", "shopify mcp use cases", "ai for ecommerce operations", "mcp use cases ecommerce"]
+primary_keyword: "shopify ai"
+secondary_keywords: ["shopify ai workflows", "shopify mcp use cases", "ai for shopify store"]
 date: "2026-12-06"
 updated: "2026-12-08"
-summary: "MCP for ecommerce connects an AI client such as Claude or ChatGPT to your store, email, ads, reviews and support tools, so one question can pull from all of them. The best early use cases are read-only: sales briefs, stock checks, catalog audits and customer lookups. Add write access later, one connection at a time."
+summary: "Use Shopify with an AI client such as Claude or ChatGPT to run sales briefs, stock checks, catalog audits and order lookups. Add email, ads or helpdesk data when a workflow needs records from more than one account."
 faq:
-  - q: "What is MCP for ecommerce?"
-    a: "MCP for ecommerce means connecting an AI client such as Claude or ChatGPT to your store platform and the tools around it through the Model Context Protocol. The model can then read orders, products, inventory, campaigns, reviews and tickets, and change them where you allow it. You ask in plain language and the model calls the right tools."
+  - q: "How do Shopify AI workflows use MCP?"
+    a: "The Model Context Protocol connects an AI client such as Claude or ChatGPT to Shopify and other tools. The client can retrieve orders, inventory or customer records when you ask, subject to the permissions you grant."
   - q: "Does Shopify have an official MCP server?"
     a: "Yes. Merchants can use the Shopify connector for Claude or the Shopify plugin for ChatGPT, both with no extra Shopify fee. Developers building shopping agents get separate servers, including Shop MCP and the Storefront and Global Catalog MCP servers, which act for buyers rather than for store staff managing the back office."
   - q: "What can the Shopify connector for Claude not do?"

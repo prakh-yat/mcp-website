@@ -26,10 +26,10 @@ function readTool(slug: string) {
 export default async function IndustryPage({ params }: P) {
   const i = industry((await params).slug);
   if (!i) notFound();
-  const stack = pick(i.servers);
-  const logoOf = (s: string) => stack.find((x) => x.slug === s)?.logo || pick([s])[0]?.logo;
+  const stack = pick([...new Set([...i.servers, ...i.workflows.flatMap((workflow) => workflow.servers)])]);
+  const logoOf = (slug: string) => stack.find((s) => s.slug === slug)?.logo;
   const lead = i.workflows[0];
-  const calls = (lead?.servers || []).map(readTool).filter(Boolean) as { logo: string; name: string; access: string }[];
+  const calls = (lead?.servers ?? []).map(readTool).filter((tool) => tool !== null);
   const claude = aiClient("claude-desktop")!;
 
   return (
@@ -62,7 +62,7 @@ export default async function IndustryPage({ params }: P) {
       <section className="sec wrap" data-tone="fog" aria-labelledby="pain-title">
         <div className="split split--aside">
           <div className="sticky">
-            <Head id="pain-title" title="Where the hours go today" sub="The copy-and-paste work an AI with access to your tools can take over." />
+            <Head id="pain-title" title="Where the hours go today" sub="Recurring checks that pull data from more than one tool." />
           </div>
           <dl className="dl">
             {i.pains.map((p) => (
@@ -79,7 +79,7 @@ export default async function IndustryPage({ params }: P) {
       <section className="sec wrap" data-tone="paper" id="workflows" aria-labelledby="flow-title">
         <div className="split split--aside">
           <div className="sticky">
-            <Head id="flow-title" title={`Workflows ${i.name.toLowerCase()} teams run each week`} sub="Ask in plain language. The assistant calls the tools it needs and answers in one reply." />
+            <Head id="flow-title" title="Example workflows and prompts" sub="Replace the account names and date ranges with your own. Check the sources and any missing data in the reply." />
           </div>
           <div className="prompts">
             {i.workflows.map((w) => (
@@ -98,8 +98,30 @@ export default async function IndustryPage({ params }: P) {
         </div>
       </section>
 
+      <section className="sec wrap" data-tone="fog" aria-label={`${i.name} setup and use cases`}>
+        <div className="split split--aside split--top">
+          <nav className="sticky" aria-label="In this guide">
+            <Head title="In this guide" />
+            <ul className="prose mt-s">
+              {i.sections.map((section) => <li key={section.id}><Link href={`#${section.id}`}>{section.title}</Link></li>)}
+            </ul>
+          </nav>
+          <div className="prose">
+            {i.sections.map((section, index) => (
+              <section className={index ? "mt-l" : undefined} key={section.id} aria-labelledby={section.id}>
+                <h2 id={section.id} style={{ marginTop: index ? undefined : 0 }}>{section.title}</h2>
+                {section.paragraphs.map((paragraph) => <p className="mt-s" key={paragraph}>{paragraph}</p>)}
+                <ul className="mt-s">
+                  {section.links.map((link) => <li key={link.href}><Link href={link.href}>{link.label}</Link></li>)}
+                </ul>
+              </section>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Servers */}
-      <section className="sec wrap" data-tone="fog" aria-labelledby="stack-title">
+      <section className="sec wrap" data-tone="paper" aria-labelledby="stack-title">
         <div className="head--row">
           <Head id="stack-title" title="MCP servers in this playbook" />
           <TextLink href="/mcp-servers/">See every MCP server</TextLink>

@@ -28,7 +28,7 @@ export function IndustriesBento() {
     <section className="sec wrap" data-tone="paper" aria-labelledby="industries-title">
       <div className="head--row">
         <Head id="industries-title" title="AI for the work your business already does" sub="Teams in these industries connect their own accounts once, then ask Claude or ChatGPT questions that cross every tool they run." />
-        <TextLink href="/industries/ecommerce/">See every industry</TextLink>
+        <TextLink href="/industries/">See every industry</TextLink>
       </div>
       <ul className="bento mt-l" role="list">
         {list.map((ind) => {
