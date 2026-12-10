@@ -1,0 +1,291 @@
+{
+  "slug": "assemblyai",
+  "name": "AssemblyAI",
+  "logo": "/connections/assemblyai.svg",
+  "category": "ai",
+  "categoryLabel": "AI, video & design",
+  "color": "#2545d3",
+  "seoTitle": "AssemblyAI MCP Server: Connect AssemblyAI to Claude & ChatGPT",
+  "description": "Hosted AssemblyAI MCP server for Claude and ChatGPT. Transcribe audio, get subtitles, search words and run LLM Gateway.",
+  "h1": "AssemblyAI MCP server",
+  "tagline": "Transcription, subtitles, sentences and paragraphs, word search, PII-redacted audio, LLM Gateway and text to speech.",
+  "heroSub": "Transcribe a recording, pull subtitles, or ask questions about a call, in plain words.",
+  "answer": "Yes, AssemblyAI works with MCP. Connect AssemblyAI to Awwtomation with an API key, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 26 AssemblyAI tools, read-only until you allow writes.",
+  "intro": [
+    "Every AssemblyAI API call (26 tools): transcripts and their sentences, paragraphs, subtitles and word search, redacted audio, uploads, LLM Gateway chat and speech understanding, prompts, temporary tokens and text to speech.",
+    "Product and research teams use it to turn calls and recordings into text they can search and summarise."
+  ],
+  "connectStep": "Paste an API key from the AssemblyAI dashboard and pick a region if your account is in the EU. No developer app or redirect URL.",
+  "boundaryStep": "Transcription is billed per hour of audio, so writes stay off until an owner or admin turns them on.",
+  "stats": {
+    "tools": 26,
+    "read": 11,
+    "write": 15,
+    "groups": 8,
+    "triggers": 0
+  },
+  "groups": [
+    "Dictation",
+    "Files",
+    "Llm Gateway",
+    "Prompts",
+    "Speech",
+    "Sync",
+    "Tokens",
+    "Transcripts"
+  ],
+  "tools": [
+    {
+      "name": "assemblyai_transcribe_dictation",
+      "group": "Dictation",
+      "access": "write",
+      "curated": true,
+      "summary": "Turn a spoken note into clean, ready-to-send text."
+    },
+    {
+      "name": "assemblyai_upload_file",
+      "group": "Files",
+      "access": "write",
+      "curated": true,
+      "summary": "Upload an audio or video file to AssemblyAI and get an upload_url to pass as audio_url to assemblyai_submit_transcription."
+    },
+    {
+      "name": "assemblyai_create_chat_completion",
+      "group": "Llm Gateway",
+      "access": "write",
+      "curated": true,
+      "summary": "Ask a large language model through AssemblyAI's LLM Gateway, which replaced LeMUR."
+    },
+    {
+      "name": "assemblyai_create_decision",
+      "group": "Llm Gateway",
+      "access": "write",
+      "curated": true,
+      "summary": "Answer typed questions about one input with probabilities instead of free text: yes or no (predicate), pick one of several choices (choice), or a score on a sca"
+    },
+    {
+      "name": "assemblyai_list_llm_models",
+      "group": "Llm Gateway",
+      "access": "read",
+      "curated": true,
+      "summary": "List the models the LLM Gateway offers, with id, name, context_length, pricing, the regions each runs in (us, eu, global) and retirement_date."
+    },
+    {
+      "name": "assemblyai_run_speech_understanding",
+      "group": "Llm Gateway",
+      "access": "write",
+      "curated": true,
+      "summary": "Run one speech understanding task on a completed transcript: translate it, name the speakers, reformat dates, phone numbers and emails, summarize it, or list ac"
+    },
+    {
+      "name": "assemblyai_create_prompt",
+      "group": "Prompts",
+      "access": "write",
+      "curated": true,
+      "summary": "Save a chat completions request under a name, so later calls can run it with aai_prompt in assemblyai_create_chat_completion."
+    },
+    {
+      "name": "assemblyai_delete_prompt",
+      "group": "Prompts",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete a saved prompt."
+    },
+    {
+      "name": "assemblyai_get_prompt",
+      "group": "Prompts",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one saved prompt by name: its stored chat completions request and when it was created and updated."
+    },
+    {
+      "name": "assemblyai_update_prompt",
+      "group": "Prompts",
+      "access": "write",
+      "curated": true,
+      "summary": "Replace the request stored under a saved prompt's name."
+    },
+    {
+      "name": "assemblyai_create_speech",
+      "group": "Speech",
+      "access": "write",
+      "curated": true,
+      "summary": "Turn text into speech with an AssemblyAI voice."
+    },
+    {
+      "name": "assemblyai_create_speech_openai",
+      "group": "Speech",
+      "access": "write",
+      "curated": true,
+      "summary": "Turn text into speech using OpenAI's speech request shape (model, input, voice, response_format)."
+    },
+    {
+      "name": "assemblyai_create_speech_with_timings",
+      "group": "Speech",
+      "access": "write",
+      "curated": true,
+      "summary": "Turn text into speech and get the time each word is spoken, for captions or highlighting text during playback."
+    },
+    {
+      "name": "assemblyai_list_tts_openai_models",
+      "group": "Speech",
+      "access": "read",
+      "curated": true,
+      "summary": "List the speech model names the OpenAI-compatible route accepts in this region, one per language (for example assemblyai-tts-en), as an OpenAI model list { obje"
+    },
+    {
+      "name": "assemblyai_list_tts_openrouter_models",
+      "group": "Speech",
+      "access": "read",
+      "curated": true,
+      "summary": "List the speech models in OpenRouter's provider format: one entry per language, named assemblyai-tts-<language code>, with its voices (library slugs such as aai"
+    },
+    {
+      "name": "assemblyai_transcribe_sync",
+      "group": "Sync",
+      "access": "write",
+      "curated": true,
+      "summary": "Transcribe a short recording in one call, with no polling: the text comes back in the same answer, usually within seconds."
+    },
+    {
+      "name": "assemblyai_create_temporary_token",
+      "group": "Tokens",
+      "access": "write",
+      "curated": true,
+      "summary": "Mint a short-lived token that a browser or phone app can use instead of the API key, mostly to open a real-time streaming transcription session (product streami"
+    },
+    {
+      "name": "assemblyai_delete_transcript",
+      "group": "Transcripts",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete a transcript's text and data for good."
+    },
+    {
+      "name": "assemblyai_get_redacted_audio",
+      "group": "Transcripts",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the link to the copy of the audio with personal information beeped out."
+    },
+    {
+      "name": "assemblyai_get_subtitles",
+      "group": "Transcripts",
+      "access": "read",
+      "curated": true,
+      "summary": "Export a completed transcript as captions: SRT or WebVTT."
+    },
+    {
+      "name": "assemblyai_get_transcript",
+      "group": "Transcripts",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one transcript by id, including its status."
+    },
+    {
+      "name": "assemblyai_get_transcript_paragraphs",
+      "group": "Transcripts",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a completed transcript split into paragraphs."
+    },
+    {
+      "name": "assemblyai_get_transcript_sentences",
+      "group": "Transcripts",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a completed transcript split into sentences."
+    },
+    {
+      "name": "assemblyai_list_transcripts",
+      "group": "Transcripts",
+      "access": "read",
+      "curated": true,
+      "summary": "List the transcripts of this key's project, newest first."
+    },
+    {
+      "name": "assemblyai_search_transcript_words",
+      "group": "Transcripts",
+      "access": "read",
+      "curated": true,
+      "summary": "Find where words or phrases are spoken in a completed transcript."
+    },
+    {
+      "name": "assemblyai_submit_transcription",
+      "group": "Transcripts",
+      "access": "write",
+      "curated": true,
+      "summary": "Start transcribing an audio or video file."
+    }
+  ],
+  "triggers": [],
+  "fields": [
+    {
+      "label": "API key",
+      "required": true
+    },
+    {
+      "label": "Region",
+      "required": false
+    }
+  ],
+  "docsUrl": "https://www.assemblyai.com/docs/api-reference/overview",
+  "prompts": [
+    {
+      "prompt": "Transcribe https://example.com/call.mp3 with speaker labels",
+      "tools": [
+        "submit_transcription",
+        "get_transcript"
+      ],
+      "answer": "Done: 18 minutes, 2 speakers, 2,940 words. Speaker A talks 62% of the time."
+    },
+    {
+      "prompt": "Give me SRT subtitles for my last transcript",
+      "tools": [
+        "list_transcripts",
+        "get_subtitles"
+      ],
+      "answer": "214 subtitle blocks, ready to paste into your video editor."
+    },
+    {
+      "prompt": "Where did they mention pricing?",
+      "tools": [
+        "search_transcript_words"
+      ],
+      "answer": "\"pricing\" appears 6 times, first at 04:12 and most at 11:30 to 13:05."
+    },
+    {
+      "prompt": "List this week's transcripts",
+      "tools": [
+        "list_transcripts"
+      ],
+      "answer": "23 transcripts, all completed except one in error (unsupported file)."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for AssemblyAI?",
+      "a": "Yes. Awwtomation hosts a AssemblyAI MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect AssemblyAI to Claude?",
+      "a": "Connect AssemblyAI in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use AssemblyAI with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick AssemblyAI. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in AssemblyAI?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Does it work in the EU?",
+      "a": "Yes. Pick the EU region when you connect to keep data in the EU."
+    },
+    {
+      "q": "Can it transcribe a local file?",
+      "a": "Yes. Upload it first, then transcribe the upload URL."
+    }
+  ]
+}

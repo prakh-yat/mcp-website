@@ -1,0 +1,1059 @@
+{
+  "slug": "langfuse",
+  "name": "Langfuse",
+  "logo": "/connections/langfuse.svg",
+  "category": "developer",
+  "categoryLabel": "Developer tools",
+  "color": "#0a60b5",
+  "seoTitle": "Langfuse MCP Server: Connect Langfuse to Claude & ChatGPT",
+  "description": "Hosted Langfuse MCP server for Claude and ChatGPT. Traces, observations, prompts, datasets, scores, metrics and evals.",
+  "h1": "Langfuse MCP server",
+  "tagline": "Traces and observations, metrics, prompts and labels, datasets and experiments, scores, comments, annotation queues and evaluators.",
+  "heroSub": "Find slow or failing traces, update a prompt, or check eval scores, in plain words.",
+  "answer": "Yes, Langfuse works with MCP. Connect Langfuse to Awwtomation with a public and secret key, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 133 Langfuse tools, read-only until you allow writes.",
+  "intro": [
+    "Every Langfuse public API call (133 tools): traces, observations and sessions, metrics, prompts and version labels, datasets, items and experiments, scores and score configs, comments, annotation queues, evaluators, models and projects.",
+    "LLM app teams use it to debug traces and manage prompts without the Langfuse UI."
+  ],
+  "connectStep": "Paste the public and secret key from Project settings, then API Keys, and pick your region. Works with self-hosted Langfuse too.",
+  "boundaryStep": "Changing prompt labels can change what your app sends in production, so writes stay off until an owner or admin turns them on.",
+  "stats": {
+    "tools": 133,
+    "read": 63,
+    "write": 70,
+    "groups": 24,
+    "triggers": 0
+  },
+  "groups": [
+    "Annotation Queues",
+    "Blob Storage",
+    "Comments",
+    "Dashboards",
+    "Datasets",
+    "Evaluators",
+    "Experiments",
+    "Feedback",
+    "Health",
+    "Ingestion",
+    "Llm Connections",
+    "Media",
+    "Metrics",
+    "Models",
+    "Observations",
+    "Organization",
+    "Projects",
+    "Prompts",
+    "Scim",
+    "Score Configs",
+    "Scores",
+    "Skills",
+    "Topics",
+    "Traces"
+  ],
+  "tools": [
+    {
+      "name": "langfuse_create_annotation_queue_item",
+      "group": "Annotation Queues",
+      "access": "write",
+      "curated": true,
+      "summary": "Adds a trace, observation or session to an annotation queue for review."
+    },
+    {
+      "name": "langfuse_list_annotation_queue_items",
+      "group": "Annotation Queues",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists the items in an annotation queue: id, objectId, objectType (TRACE, OBSERVATION, SESSION), status (PENDING or COMPLETED), completedAt."
+    },
+    {
+      "name": "langfuse_list_annotation_queues",
+      "group": "Annotation Queues",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists annotation queues (human review queues): id, name, description, scoreConfigIds."
+    },
+    {
+      "name": "langfuse_update_annotation_queue_item",
+      "group": "Annotation Queues",
+      "access": "write",
+      "curated": true,
+      "summary": "Marks an annotation queue item done or open again."
+    },
+    {
+      "name": "langfuse_create_annotation_queue",
+      "group": "Annotation Queues",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates an annotation queue for human review."
+    },
+    {
+      "name": "langfuse_create_annotation_queue_assignment",
+      "group": "Annotation Queues",
+      "access": "write",
+      "curated": false,
+      "summary": "Assigns a user to an annotation queue so it shows in their review list."
+    },
+    {
+      "name": "langfuse_delete_annotation_queue_assignment",
+      "group": "Annotation Queues",
+      "access": "write",
+      "curated": false,
+      "summary": "Takes a user off an annotation queue."
+    },
+    {
+      "name": "langfuse_delete_annotation_queue_item",
+      "group": "Annotation Queues",
+      "access": "write",
+      "curated": false,
+      "summary": "Removes an item from an annotation queue."
+    },
+    {
+      "name": "langfuse_get_annotation_queue",
+      "group": "Annotation Queues",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets an annotation queue with its score configs."
+    },
+    {
+      "name": "langfuse_get_annotation_queue_item",
+      "group": "Annotation Queues",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets one annotation queue item with its object and status."
+    },
+    {
+      "name": "langfuse_delete_blob_storage_integration",
+      "group": "Blob Storage",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a scheduled export."
+    },
+    {
+      "name": "langfuse_get_blob_storage_integration_status",
+      "group": "Blob Storage",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets the sync status of an export: last run, next run, last error."
+    },
+    {
+      "name": "langfuse_list_blob_storage_integrations",
+      "group": "Blob Storage",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists the organization's scheduled exports to S3, GCS or Azure Blob Storage, per project, with settings (secrets hidden)."
+    },
+    {
+      "name": "langfuse_upsert_blob_storage_integration",
+      "group": "Blob Storage",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates or updates a project's scheduled export to a storage bucket; Langfuse checks it with a test upload."
+    },
+    {
+      "name": "langfuse_create_comment",
+      "group": "Comments",
+      "access": "write",
+      "curated": true,
+      "summary": "Adds a comment to a trace, observation, session or prompt."
+    },
+    {
+      "name": "langfuse_list_comments",
+      "group": "Comments",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists comments on traces, observations, sessions and prompts: id, objectType, objectId, content, authorUserId, createdAt."
+    },
+    {
+      "name": "langfuse_get_comment",
+      "group": "Comments",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets one comment with its object type, object id, content and author."
+    },
+    {
+      "name": "langfuse_create_dashboard",
+      "group": "Dashboards",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates an empty dashboard."
+    },
+    {
+      "name": "langfuse_create_dashboard_placement",
+      "group": "Dashboards",
+      "access": "write",
+      "curated": false,
+      "summary": "Places a widget on a dashboard: { \"type\": \"widget\", \"widgetId\": \"...\" }, or a Langfuse preset: { \"type\": \"preset\", \"presetId\": \"...\" }."
+    },
+    {
+      "name": "langfuse_create_dashboard_widget",
+      "group": "Dashboards",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a dashboard widget (a saved chart)."
+    },
+    {
+      "name": "langfuse_delete_dashboard",
+      "group": "Dashboards",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a dashboard."
+    },
+    {
+      "name": "langfuse_delete_dashboard_placement",
+      "group": "Dashboards",
+      "access": "write",
+      "curated": false,
+      "summary": "Takes a placement off a dashboard; the widget is kept."
+    },
+    {
+      "name": "langfuse_delete_dashboard_widget",
+      "group": "Dashboards",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a dashboard widget."
+    },
+    {
+      "name": "langfuse_get_dashboard",
+      "group": "Dashboards",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets a dashboard with its placements (which widget sits where on the 12-column grid) and filters."
+    },
+    {
+      "name": "langfuse_get_dashboard_widget",
+      "group": "Dashboards",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets a dashboard widget's chart definition."
+    },
+    {
+      "name": "langfuse_list_dashboard_widgets",
+      "group": "Dashboards",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists dashboard widgets (saved chart definitions)."
+    },
+    {
+      "name": "langfuse_list_dashboards",
+      "group": "Dashboards",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists the project's custom dashboards, most recently updated first: id, name, description, filters."
+    },
+    {
+      "name": "langfuse_update_dashboard",
+      "group": "Dashboards",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a dashboard's name, description, definition or filters."
+    },
+    {
+      "name": "langfuse_update_dashboard_placement",
+      "group": "Dashboards",
+      "access": "write",
+      "curated": false,
+      "summary": "Moves or resizes a placement."
+    },
+    {
+      "name": "langfuse_update_dashboard_widget",
+      "group": "Dashboards",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a dashboard widget."
+    },
+    {
+      "name": "langfuse_create_dataset",
+      "group": "Datasets",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a dataset (a set of test inputs and expected outputs for experiments)."
+    },
+    {
+      "name": "langfuse_create_dataset_item",
+      "group": "Datasets",
+      "access": "write",
+      "curated": true,
+      "summary": "Adds an item to a dataset, or updates it when id is an existing item's id."
+    },
+    {
+      "name": "langfuse_get_dataset",
+      "group": "Datasets",
+      "access": "read",
+      "curated": true,
+      "summary": "Gets a dataset by name, with its id (used as datasetId by the experiment tools), description, metadata and schemas."
+    },
+    {
+      "name": "langfuse_list_dataset_items",
+      "group": "Datasets",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists dataset items: id, datasetName, input, expectedOutput, metadata, status (ACTIVE or ARCHIVED), sourceTraceId, sourceObservationId."
+    },
+    {
+      "name": "langfuse_list_datasets",
+      "group": "Datasets",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists datasets: id, name, description, metadata, inputSchema, expectedOutputSchema, createdAt."
+    },
+    {
+      "name": "langfuse_delete_dataset_item",
+      "group": "Datasets",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a dataset item and its experiment results."
+    },
+    {
+      "name": "langfuse_get_dataset_item",
+      "group": "Datasets",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets one dataset item with input, expectedOutput, metadata, status and source trace."
+    },
+    {
+      "name": "langfuse_get_evaluator",
+      "group": "Evaluators",
+      "access": "read",
+      "curated": true,
+      "summary": "Gets an evaluator with its latest definition (prompt, outputDefinition, modelConfig, variables), version and evaluation rules."
+    },
+    {
+      "name": "langfuse_list_evaluation_rules",
+      "group": "Evaluators",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists evaluation rules (which live observations or traces get evaluated, by which evaluators, how often), newest first, including legacy rules."
+    },
+    {
+      "name": "langfuse_list_evaluators",
+      "group": "Evaluators",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists evaluators (how to score: LLM-as-a-judge prompts, code, or decision models), each with its latest definition, version, variables and the evaluation rules "
+    },
+    {
+      "name": "langfuse_create_evaluation_rule",
+      "group": "Evaluators",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates an evaluation rule that runs evaluators on new data as it arrives."
+    },
+    {
+      "name": "langfuse_create_evaluator",
+      "group": "Evaluators",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates an evaluator at version 1."
+    },
+    {
+      "name": "langfuse_delete_evaluation_rule",
+      "group": "Evaluators",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes an evaluation rule so it stops evaluating new data."
+    },
+    {
+      "name": "langfuse_delete_evaluator",
+      "group": "Evaluators",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes an evaluator with all versions and takes it off every evaluation rule."
+    },
+    {
+      "name": "langfuse_get_evaluation_rule",
+      "group": "Evaluators",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets an evaluation rule with its filter, sampling, target, enabled state and evaluator assignments."
+    },
+    {
+      "name": "langfuse_list_evaluator_versions",
+      "group": "Evaluators",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists an evaluator's past versions, newest first, for history and audit."
+    },
+    {
+      "name": "langfuse_update_evaluation_rule",
+      "group": "Evaluators",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an evaluation rule."
+    },
+    {
+      "name": "langfuse_update_evaluator",
+      "group": "Evaluators",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates an evaluator."
+    },
+    {
+      "name": "langfuse_list_experiment_items",
+      "group": "Experiments",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists the items of experiments: each dataset item's input, output, expected output, trace id, and with fields scores, its scores."
+    },
+    {
+      "name": "langfuse_list_experiments",
+      "group": "Experiments",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists experiments (dataset runs) by latest activity: id, name, datasetId, description, metadata, createdAt, and with fields scores, their run-level scores."
+    },
+    {
+      "name": "langfuse_send_feedback_to_langfuse",
+      "group": "Feedback",
+      "access": "write",
+      "curated": false,
+      "summary": "Sends feedback to the Langfuse team about their docs, API, CLI, skills or MCP tools."
+    },
+    {
+      "name": "langfuse_get_health",
+      "group": "Health",
+      "access": "read",
+      "curated": false,
+      "summary": "Checks that the Langfuse server and its database answer."
+    },
+    {
+      "name": "langfuse_ingest_otel_traces",
+      "group": "Ingestion",
+      "access": "write",
+      "curated": false,
+      "summary": "Sends trace spans in OpenTelemetry OTLP/JSON: the supported way to write traces to Langfuse (the legacy ingestion API is retired)."
+    },
+    {
+      "name": "langfuse_delete_llm_connection",
+      "group": "Llm Connections",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a project LLM connection."
+    },
+    {
+      "name": "langfuse_delete_org_llm_connection",
+      "group": "Llm Connections",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes an organization-level LLM connection; evaluators in projects that relied on it are paused."
+    },
+    {
+      "name": "langfuse_list_llm_connections",
+      "group": "Llm Connections",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists the project's LLM connections (provider API keys Langfuse uses for the playground and LLM-as-a-judge): id, provider, adapter, displaySecretKey (masked), b"
+    },
+    {
+      "name": "langfuse_list_org_llm_connections",
+      "group": "Llm Connections",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists organization-level LLM connections, which projects inherit unless they have their own for the provider."
+    },
+    {
+      "name": "langfuse_upsert_llm_connection",
+      "group": "Llm Connections",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates or updates the project LLM connection named by provider."
+    },
+    {
+      "name": "langfuse_upsert_org_llm_connection",
+      "group": "Llm Connections",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates or updates an organization-level LLM connection, inherited by projects without their own."
+    },
+    {
+      "name": "langfuse_create_media_upload_url",
+      "group": "Media",
+      "access": "write",
+      "curated": false,
+      "summary": "Starts a media upload: registers the file and returns mediaId and a presigned uploadUrl (null when the same file exists already)."
+    },
+    {
+      "name": "langfuse_get_media",
+      "group": "Media",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets a media record (an image, audio file or document attached to a trace or dataset item): contentType, contentLength, uploadedAt and a short-lived url to down"
+    },
+    {
+      "name": "langfuse_update_media",
+      "group": "Media",
+      "access": "write",
+      "curated": false,
+      "summary": "Records the result of a media upload."
+    },
+    {
+      "name": "langfuse_query_metrics",
+      "group": "Metrics",
+      "access": "read",
+      "curated": true,
+      "summary": "Runs an aggregate query in real time: cost, tokens, latency, counts and score averages, grouped by any dimension and over time."
+    },
+    {
+      "name": "langfuse_list_models",
+      "group": "Models",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists model price definitions Langfuse uses to work out cost from token usage: id, modelName, matchPattern (regex on the observation's model), unit, pricingTier"
+    },
+    {
+      "name": "langfuse_create_model",
+      "group": "Models",
+      "access": "write",
+      "curated": false,
+      "summary": "Adds a project model price definition, for a fine-tuned or self-hosted model Langfuse does not price."
+    },
+    {
+      "name": "langfuse_delete_model",
+      "group": "Models",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a project model price definition."
+    },
+    {
+      "name": "langfuse_delete_org_model",
+      "group": "Models",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes an organization model price definition; observations that used it no longer resolve to a model."
+    },
+    {
+      "name": "langfuse_get_model",
+      "group": "Models",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets one model price definition with its pricing tiers."
+    },
+    {
+      "name": "langfuse_get_org_model",
+      "group": "Models",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets one organization or built-in model price definition."
+    },
+    {
+      "name": "langfuse_list_org_models",
+      "group": "Models",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists the organization's model price definitions (they apply to every project without a matching project model)."
+    },
+    {
+      "name": "langfuse_upsert_model",
+      "group": "Models",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates or fully replaces a project model price definition under this id."
+    },
+    {
+      "name": "langfuse_upsert_org_model",
+      "group": "Models",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates or replaces the organization model with this modelName (201 created, 200 replaced; the id stays)."
+    },
+    {
+      "name": "langfuse_list_observations",
+      "group": "Observations",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists observations (spans, generations, events, tool calls) in real time: the way to read traces and sessions."
+    },
+    {
+      "name": "langfuse_delete_org_membership",
+      "group": "Organization",
+      "access": "write",
+      "curated": false,
+      "summary": "Removes a user from the organization, with their project roles."
+    },
+    {
+      "name": "langfuse_delete_project_membership",
+      "group": "Organization",
+      "access": "write",
+      "curated": false,
+      "summary": "Removes a user's project-level role; their organization role still applies."
+    },
+    {
+      "name": "langfuse_get_billable_units",
+      "group": "Organization",
+      "access": "read",
+      "curated": false,
+      "summary": "Billable units (traces, observations, scores) per project and UTC time bucket: the numbers on the organization's Usage tab."
+    },
+    {
+      "name": "langfuse_list_org_api_keys",
+      "group": "Organization",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists the organization-scoped API keys (masked): id, publicKey, displaySecretKey, name, createdAt, expiresAt, lastUsedAt."
+    },
+    {
+      "name": "langfuse_list_org_memberships",
+      "group": "Organization",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists the organization's members: userId, email, name, role (OWNER, ADMIN, MEMBER, VIEWER, NONE)."
+    },
+    {
+      "name": "langfuse_list_org_projects",
+      "group": "Organization",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists every project in the organization: id, name, metadata, retentionDays, createdAt."
+    },
+    {
+      "name": "langfuse_list_project_memberships",
+      "group": "Organization",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists the project-level roles in a project: userId, email, name, role."
+    },
+    {
+      "name": "langfuse_upsert_org_membership",
+      "group": "Organization",
+      "access": "write",
+      "curated": false,
+      "summary": "Sets a user's organization role."
+    },
+    {
+      "name": "langfuse_upsert_project_membership",
+      "group": "Organization",
+      "access": "write",
+      "curated": false,
+      "summary": "Sets a user's role on one project."
+    },
+    {
+      "name": "langfuse_get_current_project",
+      "group": "Projects",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns the project this connection's project key belongs to: id, name, organization { id, name }, metadata and retentionDays."
+    },
+    {
+      "name": "langfuse_create_project",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a project in the organization."
+    },
+    {
+      "name": "langfuse_create_project_api_key",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a project API key."
+    },
+    {
+      "name": "langfuse_delete_project",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a project and all its traces, prompts, datasets and scores, processed in the background (answers 202)."
+    },
+    {
+      "name": "langfuse_delete_project_api_key",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a project API key; apps using it stop working at once."
+    },
+    {
+      "name": "langfuse_list_project_api_keys",
+      "group": "Projects",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists a project's API keys: id, publicKey, displaySecretKey (masked), name, createdAt, expiresAt, lastUsedAt."
+    },
+    {
+      "name": "langfuse_update_project",
+      "group": "Projects",
+      "access": "write",
+      "curated": false,
+      "summary": "Renames a project or changes its retention or metadata."
+    },
+    {
+      "name": "langfuse_create_prompt",
+      "group": "Prompts",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a new version of a prompt (a new prompt when the name is new)."
+    },
+    {
+      "name": "langfuse_get_prompt",
+      "group": "Prompts",
+      "access": "read",
+      "curated": true,
+      "summary": "Gets a prompt version with its text (text prompts) or messages (chat prompts), config, labels, tags, version and commitMessage."
+    },
+    {
+      "name": "langfuse_list_prompts",
+      "group": "Prompts",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists prompts with their latest version, the version labelled production, and shared tags."
+    },
+    {
+      "name": "langfuse_update_prompt_version_labels",
+      "group": "Prompts",
+      "access": "write",
+      "curated": true,
+      "summary": "Moves deployment labels onto a prompt version, for example to promote version 7 to production: { \"newLabels\": [\"production\"] }."
+    },
+    {
+      "name": "langfuse_delete_prompt",
+      "group": "Prompts",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes prompt versions: only the given version, or every version with the given label, or every version of the prompt when neither is passed."
+    },
+    {
+      "name": "langfuse_create_scim_group",
+      "group": "Scim",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a group."
+    },
+    {
+      "name": "langfuse_create_scim_user",
+      "group": "Scim",
+      "access": "write",
+      "curated": false,
+      "summary": "Provisions a user into the organization (role NONE until set)."
+    },
+    {
+      "name": "langfuse_delete_scim_group",
+      "group": "Scim",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a group; its members keep their own roles."
+    },
+    {
+      "name": "langfuse_delete_scim_user",
+      "group": "Scim",
+      "access": "write",
+      "curated": false,
+      "summary": "Removes a user from the organization (their Langfuse account is kept)."
+    },
+    {
+      "name": "langfuse_get_scim_group",
+      "group": "Scim",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets one group with its members."
+    },
+    {
+      "name": "langfuse_get_scim_service_provider_config",
+      "group": "Scim",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns the SCIM 2.0 service provider configuration (what the SCIM endpoint supports)."
+    },
+    {
+      "name": "langfuse_get_scim_user",
+      "group": "Scim",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets one user in SCIM format."
+    },
+    {
+      "name": "langfuse_list_scim_groups",
+      "group": "Scim",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists the organization's groups in SCIM format with members."
+    },
+    {
+      "name": "langfuse_list_scim_resource_types",
+      "group": "Scim",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists the SCIM resource types (User, Group)."
+    },
+    {
+      "name": "langfuse_list_scim_schemas",
+      "group": "Scim",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists the SCIM schemas."
+    },
+    {
+      "name": "langfuse_list_scim_users",
+      "group": "Scim",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists the organization's users in SCIM format: id, userName (email), name, emails, active, roles."
+    },
+    {
+      "name": "langfuse_replace_scim_group",
+      "group": "Scim",
+      "access": "write",
+      "curated": false,
+      "summary": "Replaces a group's displayName, externalId and members; members left out are removed."
+    },
+    {
+      "name": "langfuse_replace_scim_user",
+      "group": "Scim",
+      "access": "write",
+      "curated": false,
+      "summary": "Replaces a user's organization membership."
+    },
+    {
+      "name": "langfuse_update_scim_group",
+      "group": "Scim",
+      "access": "write",
+      "curated": false,
+      "summary": "Changes a group with a SCIM PatchOp: add, remove or replace members, displayName or externalId."
+    },
+    {
+      "name": "langfuse_update_scim_user",
+      "group": "Scim",
+      "access": "write",
+      "curated": false,
+      "summary": "Changes a user's active state or role with a SCIM PatchOp: { \"schemas\": [\"urn:ietf:params:scim:api:messages:2.0:PatchOp\"], \"Operations\": [{ \"op\": \"replace\", \"pa"
+    },
+    {
+      "name": "langfuse_list_score_configs",
+      "group": "Score Configs",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists score configs, the schemas scores can follow: id, name, dataType (NUMERIC, BOOLEAN, CATEGORICAL, TEXT), minValue, maxValue, categories, isArchived, descri"
+    },
+    {
+      "name": "langfuse_create_score_config",
+      "group": "Score Configs",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a score config."
+    },
+    {
+      "name": "langfuse_get_score_config",
+      "group": "Score Configs",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets one score config: name, dataType, range or categories, isArchived, description."
+    },
+    {
+      "name": "langfuse_update_score_config",
+      "group": "Score Configs",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a score config."
+    },
+    {
+      "name": "langfuse_create_scores",
+      "group": "Scores",
+      "access": "write",
+      "curated": true,
+      "summary": "Adds scores to traces, observations, sessions or experiment runs (for example a user's thumbs up, or an LLM judge's rating)."
+    },
+    {
+      "name": "langfuse_list_scores",
+      "group": "Scores",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists scores (evaluations, human annotations, user feedback)."
+    },
+    {
+      "name": "langfuse_delete_score",
+      "group": "Scores",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes one score (trace, observation or session score)."
+    },
+    {
+      "name": "langfuse_create_skill_version",
+      "group": "Skills",
+      "access": "write",
+      "curated": false,
+      "summary": "Saves a new version of a skill (creates the skill when new)."
+    },
+    {
+      "name": "langfuse_delete_skill_version",
+      "group": "Skills",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes one skill version."
+    },
+    {
+      "name": "langfuse_get_skill",
+      "group": "Skills",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets a skill version with its file list."
+    },
+    {
+      "name": "langfuse_get_skill_file_contents",
+      "group": "Skills",
+      "access": "read",
+      "curated": false,
+      "summary": "Reads skill file texts by hash."
+    },
+    {
+      "name": "langfuse_list_skills",
+      "group": "Skills",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists agent skills stored in Langfuse (versioned instruction files for AI agents): name, description, tags, latest version and production version."
+    },
+    {
+      "name": "langfuse_update_skill_tags",
+      "group": "Skills",
+      "access": "write",
+      "curated": false,
+      "summary": "Replaces a skill's tags on every version."
+    },
+    {
+      "name": "langfuse_update_skill_version_labels",
+      "group": "Skills",
+      "access": "write",
+      "curated": false,
+      "summary": "Sets the labels of a skill version, moving them off other versions."
+    },
+    {
+      "name": "langfuse_get_topic",
+      "group": "Topics",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets one topic with its description and trace count in the window."
+    },
+    {
+      "name": "langfuse_get_topic_facet",
+      "group": "Topics",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets one Topics facet."
+    },
+    {
+      "name": "langfuse_get_topic_map",
+      "group": "Topics",
+      "access": "read",
+      "curated": false,
+      "summary": "Gets one topic map (live_<id> or snapshot_<id>) with its trace filter, facets and status."
+    },
+    {
+      "name": "langfuse_list_topic_assignments",
+      "group": "Topics",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists which topic each trace is assigned to per facet (assigned or outlier)."
+    },
+    {
+      "name": "langfuse_list_topic_facets",
+      "group": "Topics",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists Topics facets (the angles traces are clustered on, such as Intent or Issues)."
+    },
+    {
+      "name": "langfuse_list_topic_maps",
+      "group": "Topics",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists topic maps (Topics clusters traces by what users talk about): live maps (live_<id>) and one-off snapshots (snapshot_<id>), with their facets and status."
+    },
+    {
+      "name": "langfuse_list_topic_summaries",
+      "group": "Topics",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists per-trace summaries from a facet's point of view (what each trace is about)."
+    },
+    {
+      "name": "langfuse_list_topics",
+      "group": "Topics",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists the current topics with how many traces each has in the window (default the last 7 days of live maps)."
+    },
+    {
+      "name": "langfuse_delete_trace",
+      "group": "Traces",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes one trace with all its observations and scores."
+    },
+    {
+      "name": "langfuse_delete_traces",
+      "group": "Traces",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes several traces with their observations and scores."
+    }
+  ],
+  "triggers": [],
+  "fields": [
+    {
+      "label": "Public key",
+      "required": true
+    },
+    {
+      "label": "Secret key",
+      "required": true
+    },
+    {
+      "label": "Region",
+      "required": false
+    }
+  ],
+  "docsUrl": "https://api.reference.langfuse.com/",
+  "prompts": [
+    {
+      "prompt": "Which traces failed in the last 24 hours?",
+      "tools": [
+        "list_observations"
+      ],
+      "answer": "37 errors, 30 from the \"summarise\" step (timeout)."
+    },
+    {
+      "prompt": "What did we spend on LLM calls this week?",
+      "tools": [
+        "query_metrics"
+      ],
+      "answer": "US$412, 64% on gpt-4.1."
+    },
+    {
+      "prompt": "Move the \"support-reply\" prompt v12 to production",
+      "tools": [
+        "update_prompt_version_labels"
+      ],
+      "answer": "v12 now carries the production label; v11 keeps \"previous\"."
+    },
+    {
+      "prompt": "How did the last experiment score?",
+      "tools": [
+        "list_experiments",
+        "list_scores"
+      ],
+      "answer": "Accuracy 0.84 (up from 0.79), helpfulness 4.2/5."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Langfuse?",
+      "a": "Yes. Awwtomation hosts a Langfuse MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Langfuse to Claude?",
+      "a": "Connect Langfuse in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Langfuse with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Langfuse. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Langfuse?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Does it work with self-hosted Langfuse?",
+      "a": "Yes. Enter your own address when you connect."
+    },
+    {
+      "q": "Which project does it see?",
+      "a": "The project the keys belong to."
+    }
+  ]
+}

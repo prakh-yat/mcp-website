@@ -1,0 +1,627 @@
+{
+  "slug": "exa",
+  "name": "Exa",
+  "logo": "/connections/exa.svg",
+  "category": "ai",
+  "categoryLabel": "AI, video & design",
+  "color": "#1f40ed",
+  "seoTitle": "Exa MCP Server: Connect Exa to Claude & ChatGPT",
+  "description": "Hosted Exa MCP server for Claude and ChatGPT. Web search, page contents, answers, research agents, Websets and monitors.",
+  "h1": "Exa MCP server",
+  "tagline": "Neural web search, page contents, answers with citations, research agent runs, Websets, enrichments and monitors.",
+  "heroSub": "Search the web with citations, build a list of companies, or watch a topic, in plain words.",
+  "answer": "Yes, Exa works with MCP. Connect Exa to Awwtomation with an API key, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 73 Exa tools, read-only until you allow writes.",
+  "intro": [
+    "Every Exa API call (73 tools): search, contents and answers, agent research runs, Websets with searches, items, enrichments and imports, monitors and their runs, plus team info and credits.",
+    "Researchers and sales teams use it to find companies, people and sources the usual search misses."
+  ],
+  "connectStep": "Paste an API key from the Exa dashboard. Add a Team Management key for team and key tools. No developer app or redirect URL.",
+  "boundaryStep": "Searches and Websets use your Exa credits, so writes stay off until an owner or admin turns them on.",
+  "stats": {
+    "tools": 73,
+    "read": 36,
+    "write": 37,
+    "groups": 16,
+    "triggers": 0
+  },
+  "groups": [
+    "Agent",
+    "Answer",
+    "Api Keys",
+    "Batches",
+    "Contents",
+    "Events",
+    "Imports",
+    "Monitors",
+    "Search",
+    "Team",
+    "Webhooks",
+    "Webset Enrichments",
+    "Webset Items",
+    "Webset Monitors",
+    "Webset Searches",
+    "Websets"
+  ],
+  "tools": [
+    {
+      "name": "exa_create_agent_run",
+      "group": "Agent",
+      "access": "write",
+      "curated": true,
+      "summary": "Starts an Exa Agent run: an asynchronous research agent for deep research, list building and enrichment that returns cited, optionally structured, results."
+    },
+    {
+      "name": "exa_get_agent_run",
+      "group": "Agent",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns one Agent run: status (queued, running, completed, failed, cancelled), stopReason, output (text, structured, grounding with citations), error, usage and"
+    },
+    {
+      "name": "exa_list_agent_runs",
+      "group": "Agent",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists the team's Exa Agent runs, newest first: id (agent_run_...), status (queued, running, completed, failed, cancelled), stopReason, createdAt, completedAt, t"
+    },
+    {
+      "name": "exa_stop_agent_run",
+      "group": "Agent",
+      "access": "write",
+      "curated": true,
+      "summary": "Stops a running Agent run early and keeps the results gathered so far (high, xhigh and ultra effort only)."
+    },
+    {
+      "name": "exa_cancel_agent_run",
+      "group": "Agent",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancels a queued or running Agent run straight away and returns no results."
+    },
+    {
+      "name": "exa_delete_agent_run",
+      "group": "Agent",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a stored Agent run and its output."
+    },
+    {
+      "name": "exa_list_agent_run_events",
+      "group": "Agent",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists the stored progress events of an Agent run (searches made, pages read, status changes), oldest first."
+    },
+    {
+      "name": "exa_answer",
+      "group": "Answer",
+      "access": "read",
+      "curated": true,
+      "summary": "Answers a question from a live Exa web search, with citations."
+    },
+    {
+      "name": "exa_create_api_key",
+      "group": "Api Keys",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates an API key for the team."
+    },
+    {
+      "name": "exa_delete_api_key",
+      "group": "Api Keys",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes an API key: anything still using it stops working at once."
+    },
+    {
+      "name": "exa_get_api_key",
+      "group": "Api Keys",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns one API key's details: publicId, name, rateLimit, budgetCents, createdAt."
+    },
+    {
+      "name": "exa_get_api_key_usage",
+      "group": "Api Keys",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns what one API key cost over a period, in total and by price line."
+    },
+    {
+      "name": "exa_list_api_keys",
+      "group": "Api Keys",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists the team's API keys: publicId, name, rateLimit, budgetCents, createdAt, and the last characters of each key (never the full secret)."
+    },
+    {
+      "name": "exa_revoke_previous_api_key_secret",
+      "group": "Api Keys",
+      "access": "write",
+      "curated": false,
+      "summary": "Ends a rotation's grace period early: the previous secret stops working now, the current one is unaffected."
+    },
+    {
+      "name": "exa_rotate_api_key",
+      "group": "Api Keys",
+      "access": "write",
+      "curated": false,
+      "summary": "Gives an API key a new secret and returns it (shown once: hand it to the user)."
+    },
+    {
+      "name": "exa_update_api_key",
+      "group": "Api Keys",
+      "access": "write",
+      "curated": false,
+      "summary": "Changes an API key's name, rateLimit (requests per second) or budgetCents (null removes the budget)."
+    },
+    {
+      "name": "exa_cancel_batch",
+      "group": "Batches",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancels a running batch: it stops starting new requests and finishes the ones in flight, then becomes cancelled."
+    },
+    {
+      "name": "exa_create_batch",
+      "group": "Batches",
+      "access": "write",
+      "curated": false,
+      "summary": "Queues many Exa search or Agent requests to run asynchronously."
+    },
+    {
+      "name": "exa_delete_batch",
+      "group": "Batches",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a finished batch (completed, cancelled or expired) and its results."
+    },
+    {
+      "name": "exa_get_batch",
+      "group": "Batches",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns one batch: status, requestCounts (total, completed, failed), createdAt, expiresAt, endedAt, and resultsUrl, a download link to the results keyed by cust"
+    },
+    {
+      "name": "exa_list_batches",
+      "group": "Batches",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists the team's batches, newest first: id, status (in_progress, completed, cancelling, cancelled, expired), requestCounts, createdAt, expiresAt, endedAt, resul"
+    },
+    {
+      "name": "exa_get_contents",
+      "group": "Contents",
+      "access": "read",
+      "curated": true,
+      "summary": "Fetches clean page contents for known URLs: text, highlights, summaries, links and images."
+    },
+    {
+      "name": "exa_get_event",
+      "group": "Events",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns one Websets event with its data."
+    },
+    {
+      "name": "exa_list_events",
+      "group": "Events",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists Websets events, newest first: id, type (webset.created, webset.idle, webset.search.completed, webset.item.created, webset.item.enriched, import.completed,"
+    },
+    {
+      "name": "exa_create_import",
+      "group": "Imports",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates an import from your own list, so a Webset can enrich it (import), search within it (scope) or leave its entries out (exclude)."
+    },
+    {
+      "name": "exa_delete_import",
+      "group": "Imports",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes an import."
+    },
+    {
+      "name": "exa_get_import",
+      "group": "Imports",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns one import: status, count, entity, format, title, failedReason, uploadUrl and uploadValidUntil while the upload is still open."
+    },
+    {
+      "name": "exa_list_imports",
+      "group": "Imports",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists the team's imports (CSV lists of your own companies, people or URLs uploaded for Websets): id, title, status (pending, processing, completed, failed), for"
+    },
+    {
+      "name": "exa_update_import",
+      "group": "Imports",
+      "access": "write",
+      "curated": false,
+      "summary": "Renames an import or replaces its metadata."
+    },
+    {
+      "name": "exa_create_monitor",
+      "group": "Monitors",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a search monitor: an Exa search that runs on a schedule and posts only new results to your webhook."
+    },
+    {
+      "name": "exa_get_monitor",
+      "group": "Monitors",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns one search monitor: id, name, status, search, trigger, outputSchema, webhook, metadata, nextRunAt and timestamps."
+    },
+    {
+      "name": "exa_get_monitor_run",
+      "group": "Monitors",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns one search monitor run, with its full output (the new results and the text or structured summary) once completed."
+    },
+    {
+      "name": "exa_list_monitor_runs",
+      "group": "Monitors",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists a search monitor's runs, newest first: id, status (pending, running, completed, failed, cancelled), output, failReason, startedAt, completedAt and duratio"
+    },
+    {
+      "name": "exa_list_monitors",
+      "group": "Monitors",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists the team's search monitors (scheduled searches that send new results to a webhook): id, name, status (active, paused, disabled), search, trigger, outputSc"
+    },
+    {
+      "name": "exa_trigger_monitor",
+      "group": "Monitors",
+      "access": "write",
+      "curated": true,
+      "summary": "Runs a search monitor now, outside its schedule (active or paused monitors)."
+    },
+    {
+      "name": "exa_update_monitor",
+      "group": "Monitors",
+      "access": "write",
+      "curated": true,
+      "summary": "Changes a search monitor."
+    },
+    {
+      "name": "exa_batch_update_monitors",
+      "group": "Monitors",
+      "access": "write",
+      "curated": false,
+      "summary": "Pauses, unpauses or deletes every search monitor that matches a filter."
+    },
+    {
+      "name": "exa_delete_monitor",
+      "group": "Monitors",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a search monitor so it stops running and posting."
+    },
+    {
+      "name": "exa_search",
+      "group": "Search",
+      "access": "read",
+      "curated": true,
+      "summary": "Searches the web with Exa and returns ranked pages, optionally with their contents."
+    },
+    {
+      "name": "exa_find_similar",
+      "group": "Search",
+      "access": "read",
+      "curated": false,
+      "summary": "Deprecated by Exa: prefer exa_search with a query that describes the source page (fetch it with exa_get_contents first if you need its text)."
+    },
+    {
+      "name": "exa_get_team_credits",
+      "group": "Team",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns the team's remaining prepaid credit in USD (credits_usd) and credits that expire (expiring_credits with amount_usd and expires_at)."
+    },
+    {
+      "name": "exa_get_team_info",
+      "group": "Team",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns the team this API key belongs to: id, name, current Websets concurrency (active and queued requests) and its limits (maxConcurrent, maxQueued; null mean"
+    },
+    {
+      "name": "exa_create_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a webhook that posts Websets events to a URL as they happen."
+    },
+    {
+      "name": "exa_delete_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a webhook: it becomes inactive and deliveries stop."
+    },
+    {
+      "name": "exa_get_webhook",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns one webhook: url, events, status and metadata."
+    },
+    {
+      "name": "exa_list_webhook_attempts",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists a webhook's delivery attempts, newest first: event type, url, successful, responseStatusCode, responseBody, attempt number and attemptedAt."
+    },
+    {
+      "name": "exa_list_webhooks",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists the team's active Websets webhooks: id, url, events, status and metadata (never the signing secret)."
+    },
+    {
+      "name": "exa_update_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Changes a webhook's url, events or metadata; fields left out stay."
+    },
+    {
+      "name": "exa_create_webset_enrichment",
+      "group": "Webset Enrichments",
+      "access": "write",
+      "curated": true,
+      "summary": "Adds an enrichment to a Webset: a column Exa fills in for every item by researching it."
+    },
+    {
+      "name": "exa_cancel_webset_enrichment",
+      "group": "Webset Enrichments",
+      "access": "write",
+      "curated": false,
+      "summary": "Stops a running enrichment."
+    },
+    {
+      "name": "exa_delete_webset_enrichment",
+      "group": "Webset Enrichments",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes an enrichment: running work stops and its results disappear from every item."
+    },
+    {
+      "name": "exa_get_webset_enrichment",
+      "group": "Webset Enrichments",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns one enrichment of a Webset: status (pending, running, completed, canceled), title, description, format, options and instructions."
+    },
+    {
+      "name": "exa_update_webset_enrichment",
+      "group": "Webset Enrichments",
+      "access": "write",
+      "curated": false,
+      "summary": "Changes an enrichment: description, format, options or metadata."
+    },
+    {
+      "name": "exa_get_webset_item",
+      "group": "Webset Items",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns one Webset item with its properties, evaluations and enrichment results."
+    },
+    {
+      "name": "exa_list_webset_items",
+      "group": "Webset Items",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists the items in a Webset: id, source, properties (the entity: for a company name, url, description, location, employees; for a person name, position, company"
+    },
+    {
+      "name": "exa_delete_webset_item",
+      "group": "Webset Items",
+      "access": "write",
+      "curated": false,
+      "summary": "Removes one item from a Webset and cancels its enrichment."
+    },
+    {
+      "name": "exa_create_webset_monitor",
+      "group": "Webset Monitors",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a Webset monitor that looks for new items for a Webset on a schedule."
+    },
+    {
+      "name": "exa_delete_webset_monitor",
+      "group": "Webset Monitors",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a Webset monitor; the Webset and its items stay."
+    },
+    {
+      "name": "exa_get_webset_monitor",
+      "group": "Webset Monitors",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns one Webset monitor: websetId, status, cadence, behavior, nextRunAt, lastRun and metadata."
+    },
+    {
+      "name": "exa_get_webset_monitor_run",
+      "group": "Webset Monitors",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns one Webset monitor run."
+    },
+    {
+      "name": "exa_list_webset_monitor_runs",
+      "group": "Webset Monitors",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists a Webset monitor's runs: id, status (created, running, completed, canceled, failed), type, completedAt and failedReason."
+    },
+    {
+      "name": "exa_list_webset_monitors",
+      "group": "Webset Monitors",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists Webset monitors (schedules that search for new items for a Webset): id, websetId, status (enabled, disabled), cadence (cron, timezone), behavior, nextRunA"
+    },
+    {
+      "name": "exa_update_webset_monitor",
+      "group": "Webset Monitors",
+      "access": "write",
+      "curated": false,
+      "summary": "Changes a Webset monitor: status (enabled or disabled), cadence ({ cron, timezone }), behavior, metadata."
+    },
+    {
+      "name": "exa_create_webset_search",
+      "group": "Webset Searches",
+      "access": "write",
+      "curated": true,
+      "summary": "Runs another search inside an existing Webset to find more items or re-check the ones it has."
+    },
+    {
+      "name": "exa_cancel_webset_search",
+      "group": "Webset Searches",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancels one running Webset search; items already found stay."
+    },
+    {
+      "name": "exa_get_webset_search",
+      "group": "Webset Searches",
+      "access": "read",
+      "curated": false,
+      "summary": "Returns one Webset search: status (created, running, completed, canceled), query, entity, criteria, count, progress (found, analyzed, completion), recall and ti"
+    },
+    {
+      "name": "exa_cancel_webset",
+      "group": "Websets",
+      "access": "write",
+      "curated": true,
+      "summary": "Stops every running search and enrichment on a Webset; it becomes idle and keeps the items found so far."
+    },
+    {
+      "name": "exa_create_webset",
+      "group": "Websets",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a Webset and starts filling it."
+    },
+    {
+      "name": "exa_get_webset",
+      "group": "Websets",
+      "access": "read",
+      "curated": true,
+      "summary": "Returns one Webset with its status (idle when finished), searches (with progress), imports, enrichments and monitors."
+    },
+    {
+      "name": "exa_list_websets",
+      "group": "Websets",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists the team's Websets (verified, enriched lists of companies, people, articles or papers built from the web): id, externalId, title, status (idle, pending, r"
+    },
+    {
+      "name": "exa_preview_webset",
+      "group": "Websets",
+      "access": "read",
+      "curated": true,
+      "summary": "Shows how Exa would read a Webset query before you spend anything: the detected entity type and the criteria it would check, and with query search true a few sa"
+    },
+    {
+      "name": "exa_delete_webset",
+      "group": "Websets",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a Webset and all its items and enrichment results."
+    },
+    {
+      "name": "exa_update_webset",
+      "group": "Websets",
+      "access": "write",
+      "curated": false,
+      "summary": "Renames a Webset or replaces its metadata."
+    }
+  ],
+  "triggers": [],
+  "fields": [
+    {
+      "label": "API key",
+      "required": true
+    },
+    {
+      "label": "Team Management key",
+      "required": false
+    }
+  ],
+  "docsUrl": "https://docs.exa.ai/reference/getting-started",
+  "prompts": [
+    {
+      "prompt": "Find recent articles on MCP security",
+      "tools": [
+        "search"
+      ],
+      "answer": "10 results from the last 30 days, with links and short summaries."
+    },
+    {
+      "prompt": "Build a list of Australian fintech startups that raised a Series A",
+      "tools": [
+        "create_webset",
+        "list_webset_items"
+      ],
+      "answer": "Webset started; 38 companies so far, with funding source links."
+    },
+    {
+      "prompt": "What does this page say about pricing?",
+      "tools": [
+        "get_contents"
+      ],
+      "answer": "Three plans: Starter $29, Team $99, Enterprise custom."
+    },
+    {
+      "prompt": "How many credits does my team have?",
+      "tools": [
+        "get_team_credits"
+      ],
+      "answer": "42,800 credits left this month."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Exa?",
+      "a": "Yes. Awwtomation hosts a Exa MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Exa to Claude?",
+      "a": "Connect Exa in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Exa with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Exa. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Exa?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "How is it different from Tavily?",
+      "a": "Exa adds Websets for building lists and monitors that re-run searches on a schedule."
+    },
+    {
+      "q": "Are results cited?",
+      "a": "Yes. Every result and answer carries source links."
+    }
+  ]
+}

@@ -1,0 +1,709 @@
+{
+  "slug": "ideogram",
+  "name": "Ideogram",
+  "logo": "/connections/ideogram.svg",
+  "category": "ai",
+  "categoryLabel": "AI, video & design",
+  "color": "#000000",
+  "seoTitle": "Ideogram MCP Server: Connect Ideogram to Claude & ChatGPT",
+  "description": "Hosted Ideogram MCP server for Claude and ChatGPT. Generate, edit, remix and upscale images, with text that reads right.",
+  "h1": "Ideogram MCP server",
+  "tagline": "Image generation, edit, remix, reframe and replace background, upscale, describe, SVG and vectorise, ad resizing and video.",
+  "heroSub": "Make a poster with readable text, remove a background, or resize an ad, in plain words.",
+  "answer": "Yes, Ideogram works with MCP. Connect Ideogram to Awwtomation with an API key, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 86 Ideogram tools, read-only until you allow writes.",
+  "intro": [
+    "Every Ideogram API call (86 tools): generation across Ideogram 3 and 4.x, transparent images, characters, edit, remix, reframe, inpaint and background replacement, object and background removal, upscale, describe, magic prompt, SVG and vectorise, layered designs, ad resizing, video, custom models and usage.",
+    "Designers and marketers use it for images with text that is spelled correctly."
+  ],
+  "connectStep": "Paste an API key from the Ideogram API settings. No developer app or redirect URL.",
+  "boundaryStep": "Generations and model calls use your account's credits, so writes stay off until an owner or admin turns them on.",
+  "stats": {
+    "tools": 86,
+    "read": 9,
+    "write": 77,
+    "groups": 12,
+    "triggers": 0
+  },
+  "groups": [
+    "Account",
+    "Background",
+    "Custom Models",
+    "Describe",
+    "Design",
+    "Edit",
+    "Generate",
+    "Generations",
+    "Svg",
+    "Tools",
+    "Upscale",
+    "Video"
+  ],
+  "tools": [
+    {
+      "name": "ideogram_get_usage",
+      "group": "Account",
+      "access": "read",
+      "curated": true,
+      "summary": "Read billed usage and spend as time buckets."
+    },
+    {
+      "name": "ideogram_list_api_keys",
+      "group": "Account",
+      "access": "read",
+      "curated": true,
+      "summary": "List the workspace's API keys, newest first: api_key_id, the first 4 characters, status, label, who made it and when."
+    },
+    {
+      "name": "ideogram_list_invoices",
+      "group": "Account",
+      "access": "read",
+      "curated": true,
+      "summary": "List the workspace's invoices: period, issued and paid times, status, total as a decimal string in currency_code, and line items."
+    },
+    {
+      "name": "ideogram_remove_background",
+      "group": "Background",
+      "access": "write",
+      "curated": true,
+      "summary": "Cut the subject out of an image and return a PNG with a transparent background."
+    },
+    {
+      "name": "ideogram_remove_object",
+      "group": "Background",
+      "access": "write",
+      "curated": true,
+      "summary": "Erase an object from an image and fill the space."
+    },
+    {
+      "name": "ideogram_replace_background_ideogram_3",
+      "group": "Background",
+      "access": "write",
+      "curated": true,
+      "summary": "Put a new background behind the subject of an image, described in words, with Ideogram 3.0."
+    },
+    {
+      "name": "ideogram_replace_background_gpt_image_2",
+      "group": "Background",
+      "access": "write",
+      "curated": false,
+      "summary": "Put a new background behind the subject of an image, described in words, with GPT Image 2."
+    },
+    {
+      "name": "ideogram_replace_background_ideogram_4_5",
+      "group": "Background",
+      "access": "write",
+      "curated": false,
+      "summary": "Put a new background behind the subject of an image, matched to a photo of the setting, with Ideogram 4.5."
+    },
+    {
+      "name": "ideogram_list_custom_models",
+      "group": "Custom Models",
+      "access": "read",
+      "curated": true,
+      "summary": "List the custom models you own or that are shared with your organization: model_id, name, status, custom_model_uri (what the custom model tools take), dataset_i"
+    },
+    {
+      "name": "ideogram_list_datasets",
+      "group": "Custom Models",
+      "access": "read",
+      "curated": true,
+      "summary": "List your training datasets, most recently updated first."
+    },
+    {
+      "name": "ideogram_create_dataset",
+      "group": "Custom Models",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an empty training dataset for a custom model."
+    },
+    {
+      "name": "ideogram_get_custom_model",
+      "group": "Custom Models",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one custom model: status (TRAINING until done, then COMPLETED), custom_model_uri, dataset_id and is_available_for_generation."
+    },
+    {
+      "name": "ideogram_get_dataset",
+      "group": "Custom Models",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one dataset: its files, file_count and the custom_model_ids trained from it."
+    },
+    {
+      "name": "ideogram_train_custom_model",
+      "group": "Custom Models",
+      "access": "write",
+      "curated": false,
+      "summary": "Start training a custom Ideogram 3.0 model from a dataset of 15 to 100 images."
+    },
+    {
+      "name": "ideogram_upload_dataset_assets",
+      "group": "Custom Models",
+      "access": "write",
+      "curated": false,
+      "summary": "Add training images to a dataset."
+    },
+    {
+      "name": "ideogram_create_magic_prompt",
+      "group": "Describe",
+      "access": "write",
+      "curated": true,
+      "summary": "Turn a short prompt into a detailed structured Ideogram 4.0 prompt without making an image."
+    },
+    {
+      "name": "ideogram_describe_image_ideogram_4",
+      "group": "Describe",
+      "access": "write",
+      "curated": true,
+      "summary": "Describe an image as a structured Ideogram 4.0 JSON prompt, ready to pass as prompt to the Ideogram 4 generate tools."
+    },
+    {
+      "name": "ideogram_describe_image_ideogram_3",
+      "group": "Describe",
+      "access": "write",
+      "curated": false,
+      "summary": "Describe an image in plain words with Ideogram 3.0."
+    },
+    {
+      "name": "ideogram_layerize_design",
+      "group": "Design",
+      "access": "write",
+      "curated": true,
+      "summary": "Split a flat design into editable layers: the text as text blocks with fonts, and the picture without the text."
+    },
+    {
+      "name": "ideogram_get_layerize_html",
+      "group": "Design",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a layerized design as an HTML page with live text, for editing in a browser or a design tool."
+    },
+    {
+      "name": "ideogram_layerize_logos",
+      "group": "Design",
+      "access": "write",
+      "curated": false,
+      "summary": "Find given logos in a flat design, remove them, and return the cleaned image with where each logo was."
+    },
+    {
+      "name": "ideogram_inpaint_image_ideogram_3",
+      "group": "Edit",
+      "access": "write",
+      "curated": true,
+      "summary": "Repaint part of an image with Ideogram 3.0."
+    },
+    {
+      "name": "ideogram_precise_edit_ideogram_4_6",
+      "group": "Edit",
+      "access": "write",
+      "curated": true,
+      "summary": "Change only what you describe in an image and keep the rest, with Ideogram 4.6."
+    },
+    {
+      "name": "ideogram_reframe_image_ideogram_3",
+      "group": "Edit",
+      "access": "write",
+      "curated": true,
+      "summary": "Extend an image to a new size, filling in the new space, with Ideogram 3.0."
+    },
+    {
+      "name": "ideogram_remix_image",
+      "group": "Edit",
+      "access": "write",
+      "curated": true,
+      "summary": "Make a new version of an image guided by a prompt, with the model Ideogram picks."
+    },
+    {
+      "name": "ideogram_remix_image_ideogram_4_6",
+      "group": "Edit",
+      "access": "write",
+      "curated": true,
+      "summary": "Make a new version of an image guided by a prompt, with Ideogram 4.6."
+    },
+    {
+      "name": "ideogram_inpaint_character_image_ideogram_3",
+      "group": "Edit",
+      "access": "write",
+      "curated": false,
+      "summary": "Repaint part of an image with a consistent character, with Ideogram 3.0."
+    },
+    {
+      "name": "ideogram_inpaint_image_ideogram_3_custom_model",
+      "group": "Edit",
+      "access": "write",
+      "curated": false,
+      "summary": "Repaint part of an image with a custom Ideogram 3.0 model."
+    },
+    {
+      "name": "ideogram_precise_edit_ideogram_4_5",
+      "group": "Edit",
+      "access": "write",
+      "curated": false,
+      "summary": "Change only what you describe in an image and keep the rest, with Ideogram 4.5."
+    },
+    {
+      "name": "ideogram_reframe_image_nano_banana_2",
+      "group": "Edit",
+      "access": "write",
+      "curated": false,
+      "summary": "Extend an image to a new aspect ratio with Nano Banana 2."
+    },
+    {
+      "name": "ideogram_remix_character_image_ideogram_3",
+      "group": "Edit",
+      "access": "write",
+      "curated": false,
+      "summary": "Remix an image while putting in a consistent character, with Ideogram 3.0."
+    },
+    {
+      "name": "ideogram_remix_image_ideogram_2",
+      "group": "Edit",
+      "access": "write",
+      "curated": false,
+      "summary": "Remix an image with Ideogram 2.0."
+    },
+    {
+      "name": "ideogram_remix_image_ideogram_2a",
+      "group": "Edit",
+      "access": "write",
+      "curated": false,
+      "summary": "Remix an image with Ideogram 2a."
+    },
+    {
+      "name": "ideogram_remix_image_ideogram_3",
+      "group": "Edit",
+      "access": "write",
+      "curated": false,
+      "summary": "Make a new version of an image guided by a prompt, with Ideogram 3.0 and its style controls."
+    },
+    {
+      "name": "ideogram_remix_image_ideogram_3_custom_model",
+      "group": "Edit",
+      "access": "write",
+      "curated": false,
+      "summary": "Remix an image with a custom Ideogram 3.0 model."
+    },
+    {
+      "name": "ideogram_remix_image_ideogram_4",
+      "group": "Edit",
+      "access": "write",
+      "curated": false,
+      "summary": "Make a new version of an image guided by a prompt, with Ideogram 4.0."
+    },
+    {
+      "name": "ideogram_remix_image_ideogram_4_5",
+      "group": "Edit",
+      "access": "write",
+      "curated": false,
+      "summary": "Make a new version of an image guided by a prompt, with Ideogram 4.5."
+    },
+    {
+      "name": "ideogram_generate_character_image_ideogram_3",
+      "group": "Generate",
+      "access": "write",
+      "curated": true,
+      "summary": "Make images that keep the same character, from a reference photo of that character, with Ideogram 3.0."
+    },
+    {
+      "name": "ideogram_generate_image",
+      "group": "Generate",
+      "access": "write",
+      "curated": true,
+      "summary": "Make images from a prompt with the model Ideogram picks for the request."
+    },
+    {
+      "name": "ideogram_generate_image_ideogram_3",
+      "group": "Generate",
+      "access": "write",
+      "curated": true,
+      "summary": "Make images with Ideogram 3.0, the model with style controls."
+    },
+    {
+      "name": "ideogram_generate_image_ideogram_3_custom_model",
+      "group": "Generate",
+      "access": "write",
+      "curated": true,
+      "summary": "Make images with a custom Ideogram 3.0 model, the kind ideogram_train_custom_model trains."
+    },
+    {
+      "name": "ideogram_generate_image_ideogram_4_5",
+      "group": "Generate",
+      "access": "write",
+      "curated": true,
+      "summary": "Make images with Ideogram 4.5."
+    },
+    {
+      "name": "ideogram_generate_image_ideogram_4_6",
+      "group": "Generate",
+      "access": "write",
+      "curated": true,
+      "summary": "Make images with Ideogram 4.6, Ideogram's newest model, strong on text in images."
+    },
+    {
+      "name": "ideogram_generate_transparent_image_ideogram_4",
+      "group": "Generate",
+      "access": "write",
+      "curated": true,
+      "summary": "Make PNG images with a transparent background with Ideogram 4.0, for logos, stickers and cut-out products."
+    },
+    {
+      "name": "ideogram_generate_image_gpt_image_2",
+      "group": "Generate",
+      "access": "write",
+      "curated": false,
+      "summary": "Make or edit images with GPT Image 2 through Ideogram."
+    },
+    {
+      "name": "ideogram_generate_image_gpt_image_2_5_flare",
+      "group": "Generate",
+      "access": "write",
+      "curated": false,
+      "summary": "Make or edit images with GPT Image 2.5 Flare through Ideogram."
+    },
+    {
+      "name": "ideogram_generate_image_gpt_image_2_5_sunburst",
+      "group": "Generate",
+      "access": "write",
+      "curated": false,
+      "summary": "Make or edit images with GPT Image 2.5 Sunburst through Ideogram."
+    },
+    {
+      "name": "ideogram_generate_image_ideogram_2",
+      "group": "Generate",
+      "access": "write",
+      "curated": false,
+      "summary": "Make images with Ideogram 2.0, an older model."
+    },
+    {
+      "name": "ideogram_generate_image_ideogram_2a",
+      "group": "Generate",
+      "access": "write",
+      "curated": false,
+      "summary": "Make images with Ideogram 2a, a fast older model."
+    },
+    {
+      "name": "ideogram_generate_image_ideogram_4",
+      "group": "Generate",
+      "access": "write",
+      "curated": false,
+      "summary": "Make images with Ideogram 4.0."
+    },
+    {
+      "name": "ideogram_generate_image_ideogram_4_custom_model",
+      "group": "Generate",
+      "access": "write",
+      "curated": false,
+      "summary": "Make images with a custom Ideogram 4.0 model your workspace can use."
+    },
+    {
+      "name": "ideogram_generate_image_nano_banana_2",
+      "group": "Generate",
+      "access": "write",
+      "curated": false,
+      "summary": "Make or edit images with Nano Banana 2 (Google) through Ideogram."
+    },
+    {
+      "name": "ideogram_generate_image_nano_banana_2_1",
+      "group": "Generate",
+      "access": "write",
+      "curated": false,
+      "summary": "Make or edit images with Nano Banana 2.1 (Google) through Ideogram."
+    },
+    {
+      "name": "ideogram_generate_image_nano_banana_pro",
+      "group": "Generate",
+      "access": "write",
+      "curated": false,
+      "summary": "Make or edit images with Nano Banana Pro (Google) through Ideogram."
+    },
+    {
+      "name": "ideogram_generate_image_p_image_ideogram",
+      "group": "Generate",
+      "access": "write",
+      "curated": false,
+      "summary": "Make images with P-Image Ideogram, a fast low-cost model."
+    },
+    {
+      "name": "ideogram_generate_image_z_image",
+      "group": "Generate",
+      "access": "write",
+      "curated": false,
+      "summary": "Make images with Z-Image through Ideogram."
+    },
+    {
+      "name": "ideogram_generate_transparent_image_ideogram_3",
+      "group": "Generate",
+      "access": "write",
+      "curated": false,
+      "summary": "Make PNG images with a transparent background with Ideogram 3.0."
+    },
+    {
+      "name": "ideogram_get_generation",
+      "group": "Generations",
+      "access": "read",
+      "curated": true,
+      "summary": "Check a generation started in the background and get its results once done."
+    },
+    {
+      "name": "ideogram_generate_svg",
+      "group": "Svg",
+      "access": "write",
+      "curated": true,
+      "summary": "Make SVG vector graphics from a prompt with Ideogram Vector 1, for logos, icons and illustrations."
+    },
+    {
+      "name": "ideogram_vectorize_image",
+      "group": "Svg",
+      "access": "write",
+      "curated": true,
+      "summary": "Turn an image (JPEG, PNG, WEBP) into an SVG."
+    },
+    {
+      "name": "ideogram_generate_svg_gpt_image_2_6_flare",
+      "group": "Svg",
+      "access": "write",
+      "curated": false,
+      "summary": "Make SVG graphics from a prompt with GPT Image 2.6 Flare."
+    },
+    {
+      "name": "ideogram_generate_svg_gpt_image_2_6_sunburst",
+      "group": "Svg",
+      "access": "write",
+      "curated": false,
+      "summary": "Make SVG graphics from a prompt with GPT Image 2.6 Sunburst."
+    },
+    {
+      "name": "ideogram_resize_ad",
+      "group": "Tools",
+      "access": "write",
+      "curated": true,
+      "summary": "Remake an ad creative at another ad size, filling the new space so nothing is cropped."
+    },
+    {
+      "name": "ideogram_create_colorways",
+      "group": "Tools",
+      "access": "write",
+      "curated": false,
+      "summary": "Recolor parts of a product photo while keeping its shape, materials, prints and logos."
+    },
+    {
+      "name": "ideogram_create_ghost_mannequin",
+      "group": "Tools",
+      "access": "write",
+      "curated": false,
+      "summary": "Make a ghost mannequin product shot (the garment as if worn, no model, white studio background) from garment photos."
+    },
+    {
+      "name": "ideogram_swap_material",
+      "group": "Tools",
+      "access": "write",
+      "curated": false,
+      "summary": "Apply a material, texture or pattern from reference images to parts of a product photo."
+    },
+    {
+      "name": "ideogram_upscale_image",
+      "group": "Upscale",
+      "access": "write",
+      "curated": true,
+      "summary": "Enlarge an image with the upscaler Ideogram picks."
+    },
+    {
+      "name": "ideogram_upscale_image_nano_banana_pro",
+      "group": "Upscale",
+      "access": "write",
+      "curated": false,
+      "summary": "Enlarge an image with Nano Banana Pro."
+    },
+    {
+      "name": "ideogram_upscale_image_topaz_bloom_2",
+      "group": "Upscale",
+      "access": "write",
+      "curated": false,
+      "summary": "Enlarge an image with Topaz Bloom 2, which regenerates detail."
+    },
+    {
+      "name": "ideogram_upscale_image_topaz_redefine",
+      "group": "Upscale",
+      "access": "write",
+      "curated": false,
+      "summary": "Enlarge an image with Topaz Redefine, a creative upscaler."
+    },
+    {
+      "name": "ideogram_upscale_image_topaz_standard_2",
+      "group": "Upscale",
+      "access": "write",
+      "curated": false,
+      "summary": "Enlarge an image with Topaz Standard V2, a faithful upscaler for photos."
+    },
+    {
+      "name": "ideogram_upscale_image_topaz_text_refine",
+      "group": "Upscale",
+      "access": "write",
+      "curated": false,
+      "summary": "Enlarge an image with Topaz Text Refine, which keeps text and lettering sharp."
+    },
+    {
+      "name": "ideogram_upscale_image_topaz_wonder_3_5",
+      "group": "Upscale",
+      "access": "write",
+      "curated": false,
+      "summary": "Enlarge an image with Topaz Wonder 3.5."
+    },
+    {
+      "name": "ideogram_upscale_image_topaz_wonder_4",
+      "group": "Upscale",
+      "access": "write",
+      "curated": false,
+      "summary": "Enlarge an image with Topaz Wonder 4."
+    },
+    {
+      "name": "ideogram_generate_video_seedance_2_5_image_to_video",
+      "group": "Video",
+      "access": "write",
+      "curated": true,
+      "summary": "Animate an image into a video with Seedance 2.5."
+    },
+    {
+      "name": "ideogram_generate_video_seedance_2_5_text_to_video",
+      "group": "Video",
+      "access": "write",
+      "curated": true,
+      "summary": "Make a video from a prompt with Seedance 2.5."
+    },
+    {
+      "name": "ideogram_generate_video_kling_3_image_to_video",
+      "group": "Video",
+      "access": "write",
+      "curated": false,
+      "summary": "Animate an image into a video with Kling v3 Standard."
+    },
+    {
+      "name": "ideogram_generate_video_kling_3_text_to_video",
+      "group": "Video",
+      "access": "write",
+      "curated": false,
+      "summary": "Make a video from a prompt with Kling v3 Standard."
+    },
+    {
+      "name": "ideogram_generate_video_kling_4",
+      "group": "Video",
+      "access": "write",
+      "curated": false,
+      "summary": "Make a video with Kling 4.0 from a prompt, optional frames to pass through in order, and optional reference_images named in the prompt as [Image1], [Image2]."
+    },
+    {
+      "name": "ideogram_generate_video_minimax_h3_image_to_video",
+      "group": "Video",
+      "access": "write",
+      "curated": false,
+      "summary": "Animate an image into a video with MiniMax H3."
+    },
+    {
+      "name": "ideogram_generate_video_minimax_h3_reference_to_video",
+      "group": "Video",
+      "access": "write",
+      "curated": false,
+      "summary": "Make a video with MiniMax H3 from a prompt that names reference_images and reference_audios by position (Image 1, Audio 1)."
+    },
+    {
+      "name": "ideogram_generate_video_minimax_h3_text_to_video",
+      "group": "Video",
+      "access": "write",
+      "curated": false,
+      "summary": "Make a video from a prompt with MiniMax H3."
+    },
+    {
+      "name": "ideogram_generate_video_seedance_2_5_reference_to_video",
+      "group": "Video",
+      "access": "write",
+      "curated": false,
+      "summary": "Make a video with Seedance 2.5 from a prompt that names reference_images and reference_audios by position, like [Image1]."
+    },
+    {
+      "name": "ideogram_generate_video_seedance_2_image_to_video",
+      "group": "Video",
+      "access": "write",
+      "curated": false,
+      "summary": "Animate an image into a video with Seedance 2.0."
+    },
+    {
+      "name": "ideogram_generate_video_seedance_2_reference_to_video",
+      "group": "Video",
+      "access": "write",
+      "curated": false,
+      "summary": "Make a video with Seedance 2.0 from a prompt that names reference_images and reference_audios, like @Image1."
+    },
+    {
+      "name": "ideogram_generate_video_seedance_2_text_to_video",
+      "group": "Video",
+      "access": "write",
+      "curated": false,
+      "summary": "Make a video from a prompt with Seedance 2.0."
+    }
+  ],
+  "triggers": [],
+  "fields": [
+    {
+      "label": "API key",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://developer.ideogram.ai/",
+  "prompts": [
+    {
+      "prompt": "Make a poster that says \"Summer Sale 40% off\"",
+      "tools": [
+        "generate_image"
+      ],
+      "answer": "Four poster options, text spelled correctly in each."
+    },
+    {
+      "prompt": "Remove the background from this product photo",
+      "tools": [
+        "remove_background"
+      ],
+      "answer": "Transparent PNG ready."
+    },
+    {
+      "prompt": "Resize this ad for Instagram Story",
+      "tools": [
+        "resize_ad"
+      ],
+      "answer": "1080×1920 version ready with layout kept."
+    },
+    {
+      "prompt": "How much have we used this month?",
+      "tools": [
+        "get_usage"
+      ],
+      "answer": "1,240 images, US$98.60."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Ideogram?",
+      "a": "Yes. Awwtomation hosts a Ideogram MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Ideogram to Claude?",
+      "a": "Connect Ideogram in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Ideogram with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Ideogram. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Ideogram?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Can it make vector files?",
+      "a": "Yes. Generate an SVG or vectorise an existing image."
+    },
+    {
+      "q": "How long do links last?",
+      "a": "Ideogram image links expire, so save the ones you keep."
+    }
+  ]
+}

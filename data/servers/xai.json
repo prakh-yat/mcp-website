@@ -1,0 +1,807 @@
+{
+  "slug": "xai",
+  "name": "xAI",
+  "logo": "/connections/xai.svg",
+  "category": "ai",
+  "categoryLabel": "AI, video & design",
+  "color": "#000000",
+  "seoTitle": "xAI MCP Server: Connect xAI to Claude & ChatGPT",
+  "description": "Hosted xAI MCP server for Claude and ChatGPT. Grok chat and responses, images, video, speech, files, batches and usage.",
+  "h1": "xAI MCP server",
+  "tagline": "Grok responses and chat, images and video, speech and transcription, files, batches, collections, balance and usage.",
+  "heroSub": "Ask Grok, generate an image, or check your balance and usage, in plain words.",
+  "answer": "Yes, xAI works with MCP. Connect xAI to Awwtomation with an API key, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 98 xAI tools, read-only until you allow writes.",
+  "intro": [
+    "Every xAI API call (98 tools): responses, chat and messages, deferred completions, image generation and editing, video, speech and transcription, files, batches, collections and document search, models, tokenizer, balance and usage.",
+    "Developers use it to run Grok models and keep an eye on spend."
+  ],
+  "connectStep": "Paste an API key from the xAI Console. Add a management key and team ID for balance and usage. No developer app or redirect URL.",
+  "boundaryStep": "Generations and model calls use your account's credits, so writes stay off until an owner or admin turns them on.",
+  "stats": {
+    "tools": 98,
+    "read": 54,
+    "write": 44,
+    "groups": 18,
+    "triggers": 0
+  },
+  "groups": [
+    "Account",
+    "Api Keys",
+    "Audit",
+    "Batches",
+    "Billing",
+    "Chat",
+    "Collections",
+    "Embeddings",
+    "Files",
+    "Images",
+    "Messages",
+    "Models",
+    "Phone",
+    "Responses",
+    "Skills",
+    "Team",
+    "Videos",
+    "Voice"
+  ],
+  "tools": [
+    {
+      "name": "xai_get_api_key_info",
+      "group": "Account",
+      "access": "read",
+      "curated": true,
+      "summary": "Read the connected API key: its name, team_id, ACLs (what it may call) and whether it or its team is blocked or disabled."
+    },
+    {
+      "name": "xai_tokenize_text",
+      "group": "Account",
+      "access": "read",
+      "curated": true,
+      "summary": "Split text into tokens with a model's tokenizer, to count tokens before sending a prompt."
+    },
+    {
+      "name": "xai_get_me",
+      "group": "Account",
+      "access": "read",
+      "curated": false,
+      "summary": "Read who this key belongs to: user_id, team_id, and the team's Zero Data Retention status (zdr or no_zdr)."
+    },
+    {
+      "name": "xai_create_api_key",
+      "group": "Api Keys",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an API key for the team."
+    },
+    {
+      "name": "xai_delete_api_key",
+      "group": "Api Keys",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an API key for good."
+    },
+    {
+      "name": "xai_get_api_key_propagation",
+      "group": "Api Keys",
+      "access": "read",
+      "curated": false,
+      "summary": "Check whether a new or changed API key has reached every xAI server yet, before using it."
+    },
+    {
+      "name": "xai_list_api_keys",
+      "group": "Api Keys",
+      "access": "read",
+      "curated": false,
+      "summary": "List the team's API keys (every key for a team admin, otherwise only your own) with names, ACLs, limits and whether each is disabled."
+    },
+    {
+      "name": "xai_rotate_api_key",
+      "group": "Api Keys",
+      "access": "write",
+      "curated": false,
+      "summary": "Give an API key a new secret."
+    },
+    {
+      "name": "xai_update_api_key",
+      "group": "Api Keys",
+      "access": "write",
+      "curated": false,
+      "summary": "Change an API key's name, ACLs (aclStrings), limits, expiry or disabled state."
+    },
+    {
+      "name": "xai_list_audit_events",
+      "group": "Audit",
+      "access": "read",
+      "curated": false,
+      "summary": "List the team's audit log: who changed what in the console and through the API."
+    },
+    {
+      "name": "xai_list_model_audit_events",
+      "group": "Audit",
+      "access": "read",
+      "curated": false,
+      "summary": "List the log of model requests made with the team's API keys: model, tokens, latency, status and caller IP for each."
+    },
+    {
+      "name": "xai_add_batch_requests",
+      "group": "Batches",
+      "access": "write",
+      "curated": true,
+      "summary": "Add requests to a batch."
+    },
+    {
+      "name": "xai_create_batch",
+      "group": "Batches",
+      "access": "write",
+      "curated": true,
+      "summary": "Create an empty batch for many chat requests at a reduced price."
+    },
+    {
+      "name": "xai_get_batch",
+      "group": "Batches",
+      "access": "read",
+      "curated": true,
+      "summary": "Read a batch's name, expiry and state: num_requests, num_pending, num_success, num_error and num_cancelled."
+    },
+    {
+      "name": "xai_list_batch_results",
+      "group": "Batches",
+      "access": "read",
+      "curated": true,
+      "summary": "Read the answers of a batch's finished requests."
+    },
+    {
+      "name": "xai_list_batches",
+      "group": "Batches",
+      "access": "read",
+      "curated": true,
+      "summary": "List your team's batches."
+    },
+    {
+      "name": "xai_cancel_batch",
+      "group": "Batches",
+      "access": "write",
+      "curated": false,
+      "summary": "Stop a batch."
+    },
+    {
+      "name": "xai_list_batch_requests",
+      "group": "Batches",
+      "access": "read",
+      "curated": false,
+      "summary": "List the requests in a batch with their state."
+    },
+    {
+      "name": "xai_get_prepaid_balance",
+      "group": "Billing",
+      "access": "read",
+      "curated": true,
+      "summary": "Read the team's prepaid credit balance and its recent changes."
+    },
+    {
+      "name": "xai_query_usage",
+      "group": "Billing",
+      "access": "read",
+      "curated": true,
+      "summary": "Read the team's API use over time: spend, tokens and other units, bucketed by time and grouped by fields."
+    },
+    {
+      "name": "xai_get_billing_info",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "Read the team's billing name, address, email and tax id."
+    },
+    {
+      "name": "xai_get_spending_limits",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "Read the team's monthly postpaid spending limit."
+    },
+    {
+      "name": "xai_list_invoices",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "List the team's invoices."
+    },
+    {
+      "name": "xai_list_payment_methods",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "List the cards on file for the team."
+    },
+    {
+      "name": "xai_preview_postpaid_invoice",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "Preview what the team owes so far for postpaid use in this billing period."
+    },
+    {
+      "name": "xai_set_billing_info",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Change the team's billing name, address, email or tax id."
+    },
+    {
+      "name": "xai_set_default_payment_method",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Make one card on file the team's default, the one top-ups and postpaid bills charge."
+    },
+    {
+      "name": "xai_set_spending_limit",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Set the team's monthly postpaid spending limit, in US cents as a string."
+    },
+    {
+      "name": "xai_top_up_prepaid_credits",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Buy prepaid credit by charging the team's default card."
+    },
+    {
+      "name": "xai_create_chat_completion",
+      "group": "Chat",
+      "access": "write",
+      "curated": true,
+      "summary": "Ask a Grok model something through the OpenAI-compatible Chat Completions API."
+    },
+    {
+      "name": "xai_get_deferred_chat_completion",
+      "group": "Chat",
+      "access": "read",
+      "curated": true,
+      "summary": "Fetch the answer to a chat completion started with deferred: true, by its request_id."
+    },
+    {
+      "name": "xai_list_collections",
+      "group": "Collections",
+      "access": "read",
+      "curated": true,
+      "summary": "List your team's collections."
+    },
+    {
+      "name": "xai_search_documents",
+      "group": "Collections",
+      "access": "read",
+      "curated": true,
+      "summary": "Search the documents in one or more collections and get the best matching passages."
+    },
+    {
+      "name": "xai_add_collection_document",
+      "group": "Collections",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a stored file to a collection so it can be searched."
+    },
+    {
+      "name": "xai_batch_get_collection_documents",
+      "group": "Collections",
+      "access": "read",
+      "curated": false,
+      "summary": "Read several documents in a collection at once."
+    },
+    {
+      "name": "xai_create_collection",
+      "group": "Collections",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a collection: a searchable set of documents."
+    },
+    {
+      "name": "xai_delete_collection",
+      "group": "Collections",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a collection for good."
+    },
+    {
+      "name": "xai_get_collection",
+      "group": "Collections",
+      "access": "read",
+      "curated": false,
+      "summary": "Read a collection's settings and document count by id."
+    },
+    {
+      "name": "xai_get_collection_document",
+      "group": "Collections",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one document in a collection, with its fields and indexing status."
+    },
+    {
+      "name": "xai_list_collection_documents",
+      "group": "Collections",
+      "access": "read",
+      "curated": false,
+      "summary": "List the documents in a collection with their indexing status."
+    },
+    {
+      "name": "xai_reindex_collection_document",
+      "group": "Collections",
+      "access": "write",
+      "curated": false,
+      "summary": "Index one document in a collection again, for example after changing the collection's chunking."
+    },
+    {
+      "name": "xai_remove_collection_document",
+      "group": "Collections",
+      "access": "write",
+      "curated": false,
+      "summary": "Take a document out of a collection."
+    },
+    {
+      "name": "xai_update_collection",
+      "group": "Collections",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a collection's name, description or chunking, or add and remove field definitions (field_definition_updates with operation FIELD_DEFINITION_ADD or FIELD_"
+    },
+    {
+      "name": "xai_create_embeddings",
+      "group": "Embeddings",
+      "access": "write",
+      "curated": false,
+      "summary": "Turn text into embedding vectors."
+    },
+    {
+      "name": "xai_create_file_public_url",
+      "group": "Files",
+      "access": "write",
+      "curated": true,
+      "summary": "Make a link to a stored file that anyone can open without a key, to share an image, video, audio clip or PDF."
+    },
+    {
+      "name": "xai_download_file",
+      "group": "Files",
+      "access": "read",
+      "curated": true,
+      "summary": "Read a stored file's contents, up to 10 MB."
+    },
+    {
+      "name": "xai_list_files",
+      "group": "Files",
+      "access": "read",
+      "curated": true,
+      "summary": "List the files stored for your team."
+    },
+    {
+      "name": "xai_upload_file",
+      "group": "Files",
+      "access": "write",
+      "curated": true,
+      "summary": "Store a file with xAI so chats, collections, images and videos can use it by file_id."
+    },
+    {
+      "name": "xai_delete_file",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a stored file for good."
+    },
+    {
+      "name": "xai_get_file",
+      "group": "Files",
+      "access": "read",
+      "curated": false,
+      "summary": "Read a file's details (name, size, created and expiry time) by id."
+    },
+    {
+      "name": "xai_revoke_file_public_url",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Turn off a file's public link."
+    },
+    {
+      "name": "xai_edit_image",
+      "group": "Images",
+      "access": "write",
+      "curated": true,
+      "summary": "Edit an image, or combine several, from a prompt."
+    },
+    {
+      "name": "xai_generate_image",
+      "group": "Images",
+      "access": "write",
+      "curated": true,
+      "summary": "Make images from a text prompt."
+    },
+    {
+      "name": "xai_get_image_result",
+      "group": "Images",
+      "access": "read",
+      "curated": true,
+      "summary": "Check a deferred image job by the request_id xai_generate_image or xai_edit_image returned."
+    },
+    {
+      "name": "xai_create_message",
+      "group": "Messages",
+      "access": "write",
+      "curated": true,
+      "summary": "Ask a Grok model something through the Anthropic-compatible Messages API, for prompts written in Anthropic's format."
+    },
+    {
+      "name": "xai_list_image_generation_models",
+      "group": "Models",
+      "access": "read",
+      "curated": true,
+      "summary": "List the image models this key can use, with prices and aliases."
+    },
+    {
+      "name": "xai_list_language_models",
+      "group": "Models",
+      "access": "read",
+      "curated": true,
+      "summary": "List the chat and vision models this key can use, with input and output modalities, prices and aliases."
+    },
+    {
+      "name": "xai_list_models",
+      "group": "Models",
+      "access": "read",
+      "curated": true,
+      "summary": "List every model this API key can use, with ids."
+    },
+    {
+      "name": "xai_list_video_generation_models",
+      "group": "Models",
+      "access": "read",
+      "curated": true,
+      "summary": "List the video models this key can use, with prices."
+    },
+    {
+      "name": "xai_get_embedding_model",
+      "group": "Models",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one embedding model's details by id."
+    },
+    {
+      "name": "xai_get_image_generation_model",
+      "group": "Models",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one image model's full details by id."
+    },
+    {
+      "name": "xai_get_language_model",
+      "group": "Models",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one chat or vision model's full details by id: modalities, prices and aliases."
+    },
+    {
+      "name": "xai_get_model",
+      "group": "Models",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one model's basic details by id, such as grok-4.7."
+    },
+    {
+      "name": "xai_get_video_generation_model",
+      "group": "Models",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one video model's full details by id."
+    },
+    {
+      "name": "xai_list_embedding_models",
+      "group": "Models",
+      "access": "read",
+      "curated": false,
+      "summary": "List the embedding models this key can use, with prices and aliases."
+    },
+    {
+      "name": "xai_create_phone_number",
+      "group": "Phone",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a phone number for SIP voice calls."
+    },
+    {
+      "name": "xai_delete_phone_number",
+      "group": "Phone",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a phone number from your team."
+    },
+    {
+      "name": "xai_hang_up_call",
+      "group": "Phone",
+      "access": "write",
+      "curated": false,
+      "summary": "End a live SIP call."
+    },
+    {
+      "name": "xai_list_phone_numbers",
+      "group": "Phone",
+      "access": "read",
+      "curated": false,
+      "summary": "List your team's SIP phone numbers."
+    },
+    {
+      "name": "xai_transfer_call",
+      "group": "Phone",
+      "access": "write",
+      "curated": false,
+      "summary": "Transfer a live SIP call to a phone number (tel:+15551234567) or a SIP address (sip:agent@example.com)."
+    },
+    {
+      "name": "xai_create_response",
+      "group": "Responses",
+      "access": "write",
+      "curated": true,
+      "summary": "Ask a Grok model something through the Responses API and get its reply."
+    },
+    {
+      "name": "xai_get_response",
+      "group": "Responses",
+      "access": "read",
+      "curated": true,
+      "summary": "Read a stored response by the id xai_create_response returned."
+    },
+    {
+      "name": "xai_compact_response_input",
+      "group": "Responses",
+      "access": "write",
+      "curated": false,
+      "summary": "Shorten a long Responses API input into a compact window that keeps its meaning, so a long conversation fits again."
+    },
+    {
+      "name": "xai_delete_response",
+      "group": "Responses",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a stored response for good."
+    },
+    {
+      "name": "xai_list_response_input_items",
+      "group": "Responses",
+      "access": "read",
+      "curated": false,
+      "summary": "List the input items that made up a stored response's context."
+    },
+    {
+      "name": "xai_create_skill",
+      "group": "Skills",
+      "access": "write",
+      "curated": false,
+      "summary": "Upload a skill: a folder with a SKILL.md file whose frontmatter gives its name and description."
+    },
+    {
+      "name": "xai_delete_skill",
+      "group": "Skills",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a hosted skill for good."
+    },
+    {
+      "name": "xai_download_skill",
+      "group": "Skills",
+      "access": "read",
+      "curated": false,
+      "summary": "Read a skill's files."
+    },
+    {
+      "name": "xai_get_skill",
+      "group": "Skills",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one skill's name, description and versions by id."
+    },
+    {
+      "name": "xai_list_skills",
+      "group": "Skills",
+      "access": "read",
+      "curated": false,
+      "summary": "List the skills hosted for your team."
+    },
+    {
+      "name": "xai_get_management_key_info",
+      "group": "Team",
+      "access": "read",
+      "curated": false,
+      "summary": "Read the connected management key: its scope (team or organization) and scopeId, owner, and the ACLs that decide which management tools it may call."
+    },
+    {
+      "name": "xai_list_team_endpoint_acls",
+      "group": "Team",
+      "access": "read",
+      "curated": false,
+      "summary": "List the endpoint ACL names that can be given to API keys, such as api-key:endpoint:chat."
+    },
+    {
+      "name": "xai_list_team_models",
+      "group": "Team",
+      "access": "read",
+      "curated": false,
+      "summary": "List every model the team may use, by the names API key ACLs use."
+    },
+    {
+      "name": "xai_generate_video",
+      "group": "Videos",
+      "access": "write",
+      "curated": true,
+      "summary": "Start making a video from a prompt, a first-frame image, or reference images."
+    },
+    {
+      "name": "xai_get_video_result",
+      "group": "Videos",
+      "access": "read",
+      "curated": true,
+      "summary": "Check a video job by the request_id xai_generate_video, xai_edit_video or xai_extend_video returned."
+    },
+    {
+      "name": "xai_edit_video",
+      "group": "Videos",
+      "access": "write",
+      "curated": false,
+      "summary": "Start editing a video from a prompt."
+    },
+    {
+      "name": "xai_extend_video",
+      "group": "Videos",
+      "access": "write",
+      "curated": false,
+      "summary": "Start extending a video with new footage that follows on from its end."
+    },
+    {
+      "name": "xai_create_speech",
+      "group": "Voice",
+      "access": "write",
+      "curated": true,
+      "summary": "Turn text (up to 60,000 characters) into spoken audio."
+    },
+    {
+      "name": "xai_list_voices",
+      "group": "Voice",
+      "access": "read",
+      "curated": true,
+      "summary": "List the built-in voices for text to speech, such as eve and ara."
+    },
+    {
+      "name": "xai_transcribe_audio",
+      "group": "Voice",
+      "access": "write",
+      "curated": true,
+      "summary": "Turn speech in an audio or video file into text."
+    },
+    {
+      "name": "xai_create_custom_voice",
+      "group": "Voice",
+      "access": "write",
+      "curated": false,
+      "summary": "Make a custom voice from a reference recording of up to 120 seconds."
+    },
+    {
+      "name": "xai_create_realtime_client_secret",
+      "group": "Voice",
+      "access": "write",
+      "curated": false,
+      "summary": "Make a short-lived client secret that a browser or phone app uses to open a Realtime voice session without your API key."
+    },
+    {
+      "name": "xai_delete_custom_voice",
+      "group": "Voice",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a custom voice for good."
+    },
+    {
+      "name": "xai_download_custom_voice_audio",
+      "group": "Voice",
+      "access": "read",
+      "curated": false,
+      "summary": "Read the reference recording a custom voice was made from."
+    },
+    {
+      "name": "xai_get_custom_voice",
+      "group": "Voice",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one custom voice's labels by its 8-character id."
+    },
+    {
+      "name": "xai_get_voice",
+      "group": "Voice",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one built-in voice's details by id."
+    },
+    {
+      "name": "xai_list_custom_voices",
+      "group": "Voice",
+      "access": "read",
+      "curated": false,
+      "summary": "List the custom voices your team made."
+    },
+    {
+      "name": "xai_update_custom_voice",
+      "group": "Voice",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a custom voice's labels: name, description, gender, accent, age, language, use_case or tone."
+    }
+  ],
+  "triggers": [],
+  "fields": [
+    {
+      "label": "API key",
+      "required": true
+    },
+    {
+      "label": "Management key",
+      "required": false
+    },
+    {
+      "label": "Team ID",
+      "required": false
+    }
+  ],
+  "docsUrl": "https://docs.x.ai/docs/api-reference",
+  "prompts": [
+    {
+      "prompt": "Ask grok-4 to review this paragraph",
+      "tools": [
+        "create_response"
+      ],
+      "answer": "Three suggestions to tighten it."
+    },
+    {
+      "prompt": "Generate an image of a robot reading a newspaper",
+      "tools": [
+        "generate_image"
+      ],
+      "answer": "Image ready."
+    },
+    {
+      "prompt": "What is my prepaid balance?",
+      "tools": [
+        "get_prepaid_balance"
+      ],
+      "answer": "US$64.10 left."
+    },
+    {
+      "prompt": "Which Grok models can I use?",
+      "tools": [
+        "list_language_models"
+      ],
+      "answer": "grok-4, grok-4-fast and grok-code-fast, with prices."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for xAI?",
+      "a": "Yes. Awwtomation hosts a xAI MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect xAI to Claude?",
+      "a": "Connect xAI in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use xAI with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick xAI. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in xAI?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "What is the management key for?",
+      "a": "Balance, usage and key admin. Inference needs only the API key."
+    },
+    {
+      "q": "Does it stream?",
+      "a": "No. Answers come back complete."
+    }
+  ]
+}

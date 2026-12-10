@@ -1,0 +1,217 @@
+{
+  "slug": "deepseek",
+  "name": "DeepSeek",
+  "logo": "/connections/deepseek.svg",
+  "category": "ai",
+  "categoryLabel": "AI, video & design",
+  "color": "#4d6bfe",
+  "seoTitle": "DeepSeek MCP Server: Connect DeepSeek to Claude & ChatGPT",
+  "description": "Hosted DeepSeek MCP server for Claude and ChatGPT. Chat and FIM completions, files, OCR, web search and balance.",
+  "h1": "DeepSeek MCP server",
+  "tagline": "Chat and fill-in-the-middle completions, responses, files, OCR, speech, web search and fetch, models and balance.",
+  "heroSub": "Ask DeepSeek for a second opinion, run OCR on a scan, or check your balance, in plain words.",
+  "answer": "Yes, DeepSeek works with MCP. Connect DeepSeek to Awwtomation with an API key, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 16 DeepSeek tools, read-only until you allow writes.",
+  "intro": [
+    "Every DeepSeek API call (16 tools): chat, beta chat and FIM completions, Anthropic-style messages, responses, files, OCR, speech and transcription, web search and fetch, models and balance.",
+    "Developers use it to compare answers between models and keep track of credit."
+  ],
+  "connectStep": "Paste an API key from the DeepSeek Platform. No developer app or redirect URL.",
+  "boundaryStep": "Generations and model calls use your account's credits, so writes stay off until an owner or admin turns them on.",
+  "stats": {
+    "tools": 16,
+    "read": 4,
+    "write": 12,
+    "groups": 10,
+    "triggers": 0
+  },
+  "groups": [
+    "Account",
+    "Audio",
+    "Chat",
+    "Completions",
+    "Documents",
+    "Files",
+    "Messages",
+    "Models",
+    "Responses",
+    "Web"
+  ],
+  "tools": [
+    {
+      "name": "deepseek_get_user_balance",
+      "group": "Account",
+      "access": "read",
+      "curated": true,
+      "summary": "Read the account balance: whether API calls can run, and how much credit is left per currency."
+    },
+    {
+      "name": "deepseek_create_speech",
+      "group": "Audio",
+      "access": "write",
+      "curated": true,
+      "summary": "Turn text into speech."
+    },
+    {
+      "name": "deepseek_transcribe_audio",
+      "group": "Audio",
+      "access": "write",
+      "curated": true,
+      "summary": "Turn a short speech recording into text."
+    },
+    {
+      "name": "deepseek_create_beta_chat_completion",
+      "group": "Chat",
+      "access": "write",
+      "curated": true,
+      "summary": "The chat call on DeepSeek's beta host, for two beta features: chat prefix completion (the model continues an assistant message you start) and strict tool calls "
+    },
+    {
+      "name": "deepseek_create_chat_completion",
+      "group": "Chat",
+      "access": "write",
+      "curated": true,
+      "summary": "Ask a DeepSeek model for the next message in a conversation (OpenAI Chat Completions format)."
+    },
+    {
+      "name": "deepseek_create_fim_completion",
+      "group": "Completions",
+      "access": "write",
+      "curated": true,
+      "summary": "Fill in the middle (beta): give the text before a gap in prompt and the text after it in suffix, and the model writes what goes between."
+    },
+    {
+      "name": "deepseek_run_ocr",
+      "group": "Documents",
+      "access": "write",
+      "curated": true,
+      "summary": "Read the text of a PDF, Word or PowerPoint document or an image (OCR), page by page."
+    },
+    {
+      "name": "deepseek_delete_file",
+      "group": "Files",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete one uploaded file by id (from deepseek_list_files)."
+    },
+    {
+      "name": "deepseek_get_file",
+      "group": "Files",
+      "access": "read",
+      "curated": true,
+      "summary": "Read the details of one uploaded file by id (from deepseek_list_files or deepseek_upload_file)."
+    },
+    {
+      "name": "deepseek_list_files",
+      "group": "Files",
+      "access": "read",
+      "curated": true,
+      "summary": "List the files uploaded with this account, oldest first unless order is desc."
+    },
+    {
+      "name": "deepseek_upload_file",
+      "group": "Files",
+      "access": "write",
+      "curated": true,
+      "summary": "Upload a file so deepseek-flash can read it in chat."
+    },
+    {
+      "name": "deepseek_create_message",
+      "group": "Messages",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a model answer in the Anthropic Messages format, for prompts and clients written for Claude."
+    },
+    {
+      "name": "deepseek_list_models",
+      "group": "Models",
+      "access": "read",
+      "curated": true,
+      "summary": "List the DeepSeek models this key can call, with their limits."
+    },
+    {
+      "name": "deepseek_create_response",
+      "group": "Responses",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a model answer in the OpenAI Responses format, for clients built on that API."
+    },
+    {
+      "name": "deepseek_fetch_url",
+      "group": "Web",
+      "access": "write",
+      "curated": true,
+      "summary": "Fetch one web page and get its title and content as Markdown."
+    },
+    {
+      "name": "deepseek_search_web",
+      "group": "Web",
+      "access": "write",
+      "curated": true,
+      "summary": "Search the web with DeepSeek Search and get ranked results with titles, links, snippets and summaries."
+    }
+  ],
+  "triggers": [],
+  "fields": [
+    {
+      "label": "API key",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://api-docs.deepseek.com/",
+  "prompts": [
+    {
+      "prompt": "What is my DeepSeek balance?",
+      "tools": [
+        "get_user_balance"
+      ],
+      "answer": "US$23.70 available (US$20.00 topped up, US$3.70 granted)."
+    },
+    {
+      "prompt": "Ask deepseek-reasoner to check this SQL query",
+      "tools": [
+        "create_chat_completion"
+      ],
+      "answer": "It spots a missing GROUP BY column and suggests a fix."
+    },
+    {
+      "prompt": "Read the text from this scanned invoice",
+      "tools": [
+        "run_ocr"
+      ],
+      "answer": "Invoice 1042, Acme Pty Ltd, total $1,980.00 incl. GST."
+    },
+    {
+      "prompt": "Which models can I call?",
+      "tools": [
+        "list_models"
+      ],
+      "answer": "deepseek-chat and deepseek-reasoner."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for DeepSeek?",
+      "a": "Yes. Awwtomation hosts a DeepSeek MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect DeepSeek to Claude?",
+      "a": "Connect DeepSeek in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use DeepSeek with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick DeepSeek. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in DeepSeek?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Does it work with the reasoner model?",
+      "a": "Yes. Pick deepseek-reasoner in the chat tool."
+    },
+    {
+      "q": "Is my data used for training?",
+      "a": "That is covered by DeepSeek's own terms; Awwtomation only relays the request."
+    }
+  ]
+}

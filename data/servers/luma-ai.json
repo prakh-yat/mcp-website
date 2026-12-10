@@ -1,0 +1,587 @@
+{
+  "slug": "luma-ai",
+  "name": "Luma AI",
+  "logo": "/connections/luma-ai.svg",
+  "category": "ai",
+  "categoryLabel": "AI, video & design",
+  "color": "#000000",
+  "seoTitle": "Luma AI MCP Server: Connect Luma AI to Claude & ChatGPT",
+  "description": "Hosted Luma AI MCP server for Claude and ChatGPT. Dream Machine video and images, reframe, modify, upscale and credits.",
+  "h1": "Luma AI MCP server",
+  "tagline": "Dream Machine video and image generation, reframe, modify, upscale and audio, concepts, agent sessions, files and credits.",
+  "heroSub": "Make a video from a prompt, reframe it for vertical, or check credits, in plain words.",
+  "answer": "Yes, Luma AI works with MCP. Connect Luma AI to Awwtomation with an API key, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 68 Luma AI tools, read-only until you allow writes.",
+  "intro": [
+    "Every Luma AI API call (68 tools): Dream Machine video and images, reframe, modify, upscale and add audio, concepts, generations, agent sessions and runs, files, models, scopes, usage and credits.",
+    "Creators and marketers use it to make and adjust short videos from their chat."
+  ],
+  "connectStep": "Paste an API key from Luma Developer settings. No developer app or redirect URL.",
+  "boundaryStep": "Generations and model calls use your account's credits, so writes stay off until an owner or admin turns them on.",
+  "stats": {
+    "tools": 68,
+    "read": 39,
+    "write": 29,
+    "groups": 11,
+    "triggers": 0
+  },
+  "groups": [
+    "Account",
+    "Admin",
+    "Agents Apps",
+    "Agents Fonts",
+    "Agents Sessions",
+    "Agents Skills",
+    "Agents Workspaces",
+    "Dream Machine",
+    "Files",
+    "Generations",
+    "Models"
+  ],
+  "tools": [
+    {
+      "name": "lumaai_get_credits",
+      "group": "Account",
+      "access": "read",
+      "curated": true,
+      "summary": "Read the team's Luma credit balance."
+    },
+    {
+      "name": "lumaai_get_usage",
+      "group": "Account",
+      "access": "read",
+      "curated": true,
+      "summary": "Read credit usage for the current billing period, or for an explicit start/end window (at most 92 days)."
+    },
+    {
+      "name": "lumaai_get_team_usage_breakdown",
+      "group": "Admin",
+      "access": "read",
+      "curated": false,
+      "summary": "Enterprise usage report across the whole account and its subteams, in credits."
+    },
+    {
+      "name": "lumaai_get_app",
+      "group": "Agents Apps",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one workflow app with its experience contract."
+    },
+    {
+      "name": "lumaai_get_app_artifact_schema",
+      "group": "Agents Apps",
+      "access": "read",
+      "curated": false,
+      "summary": "Read a workflow app's artifact schema: what the document it produces looks like."
+    },
+    {
+      "name": "lumaai_get_app_surface_template",
+      "group": "Agents Apps",
+      "access": "read",
+      "curated": false,
+      "summary": "Read a workflow app's intake form: its pages, fields and action copy."
+    },
+    {
+      "name": "lumaai_list_app_releases",
+      "group": "Agents Apps",
+      "access": "read",
+      "curated": false,
+      "summary": "List a workflow app's published versions, newest first."
+    },
+    {
+      "name": "lumaai_list_apps",
+      "group": "Agents Apps",
+      "access": "read",
+      "curated": false,
+      "summary": "List the workflow apps (like Product Shots) this team may run."
+    },
+    {
+      "name": "lumaai_complete_font_upload",
+      "group": "Agents Fonts",
+      "access": "write",
+      "curated": false,
+      "summary": "Finish a font upload after the bytes were PUT to presigned_url: Luma reads the font and adds the face to its family."
+    },
+    {
+      "name": "lumaai_create_font_upload",
+      "group": "Agents Fonts",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a font."
+    },
+    {
+      "name": "lumaai_delete_font_face",
+      "group": "Agents Fonts",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete one font face."
+    },
+    {
+      "name": "lumaai_delete_font_family",
+      "group": "Agents Fonts",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a font family and every face in it."
+    },
+    {
+      "name": "lumaai_get_font_family",
+      "group": "Agents Fonts",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one font family with its faces (weight and style)."
+    },
+    {
+      "name": "lumaai_list_fonts",
+      "group": "Agents Fonts",
+      "access": "read",
+      "curated": false,
+      "summary": "List font families with at least one ready face, alphabetically."
+    },
+    {
+      "name": "lumaai_create_session",
+      "group": "Agents Sessions",
+      "access": "write",
+      "curated": true,
+      "summary": "Open a session with Luma's creative agent inside a workspace."
+    },
+    {
+      "name": "lumaai_get_session",
+      "group": "Agents Sessions",
+      "access": "read",
+      "curated": true,
+      "summary": "Read a session snapshot: state, the plan artifact, deliveries and pending gates or tool calls (pending_tool_invocations) that wait for an answer."
+    },
+    {
+      "name": "lumaai_get_session_asset",
+      "group": "Agents Sessions",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a short-lived link to an asset the session's plan names, or one of its ready deliveries."
+    },
+    {
+      "name": "lumaai_get_session_run",
+      "group": "Agents Sessions",
+      "access": "read",
+      "curated": true,
+      "summary": "Read one run of a session, optionally waiting up to wait_s seconds (at most 30) for it to settle."
+    },
+    {
+      "name": "lumaai_list_session_events",
+      "group": "Agents Sessions",
+      "access": "read",
+      "curated": true,
+      "summary": "Read one page of a session's event log in seq order: user.message, agent.message, agent.tool_use, job.started, job.completed (with outputs[].url and asset_id), "
+    },
+    {
+      "name": "lumaai_list_session_jobs",
+      "group": "Agents Sessions",
+      "access": "read",
+      "curated": true,
+      "summary": "List every generation job from a session and the sessions it started, oldest first, with state and output links."
+    },
+    {
+      "name": "lumaai_list_sessions",
+      "group": "Agents Sessions",
+      "access": "read",
+      "curated": true,
+      "summary": "List this connection's Luma Agents sessions, newest first."
+    },
+    {
+      "name": "lumaai_send_session_events",
+      "group": "Agents Sessions",
+      "access": "write",
+      "curated": true,
+      "summary": "Send a session up to 20 input events, most often one user.message brief: { type: user.message, content, attachment_ids, asset_ids, capability }."
+    },
+    {
+      "name": "lumaai_cancel_session_run",
+      "group": "Agents Sessions",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel one run and keep the session open."
+    },
+    {
+      "name": "lumaai_end_session",
+      "group": "Agents Sessions",
+      "access": "write",
+      "curated": false,
+      "summary": "End a session gracefully and stop any work that could resume it."
+    },
+    {
+      "name": "lumaai_get_attachment",
+      "group": "Agents Sessions",
+      "access": "read",
+      "curated": false,
+      "summary": "Check an attachment's processing state, and rejection_reason when Luma refused it (content_moderated, file_too_large, video_too_long, corrupt_input, unsupported"
+    },
+    {
+      "name": "lumaai_get_session_job",
+      "group": "Agents Sessions",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one generation job of a session: its state and outputs."
+    },
+    {
+      "name": "lumaai_get_session_plan_patches",
+      "group": "Agents Sessions",
+      "access": "read",
+      "curated": false,
+      "summary": "Read the patches that bring a session's plan artifact from revision since to the current one."
+    },
+    {
+      "name": "lumaai_get_session_usage",
+      "group": "Agents Sessions",
+      "access": "read",
+      "curated": false,
+      "summary": "Read what a session and every session it started cost: total_credits, plus credits by stage and by job, with LLM tokens and whether a job's credits are still an"
+    },
+    {
+      "name": "lumaai_list_session_runs",
+      "group": "Agents Sessions",
+      "access": "read",
+      "curated": false,
+      "summary": "List a session's runs, newest first, with each run_id and status."
+    },
+    {
+      "name": "lumaai_respond_to_session_run",
+      "group": "Agents Sessions",
+      "access": "write",
+      "curated": false,
+      "summary": "Answer the pending interaction of a run: a review gate or a call to one of your own tools."
+    },
+    {
+      "name": "lumaai_start_session_run",
+      "group": "Agents Sessions",
+      "access": "write",
+      "curated": false,
+      "summary": "Start a run on a session and get a handle to wait on with lumaai_get_session_run."
+    },
+    {
+      "name": "lumaai_upload_attachment",
+      "group": "Agents Sessions",
+      "access": "write",
+      "curated": false,
+      "summary": "Attach a file (an image, a video or a document) to a session, then pass its attachment_id in a user.message."
+    },
+    {
+      "name": "lumaai_create_skill",
+      "group": "Agents Skills",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a skill from a bundle and publish it as version 1."
+    },
+    {
+      "name": "lumaai_delete_skill",
+      "group": "Agents Skills",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a skill."
+    },
+    {
+      "name": "lumaai_get_skill",
+      "group": "Agents Skills",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one skill: name, description, latest_version and created_at."
+    },
+    {
+      "name": "lumaai_get_skill_file",
+      "group": "Agents Skills",
+      "access": "read",
+      "curated": false,
+      "summary": "Read back one text file of a skill version: SKILL.md or a reference."
+    },
+    {
+      "name": "lumaai_get_skill_version",
+      "group": "Agents Skills",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one version of a skill, with its file list."
+    },
+    {
+      "name": "lumaai_list_skill_versions",
+      "group": "Agents Skills",
+      "access": "read",
+      "curated": false,
+      "summary": "List a skill's published versions."
+    },
+    {
+      "name": "lumaai_list_skills",
+      "group": "Agents Skills",
+      "access": "read",
+      "curated": false,
+      "summary": "List live skills, newest first: the client's own skills, or one workspace's with scope_id."
+    },
+    {
+      "name": "lumaai_publish_skill_version",
+      "group": "Agents Skills",
+      "access": "write",
+      "curated": false,
+      "summary": "Publish a new version of a skill from a bundle."
+    },
+    {
+      "name": "lumaai_create_scope",
+      "group": "Agents Workspaces",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a Luma Agents workspace (scope), or get the existing one with the same key."
+    },
+    {
+      "name": "lumaai_list_scopes",
+      "group": "Agents Workspaces",
+      "access": "read",
+      "curated": true,
+      "summary": "List Luma Agents workspaces (scopes), newest first."
+    },
+    {
+      "name": "lumaai_delete_scope",
+      "group": "Agents Workspaces",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a workspace and everything in it."
+    },
+    {
+      "name": "lumaai_get_scope",
+      "group": "Agents Workspaces",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one workspace (scope) by its id."
+    },
+    {
+      "name": "lumaai_add_dream_machine_audio",
+      "group": "Dream Machine",
+      "access": "write",
+      "curated": true,
+      "summary": "Add a generated soundtrack to a completed Dream Machine video."
+    },
+    {
+      "name": "lumaai_create_dream_machine_image",
+      "group": "Dream Machine",
+      "access": "write",
+      "curated": true,
+      "summary": "Start a Dream Machine image with Photon."
+    },
+    {
+      "name": "lumaai_create_dream_machine_video",
+      "group": "Dream Machine",
+      "access": "write",
+      "curated": true,
+      "summary": "Start a Dream Machine video from a prompt, optionally from keyframes: frame0 (start) and frame1 (end), each { type: image, url } or { type: generation, id } to "
+    },
+    {
+      "name": "lumaai_get_dream_machine_credits",
+      "group": "Dream Machine",
+      "access": "read",
+      "curated": true,
+      "summary": "Read the Dream Machine credit balance: { credit_balance } in USD cents."
+    },
+    {
+      "name": "lumaai_get_dream_machine_generation",
+      "group": "Dream Machine",
+      "access": "read",
+      "curated": true,
+      "summary": "Check a Dream Machine generation and read its output."
+    },
+    {
+      "name": "lumaai_list_dream_machine_concepts",
+      "group": "Dream Machine",
+      "access": "read",
+      "curated": true,
+      "summary": "List the camera concepts a Dream Machine video can take in concepts, like dolly_zoom or orbit."
+    },
+    {
+      "name": "lumaai_list_dream_machine_generations",
+      "group": "Dream Machine",
+      "access": "read",
+      "curated": true,
+      "summary": "List Dream Machine generations, newest first."
+    },
+    {
+      "name": "lumaai_modify_dream_machine_video",
+      "group": "Dream Machine",
+      "access": "write",
+      "curated": true,
+      "summary": "Restyle a video under a new prompt while keeping its motion."
+    },
+    {
+      "name": "lumaai_reframe_dream_machine_image",
+      "group": "Dream Machine",
+      "access": "write",
+      "curated": true,
+      "summary": "Reframe an image to a new aspect ratio, filling the new area."
+    },
+    {
+      "name": "lumaai_reframe_dream_machine_video",
+      "group": "Dream Machine",
+      "access": "write",
+      "curated": true,
+      "summary": "Reframe a video to a new aspect ratio, filling the new area."
+    },
+    {
+      "name": "lumaai_upscale_dream_machine_video",
+      "group": "Dream Machine",
+      "access": "write",
+      "curated": true,
+      "summary": "Upscale a completed Dream Machine video to a higher resolution."
+    },
+    {
+      "name": "lumaai_delete_dream_machine_generation",
+      "group": "Dream Machine",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a Dream Machine generation."
+    },
+    {
+      "name": "lumaai_ping_dream_machine",
+      "group": "Dream Machine",
+      "access": "read",
+      "curated": false,
+      "summary": "Check that the Dream Machine service is up."
+    },
+    {
+      "name": "lumaai_create_file",
+      "group": "Files",
+      "access": "write",
+      "curated": true,
+      "summary": "Upload a reference or source file to Luma, so generations can use it as { file_id }."
+    },
+    {
+      "name": "lumaai_get_file",
+      "group": "Files",
+      "access": "read",
+      "curated": true,
+      "summary": "Read one uploaded file: id, state, purpose, mime_type, size_bytes, filename, expires_at and failure_reason."
+    },
+    {
+      "name": "lumaai_list_files",
+      "group": "Files",
+      "access": "read",
+      "curated": true,
+      "summary": "List uploaded files, newest first."
+    },
+    {
+      "name": "lumaai_complete_file",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Finish a presigned upload after the bytes were PUT to the upload url, so the file becomes ready."
+    },
+    {
+      "name": "lumaai_delete_file",
+      "group": "Files",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an uploaded file."
+    },
+    {
+      "name": "lumaai_create_generation",
+      "group": "Generations",
+      "access": "write",
+      "curated": true,
+      "summary": "Start one image or video generation on the current Luma API."
+    },
+    {
+      "name": "lumaai_delete_generation",
+      "group": "Generations",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete a finished generation and its output."
+    },
+    {
+      "name": "lumaai_get_deletion",
+      "group": "Generations",
+      "access": "read",
+      "curated": true,
+      "summary": "Check a deletion task from lumaai_delete_generation."
+    },
+    {
+      "name": "lumaai_get_generation",
+      "group": "Generations",
+      "access": "read",
+      "curated": true,
+      "summary": "Check a generation from lumaai_create_generation and read its output."
+    },
+    {
+      "name": "lumaai_list_models",
+      "group": "Models",
+      "access": "read",
+      "curated": true,
+      "summary": "List the generation models this team can use, with each model's id, brand aliases, and per action the aspect ratios, resolutions, clip durations, reference slot"
+    },
+    {
+      "name": "lumaai_get_model",
+      "group": "Models",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one model's capabilities by model id or brand alias, like ray-3.2 or uni-1."
+    }
+  ],
+  "triggers": [],
+  "fields": [
+    {
+      "label": "API key",
+      "required": true
+    },
+    {
+      "label": "Admin read key",
+      "required": false
+    }
+  ],
+  "docsUrl": "https://docs.lumalabs.ai/docs/api",
+  "prompts": [
+    {
+      "prompt": "Make a 5-second video of waves at sunset with Ray 2",
+      "tools": [
+        "create_dream_machine_video",
+        "get_dream_machine_generation"
+      ],
+      "answer": "Video ready, 720p, 5 s."
+    },
+    {
+      "prompt": "Reframe it to 9:16",
+      "tools": [
+        "reframe_dream_machine_video"
+      ],
+      "answer": "Vertical version ready."
+    },
+    {
+      "prompt": "How many credits do I have?",
+      "tools": [
+        "get_dream_machine_credits"
+      ],
+      "answer": "3,200 credits left."
+    },
+    {
+      "prompt": "List my last 10 generations",
+      "tools": [
+        "list_dream_machine_generations"
+      ],
+      "answer": "10 generations, 9 completed and 1 failed."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Luma AI?",
+      "a": "Yes. Awwtomation hosts a Luma AI MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Luma AI to Claude?",
+      "a": "Connect Luma AI in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Luma AI with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Luma AI. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Luma AI?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "How long do videos take?",
+      "a": "Usually one to two minutes. The AI checks until it is done."
+    },
+    {
+      "q": "Can it add sound?",
+      "a": "Yes, with the add audio tool."
+    }
+  ]
+}

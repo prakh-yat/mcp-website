@@ -1,0 +1,553 @@
+{
+  "slug": "dub",
+  "name": "Dub",
+  "logo": "/connections/dub.svg",
+  "category": "analytics",
+  "categoryLabel": "Web & product analytics",
+  "color": "#000000",
+  "seoTitle": "Dub MCP Server: Connect Dub to Claude & ChatGPT",
+  "description": "Hosted Dub MCP server for Claude and ChatGPT. Short links, click analytics, QR codes, partners, commissions and payouts.",
+  "h1": "Dub MCP server",
+  "tagline": "Short links and bulk links, click and conversion analytics, events, QR codes, domains, tags, folders, partners and payouts.",
+  "heroSub": "Make a short link, see which links get clicks, or check partner commissions, in plain words.",
+  "answer": "Yes, Dub works with MCP. Connect Dub to Awwtomation with an API key, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 63 Dub tools, read-only until you allow writes.",
+  "intro": [
+    "Every Dub API call (63 tools): links and bulk links, analytics and events, conversion tracking, QR codes, domains, tags and folders, customers, partners, partner links, commissions, payouts and program applications.",
+    "Marketers and partner managers use it to make links and read results without the dashboard."
+  ],
+  "connectStep": "Paste a workspace API key from Settings, then API Keys in Dub. No developer app or redirect URL.",
+  "boundaryStep": "Changing links affects live redirects, and partner payouts move money, so writes stay off until an owner or admin turns them on.",
+  "stats": {
+    "tools": 63,
+    "read": 22,
+    "write": 41,
+    "groups": 17,
+    "triggers": 0
+  },
+  "groups": [
+    "Analytics",
+    "Bounties",
+    "Commissions",
+    "Customers",
+    "Discount Codes",
+    "Domains",
+    "Embed Tokens",
+    "Events",
+    "Folders",
+    "Links",
+    "Messages",
+    "Partners",
+    "Payouts",
+    "Program Applications",
+    "Qr Codes",
+    "Tags",
+    "Track"
+  ],
+  "tools": [
+    {
+      "name": "dub_get_analytics",
+      "group": "Analytics",
+      "access": "read",
+      "curated": true,
+      "summary": "Reads analytics for the whole workspace or one link, domain, tag, folder, partner or customer."
+    },
+    {
+      "name": "dub_approve_bounty_submission",
+      "group": "Bounties",
+      "access": "write",
+      "curated": false,
+      "summary": "Approves a bounty submission, which creates the partner's reward commission."
+    },
+    {
+      "name": "dub_list_bounty_submissions",
+      "group": "Bounties",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists partners' submissions for one bounty, with status (draft, submitted, approved, rejected, partiallyApproved), partner, proof and performance."
+    },
+    {
+      "name": "dub_reject_bounty_submission",
+      "group": "Bounties",
+      "access": "write",
+      "curated": false,
+      "summary": "Rejects a bounty submission."
+    },
+    {
+      "name": "dub_list_commissions",
+      "group": "Commissions",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists partner commissions, newest first, with id (cm_...), type (click, lead, sale, referral, custom), amount and earnings (cents), status (pending, processed, "
+    },
+    {
+      "name": "dub_update_commission",
+      "group": "Commissions",
+      "access": "write",
+      "curated": true,
+      "summary": "Changes one commission that is not yet paid: status (pending, refunded, duplicate, canceled, fraud or hold), or the sale with saleAmount (new total) or modifySa"
+    },
+    {
+      "name": "dub_bulk_update_commissions",
+      "group": "Commissions",
+      "access": "write",
+      "curated": false,
+      "summary": "Sets the same status on up to 100 unpaid commissions."
+    },
+    {
+      "name": "dub_create_commission",
+      "group": "Commissions",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a commission for a partner, processed in the background (check dub_list_commissions afterwards)."
+    },
+    {
+      "name": "dub_get_customer",
+      "group": "Customers",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves one customer."
+    },
+    {
+      "name": "dub_list_customers",
+      "group": "Customers",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists customers (people tracked through dub_track_lead and dub_track_sale), newest first, with id (cus_...), externalId, name, email, country and, with includeE"
+    },
+    {
+      "name": "dub_delete_customer",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a customer from the workspace."
+    },
+    {
+      "name": "dub_update_customer",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a customer: email, name, avatar, externalId, stripeCustomerId, country (two letters), subscriptionCanceledAt (a date, or null to clear)."
+    },
+    {
+      "name": "dub_create_discount_code",
+      "group": "Discount Codes",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a discount code for a partner, tied to one of their links."
+    },
+    {
+      "name": "dub_delete_discount_code",
+      "group": "Discount Codes",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a partner discount code by its id (dcode_...) or the code itself, and disables it in the connected Stripe or Shopify account."
+    },
+    {
+      "name": "dub_list_discount_codes",
+      "group": "Discount Codes",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists partner discount codes with id (dcode_...), code, partnerId, linkId and discountId."
+    },
+    {
+      "name": "dub_list_domains",
+      "group": "Domains",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists the workspace's custom domains with slug (the domain name), verified, primary, archived, expiredUrl and notFoundUrl."
+    },
+    {
+      "name": "dub_check_domain_availability",
+      "group": "Domains",
+      "access": "read",
+      "curated": false,
+      "summary": "Checks whether one or more .link domains can be registered, and their price."
+    },
+    {
+      "name": "dub_create_domain",
+      "group": "Domains",
+      "access": "write",
+      "curated": false,
+      "summary": "Adds a custom domain you own to the workspace."
+    },
+    {
+      "name": "dub_delete_domain",
+      "group": "Domains",
+      "access": "write",
+      "curated": false,
+      "summary": "Removes a domain from the workspace and DELETES EVERY LINK on it, with their analytics."
+    },
+    {
+      "name": "dub_register_domain",
+      "group": "Domains",
+      "access": "write",
+      "curated": false,
+      "summary": "Buys and registers a new .link domain for the workspace (Enterprise plans only; Dub may charge for it)."
+    },
+    {
+      "name": "dub_update_domain",
+      "group": "Domains",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a domain's settings: expiredUrl, notFoundUrl, placeholder, logo, archived, assetLinks, appleAppSiteAssociation, or slug to rename it."
+    },
+    {
+      "name": "dub_create_referrals_embed_token",
+      "group": "Embed Tokens",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a short-lived public token for Dub's embedded referral dashboard, to show one partner their links and earnings inside your app."
+    },
+    {
+      "name": "dub_list_events",
+      "group": "Events",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists individual click, lead or sale events (event: clicks by default), newest first, each with the link, the click details (country, device, referer) and, for "
+    },
+    {
+      "name": "dub_create_folder",
+      "group": "Folders",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a link folder."
+    },
+    {
+      "name": "dub_list_folders",
+      "group": "Folders",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists the workspace's link folders with id, name, description and accessLevel."
+    },
+    {
+      "name": "dub_delete_folder",
+      "group": "Folders",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a folder."
+    },
+    {
+      "name": "dub_update_folder",
+      "group": "Folders",
+      "access": "write",
+      "curated": false,
+      "summary": "Updates a folder's name, description or accessLevel (write or read)."
+    },
+    {
+      "name": "dub_bulk_create_links",
+      "group": "Links",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates up to 100 links in one call."
+    },
+    {
+      "name": "dub_count_links",
+      "group": "Links",
+      "access": "read",
+      "curated": true,
+      "summary": "Counts the workspace's links, with the same filters as dub_list_links (search, domain, tagIds, folderId, showArchived)."
+    },
+    {
+      "name": "dub_create_link",
+      "group": "Links",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a short link."
+    },
+    {
+      "name": "dub_delete_link",
+      "group": "Links",
+      "access": "write",
+      "curated": true,
+      "summary": "Deletes a link."
+    },
+    {
+      "name": "dub_get_link",
+      "group": "Links",
+      "access": "read",
+      "curated": true,
+      "summary": "Retrieves one link."
+    },
+    {
+      "name": "dub_list_links",
+      "group": "Links",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists the workspace's short links, newest first, with their destination url, shortLink, clicks, leads, sales and saleAmount (cents), tags and folder."
+    },
+    {
+      "name": "dub_update_link",
+      "group": "Links",
+      "access": "write",
+      "curated": true,
+      "summary": "Updates a link."
+    },
+    {
+      "name": "dub_upsert_link",
+      "group": "Links",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a link for a destination url, or returns the existing link with that url (updating it when other fields differ)."
+    },
+    {
+      "name": "dub_bulk_delete_links",
+      "group": "Links",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes up to 100 links at once."
+    },
+    {
+      "name": "dub_bulk_update_links",
+      "group": "Links",
+      "access": "write",
+      "curated": false,
+      "summary": "Applies the same change to up to 100 links."
+    },
+    {
+      "name": "dub_list_messages",
+      "group": "Messages",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists direct messages between the partner program and its partners, newest first, with sender, text, readInEmail and partner."
+    },
+    {
+      "name": "dub_send_message",
+      "group": "Messages",
+      "access": "write",
+      "curated": true,
+      "summary": "Sends a direct message from the program to a partner; the partner gets it in Dub Partners and by email."
+    },
+    {
+      "name": "dub_create_partner",
+      "group": "Partners",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a partner and enrolls them in the program, or returns the existing enrollment for that email."
+    },
+    {
+      "name": "dub_create_partner_link",
+      "group": "Partners",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates another link for an enrolled partner."
+    },
+    {
+      "name": "dub_get_partner_analytics",
+      "group": "Partners",
+      "access": "read",
+      "curated": true,
+      "summary": "Reads one partner's performance: clicks, leads, sales, saleAmount and earnings (cents)."
+    },
+    {
+      "name": "dub_list_partner_links",
+      "group": "Partners",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists a partner's links with their stats."
+    },
+    {
+      "name": "dub_list_partners",
+      "group": "Partners",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists the partners (affiliates) in the workspace's partner program with id (pn_...), name, email, status, tenantId, group and performance totals (clicks, leads,"
+    },
+    {
+      "name": "dub_attribute_referring_partner",
+      "group": "Partners",
+      "access": "write",
+      "curated": false,
+      "summary": "Records that one partner was referred by another, so the referrer earns partner referral rewards."
+    },
+    {
+      "name": "dub_ban_partner",
+      "group": "Partners",
+      "access": "write",
+      "curated": false,
+      "summary": "Bans a partner: disables all their links and cancels their pending commissions."
+    },
+    {
+      "name": "dub_deactivate_partner",
+      "group": "Partners",
+      "access": "write",
+      "curated": false,
+      "summary": "Deactivates a partner and disables their links."
+    },
+    {
+      "name": "dub_list_network_partners",
+      "group": "Partners",
+      "access": "read",
+      "curated": false,
+      "summary": "Lists partners in Dub's partner network you could recruit (status discover by default, or invited, recruited, ignored)."
+    },
+    {
+      "name": "dub_update_partner_tags",
+      "group": "Partners",
+      "access": "write",
+      "curated": false,
+      "summary": "Adds and removes partner tags on up to 100 partners."
+    },
+    {
+      "name": "dub_update_partners_group",
+      "group": "Partners",
+      "access": "write",
+      "curated": false,
+      "summary": "Moves up to 100 partners into a partner group, which sets their rewards and discount."
+    },
+    {
+      "name": "dub_upsert_partner_link",
+      "group": "Partners",
+      "access": "write",
+      "curated": false,
+      "summary": "Creates a partner link for a destination url, or returns the partner's existing link with that url."
+    },
+    {
+      "name": "dub_list_payouts",
+      "group": "Payouts",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists payouts to partners with id, amount (cents), currency, status (pending, processing, processed, sent, completed, failed, canceled), period and partner."
+    },
+    {
+      "name": "dub_approve_program_application",
+      "group": "Program Applications",
+      "access": "write",
+      "curated": true,
+      "summary": "Approves a partner's pending application and enrolls them; the partner is emailed."
+    },
+    {
+      "name": "dub_list_program_applications",
+      "group": "Program Applications",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists applications to join the partner program (status pending by default, or approved, rejected), with the partner and their answers."
+    },
+    {
+      "name": "dub_reject_program_application",
+      "group": "Program Applications",
+      "access": "write",
+      "curated": false,
+      "summary": "Rejects a partner's pending application; the partner is emailed."
+    },
+    {
+      "name": "dub_get_qr_code",
+      "group": "Qr Codes",
+      "access": "read",
+      "curated": true,
+      "summary": "Makes a QR code for a URL, usually a short link."
+    },
+    {
+      "name": "dub_create_tag",
+      "group": "Tags",
+      "access": "write",
+      "curated": true,
+      "summary": "Creates a link tag."
+    },
+    {
+      "name": "dub_list_tags",
+      "group": "Tags",
+      "access": "read",
+      "curated": true,
+      "summary": "Lists the workspace's link tags with id, name and color."
+    },
+    {
+      "name": "dub_delete_tag",
+      "group": "Tags",
+      "access": "write",
+      "curated": false,
+      "summary": "Deletes a tag."
+    },
+    {
+      "name": "dub_update_tag",
+      "group": "Tags",
+      "access": "write",
+      "curated": false,
+      "summary": "Renames a tag or changes its color."
+    },
+    {
+      "name": "dub_track_lead",
+      "group": "Track",
+      "access": "write",
+      "curated": true,
+      "summary": "Records a lead conversion (a sign-up, a demo request) and attributes it to the click that brought the visitor."
+    },
+    {
+      "name": "dub_track_sale",
+      "group": "Track",
+      "access": "write",
+      "curated": true,
+      "summary": "Records a sale for a customer who earlier came in as a lead (or, with clickId, directly)."
+    },
+    {
+      "name": "dub_track_open",
+      "group": "Track",
+      "access": "write",
+      "curated": false,
+      "summary": "Records that someone opened your mobile app through a Dub deep link."
+    }
+  ],
+  "triggers": [],
+  "fields": [
+    {
+      "label": "API key",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://dub.co/docs/api-reference/introduction",
+  "prompts": [
+    {
+      "prompt": "Which links got the most clicks this month?",
+      "tools": [
+        "get_analytics"
+      ],
+      "answer": "dub.sh/launch 4,210 clicks, dub.sh/pricing 1,980, dub.sh/demo 1,120."
+    },
+    {
+      "prompt": "Shorten https://acme.com/black-friday with the key bf24",
+      "tools": [
+        "create_link"
+      ],
+      "answer": "Created acme.link/bf24, pointing to the Black Friday page."
+    },
+    {
+      "prompt": "Which partners earned commission this month?",
+      "tools": [
+        "list_commissions"
+      ],
+      "answer": "12 partners, $3,840 total. Top: Sam Lee, $910."
+    },
+    {
+      "prompt": "Make a QR code for acme.link/menu",
+      "tools": [
+        "get_qr_code"
+      ],
+      "answer": "PNG QR code ready, 600×600."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Dub?",
+      "a": "Yes. Awwtomation hosts a Dub MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Dub to Claude?",
+      "a": "Connect Dub in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Dub with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Dub. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Dub?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Does it work with custom domains?",
+      "a": "Yes. Links can use any domain set up in your workspace."
+    },
+    {
+      "q": "Can it pay partners?",
+      "a": "It can list payouts; sending payouts stays in Dub."
+    }
+  ]
+}
