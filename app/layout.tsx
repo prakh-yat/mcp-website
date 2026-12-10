@@ -1,6 +1,7 @@
 import { NOINDEX } from "@/lib/site";
 import type { Metadata, Viewport } from "next";
 import { Archivo, Figtree, Geist_Mono, Noto_Sans_JP } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
@@ -49,6 +50,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main">{children}</main>
         <LocaleSlot en={<Footer />} ja={<Footer locale="ja" />} />
         <Motion />
+        <Script id="tawk-chat-widget" strategy="lazyOnload">{`
+          window.Tawk_API = window.Tawk_API || {};
+          window.Tawk_LoadStart = new Date();
+          const tawkScript = document.createElement("script");
+          tawkScript.async = true;
+          tawkScript.src = "https://embed.tawk.to/6b1a87bf0ada1a43cb42ea56/1k9fq4hff";
+          tawkScript.charset = "UTF-8";
+          tawkScript.crossOrigin = "anonymous";
+          document.head.appendChild(tawkScript);
+        `}</Script>
       </body>
     </LocaleHtml>
   );
