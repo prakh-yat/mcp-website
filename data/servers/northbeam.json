@@ -1,0 +1,252 @@
+{
+  "slug": "northbeam",
+  "name": "Northbeam",
+  "logo": "/connections/northbeam.svg",
+  "category": "analytics",
+  "categoryLabel": "Web & product analytics",
+  "color": "#161616",
+  "seoTitle": "Northbeam MCP Server: Connect Northbeam to Claude & ChatGPT",
+  "description": "Hosted Northbeam MCP server for Claude and ChatGPT. Attribution reports, spend, revenue, CAC, orders and offline spend.",
+  "h1": "Northbeam MCP server",
+  "tagline": "Sales attribution reports by model and window, metrics and breakdowns, orders, order exports, and daily and hourly offline spend.",
+  "heroSub": "Pull spend, revenue and CAC by channel, or send in podcast and influencer spend, in plain words.",
+  "answer": "Yes, Northbeam works with MCP. Connect Northbeam to Awwtomation with an API key and your Data Client ID, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 18 Northbeam tools, read-only until you allow writes.",
+  "intro": [
+    "Every Northbeam API call (18 tools): sales attribution reports by model and window, metrics and breakdowns, data refresh status, orders and order aliases, exports to your own bucket, and daily and hourly spend for platforms Northbeam does not connect.",
+    "Growth teams use it to read attribution and acquisition cost without building reports by hand."
+  ],
+  "connectStep": "In Northbeam open Settings, then API Keys, and create a key. Paste it with the Data Client ID shown on the same page.",
+  "boundaryStep": "Sending orders or spend changes the numbers your attribution reports show, so writes stay off until an owner or admin turns them on.",
+  "stats": {
+    "tools": 18,
+    "read": 9,
+    "write": 9,
+    "groups": 4,
+    "triggers": 5
+  },
+  "groups": [
+    "Exports",
+    "Orders",
+    "Reporting",
+    "Spend"
+  ],
+  "tools": [
+    {
+      "name": "northbeam_create_orders_export",
+      "group": "Exports",
+      "access": "write",
+      "curated": true,
+      "summary": "Export orders, one row per order with its products, into your own Google Cloud Storage or Amazon S3 bucket."
+    },
+    {
+      "name": "northbeam_create_sales_attribution_export",
+      "group": "Exports",
+      "access": "read",
+      "curated": true,
+      "summary": "Start a Sales Attribution report: attributed performance (spend, revenue, ROAS, CAC and more) by attribution model, window and accounting mode, kept by Northbea"
+    },
+    {
+      "name": "northbeam_export_sales_attribution_to_bucket",
+      "group": "Exports",
+      "access": "write",
+      "curated": true,
+      "summary": "Run the Sales Attribution report and write the CSV into your own Google Cloud Storage or Amazon S3 bucket."
+    },
+    {
+      "name": "northbeam_get_export_result",
+      "group": "Exports",
+      "access": "read",
+      "curated": true,
+      "summary": "Check an export started by northbeam_create_sales_attribution_export, northbeam_export_sales_attribution_to_bucket or northbeam_create_orders_export, and read i"
+    },
+    {
+      "name": "northbeam_add_order_aliases",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Attach other ids to orders Northbeam already has, so events that carry those ids (a Shopify checkout token, an id from an old system) match the order."
+    },
+    {
+      "name": "northbeam_list_orders",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "Fetch the orders Northbeam holds between start_date and end_date (YYYY-MM-DD), for example to check that orders sent with northbeam_upsert_orders arrived and lo"
+    },
+    {
+      "name": "northbeam_update_orders",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Change some fields of orders Northbeam already has, without resending them whole."
+    },
+    {
+      "name": "northbeam_upsert_orders",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Send orders to Northbeam, or replace orders it already has (matched on order_id; the latest version wins)."
+    },
+    {
+      "name": "northbeam_get_data_processing_status",
+      "group": "Reporting",
+      "access": "read",
+      "curated": true,
+      "summary": "When this account's data last finished processing and when the next run should finish, as { last_processed_at, estimated_next_processed_at } in UTC; either can "
+    },
+    {
+      "name": "northbeam_list_attribution_models",
+      "group": "Reporting",
+      "access": "read",
+      "curated": true,
+      "summary": "List the attribution models enabled on this Northbeam account, as { attribution_models: [{ id, name }] }."
+    },
+    {
+      "name": "northbeam_list_breakdowns",
+      "group": "Reporting",
+      "access": "read",
+      "curated": true,
+      "summary": "List the labels this account can split an export by, as { breakdowns: [{ key, values }] }, for example key \"Platform (Northbeam)\" with values such as \"Facebook "
+    },
+    {
+      "name": "northbeam_list_metrics",
+      "group": "Reporting",
+      "access": "read",
+      "curated": true,
+      "summary": "List every metric id this account can export, as { metrics: [{ id, label }] }."
+    },
+    {
+      "name": "northbeam_delete_daily_spend",
+      "group": "Spend",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete one daily spend record sent through the Spend API."
+    },
+    {
+      "name": "northbeam_delete_hourly_spend",
+      "group": "Spend",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete one hourly spend record sent through the Spend API."
+    },
+    {
+      "name": "northbeam_list_daily_spend",
+      "group": "Spend",
+      "access": "read",
+      "curated": true,
+      "summary": "List the daily spend records sent to Northbeam through the Spend API, for ad platforms Northbeam does not connect natively: spend, impressions and clicks per pl"
+    },
+    {
+      "name": "northbeam_list_hourly_spend",
+      "group": "Spend",
+      "access": "read",
+      "curated": true,
+      "summary": "List the hourly spend records sent to Northbeam through the Spend API."
+    },
+    {
+      "name": "northbeam_upsert_daily_spend",
+      "group": "Spend",
+      "access": "write",
+      "curated": true,
+      "summary": "Add or replace daily spend for an ad platform Northbeam does not connect natively, such as an email tool, a podcast or an influencer deal."
+    },
+    {
+      "name": "northbeam_upsert_hourly_spend",
+      "group": "Spend",
+      "access": "write",
+      "curated": true,
+      "summary": "Add or replace hourly spend for an ad platform Northbeam does not connect natively."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Data refreshed",
+      "description": "Northbeam finishes processing your data, so reports now include the latest orders and spend."
+    },
+    {
+      "label": "Attribution model added",
+      "description": "A new attribution model is turned on for your Northbeam account."
+    },
+    {
+      "label": "New metric available",
+      "description": "A new metric, such as a custom goal or a newly connected platform's metric, appears in your account."
+    },
+    {
+      "label": "Order received",
+      "description": "A new order shows up in Northbeam for the last 7 days."
+    },
+    {
+      "label": "Spend record added",
+      "description": "A new daily spend record is sent to Northbeam for a platform it does not connect natively."
+    }
+  ],
+  "fields": [
+    {
+      "label": "API key",
+      "required": true
+    },
+    {
+      "label": "Data Client ID",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://docs.northbeam.io/reference",
+  "prompts": [
+    {
+      "prompt": "Spend, revenue and CAC by platform for the last 7 days",
+      "tools": [
+        "list_attribution_models",
+        "create_sales_attribution_export",
+        "get_export_result"
+      ],
+      "answer": "Meta $42,100 spend, $118,300 revenue, $61 CAC. Google $28,400, $96,200, $48."
+    },
+    {
+      "prompt": "Which attribution models can I use?",
+      "tools": [
+        "list_attribution_models"
+      ],
+      "answer": "Clicks only, Clicks + Modeled Views, Last touch, First touch and Linear."
+    },
+    {
+      "prompt": "Did yesterday's orders reach Northbeam?",
+      "tools": [
+        "list_orders"
+      ],
+      "answer": "1,284 orders for yesterday, the latest at 11:58 pm."
+    },
+    {
+      "prompt": "Add $3,000 of podcast spend for last Monday",
+      "tools": [
+        "upsert_daily_spend"
+      ],
+      "answer": "Spend record saved: Podcast, $3,000 for Monday."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Northbeam?",
+      "a": "Yes. Awwtomation hosts a Northbeam MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Northbeam to Claude?",
+      "a": "Connect Northbeam in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Northbeam with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Northbeam. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Northbeam?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Do I need a paid Northbeam plan?",
+      "a": "Yes. Northbeam has no free plan or self-serve trial, so you need a paid account before you can create an API key."
+    },
+    {
+      "q": "How long does a report take?",
+      "a": "Small reports come back in seconds. Large exports can take minutes, and the AI checks back until they are ready."
+    }
+  ]
+}

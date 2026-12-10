@@ -1,0 +1,933 @@
+{
+  "slug": "shipbob",
+  "name": "ShipBob",
+  "logo": "/connections/shipbob.svg",
+  "category": "shipping",
+  "categoryLabel": "Shipping & returns",
+  "color": "#175cff",
+  "seoTitle": "ShipBob MCP Server: Connect ShipBob to Claude & ChatGPT",
+  "description": "Hosted ShipBob MCP server for Claude and ChatGPT. Orders, shipments, tracking, inventory, receiving, returns and billing.",
+  "h1": "ShipBob MCP server",
+  "tagline": "Orders and shipments, tracking, inventory by fulfillment center, receiving orders, returns, products, kits, locations and invoices.",
+  "heroSub": "Find orders that have not shipped, check stock by fulfillment center, or track a shipment, in plain words.",
+  "answer": "Yes, ShipBob works with MCP. Connect ShipBob to Awwtomation with a Personal Access Token, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 113 ShipBob tools, read-only until you allow writes.",
+  "intro": [
+    "Every ShipBob API call (113 tools): orders and shipments, tracking, inventory levels by fulfillment center, products and kits, warehouse receiving orders, purchase orders, returns, channels, locations, invoices and transactions, webhooks and sandbox test tools.",
+    "Brands that ship with ShipBob use it to follow orders and stock without the merchant dashboard."
+  ],
+  "connectStep": "In ShipBob open Integrations, then API Tokens, and generate a token as the main user. Paste it; a sandbox token is found for you.",
+  "boundaryStep": "A new order is real fulfilment that ShipBob picks, packs, ships and bills for, so writes stay off until an owner or admin turns them on.",
+  "stats": {
+    "tools": 113,
+    "read": 63,
+    "write": 50,
+    "groups": 14,
+    "triggers": 6
+  },
+  "groups": [
+    "Billing",
+    "Channels",
+    "Inventory",
+    "Kitting",
+    "Locations",
+    "Orders",
+    "Products",
+    "Purchase Orders",
+    "Receiving",
+    "Returns",
+    "Sandbox",
+    "Shipments",
+    "Tracking",
+    "Webhooks"
+  ],
+  "tools": [
+    {
+      "name": "shipbob_list_invoices",
+      "group": "Billing",
+      "access": "read",
+      "curated": true,
+      "summary": "List invoices with amounts, types and dates."
+    },
+    {
+      "name": "shipbob_search_transactions",
+      "group": "Billing",
+      "access": "read",
+      "curated": true,
+      "summary": "Search billing transactions, billed or not yet billed."
+    },
+    {
+      "name": "shipbob_list_invoice_transactions",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "List the charges on one invoice: each transaction with its fee type, amount and the shipment, WRO or return it belongs to."
+    },
+    {
+      "name": "shipbob_list_transaction_fees",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "List the fee type names used on transactions, for transaction_fees in shipbob_search_transactions."
+    },
+    {
+      "name": "shipbob_list_channels",
+      "group": "Channels",
+      "access": "read",
+      "curated": true,
+      "summary": "List the channels this token can use: your store integrations plus the token's own PAT channel."
+    },
+    {
+      "name": "shipbob_search_channels",
+      "group": "Channels",
+      "access": "read",
+      "curated": false,
+      "summary": "Experimental, may change: find channels by id or name."
+    },
+    {
+      "name": "shipbob_get_inventory_level",
+      "group": "Inventory",
+      "access": "read",
+      "curated": true,
+      "summary": "Current stock of one inventory item across the network: fulfillable, on hand, committed and other quantities."
+    },
+    {
+      "name": "shipbob_list_inventory_levels",
+      "group": "Inventory",
+      "access": "read",
+      "curated": true,
+      "summary": "Current stock for every inventory item: fulfillable, on hand, committed, awaiting, backordered and exception quantities, totalled across the network."
+    },
+    {
+      "name": "shipbob_list_inventory_levels_by_location",
+      "group": "Inventory",
+      "access": "read",
+      "curated": true,
+      "summary": "Stock per fulfilment center for every inventory item."
+    },
+    {
+      "name": "shipbob_create_lot_exclusion",
+      "group": "Inventory",
+      "access": "write",
+      "curated": false,
+      "summary": "Stop a lot from being used to fulfil orders."
+    },
+    {
+      "name": "shipbob_delete_lot_exclusion",
+      "group": "Inventory",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a lot exclusion so the lot ships again."
+    },
+    {
+      "name": "shipbob_get_inventory_item",
+      "group": "Inventory",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one inventory item record (attributes and settings, not quantities)."
+    },
+    {
+      "name": "shipbob_get_inventory_level_by_channel",
+      "group": "Inventory",
+      "access": "read",
+      "curated": false,
+      "summary": "Experimental, may change: stock of one item with the B2B and direct to consumer sellable split."
+    },
+    {
+      "name": "shipbob_get_inventory_level_by_location",
+      "group": "Inventory",
+      "access": "read",
+      "curated": false,
+      "summary": "Stock of one inventory item per fulfilment center."
+    },
+    {
+      "name": "shipbob_get_inventory_level_by_lot",
+      "group": "Inventory",
+      "access": "read",
+      "curated": false,
+      "summary": "Stock of one inventory item per lot, with lot numbers and expiry dates."
+    },
+    {
+      "name": "shipbob_list_inventory_items",
+      "group": "Inventory",
+      "access": "read",
+      "curated": false,
+      "summary": "List inventory items (the catalogue records ShipBob counts stock against: name, SKU, barcode, dimensions, lot and serial settings), not quantities."
+    },
+    {
+      "name": "shipbob_list_inventory_levels_by_channel",
+      "group": "Inventory",
+      "access": "read",
+      "curated": false,
+      "summary": "Experimental, may change: stock for every item with the sellable split between B2B (b2b_sellable_quantity, b2b_reservation_quantity) and direct to consumer (d2c"
+    },
+    {
+      "name": "shipbob_list_inventory_levels_by_lot",
+      "group": "Inventory",
+      "access": "read",
+      "curated": false,
+      "summary": "Stock per lot for every lot-tracked item, with lot numbers and expiry dates."
+    },
+    {
+      "name": "shipbob_list_lot_exclusions",
+      "group": "Inventory",
+      "access": "read",
+      "curated": false,
+      "summary": "List the lots excluded from fulfilment for one item."
+    },
+    {
+      "name": "shipbob_query_inventory_history",
+      "group": "Inventory",
+      "access": "read",
+      "curated": false,
+      "summary": "Read stock movements at one fulfilment center: picks, receiving and stowing, adjustments, restocks."
+    },
+    {
+      "name": "shipbob_restore_lot_exclusion",
+      "group": "Inventory",
+      "access": "write",
+      "curated": false,
+      "summary": "Bring back a lot exclusion you removed."
+    },
+    {
+      "name": "shipbob_set_b2b_reservation_quantity",
+      "group": "Inventory",
+      "access": "write",
+      "curated": false,
+      "summary": "Experimental, may change: reserve part of an item's stock for B2B orders."
+    },
+    {
+      "name": "shipbob_create_kitting_work_order",
+      "group": "Kitting",
+      "access": "write",
+      "curated": false,
+      "summary": "Experimental, may change: order kitting work at a fulfilment center: ShipBob assembles kits from component stock and bills for the work."
+    },
+    {
+      "name": "shipbob_create_kitting_work_order_from_shipment",
+      "group": "Kitting",
+      "access": "write",
+      "curated": false,
+      "summary": "Experimental, may change: order kitting work copied from an existing kitting shipment."
+    },
+    {
+      "name": "shipbob_list_kitting_action_types",
+      "group": "Kitting",
+      "access": "read",
+      "curated": false,
+      "summary": "Experimental, may change: list the action types (steps) a kitting work order can have, with ids for work_order_action_type_id."
+    },
+    {
+      "name": "shipbob_list_kitting_work_orders",
+      "group": "Kitting",
+      "access": "read",
+      "curated": false,
+      "summary": "Experimental, may change: list kitting work orders."
+    },
+    {
+      "name": "shipbob_set_kitting_work_order_external_sync",
+      "group": "Kitting",
+      "access": "write",
+      "curated": false,
+      "summary": "Experimental, may change: mark a kitting work order as synced to your own system (or clear it)."
+    },
+    {
+      "name": "shipbob_upload_kitting_attachment",
+      "group": "Kitting",
+      "access": "write",
+      "curated": false,
+      "summary": "Experimental, may change: upload a file (jpg, png, gif, pdf, csv, xlsx, xls, txt or mp4) for a kitting work order step."
+    },
+    {
+      "name": "shipbob_list_locations",
+      "group": "Locations",
+      "access": "read",
+      "curated": true,
+      "summary": "List ShipBob's physical locations (fulfilment centers and return sites) with ids, addresses and services."
+    },
+    {
+      "name": "shipbob_cancel_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Cancel an order and all its shipments."
+    },
+    {
+      "name": "shipbob_create_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Create an order for ShipBob to fulfil."
+    },
+    {
+      "name": "shipbob_estimate_fulfillment_cost",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "Estimate the fulfilment cost and which fulfilment center would ship a possible order, before creating it."
+    },
+    {
+      "name": "shipbob_get_order",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one order by ShipBob order id (shipbob_list_orders, or search by your own id with ReferenceIds there): status, recipient, products, financials and its shipm"
+    },
+    {
+      "name": "shipbob_list_orders",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "List orders, newest first here (SortOrder Newest, Limit 25 unless you set them)."
+    },
+    {
+      "name": "shipbob_list_shipping_methods",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "List the shipping methods (ship options) set up on the account."
+    },
+    {
+      "name": "shipbob_estimate_delivery_date",
+      "group": "Orders",
+      "access": "read",
+      "curated": false,
+      "summary": "Estimate when an order would arrive."
+    },
+    {
+      "name": "shipbob_get_order_store_data",
+      "group": "Orders",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the original order data the store sent ShipBob (the raw JSON from Shopify, Amazon and so on), with custom fields kept."
+    },
+    {
+      "name": "shipbob_list_cancelled_orders",
+      "group": "Orders",
+      "access": "read",
+      "curated": false,
+      "summary": "List orders whose every shipment is cancelled: order ids with their shipment ids."
+    },
+    {
+      "name": "shipbob_get_product",
+      "group": "Products",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one product with all its variants, their inventory ids, SKUs, barcodes, dimensions, customs and channel listings."
+    },
+    {
+      "name": "shipbob_list_products",
+      "group": "Products",
+      "access": "read",
+      "curated": true,
+      "summary": "List products with their variants (each variant carries its inventory id, SKU and channel listings)."
+    },
+    {
+      "name": "shipbob_add_product_variants",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Add variants to a product."
+    },
+    {
+      "name": "shipbob_convert_variant_to_bundle",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Turn a variant into a bundle."
+    },
+    {
+      "name": "shipbob_create_product",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a product with at least one variant."
+    },
+    {
+      "name": "shipbob_create_variant_channel_metadata",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Experimental, may change: add a channel listing to a variant: which channel (channel_id from shipbob_list_channels) sells it, under which seller_sku, platform i"
+    },
+    {
+      "name": "shipbob_delete_bundle_product",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a bundle product."
+    },
+    {
+      "name": "shipbob_delete_variant_channel_metadata",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Experimental, may change: remove one channel listing from a variant."
+    },
+    {
+      "name": "shipbob_get_taxonomy",
+      "group": "Products",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one taxonomy node by id."
+    },
+    {
+      "name": "shipbob_get_taxonomy_parent",
+      "group": "Products",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the parent node of a taxonomy node."
+    },
+    {
+      "name": "shipbob_list_allergens",
+      "group": "Products",
+      "access": "read",
+      "curated": false,
+      "summary": "List the allergens a product variant can be tagged with."
+    },
+    {
+      "name": "shipbob_list_packaging_requirements",
+      "group": "Products",
+      "access": "read",
+      "curated": false,
+      "summary": "List the packaging requirements (fragile, bubble wrap and so on) a variant can have, with their ids for packaging_requirement_id."
+    },
+    {
+      "name": "shipbob_list_product_variants",
+      "group": "Products",
+      "access": "read",
+      "curated": false,
+      "summary": "List the variants of one product."
+    },
+    {
+      "name": "shipbob_list_taxonomies",
+      "group": "Products",
+      "access": "read",
+      "curated": false,
+      "summary": "List product taxonomies (categories) for taxonomy_id."
+    },
+    {
+      "name": "shipbob_merge_variants",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Merge other variants into this one; their inventory moves to the target variant in the path."
+    },
+    {
+      "name": "shipbob_move_variants_to_new_product",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Make a new product and move variants into it."
+    },
+    {
+      "name": "shipbob_move_variants_to_product",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Move variants from their products into the product in the path."
+    },
+    {
+      "name": "shipbob_update_product",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Update a product; only the fields you send change."
+    },
+    {
+      "name": "shipbob_update_product_variants",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Update variants of a product; only the fields you send change."
+    },
+    {
+      "name": "shipbob_update_variant_channel_metadata",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Experimental, may change: replace one channel listing of a variant."
+    },
+    {
+      "name": "shipbob_cancel_purchase_order",
+      "group": "Purchase Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Experimental, may change: cancel a purchase order, which frees its external_reference."
+    },
+    {
+      "name": "shipbob_create_purchase_order",
+      "group": "Purchase Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Experimental, may change: create a purchase order in Draft."
+    },
+    {
+      "name": "shipbob_get_purchase_order",
+      "group": "Purchase Orders",
+      "access": "read",
+      "curated": false,
+      "summary": "Experimental, may change: get one purchase order with its line items."
+    },
+    {
+      "name": "shipbob_list_purchase_order_receiving_orders",
+      "group": "Purchase Orders",
+      "access": "read",
+      "curated": false,
+      "summary": "Experimental, may change: list the warehouse receiving orders that carry lines of this purchase order."
+    },
+    {
+      "name": "shipbob_list_purchase_orders",
+      "group": "Purchase Orders",
+      "access": "read",
+      "curated": false,
+      "summary": "Experimental, may change: list your purchase orders, newest first."
+    },
+    {
+      "name": "shipbob_update_purchase_order",
+      "group": "Purchase Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Experimental, may change: replace a Draft purchase order's fields and line items."
+    },
+    {
+      "name": "shipbob_create_warehouse_receiving_order",
+      "group": "Receiving",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a warehouse receiving order: tell ShipBob stock is on its way."
+    },
+    {
+      "name": "shipbob_get_warehouse_receiving_order",
+      "group": "Receiving",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one warehouse receiving order: status, fulfilment center, expected, received and stowed quantity per SKU, and box_labels_uri for printing labels."
+    },
+    {
+      "name": "shipbob_list_fulfillment_centers",
+      "group": "Receiving",
+      "access": "read",
+      "curated": true,
+      "summary": "List the fulfilment centers that can receive inventory, with ids for fulfillment_center in shipbob_create_warehouse_receiving_order."
+    },
+    {
+      "name": "shipbob_list_warehouse_receiving_orders",
+      "group": "Receiving",
+      "access": "read",
+      "curated": true,
+      "summary": "List warehouse receiving orders (WROs, inbound stock shipments to ShipBob)."
+    },
+    {
+      "name": "shipbob_associate_unidentified_receiving_order",
+      "group": "Receiving",
+      "access": "write",
+      "curated": false,
+      "summary": "Link an unidentified receiving order to a box of a warehouse receiving order so ShipBob can receive it."
+    },
+    {
+      "name": "shipbob_cancel_warehouse_receiving_order",
+      "group": "Receiving",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel a warehouse receiving order."
+    },
+    {
+      "name": "shipbob_get_unidentified_receiving_order",
+      "group": "Receiving",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one unidentified receiving order with its attachments and, once linked, its WRO id and box number."
+    },
+    {
+      "name": "shipbob_get_warehouse_receiving_order_distributions",
+      "group": "Receiving",
+      "access": "read",
+      "curated": false,
+      "summary": "Get where a receiving order's stock is being spread across centers under ShipBob's Inventory Placement Program."
+    },
+    {
+      "name": "shipbob_get_warehouse_receiving_order_labels",
+      "group": "Receiving",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the box labels of a warehouse receiving order."
+    },
+    {
+      "name": "shipbob_list_unidentified_receiving_orders",
+      "group": "Receiving",
+      "access": "read",
+      "curated": false,
+      "summary": "List unidentified receiving orders (UROs): boxes that arrived without a matching WRO."
+    },
+    {
+      "name": "shipbob_list_warehouse_receiving_order_boxes",
+      "group": "Receiving",
+      "access": "read",
+      "curated": false,
+      "summary": "List the boxes of a warehouse receiving order with what is in each: SKU, inventory id, quantities and lots."
+    },
+    {
+      "name": "shipbob_list_warehouse_receiving_order_purchase_orders",
+      "group": "Receiving",
+      "access": "read",
+      "curated": false,
+      "summary": "Experimental, may change: list the purchase orders a warehouse receiving order's lines belong to."
+    },
+    {
+      "name": "shipbob_set_warehouse_receiving_orders_external_sync",
+      "group": "Receiving",
+      "access": "write",
+      "curated": false,
+      "summary": "Mark warehouse receiving orders as synced to your own system (or clear it), so polling with ExternalSync can skip them."
+    },
+    {
+      "name": "shipbob_update_warehouse_receiving_order",
+      "group": "Receiving",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a warehouse receiving order; only the fields you send change."
+    },
+    {
+      "name": "shipbob_update_warehouse_receiving_order_tracking",
+      "group": "Receiving",
+      "access": "write",
+      "curated": false,
+      "summary": "Set tracking numbers on boxes of a warehouse receiving order."
+    },
+    {
+      "name": "shipbob_create_return_order",
+      "group": "Returns",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a return order so ShipBob expects and processes a returned parcel."
+    },
+    {
+      "name": "shipbob_get_return_order",
+      "group": "Returns",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one return order: status, items with their actions and outcomes, fees and history."
+    },
+    {
+      "name": "shipbob_list_return_orders",
+      "group": "Returns",
+      "access": "read",
+      "curated": true,
+      "summary": "List return orders (RMAs)."
+    },
+    {
+      "name": "shipbob_cancel_return_order",
+      "group": "Returns",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel a return order."
+    },
+    {
+      "name": "shipbob_create_return_label",
+      "group": "Returns",
+      "access": "write",
+      "curated": false,
+      "summary": "Experimental, may change: buy a return shipping label for a return order; this charges your account."
+    },
+    {
+      "name": "shipbob_search_return_orders",
+      "group": "Returns",
+      "access": "read",
+      "curated": false,
+      "summary": "Experimental, may change: find returns by SearchTerm: return ids, tracking numbers or SKUs, comma-separated (exact matches)."
+    },
+    {
+      "name": "shipbob_update_return_order",
+      "group": "Returns",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace a return order's details."
+    },
+    {
+      "name": "shipbob_get_simulation_status",
+      "group": "Sandbox",
+      "access": "read",
+      "curated": false,
+      "summary": "Sandbox connections only: check a simulation started with shipbob_simulate_shipment."
+    },
+    {
+      "name": "shipbob_simulate_shipment",
+      "group": "Sandbox",
+      "access": "write",
+      "curated": false,
+      "summary": "Sandbox connections only: move a sandbox shipment on as if the warehouse had shipped or delivered it, to test tracking and webhooks."
+    },
+    {
+      "name": "shipbob_get_shipment",
+      "group": "Shipments",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one shipment by shipment id (shipment ids are on every order from shipbob_list_orders): status, status_details, tracking (carrier, tracking_number, tracking"
+    },
+    {
+      "name": "shipbob_get_shipment_timeline",
+      "group": "Shipments",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the status timeline of a shipment: each status change with its time, from processing to delivered."
+    },
+    {
+      "name": "shipbob_list_order_shipments",
+      "group": "Shipments",
+      "access": "read",
+      "curated": true,
+      "summary": "List the shipments of one order: status, tracking, fulfilment center, products."
+    },
+    {
+      "name": "shipbob_update_shipment_address",
+      "group": "Shipments",
+      "access": "write",
+      "curated": true,
+      "summary": "Change the delivery address of a shipment that has not shipped."
+    },
+    {
+      "name": "shipbob_assign_shipment_fulfillment_center",
+      "group": "Shipments",
+      "access": "write",
+      "curated": false,
+      "summary": "Move a shipment to another fulfilment center."
+    },
+    {
+      "name": "shipbob_batch_cancel_shipments",
+      "group": "Shipments",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel several shipments at once."
+    },
+    {
+      "name": "shipbob_bulk_place_shipments_on_hold",
+      "group": "Shipments",
+      "access": "write",
+      "curated": false,
+      "summary": "Put shipments on a manual hold so they do not ship."
+    },
+    {
+      "name": "shipbob_bulk_release_shipment_holds",
+      "group": "Shipments",
+      "access": "write",
+      "curated": false,
+      "summary": "Release your own (manual or processing pause) holds on shipments so they continue."
+    },
+    {
+      "name": "shipbob_bulk_update_shipment_instructions",
+      "group": "Shipments",
+      "access": "write",
+      "curated": false,
+      "summary": "Set packing or SKU instructions on several shipments."
+    },
+    {
+      "name": "shipbob_bulk_update_shipping_service",
+      "group": "Shipments",
+      "access": "write",
+      "curated": false,
+      "summary": "Change the shipping service of several shipments."
+    },
+    {
+      "name": "shipbob_cancel_order_shipment",
+      "group": "Shipments",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel one shipment of an order."
+    },
+    {
+      "name": "shipbob_cancel_shipment",
+      "group": "Shipments",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel one shipment."
+    },
+    {
+      "name": "shipbob_get_order_shipment",
+      "group": "Shipments",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one shipment of an order by order id and shipment id: status, tracking, location and products."
+    },
+    {
+      "name": "shipbob_get_order_shipment_logs",
+      "group": "Shipments",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the operational log of one shipment of an order: every event and status change recorded at the warehouse."
+    },
+    {
+      "name": "shipbob_get_order_shipment_timeline",
+      "group": "Shipments",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the status timeline of one shipment of an order, oldest first."
+    },
+    {
+      "name": "shipbob_get_shipment_line_items",
+      "group": "Shipments",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the current line items of a shipment (variant, lot, committed quantity, serial numbers)."
+    },
+    {
+      "name": "shipbob_get_shipment_logs",
+      "group": "Shipments",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the operational log of a shipment: every event recorded for it at the warehouse, with times."
+    },
+    {
+      "name": "shipbob_mark_tracking_uploaded",
+      "group": "Shipments",
+      "access": "write",
+      "curated": false,
+      "summary": "Mark shipments as having their tracking synced to your store, so they drop out of shipbob_list_orders with IsTrackingUploaded false."
+    },
+    {
+      "name": "shipbob_update_shipment_line_items",
+      "group": "Shipments",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace the line items of a shipment that has not shipped."
+    },
+    {
+      "name": "shipbob_update_shipment_line_items_by_sku",
+      "group": "Shipments",
+      "access": "write",
+      "curated": false,
+      "summary": "Like shipbob_update_shipment_line_items, but each item is named by SKU (the ShipBob variant SKU or the channel seller SKU)."
+    },
+    {
+      "name": "shipbob_get_tracking_by_shipment_ids",
+      "group": "Tracking",
+      "access": "read",
+      "curated": true,
+      "summary": "Get tracking for 1 to 25 shipments by ShipBob shipment id: status, carrier, estimated delivery and the full tracking history."
+    },
+    {
+      "name": "shipbob_get_tracking_by_tracking_ids",
+      "group": "Tracking",
+      "access": "read",
+      "curated": false,
+      "summary": "Get tracking by carrier tracking number (TrackingIds, comma-separated): status, carrier, estimated delivery and history."
+    },
+    {
+      "name": "shipbob_create_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": true,
+      "summary": "Subscribe a url to ShipBob events."
+    },
+    {
+      "name": "shipbob_list_webhooks",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": true,
+      "summary": "List webhook subscriptions: id, topic list and the url ShipBob posts to."
+    },
+    {
+      "name": "shipbob_delete_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a webhook subscription; ShipBob stops posting to its url."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "New order",
+      "description": "A new order arrives in ShipBob from a store or the API."
+    },
+    {
+      "label": "Order cancelled",
+      "description": "Every shipment of an order is cancelled."
+    },
+    {
+      "label": "Stock falls below a number",
+      "description": "Fulfillable stock of an item falls below the number you set."
+    },
+    {
+      "label": "New receiving order",
+      "description": "A new warehouse receiving order is made for stock on its way to ShipBob."
+    },
+    {
+      "label": "New return",
+      "description": "A new return order is made in ShipBob."
+    },
+    {
+      "label": "New invoice",
+      "description": "ShipBob issues a new invoice to the account."
+    }
+  ],
+  "fields": [
+    {
+      "label": "Personal Access Token",
+      "required": true
+    },
+    {
+      "label": "Environment",
+      "required": false
+    },
+    {
+      "label": "Channel id",
+      "required": false
+    }
+  ],
+  "docsUrl": "https://developer.shipbob.com/2026-07/auth",
+  "prompts": [
+    {
+      "prompt": "Which orders from this week have not shipped yet?",
+      "tools": [
+        "list_orders"
+      ],
+      "answer": "14 orders still processing; 3 are waiting on stock."
+    },
+    {
+      "prompt": "Which products are running low?",
+      "tools": [
+        "list_inventory_levels"
+      ],
+      "answer": "5 SKUs under 50 fulfillable units; Trail Mug has 12 left."
+    },
+    {
+      "prompt": "Where is shipment 4820193?",
+      "tools": [
+        "get_tracking_by_shipment_ids"
+      ],
+      "answer": "In transit with UPS, due Friday."
+    },
+    {
+      "prompt": "What returns came in this week?",
+      "tools": [
+        "list_return_orders"
+      ],
+      "answer": "9 returns: 6 arrived, 3 still on the way."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for ShipBob?",
+      "a": "Yes. Awwtomation hosts a ShipBob MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect ShipBob to Claude?",
+      "a": "Connect ShipBob in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use ShipBob with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick ShipBob. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in ShipBob?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Does it work with a ShipBob sandbox?",
+      "a": "Yes. Awwtomation tries your token on production, then on the sandbox, so a test account works without extra setup."
+    },
+    {
+      "q": "Who can make the API token?",
+      "a": "The account's main user, under Integrations, API Tokens in ShipBob."
+    }
+  ]
+}

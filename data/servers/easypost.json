@@ -1,0 +1,1059 @@
+{
+  "slug": "easypost",
+  "name": "EasyPost",
+  "logo": "/connections/easypost.svg",
+  "category": "shipping",
+  "categoryLabel": "Shipping & returns",
+  "color": "#164DFF",
+  "seoTitle": "EasyPost MCP Server: Connect EasyPost to Claude & ChatGPT",
+  "description": "Hosted EasyPost MCP server for Claude and ChatGPT. Carrier rates, labels, tracking, refunds, pickups and insurance.",
+  "h1": "EasyPost MCP server",
+  "tagline": "Shipments and carrier rates, labels, tracking, refunds, pickups, batches, scan forms, insurance, claims, addresses and reports.",
+  "heroSub": "Compare carrier rates, buy a label, or check where a package is, in plain words.",
+  "answer": "Yes, EasyPost works with MCP. Connect EasyPost to Awwtomation with an API key, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 130 EasyPost tools, read-only until you allow writes.",
+  "intro": [
+    "Every EasyPost API call (130 tools): shipments, rates and SmartRate, labels, trackers, refunds, pickups, batches and scan forms, insurance and claims, addresses, parcels and customs, carrier accounts, orders, reports, webhooks and child users.",
+    "Shipping teams use it to rate, label and track parcels without the EasyPost dashboard."
+  ],
+  "connectStep": "In EasyPost open Account Settings, then API Keys. Paste your Test key to try it for free, or your Production key for real labels.",
+  "boundaryStep": "Buying labels, insurance and pickups charges your EasyPost account, so writes stay off until an owner or admin turns them on.",
+  "stats": {
+    "tools": 130,
+    "read": 58,
+    "write": 72,
+    "groups": 27,
+    "triggers": 6
+  },
+  "groups": [
+    "Addresses",
+    "Api Keys",
+    "Batches",
+    "Billing",
+    "Carrier Accounts",
+    "Claims",
+    "Customs",
+    "End Shippers",
+    "Events",
+    "Fedex Registration",
+    "Forge",
+    "Insurance",
+    "Luma",
+    "Orders",
+    "Parcels",
+    "Pickups",
+    "Rates",
+    "Readydocs",
+    "Refunds",
+    "Reports",
+    "Scan Forms",
+    "Shipments",
+    "Smartrate",
+    "Trackers",
+    "Users",
+    "Usps Claims",
+    "Webhooks"
+  ],
+  "tools": [
+    {
+      "name": "easypost_create_address",
+      "group": "Addresses",
+      "access": "write",
+      "curated": true,
+      "summary": "Create an Address (adr_...) for use as a shipment's to_address, from_address or return_address."
+    },
+    {
+      "name": "easypost_list_addresses",
+      "group": "Addresses",
+      "access": "read",
+      "curated": true,
+      "summary": "List the Addresses made with this key (adr_..."
+    },
+    {
+      "name": "easypost_verify_address",
+      "group": "Addresses",
+      "access": "read",
+      "curated": true,
+      "summary": "Verify an existing Address (adr_...) for delivery and ZIP+4."
+    },
+    {
+      "name": "easypost_create_and_verify_address",
+      "group": "Addresses",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an Address and strictly verify it in one call: the request fails with an ADDRESS.VERIFY.FAILURE error when the address cannot be delivered, and a correct"
+    },
+    {
+      "name": "easypost_get_address",
+      "group": "Addresses",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one Address by id (adr_..., from easypost_list_addresses or a shipment's to_address / from_address)."
+    },
+    {
+      "name": "easypost_create_api_key",
+      "group": "Api Keys",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new API key, { mode: test or production }."
+    },
+    {
+      "name": "easypost_delete_api_key",
+      "group": "Api Keys",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an API key for good."
+    },
+    {
+      "name": "easypost_disable_api_key",
+      "group": "Api Keys",
+      "access": "write",
+      "curated": false,
+      "summary": "Disable an API key at once (it can be enabled again)."
+    },
+    {
+      "name": "easypost_enable_api_key",
+      "group": "Api Keys",
+      "access": "write",
+      "curated": false,
+      "summary": "Re-enable a disabled API key."
+    },
+    {
+      "name": "easypost_list_api_keys",
+      "group": "Api Keys",
+      "access": "read",
+      "curated": false,
+      "summary": "List the API keys of your account and its child users: id (ak_...), mode (test or production), active, created_at, and the key value."
+    },
+    {
+      "name": "easypost_buy_batch",
+      "group": "Batches",
+      "access": "write",
+      "curated": true,
+      "summary": "Buy labels for every shipment in a Batch."
+    },
+    {
+      "name": "easypost_create_batch",
+      "group": "Batches",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a Batch (batch_...) to work on many shipments at once: buy them together, merge their labels into one file, or make one scan form."
+    },
+    {
+      "name": "easypost_list_batches",
+      "group": "Batches",
+      "access": "read",
+      "curated": true,
+      "summary": "List Batches (batch_...) with state, num_shipments, label_url and scan_form."
+    },
+    {
+      "name": "easypost_add_batch_shipments",
+      "group": "Batches",
+      "access": "write",
+      "curated": false,
+      "summary": "Add shipments to a Batch."
+    },
+    {
+      "name": "easypost_create_batch_label",
+      "group": "Batches",
+      "access": "write",
+      "curated": false,
+      "summary": "Merge all labels of a purchased Batch into one file: file_format PDF, ZPL or EPL2."
+    },
+    {
+      "name": "easypost_create_batch_scan_form",
+      "group": "Batches",
+      "access": "write",
+      "curated": false,
+      "summary": "Make a ScanForm (manifest) for all shipments in a Batch, so the carrier scans one sheet instead of each label."
+    },
+    {
+      "name": "easypost_get_batch",
+      "group": "Batches",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one Batch by id or reference: state (creating, created, purchasing, purchased, label_generating, label_generated...), status counts, shipments[] with batch_"
+    },
+    {
+      "name": "easypost_remove_batch_shipments",
+      "group": "Batches",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove shipments from a Batch."
+    },
+    {
+      "name": "easypost_add_bank_account",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Adding a bank account, step 2: store a bank account linked through Stripe Financial Connections."
+    },
+    {
+      "name": "easypost_add_credit_card",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Adding a card, step 2: store a card that was confirmed with Stripe.js."
+    },
+    {
+      "name": "easypost_create_financial_connections_session",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Adding a bank account, step 1 (beta): start a Stripe Financial Connections session (optional return_url)."
+    },
+    {
+      "name": "easypost_create_setup_intent",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Adding a card, step 1 (beta): get a Stripe client_secret."
+    },
+    {
+      "name": "easypost_delete_bank_account",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a bank account from the account."
+    },
+    {
+      "name": "easypost_delete_credit_card",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a credit card from the account."
+    },
+    {
+      "name": "easypost_fund_wallet_with_bank_account",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Add money to the EasyPost wallet by an ACH debit from a bank account on file."
+    },
+    {
+      "name": "easypost_fund_wallet_with_card",
+      "group": "Billing",
+      "access": "write",
+      "curated": false,
+      "summary": "Add money to the EasyPost wallet by charging a credit card on file."
+    },
+    {
+      "name": "easypost_list_payment_methods",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "List the account's payment methods: primary_payment_method and secondary_payment_method, each a credit card (card_..., brand, last4) or bank account (bank_..., "
+    },
+    {
+      "name": "easypost_get_carrier_metadata",
+      "group": "Carrier Accounts",
+      "access": "read",
+      "curated": true,
+      "summary": "Look up what each carrier on EasyPost supports: service_levels (service names to use in shipments), predefined_packages (box names for parcels), shipment_option"
+    },
+    {
+      "name": "easypost_list_carrier_accounts",
+      "group": "Carrier Accounts",
+      "access": "read",
+      "curated": true,
+      "summary": "List every carrier account (ca_...) on the EasyPost account, unpaginated: type (UspsAccount, UpsAccount, FedexAccount...), description, readable name, billing_t"
+    },
+    {
+      "name": "easypost_create_carrier_account",
+      "group": "Carrier Accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Connect your own carrier account (bring your own account) with that carrier's credentials."
+    },
+    {
+      "name": "easypost_delete_carrier_account",
+      "group": "Carrier Accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a carrier account from EasyPost."
+    },
+    {
+      "name": "easypost_get_carrier_account",
+      "group": "Carrier Accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one carrier account by id (ca_...) or reference."
+    },
+    {
+      "name": "easypost_list_carrier_types",
+      "group": "Carrier Accounts",
+      "access": "read",
+      "curated": false,
+      "summary": "List the carrier account types you can add (type, readable name, logo) and, for each, the credential field names, labels and which are passwords, plus custom_wo"
+    },
+    {
+      "name": "easypost_open_carrier_account",
+      "group": "Carrier Accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Turn on an EasyPost-managed (wallet) carrier account that needs no credentials of your own: FedexDefaultAccount, GofoWalletAccount, UpsDapAccount, UniUniWalletA"
+    },
+    {
+      "name": "easypost_register_carrier_account",
+      "group": "Carrier Accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Register a carrier account type that needs EasyPost's registration flow: FedexAccount and FedexSmartpostAccount."
+    },
+    {
+      "name": "easypost_register_oauth_carrier_account",
+      "group": "Carrier Accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Start connecting a carrier account that signs in with the carrier (OAuth): AmazonShippingAccount, UpsAccount, UpsMailInnovationsAccount, UpsSurepostAccount, Usp"
+    },
+    {
+      "name": "easypost_update_carrier_account",
+      "group": "Carrier Accounts",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a carrier account's description, reference, or fields inside credentials / test_credentials."
+    },
+    {
+      "name": "easypost_create_claim",
+      "group": "Claims",
+      "access": "write",
+      "curated": true,
+      "summary": "File an insurance claim (clm_...) for an insured package that was lost, damaged or stolen."
+    },
+    {
+      "name": "easypost_list_claims",
+      "group": "Claims",
+      "access": "read",
+      "curated": true,
+      "summary": "List insurance Claims (clm_...) with status (submitted, in_review, needs_action, approved, approved_partial, rejected, cancelled), requested_amount, approved_am"
+    },
+    {
+      "name": "easypost_cancel_claim",
+      "group": "Claims",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel an open Claim."
+    },
+    {
+      "name": "easypost_create_claim_message",
+      "group": "Claims",
+      "access": "write",
+      "curated": false,
+      "summary": "Reply to a Claim follow-up: body (text) and/or attachments (base64 images or PDFs, up to 10 files of 10 MB)."
+    },
+    {
+      "name": "easypost_get_claim",
+      "group": "Claims",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one Claim by id (clm_...): status, status_detail (the reason when rejected), history[], requested_amount, approved_amount, attachments."
+    },
+    {
+      "name": "easypost_get_claim_payout_report",
+      "group": "Claims",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the claim payout snapshot for one closed UTC month: total_amount (the bank payment) and the approved claims it pays (payout_amount each)."
+    },
+    {
+      "name": "easypost_list_claim_messages",
+      "group": "Claims",
+      "access": "read",
+      "curated": false,
+      "summary": "List the follow-up messages EasyPost sent about a Claim and the replies posted back, oldest first."
+    },
+    {
+      "name": "easypost_create_customs_info",
+      "group": "Customs",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a CustomsInfo (cstinfo_...) for an international shipment, including to US territories and military addresses."
+    },
+    {
+      "name": "easypost_create_customs_item",
+      "group": "Customs",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a CustomsItem (cstitem_...): one product line for a customs form, with description, quantity, value (line total), weight in ounces, hs_tariff_number, ori"
+    },
+    {
+      "name": "easypost_get_customs_info",
+      "group": "Customs",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one CustomsInfo by id (cstinfo_..., from a shipment's customs_info)."
+    },
+    {
+      "name": "easypost_get_customs_item",
+      "group": "Customs",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one CustomsItem by id (cstitem_..., from a CustomsInfo's customs_items)."
+    },
+    {
+      "name": "easypost_create_end_shipper",
+      "group": "End Shippers",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an EndShipper (es_...): the business responsible for what is in the box, for platforms buying postage on behalf of their users (EndShipper API accounts o"
+    },
+    {
+      "name": "easypost_get_end_shipper",
+      "group": "End Shippers",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one EndShipper by id (es_...)."
+    },
+    {
+      "name": "easypost_list_end_shippers",
+      "group": "End Shippers",
+      "access": "read",
+      "curated": false,
+      "summary": "List EndShippers (es_...)."
+    },
+    {
+      "name": "easypost_update_end_shipper",
+      "group": "End Shippers",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace an EndShipper's details."
+    },
+    {
+      "name": "easypost_list_events",
+      "group": "Events",
+      "access": "read",
+      "curated": true,
+      "summary": "List Events (evt_...), the same records webhooks deliver: description (tracker.updated, tracker.created, batch.created, batch.updated, scan_form.updated, refund"
+    },
+    {
+      "name": "easypost_get_event",
+      "group": "Events",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one Event by id (evt_...): description, result object, previous_attributes, pending_urls and completed_urls (webhook delivery state)."
+    },
+    {
+      "name": "easypost_get_event_payload",
+      "group": "Events",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one webhook delivery attempt (payload) of an Event, with request and response headers and bodies."
+    },
+    {
+      "name": "easypost_list_event_payloads",
+      "group": "Events",
+      "access": "read",
+      "curated": false,
+      "summary": "List the webhook delivery attempts (payloads) for an Event: request_url, response_code, response_body and total_time."
+    },
+    {
+      "name": "easypost_register_fedex_address",
+      "group": "Fedex Registration",
+      "access": "write",
+      "curated": false,
+      "summary": "FedEx registration step 1: submit the account's billing address for validation."
+    },
+    {
+      "name": "easypost_request_fedex_pin",
+      "group": "Fedex Registration",
+      "access": "write",
+      "curated": false,
+      "summary": "FedEx registration step 2a: ask FedEx to send a verification PIN."
+    },
+    {
+      "name": "easypost_submit_fedex_invoice",
+      "group": "Fedex Registration",
+      "access": "write",
+      "curated": false,
+      "summary": "FedEx registration step 2 (alternative to a PIN): prove ownership with a recent FedEx invoice."
+    },
+    {
+      "name": "easypost_validate_fedex_pin",
+      "group": "Fedex Registration",
+      "access": "write",
+      "curated": false,
+      "summary": "FedEx registration step 2b: confirm the PIN FedEx sent."
+    },
+    {
+      "name": "easypost_create_customer_portal_link",
+      "group": "Forge",
+      "access": "write",
+      "curated": false,
+      "summary": "Forge platforms: make a one-time Customer Portal link for a sub account (child user) to onboard or manage itself."
+    },
+    {
+      "name": "easypost_create_embeddable_session",
+      "group": "Forge",
+      "access": "write",
+      "curated": false,
+      "summary": "Forge platforms: create a short-lived session_id to load EasyPost embeddable components for a sub account in your web page."
+    },
+    {
+      "name": "easypost_create_insurance",
+      "group": "Insurance",
+      "access": "write",
+      "curated": true,
+      "summary": "Buy standalone insurance (ins_...) for a package shipped OUTSIDE EasyPost."
+    },
+    {
+      "name": "easypost_get_insurance",
+      "group": "Insurance",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one Insurance by id (ins_...) or reference: amount, provider, status, tracking_code, shipment_id, tracker and messages."
+    },
+    {
+      "name": "easypost_list_insurances",
+      "group": "Insurance",
+      "access": "read",
+      "curated": false,
+      "summary": "List Insurance records (ins_...) with amount, status, tracking_code, shipment_id and fee."
+    },
+    {
+      "name": "easypost_refund_insurance",
+      "group": "Insurance",
+      "access": "write",
+      "curated": false,
+      "summary": "Refund standalone Insurance bought through EasyPost, while the package's tracking status is still pre_transit, cancelled or unknown."
+    },
+    {
+      "name": "easypost_buy_shipment_with_luma",
+      "group": "Luma",
+      "access": "write",
+      "curated": false,
+      "summary": "Luma standard buy: let a Luma ruleset choose among an existing unbought Shipment's rates and buy that label."
+    },
+    {
+      "name": "easypost_create_and_buy_luma_shipment",
+      "group": "Luma",
+      "access": "write",
+      "curated": false,
+      "summary": "Luma one-call buy: create a Shipment and buy the label the Luma ruleset picks, in one call."
+    },
+    {
+      "name": "easypost_get_luma_promise",
+      "group": "Luma",
+      "access": "read",
+      "curated": false,
+      "summary": "Luma promise (rating only, nothing is bought): applies one of your Luma rulesets (set up in the EasyPost dashboard) to a would-be shipment and returns the rate "
+    },
+    {
+      "name": "easypost_buy_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Buy labels for every shipment in an Order."
+    },
+    {
+      "name": "easypost_create_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an Order (order_...): a multi-parcel shipment, several packages going together to one address."
+    },
+    {
+      "name": "easypost_get_order",
+      "group": "Orders",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one Order by id (order_...) or reference, with its shipments, rates and, once bought, each shipment's label and tracking_code."
+    },
+    {
+      "name": "easypost_get_order_rates",
+      "group": "Orders",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the current rates for an Order (order_...)."
+    },
+    {
+      "name": "easypost_create_parcel",
+      "group": "Parcels",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a Parcel (prcl_...): the package's size and weight."
+    },
+    {
+      "name": "easypost_get_parcel",
+      "group": "Parcels",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one Parcel by id (prcl_..., from a shipment's parcel or easypost_create_parcel)."
+    },
+    {
+      "name": "easypost_buy_pickup",
+      "group": "Pickups",
+      "access": "write",
+      "curated": true,
+      "summary": "Schedule (buy) a Pickup at one of its pickup_rates."
+    },
+    {
+      "name": "easypost_cancel_pickup",
+      "group": "Pickups",
+      "access": "write",
+      "curated": true,
+      "summary": "Cancel a scheduled Pickup before it happens."
+    },
+    {
+      "name": "easypost_create_pickup",
+      "group": "Pickups",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a Pickup (pickup_...) request and get its pickup_rates."
+    },
+    {
+      "name": "easypost_list_pickups",
+      "group": "Pickups",
+      "access": "read",
+      "curated": true,
+      "summary": "List Pickups (pickup_...) with status, window, confirmation and pickup_rates."
+    },
+    {
+      "name": "easypost_get_pickup",
+      "group": "Pickups",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one Pickup by id or reference: status (unknown, scheduled, canceled), pickup_rates[] (carrier, service, rate), confirmation number and messages."
+    },
+    {
+      "name": "easypost_get_rate",
+      "group": "Rates",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one Rate by id (rate_..., from a shipment's rates[]): carrier, service, rate, currency, list_rate, retail_rate, delivery_days, carrier_account_id, shipment_"
+    },
+    {
+      "name": "easypost_get_stateless_rates",
+      "group": "Rates",
+      "access": "read",
+      "curated": false,
+      "summary": "Quote rates without creating a Shipment (beta): send to_address, from_address and parcel (optionally carrier_accounts, options, customs_info) and get { rates: ["
+    },
+    {
+      "name": "easypost_create_packing_slip",
+      "group": "Readydocs",
+      "access": "write",
+      "curated": false,
+      "summary": "ReadyDocs (alpha, paid add-on that EasyPost support must turn on; usage is metered): make a packing slip PDF from a template."
+    },
+    {
+      "name": "easypost_create_refund",
+      "group": "Refunds",
+      "access": "write",
+      "curated": false,
+      "summary": "Ask for postage refunds on several unused labels of one carrier at once: { refund: { carrier: \"USPS\", tracking_codes: [\"...\"] } } (a list even for one code)."
+    },
+    {
+      "name": "easypost_get_refund",
+      "group": "Refunds",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one Refund by id (rfnd_...): status, confirmation_number, carrier, tracking_code, shipment_id."
+    },
+    {
+      "name": "easypost_list_refunds",
+      "group": "Refunds",
+      "access": "read",
+      "curated": false,
+      "summary": "List postage Refunds (rfnd_...) with tracking_code, carrier, status (submitted, refunded, rejected) and shipment_id."
+    },
+    {
+      "name": "easypost_create_report",
+      "group": "Reports",
+      "access": "write",
+      "curated": true,
+      "summary": "Start a CSV Report of one type (cash_flow, insurance, payment_log, refund, shipment, shipment_invoice, tracker) over start_date to end_date (YYYY-MM-DD, under 3"
+    },
+    {
+      "name": "easypost_get_report",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one Report by id (shprep_, plrep_, refrep_, trkrep_, shpinvrep_, cfrep_, insrep_...): status and, once available, url to the CSV (expires after an hour; fet"
+    },
+    {
+      "name": "easypost_list_reports",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "List Reports of one type with status, dates and url."
+    },
+    {
+      "name": "easypost_create_scan_form",
+      "group": "Scan Forms",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a ScanForm (sf_..., a manifest) for bought shipments: one sheet the carrier scans to accept them all."
+    },
+    {
+      "name": "easypost_get_scan_form",
+      "group": "Scan Forms",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one ScanForm by id (sf_...): status, message, tracking_codes, form_url, batch_id."
+    },
+    {
+      "name": "easypost_list_scan_forms",
+      "group": "Scan Forms",
+      "access": "read",
+      "curated": false,
+      "summary": "List ScanForms (sf_...) with status, tracking_codes and form_url."
+    },
+    {
+      "name": "easypost_buy_shipment",
+      "group": "Shipments",
+      "access": "write",
+      "curated": true,
+      "summary": "Buy the postage label for a Shipment at one of its rates."
+    },
+    {
+      "name": "easypost_convert_shipment_label",
+      "group": "Shipments",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a bought Shipment's label in another file format: PDF, ZPL or EPL2 (the original must be PNG, the default)."
+    },
+    {
+      "name": "easypost_create_shipment",
+      "group": "Shipments",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a Shipment (shp_...) and get its rates in the same response: rates[] with id (rate_...), carrier, service, rate (price), delivery_days."
+    },
+    {
+      "name": "easypost_get_shipment",
+      "group": "Shipments",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one Shipment by id (shp_...) or by your reference."
+    },
+    {
+      "name": "easypost_get_shipment_smartrates",
+      "group": "Shipments",
+      "access": "read",
+      "curated": true,
+      "summary": "SmartRate for a Shipment: each rate with time_in_transit percentiles (percentile_50 ..."
+    },
+    {
+      "name": "easypost_insure_shipment",
+      "group": "Shipments",
+      "access": "write",
+      "curated": true,
+      "summary": "Buy EasyPost insurance for an already bought Shipment, before the carrier starts handling it."
+    },
+    {
+      "name": "easypost_list_shipments",
+      "group": "Shipments",
+      "access": "read",
+      "curated": true,
+      "summary": "List Shipments (shp_...), newest first."
+    },
+    {
+      "name": "easypost_refund_shipment",
+      "group": "Shipments",
+      "access": "write",
+      "curated": true,
+      "summary": "Ask for a postage refund on a bought, unused Shipment label (void it)."
+    },
+    {
+      "name": "easypost_regenerate_shipment_rates",
+      "group": "Shipments",
+      "access": "write",
+      "curated": true,
+      "summary": "Fetch fresh rates for an unbought Shipment (rates expire, and carrier accounts may have changed)."
+    },
+    {
+      "name": "easypost_create_shipment_form",
+      "group": "Shipments",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a document for a bought Shipment: type return_packing_slip, label_qr_code (a QR code the customer shows at a drop-off point), rma_qr_code or commercial_i"
+    },
+    {
+      "name": "easypost_get_shipment_delivery_dates",
+      "group": "Shipments",
+      "access": "read",
+      "curated": false,
+      "summary": "Estimated delivery date per rate of a Shipment if it enters the mailstream on planned_ship_date (YYYY-MM-DD)."
+    },
+    {
+      "name": "easypost_get_shipment_ship_date_recommendations",
+      "group": "Shipments",
+      "access": "read",
+      "curated": false,
+      "summary": "SmartRate precision shipping: for a desired_delivery_date (YYYY-MM-DD), the ship_on_date to use per rate of the Shipment and a delivery_date_confidence (0 to 1)"
+    },
+    {
+      "name": "easypost_estimate_deliver_by",
+      "group": "Smartrate",
+      "access": "read",
+      "curated": false,
+      "summary": "SmartRate deliver-by estimate without a shipment: from_zip, to_zip, planned_ship_date (YYYY-MM-DD) and carriers (for example [\"USPS\",\"UPS\"]) give the estimated "
+    },
+    {
+      "name": "easypost_estimate_deliver_on",
+      "group": "Smartrate",
+      "access": "read",
+      "curated": false,
+      "summary": "SmartRate deliver-on estimate without a shipment: from_zip, to_zip, desired_delivery_date (YYYY-MM-DD) and carriers give, per service, the ship_on_date to hit t"
+    },
+    {
+      "name": "easypost_create_tracker",
+      "group": "Trackers",
+      "access": "write",
+      "curated": true,
+      "summary": "Start tracking a package whose label was NOT bought through EasyPost (bought labels get a tracker automatically)."
+    },
+    {
+      "name": "easypost_get_tracker",
+      "group": "Trackers",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one Tracker by id (trk_...): status, status_detail, signed_by, est_delivery_date, tracking_details[] (each scan: datetime, message, status, tracking_locatio"
+    },
+    {
+      "name": "easypost_get_trackers_by_codes",
+      "group": "Trackers",
+      "access": "read",
+      "curated": true,
+      "summary": "Get many existing Trackers at once by tracking number."
+    },
+    {
+      "name": "easypost_list_trackers",
+      "group": "Trackers",
+      "access": "read",
+      "curated": true,
+      "summary": "List Trackers (trk_...), or find them by tracking_code / tracking_codes and carrier: this is the way to look a tracker up by tracking number."
+    },
+    {
+      "name": "easypost_delete_tracker",
+      "group": "Trackers",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a Tracker permanently: tracking updates and webhook events for it stop."
+    },
+    {
+      "name": "easypost_get_my_user",
+      "group": "Users",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the EasyPost account this key belongs to: id (user_...), name, email, balance (wallet, USD), recharge_amount, recharge_threshold, price_per_shipment and chi"
+    },
+    {
+      "name": "easypost_create_child_user",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a child user (user_...): a sub-account for one of your customers or stores that bills through your account and has its own carrier accounts, reports and "
+    },
+    {
+      "name": "easypost_delete_child_user",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a child user from your account."
+    },
+    {
+      "name": "easypost_get_user",
+      "group": "Users",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one User: your own account or one of your child users (user_...)."
+    },
+    {
+      "name": "easypost_list_child_users",
+      "group": "Users",
+      "access": "read",
+      "curated": false,
+      "summary": "List your child users (user_...) with name and id."
+    },
+    {
+      "name": "easypost_update_brand",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Style the public tracking page (a tracker's public_url) for a User: background_color, color (hex), logo and ad (data:image/png;base64,..."
+    },
+    {
+      "name": "easypost_update_my_user",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Change your own account settings: name, phone_number, and wallet auto-recharge (recharge_amount, secondary_recharge_amount, recharge_threshold, USD strings)."
+    },
+    {
+      "name": "easypost_update_user",
+      "group": "Users",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a User by id: your own account (same fields as easypost_update_my_user) or a child user, where only name can change."
+    },
+    {
+      "name": "easypost_create_test_usps_claim",
+      "group": "Usps Claims",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a rehearsal USPS claim, TEST KEYS ONLY (production keys get 422; real claims are created automatically from eligible labels)."
+    },
+    {
+      "name": "easypost_get_usps_claim",
+      "group": "Usps Claims",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one USPS claim (usc_...): status, missing fields, product_value, claimable_amount, recipient, shipment_date and filing window."
+    },
+    {
+      "name": "easypost_list_usps_claims",
+      "group": "Usps Claims",
+      "access": "read",
+      "curated": false,
+      "summary": "List USPS claims (usc_..., EP Guard) for USPS labels bought through EasyPost, which EasyPost files with USPS when product value is on file."
+    },
+    {
+      "name": "easypost_list_usps_claims_needing_info",
+      "group": "Usps Claims",
+      "access": "read",
+      "curated": false,
+      "summary": "List USPS claims that still need product value before they can be filed (status action_required, within 60 days of ship date)."
+    },
+    {
+      "name": "easypost_submit_usps_claim_evidence",
+      "group": "Usps Claims",
+      "access": "write",
+      "curated": false,
+      "summary": "Give a USPS claim its product value so EasyPost can file it: { product_value: \"25.00\" } (USD, at least 0.01; USPS pays up to 100.00 unless extra insurance was b"
+    },
+    {
+      "name": "easypost_submit_usps_claims_evidence_bulk",
+      "group": "Usps Claims",
+      "access": "write",
+      "curated": false,
+      "summary": "Give many USPS claims their product value at once: { claims: [{ id: \"usc_...\", product_value: \"25.00\" }, ...] }."
+    },
+    {
+      "name": "easypost_create_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a webhook: EasyPost will POST every event (tracker.updated, batch.updated, refund.successful, report.available, payment.completed...) to url, which must be "
+    },
+    {
+      "name": "easypost_delete_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a webhook."
+    },
+    {
+      "name": "easypost_get_webhook",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one webhook by id (hook_...)."
+    },
+    {
+      "name": "easypost_list_webhooks",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "List the webhooks (hook_...) for this key's mode, unpaginated: url, mode, disabled_at (set when EasyPost disabled it after repeated failures) and custom_headers"
+    },
+    {
+      "name": "easypost_update_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Re-enable a disabled webhook (send an empty body), or change its webhook_secret or custom_headers (the list is replaced as a whole)."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "New label bought",
+      "description": "A shipping label is bought in EasyPost."
+    },
+    {
+      "label": "New tracker",
+      "description": "EasyPost starts tracking a new package."
+    },
+    {
+      "label": "New EasyPost event",
+      "description": "EasyPost records a new event, such as a tracking update, a finished batch or a completed refund."
+    },
+    {
+      "label": "New insurance claim",
+      "description": "A new insurance claim is filed for a lost, damaged or stolen package."
+    },
+    {
+      "label": "New postage refund",
+      "description": "A refund is requested on an unused shipping label."
+    },
+    {
+      "label": "Wallet balance low",
+      "description": "The EasyPost wallet balance drops below an amount you set. Needs a production key."
+    }
+  ],
+  "fields": [
+    {
+      "label": "API key",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://docs.easypost.com/docs/authentication",
+  "prompts": [
+    {
+      "prompt": "What does a 2 lb box from Austin to Denver cost to send?",
+      "tools": [
+        "get_stateless_rates"
+      ],
+      "answer": "USPS Ground Advantage $9.40, UPS Ground $12.85, FedEx Home Delivery $13.10."
+    },
+    {
+      "prompt": "Buy the cheapest label for it",
+      "tools": [
+        "create_shipment",
+        "buy_shipment"
+      ],
+      "answer": "USPS label bought for $9.40; label link and tracking number included."
+    },
+    {
+      "prompt": "Where is tracking number 1Z999AA10123456784?",
+      "tools": [
+        "list_trackers"
+      ],
+      "answer": "In transit with UPS, out for delivery tomorrow."
+    },
+    {
+      "prompt": "Refund the label we did not use yesterday",
+      "tools": [
+        "list_shipments",
+        "refund_shipment"
+      ],
+      "answer": "Refund submitted; USPS pays it back in about 15 days."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for EasyPost?",
+      "a": "Yes. Awwtomation hosts a EasyPost MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect EasyPost to Claude?",
+      "a": "Connect EasyPost in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use EasyPost with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick EasyPost. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in EasyPost?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Can I try it without buying postage?",
+      "a": "Yes. Connect with your Test key to try everything for free, then switch to your Production key to buy real labels."
+    },
+    {
+      "q": "Can it refund a label?",
+      "a": "Yes, once writes are allowed, for unused labels: USPS within 30 days, UPS and FedEx within 90."
+    }
+  ]
+}

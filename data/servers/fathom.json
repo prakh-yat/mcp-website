@@ -1,0 +1,210 @@
+{
+  "slug": "fathom",
+  "name": "Fathom",
+  "logo": "/connections/fathom.svg",
+  "category": "workspace",
+  "categoryLabel": "Docs, files & meetings",
+  "color": "#00BEFF",
+  "seoTitle": "Fathom MCP Server: Connect Fathom to Claude & ChatGPT",
+  "description": "Hosted Fathom MCP server for Claude and ChatGPT. Recorded meetings, AI summaries, action items, transcripts and teams.",
+  "h1": "Fathom MCP server",
+  "tagline": "Recorded meetings with summaries, action items and highlights, transcripts, downloads, teams, team members, users and webhooks.",
+  "heroSub": "Find last week's customer calls, pull their action items, or read a transcript, in plain words.",
+  "answer": "Yes, Fathom works with MCP. Connect Fathom to Awwtomation with an API key, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 13 Fathom tools, read-only until you allow writes.",
+  "intro": [
+    "Every Fathom API call (13 tools): meetings with their summaries, action items, highlights and CRM matches, transcripts, recording downloads, meeting types, teams, team members and users, and webhooks for new meetings.",
+    "Teams that record calls with Fathom use it to find what was said without replaying meetings."
+  ],
+  "connectStep": "In Fathom open User Settings, then API Access, and generate a key. Paste it here. It works on every Fathom plan.",
+  "boundaryStep": "Sending a summary or transcript to a web address shares meeting content outside Fathom, so writes stay off until an owner or admin turns them on.",
+  "stats": {
+    "tools": 13,
+    "read": 8,
+    "write": 5,
+    "groups": 6,
+    "triggers": 4
+  },
+  "groups": [
+    "Downloads",
+    "Meetings",
+    "Recordings",
+    "Teams",
+    "Users",
+    "Webhooks"
+  ],
+  "tools": [
+    {
+      "name": "fathom_get_recording_download",
+      "group": "Downloads",
+      "access": "read",
+      "curated": true,
+      "summary": "Read a download started with fathom_request_recording_download: status is processing, completed, failed (with failure_reason generation_failed or generation_tim"
+    },
+    {
+      "name": "fathom_request_recording_download",
+      "group": "Downloads",
+      "access": "write",
+      "curated": true,
+      "summary": "Start making a downloadable file of one recording: an MP4 video, or the audio for an audio-only recording."
+    },
+    {
+      "name": "fathom_list_meeting_types",
+      "group": "Meetings",
+      "access": "read",
+      "curated": true,
+      "summary": "List the organization's meeting types, active and inactive, as items of { name, status, created_at }."
+    },
+    {
+      "name": "fathom_list_meetings",
+      "group": "Meetings",
+      "access": "read",
+      "curated": true,
+      "summary": "List meetings (Fathom call recordings) that the key's user recorded or can see through shared teams, newest first, 10 per page (Fathom's fixed page size)."
+    },
+    {
+      "name": "fathom_get_recording_summary",
+      "group": "Recordings",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the AI summary of one recording, as { summary: { template_name, markdown_formatted } }: Markdown in the account's default summary template, always in Englis"
+    },
+    {
+      "name": "fathom_get_recording_transcript",
+      "group": "Recordings",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the transcript of one recording, shaped for reading."
+    },
+    {
+      "name": "fathom_send_recording_summary_to_url",
+      "group": "Recordings",
+      "access": "write",
+      "curated": true,
+      "summary": "Have Fathom POST one recording's summary to a web address you control, instead of answering with it."
+    },
+    {
+      "name": "fathom_send_recording_transcript_to_url",
+      "group": "Recordings",
+      "access": "write",
+      "curated": true,
+      "summary": "Have Fathom POST one recording's full transcript to a web address you control, instead of answering with it."
+    },
+    {
+      "name": "fathom_list_team_members",
+      "group": "Teams",
+      "access": "read",
+      "curated": true,
+      "summary": "List team members as items of { name, email, created_at }, for every team or for one (team, a name from fathom_list_teams)."
+    },
+    {
+      "name": "fathom_list_teams",
+      "group": "Teams",
+      "access": "read",
+      "curated": true,
+      "summary": "List the organization's teams as items of { name, created_at }."
+    },
+    {
+      "name": "fathom_list_users",
+      "group": "Users",
+      "access": "read",
+      "curated": true,
+      "summary": "List every user in the Fathom account, active first, then deactivated, then invited, with name, email, created_at (the invite date for invited users), status, a"
+    },
+    {
+      "name": "fathom_create_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a webhook: when a new meeting's content is ready, Fathom POSTs the meeting (the same fields as a fathom_list_meetings item, with the parts you include) t"
+    },
+    {
+      "name": "fathom_delete_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete a webhook by its id, from the fathom_create_webhook answer."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "New meeting recorded",
+      "description": "A new meeting recorded by you or shared with you appears in Fathom."
+    },
+    {
+      "label": "Team added",
+      "description": "A new team is created in your Fathom account."
+    },
+    {
+      "label": "Team member joined",
+      "description": "Someone new joins a team in your Fathom account."
+    },
+    {
+      "label": "Meeting type added",
+      "description": "A new meeting type is added to your Fathom account."
+    }
+  ],
+  "fields": [
+    {
+      "label": "API key",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://developers.fathom.ai",
+  "prompts": [
+    {
+      "prompt": "Which customer calls did I have last week?",
+      "tools": [
+        "list_meetings"
+      ],
+      "answer": "6 calls with external guests, 2 of them with Northwind."
+    },
+    {
+      "prompt": "What action items came out of the Northwind calls?",
+      "tools": [
+        "list_meetings"
+      ],
+      "answer": "4 items: you send pricing by Friday; they share a test file."
+    },
+    {
+      "prompt": "What did they say about pricing?",
+      "tools": [
+        "list_meetings",
+        "get_recording_transcript"
+      ],
+      "answer": "At 18:40 Ana said the annual price works if onboarding is included."
+    },
+    {
+      "prompt": "Which teams are in our Fathom account?",
+      "tools": [
+        "list_teams"
+      ],
+      "answer": "Sales, Customer Success and Product."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Fathom?",
+      "a": "Yes. Awwtomation hosts a Fathom MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Fathom to Claude?",
+      "a": "Connect Fathom in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Fathom with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Fathom. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Fathom?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Is this Fathom Analytics?",
+      "a": "No. This is Fathom, the AI meeting notetaker at fathom.ai, not the Fathom Analytics website tool."
+    },
+    {
+      "q": "Which meetings can it see?",
+      "a": "Meetings you recorded and those shared with you through your teams. Each key belongs to one user."
+    }
+  ]
+}

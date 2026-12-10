@@ -1,0 +1,537 @@
+{
+  "slug": "skio",
+  "name": "Skio",
+  "logo": "/connections/skio.png",
+  "category": "payments",
+  "categoryLabel": "Payments & billing",
+  "color": "#462379",
+  "seoTitle": "Skio MCP Server: Connect Skio to Claude & ChatGPT",
+  "description": "Hosted Skio MCP server for Claude and ChatGPT. Subscriptions, failed payments, orders, discounts and daily revenue.",
+  "h1": "Skio MCP server",
+  "tagline": "Subscriptions and their lines, skips, pauses and cancels, failed payments, customers, orders, discounts, selling plans and revenue.",
+  "heroSub": "Find failed payments, skip or pause a subscription, or check daily subscription revenue, in plain words.",
+  "answer": "Yes, Skio works with MCP. Connect Skio to Awwtomation with an API token, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 58 Skio tools, read-only until you allow writes.",
+  "intro": [
+    "Every Skio API call (58 tools): subscriptions and subscription lines, skips, pauses, cancels and swaps, dunning and failed payments, customers, orders, discounts, products, selling plans, policies, exports, daily revenue metrics and GraphQL queries.",
+    "Subscription brands use it to handle subscriber requests and chase failed payments from chat."
+  ],
+  "connectStep": "In the Skio dashboard open API & Integrations, then API, and generate a key. Skio shows it once. Paste it here.",
+  "boundaryStep": "Billing now, skipping or cancelling changes what real customers pay and receive, so writes stay off until an owner or admin turns them on.",
+  "stats": {
+    "tools": 58,
+    "read": 30,
+    "write": 28,
+    "groups": 13,
+    "triggers": 5
+  },
+  "groups": [
+    "Analytics",
+    "Customers",
+    "Discounts",
+    "Dunning",
+    "Exports",
+    "Graphql",
+    "Orders",
+    "Policies",
+    "Products",
+    "Selling Plans",
+    "Store",
+    "Subscription Lines",
+    "Subscriptions"
+  ],
+  "tools": [
+    {
+      "name": "skio_get_daily_revenue_metrics",
+      "group": "Analytics",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one row per day of revenue, order and subscriber metrics."
+    },
+    {
+      "name": "skio_list_surprise_delight_sessions",
+      "group": "Analytics",
+      "access": "read",
+      "curated": false,
+      "summary": "List each time a Surprise & Delight rule ran on a subscription, newest first."
+    },
+    {
+      "name": "skio_generate_portal_login_link",
+      "group": "Customers",
+      "access": "write",
+      "curated": true,
+      "summary": "Make a one-click login link to a customer's Skio customer portal, valid for 10 minutes."
+    },
+    {
+      "name": "skio_get_customer",
+      "group": "Customers",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one customer with their subscriptions, shipping addresses and saved payment methods."
+    },
+    {
+      "name": "skio_list_customers",
+      "group": "Customers",
+      "access": "read",
+      "curated": true,
+      "summary": "List customers (Skio storefront users), newest first."
+    },
+    {
+      "name": "skio_generate_quick_action_token",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new Quick Actions token for a customer, for links that let them skip, pause or ship now without logging in."
+    },
+    {
+      "name": "skio_get_address",
+      "group": "Customers",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one address by its Skio id."
+    },
+    {
+      "name": "skio_get_customer_credit_balance",
+      "group": "Customers",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a customer's loyalty credit balance, with expirations already applied, in credit units and as money in the store and customer currencies."
+    },
+    {
+      "name": "skio_list_addresses",
+      "group": "Customers",
+      "access": "read",
+      "curated": false,
+      "summary": "List customer shipping addresses, newest first."
+    },
+    {
+      "name": "skio_get_discount",
+      "group": "Discounts",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one discount by its Skio id: title, type, percentage or fixedValue, code, and how many orders it has applied to."
+    },
+    {
+      "name": "skio_list_failed_subscriptions",
+      "group": "Dunning",
+      "access": "read",
+      "curated": true,
+      "summary": "List subscriptions in dunning: status FAILED or statusContext DUNNING, so a payment failed and Skio is retrying."
+    },
+    {
+      "name": "skio_update_store_settings",
+      "group": "Dunning",
+      "access": "write",
+      "curated": false,
+      "summary": "Turn Flycode dunning on or off for the store."
+    },
+    {
+      "name": "skio_export_customers",
+      "group": "Exports",
+      "access": "read",
+      "curated": false,
+      "summary": "Export customers (storefront users) in bulk, each with their subscriptions grouped by status."
+    },
+    {
+      "name": "skio_export_orders",
+      "group": "Exports",
+      "access": "read",
+      "curated": false,
+      "summary": "Export orders in bulk, oldest first, with cursor paging."
+    },
+    {
+      "name": "skio_export_products",
+      "group": "Exports",
+      "access": "read",
+      "curated": false,
+      "summary": "Export products with their variants in bulk, oldest first."
+    },
+    {
+      "name": "skio_export_subscriptions",
+      "group": "Exports",
+      "access": "read",
+      "curated": false,
+      "summary": "Export subscriptions in bulk, oldest first, with cursor paging."
+    },
+    {
+      "name": "skio_graphql_mutation",
+      "group": "Graphql",
+      "access": "write",
+      "curated": true,
+      "summary": "Run any GraphQL document against Skio, mutations included, for changes no named tool covers."
+    },
+    {
+      "name": "skio_graphql_query",
+      "group": "Graphql",
+      "access": "read",
+      "curated": true,
+      "summary": "Run your own read-only GraphQL query against Skio, for fields the named tools do not select."
+    },
+    {
+      "name": "skio_get_order",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one order by its Skio id with line items, the subscription each line came from, the customer and the shipping address."
+    },
+    {
+      "name": "skio_list_orders",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "List orders (checkout, recurring and prepaid fulfillment orders), newest first, with line items."
+    },
+    {
+      "name": "skio_list_order_line_items",
+      "group": "Orders",
+      "access": "read",
+      "curated": false,
+      "summary": "List order line items, newest first."
+    },
+    {
+      "name": "skio_get_policy",
+      "group": "Policies",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one billing or delivery policy by its Skio id."
+    },
+    {
+      "name": "skio_get_pricing_policy",
+      "group": "Policies",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one pricing policy by its Skio id."
+    },
+    {
+      "name": "skio_list_policies",
+      "group": "Policies",
+      "access": "read",
+      "curated": false,
+      "summary": "List billing and delivery policies (cadences such as every 2 weeks), newest first, with interval, intervalCount, minCycles and maxCycles."
+    },
+    {
+      "name": "skio_list_pricing_policies",
+      "group": "Policies",
+      "access": "read",
+      "curated": false,
+      "summary": "List selling plan pricing policies: the discount a selling plan applies, optionally only after a number of cycles (afterCycle)."
+    },
+    {
+      "name": "skio_list_product_variants",
+      "group": "Products",
+      "access": "read",
+      "curated": true,
+      "summary": "List product variants."
+    },
+    {
+      "name": "skio_list_products",
+      "group": "Products",
+      "access": "read",
+      "curated": true,
+      "summary": "List products synced from Shopify, newest first, with their live variants."
+    },
+    {
+      "name": "skio_get_product",
+      "group": "Products",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one product by its Skio id with all its variants and the selling plan groups each variant is in."
+    },
+    {
+      "name": "skio_get_product_variant",
+      "group": "Products",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one product variant by its Skio id, with its product and the selling plan groups it is in."
+    },
+    {
+      "name": "skio_list_selling_plan_groups",
+      "group": "Selling Plans",
+      "access": "read",
+      "curated": true,
+      "summary": "List your selling plan groups and the selling plans in each, with each plan's billing cadence."
+    },
+    {
+      "name": "skio_add_variant_to_selling_plan_group",
+      "group": "Selling Plans",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a product variant to a selling plan group on Shopify and in Skio, so it can be bought as a subscription."
+    },
+    {
+      "name": "skio_remove_variant_from_selling_plan_group",
+      "group": "Selling Plans",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a product variant from a selling plan group on Shopify and in Skio."
+    },
+    {
+      "name": "skio_get_store",
+      "group": "Store",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the store this token belongs to: id, currency, time zone and customer portal path."
+    },
+    {
+      "name": "skio_add_subscription_line",
+      "group": "Subscription Lines",
+      "access": "write",
+      "curated": true,
+      "summary": "Add a product to a subscription."
+    },
+    {
+      "name": "skio_list_subscription_lines",
+      "group": "Subscription Lines",
+      "access": "read",
+      "curated": true,
+      "summary": "List subscription lines (the products on subscriptions) with their variant."
+    },
+    {
+      "name": "skio_remove_subscription_line",
+      "group": "Subscription Lines",
+      "access": "write",
+      "curated": true,
+      "summary": "Remove a product from a subscription."
+    },
+    {
+      "name": "skio_swap_subscription_product",
+      "group": "Subscription Lines",
+      "access": "write",
+      "curated": true,
+      "summary": "Replace a variant on a subscription with another."
+    },
+    {
+      "name": "skio_update_subscription_line",
+      "group": "Subscription Lines",
+      "access": "write",
+      "curated": true,
+      "summary": "Change one subscription line."
+    },
+    {
+      "name": "skio_add_subscription_lines_bulk",
+      "group": "Subscription Lines",
+      "access": "write",
+      "curated": false,
+      "summary": "Add several products to one subscription in a single Shopify update."
+    },
+    {
+      "name": "skio_update_build_a_box",
+      "group": "Subscription Lines",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace the contents of one build-a-box on a subscription."
+    },
+    {
+      "name": "skio_update_subscription_lines_bulk",
+      "group": "Subscription Lines",
+      "access": "write",
+      "curated": false,
+      "summary": "Apply several line updates to one subscription in a single Shopify update."
+    },
+    {
+      "name": "skio_apply_discount_code",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": true,
+      "summary": "Apply a Shopify discount code to a subscription's future orders."
+    },
+    {
+      "name": "skio_cancel_subscription",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": true,
+      "summary": "Cancel a subscription in Skio and on Shopify."
+    },
+    {
+      "name": "skio_create_subscription",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a subscription for an existing customer."
+    },
+    {
+      "name": "skio_get_subscription",
+      "group": "Subscriptions",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one subscription by its Skio id (a UUID from skio_list_subscriptions): status, dates, billing and delivery cadence, customer, shipping address, payment meth"
+    },
+    {
+      "name": "skio_list_subscriptions",
+      "group": "Subscriptions",
+      "access": "read",
+      "curated": true,
+      "summary": "List subscriptions, newest first."
+    },
+    {
+      "name": "skio_pause_subscription",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": true,
+      "summary": "Pause an ACTIVE subscription."
+    },
+    {
+      "name": "skio_reactivate_subscription",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": true,
+      "summary": "Reactivate a cancelled subscription and set its next billing date."
+    },
+    {
+      "name": "skio_resume_subscription",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": true,
+      "summary": "Resume a paused subscription, so its status is ACTIVE again."
+    },
+    {
+      "name": "skio_ship_now",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": true,
+      "summary": "Bill the subscription now."
+    },
+    {
+      "name": "skio_skip_next_order",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": true,
+      "summary": "Skip the next order: move nextBillingDate forward by one billing interval, or by skipOption {unit DAY|WEEK|MONTH|YEAR|RELATIVE, value}."
+    },
+    {
+      "name": "skio_update_billing_frequency",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": true,
+      "summary": "Change how often a subscription bills and ships, and set its next billing date."
+    },
+    {
+      "name": "skio_update_next_billing_date",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": true,
+      "summary": "Change when a subscription next bills, in Skio and on Shopify."
+    },
+    {
+      "name": "skio_update_payment_method",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": true,
+      "summary": "Change the card on a subscription."
+    },
+    {
+      "name": "skio_update_shipping_address",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": true,
+      "summary": "Update a subscription's shipping address in Skio and on Shopify."
+    },
+    {
+      "name": "skio_set_commitment_offer",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Stop the customer cancelling from the customer portal for the next additionalCycles orders (minimum 1)."
+    },
+    {
+      "name": "skio_set_shipping_price_override",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Pin a subscription's shipping price so Skio's automatic shipping re-syncs leave it alone."
+    },
+    {
+      "name": "skio_update_subscription_note",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace a subscription's note in Skio and on Shopify."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Subscription started",
+      "description": "A new subscription starts in your store."
+    },
+    {
+      "label": "Subscription payment failed",
+      "description": "A subscription's payment fails and Skio starts retrying it."
+    },
+    {
+      "label": "Failed payments piled up",
+      "description": "More subscriptions are waiting on a failed payment than the number you allow."
+    },
+    {
+      "label": "Order placed",
+      "description": "A new order appears in Skio, from a checkout or a subscription renewal."
+    },
+    {
+      "label": "New subscriber",
+      "description": "A new customer appears in Skio."
+    }
+  ],
+  "fields": [
+    {
+      "label": "API token",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://code.skio.com",
+  "prompts": [
+    {
+      "prompt": "Which subscriptions have a failed payment?",
+      "tools": [
+        "list_failed_subscriptions"
+      ],
+      "answer": "23 in dunning; 9 have been retried 3 times or more."
+    },
+    {
+      "prompt": "Skip the next order for jane@example.com",
+      "tools": [
+        "list_subscriptions",
+        "skip_next_order"
+      ],
+      "answer": "Skipped. Her next order moves from 14 December to 14 January."
+    },
+    {
+      "prompt": "What was subscription revenue last week?",
+      "tools": [
+        "get_daily_revenue_metrics"
+      ],
+      "answer": "$48,210 recurring and $9,640 first-time; active subscriptions up 2%."
+    },
+    {
+      "prompt": "Pause Sam Lee's subscription for a month",
+      "tools": [
+        "list_subscriptions",
+        "pause_subscription"
+      ],
+      "answer": "Paused for one month; billing starts again on 10 January."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Skio?",
+      "a": "Yes. Awwtomation hosts a Skio MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Skio to Claude?",
+      "a": "Connect Skio in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Skio with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Skio. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Skio?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Can it charge a customer?",
+      "a": "Yes, once writes are allowed. Billing a subscription now charges the customer and creates a real Shopify order."
+    },
+    {
+      "q": "Can it set up Skio webhooks?",
+      "a": "No. Skio webhooks are set up only in the dashboard; there is no API for them."
+    }
+  ]
+}

@@ -1,0 +1,403 @@
+{
+  "slug": "tally",
+  "name": "Tally",
+  "logo": "/connections/tally.svg",
+  "category": "forms",
+  "categoryLabel": "Forms, scheduling & e-sign",
+  "color": "#0070D7",
+  "seoTitle": "Tally MCP Server: Connect Tally to Claude & ChatGPT",
+  "description": "Hosted Tally MCP server for Claude and ChatGPT. Forms, submissions, questions, form analytics, workspaces and webhooks.",
+  "h1": "Tally MCP server",
+  "tagline": "Forms and questions, submissions with answers beside their questions, form analytics and drop-off, workspaces, folders and webhooks.",
+  "heroSub": "Read new submissions, see where people drop off, or draft a new form, in plain words.",
+  "answer": "Yes, Tally works with MCP. Connect Tally to Awwtomation with an API key, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 39 Tally tools, read-only until you allow writes.",
+  "intro": [
+    "Every Tally API call (39 tools): forms and their questions, submissions with each answer beside its question, form metrics and drop-off by question, workspaces and folders, organization members and invites, webhooks and their deliveries, and your account.",
+    "Teams use it to read and act on form answers without exporting them to a sheet."
+  ],
+  "connectStep": "In Tally open Settings, then API keys, and create a key. Tally shows it once. The key acts as you in its organization.",
+  "boundaryStep": "Publishing, closing or deleting a form changes what respondents see, so writes stay off until an owner or admin turns them on.",
+  "stats": {
+    "tools": 39,
+    "read": 19,
+    "write": 20,
+    "groups": 9,
+    "triggers": 6
+  },
+  "groups": [
+    "Account",
+    "Analytics",
+    "Folders",
+    "Forms",
+    "Organization",
+    "Questions",
+    "Submissions",
+    "Webhooks",
+    "Workspaces"
+  ],
+  "tools": [
+    {
+      "name": "tally_get_me",
+      "group": "Account",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the Tally user who owns this API key: id, fullName, email, organizationId and subscriptionPlan (FREE, PRO or BUSINESS)."
+    },
+    {
+      "name": "tally_set_my_timezone",
+      "group": "Account",
+      "access": "write",
+      "curated": false,
+      "summary": "Change the timezone stored on the Tally user who owns this API key, as an IANA name such as Europe/Brussels or America/New_York."
+    },
+    {
+      "name": "tally_get_form_dimensions",
+      "group": "Analytics",
+      "access": "read",
+      "curated": true,
+      "summary": "Where one form's visitors come from: visit counts per source, browser, os, device, country, city and form language."
+    },
+    {
+      "name": "tally_get_form_drop_off",
+      "group": "Analytics",
+      "access": "read",
+      "curated": true,
+      "summary": "Where people give up on one form: for each question its views, answers, drops, answerRate and dropRate."
+    },
+    {
+      "name": "tally_get_form_metrics",
+      "group": "Analytics",
+      "access": "read",
+      "curated": true,
+      "summary": "Totals for one form over a period: visits, totalViews, uniqueRespondents, starts, submissions, completions, completionRate, visitDuration and completionDuration"
+    },
+    {
+      "name": "tally_get_form_submission_stats",
+      "group": "Analytics",
+      "access": "read",
+      "curated": true,
+      "summary": "Completed and partial submission counts for one form over time: data maps each time bucket to { completed, partial }, and interval is the bucket size."
+    },
+    {
+      "name": "tally_get_form_visits",
+      "group": "Analytics",
+      "access": "read",
+      "curated": true,
+      "summary": "Visits to one form over time: data maps each time bucket to { totalVisits }, and interval is the bucket size."
+    },
+    {
+      "name": "tally_create_folder",
+      "group": "Folders",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a folder in a workspace."
+    },
+    {
+      "name": "tally_list_folders",
+      "group": "Folders",
+      "access": "read",
+      "curated": true,
+      "summary": "List a workspace's folders: id, name, parentId (null at the top level), createdAt."
+    },
+    {
+      "name": "tally_delete_folder",
+      "group": "Folders",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a folder and all its subfolders; the forms inside go to the trash."
+    },
+    {
+      "name": "tally_update_folder",
+      "group": "Folders",
+      "access": "write",
+      "curated": false,
+      "summary": "Rename or move a folder."
+    },
+    {
+      "name": "tally_create_form",
+      "group": "Forms",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a form from a list of blocks."
+    },
+    {
+      "name": "tally_delete_form",
+      "group": "Forms",
+      "access": "write",
+      "curated": true,
+      "summary": "Move a form to the trash."
+    },
+    {
+      "name": "tally_get_form",
+      "group": "Forms",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one form with its settings and every block, in order: the full structure tally_update_form needs."
+    },
+    {
+      "name": "tally_list_forms",
+      "group": "Forms",
+      "access": "read",
+      "curated": true,
+      "summary": "List the forms this key can reach: id, name, workspaceId, status (BLANK, DRAFT or PUBLISHED), numberOfSubmissions, isClosed."
+    },
+    {
+      "name": "tally_update_form",
+      "group": "Forms",
+      "access": "write",
+      "curated": true,
+      "summary": "Change a form's name, status, settings or blocks."
+    },
+    {
+      "name": "tally_list_form_blocks",
+      "group": "Forms",
+      "access": "read",
+      "curated": false,
+      "summary": "Get only a form's blocks: { id, name, blocks }."
+    },
+    {
+      "name": "tally_update_form_blocks",
+      "group": "Forms",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace a form's blocks (and optionally its settings) without changing its name or status."
+    },
+    {
+      "name": "tally_create_organization_invites",
+      "group": "Organization",
+      "access": "write",
+      "curated": true,
+      "summary": "Invite people by email to one or more workspaces."
+    },
+    {
+      "name": "tally_list_organization_invites",
+      "group": "Organization",
+      "access": "read",
+      "curated": true,
+      "summary": "List pending invitations to join the organization: id, email, createdAt."
+    },
+    {
+      "name": "tally_list_organization_users",
+      "group": "Organization",
+      "access": "read",
+      "curated": true,
+      "summary": "List every member of the Tally organization: id, fullName, email, avatarUrl, hasTwoFactorEnabled, createdAt."
+    },
+    {
+      "name": "tally_cancel_organization_invite",
+      "group": "Organization",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel a pending invitation."
+    },
+    {
+      "name": "tally_remove_organization_user",
+      "group": "Organization",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a member from the Tally organization; their API keys stop working."
+    },
+    {
+      "name": "tally_list_form_questions",
+      "group": "Questions",
+      "access": "read",
+      "curated": true,
+      "summary": "List a form's questions: id, type, title, numberOfResponses and fields (uuid, type, title)."
+    },
+    {
+      "name": "tally_update_form_question",
+      "group": "Questions",
+      "access": "write",
+      "curated": true,
+      "summary": "Rename a question as it appears in results, exports and integrations: body { \"title\": \"...\" }."
+    },
+    {
+      "name": "tally_delete_submission",
+      "group": "Submissions",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete one submission and its answers from a form."
+    },
+    {
+      "name": "tally_get_submission",
+      "group": "Submissions",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one submission with each answer paired with its question title."
+    },
+    {
+      "name": "tally_list_submissions",
+      "group": "Submissions",
+      "access": "read",
+      "curated": true,
+      "summary": "List a form's submissions, newest first, each answer paired with its question title."
+    },
+    {
+      "name": "tally_create_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": true,
+      "summary": "Send each new submission of a form to a URL as it arrives."
+    },
+    {
+      "name": "tally_delete_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete a webhook."
+    },
+    {
+      "name": "tally_list_webhook_events",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": true,
+      "summary": "List a webhook's delivery attempts: id, eventType, deliveryStatus (QUEUED, SUCCEEDED, FAILED or DROPPED), statusCode, response, retry, payload, createdAt."
+    },
+    {
+      "name": "tally_list_webhooks",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": true,
+      "summary": "List webhooks across the forms you can reach, or one form's with formId: id, formId, url, eventTypes, isEnabled, httpHeaders, signingSecret, lastSyncedAt."
+    },
+    {
+      "name": "tally_retry_webhook_event",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": true,
+      "summary": "Deliver a webhook event again to the webhook's URL, usually a FAILED one from tally_list_webhook_events."
+    },
+    {
+      "name": "tally_update_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": true,
+      "summary": "Change or pause a webhook."
+    },
+    {
+      "name": "tally_create_workspace",
+      "group": "Workspaces",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a workspace; you become its member."
+    },
+    {
+      "name": "tally_get_workspace",
+      "group": "Workspaces",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one workspace with its members, pending invites and folders."
+    },
+    {
+      "name": "tally_list_workspaces",
+      "group": "Workspaces",
+      "access": "read",
+      "curated": true,
+      "summary": "List workspaces with their members, pending invites and folders."
+    },
+    {
+      "name": "tally_update_workspace",
+      "group": "Workspaces",
+      "access": "write",
+      "curated": true,
+      "summary": "Rename a workspace: body { \"name\": \"...\" } (required, up to 128 characters)."
+    },
+    {
+      "name": "tally_delete_workspace",
+      "group": "Workspaces",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a workspace and every form in it."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "New submission",
+      "description": "Someone submits one of your Tally forms."
+    },
+    {
+      "label": "Form created",
+      "description": "A new form is added to your Tally account."
+    },
+    {
+      "label": "Form updated",
+      "description": "A form's name, status or settings change, for example when it is published or closed."
+    },
+    {
+      "label": "Workspace created",
+      "description": "A new workspace is added to your Tally account."
+    },
+    {
+      "label": "New webhook delivery",
+      "description": "Tally records a new delivery attempt for one of your webhooks, including failed ones."
+    },
+    {
+      "label": "Completion rate dropped",
+      "description": "A form's completion rate falls below the level you expect."
+    }
+  ],
+  "fields": [
+    {
+      "label": "API key",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://developers.tally.so/api-reference/api-keys",
+  "prompts": [
+    {
+      "prompt": "Summarize this week's answers to the feedback form",
+      "tools": [
+        "list_forms",
+        "list_submissions"
+      ],
+      "answer": "42 responses; most ask for dark mode and faster exports."
+    },
+    {
+      "prompt": "Where do people give up on the signup form?",
+      "tools": [
+        "get_form_drop_off"
+      ],
+      "answer": "31% leave at \"Company size\", the biggest drop."
+    },
+    {
+      "prompt": "How did the waitlist form do this month?",
+      "tools": [
+        "get_form_metrics"
+      ],
+      "answer": "1,920 visits, 640 submissions, 33% completion."
+    },
+    {
+      "prompt": "Make a short event RSVP form",
+      "tools": [
+        "create_form"
+      ],
+      "answer": "Draft form created with 4 questions; publish it when it looks right."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Tally?",
+      "a": "Yes. Awwtomation hosts a Tally MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Tally to Claude?",
+      "a": "Connect Tally in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Tally with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Tally. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Tally?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Do I need Tally Pro?",
+      "a": "Not for forms and submissions. Creating workspaces and using folders needs Tally Pro."
+    },
+    {
+      "q": "Does a new form go live right away?",
+      "a": "No. New forms start as drafts, so nothing is public until you publish."
+    }
+  ]
+}
