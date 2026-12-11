@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Arrow, Crumbs, JsonLd, TextLink } from "@/components/ui";
-import { MailForm } from "@/components/mail-form";
+import { ContactForm } from "@/components/ghl-form";
 import { COMPANY } from "@/lib/legal";
 import { SITE_URL, SUPPORT_EMAIL } from "@/lib/site";
 import { abs, crumbsLd, meta } from "@/lib/seo";
@@ -51,15 +51,7 @@ export default function Contact() {
             </div>
           </div>
           <div data-enter-late="">
-            <MailForm
-              subject="Awwtomation MCP enquiry"
-              cta="Send message"
-              fields={[
-                { name: "name", label: "Name", required: true },
-                { name: "company", label: "Company" },
-                { name: "msg", label: "How can we help?", textarea: true, required: true }
-              ]}
-            />
+            <ContactForm />
           </div>
         </div>
       </section>
