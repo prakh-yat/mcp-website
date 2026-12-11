@@ -1,0 +1,646 @@
+{
+  "slug": "revolut-merchant",
+  "name": "Revolut Merchant",
+  "logo": "/connections/revolut-merchant.svg",
+  "category": "payments",
+  "categoryLabel": "Payments & billing",
+  "color": "#191c1f",
+  "seoTitle": "Revolut Merchant MCP Server: Connect Revolut Merchant to Claude & ChatGPT",
+  "description": "Hosted Revolut Merchant MCP server for Claude and ChatGPT. Orders, payments, refunds, payouts and disputes for Revolut merchants.",
+  "h1": "Revolut Merchant MCP server",
+  "tagline": "Payment tools for Revolut Merchant: orders and payments, captures and refunds, customers, saved cards, payouts, disputes and reports.",
+  "heroSub": "Find a payment, refund an order, or check a dispute in Revolut Merchant, in plain words.",
+  "answer": "Yes, Revolut Merchant works with MCP. Connect Revolut Merchant to Awwtomation with the Secret API key, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 73 Revolut Merchant tools, read-only until you allow writes.",
+  "intro": [
+    "Every Revolut Merchant API call (73 tools): orders, payments and captures, refunds, customers and saved payment methods, subscriptions, payouts, disputes and evidence, locations, report runs and webhooks.",
+    "Shops that take payments through Revolut Business use it to follow their money."
+  ],
+  "connectStep": "In Revolut Business open Merchant, then the API Console, and copy the Secret API key. Paste it and pick the environment or leave it on Automatic.",
+  "boundaryStep": "Captures, refunds, payouts and saved-card charges move real money, so writes stay off until an owner or admin turns them on.",
+  "stats": {
+    "tools": 73,
+    "read": 33,
+    "write": 40,
+    "groups": 11,
+    "triggers": 5
+  },
+  "groups": [
+    "Apple Pay",
+    "Customers",
+    "Disbursements",
+    "Disputes",
+    "Locations",
+    "Orders",
+    "Payouts",
+    "Reports",
+    "Subscriptions",
+    "Terminals",
+    "Webhooks"
+  ],
+  "tools": [
+    {
+      "name": "revolut_register_apple_pay_domain",
+      "group": "Apple Pay",
+      "access": "write",
+      "curated": false,
+      "summary": "Register a website domain (no https://) for Apple Pay."
+    },
+    {
+      "name": "revolut_unregister_apple_pay_domain",
+      "group": "Apple Pay",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a website domain from Apple Pay, with a short reason."
+    },
+    {
+      "name": "revolut_create_customer",
+      "group": "Customers",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a customer profile."
+    },
+    {
+      "name": "revolut_get_customer",
+      "group": "Customers",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one customer profile, with its saved payment methods."
+    },
+    {
+      "name": "revolut_list_customer_payment_methods",
+      "group": "Customers",
+      "access": "read",
+      "curated": true,
+      "summary": "List a customer's saved payment methods: id, type (card or revolut_pay), card brand, last four and expiry, and saved_for (customer or merchant)."
+    },
+    {
+      "name": "revolut_list_customers",
+      "group": "Customers",
+      "access": "read",
+      "curated": true,
+      "summary": "List customer profiles: id, full_name, email, phone, created_at."
+    },
+    {
+      "name": "revolut_update_customer",
+      "group": "Customers",
+      "access": "write",
+      "curated": true,
+      "summary": "Change a customer's full_name, email, phone or date_of_birth."
+    },
+    {
+      "name": "revolut_delete_customer",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a customer profile and its saved payment methods."
+    },
+    {
+      "name": "revolut_delete_customer_payment_method",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a saved payment method from a customer."
+    },
+    {
+      "name": "revolut_get_customer_payment_method",
+      "group": "Customers",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one saved payment method of a customer."
+    },
+    {
+      "name": "revolut_update_customer_payment_method",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Set a saved payment method's saved_for to customer, so the merchant can no longer charge it without the customer at checkout."
+    },
+    {
+      "name": "revolut_check_card_details",
+      "group": "Disbursements",
+      "access": "read",
+      "curated": false,
+      "summary": "Check whether a card number or saved payment method can receive a disbursement: issuing country, brand, eligible and fast_funds (arrives in minutes)."
+    },
+    {
+      "name": "revolut_create_disbursement",
+      "group": "Disbursements",
+      "access": "write",
+      "curated": false,
+      "summary": "Send money from the merchant account to a customer's card, Apple Pay or Google Pay wallet, or saved payment method, for example winnings or a deposit refund."
+    },
+    {
+      "name": "revolut_get_disbursement",
+      "group": "Disbursements",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one disbursement: state, amount, currency, destination, reference and decline reason."
+    },
+    {
+      "name": "revolut_get_disbursement_refund",
+      "group": "Disbursements",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a disbursement refund: money a card scheme sent back to the merchant account after reversing a completed disbursement."
+    },
+    {
+      "name": "revolut_list_disbursements",
+      "group": "Disbursements",
+      "access": "read",
+      "curated": false,
+      "summary": "List disbursements (money sent from the merchant account to customers' cards or Revolut Pay): id, state (pending, processing, completed, declined), amount, curr"
+    },
+    {
+      "name": "revolut_accept_dispute",
+      "group": "Disputes",
+      "access": "write",
+      "curated": true,
+      "summary": "Accept a dispute: the customer keeps the money and it cannot be challenged afterwards."
+    },
+    {
+      "name": "revolut_challenge_dispute",
+      "group": "Disputes",
+      "access": "write",
+      "curated": true,
+      "summary": "Challenge a dispute with a reason and the evidence ids from revolut_upload_dispute_evidence."
+    },
+    {
+      "name": "revolut_get_dispute",
+      "group": "Disputes",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one dispute: state, reason, amount, the payment and order it is about, and response_due_date."
+    },
+    {
+      "name": "revolut_list_disputes",
+      "group": "Disputes",
+      "access": "read",
+      "curated": true,
+      "summary": "List chargebacks raised by customers' banks: id, state (needs_response, under_review, won, lost), reason, amount, response_due_date and the payment."
+    },
+    {
+      "name": "revolut_upload_dispute_evidence",
+      "group": "Disputes",
+      "access": "write",
+      "curated": true,
+      "summary": "Upload one evidence file (PDF, PNG or JPEG, up to 10 MB) for a dispute."
+    },
+    {
+      "name": "revolut_list_locations",
+      "group": "Locations",
+      "access": "read",
+      "curated": true,
+      "summary": "List the merchant's locations: online stores (by default) or, with type physical, points of sale."
+    },
+    {
+      "name": "revolut_create_location",
+      "group": "Locations",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a location."
+    },
+    {
+      "name": "revolut_delete_location",
+      "group": "Locations",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a location."
+    },
+    {
+      "name": "revolut_get_location",
+      "group": "Locations",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one location."
+    },
+    {
+      "name": "revolut_update_location",
+      "group": "Locations",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a location's name or details."
+    },
+    {
+      "name": "revolut_cancel_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Cancel an order that has not been captured: a pending order (nothing paid), or an authorised order with capture_mode manual, whose held money goes back to the c"
+    },
+    {
+      "name": "revolut_capture_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Capture the money held on an authorised order (capture_mode manual)."
+    },
+    {
+      "name": "revolut_create_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Create an order to take a payment: amount and currency are required."
+    },
+    {
+      "name": "revolut_get_order",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one order in full: state (pending, processing, authorised, completed, cancelled, failed), amounts (amount, outstanding_amount, refunded_amount), payments[] "
+    },
+    {
+      "name": "revolut_get_payment",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one payment: state, decline_reason, amount, the payment method used, the authentication (3DS) result and the order it belongs to."
+    },
+    {
+      "name": "revolut_list_order_payments",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "List the payment attempts of an order: each payment's id, state, decline_reason, payment method (card brand and last four, Revolut Pay) and amounts."
+    },
+    {
+      "name": "revolut_list_orders",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "List orders, newest first, as simplified order objects (id, state, amount, currency, created_at)."
+    },
+    {
+      "name": "revolut_pay_order_with_saved_method",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Charge an order to a customer's saved card or Revolut Pay at once, with no checkout."
+    },
+    {
+      "name": "revolut_refund_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Refund a completed order, fully or partly, to the original payment method."
+    },
+    {
+      "name": "revolut_update_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Change an order."
+    },
+    {
+      "name": "revolut_increment_order_authorisation",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Hold more money on a card for an authorised order (authorisation_type pre_authorisation, capture_mode manual), for example hotel extras."
+    },
+    {
+      "name": "revolut_create_payout",
+      "group": "Payouts",
+      "access": "write",
+      "curated": true,
+      "summary": "Pay out the WHOLE available merchant balance in one currency to a Revolut Business account."
+    },
+    {
+      "name": "revolut_get_payout",
+      "group": "Payouts",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one payout: state, amount, currency and destination account."
+    },
+    {
+      "name": "revolut_list_payouts",
+      "group": "Payouts",
+      "access": "read",
+      "curated": true,
+      "summary": "List payouts from the merchant account to a Revolut Business account: id, state (processing, completed, failed), amount, currency and created_at."
+    },
+    {
+      "name": "revolut_create_report_run",
+      "group": "Reports",
+      "access": "write",
+      "curated": true,
+      "summary": "Start building a CSV report of transactions: type settlement_report, custom_report, payments_report, payout_statement_report or icpp_fee_breakdown_report, with "
+    },
+    {
+      "name": "revolut_download_report_file",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Download a completed report as CSV text (first row is the headers)."
+    },
+    {
+      "name": "revolut_get_report_run",
+      "group": "Reports",
+      "access": "read",
+      "curated": true,
+      "summary": "Check a report run: status (processing, completed, failed, expired) and file_url."
+    },
+    {
+      "name": "revolut_list_subscriptions",
+      "group": "Subscriptions",
+      "access": "read",
+      "curated": true,
+      "summary": "List subscriptions: id, state (pending, active, overdue, paused, cancelled, finished), customer_id, plan variation and external_reference."
+    },
+    {
+      "name": "revolut_cancel_subscription",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel a subscription: no more cycles are created and pending orders are cancelled."
+    },
+    {
+      "name": "revolut_change_subscription_plan",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Move a subscription to another plan variation at the end of the current cycle (scheduled at_cycle_end)."
+    },
+    {
+      "name": "revolut_change_subscription_renewal_date",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Move the next payment date of an active subscription by changing the current cycle's end date."
+    },
+    {
+      "name": "revolut_create_subscription",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Start a subscription for an existing customer on a plan variation."
+    },
+    {
+      "name": "revolut_create_subscription_plan",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a subscription plan: a name and one or more variations, each a list of billing phases."
+    },
+    {
+      "name": "revolut_create_subscription_usage",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Report usage of a metered subscription item: subscription_id, subscription_item_code (set on the plan), usage_date (UTC date-time) and quantity."
+    },
+    {
+      "name": "revolut_delete_subscription_usage",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a usage record while its billing cycle is still open."
+    },
+    {
+      "name": "revolut_get_subscription",
+      "group": "Subscriptions",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one subscription: state, customer, plan variation, current cycle and trial."
+    },
+    {
+      "name": "revolut_get_subscription_cycle",
+      "group": "Subscriptions",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one billing cycle of a subscription."
+    },
+    {
+      "name": "revolut_get_subscription_plan",
+      "group": "Subscriptions",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one subscription plan with its variations, phases and items."
+    },
+    {
+      "name": "revolut_get_subscription_usage",
+      "group": "Subscriptions",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one usage record."
+    },
+    {
+      "name": "revolut_list_subscription_cycles",
+      "group": "Subscriptions",
+      "access": "read",
+      "curated": false,
+      "summary": "List a subscription's billing cycles: id, state, start_date, end_date and the order that charged it."
+    },
+    {
+      "name": "revolut_list_subscription_plans",
+      "group": "Subscriptions",
+      "access": "read",
+      "curated": false,
+      "summary": "List subscription plans with their variations (for example monthly and yearly) and phases."
+    },
+    {
+      "name": "revolut_list_subscription_usages",
+      "group": "Subscriptions",
+      "access": "read",
+      "curated": false,
+      "summary": "List usage records reported for metered subscription items, ordered by usage_date."
+    },
+    {
+      "name": "revolut_update_subscription",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a subscription's external_reference."
+    },
+    {
+      "name": "revolut_update_subscription_usage",
+      "group": "Subscriptions",
+      "access": "write",
+      "curated": false,
+      "summary": "Change the quantity or metadata of a usage record while its billing cycle is still open."
+    },
+    {
+      "name": "revolut_cancel_payment_intent",
+      "group": "Terminals",
+      "access": "write",
+      "curated": false,
+      "summary": "Withdraw a payment request from a terminal while it is still pending."
+    },
+    {
+      "name": "revolut_create_terminal_payment_intent",
+      "group": "Terminals",
+      "access": "write",
+      "curated": false,
+      "summary": "Send an order's payment to a Revolut Terminal so the customer can tap or insert a card there."
+    },
+    {
+      "name": "revolut_get_payment_intent",
+      "group": "Terminals",
+      "access": "read",
+      "curated": false,
+      "summary": "Check a payment pushed to a terminal: state pending, processing, completed (with payment_id for revolut_get_payment), cancelled or failed."
+    },
+    {
+      "name": "revolut_list_terminals",
+      "group": "Terminals",
+      "access": "read",
+      "curated": false,
+      "summary": "List Revolut Terminal card readers: id, name, location_id, operation_mode and whether online."
+    },
+    {
+      "name": "revolut_create_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": true,
+      "summary": "Subscribe an HTTPS url to events such as ORDER_COMPLETED, ORDER_PAYMENT_FAILED, PAYOUT_COMPLETED or DISPUTE_ACTION_REQUIRED."
+    },
+    {
+      "name": "revolut_list_webhooks",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": true,
+      "summary": "List webhook endpoints and the events each receives."
+    },
+    {
+      "name": "revolut_create_address_validation_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Register the url Revolut calls during Revolut Pay Fast checkout to ask whether you deliver to the customer's address (event_type fast_checkout.validate_address)"
+    },
+    {
+      "name": "revolut_delete_synchronous_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove an address validation endpoint registration."
+    },
+    {
+      "name": "revolut_delete_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a webhook so its url gets no more events."
+    },
+    {
+      "name": "revolut_get_webhook",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one webhook: url, events and its signing_secret."
+    },
+    {
+      "name": "revolut_list_synchronous_webhooks",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "List the address validation endpoints registered for Revolut Pay Fast checkout, per location."
+    },
+    {
+      "name": "revolut_rotate_webhook_signing_secret",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace a webhook's signing_secret."
+    },
+    {
+      "name": "revolut_update_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a webhook's url or events."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Order paid",
+      "description": "A Revolut Merchant order reaches the completed state."
+    },
+    {
+      "label": "New dispute",
+      "description": "A customer's bank opens a dispute (chargeback) on a payment."
+    },
+    {
+      "label": "Payout status changed",
+      "description": "A payout to the Revolut Business account starts, completes or fails."
+    },
+    {
+      "label": "New customer",
+      "description": "A new customer profile is created in Revolut Merchant."
+    },
+    {
+      "label": "Subscription changed",
+      "description": "A subscription starts, becomes overdue, is cancelled or finishes."
+    }
+  ],
+  "fields": [
+    {
+      "label": "Secret API key",
+      "required": true
+    },
+    {
+      "label": "Environment",
+      "required": false
+    },
+    {
+      "label": "Signing private key",
+      "required": false
+    }
+  ],
+  "docsUrl": "https://developer.revolut.com/docs/merchant",
+  "prompts": [
+    {
+      "prompt": "Which orders were paid today?",
+      "tools": [
+        "list_orders"
+      ],
+      "answer": "41 completed orders today totalling 3,210 pounds."
+    },
+    {
+      "prompt": "Refund 20 pounds on order 6516e8.",
+      "tools": [
+        "refund_order"
+      ],
+      "answer": "Refund of 20.00 GBP created and processing."
+    },
+    {
+      "prompt": "Are there open disputes I need to answer?",
+      "tools": [
+        "list_disputes"
+      ],
+      "answer": "2 disputes need evidence by Friday."
+    },
+    {
+      "prompt": "When was my last payout?",
+      "tools": [
+        "list_payouts"
+      ],
+      "answer": "Tuesday, 8,420 GBP to the main account."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Revolut Merchant?",
+      "a": "Yes. Awwtomation hosts a Revolut Merchant MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Revolut Merchant to Claude?",
+      "a": "Connect Revolut Merchant in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Revolut Merchant with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Revolut Merchant. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Revolut Merchant?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Can I test with the sandbox?",
+      "a": "Yes. Sandbox keys work without a reviewed Merchant account. Pick Sandbox, or leave Automatic and the right host is found."
+    },
+    {
+      "q": "Does a refund need an amount?",
+      "a": "Yes. The AI must give the amount and currency, so a refund is never larger than you asked."
+    }
+  ]
+}

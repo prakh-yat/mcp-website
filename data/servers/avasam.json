@@ -1,0 +1,162 @@
+{
+  "slug": "avasam",
+  "name": "Avasam",
+  "logo": "/connections/avasam.png",
+  "category": "stores",
+  "categoryLabel": "Stores & marketplaces",
+  "color": "#2d2a6e",
+  "seoTitle": "Avasam MCP Server: Connect Avasam to Claude & ChatGPT",
+  "description": "Hosted Avasam MCP server for Claude and ChatGPT. Sourced products, stock updates and dropship orders for Avasam sellers.",
+  "h1": "Avasam MCP server",
+  "tagline": "Dropship tools for Avasam sellers: sourced products, supplier stock updates, your product list and placing and following orders.",
+  "heroSub": "Check sourced stock, place a dropship order, or follow an order on Avasam, in plain words.",
+  "answer": "Yes, Avasam works with MCP. Connect Avasam to Awwtomation with a consumer key and secret key, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 6 Avasam tools, read-only until you allow writes.",
+  "intro": [
+    "Every Avasam seller API call (6 tools): your sourced products, your product list, stock updates from suppliers and their acknowledgement, placing dropship orders and listing them.",
+    "UK sellers who dropship from Avasam suppliers use it to keep stock and orders in step."
+  ],
+  "connectStep": "In Avasam open Settings, User Management, API Keys, and create a key. Paste the consumer key and secret key.",
+  "boundaryStep": "Placing an order charges your Avasam account, so writes stay off until an owner or admin turns them on.",
+  "stats": {
+    "tools": 6,
+    "read": 4,
+    "write": 2,
+    "groups": 4,
+    "triggers": 4
+  },
+  "groups": [
+    "Orders",
+    "Products",
+    "Stock",
+    "Webhooks"
+  ],
+  "tools": [
+    {
+      "name": "avasam_create_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Place a new dropship order on Avasam for one of the seller's customers."
+    },
+    {
+      "name": "avasam_list_orders",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "List the seller's Avasam orders in a date range, with status, payment, items, customer address, shipping and tracking."
+    },
+    {
+      "name": "avasam_list_seller_products",
+      "group": "Products",
+      "access": "read",
+      "curated": true,
+      "summary": "Page through the full product details of the seller's inventory."
+    },
+    {
+      "name": "avasam_list_sourced_products",
+      "group": "Products",
+      "access": "read",
+      "curated": true,
+      "summary": "Search and filter the products this seller has sourced from Avasam suppliers (the seller's inventory, with live supplier stock and prices)."
+    },
+    {
+      "name": "avasam_list_stock",
+      "group": "Stock",
+      "access": "read",
+      "curated": true,
+      "summary": "Page through the current stock level of every product in the seller's inventory."
+    },
+    {
+      "name": "avasam_acknowledge_stock_update",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": true,
+      "summary": "Acknowledge a stock update notification that Avasam sent to the seller's stock webhook (set up in Avasam under Settings, User Management, API Keys, Webhook Conf"
+    }
+  ],
+  "triggers": [
+    {
+      "label": "New order",
+      "description": "A new order appears in your Avasam account."
+    },
+    {
+      "label": "Order status changed",
+      "description": "An Avasam order moves to another status, such as dispatched or cancelled, or gets a tracking number."
+    },
+    {
+      "label": "Stock running low",
+      "description": "A product's Avasam stock drops below a level you choose."
+    },
+    {
+      "label": "Sourced product changed",
+      "description": "A product you source changes price or stock, or a new one is added."
+    }
+  ],
+  "fields": [
+    {
+      "label": "Consumer key",
+      "required": true
+    },
+    {
+      "label": "Secret key",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://help.avasam.com/docs/seller-api",
+  "prompts": [
+    {
+      "prompt": "Which of my sourced products changed stock today?",
+      "tools": [
+        "list_stock"
+      ],
+      "answer": "14 stock updates; 3 products are now out of stock."
+    },
+    {
+      "prompt": "Show my sourced products from the garden category.",
+      "tools": [
+        "list_sourced_products"
+      ],
+      "answer": "26 sourced garden products."
+    },
+    {
+      "prompt": "Which Avasam orders are still open?",
+      "tools": [
+        "list_orders"
+      ],
+      "answer": "5 open orders; 2 are waiting for dispatch."
+    },
+    {
+      "prompt": "What is on my Avasam product list?",
+      "tools": [
+        "list_seller_products"
+      ],
+      "answer": "212 products on your list."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Avasam?",
+      "a": "Yes. Awwtomation hosts a Avasam MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Avasam to Claude?",
+      "a": "Connect Avasam in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Avasam with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Avasam. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Avasam?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Can it add products to my shop?",
+      "a": "It reads your sourced products and stock. Your shop listings stay in your shop platform or channel tool."
+    },
+    {
+      "q": "Does placing an order cost money?",
+      "a": "Yes. Orders are charged to your Avasam account, and the AI is told never to place one twice."
+    }
+  ]
+}

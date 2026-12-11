@@ -1,0 +1,397 @@
+{
+  "slug": "dhl",
+  "name": "DHL",
+  "logo": "/connections/dhl.svg",
+  "category": "shipping",
+  "categoryLabel": "Shipping & returns",
+  "color": "#d40511",
+  "seoTitle": "DHL MCP Server: Connect DHL to Claude & ChatGPT",
+  "description": "Hosted DHL MCP server for Claude and ChatGPT. Tracking for every DHL division, service points, Parcel DE labels and DHL Express.",
+  "h1": "DHL MCP server",
+  "tagline": "Shipping tools for DHL: tracking across divisions, service point search, Parcel Germany labels and manifests, and DHL Express.",
+  "heroSub": "Track a parcel, find a DHL point, or create a shipment, in plain words.",
+  "answer": "Yes, DHL works with MCP. Connect DHL to Awwtomation with a DHL developer key, Parcel DE login or MyDHL login, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 36 DHL tools, read-only until you allow writes.",
+  "intro": [
+    "Every call in four DHL APIs (36 tools): unified tracking for every DHL division, the Location Finder, Parcel DE shipping with labels and manifests, and the MyDHL API for DHL Express rates, shipments, pickups and documents.",
+    "Shops in Germany and sellers shipping with DHL Express use it to send."
+  ],
+  "connectStep": "Make an app on the DHL Developer Portal and paste its API key, then add your Parcel DE or MyDHL login for the products you use.",
+  "boundaryStep": "Creating shipments, labels and pickups charges your DHL account, so writes stay off until an owner or admin turns them on.",
+  "stats": {
+    "tools": 36,
+    "read": 24,
+    "write": 12,
+    "groups": 13,
+    "triggers": 2
+  },
+  "groups": [
+    "Express Invoices",
+    "Express Pickups",
+    "Express Rates",
+    "Express Reference",
+    "Express Shipments",
+    "Express Tracking",
+    "Locations",
+    "Parcel Customs",
+    "Parcel Labels",
+    "Parcel Manifests",
+    "Parcel Meta",
+    "Parcel Orders",
+    "Tracking"
+  ],
+  "tools": [
+    {
+      "name": "dhl_express_upload_invoice_data",
+      "group": "Express Invoices",
+      "access": "write",
+      "curated": true,
+      "summary": "Send commercial invoice data to DHL Express before the shipment is created, or with shipmentTrackingNumber for one already created."
+    },
+    {
+      "name": "dhl_express_upload_invoice_data_for_shipment",
+      "group": "Express Invoices",
+      "access": "write",
+      "curated": false,
+      "summary": "Send the commercial invoice data of an existing DHL Express shipment, by waybill number, when it was created without it."
+    },
+    {
+      "name": "dhl_express_cancel_pickup",
+      "group": "Express Pickups",
+      "access": "write",
+      "curated": true,
+      "summary": "Cancel a booked DHL Express pickup by its dispatchConfirmationNumber (from dhl_express_create_pickup)."
+    },
+    {
+      "name": "dhl_express_create_pickup",
+      "group": "Express Pickups",
+      "access": "write",
+      "curated": true,
+      "summary": "Book a DHL Express courier pickup for shipments already created."
+    },
+    {
+      "name": "dhl_express_update_pickup",
+      "group": "Express Pickups",
+      "access": "write",
+      "curated": true,
+      "summary": "Change a booked DHL Express pickup by its dispatchConfirmationNumber (from dhl_express_create_pickup, for example PRG999126012345)."
+    },
+    {
+      "name": "dhl_express_get_landed_cost",
+      "group": "Express Rates",
+      "access": "read",
+      "curated": true,
+      "summary": "Estimate the duties, taxes and shipping charges of an international DHL Express shipment, so the buyer knows the total before it arrives."
+    },
+    {
+      "name": "dhl_express_get_products",
+      "group": "Express Rates",
+      "access": "read",
+      "curated": true,
+      "summary": "List the DHL Express products available for a one piece shipment, without prices."
+    },
+    {
+      "name": "dhl_express_get_rates",
+      "group": "Express Rates",
+      "access": "read",
+      "curated": true,
+      "summary": "Get DHL Express products and prices for a one piece shipment."
+    },
+    {
+      "name": "dhl_express_get_rates_multi_piece",
+      "group": "Express Rates",
+      "access": "read",
+      "curated": true,
+      "summary": "Get DHL Express products and prices for a shipment with several pieces, or with value added services such as insurance."
+    },
+    {
+      "name": "dhl_express_validate_address",
+      "group": "Express Rates",
+      "access": "read",
+      "curated": true,
+      "summary": "Check whether DHL Express picks up from (type pickup) or delivers to (type delivery) a place."
+    },
+    {
+      "name": "dhl_express_find_service_points",
+      "group": "Express Reference",
+      "access": "read",
+      "curated": true,
+      "summary": "Find DHL Express service points (drop off and collection points) near an address or a position: address with countryCode, or latitude and longitude, or one serv"
+    },
+    {
+      "name": "dhl_express_get_reference_data",
+      "group": "Express Reference",
+      "access": "read",
+      "curated": true,
+      "summary": "Look up the codes DHL Express uses in shipments: datasetName country, productCode, serviceCode, incoterm, packageTypeCode, documentTypeCode, unitOfMeasurement, "
+    },
+    {
+      "name": "dhl_express_get_identifiers",
+      "group": "Express Reference",
+      "access": "read",
+      "curated": false,
+      "summary": "Reserve DHL Express identifiers ahead of time for break bulk shipments: type SID (shipment), PID (piece), HUID, ASID3, ASID6, ASID12 or ASID24, and size (how ma"
+    },
+    {
+      "name": "dhl_express_create_shipment",
+      "group": "Express Shipments",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a DHL Express shipment: books it, returns the waybill number and the labels, and can book a courier pickup in the same call."
+    },
+    {
+      "name": "dhl_express_get_document_image",
+      "group": "Express Shipments",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the images of a DHL Express shipment's documents: typeCode commercial-invoice, waybill, customs-entry, dhl-issued-proforma-invoice, generic-entry-summary or"
+    },
+    {
+      "name": "dhl_express_validate_shipment",
+      "group": "Express Shipments",
+      "access": "read",
+      "curated": true,
+      "summary": "Check a DHL Express shipment exactly as dhl_express_create_shipment would, without booking or charging anything: validateDataOnly=true is fixed by the connector"
+    },
+    {
+      "name": "dhl_express_add_pieces",
+      "group": "Express Shipments",
+      "access": "write",
+      "curated": false,
+      "summary": "Add pieces to a DHL Express shipment that is created but not yet collected, by waybill number."
+    },
+    {
+      "name": "dhl_express_screen_shipment",
+      "group": "Express Shipments",
+      "access": "read",
+      "curated": false,
+      "summary": "Run DHL Express denied party screening for a break bulk child shipment before it is created."
+    },
+    {
+      "name": "dhl_express_upload_document_images",
+      "group": "Express Shipments",
+      "access": "write",
+      "curated": false,
+      "summary": "Attach Paperless Trade document images, such as a commercial invoice PDF, to a DHL Express shipment before the courier collects it."
+    },
+    {
+      "name": "dhl_express_get_proof_of_delivery",
+      "group": "Express Tracking",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the electronic proof of delivery of a delivered DHL Express shipment by waybill number."
+    },
+    {
+      "name": "dhl_express_track_shipment",
+      "group": "Express Tracking",
+      "access": "read",
+      "curated": true,
+      "summary": "Track one DHL Express shipment by its waybill number (shipmentTrackingNumber, usually 10 digits)."
+    },
+    {
+      "name": "dhl_express_track_shipments",
+      "group": "Express Tracking",
+      "access": "read",
+      "curated": true,
+      "summary": "Track up to 200 DHL Express shipments at once: shipmentTrackingNumber is a list of waybill numbers, or pieceTrackingNumber a list of piece ids."
+    },
+    {
+      "name": "dhl_find_locations_by_address",
+      "group": "Locations",
+      "access": "read",
+      "curated": true,
+      "summary": "Find DHL service points near an address: parcel shops, Packstation lockers, post offices, Postbank branches and DHL Express service points."
+    },
+    {
+      "name": "dhl_find_locations_by_geo",
+      "group": "Locations",
+      "access": "read",
+      "curated": true,
+      "summary": "Find DHL service points (parcel shops, Packstation lockers, post offices, DHL Express service points) around a latitude and longitude."
+    },
+    {
+      "name": "dhl_get_location",
+      "group": "Locations",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one DHL service point by locationId, taken from location.ids[].locationId in dhl_find_locations_by_address or dhl_find_locations_by_geo (for example 8007-40"
+    },
+    {
+      "name": "dhl_find_location_by_keyword_id",
+      "group": "Locations",
+      "access": "read",
+      "curated": false,
+      "summary": "Look up the Packstation or post office behind a keyword id, the three digit number a customer writes in the street line (for example 'Packstation 502'), togethe"
+    },
+    {
+      "name": "dhl_parcel_upload_customs_documents",
+      "group": "Parcel Customs",
+      "access": "write",
+      "curated": false,
+      "summary": "Upload up to 4 PDF customs documents (documentType Invoice or CN23) before creating an international DHL Paket shipment, for paperless customs."
+    },
+    {
+      "name": "dhl_parcel_get_label",
+      "group": "Parcel Labels",
+      "access": "read",
+      "curated": true,
+      "summary": "Download a DHL Paket label or shipment document PDF and return it as base64."
+    },
+    {
+      "name": "dhl_parcel_close_out_shipments",
+      "group": "Parcel Manifests",
+      "access": "write",
+      "curated": true,
+      "summary": "Close out (manifest) DHL Paket shipments now instead of at the account's daily closing time."
+    },
+    {
+      "name": "dhl_parcel_get_manifest",
+      "group": "Parcel Manifests",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the daily DHL Paket manifest for a date (YYYY-MM-DD, default today): manifestDate, manifest[] (the PDF, as a url by default here, or base64 with includeDocs"
+    },
+    {
+      "name": "dhl_parcel_get_api_version",
+      "group": "Parcel Meta",
+      "access": "read",
+      "curated": false,
+      "summary": "Return the Parcel DE Shipping API version and environment (amp and backend, each with version, revision and env)."
+    },
+    {
+      "name": "dhl_parcel_create_orders",
+      "group": "Parcel Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Create up to 30 DHL Paket (Parcel Germany) shipments and their labels in one call."
+    },
+    {
+      "name": "dhl_parcel_delete_orders",
+      "group": "Parcel Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Cancel DHL Paket shipments that are not closed out (manifested) yet."
+    },
+    {
+      "name": "dhl_parcel_get_order_documents",
+      "group": "Parcel Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the labels and documents again for up to 30 existing DHL Paket shipments that are not closed out yet."
+    },
+    {
+      "name": "dhl_parcel_validate_orders",
+      "group": "Parcel Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "Check DHL Paket (Parcel Germany) shipments exactly as dhl_parcel_create_orders would, without creating anything or charging postage: validate=true is fixed by t"
+    },
+    {
+      "name": "dhl_track_shipment",
+      "group": "Tracking",
+      "access": "read",
+      "curated": true,
+      "summary": "Track any DHL shipment by its tracking number, across DHL divisions: Express, Parcel Germany (DHL Paket), eCommerce, Freight, Global Forwarding and Deutsche Pos"
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Shipment status changes",
+      "description": "A DHL shipment you follow gets a new status, such as in transit, delivered or a failed delivery attempt."
+    },
+    {
+      "label": "New DHL Express checkpoint",
+      "description": "A DHL Express waybill you follow gets a new tracking checkpoint."
+    }
+  ],
+  "fields": [
+    {
+      "label": "DHL API key",
+      "required": false
+    },
+    {
+      "label": "Parcel DE user name",
+      "required": false
+    },
+    {
+      "label": "Parcel DE password",
+      "required": false
+    },
+    {
+      "label": "Parcel DE environment",
+      "required": false
+    },
+    {
+      "label": "MyDHL API username",
+      "required": false
+    },
+    {
+      "label": "MyDHL API password",
+      "required": false
+    },
+    {
+      "label": "DHL Express account number",
+      "required": false
+    },
+    {
+      "label": "MyDHL API environment",
+      "required": false
+    }
+  ],
+  "docsUrl": "https://developer.dhl.com",
+  "prompts": [
+    {
+      "prompt": "Where is DHL parcel 00340434161094042557?",
+      "tools": [
+        "track_shipment"
+      ],
+      "answer": "Out for delivery in Bonn since 8:15."
+    },
+    {
+      "prompt": "Which DHL points are near Friedrichstrasse 100, Berlin?",
+      "tools": [
+        "find_locations_by_address"
+      ],
+      "answer": "6 points within 500 metres; 2 are Packstations."
+    },
+    {
+      "prompt": "What does DHL Express charge for 2 kg to New York?",
+      "tools": [
+        "express_get_rates"
+      ],
+      "answer": "Express Worldwide 68.40 euros, delivered in 2 days."
+    },
+    {
+      "prompt": "Validate this Parcel DE order before I print it.",
+      "tools": [
+        "parcel_validate_orders"
+      ],
+      "answer": "Valid; the street number was moved to its own field."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for DHL?",
+      "a": "Yes. Awwtomation hosts a DHL MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect DHL to Claude?",
+      "a": "Connect DHL in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use DHL with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick DHL. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in DHL?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Do I need all three logins?",
+      "a": "No. Add only what you use. Tracking needs just the free DHL API key, and each product's tools stay off until its login is added."
+    },
+    {
+      "q": "Can I test Parcel DE first?",
+      "a": "Yes. Pick Sandbox for Parcel DE, or Test for MyDHL, and nothing is charged."
+    }
+  ]
+}

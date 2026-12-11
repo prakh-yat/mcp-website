@@ -1,0 +1,463 @@
+{
+  "slug": "sumup",
+  "name": "SumUp",
+  "logo": "/connections/sumup.svg",
+  "category": "payments",
+  "categoryLabel": "Payments & billing",
+  "color": "#1a1a1a",
+  "seoTitle": "SumUp MCP Server: Connect SumUp to Claude & ChatGPT",
+  "description": "Hosted SumUp MCP server for Claude and ChatGPT. Transactions, refunds, payouts, online checkouts and card readers in SumUp.",
+  "h1": "SumUp MCP server",
+  "tagline": "Payment tools for SumUp: transactions and refunds, payouts, online checkouts, card readers, customers, receipts and team members.",
+  "heroSub": "Look up a card payment, refund a sale, or check your payouts in SumUp, in plain words.",
+  "answer": "Yes, SumUp works with MCP. Connect SumUp to Awwtomation with a SumUp secret API key, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 48 SumUp tools, read-only until you allow writes.",
+  "intro": [
+    "Every SumUp merchant API call (48 tools): your merchant account, transactions and refunds, payouts, online checkouts, card readers and reader payments, customers and saved cards, receipts, members and roles.",
+    "Cafes, shops and service businesses that take cards with SumUp use it every day."
+  ],
+  "connectStep": "In the SumUp Dashboard open Settings, For Developers, Toolkit, API Keys, and create a secret key. Paste it here.",
+  "boundaryStep": "Refunds, checkouts and reader payments move real money, so writes stay off until an owner or admin turns them on.",
+  "stats": {
+    "tools": 48,
+    "read": 25,
+    "write": 23,
+    "groups": 7,
+    "triggers": 5
+  },
+  "groups": [
+    "Account",
+    "Checkouts",
+    "Customers",
+    "Readers",
+    "Sales",
+    "Team",
+    "Transactions"
+  ],
+  "tools": [
+    {
+      "name": "sumup_get_merchant",
+      "group": "Account",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the merchant account: business name and profile, company details and address, country, default currency and locale, and whether it is a sandbox."
+    },
+    {
+      "name": "sumup_list_memberships",
+      "group": "Account",
+      "access": "read",
+      "curated": true,
+      "summary": "List the merchant accounts (and organizations) the key's user belongs to, with each one's merchant code (resource.id), name, the user's roles and whether it is "
+    },
+    {
+      "name": "sumup_create_merchant_token",
+      "group": "Account",
+      "access": "write",
+      "curated": false,
+      "summary": "Mint a short-lived merchant token (15 minutes) that lets a SumUp SDK in the merchant's own app take payments for this account."
+    },
+    {
+      "name": "sumup_get_person",
+      "group": "Account",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one person tied to the merchant account (an owner, director or legal representative)."
+    },
+    {
+      "name": "sumup_list_persons",
+      "group": "Account",
+      "access": "read",
+      "curated": false,
+      "summary": "List the people tied to the merchant account for compliance: owners, directors and legal representatives, with their names, roles and addresses."
+    },
+    {
+      "name": "sumup_create_checkout",
+      "group": "Checkouts",
+      "access": "write",
+      "curated": true,
+      "summary": "Create an online checkout (a payment request) for an amount and currency."
+    },
+    {
+      "name": "sumup_deactivate_checkout",
+      "group": "Checkouts",
+      "access": "write",
+      "curated": true,
+      "summary": "Cancel a checkout that has not been paid, so nobody can pay it."
+    },
+    {
+      "name": "sumup_get_checkout",
+      "group": "Checkouts",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one checkout by its SumUp id: amount, currency, status (PENDING, PAID, FAILED, EXPIRED), hosted_checkout_url when enabled, and the transactions of each paym"
+    },
+    {
+      "name": "sumup_list_checkouts",
+      "group": "Checkouts",
+      "access": "read",
+      "curated": true,
+      "summary": "List online checkouts, filtered by checkout_reference (the merchant's own reference given at creation)."
+    },
+    {
+      "name": "sumup_list_payment_methods",
+      "group": "Checkouts",
+      "access": "read",
+      "curated": true,
+      "summary": "List the online payment methods the merchant can offer at checkout (card, Apple Pay, Google Pay, iDEAL, Bancontact, BLIK and others)."
+    },
+    {
+      "name": "sumup_update_checkout",
+      "group": "Checkouts",
+      "access": "write",
+      "curated": true,
+      "summary": "Change a checkout that has not been paid yet: amount, currency, description, checkout_reference, valid_until or customer_id."
+    },
+    {
+      "name": "sumup_create_apple_pay_session",
+      "group": "Checkouts",
+      "access": "write",
+      "curated": false,
+      "summary": "Start an Apple Pay merchant session for a checkout."
+    },
+    {
+      "name": "sumup_process_checkout",
+      "group": "Checkouts",
+      "access": "write",
+      "curated": false,
+      "summary": "Pay a checkout now: charges a saved card (payment_type card with token and customer_id), raw card details, or a wallet or local method."
+    },
+    {
+      "name": "sumup_create_customer",
+      "group": "Customers",
+      "access": "write",
+      "curated": true,
+      "summary": "Save a customer under an id you choose (customer_id, your own system's id) so their cards can be saved and charged later."
+    },
+    {
+      "name": "sumup_get_customer",
+      "group": "Customers",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a saved customer and their personal details by the customer_id given when they were created."
+    },
+    {
+      "name": "sumup_list_payment_instruments",
+      "group": "Customers",
+      "access": "read",
+      "curated": true,
+      "summary": "List a customer's saved cards: each token (to charge it with sumup_process_checkout), the card type, last four digits, expiry and whether it is active."
+    },
+    {
+      "name": "sumup_update_customer",
+      "group": "Customers",
+      "access": "write",
+      "curated": true,
+      "summary": "Change a saved customer's personal details."
+    },
+    {
+      "name": "sumup_deactivate_payment_instrument",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Turn off a customer's saved card so it can no longer be charged."
+    },
+    {
+      "name": "sumup_create_reader",
+      "group": "Readers",
+      "access": "write",
+      "curated": true,
+      "summary": "Pair a card reader (a SumUp Solo) with the account so payments can be sent to it."
+    },
+    {
+      "name": "sumup_create_reader_checkout",
+      "group": "Readers",
+      "access": "write",
+      "curated": true,
+      "summary": "Send a card payment to a paired reader for the customer to tap, insert or swipe."
+    },
+    {
+      "name": "sumup_get_reader_checkout",
+      "group": "Readers",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a reader payment sent with sumup_create_reader_checkout: status and payment_status (pending, successful, failed, cancelled), amount, card type and failure r"
+    },
+    {
+      "name": "sumup_get_reader_status",
+      "group": "Readers",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a reader's last known state: online or offline, battery, connection, firmware update, and the screen it shows (IDLE, SELECTING_TIP, WAITING_FOR_CARD, WAITIN"
+    },
+    {
+      "name": "sumup_list_readers",
+      "group": "Readers",
+      "access": "read",
+      "curated": true,
+      "summary": "List the card readers paired with the merchant account for remote payments: id, name, status, device model and serial."
+    },
+    {
+      "name": "sumup_terminate_reader_checkout",
+      "group": "Readers",
+      "access": "write",
+      "curated": true,
+      "summary": "Stop the payment waiting on a reader (while it waits for a card or PIN)."
+    },
+    {
+      "name": "sumup_create_go_reader_checkout",
+      "group": "Readers",
+      "access": "write",
+      "curated": false,
+      "summary": "Send a payment to a SumUp Go terminal (not a Solo; Solo uses sumup_create_reader_checkout)."
+    },
+    {
+      "name": "sumup_delete_reader",
+      "group": "Readers",
+      "access": "write",
+      "curated": false,
+      "summary": "Unpair a reader from the account."
+    },
+    {
+      "name": "sumup_get_reader",
+      "group": "Readers",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one paired reader: name, status (processing, paired, expired, unknown), device model and serial."
+    },
+    {
+      "name": "sumup_get_reader_settings",
+      "group": "Readers",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a Solo reader's menu lock settings."
+    },
+    {
+      "name": "sumup_update_reader",
+      "group": "Readers",
+      "access": "write",
+      "curated": false,
+      "summary": "Rename a paired reader or change its metadata."
+    },
+    {
+      "name": "sumup_update_reader_settings",
+      "group": "Readers",
+      "access": "write",
+      "curated": false,
+      "summary": "Turn a Solo reader's menu lock on or off, or set its four-digit PIN: menu_lock is { enabled, passcode }."
+    },
+    {
+      "name": "sumup_get_sale",
+      "group": "Sales",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one sale with its item lines, discounts, taxes, totals and payments."
+    },
+    {
+      "name": "sumup_list_sales",
+      "group": "Sales",
+      "access": "read",
+      "curated": true,
+      "summary": "List fully paid sales from the merchant's SumUp point of sale and other channels over the last two years, newest first, with their item lines, totals and paymen"
+    },
+    {
+      "name": "sumup_search_sales",
+      "group": "Sales",
+      "access": "read",
+      "curated": true,
+      "summary": "Search fully paid sales by date (start_date, end_date as ISO 8601 date-time), sales_channels, payment_statuses or sale_statuses."
+    },
+    {
+      "name": "sumup_create_member",
+      "group": "Team",
+      "access": "write",
+      "curated": true,
+      "summary": "Give someone access to the merchant account with roles (like role_employee, role_accountant, role_admin, or a custom role id from sumup_list_roles)."
+    },
+    {
+      "name": "sumup_list_members",
+      "group": "Team",
+      "access": "read",
+      "curated": true,
+      "summary": "List the people with access to the merchant account (owner, employees, accountants): member id, email, roles, status (accepted, pending, expired, disabled) and "
+    },
+    {
+      "name": "sumup_list_roles",
+      "group": "Team",
+      "access": "read",
+      "curated": true,
+      "summary": "List the merchant's custom roles with the permissions each grants."
+    },
+    {
+      "name": "sumup_create_role",
+      "group": "Team",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a custom role: name and a list of permissions (copy permission names from an existing role in sumup_list_roles), plus an optional description."
+    },
+    {
+      "name": "sumup_delete_member",
+      "group": "Team",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a member's access to the merchant account."
+    },
+    {
+      "name": "sumup_delete_role",
+      "group": "Team",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a custom role."
+    },
+    {
+      "name": "sumup_get_member",
+      "group": "Team",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one member of the merchant account: email, roles, status and invite."
+    },
+    {
+      "name": "sumup_get_role",
+      "group": "Team",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one custom role with its permissions."
+    },
+    {
+      "name": "sumup_update_member",
+      "group": "Team",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a member's roles (the list sent replaces the old one, which can grant or take away access), metadata, or a managed user's nickname and password (user: { "
+    },
+    {
+      "name": "sumup_update_role",
+      "group": "Team",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a custom role's name, description or permissions."
+    },
+    {
+      "name": "sumup_get_receipt",
+      "group": "Transactions",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the receipt data of a transaction: merchant details, amounts, VAT, card and the transaction events."
+    },
+    {
+      "name": "sumup_get_transaction",
+      "group": "Transactions",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one transaction in full: amount, tip, fees, status, card, location, products sold, refunds and events."
+    },
+    {
+      "name": "sumup_list_payouts",
+      "group": "Transactions",
+      "access": "read",
+      "curated": true,
+      "summary": "List payouts to the merchant's bank account between start_date and end_date (both required, YYYY-MM-DD), with deductions for refunds, chargebacks and fees."
+    },
+    {
+      "name": "sumup_list_transactions",
+      "group": "Transactions",
+      "access": "read",
+      "curated": true,
+      "summary": "List the merchant's transactions (card reader, online, refunds and chargebacks): id, transaction_code, amount, currency, status, payment_type, card, user and ti"
+    },
+    {
+      "name": "sumup_refund_transaction",
+      "group": "Transactions",
+      "access": "write",
+      "curated": true,
+      "summary": "Refund a successful transaction to the customer's card, in full (send no body) or in part (amount in minor units, like 500 for EUR 5.00, at most what is left)."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "New transaction",
+      "description": "A new card, online or cash transaction is recorded on the merchant account."
+    },
+    {
+      "label": "Transaction refunded or charged back",
+      "description": "A transaction changes status, such as refunded, charged back, failed or cancelled."
+    },
+    {
+      "label": "Online payment completed",
+      "description": "An online checkout changes status, such as paid, failed or expired."
+    },
+    {
+      "label": "New sale",
+      "description": "A sale is completed on the SumUp point of sale or another sales channel."
+    },
+    {
+      "label": "Payout sent",
+      "description": "SumUp sends a new payout to the merchant's bank account."
+    }
+  ],
+  "fields": [
+    {
+      "label": "API key",
+      "required": true
+    },
+    {
+      "label": "Merchant code",
+      "required": false
+    }
+  ],
+  "docsUrl": "https://developer.sumup.com",
+  "prompts": [
+    {
+      "prompt": "How much did we take on card today?",
+      "tools": [
+        "list_transactions"
+      ],
+      "answer": "112 payments totalling 2,940 euros."
+    },
+    {
+      "prompt": "Refund the 18 euro payment from 14:32.",
+      "tools": [
+        "refund_transaction"
+      ],
+      "answer": "Refund of 18.00 EUR sent."
+    },
+    {
+      "prompt": "When is the next payout?",
+      "tools": [
+        "list_payouts"
+      ],
+      "answer": "Tomorrow, 2,810 euros after fees."
+    },
+    {
+      "prompt": "Which card readers are online?",
+      "tools": [
+        "list_readers"
+      ],
+      "answer": "2 readers paired; the counter reader is online."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for SumUp?",
+      "a": "Yes. Awwtomation hosts a SumUp MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect SumUp to Claude?",
+      "a": "Connect SumUp in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use SumUp with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick SumUp. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in SumUp?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Which key should I use?",
+      "a": "The secret key, which starts with sup_sk_. Public keys, starting sup_pk_, are refused."
+    },
+    {
+      "q": "I have several SumUp accounts. Which one is used?",
+      "a": "The first account the key reaches, unless you enter a merchant code under More options. The AI can name another account the key reaches."
+    }
+  ]
+}

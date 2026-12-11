@@ -1,0 +1,356 @@
+{
+  "slug": "dreamship",
+  "name": "Dreamship",
+  "logo": "/connections/dreamship.svg",
+  "category": "stores",
+  "categoryLabel": "Stores & marketplaces",
+  "color": "#312e81",
+  "seoTitle": "Dreamship MCP Server: Connect Dreamship to Claude & ChatGPT",
+  "description": "Hosted Dreamship MCP server for Claude and ChatGPT. Print-on-demand orders, products, catalog items and shipping estimates.",
+  "h1": "Dreamship MCP server",
+  "tagline": "Print-on-demand tools for Dreamship: orders and estimates, test orders, products and mockups, catalog items, ship zones and shops.",
+  "heroSub": "Estimate a print order, check its status, or add a product on Dreamship, in plain words.",
+  "answer": "Yes, Dreamship works with MCP. Connect Dreamship to Awwtomation with a Dreamship API key, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 34 Dreamship tools, read-only until you allow writes.",
+  "intro": [
+    "Every Dreamship API call (34 tools): orders, estimates, drafts and test orders, address and shipping changes, line item tickets, products and mockups, catalog categories, items and ship zones, and shops.",
+    "Print-on-demand sellers use it to send and follow orders with Dreamship."
+  ],
+  "connectStep": "In the Dreamship app open Settings, then API, and copy your API key. Paste it here.",
+  "boundaryStep": "A real order is printed, shipped and charged to your account, so writes stay off until an owner or admin turns them on.",
+  "stats": {
+    "tools": 34,
+    "read": 17,
+    "write": 17,
+    "groups": 6,
+    "triggers": 4
+  },
+  "groups": [
+    "Catalog",
+    "Line Items",
+    "Mockups",
+    "Orders",
+    "Products",
+    "Shops"
+  ],
+  "tools": [
+    {
+      "name": "dreamship_get_category",
+      "group": "Catalog",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one category: id, name, item_count, parent_category and its sub_categories."
+    },
+    {
+      "name": "dreamship_get_item",
+      "group": "Catalog",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one catalog item with everything an order or product needs: item_variants (id, size, color, availability, cost), colors, sizes, options, print_areas (key, w"
+    },
+    {
+      "name": "dreamship_list_categories",
+      "group": "Catalog",
+      "access": "read",
+      "curated": true,
+      "summary": "List the catalog's categories: id, name, item_count, parent_category and sub_categories."
+    },
+    {
+      "name": "dreamship_list_category_items",
+      "group": "Catalog",
+      "access": "read",
+      "curated": true,
+      "summary": "List the catalog items in a category: id, name, description, colors, sizes, options, print_areas (key, w and h in pixels, dpi, cost), production days, ship_zone"
+    },
+    {
+      "name": "dreamship_list_item_ship_zones",
+      "group": "Catalog",
+      "access": "read",
+      "curated": true,
+      "summary": "List where an item ships: each zone's countries, name and ship_zone_methods (economy, express and the rest) with delivery days, PO box support and per-variant f"
+    },
+    {
+      "name": "dreamship_list_items",
+      "group": "Catalog",
+      "access": "read",
+      "curated": true,
+      "summary": "List every catalog item (blank product) Dreamship can print on: id, name, colors, sizes, options, print_areas (key, w, h, dpi, cost), production days, ship_zone"
+    },
+    {
+      "name": "dreamship_get_category_item",
+      "group": "Catalog",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one item of a category, in the same shape as dreamship_list_category_items."
+    },
+    {
+      "name": "dreamship_get_item_ship_zone",
+      "group": "Catalog",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one of an item's ship zones: countries, country_fee_percentage and its shipping methods with delivery days and per-variant costs."
+    },
+    {
+      "name": "dreamship_create_line_item_ticket",
+      "group": "Line Items",
+      "access": "write",
+      "curated": true,
+      "summary": "Open a support ticket on a delivered (or cancelled) order's line item, asking for a status update, a reprint or a refund."
+    },
+    {
+      "name": "dreamship_match_line_item",
+      "group": "Line Items",
+      "access": "write",
+      "curated": true,
+      "summary": "Set which of your product variants a draft order's line item prints, such as a marketplace line Dreamship could not match."
+    },
+    {
+      "name": "dreamship_get_mockup_template_group",
+      "group": "Mockups",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one mockup template group: its item, preview_image and mockup_templates (size, color, option value, print areas, preview_image, default_selected)."
+    },
+    {
+      "name": "dreamship_list_mockup_template_groups",
+      "group": "Mockups",
+      "access": "read",
+      "curated": true,
+      "summary": "List mockup template groups: sets of product photo templates for an item, each template with its size, color, print areas and preview_image."
+    },
+    {
+      "name": "dreamship_cancel_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Cancel an order."
+    },
+    {
+      "name": "dreamship_create_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Create an order Dreamship prints and ships."
+    },
+    {
+      "name": "dreamship_estimate_order",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "Price an order without creating anything: the cost with your prices, shipping, surcharges and discounts, the same way dreamship_create_order would charge it."
+    },
+    {
+      "name": "dreamship_get_order",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one order: status, rejected_status, payment_status, test_order, address, shipping_method, line_items (ids, variants, print areas with proof_url, costs, prod"
+    },
+    {
+      "name": "dreamship_list_orders",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "List orders, newest first: id, status, reference_id, shop_key, address, line_items (with costs and production_status), fulfillments with trackings, total_cost a"
+    },
+    {
+      "name": "dreamship_move_order_to_draft",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Move a submitted or rejected order back to draft, so its address, shipping or line items can be changed (Edit Order in the app)."
+    },
+    {
+      "name": "dreamship_submit_draft_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Submit a draft order to Dreamship for production."
+    },
+    {
+      "name": "dreamship_update_order_address",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Change a draft order's shipping address."
+    },
+    {
+      "name": "dreamship_update_order_shipping",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Change a draft order's shipping_method, its forty_eight_hour_fulfillment, or both."
+    },
+    {
+      "name": "dreamship_create_product",
+      "group": "Products",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a product: your artwork on a catalog item, with your prices, optionally published to shops."
+    },
+    {
+      "name": "dreamship_delete_product",
+      "group": "Products",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete a saved product."
+    },
+    {
+      "name": "dreamship_get_product",
+      "group": "Products",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one product: item, colors, product_variants (id, item_variant, size, color, price, cost, availability), print_areas with artwork and placement, mockups, tag"
+    },
+    {
+      "name": "dreamship_list_products",
+      "group": "Products",
+      "access": "read",
+      "curated": true,
+      "summary": "List your saved products (designs on catalog items): id, name, item, colors, product_variants (id, item_variant, size, color, price, cost), print_areas with art"
+    },
+    {
+      "name": "dreamship_reprocess_product",
+      "group": "Products",
+      "access": "write",
+      "curated": true,
+      "summary": "Render a product's print files and mockups again, for example after process_status failed."
+    },
+    {
+      "name": "dreamship_update_product",
+      "group": "Products",
+      "access": "write",
+      "curated": true,
+      "summary": "Change a product: send only the fields to change, such as name, description, item_variants [{ id, price }], print_areas, shops, product_tags or marketplace_draf"
+    },
+    {
+      "name": "dreamship_replace_product",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace a product with a whole new body, as for dreamship_create_product: fields left out are reset."
+    },
+    {
+      "name": "dreamship_create_shop",
+      "group": "Shops",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a custom shop to group API orders and products under."
+    },
+    {
+      "name": "dreamship_delete_shop",
+      "group": "Shops",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete a shop from Dreamship."
+    },
+    {
+      "name": "dreamship_get_shop",
+      "group": "Shops",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one shop: id, name, key, channel, shop_url and status."
+    },
+    {
+      "name": "dreamship_list_shops",
+      "group": "Shops",
+      "access": "read",
+      "curated": true,
+      "summary": "List the shops (sales channels) connected to Dreamship: id, name, key, channel (shopify, etsy, amazon, ebay, tiktok, woo, walmart, bigcommerce, custom), shop_ur"
+    },
+    {
+      "name": "dreamship_update_shop",
+      "group": "Shops",
+      "access": "write",
+      "curated": true,
+      "summary": "Change a shop's name or key."
+    },
+    {
+      "name": "dreamship_replace_shop",
+      "group": "Shops",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace a shop's name and key."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "New order",
+      "description": "A new order reaches Dreamship, from a connected shop or placed through Awwtomation."
+    },
+    {
+      "label": "New product",
+      "description": "A new product (your design on a catalog item) is saved in Dreamship."
+    },
+    {
+      "label": "New shop connected",
+      "description": "A new shop or sales channel is connected to Dreamship."
+    },
+    {
+      "label": "New catalog item",
+      "description": "Dreamship adds a new blank product you can print on."
+    }
+  ],
+  "fields": [
+    {
+      "label": "API key",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://docs.dreamship.com",
+  "prompts": [
+    {
+      "prompt": "What would this order cost to print and ship?",
+      "tools": [
+        "estimate_order"
+      ],
+      "answer": "14.20 for the shirt plus 4.75 shipping."
+    },
+    {
+      "prompt": "Which orders are still in production?",
+      "tools": [
+        "list_orders"
+      ],
+      "answer": "9 orders in production; 2 shipped today."
+    },
+    {
+      "prompt": "Which catalog items are hoodies?",
+      "tools": [
+        "list_items"
+      ],
+      "answer": "6 hoodie blanks, from 18.50."
+    },
+    {
+      "prompt": "Show the status of order 88120.",
+      "tools": [
+        "get_order"
+      ],
+      "answer": "Shipped yesterday with USPS, tracking added."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Dreamship?",
+      "a": "Yes. Awwtomation hosts a Dreamship MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Dreamship to Claude?",
+      "a": "Connect Dreamship in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Dreamship with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Dreamship. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Dreamship?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Can I place a test order?",
+      "a": "Yes. Test orders are never printed or charged. Ask the AI for a test order when you want to try something."
+    },
+    {
+      "q": "Are webhooks included?",
+      "a": "Webhooks are set up in the Dreamship app; the API has no route for them."
+    }
+  ]
+}
