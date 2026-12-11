@@ -6,29 +6,36 @@
   "categoryLabel": "Customer support",
   "color": "#3ea442",
   "seoTitle": "Connect tawk.to MCP Server to Claude & ChatGPT | Awwtomation",
-  "description": "Hosted tawk.to MCP server for Claude, ChatGPT and Cursor. Chat transcripts, ticket queues, agent details and every tawk.to property your API key can reach.",
+  "description": "Hosted tawk.to MCP server for Claude, ChatGPT and Cursor. Chats, tickets, contacts, members, widgets and the Knowledge Base in tawk.to.",
   "h1": "tawk.to MCP server",
-  "tagline": "Chat transcripts, ticket queues, agent details and every tawk.to property your API key can reach",
+  "tagline": "Chats and transcripts, tickets, contacts, members, chat widgets, webhooks, metrics and Knowledge Base articles for your tawk.to account",
   "heroSub": "Ask for last week's chat volume, pull the open ticket queue for one property, or check which websites a key can actually reach, all without opening the dashboard.",
-  "answer": "Yes, tawk.to works with MCP. Connect tawk.to to Awwtomation with the API key or token tawk.to issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 4 tawk.to tools, read-only until you allow writes.",
+  "answer": "Yes, tawk.to works with MCP. Connect tawk.to to Awwtomation with the REST API key tawk.to issues, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 128 tawk.to tools, read-only until you allow writes.",
   "intro": [
-    "Every tool and trigger your agent can call across the account, properties, chats and tickets modules.",
+    "Every tawk.to REST API method (128 tools): chats and transcripts, tickets, contacts, organizations and notes, properties and members, chat widgets, dashboard tabs, webhooks, chat and ticket metrics, and the Knowledge Base.",
     "Teams use it to triage and answer tickets without switching tabs: the assistant reads tawk.to, combines it with your other connected tools, and answers in one reply."
   ],
   "connectStep": "Paste one value: the REST API key you create in your tawk.to dashboard. No OAuth app, redirect URL, client secret or re-authentication. The connection is locked to the account that key belongs to.",
-  "boundaryStep": "Adding a property or removing a member takes effect the moment the AI calls it. Tick tawk.to on the Awwtomation consent screen only for clients that need it, and keep teammates who report on chats and tickets on read-only. The rest of the REST surface stays searchable.",
+  "boundaryStep": "Adding members, editing widgets, creating webhooks or publishing articles takes effect the moment the AI calls it, so writes stay off until an owner or admin allows them.",
   "stats": {
-    "tools": 4,
-    "read": 4,
-    "write": 0,
-    "groups": 4,
+    "tools": 128,
+    "read": 47,
+    "write": 81,
+    "groups": 11,
     "triggers": 5
   },
   "groups": [
     "Account",
-    "Chats",
     "Properties",
-    "Tickets"
+    "Chats",
+    "Tickets",
+    "Contacts",
+    "Members",
+    "Metrics",
+    "Webhooks",
+    "Widgets",
+    "Dashboard tabs",
+    "Knowledge Base"
   ],
   "tools": [
     {
@@ -36,28 +43,896 @@
       "group": "Account",
       "access": "read",
       "curated": true,
-      "summary": "Get the authenticated agent, the owner of this API key."
+      "summary": "Get the agent who owns this API key: id and name."
     },
     {
-      "name": "tawk_list_chats",
-      "group": "Chats",
+      "name": "tawk_get_agent",
+      "group": "Account",
+      "access": "read",
+      "curated": false,
+      "summary": "Get basic information (id, name) for one agent by id."
+    },
+    {
+      "name": "tawk_get_property",
+      "group": "Properties",
       "access": "read",
       "curated": true,
-      "summary": "List (filtered) chats for a property."
+      "summary": "Get one property's details: name, enabled, domain, and on request its settings, agents, widgets, assets and creation time."
     },
     {
       "name": "tawk_list_properties",
       "group": "Properties",
       "access": "read",
       "curated": true,
-      "summary": "List every tawk.to property (website/workspace) this API key can access."
+      "summary": "List every tawk.to property (website or workspace) this key's agent can reach: propertyId, name, type, enabled, domain."
+    },
+    {
+      "name": "tawk_create_property",
+      "group": "Properties",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a new site property (a new website with its own chat widget) for this agent."
+    },
+    {
+      "name": "tawk_get_chat",
+      "group": "Chats",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one chat with its full transcript (messages with sender, type and text), visitor, location, agents, rating and tags."
+    },
+    {
+      "name": "tawk_list_chats",
+      "group": "Chats",
+      "access": "read",
+      "curated": true,
+      "summary": "List a property's chats (newest first by default): id, status, visitor, location, agents, messageCount, rating, tags, dates."
+    },
+    {
+      "name": "tawk_get_ticket",
+      "group": "Tickets",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one ticket by ticketId: subject, message, requester, status, priority, tags, creator and dates."
     },
     {
       "name": "tawk_list_tickets",
       "group": "Tickets",
       "access": "read",
       "curated": true,
-      "summary": "List (filtered) tickets/conversations for a property."
+      "summary": "List a property's tickets: id, humanId, subject, message, requester, status, priority, tags, source, dates."
+    },
+    {
+      "name": "tawk_create_person",
+      "group": "Contacts",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a person (contact) in a property."
+    },
+    {
+      "name": "tawk_create_person_note",
+      "group": "Contacts",
+      "access": "write",
+      "curated": true,
+      "summary": "Add a free-text note (content) to a person."
+    },
+    {
+      "name": "tawk_get_organization",
+      "group": "Contacts",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one organization."
+    },
+    {
+      "name": "tawk_get_person",
+      "group": "Contacts",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one person (contact)."
+    },
+    {
+      "name": "tawk_list_custom_attributes",
+      "group": "Contacts",
+      "access": "read",
+      "curated": true,
+      "summary": "List the custom data attributes defined for people or organizations (object: person | organization) in a property: id, key, label, dataType, options."
+    },
+    {
+      "name": "tawk_list_organizations",
+      "group": "Contacts",
+      "access": "read",
+      "curated": true,
+      "summary": "List organizations (companies) in a property, sorted, with the fields you name and optional filters and a short query."
+    },
+    {
+      "name": "tawk_list_people",
+      "group": "Contacts",
+      "access": "read",
+      "curated": true,
+      "summary": "List people (contacts) in a property, sorted, with the fields you name and optional filters and a short query."
+    },
+    {
+      "name": "tawk_list_person_notes",
+      "group": "Contacts",
+      "access": "read",
+      "curated": true,
+      "summary": "List the notes on a person, with limit and next / previous cursors."
+    },
+    {
+      "name": "tawk_list_timeline",
+      "group": "Contacts",
+      "access": "read",
+      "curated": true,
+      "summary": "List a property's contact activity timeline (custom events, live chats, chat sessions, notes, tickets), newest or oldest first."
+    },
+    {
+      "name": "tawk_search_people",
+      "group": "Contacts",
+      "access": "read",
+      "curated": true,
+      "summary": "Search people (contacts) in a property by text: search { query }."
+    },
+    {
+      "name": "tawk_update_person",
+      "group": "Contacts",
+      "access": "write",
+      "curated": true,
+      "summary": "Update a person (contact): only fields sent under person change (name, jobTitle, avatar, socialProfiles, userId, customAttributes; null clears one)."
+    },
+    {
+      "name": "tawk_add_custom_attribute_option",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Add an option to an enum or set custom attribute."
+    },
+    {
+      "name": "tawk_add_organization_email",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Add an email address to an organization, optionally as primary."
+    },
+    {
+      "name": "tawk_add_organization_phone",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a phone number (E.164) to an organization, optionally as primary."
+    },
+    {
+      "name": "tawk_add_organization_tag",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Tag an organization with an existing tag (tagId)."
+    },
+    {
+      "name": "tawk_add_person_email",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Add an email address to a person, optionally as primary."
+    },
+    {
+      "name": "tawk_add_person_organization",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Link a person to an existing organization (one at a time: already_associated means remove the old link first)."
+    },
+    {
+      "name": "tawk_add_person_phone",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a phone number (E.164, such as +14155550123) to a person, optionally as primary."
+    },
+    {
+      "name": "tawk_add_person_tag",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Tag a person with an existing tag (tagId)."
+    },
+    {
+      "name": "tawk_create_contact_upload_token",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Get a short-lived (about two minutes) signed URL to upload a person's avatar or an organization's logo (JPEG or PNG, up to 1 MB)."
+    },
+    {
+      "name": "tawk_create_custom_attribute",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Define a custom data attribute for people or organizations."
+    },
+    {
+      "name": "tawk_create_organization",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Create an organization (company) in a property."
+    },
+    {
+      "name": "tawk_create_organization_note",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a free-text note (content) to an organization."
+    },
+    {
+      "name": "tawk_delete_custom_attribute",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a custom data attribute definition; its values on every contact go with it."
+    },
+    {
+      "name": "tawk_delete_note",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a note (the person or organization stays)."
+    },
+    {
+      "name": "tawk_get_note",
+      "group": "Contacts",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one note (on a person or an organization) by noteId."
+    },
+    {
+      "name": "tawk_list_internal_attributes",
+      "group": "Contacts",
+      "access": "read",
+      "curated": false,
+      "summary": "List the built-in data attributes of a person or organization (object: person | organization), with their full paths and whether each is sortable and..."
+    },
+    {
+      "name": "tawk_list_organization_notes",
+      "group": "Contacts",
+      "access": "read",
+      "curated": false,
+      "summary": "List the notes on an organization, with limit and next / previous cursors."
+    },
+    {
+      "name": "tawk_remove_custom_attribute_option",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove an option from an enum or set custom attribute."
+    },
+    {
+      "name": "tawk_remove_organization_email",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove an email address from an organization."
+    },
+    {
+      "name": "tawk_remove_organization_phone",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a phone number from an organization."
+    },
+    {
+      "name": "tawk_remove_organization_tag",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a tag (tagId) from an organization."
+    },
+    {
+      "name": "tawk_remove_person_email",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove an email address from a person."
+    },
+    {
+      "name": "tawk_remove_person_organization",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Unlink a person from their organization (the organization itself stays)."
+    },
+    {
+      "name": "tawk_remove_person_phone",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a phone number from a person."
+    },
+    {
+      "name": "tawk_remove_person_tag",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a tag (tagId) from a person."
+    },
+    {
+      "name": "tawk_set_organization_primary_email",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Make one of an organization's existing email addresses the primary one."
+    },
+    {
+      "name": "tawk_set_organization_primary_phone",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Make one of an organization's existing phone numbers the primary one."
+    },
+    {
+      "name": "tawk_set_person_external_user",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Link a person to your own system's user id (person.userId), only when the person has none yet."
+    },
+    {
+      "name": "tawk_set_person_primary_email",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Make one of a person's existing email addresses the primary one."
+    },
+    {
+      "name": "tawk_set_person_primary_phone",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Make one of a person's existing phone numbers the primary one."
+    },
+    {
+      "name": "tawk_update_custom_attribute",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a custom data attribute's definition (label and the like)."
+    },
+    {
+      "name": "tawk_update_custom_attribute_option",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Rename an option of an enum or set custom attribute."
+    },
+    {
+      "name": "tawk_update_note",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace the whole content of a note."
+    },
+    {
+      "name": "tawk_update_organization",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Update an organization: only the fields sent under organization change (name, website, logo, socialProfiles, customAttributes)."
+    },
+    {
+      "name": "tawk_update_organization_email",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace one of an organization's email addresses: email is the current address, update { email?, primary?"
+    },
+    {
+      "name": "tawk_update_organization_phone",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace one of an organization's phone numbers: phone is the current number, update { phone?, primary?"
+    },
+    {
+      "name": "tawk_update_person_email",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace one of a person's email addresses: email is the current address, update { email?, primary?"
+    },
+    {
+      "name": "tawk_update_person_phone",
+      "group": "Contacts",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace one of a person's phone numbers: phone is the current number, update { phone?, primary?"
+    },
+    {
+      "name": "tawk_list_members",
+      "group": "Members",
+      "access": "read",
+      "curated": true,
+      "summary": "List a property's members (agents and admins): agent id, name, role and enabled state."
+    },
+    {
+      "name": "tawk_disable_member",
+      "group": "Members",
+      "access": "write",
+      "curated": false,
+      "summary": "Disable a member's access to a property; they can no longer answer chats there."
+    },
+    {
+      "name": "tawk_enable_member",
+      "group": "Members",
+      "access": "write",
+      "curated": false,
+      "summary": "Re-enable a member's access to a property."
+    },
+    {
+      "name": "tawk_invite_member",
+      "group": "Members",
+      "access": "write",
+      "curated": false,
+      "summary": "Invite someone by email to join a property as agent or admin."
+    },
+    {
+      "name": "tawk_list_member_invites",
+      "group": "Members",
+      "access": "read",
+      "curated": false,
+      "summary": "List a property's outstanding member invitations: invite id, email, role."
+    },
+    {
+      "name": "tawk_remove_member",
+      "group": "Members",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove an agent from a property entirely."
+    },
+    {
+      "name": "tawk_revoke_member_invite",
+      "group": "Members",
+      "access": "write",
+      "curated": false,
+      "summary": "Revoke a pending invitation so it can no longer be accepted."
+    },
+    {
+      "name": "tawk_update_member_access",
+      "group": "Members",
+      "access": "write",
+      "curated": false,
+      "summary": "Set a member's role (agent or admin) and enabled state in one call."
+    },
+    {
+      "name": "tawk_update_member_invite",
+      "group": "Members",
+      "access": "write",
+      "curated": false,
+      "summary": "Change the role (agent or admin) a pending invitation will grant."
+    },
+    {
+      "name": "tawk_update_member_role",
+      "group": "Members",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a member's role in a property (agent or admin)."
+    },
+    {
+      "name": "tawk_get_chat_metrics",
+      "group": "Metrics",
+      "access": "read",
+      "curated": true,
+      "summary": "Chat statistics over time for a property: totals, ratings, missed chats, messages, response time, duration."
+    },
+    {
+      "name": "tawk_get_new_ticket_metrics",
+      "group": "Metrics",
+      "access": "read",
+      "curated": true,
+      "summary": "New ticket statistics over time for a property, optionally by source (email, agent, chat)."
+    },
+    {
+      "name": "tawk_get_resolved_ticket_metrics",
+      "group": "Metrics",
+      "access": "read",
+      "curated": true,
+      "summary": "Resolved ticket statistics over time for a property."
+    },
+    {
+      "name": "tawk_get_reopened_ticket_metrics",
+      "group": "Metrics",
+      "access": "read",
+      "curated": false,
+      "summary": "Reopened ticket statistics over time for a property."
+    },
+    {
+      "name": "tawk_get_ticket_response_metrics",
+      "group": "Metrics",
+      "access": "read",
+      "curated": false,
+      "summary": "Ticket response statistics (response counts and times) over time for a property."
+    },
+    {
+      "name": "tawk_create_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a webhook that POSTs chat and ticket data (chat:start, chat:end, chat:transcript_created, ticket:create), visitor details included, to an outside URL."
+    },
+    {
+      "name": "tawk_list_webhooks",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": true,
+      "summary": "List a property's webhooks: hookId, name, url, events, enabled, dates."
+    },
+    {
+      "name": "tawk_delete_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a webhook; its URL stops receiving events."
+    },
+    {
+      "name": "tawk_get_webhook",
+      "group": "Webhooks",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one webhook by hookId; fields { secretKey: true } adds its signing secret."
+    },
+    {
+      "name": "tawk_update_webhook",
+      "group": "Webhooks",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a webhook: config { name?, url?, events?, enabled?"
+    },
+    {
+      "name": "tawk_add_widget_card",
+      "group": "Widgets",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a card (agents, logo, heading, text, image, video, KB search, featured articles, chat, previous conversations or form) to a widget state's header or body."
+    },
+    {
+      "name": "tawk_create_widget",
+      "group": "Widgets",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a new chat widget (embed or inline) to a property."
+    },
+    {
+      "name": "tawk_delete_widget",
+      "group": "Widgets",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a chat widget from a property."
+    },
+    {
+      "name": "tawk_get_widget",
+      "group": "Widgets",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one chat widget's settings: appearance, theme, behavior, visibility, features, consent, scheduler, restrictions, states and cards."
+    },
+    {
+      "name": "tawk_get_widget_global_settings",
+      "group": "Widgets",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a property's global widget settings, such as whether the secure JS API is required."
+    },
+    {
+      "name": "tawk_list_widget_api_keys",
+      "group": "Widgets",
+      "access": "read",
+      "curated": false,
+      "summary": "List the widget API keys generated for a property (used by the widget's secure JS API)."
+    },
+    {
+      "name": "tawk_remove_widget_card",
+      "group": "Widgets",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a card from a widget state."
+    },
+    {
+      "name": "tawk_update_widget",
+      "group": "Widgets",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a chat widget's settings: name, enabled, language, theme, look, notifications, visibility, features, consent, scheduler, restrictions, bubble."
+    },
+    {
+      "name": "tawk_update_widget_card",
+      "group": "Widgets",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a card on a widget state (its position, enabled flag or content)."
+    },
+    {
+      "name": "tawk_update_widget_global_settings",
+      "group": "Widgets",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a property's global widget settings: settings { secureJsAPI }."
+    },
+    {
+      "name": "tawk_create_tab",
+      "group": "Dashboard tabs",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a tab to the agents' dashboard sidebar: a url (https page), text, menu, internal (history, shortcuts, chat_details, knowledge_base) or integration..."
+    },
+    {
+      "name": "tawk_delete_tab",
+      "group": "Dashboard tabs",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a tab from the dashboard sidebar; later tabs move up one position."
+    },
+    {
+      "name": "tawk_get_tab",
+      "group": "Dashboard tabs",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one tab by tabId."
+    },
+    {
+      "name": "tawk_list_available_tabs",
+      "group": "Dashboard tabs",
+      "access": "read",
+      "curated": false,
+      "summary": "List the tab types and subtypes that can still be added to a property."
+    },
+    {
+      "name": "tawk_list_tabs",
+      "group": "Dashboard tabs",
+      "access": "read",
+      "curated": false,
+      "summary": "List the dashboard sidebar tabs set up on a property (url, text, menu, internal and integration tabs) with their position and parent."
+    },
+    {
+      "name": "tawk_update_tab",
+      "group": "Dashboard tabs",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a tab's label, content, enabled state, icon, parent or position (other tabs shift to make room)."
+    },
+    {
+      "name": "tawk_create_kb_article",
+      "group": "Knowledge Base",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a knowledge base article with its first translation."
+    },
+    {
+      "name": "tawk_get_kb_article",
+      "group": "Knowledge Base",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one knowledge base article in a site's language: meta and content blocks."
+    },
+    {
+      "name": "tawk_list_kb_articles",
+      "group": "Knowledge Base",
+      "access": "read",
+      "curated": true,
+      "summary": "List knowledge base articles with their meta and their translation in the primary site."
+    },
+    {
+      "name": "tawk_list_kb_categories",
+      "group": "Knowledge Base",
+      "access": "read",
+      "curated": true,
+      "summary": "List knowledge base categories, optionally for one site or under one parent (parentId null for root)."
+    },
+    {
+      "name": "tawk_list_kb_sites",
+      "group": "Knowledge Base",
+      "access": "read",
+      "curated": true,
+      "summary": "List a knowledge base's sites (one per language): id, primary, language, title, description, header, banner, links."
+    },
+    {
+      "name": "tawk_search_kb_articles",
+      "group": "Knowledge Base",
+      "access": "read",
+      "curated": true,
+      "summary": "Full-text search the knowledge base articles of one site (title, subtitle and content)."
+    },
+    {
+      "name": "tawk_update_kb_article",
+      "group": "Knowledge Base",
+      "access": "write",
+      "curated": true,
+      "summary": "Change a knowledge base article and its translation for one site (content, status, slug, categories, visibility)."
+    },
+    {
+      "name": "tawk_add_kb_domain_candidate",
+      "group": "Knowledge Base",
+      "access": "write",
+      "curated": false,
+      "summary": "Propose a custom domain for the knowledge base (it still needs DNS verification before it serves)."
+    },
+    {
+      "name": "tawk_add_kb_site_link",
+      "group": "Knowledge Base",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a navigation link { label, url } to a knowledge base site's header."
+    },
+    {
+      "name": "tawk_check_kb_domain",
+      "group": "Knowledge Base",
+      "access": "read",
+      "curated": false,
+      "summary": "Check whether a custom domain is free to use for a knowledge base."
+    },
+    {
+      "name": "tawk_check_kb_subdomain",
+      "group": "Knowledge Base",
+      "access": "read",
+      "curated": false,
+      "summary": "Check whether a knowledge base subdomain is free to use."
+    },
+    {
+      "name": "tawk_create_kb_category",
+      "group": "Knowledge Base",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a knowledge base category."
+    },
+    {
+      "name": "tawk_create_kb_site",
+      "group": "Knowledge Base",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a language site to the knowledge base: language, title, description?."
+    },
+    {
+      "name": "tawk_create_knowledge_base",
+      "group": "Knowledge Base",
+      "access": "write",
+      "curated": false,
+      "summary": "Create the knowledge base for a property: language, title, subdomain (the public address), description?, widgetId?, published?."
+    },
+    {
+      "name": "tawk_delete_kb_article",
+      "group": "Knowledge Base",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a knowledge base article and every translation of it."
+    },
+    {
+      "name": "tawk_delete_kb_article_translation",
+      "group": "Knowledge Base",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete one site's (language's) translation of a knowledge base article; when it is the last one, the whole article is deleted."
+    },
+    {
+      "name": "tawk_delete_kb_category",
+      "group": "Knowledge Base",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a knowledge base category in every language; its child categories move up to its parent."
+    },
+    {
+      "name": "tawk_delete_kb_category_translation",
+      "group": "Knowledge Base",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete one site's (language's) version of a knowledge base category."
+    },
+    {
+      "name": "tawk_delete_kb_site",
+      "group": "Knowledge Base",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a knowledge base language site and its translations."
+    },
+    {
+      "name": "tawk_get_kb_category",
+      "group": "Knowledge Base",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one knowledge base category in a site's language."
+    },
+    {
+      "name": "tawk_get_kb_settings",
+      "group": "Knowledge Base",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a property's knowledge base settings: sites, published, locked, whitelabel, domain, subdomain, social links, colors, header and feedback options."
+    },
+    {
+      "name": "tawk_get_kb_site",
+      "group": "Knowledge Base",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one knowledge base site (language version)."
+    },
+    {
+      "name": "tawk_list_kb_category_articles",
+      "group": "Knowledge Base",
+      "access": "read",
+      "curated": false,
+      "summary": "List the articles in a knowledge base category, in order."
+    },
+    {
+      "name": "tawk_list_kb_fonts",
+      "group": "Knowledge Base",
+      "access": "read",
+      "curated": false,
+      "summary": "List the fonts the knowledge base supports."
+    },
+    {
+      "name": "tawk_list_kb_languages",
+      "group": "Knowledge Base",
+      "access": "read",
+      "curated": false,
+      "summary": "List the languages a knowledge base site can use."
+    },
+    {
+      "name": "tawk_remove_kb_domain",
+      "group": "Knowledge Base",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove the knowledge base's custom domain; the help center stops answering on it."
+    },
+    {
+      "name": "tawk_remove_kb_domain_candidate",
+      "group": "Knowledge Base",
+      "access": "write",
+      "curated": false,
+      "summary": "Withdraw the pending custom domain candidate of the knowledge base."
+    },
+    {
+      "name": "tawk_remove_kb_site_link",
+      "group": "Knowledge Base",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a navigation link from a knowledge base site."
+    },
+    {
+      "name": "tawk_reorder_kb_category_article",
+      "group": "Knowledge Base",
+      "access": "write",
+      "curated": false,
+      "summary": "Move an article to a new position within its category."
+    },
+    {
+      "name": "tawk_update_kb_category",
+      "group": "Knowledge Base",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a knowledge base category's content (name, description, slug for a site) or meta (parent, position, icon)."
+    },
+    {
+      "name": "tawk_update_kb_settings",
+      "group": "Knowledge Base",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a property's knowledge base settings (published, colors, header banner, social links, feedback, whitelabel and more)."
+    },
+    {
+      "name": "tawk_update_kb_site",
+      "group": "Knowledge Base",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a knowledge base site: title, description, header, banner, ticket form and the like (site object)."
+    },
+    {
+      "name": "tawk_update_kb_site_link",
+      "group": "Knowledge Base",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a navigation link { label, url } on a knowledge base site."
+    },
+    {
+      "name": "tawk_update_kb_subdomain",
+      "group": "Knowledge Base",
+      "access": "write",
+      "curated": false,
+      "summary": "Change the knowledge base subdomain (its public address)."
     }
   ],
   "triggers": [
@@ -88,7 +963,7 @@
       "required": true
     }
   ],
-  "docsUrl": "https://help.tawk.to/article/rest-api",
+  "docsUrl": "https://docs.tawk.to/",
   "prompts": [
     {
       "prompt": "Break down last week's chat volume across every property we run",
@@ -138,19 +1013,19 @@
     },
     {
       "q": "Can the AI change data in tawk.to?",
-      "a": "Only if you allow it. The tawk.to tools are read-only. Every connection starts read-only, and an owner or admin decides whether it may write."
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write. Writes such as inviting members, editing widgets or publishing articles run as soon as the AI calls them."
     },
     {
       "q": "Do I need approval before I can connect tawk.to?",
-      "a": "Yes. tawk.to's REST API is still an invite-only beta, so you request access first and approval usually lands in about 24 to 48 hours. Once you're approved, create your key in the tawk.to dashboard and paste it into the REST API key field. Nothing else in the setup changes."
+      "a": "Yes. tawk.to's REST API is in Alpha and key creation is enabled on request, through tawk.to's access request form or support. Once it is on, create your key in the tawk.to dashboard under Edit Profile, REST API Keys and paste it here."
     },
     {
       "q": "What does the connection actually reach in my account?",
-      "a": "The typed tools cover four areas: the authenticated agent who owns the key, the properties (websites and workspaces) that key can access, the chats on a property, and the tickets and conversations on a property. Everything is scoped to the single account the key belongs to, so it cannot see another organization's properties. Beyond those, one universal tawk_call tool can reach any other tawk.to REST method for that same account."
+      "a": "Every method in tawk.to's REST API, as 128 typed tools: chats, tickets, contacts and organizations, properties and members, chat widgets, dashboard tabs, webhooks, metrics and the Knowledge Base. Everything is scoped to the single account the key belongs to."
     },
     {
       "q": "Can the agent write back to tawk.to, or is it read-only?",
-      "a": "The four typed tools are all reads. Write work happens through the universal tawk_call tool, which covers the rest of the REST surface: creating properties, managing members and webhooks, widgets, Knowledge Base articles and chat statistics. Those writes run as soon as the AI calls them; for reporting and nothing else, keep teammates on read-only."
+      "a": "81 of the tools write: adding members, editing widgets and tabs, managing contacts and notes, creating webhooks and Knowledge Base articles. They only run once writes are allowed on the connection; keep teammates who only report on chats and tickets on read-only."
     }
   ]
 }
