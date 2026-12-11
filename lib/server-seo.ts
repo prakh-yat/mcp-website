@@ -22,6 +22,13 @@ export function serverTitle(name: string): string {
 /** The clients named under the H1. */
 export const H1_CLIENTS = "for Claude, ChatGPT and Codex";
 
+/** Format a stored prompt as the user would type it. */
+export function formatPrompt(prompt: string): string {
+  const text = prompt.trim().replace(/\s+/g, " ");
+  if (/[.?!]$/.test(text)) return text;
+  return /^(how|what|which|who|whose|when|where|why|is|are|do|does|did|can|could|should|has|have|was|were|will|any)\b/i.test(text) ? `${text}?` : `${text}.`;
+}
+
 /** Each AI client's one line on a server page: where the URL goes. */
 export const CLIENT_LINES: { slug: string; line: (name: string) => string }[] = [
   { slug: "claude-desktop", line: (n) => `Add Awwtomation under Customize → Connectors once, and the ${n} tools appear in every chat.` },

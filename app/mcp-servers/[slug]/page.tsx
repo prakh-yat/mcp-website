@@ -6,7 +6,7 @@ import { FeaturePin } from "@/components/home";
 import { SIGNUP_URL } from "@/lib/site";
 import { docsFor } from "@/lib/docs";
 import { Steps } from "@/components/setup";
-import { CLIENT_LINES, H1_CLIENTS, extraFaq, neighbours, serverTitle, setupSteps } from "@/lib/server-seo";
+import { CLIENT_LINES, H1_CLIENTS, extraFaq, formatPrompt, neighbours, serverTitle, setupSteps } from "@/lib/server-seo";
 import { ToolExplorer } from "@/components/interactive";
 import { aiClient, guides, server, servers, stack, stacks } from "@/lib/data";
 import { StackPage } from "@/components/stack-page";
@@ -14,12 +14,6 @@ import { abs, crumbsLd, faqLd, howToLd, meta } from "@/lib/seo";
 
 type P = { params: Promise<{ slug: string }> };
 
-/** A stored prompt as the user would type it: tidy spacing and closing punctuation. */
-const asked = (p: string) => {
-  const t = p.trim().replace(/\s+/g, " ");
-  if (/[.?!]$/.test(t)) return t;
-  return /^(how|what|which|who|whose|when|where|why|is|are|do|does|did|can|could|should|has|have|was|were|will|any)\b/i.test(t) ? `${t}?` : `${t}.`;
-};
 const codes = (xs: string[]) =>
   xs.map((x, i) => (
     <span key={x}>
@@ -67,11 +61,12 @@ export default async function ServerPage({ params }: P) {
   const claude = aiClient("claude-desktop")!;
   const writes = s.stats.write > 0;
   const slides = s.prompts.slice(0, 3).map((p) => {
+    const ask = formatPrompt(p.prompt);
     const calls = p.tools.map((n) => ({ logo: s.logo, name: n, access: accessOf(n) }));
     const changing = calls.filter((c) => c.access !== "read").map((c) => c.name);
     const reply = p.answer || (changing.length ? `Done. The change is live in ${s.name}.` : `Here is what ${s.name} shows right now, read live from your account.`);
     return {
-      title: `“${asked(p.prompt)}”`,
+      title: `“${ask}”`,
       body: changing.length ? (
         <>
           Claude calls {codes(p.tools)}.{" "}
@@ -90,7 +85,7 @@ export default async function ServerPage({ params }: P) {
           Claude calls {codes(p.tools)}. {p.tools.length > 1 ? "Each call only reads" : "It only reads"}, so nothing in {s.name} changes.
         </>
       ),
-      visual: <PromptChat clientLogo={claude.logo} ask={asked(p.prompt)} calls={calls.slice(0, 5)} reply={reply} />
+      visual: <PromptChat clientLogo={claude.logo} ask={ask} calls={calls.slice(0, 5)} reply={reply} />
     };
   });
 

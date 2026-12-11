@@ -170,13 +170,21 @@ export function ClientWindow({ client, logo, tools, lang = "en" }: { client: str
   );
 }
 
-/** A Claude conversation that plays when its slide is shown: the prompt, each tool call in turn, then the answer. */
-export function PromptChat({ clientLogo, ask, calls, reply, lang = "en" }: { clientLogo: string; ask: string; calls: { logo: string; name: string; access: string }[]; reply: string; lang?: "en" | "ja" }) {
+/** A sample conversation that plays when its slide is shown. */
+export function PromptChat({ client = "Claude", clientLogo, ask, calls, reply, lang = "en", status }: {
+  client?: string;
+  clientLogo: string;
+  ask: string;
+  calls: { logo: string; name: string; access: string }[];
+  reply: string;
+  lang?: "en" | "ja";
+  status?: string;
+}) {
   return (
     <div className="chat chat--play">
       <div className="chat__head">
-        <Mark src={clientLogo} size={26} /> Claude
-        <small>{lang === "ja" ? "Awwtomation 接続済み" : "Awwtomation connected"}</small>
+        <Mark src={clientLogo} size={26} /> {client}
+        <small>{status ?? (lang === "ja" ? "Awwtomation 接続済み" : "Awwtomation connected")}</small>
       </div>
       <div className="chat__body">
         <p className="bubble bubble--me">{ask}</p>

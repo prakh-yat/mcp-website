@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Btn, Close, Crumbs, Faq, Head, JsonLd, Mark, Pair, BrandMark, StartBtn, TextLink } from "@/components/ui";
-import { ClientWindow } from "@/components/blocks";
+import { ClientWindow, PromptChat } from "@/components/blocks";
+import { FeaturePin } from "@/components/home";
 import { Steps } from "@/components/setup";
-import { aiClient, aiClients, guides, pick } from "@/lib/data";
+import { aiClient, aiClients, guides, pick, server } from "@/lib/data";
 import { crumbsLd, meta } from "@/lib/seo";
+import { formatPrompt } from "@/lib/server-seo";
 
 type P = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
@@ -33,6 +35,22 @@ export default async function ClientPage({ params }: P) {
   const tools = pick([...new Set([c.example.server, ...clientGuides.map((g) => g.server), "shopify", "stripe", "hubspot"])]).slice(0, 4);
   const terminal = c.group === "editor";
   const code = c.steps.find((s) => s.code)?.code;
+  const slides = [...new Set([c.example.server, "shopify", "stripe", "hubspot"])].slice(0, 3).flatMap((slug) => {
+    const s = server(slug);
+    if (!s) return [];
+    const sample = s.prompts.find((p) => p.answer && p.tools.length && p.tools.every((name) => (
+      s.tools.find((tool) => tool.name === name || tool.name.endsWith(`_${name}`))?.access === "read"
+    )));
+    if (!sample?.answer) return [];
+
+    const ask = formatPrompt(sample.prompt);
+    const calls = sample.tools.map((name) => ({ logo: s.logo, name, access: "read" }));
+    return [{
+      title: `“${ask}”`,
+      body: `Awwtomation uses read-only ${s.name} tools to answer this prompt.`,
+      visual: <PromptChat client={c.name} clientLogo={c.logo} ask={ask} calls={calls} reply={sample.answer} status="Example conversation" />
+    }];
+  });
 
   return (
     <>
@@ -109,6 +127,16 @@ export default async function ClientPage({ params }: P) {
           </div>
         </div>
       </section>
+
+      {slides.length > 1 && (
+        <FeaturePin
+          id="prompts"
+          variant="prompts"
+          title={`Example prompts for ${c.name}`}
+          cta={{ label: "See setup steps", href: "#setup" }}
+          features={slides}
+        />
+      )}
 
       <section className="sec wrap" data-tone="paper" aria-labelledby="example-title">
         <div className="split split--aside split--top">

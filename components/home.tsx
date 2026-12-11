@@ -220,6 +220,8 @@ export function FeaturePin({
   cta?: { label: string; href: string };
 }) {
   const ref = useRef<HTMLElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  const [preview, seen] = useSeen<HTMLDivElement>();
   const [active, setActive] = useState(0);
 
   useEffect(() => {
@@ -227,10 +229,11 @@ export function FeaturePin({
     const read = () => {
       frame = 0;
       const node = ref.current;
-      if (!node) return;
+      if (!node || !stage.current) return;
       const r = node.getBoundingClientRect();
-      const travel = r.height - window.innerHeight;
-      const p = travel <= 0 ? (r.top <= 0 ? 1 : 0) : Math.min(1, Math.max(0, -r.top / travel));
+      const travel = node.clientHeight - stage.current.clientHeight;
+      if (travel <= 0) return;
+      const p = Math.min(1, Math.max(0, -r.top / travel));
       setActive(Math.min(features.length - 1, Math.floor(p * features.length)));
     };
     const schedule = () => {
@@ -248,15 +251,19 @@ export function FeaturePin({
 
   const go = (n: number) => {
     const node = ref.current;
-    if (!node) return;
+    if (!node || !stage.current) return;
+    const travel = node.clientHeight - stage.current.clientHeight;
+    if (travel <= 0) {
+      setActive(n);
+      return;
+    }
     const top = node.getBoundingClientRect().top + window.scrollY;
-    const travel = node.offsetHeight - window.innerHeight;
     window.scrollTo({ top: top + (travel * (n + 0.5)) / features.length, behavior: reduced() ? "auto" : "smooth" });
   };
 
   return (
     <section ref={ref} className={variant ? `pin pin--${variant}` : "pin"} data-tone="ink" id={id} aria-labelledby={`${id}-title`} style={{ ["--n" as string]: features.length }}>
-      <div className="pin__stage">
+      <div className="pin__stage" ref={stage} data-seen={seen}>
         <div className="pin__copy">
           <h2 className="pin__h" id={`${id}-title`}>
             {title}
@@ -281,7 +288,7 @@ export function FeaturePin({
         </div>
         <div className="pin__visual">
           {features.map((f, n) => (
-            <div key={f.title} className="pin__ui" data-on={n === active} aria-hidden>
+            <div key={f.title} className="pin__ui" ref={n === 0 ? preview : undefined} data-on={n === active} aria-hidden>
               {f.visual}
             </div>
           ))}
