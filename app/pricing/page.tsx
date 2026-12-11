@@ -17,11 +17,12 @@ const FAQ = PRICING_FAQ.map((f) => ({ q: f.question, a: f.answer }));
 export default function Pricing() {
   const offer = {
     "@context": "https://schema.org",
-    "@type": "Product",
+    "@type": "SoftwareApplication",
     name: `${SITE_NAME} hosted MCP servers`,
     url: abs("/pricing/"),
     description: "Hosted MCP servers for your business tools, priced by workspaces, connections and team members. Tool calls are never metered.",
-    brand: { "@type": "Brand", name: SITE_NAME },
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Web",
     offers: PRICING_PLANS.filter((p) => typeof p.monthlyUsd === "number").map((p) => ({
       "@type": "Offer",
       name: `${p.title} plan`,

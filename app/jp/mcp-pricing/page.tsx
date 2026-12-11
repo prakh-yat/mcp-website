@@ -18,12 +18,13 @@ const PATH = "/jp/mcp-pricing/";
 export default function JaPricing() {
   const offer = {
     "@context": "https://schema.org",
-    "@type": "Product",
+    "@type": "SoftwareApplication",
     name: `${SITE_NAME} ホスト型MCPサーバー`,
     url: abs(PATH),
     inLanguage: "ja-JP",
     description: "業務ツールのためのホスト型MCPサーバー。料金はワークスペース数・接続数・メンバー数で決まり、ツールの呼び出し回数では課金されません。",
-    brand: { "@type": "Brand", name: SITE_NAME },
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Web",
     offers: PRICING_PLANS.filter((p) => typeof p.monthlyUsd === "number").map((p) => ({
       "@type": "Offer",
       name: `${p.title}プラン`,

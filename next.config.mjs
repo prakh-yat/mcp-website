@@ -19,7 +19,8 @@ export default {
     { source: "/mcp-servers/crm-email-sms/", destination: "/mcp-servers/email-sms/", permanent: true },
     { source: "/mcp-servers/support/", destination: "/mcp-servers/customer-support/", permanent: true },
     { source: "/mcp-servers/ops-projects/", destination: "/mcp-servers/team-workspace/", permanent: true },
-    { source: "/mcp-servers/content-social/", destination: "/mcp-servers/social-creator/", permanent: true }
+    { source: "/mcp-servers/content-social/", destination: "/mcp-servers/social-creator/", permanent: true },
+    { source: "/legal/terms-and-conditions/", destination: "/legal/terms-of-service/", permanent: true }
     ];
   }
 };
