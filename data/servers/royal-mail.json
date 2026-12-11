@@ -1,0 +1,275 @@
+{
+  "slug": "royal-mail",
+  "name": "Royal Mail Click & Drop",
+  "logo": "/connections/royal-mail.png",
+  "category": "shipping",
+  "categoryLabel": "Shipping & returns",
+  "color": "#da202a",
+  "seoTitle": "Royal Mail Click & Drop MCP Server: Connect Royal Mail Click & Drop to Claude & ChatGPT",
+  "description": "Hosted Royal Mail Click & Drop MCP server for Claude and ChatGPT. Orders, labels, manifests and customs for UK sellers.",
+  "h1": "Royal Mail Click & Drop MCP server",
+  "tagline": "Shipping tools for Royal Mail Click & Drop: orders, labels, manifests, services, customs consignments and order status updates.",
+  "heroSub": "Create an order, get its label, or manifest today's parcels in Click & Drop, in plain words.",
+  "answer": "Yes, Royal Mail Click & Drop works with MCP. Connect Royal Mail Click & Drop to Awwtomation with a Click & Drop API Auth Key, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 23 Royal Mail Click & Drop tools, read-only until you allow writes.",
+  "intro": [
+    "Every Royal Mail Click & Drop API call (23 tools): orders with or without details, creating and deleting orders, order status, labels, manifests, services, carriers and bulk customs consignments.",
+    "UK sellers who post with Royal Mail and Parcelforce use it to send parcels."
+  ],
+  "connectStep": "In Click & Drop open Settings, Integrations, add a new integration and choose Click & Drop API. Paste its Auth Key.",
+  "boundaryStep": "Creating orders with postage and printing labels commits real postage, so writes stay off until an owner or admin turns them on.",
+  "stats": {
+    "tools": 23,
+    "read": 12,
+    "write": 11,
+    "groups": 6,
+    "triggers": 3
+  },
+  "groups": [
+    "Account",
+    "Customs",
+    "Labels",
+    "Manifests",
+    "Orders",
+    "Services"
+  ],
+  "tools": [
+    {
+      "name": "royalmail_get_api_version",
+      "group": "Account",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the Click & Drop API version: release, build, commit and release date."
+    },
+    {
+      "name": "royalmail_list_carriers",
+      "group": "Account",
+      "access": "read",
+      "curated": true,
+      "summary": "List the carriers and shipping accounts set up on this Click & Drop account: carrierGuid, shippingAccountName, status and type."
+    },
+    {
+      "name": "royalmail_add_bulk_customs_consignment_shipments",
+      "group": "Customs",
+      "access": "write",
+      "curated": true,
+      "summary": "Add orders to a bulk customs consignment."
+    },
+    {
+      "name": "royalmail_create_bulk_customs_consignment",
+      "group": "Customs",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a bulk customs consignment: one customs declaration and commercial invoice covering many international shipments to one country."
+    },
+    {
+      "name": "royalmail_delete_bulk_customs_consignment",
+      "group": "Customs",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete a bulk customs consignment for good."
+    },
+    {
+      "name": "royalmail_get_bulk_customs_consignment",
+      "group": "Customs",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one bulk customs consignment with its exporter, importer, country, currency, shipment count and status."
+    },
+    {
+      "name": "royalmail_list_bulk_customs_consignment_shipments",
+      "group": "Customs",
+      "access": "read",
+      "curated": true,
+      "summary": "List the shipments on a bulk customs consignment: order identifier, shipment GUID, tracking number and whether manifested."
+    },
+    {
+      "name": "royalmail_list_bulk_customs_consignments",
+      "group": "Customs",
+      "access": "read",
+      "curated": true,
+      "summary": "List bulk customs consignments: identifier, GUID, shipment count, whether manifested and whether the commercial invoice is uploaded."
+    },
+    {
+      "name": "royalmail_remove_bulk_customs_consignment_shipments",
+      "group": "Customs",
+      "access": "write",
+      "curated": true,
+      "summary": "Remove orders from a bulk customs consignment."
+    },
+    {
+      "name": "royalmail_upload_bulk_customs_commercial_invoice",
+      "group": "Customs",
+      "access": "write",
+      "curated": true,
+      "summary": "Upload the commercial invoice (and any supporting documents) for a bulk customs consignment, as base64 PDFs."
+    },
+    {
+      "name": "royalmail_get_order_label",
+      "group": "Labels",
+      "access": "write",
+      "curated": true,
+      "summary": "Get the label PDF (or despatch note, CN22, CN23, invoice) for one or more orders as base64."
+    },
+    {
+      "name": "royalmail_create_manifest",
+      "group": "Manifests",
+      "access": "write",
+      "curated": true,
+      "summary": "Manifest every eligible labelled order (end of day: hands them to Royal Mail for collection or drop off)."
+    },
+    {
+      "name": "royalmail_get_manifest",
+      "group": "Manifests",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a manifest's status (InProgress, Completed, Failed), its document status, the orders on it and, once ready, the manifest PDF as base64."
+    },
+    {
+      "name": "royalmail_retry_manifest",
+      "group": "Manifests",
+      "access": "write",
+      "curated": true,
+      "summary": "Retry a manifest that failed (manifestStatus Failed on royalmail_get_manifest)."
+    },
+    {
+      "name": "royalmail_create_orders",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Create orders in Click & Drop: body { \"items\": [ ..."
+    },
+    {
+      "name": "royalmail_delete_orders",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete one or more orders (at most 100)."
+    },
+    {
+      "name": "royalmail_get_orders",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one or more orders by orderIdentifier or by your own orderReference: dates (created, printed, manifested, shipped), tracking numbers and packages."
+    },
+    {
+      "name": "royalmail_get_orders_with_details",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one or more orders with full details: status, shipping and billing address, order lines, costs, service and tracking status."
+    },
+    {
+      "name": "royalmail_list_orders",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "List orders in Click & Drop, oldest first: orderIdentifier, orderReference, created, printed, manifested and shipped dates, and tracking numbers per package."
+    },
+    {
+      "name": "royalmail_list_orders_with_details",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "List orders with full details: status, addresses, order lines, costs, service and tracking."
+    },
+    {
+      "name": "royalmail_update_orders_status",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Set the status of up to 100 orders: despatched, or new (back to unprinted and out of its batch, which cancels a printed label)."
+    },
+    {
+      "name": "royalmail_list_olp_services",
+      "group": "Services",
+      "access": "read",
+      "curated": true,
+      "summary": "List the Royal Mail Online Postage services for a destination with their prices: serviceCode, name, brand (Royal Mail or Parcelforce), format, weight range, cos"
+    },
+    {
+      "name": "royalmail_list_services",
+      "group": "Services",
+      "access": "read",
+      "curated": true,
+      "summary": "List the shipping services this account can use, grouped by carrier and shipping account: serviceName and serviceCode."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "New order",
+      "description": "A new order is created in or imported into Click & Drop."
+    },
+    {
+      "label": "Order despatched",
+      "description": "An order in Click & Drop is marked as despatched."
+    },
+    {
+      "label": "New bulk customs consignment",
+      "description": "A new bulk customs consignment appears on the account."
+    }
+  ],
+  "fields": [
+    {
+      "label": "Auth Key",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://api.parcel.royalmail.com",
+  "prompts": [
+    {
+      "prompt": "Which Click & Drop orders came in today?",
+      "tools": [
+        "list_orders"
+      ],
+      "answer": "19 orders today; 15 are ready to label."
+    },
+    {
+      "prompt": "Get the label for order 10452.",
+      "tools": [
+        "get_order_label"
+      ],
+      "answer": "Label ready as a PDF for Tracked 48."
+    },
+    {
+      "prompt": "Manifest today's Royal Mail parcels.",
+      "tools": [
+        "create_manifest"
+      ],
+      "answer": "Manifest 3021 created for 15 parcels."
+    },
+    {
+      "prompt": "Which services can I use on my account?",
+      "tools": [
+        "list_services"
+      ],
+      "answer": "Tracked 24, Tracked 48 and Special Delivery."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Royal Mail Click & Drop?",
+      "a": "Yes. Awwtomation hosts a Royal Mail Click & Drop MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Royal Mail Click & Drop to Claude?",
+      "a": "Connect Royal Mail Click & Drop in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Royal Mail Click & Drop with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Royal Mail Click & Drop. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Royal Mail Click & Drop?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Do I need a business account?",
+      "a": "Labels and manifests through the API need a Royal Mail Online Business Account. Orders can be read and created on any Click & Drop account."
+    },
+    {
+      "q": "Does it work for Parcelforce?",
+      "a": "Yes. Parcelforce services available on your Click & Drop account work the same way."
+    }
+  ]
+}

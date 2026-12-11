@@ -1,0 +1,503 @@
+{
+  "slug": "inpost",
+  "name": "InPost",
+  "logo": "/connections/inpost.svg",
+  "category": "shipping",
+  "categoryLabel": "Shipping & returns",
+  "color": "#ffcb04",
+  "seoTitle": "InPost MCP Server: Connect InPost to Claude & ChatGPT",
+  "description": "Hosted InPost MCP server for Claude and ChatGPT. Locker and courier shipments, labels, pickups and tracking with ShipX.",
+  "h1": "InPost MCP server",
+  "tagline": "Shipping tools for InPost ShipX: parcel locker and courier shipments, offers, labels, courier pickups, points search and tracking.",
+  "heroSub": "Send to a parcel locker, book a courier, or track a parcel with InPost, in plain words.",
+  "answer": "Yes, InPost works with MCP. Connect InPost to Awwtomation with a ShipX API token, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 53 InPost tools, read-only until you allow writes.",
+  "intro": [
+    "Every documented InPost ShipX call (53 tools): organizations, shipments, offers and buying, batches, labels and return labels, courier pickups, dispatch points, lockers and pickup points, tracking, address books, templates and services.",
+    "Polish and Italian shops that ship to InPost lockers use it every day."
+  ],
+  "connectStep": "In Manager Paczek open My account, then API, and copy the ShipX token. Paste it and pick the environment.",
+  "boundaryStep": "Buying a shipment or booking a courier charges your InPost account, so writes stay off until an owner or admin turns them on.",
+  "stats": {
+    "tools": 53,
+    "read": 32,
+    "write": 21,
+    "groups": 12,
+    "triggers": 4
+  },
+  "groups": [
+    "Address Books",
+    "Cost Centers",
+    "Dispatch Orders",
+    "Dispatch Points",
+    "Labels",
+    "Organizations",
+    "Points",
+    "Reference",
+    "Reports",
+    "Shipment Templates",
+    "Shipments",
+    "Tracking"
+  ],
+  "tools": [
+    {
+      "name": "inpost_list_address_books",
+      "group": "Address Books",
+      "access": "read",
+      "curated": true,
+      "summary": "List saved addresses (address book entries) of the organization: id, name, kind (sender or receiver), first_name, last_name, company_name, phone, email, main_ad"
+    },
+    {
+      "name": "inpost_create_address_book",
+      "group": "Address Books",
+      "access": "write",
+      "curated": false,
+      "summary": "Save a sender or receiver in the organization's address book."
+    },
+    {
+      "name": "inpost_delete_address_book",
+      "group": "Address Books",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an address book entry."
+    },
+    {
+      "name": "inpost_get_address_book",
+      "group": "Address Books",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one address book entry."
+    },
+    {
+      "name": "inpost_update_address_book",
+      "group": "Address Books",
+      "access": "write",
+      "curated": false,
+      "summary": "Replace an address book entry."
+    },
+    {
+      "name": "inpost_create_cost_center",
+      "group": "Cost Centers",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a cost centre (MPK)."
+    },
+    {
+      "name": "inpost_get_cost_center",
+      "group": "Cost Centers",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one cost centre (MPK)."
+    },
+    {
+      "name": "inpost_list_cost_centers",
+      "group": "Cost Centers",
+      "access": "read",
+      "curated": false,
+      "summary": "List the organization's cost centres (MPK, miejsce powstawania kosztow): id, name, description."
+    },
+    {
+      "name": "inpost_update_cost_center",
+      "group": "Cost Centers",
+      "access": "write",
+      "curated": false,
+      "summary": "Rename or describe a cost centre (MPK)."
+    },
+    {
+      "name": "inpost_calculate_dispatch_order_price",
+      "group": "Dispatch Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "Price a courier pickup for some shipments without ordering it (prepaid accounts only)."
+    },
+    {
+      "name": "inpost_cancel_dispatch_order",
+      "group": "Dispatch Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Cancel a courier pickup order."
+    },
+    {
+      "name": "inpost_create_dispatch_order",
+      "group": "Dispatch Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Order a courier to collect bought shipments (status confirmed, not already in another order) from an address (Poland only)."
+    },
+    {
+      "name": "inpost_download_dispatch_order_printout",
+      "group": "Dispatch Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "Download the handover list (manifest) of one pickup order as a PDF, returned as base64 and refused over 140 KB."
+    },
+    {
+      "name": "inpost_get_dispatch_order",
+      "group": "Dispatch Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one courier pickup order: status, pickup address, shipments (id, tracking_number), comments and price (null for debit accounts)."
+    },
+    {
+      "name": "inpost_list_dispatch_orders",
+      "group": "Dispatch Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "List courier pickup orders (dispatch orders) for the organization (Poland only): id, status (new, sent, accepted, done, rejected, canceled), address, shipments,"
+    },
+    {
+      "name": "inpost_add_dispatch_order_comment",
+      "group": "Dispatch Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a comment for the courier to a pickup order."
+    },
+    {
+      "name": "inpost_delete_dispatch_order_comment",
+      "group": "Dispatch Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a comment from a pickup order."
+    },
+    {
+      "name": "inpost_download_dispatch_order_printouts",
+      "group": "Dispatch Orders",
+      "access": "read",
+      "curated": false,
+      "summary": "Download handover lists (manifests) for a pickup order or for up to 100 confirmed shipments, with or without a pickup order but not mixed."
+    },
+    {
+      "name": "inpost_update_dispatch_order_comment",
+      "group": "Dispatch Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a comment on a pickup order."
+    },
+    {
+      "name": "inpost_list_dispatch_points",
+      "group": "Dispatch Points",
+      "access": "read",
+      "curated": true,
+      "summary": "List the organization's saved pickup addresses (dispatch points, Poland only): id, name, address, phone, email, office_hours."
+    },
+    {
+      "name": "inpost_get_dispatch_point",
+      "group": "Dispatch Points",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one saved pickup address (dispatch point)."
+    },
+    {
+      "name": "inpost_download_return_labels",
+      "group": "Labels",
+      "access": "read",
+      "curated": true,
+      "summary": "Download return labels for up to 100 bought courier shipments (not Allegro, not lockers) in one file."
+    },
+    {
+      "name": "inpost_download_shipment_label",
+      "group": "Labels",
+      "access": "read",
+      "curated": true,
+      "summary": "Download the label of one bought shipment (status confirmed or later) as a file."
+    },
+    {
+      "name": "inpost_download_shipment_labels",
+      "group": "Labels",
+      "access": "read",
+      "curated": true,
+      "summary": "Download the labels of up to 100 bought shipments in one file."
+    },
+    {
+      "name": "inpost_get_organization",
+      "group": "Organizations",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one organization: name, tax_id, address, contact details, the services and carriers it may use, and invoice data."
+    },
+    {
+      "name": "inpost_get_organization_statistics",
+      "group": "Organizations",
+      "access": "read",
+      "curated": true,
+      "summary": "Shipment counts for the organization: how many are waiting to be sent (to_send), in the logistics network (in_logistics) and delivered."
+    },
+    {
+      "name": "inpost_list_organizations",
+      "group": "Organizations",
+      "access": "read",
+      "curated": true,
+      "summary": "List the organizations this token can reach."
+    },
+    {
+      "name": "inpost_list_organization_users",
+      "group": "Organizations",
+      "access": "read",
+      "curated": false,
+      "summary": "List the users of the organization (id, email, first_name, last_name, status)."
+    },
+    {
+      "name": "inpost_get_point",
+      "group": "Points",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one InPost point (parcel locker or pickup point) by its name, e.g."
+    },
+    {
+      "name": "inpost_list_points",
+      "group": "Points",
+      "access": "read",
+      "curated": true,
+      "summary": "Find InPost points: Paczkomat parcel lockers and PaczkoPunkt pickup points."
+    },
+    {
+      "name": "inpost_list_sending_methods",
+      "group": "Reference",
+      "access": "read",
+      "curated": true,
+      "summary": "List the ways a parcel can be handed to InPost (parcel_locker, pok, courier_pok, branch, dispatch_order, pop), optionally only those allowed for one service."
+    },
+    {
+      "name": "inpost_list_services",
+      "group": "Reference",
+      "access": "read",
+      "curated": true,
+      "summary": "List the shipping services InPost offers (id such as inpost_locker_standard or inpost_courier_standard, name, description) and the additional services each allo"
+    },
+    {
+      "name": "inpost_list_statuses",
+      "group": "Reference",
+      "access": "read",
+      "curated": true,
+      "summary": "List every shipment status with a short title and a longer description."
+    },
+    {
+      "name": "inpost_download_cod_report",
+      "group": "Reports",
+      "access": "read",
+      "curated": false,
+      "summary": "Download the cash on delivery report for a date range as CSV text (Poland only)."
+    },
+    {
+      "name": "inpost_list_shipment_templates",
+      "group": "Shipment Templates",
+      "access": "read",
+      "curated": true,
+      "summary": "List saved shipment templates (name, status activated or suspended, description, serialized_data with the stored shipment fields)."
+    },
+    {
+      "name": "inpost_create_shipment_template",
+      "group": "Shipment Templates",
+      "access": "write",
+      "curated": false,
+      "summary": "Save a shipment template."
+    },
+    {
+      "name": "inpost_delete_shipment_template",
+      "group": "Shipment Templates",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a shipment template."
+    },
+    {
+      "name": "inpost_get_shipment_template",
+      "group": "Shipment Templates",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one shipment template, including serialized_data, which can be reused as the body of inpost_create_shipment."
+    },
+    {
+      "name": "inpost_update_shipment_template",
+      "group": "Shipment Templates",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a shipment template."
+    },
+    {
+      "name": "inpost_bulk_buy_shipments",
+      "group": "Shipments",
+      "access": "write",
+      "curated": true,
+      "summary": "Buy labels for up to 100 shipments at once."
+    },
+    {
+      "name": "inpost_buy_shipment",
+      "group": "Shipments",
+      "access": "write",
+      "curated": true,
+      "summary": "Buy the label for one shipment with the chosen offer."
+    },
+    {
+      "name": "inpost_calculate_shipment_prices",
+      "group": "Shipments",
+      "access": "read",
+      "curated": true,
+      "summary": "Price one or more shipments without creating them (Poland only, prepaid accounts; debit accounts get no prices)."
+    },
+    {
+      "name": "inpost_cancel_shipment",
+      "group": "Shipments",
+      "access": "write",
+      "curated": true,
+      "summary": "Cancel a shipment that has not been bought (status created or offers_prepared)."
+    },
+    {
+      "name": "inpost_create_shipment",
+      "group": "Shipments",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a shipment."
+    },
+    {
+      "name": "inpost_create_shipment_batch",
+      "group": "Shipments",
+      "access": "write",
+      "curated": true,
+      "summary": "Create 1 to 2500 shipments in one request, each in simplified mode, so every shipment with a service is bought and charged to the account."
+    },
+    {
+      "name": "inpost_get_shipment",
+      "group": "Shipments",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one shipment by its ID: status, tracking_number (set once the label is bought, status confirmed), service, receiver, sender, parcels, custom_attributes, off"
+    },
+    {
+      "name": "inpost_get_shipment_batch",
+      "group": "Shipments",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a shipment batch made by inpost_create_shipment_batch: its status and, per entry, the shipment created (id, status) or the validation errors."
+    },
+    {
+      "name": "inpost_list_shipments",
+      "group": "Shipments",
+      "access": "read",
+      "curated": true,
+      "summary": "Search the organization's shipments, newest first."
+    },
+    {
+      "name": "inpost_select_shipment_offer",
+      "group": "Shipments",
+      "access": "write",
+      "curated": true,
+      "summary": "Select one of the shipment's offers without paying (status becomes offer_selected)."
+    },
+    {
+      "name": "inpost_update_shipment",
+      "group": "Shipments",
+      "access": "write",
+      "curated": true,
+      "summary": "Change a shipment that is not bought yet (status created, offers_prepared or offer_selected) and recalculate its offers."
+    },
+    {
+      "name": "inpost_select_shipment_offers",
+      "group": "Shipments",
+      "access": "write",
+      "curated": false,
+      "summary": "Select offers for up to 100 shipments at once, without paying."
+    },
+    {
+      "name": "inpost_get_tracking",
+      "group": "Tracking",
+      "access": "read",
+      "curated": true,
+      "summary": "Track a parcel by tracking number: current status, service, tracking_details (status history, newest first, with datetime and agency), expected_flow and, for lo"
+    },
+    {
+      "name": "inpost_get_tracking_service_history",
+      "group": "Tracking",
+      "access": "read",
+      "curated": false,
+      "summary": "Show how a parcel's service changed while it travelled (mixed shipments can move, for example, from locker to courier)."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "New shipment",
+      "description": "A new shipment is created in InPost through the ShipX API."
+    },
+    {
+      "label": "Shipment status changed",
+      "description": "An InPost shipment moves to a new status, for example confirmed, out for delivery or delivered."
+    },
+    {
+      "label": "Courier pickup ordered",
+      "description": "A new courier pickup (dispatch order) is ordered for this organization."
+    },
+    {
+      "label": "Courier pickup status changed",
+      "description": "A courier pickup changes status, for example accepted, done, rejected or canceled."
+    }
+  ],
+  "fields": [
+    {
+      "label": "ShipX API token",
+      "required": true
+    },
+    {
+      "label": "Environment",
+      "required": false
+    },
+    {
+      "label": "Organization ID",
+      "required": false
+    }
+  ],
+  "docsUrl": "https://dokumentacja-inpost.atlassian.net/wiki/spaces/PL/pages/622754/API+ShipX",
+  "prompts": [
+    {
+      "prompt": "Which parcel lockers are near Marszałkowska 10 in Warsaw?",
+      "tools": [
+        "list_points"
+      ],
+      "answer": "5 lockers within 400 metres; the nearest is WAW123M."
+    },
+    {
+      "prompt": "Which shipments are still waiting to be bought?",
+      "tools": [
+        "list_shipments"
+      ],
+      "answer": "8 shipments with offers ready to buy."
+    },
+    {
+      "prompt": "Download the label for shipment 112233.",
+      "tools": [
+        "download_shipment_label"
+      ],
+      "answer": "A6 label ready as a PDF."
+    },
+    {
+      "prompt": "Where is parcel 6200001234567890?",
+      "tools": [
+        "get_tracking"
+      ],
+      "answer": "Ready for pickup in the locker since 14:05."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for InPost?",
+      "a": "Yes. Awwtomation hosts a InPost MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect InPost to Claude?",
+      "a": "Connect InPost in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use InPost with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick InPost. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in InPost?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Do I need an InPost business account?",
+      "a": "Yes. ShipX needs a business account in Manager Paczek. Courier services also need a courier contract with InPost."
+    },
+    {
+      "q": "Can I test with the sandbox?",
+      "a": "Yes. Pick a sandbox environment and use the token from a separate InPost sandbox account."
+    }
+  ]
+}

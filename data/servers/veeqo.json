@@ -1,0 +1,782 @@
+{
+  "slug": "veeqo",
+  "name": "Veeqo",
+  "logo": "/connections/veeqo.svg",
+  "category": "shipping",
+  "categoryLabel": "Shipping & returns",
+  "color": "#2578ff",
+  "seoTitle": "Veeqo MCP Server: Connect Veeqo to Claude & ChatGPT",
+  "description": "Hosted Veeqo MCP server for Claude and ChatGPT. Orders, stock, warehouses, shipping labels and purchase orders in Veeqo.",
+  "h1": "Veeqo MCP server",
+  "tagline": "Multichannel tools for Veeqo: orders, products and stock per warehouse, shipping rates and labels, customers and purchase orders.",
+  "heroSub": "Find orders to ship, check stock, or buy a label in Veeqo, in plain words.",
+  "answer": "Yes, Veeqo works with MCP. Connect Veeqo to Awwtomation with a Veeqo API key, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 93 Veeqo tools, read-only until you allow writes.",
+  "intro": [
+    "Every documented Veeqo API call (93 tools): orders, allocations and notes, products and sellables, stock per warehouse, warehouses and stores, shipping rates, labels and tracking, customers, suppliers, purchase orders and tags.",
+    "Amazon and multichannel sellers use it to pick, pack and ship from Veeqo."
+  ],
+  "connectStep": "In Veeqo open Settings, then Users, edit your user and copy the API key. Paste it here.",
+  "boundaryStep": "Buying a shipping label charges your Veeqo account and order changes reach your sales channels, so writes stay off until an owner or admin turns them on.",
+  "stats": {
+    "tools": 93,
+    "read": 40,
+    "write": 53,
+    "groups": 15,
+    "triggers": 5
+  },
+  "groups": [
+    "Allocations",
+    "Bundles",
+    "Company",
+    "Customers",
+    "Delivery Methods",
+    "Inventory",
+    "Orders",
+    "Products",
+    "Purchase Orders",
+    "Rate Shopping",
+    "Shipping",
+    "Stores",
+    "Suppliers",
+    "Tags",
+    "Warehouses"
+  ],
+  "tools": [
+    {
+      "name": "veeqo_create_allocation",
+      "group": "Allocations",
+      "access": "write",
+      "curated": true,
+      "summary": "Allocate stock from a warehouse to an order's lines, creating an allocation (needed before rates and labels)."
+    },
+    {
+      "name": "veeqo_update_allocation_package",
+      "group": "Allocations",
+      "access": "write",
+      "curated": true,
+      "summary": "Set the parcel for an allocation: weight, and either width, height and depth or a package (package_provider CUSTOM with one of your saved package ids, or CARRIE"
+    },
+    {
+      "name": "veeqo_delete_allocation",
+      "group": "Allocations",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove an allocation from an order, returning its stock to available."
+    },
+    {
+      "name": "veeqo_set_preferred_shipment_date",
+      "group": "Allocations",
+      "access": "write",
+      "curated": false,
+      "summary": "Set the date you plan to ship one or more allocations."
+    },
+    {
+      "name": "veeqo_update_allocation",
+      "group": "Allocations",
+      "access": "write",
+      "curated": false,
+      "summary": "Change an allocation: quantities per line (line_items_attributes with sellable_id and quantity), packed_completely, total_weight, due_date or dispatch_date."
+    },
+    {
+      "name": "veeqo_add_bundle_content",
+      "group": "Bundles",
+      "access": "write",
+      "curated": false,
+      "summary": "Add a product variant to a bundle."
+    },
+    {
+      "name": "veeqo_create_bundle",
+      "group": "Bundles",
+      "access": "write",
+      "curated": false,
+      "summary": "Turn an existing product variant into a bundle (kit) made of other variants."
+    },
+    {
+      "name": "veeqo_delete_bundle_content",
+      "group": "Bundles",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove one item from a bundle."
+    },
+    {
+      "name": "veeqo_get_bundle",
+      "group": "Bundles",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a bundle (kit) with its kit_contents[]: each content id, product variant and quantity."
+    },
+    {
+      "name": "veeqo_get_bundle_content",
+      "group": "Bundles",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one item of a bundle: its product variant and quantity."
+    },
+    {
+      "name": "veeqo_update_bundle_content",
+      "group": "Bundles",
+      "access": "write",
+      "curated": false,
+      "summary": "Change the quantity of one item in a bundle, and nothing else (a product_variant_id sent here is ignored)."
+    },
+    {
+      "name": "veeqo_get_company",
+      "group": "Company",
+      "access": "read",
+      "curated": true,
+      "summary": "The connected Veeqo company: name, id, plan (chargify_product_handle, plan_features), active_features, owner, employees[] (users), company_address and settings "
+    },
+    {
+      "name": "veeqo_get_current_user",
+      "group": "Company",
+      "access": "read",
+      "curated": false,
+      "summary": "The Veeqo user the API key belongs to: id, login (display name), email, role_id, default_warehouse_id and timezone."
+    },
+    {
+      "name": "veeqo_update_company",
+      "group": "Company",
+      "access": "write",
+      "curated": false,
+      "summary": "Rename the company."
+    },
+    {
+      "name": "veeqo_create_customer",
+      "group": "Customers",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a customer."
+    },
+    {
+      "name": "veeqo_get_customer",
+      "group": "Customers",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one customer with billing address and shipping_addresses[]."
+    },
+    {
+      "name": "veeqo_list_customers",
+      "group": "Customers",
+      "access": "read",
+      "curated": true,
+      "summary": "List or search customers (query matches name, email and similar)."
+    },
+    {
+      "name": "veeqo_update_customer",
+      "group": "Customers",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a customer's email, type, phone, notes or billing address."
+    },
+    {
+      "name": "veeqo_list_delivery_methods",
+      "group": "Delivery Methods",
+      "access": "read",
+      "curated": true,
+      "summary": "List delivery methods (id, name, cost)."
+    },
+    {
+      "name": "veeqo_create_delivery_method",
+      "group": "Delivery Methods",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a delivery method that orders can use."
+    },
+    {
+      "name": "veeqo_delete_delivery_method",
+      "group": "Delivery Methods",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a delivery method."
+    },
+    {
+      "name": "veeqo_get_delivery_method",
+      "group": "Delivery Methods",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one delivery method."
+    },
+    {
+      "name": "veeqo_update_delivery_method",
+      "group": "Delivery Methods",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a delivery method's name or cost."
+    },
+    {
+      "name": "veeqo_get_stock_entry",
+      "group": "Inventory",
+      "access": "read",
+      "curated": true,
+      "summary": "Stock for one variant in one warehouse: physical_stock_level (on the shelf), allocated_stock_level (committed to orders), available_stock_level, infinite, incom"
+    },
+    {
+      "name": "veeqo_update_stock_entry",
+      "group": "Inventory",
+      "access": "write",
+      "curated": true,
+      "summary": "Set the on-hand stock of a variant in a warehouse."
+    },
+    {
+      "name": "veeqo_cancel_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Cancel an order."
+    },
+    {
+      "name": "veeqo_create_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Create an order on a store."
+    },
+    {
+      "name": "veeqo_create_order_note",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Add an internal note to an order."
+    },
+    {
+      "name": "veeqo_get_order",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one order with everything on it: status, line_items[] (sellable ids, quantities, prices), allocations[] (allocation ids for rates and labels, allocation_pac"
+    },
+    {
+      "name": "veeqo_list_orders",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "List orders a page at a time, newest first (highest id first) unless order_by is set."
+    },
+    {
+      "name": "veeqo_update_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Change an order: only the fields you send change."
+    },
+    {
+      "name": "veeqo_create_payment",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Record a payment on an order, which marks it paid (as Record payment does in Veeqo)."
+    },
+    {
+      "name": "veeqo_list_order_returns",
+      "group": "Orders",
+      "access": "read",
+      "curated": false,
+      "summary": "List the returns recorded on an order, with their items, quantities and status."
+    },
+    {
+      "name": "veeqo_update_line_item",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Set the notes or additional options on one order line (for example engraving text)."
+    },
+    {
+      "name": "veeqo_get_product",
+      "group": "Products",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one product with all its sellables (variants and bundles): ids, SKUs, prices, weights, measurement_attributes, stock_entries per warehouse, images and produ"
+    },
+    {
+      "name": "veeqo_list_products",
+      "group": "Products",
+      "access": "read",
+      "curated": true,
+      "summary": "List products a page at a time, or search by name or SKU with query."
+    },
+    {
+      "name": "veeqo_create_channel_sellable",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Link a Veeqo variant to a listing on a store (for example an Amazon ASIN), so orders and stock sync for it."
+    },
+    {
+      "name": "veeqo_create_product",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a product with one or more variants."
+    },
+    {
+      "name": "veeqo_create_product_property",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a product property name (such as Size or Material) for the company."
+    },
+    {
+      "name": "veeqo_delete_product",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a product and all its variants from Veeqo."
+    },
+    {
+      "name": "veeqo_delete_product_property",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove a property value from a product."
+    },
+    {
+      "name": "veeqo_get_product_property",
+      "group": "Products",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one property value on a product (its name and value)."
+    },
+    {
+      "name": "veeqo_update_product",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a product and its variants."
+    },
+    {
+      "name": "veeqo_update_product_property",
+      "group": "Products",
+      "access": "write",
+      "curated": false,
+      "summary": "Set a property's name and value on a product."
+    },
+    {
+      "name": "veeqo_list_purchase_orders",
+      "group": "Purchase Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "List purchase orders with supplier, destination warehouse and full line items (purchase_order_product_variants[] with quantity, cost and received_quantity), new"
+    },
+    {
+      "name": "veeqo_create_purchase_order",
+      "group": "Purchase Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a purchase order."
+    },
+    {
+      "name": "veeqo_delete_purchase_order_line_item",
+      "group": "Purchase Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove one line from a purchase order."
+    },
+    {
+      "name": "veeqo_download_purchase_order_csv",
+      "group": "Purchase Orders",
+      "access": "read",
+      "curated": false,
+      "summary": "The purchase order document as CSV text (lines, quantities, costs), ready to read or pass on."
+    },
+    {
+      "name": "veeqo_download_purchase_order_pdf",
+      "group": "Purchase Orders",
+      "access": "read",
+      "curated": false,
+      "summary": "The purchase order document as a PDF."
+    },
+    {
+      "name": "veeqo_get_purchase_order",
+      "group": "Purchase Orders",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one purchase order, read straight from the database (use it to confirm a write)."
+    },
+    {
+      "name": "veeqo_send_purchase_order_reminders",
+      "group": "Purchase Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Email the supplier a reminder for each active purchase order id given (with the PO as a PDF)."
+    },
+    {
+      "name": "veeqo_update_purchase_order",
+      "group": "Purchase Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a purchase order, or receive stock against it."
+    },
+    {
+      "name": "veeqo_update_purchase_order_line_item",
+      "group": "Purchase Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Change one purchase order line: quantity, cost, tax_rate, display_position, supplier_reference_number or supplier_title."
+    },
+    {
+      "name": "veeqo_book_standalone_shipment",
+      "group": "Rate Shopping",
+      "access": "write",
+      "curated": false,
+      "summary": "US accounts only."
+    },
+    {
+      "name": "veeqo_cancel_standalone_shipment",
+      "group": "Rate Shopping",
+      "access": "write",
+      "curated": false,
+      "summary": "US accounts only."
+    },
+    {
+      "name": "veeqo_create_scan_form",
+      "group": "Rate Shopping",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a scan form (manifest) for a carrier: one document the driver scans at pickup instead of every parcel."
+    },
+    {
+      "name": "veeqo_get_standalone_document",
+      "group": "Rate Shopping",
+      "access": "read",
+      "curated": false,
+      "summary": "US accounts only."
+    },
+    {
+      "name": "veeqo_get_standalone_label",
+      "group": "Rate Shopping",
+      "access": "read",
+      "curated": false,
+      "summary": "US accounts only."
+    },
+    {
+      "name": "veeqo_get_standalone_rates",
+      "group": "Rate Shopping",
+      "access": "read",
+      "curated": false,
+      "summary": "US accounts only."
+    },
+    {
+      "name": "veeqo_get_standalone_shipment",
+      "group": "Rate Shopping",
+      "access": "read",
+      "curated": false,
+      "summary": "US accounts only."
+    },
+    {
+      "name": "veeqo_list_carrier_scan_forms",
+      "group": "Rate Shopping",
+      "access": "read",
+      "curated": false,
+      "summary": "Scan forms already made for one carrier."
+    },
+    {
+      "name": "veeqo_list_scan_forms",
+      "group": "Rate Shopping",
+      "access": "read",
+      "curated": false,
+      "summary": "Scan forms already made, for all carriers."
+    },
+    {
+      "name": "veeqo_list_shipping_configs",
+      "group": "Rate Shopping",
+      "access": "read",
+      "curated": false,
+      "summary": "List the company's carrier accounts (shipping configurations)."
+    },
+    {
+      "name": "veeqo_list_unmanifested_carriers",
+      "group": "Rate Shopping",
+      "access": "read",
+      "curated": false,
+      "summary": "Carriers that have shipments not yet on a scan form: check this before pickup, then use veeqo_create_scan_form."
+    },
+    {
+      "name": "veeqo_reprint_carrier_scan_form",
+      "group": "Rate Shopping",
+      "access": "read",
+      "curated": false,
+      "summary": "Reprint a scan form already made, looked up with that carrier's account."
+    },
+    {
+      "name": "veeqo_reprint_scan_form",
+      "group": "Rate Shopping",
+      "access": "read",
+      "curated": false,
+      "summary": "Reprint a scan form already made."
+    },
+    {
+      "name": "veeqo_buy_shipping_label",
+      "group": "Shipping",
+      "access": "write",
+      "curated": true,
+      "summary": "Buy a shipping label for an order's allocation, from a quote returned by veeqo_get_shipping_rates."
+    },
+    {
+      "name": "veeqo_create_shipment",
+      "group": "Shipping",
+      "access": "write",
+      "curated": true,
+      "summary": "Mark an allocation as shipped without buying a label, for parcels sent outside Veeqo."
+    },
+    {
+      "name": "veeqo_delete_shipment",
+      "group": "Shipping",
+      "access": "write",
+      "curated": true,
+      "summary": "Delete a shipment, which is how a label bought through Veeqo is cancelled."
+    },
+    {
+      "name": "veeqo_get_shipping_rates",
+      "group": "Shipping",
+      "access": "read",
+      "curated": true,
+      "summary": "Quote shipping for one allocation of an order, from its allocation package (set it first with veeqo_update_allocation_package)."
+    },
+    {
+      "name": "veeqo_get_tracking_events",
+      "group": "Shipping",
+      "access": "read",
+      "curated": true,
+      "summary": "Tracking events for a shipment whose label was bought in Veeqo: each scan with time, status and location."
+    },
+    {
+      "name": "veeqo_get_shipping_labels",
+      "group": "Shipping",
+      "access": "read",
+      "curated": false,
+      "summary": "Fetch the label files for one or more Veeqo shipments (veeqo_get_order: allocations[].shipment.id)."
+    },
+    {
+      "name": "veeqo_list_stores",
+      "group": "Stores",
+      "access": "read",
+      "curated": true,
+      "summary": "List stores (sales channels such as Amazon, eBay, Shopify, and Direct or Phone stores for manual orders) with id, name, type_code, currency_code and default_war"
+    },
+    {
+      "name": "veeqo_create_store",
+      "group": "Stores",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a manual store: type_code direct (phone and manual orders) or retail."
+    },
+    {
+      "name": "veeqo_delete_store",
+      "group": "Stores",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a store from Veeqo."
+    },
+    {
+      "name": "veeqo_get_store",
+      "group": "Stores",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one store (sales channel) and its settings."
+    },
+    {
+      "name": "veeqo_update_store",
+      "group": "Stores",
+      "access": "write",
+      "curated": false,
+      "summary": "Rename a store."
+    },
+    {
+      "name": "veeqo_create_supplier",
+      "group": "Suppliers",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a supplier."
+    },
+    {
+      "name": "veeqo_delete_supplier",
+      "group": "Suppliers",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a supplier."
+    },
+    {
+      "name": "veeqo_get_supplier",
+      "group": "Suppliers",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one supplier."
+    },
+    {
+      "name": "veeqo_list_suppliers",
+      "group": "Suppliers",
+      "access": "read",
+      "curated": false,
+      "summary": "List suppliers with id, name, contacts, currency and purchase order counts."
+    },
+    {
+      "name": "veeqo_update_supplier",
+      "group": "Suppliers",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a supplier's name, address, contacts, currency or bank details."
+    },
+    {
+      "name": "veeqo_add_tags",
+      "group": "Tags",
+      "access": "write",
+      "curated": true,
+      "summary": "Add tags to many orders or many products at once."
+    },
+    {
+      "name": "veeqo_list_tags",
+      "group": "Tags",
+      "access": "read",
+      "curated": true,
+      "summary": "List the company's tags (id, name, colour)."
+    },
+    {
+      "name": "veeqo_create_tag",
+      "group": "Tags",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a tag."
+    },
+    {
+      "name": "veeqo_delete_tag",
+      "group": "Tags",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a tag."
+    },
+    {
+      "name": "veeqo_get_tag",
+      "group": "Tags",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one tag."
+    },
+    {
+      "name": "veeqo_remove_tags",
+      "group": "Tags",
+      "access": "write",
+      "curated": false,
+      "summary": "Remove tags from many orders or many products at once."
+    },
+    {
+      "name": "veeqo_list_warehouses",
+      "group": "Warehouses",
+      "access": "read",
+      "curated": true,
+      "summary": "List warehouses with id, name, address and cut-off times."
+    },
+    {
+      "name": "veeqo_create_warehouse",
+      "group": "Warehouses",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a warehouse."
+    },
+    {
+      "name": "veeqo_delete_warehouse",
+      "group": "Warehouses",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a warehouse."
+    },
+    {
+      "name": "veeqo_get_warehouse",
+      "group": "Warehouses",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one warehouse with its address, phone and cut-off times."
+    },
+    {
+      "name": "veeqo_update_warehouse",
+      "group": "Warehouses",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a warehouse's name, address, phone or cut-off times."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "New order",
+      "description": "A new order arrives in Veeqo from any connected store."
+    },
+    {
+      "label": "New product",
+      "description": "A product is added to Veeqo."
+    },
+    {
+      "label": "Stock running low",
+      "description": "The available stock of a product variant in a warehouse drops below a number you set."
+    },
+    {
+      "label": "New purchase order",
+      "description": "A purchase order is created in Veeqo. Needs a paid Veeqo plan."
+    },
+    {
+      "label": "New customer",
+      "description": "A customer is added to Veeqo."
+    }
+  ],
+  "fields": [
+    {
+      "label": "API key",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://developers.veeqo.com",
+  "prompts": [
+    {
+      "prompt": "Which orders are waiting to be shipped?",
+      "tools": [
+        "list_orders"
+      ],
+      "answer": "23 orders awaiting fulfilment; 4 are Prime orders."
+    },
+    {
+      "prompt": "How much stock of SKU MUG-01 is in each warehouse?",
+      "tools": [
+        "get_product"
+      ],
+      "answer": "52 in Manchester, 10 in the Leeds warehouse."
+    },
+    {
+      "prompt": "What are the shipping rates for order 41820?",
+      "tools": [
+        "get_shipping_rates"
+      ],
+      "answer": "4 rates; the cheapest is Royal Mail 48 at 3.20."
+    },
+    {
+      "prompt": "Where is the parcel for order 41790?",
+      "tools": [
+        "get_tracking_events"
+      ],
+      "answer": "Out for delivery since 7:42 this morning."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Veeqo?",
+      "a": "Yes. Awwtomation hosts a Veeqo MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Veeqo to Claude?",
+      "a": "Connect Veeqo in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Veeqo with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Veeqo. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Veeqo?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Why is the API key section missing in Veeqo?",
+      "a": "Some Veeqo accounts have API access switched off. Ask Veeqo support through the chat in the app to turn it on, then the key appears on your user page."
+    },
+    {
+      "q": "Does buying a label cost money?",
+      "a": "Yes. Buying a label charges your Veeqo account, the same as in the app. The AI is never told to retry a label that failed without checking first."
+    }
+  ]
+}
