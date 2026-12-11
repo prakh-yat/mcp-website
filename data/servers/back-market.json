@@ -1,0 +1,425 @@
+{
+  "slug": "back-market",
+  "name": "Back Market",
+  "logo": "/connections/back-market.svg",
+  "category": "stores",
+  "categoryLabel": "Stores & marketplaces",
+  "color": "#000000",
+  "seoTitle": "Back Market MCP Server: Connect Back Market to Claude & ChatGPT",
+  "description": "Hosted Back Market MCP server for Claude and ChatGPT. Listings, prices and the buybox, orders, customer care and buyback.",
+  "h1": "Back Market MCP server",
+  "tagline": "Back Market seller tools: listings, prices and the buybox, orders and invoices, shipping, customer care, refunds and buyback.",
+  "heroSub": "Accept paid orders, check the buybox, or reply to customer care, in plain words.",
+  "answer": "Yes, Back Market works with MCP. Connect Back Market to Awwtomation with an API token, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 42 Back Market tools, read-only until you allow writes.",
+  "intro": [
+    "Every Back Market seller API call (42 tools): listings by id or SKU, listing imports, the category tree, buybox competitors, orders and order lines, invoices, deliveries, customer care folders with messages and refunds, and buyback orders.",
+    "Refurbished electronics sellers on Back Market use it to run their shop."
+  ],
+  "connectStep": "In the Back Office open Options, then Integrations, and add a direct API connection. Paste its API token; the right platform is found for you.",
+  "boundaryStep": "Accepting orders, changing listings and replying to customers act on your live shop, so writes stay off until an owner or admin turns them on.",
+  "stats": {
+    "tools": 42,
+    "read": 27,
+    "write": 15,
+    "groups": 7,
+    "triggers": 5
+  },
+  "groups": [
+    "Buyback",
+    "Care",
+    "Catalog",
+    "Listings",
+    "Orders",
+    "Pricing",
+    "Shipping"
+  ],
+  "tools": [
+    {
+      "name": "backmarket_get_buyback_order",
+      "group": "Buyback",
+      "access": "read",
+      "curated": true,
+      "summary": "Read one buyback order with the customer's details and identity documents, the return address, prices, tracking, suspend and counter offer reasons, and the tran"
+    },
+    {
+      "name": "backmarket_list_buyback_counter_offer_reasons",
+      "group": "Buyback",
+      "access": "read",
+      "curated": true,
+      "summary": "The counter offer reasons allowed for one buyback order, grouped in functional, esthetics and other: each with id and label."
+    },
+    {
+      "name": "backmarket_list_buyback_order_messages",
+      "group": "Buyback",
+      "access": "read",
+      "curated": true,
+      "summary": "Messages on one buyback order: body, date, attachments and author (Merchant, Client, BackMarket)."
+    },
+    {
+      "name": "backmarket_list_buyback_orders",
+      "group": "Buyback",
+      "access": "read",
+      "curated": true,
+      "summary": "List buyback orders (devices customers sell to the seller through Back Market trade-in): orderPublicId, status (NEW, PENDING, TO_SEND, SENT, RECEIVED, COUNTER_P"
+    },
+    {
+      "name": "backmarket_list_buyback_orders_pending_reply",
+      "group": "Buyback",
+      "access": "read",
+      "curated": true,
+      "summary": "List buyback orders where the customer or Back Market wrote and the seller has not answered yet."
+    },
+    {
+      "name": "backmarket_make_buyback_counter_offer",
+      "group": "Buyback",
+      "access": "write",
+      "curated": true,
+      "summary": "Offer the customer a lower price for a received buyback device: price (number, in the order's currency), reasons (ids from backmarket_list_buyback_counter_offer"
+    },
+    {
+      "name": "backmarket_send_buyback_order_message",
+      "group": "Buyback",
+      "access": "write",
+      "curated": true,
+      "summary": "Write to the customer on a buyback order: message, and files (photos as { \"name\", \"content\" } with base64 content, or { \"url\" } and the connector fetches it; an"
+    },
+    {
+      "name": "backmarket_suspend_buyback_order",
+      "group": "Buyback",
+      "access": "write",
+      "curated": true,
+      "summary": "Put a buyback order on hold (SUSPENDED) with reasons, a list of identifiers from backmarket_list_buyback_suspend_reasons."
+    },
+    {
+      "name": "backmarket_validate_buyback_order",
+      "group": "Buyback",
+      "access": "write",
+      "curated": true,
+      "summary": "Accept a received buyback device at the agreed price: the order becomes VALIDATED and the customer gets paid."
+    },
+    {
+      "name": "backmarket_get_buyback_competitors",
+      "group": "Buyback",
+      "access": "read",
+      "curated": false,
+      "summary": "For one buyback listing (its UUID), the competing buyback offers per market: price, price_to_win (what wins the buyback Backbox) and is_winning."
+    },
+    {
+      "name": "backmarket_get_buyback_listing",
+      "group": "Buyback",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one buyback listing with its prices per market and the markets where it is online."
+    },
+    {
+      "name": "backmarket_list_buyback_listings",
+      "group": "Buyback",
+      "access": "read",
+      "curated": false,
+      "summary": "List the seller's buyback listings (the prices offered for used devices): id, productId, sku, aestheticGradeCode (FUNCTIONAL_FLAWLESS, FUNCTIONAL_GOOD, FUNCTION"
+    },
+    {
+      "name": "backmarket_list_buyback_suspend_reasons",
+      "group": "Buyback",
+      "access": "read",
+      "curated": false,
+      "summary": "The reasons a buyback order can be suspended (identifier, message, category)."
+    },
+    {
+      "name": "backmarket_update_buyback_listing",
+      "group": "Buyback",
+      "access": "write",
+      "curated": false,
+      "summary": "Change the prices a buyback listing offers, per market: { \"prices\": { \"FR\": { \"amount\": \"34.50\", \"currency\": \"EUR\" } } }."
+    },
+    {
+      "name": "backmarket_create_refund",
+      "group": "Care",
+      "access": "write",
+      "curated": true,
+      "summary": "Refund the buyer for one orderline: orderline_pk (the orderline id) and refund_type: 4 full refund of a paid orderline (state 1), 5 full refund of an accepted o"
+    },
+    {
+      "name": "backmarket_get_care_folder",
+      "group": "Care",
+      "access": "read",
+      "curated": true,
+      "summary": "Read one care folder: the customer, the order and orderline, the product, the issues the buyer reported, the return label and claim if any, and the full message"
+    },
+    {
+      "name": "backmarket_list_care_folders",
+      "group": "Care",
+      "access": "read",
+      "curated": true,
+      "summary": "List customer care folders (after-sales cases, Back Market's SAV): id, orderline, state (0 open, 9 closed), date_creation, date_modification, date_last_message,"
+    },
+    {
+      "name": "backmarket_send_care_message",
+      "group": "Care",
+      "access": "write",
+      "curated": true,
+      "summary": "Send a message to the buyer in a care folder, with optional attachments (up to 10 files of 3 MB)."
+    },
+    {
+      "name": "backmarket_declare_item_transfer",
+      "group": "Care",
+      "access": "write",
+      "curated": false,
+      "summary": "Declare that the repaired or replaced device was sent back to the buyer: shipperName and trackingNumber (both required) and action (REPAIR, REPLACE or NOTHING)."
+    },
+    {
+      "name": "backmarket_report_care_problem",
+      "group": "Care",
+      "access": "write",
+      "curated": false,
+      "summary": "Declare a problem on a care folder: problem_type (ACCOUNT_LOCKED, CODE_LOCKED, DAMAGED_PACKAGE, ITEM_NOT_RECEIVED, MISSING_PART, OOW_ITEM out of warranty, PROBL"
+    },
+    {
+      "name": "backmarket_set_care_note",
+      "group": "Care",
+      "access": "write",
+      "curated": false,
+      "summary": "Save a private note on a care folder (only the seller sees it)."
+    },
+    {
+      "name": "backmarket_get_category_tree",
+      "group": "Catalog",
+      "access": "read",
+      "curated": true,
+      "summary": "The whole category tree: each category's category_id, category_name, marketplace_category_id (the id a new product needs), is_leaf, and for leaf categories the "
+    },
+    {
+      "name": "backmarket_get_category",
+      "group": "Catalog",
+      "access": "read",
+      "curated": false,
+      "summary": "One category branch: its children and, for a leaf, the product attributes (field, type, allowed_values, required) needed to create a product there."
+    },
+    {
+      "name": "backmarket_get_import_task",
+      "group": "Listings",
+      "access": "read",
+      "curated": true,
+      "summary": "Result of a CSV import from backmarket_import_listings: action_status (0 or 2 waiting or running, 8 failed, 9 done), last_action_error for a failure, and result"
+    },
+    {
+      "name": "backmarket_get_listing",
+      "group": "Listings",
+      "access": "read",
+      "curated": true,
+      "summary": "Read one listing: price and currency in the chosen market, min_price, max_price, quantity, publication_state, grade, comment, warranty_delay, shippings and prod"
+    },
+    {
+      "name": "backmarket_get_listing_by_sku",
+      "group": "Listings",
+      "access": "read",
+      "curated": true,
+      "summary": "Read one listing by the seller's sku (or by id or the older integer listing_id)."
+    },
+    {
+      "name": "backmarket_list_listings",
+      "group": "Listings",
+      "access": "read",
+      "curated": true,
+      "summary": "List the seller's listings (offers): id (UUID, use it as listingId), sku, title, product_id, price and currency for the market, min_price, max_price, quantity ("
+    },
+    {
+      "name": "backmarket_update_listing",
+      "group": "Listings",
+      "access": "write",
+      "curated": true,
+      "summary": "Change one listing in real time."
+    },
+    {
+      "name": "backmarket_import_listings",
+      "group": "Listings",
+      "access": "write",
+      "curated": false,
+      "summary": "Create listings, update many listings at once, or propose new products, from CSV text in catalog."
+    },
+    {
+      "name": "backmarket_get_order",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "Read one order with its orderlines, addresses, delivery note link, tracking details and state."
+    },
+    {
+      "name": "backmarket_list_orders",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "List orders, newest data first, except unpaid ones."
+    },
+    {
+      "name": "backmarket_update_order_state",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Move an order's orderlines to a new state."
+    },
+    {
+      "name": "backmarket_update_orderline",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Record the IMEI and or serial number of the device sent for one orderline (orderline id from backmarket_get_order)."
+    },
+    {
+      "name": "backmarket_upload_order_invoice",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Upload the customer invoice (PDF) for an order, so the buyer can download it."
+    },
+    {
+      "name": "backmarket_get_backbox_competitors",
+      "group": "Pricing",
+      "access": "read",
+      "curated": true,
+      "summary": "For one of the seller's listings (its UUID), every competing offer on that product page in each market: is_winning, price, min_price, price_to_win (the price th"
+    },
+    {
+      "name": "backmarket_list_backbox_status",
+      "group": "Pricing",
+      "access": "read",
+      "curated": false,
+      "summary": "Backbox status of all online listings in the call's market at once: sku, product, price, quantity, buybox (true when winning), price_for_buybox (the price that "
+    },
+    {
+      "name": "backmarket_list_deliveries",
+      "group": "Shipping",
+      "access": "read",
+      "curated": true,
+      "summary": "List BackShip deliveries: order, orderlines, carrierName, trackingNumber, trackingUrl, labelUrl (the shipping label to print), datePickup, dateDelivery, hubScan"
+    },
+    {
+      "name": "backmarket_get_delivery",
+      "group": "Shipping",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one BackShip delivery with its label link, tracking and dates."
+    },
+    {
+      "name": "backmarket_get_return_label",
+      "group": "Shipping",
+      "access": "read",
+      "curated": false,
+      "summary": "Older read of one BackShip return label."
+    },
+    {
+      "name": "backmarket_get_return_shipment",
+      "group": "Shipping",
+      "access": "read",
+      "curated": false,
+      "summary": "Read one BackShip return shipment by its shipmentId (UUID) from backmarket_list_return_shipments."
+    },
+    {
+      "name": "backmarket_list_return_labels",
+      "group": "Shipping",
+      "access": "read",
+      "curated": false,
+      "summary": "Older list of BackShip return labels, with orderId, orderlineId, carrier, tracking, label link and dates."
+    },
+    {
+      "name": "backmarket_list_return_shipments",
+      "group": "Shipping",
+      "access": "read",
+      "curated": false,
+      "summary": "List BackShip return shipments (devices a buyer sends back): shipmentId, dateCreation, referenceNumber, trackingNumber, carrierName, hubScanned, datePickup."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "Paid order to accept",
+      "description": "A buyer pays for an order and its orderlines wait for you to accept or cancel them."
+    },
+    {
+      "label": "New customer care folder",
+      "description": "A buyer opens a customer care (after-sales) folder."
+    },
+    {
+      "label": "Buyback order waiting for a reply",
+      "description": "A trade-in customer or Back Market writes on a buyback order and waits for your answer."
+    },
+    {
+      "label": "New buyback order",
+      "description": "A customer sells you a device through Back Market trade-in."
+    },
+    {
+      "label": "Stock falls below a number",
+      "description": "The stock of one of your listings falls below the number you set."
+    }
+  ],
+  "fields": [
+    {
+      "label": "API token",
+      "required": true
+    },
+    {
+      "label": "Marketplace",
+      "required": false
+    },
+    {
+      "label": "Default market",
+      "required": false
+    }
+  ],
+  "docsUrl": "https://api.backmarket.dev",
+  "prompts": [
+    {
+      "prompt": "Which paid orders are waiting for me to accept?",
+      "tools": [
+        "list_orders"
+      ],
+      "answer": "8 paid orders to accept; 2 are from this morning."
+    },
+    {
+      "prompt": "Am I winning the buybox on my iPhone 13 listings?",
+      "tools": [
+        "get_backbox_competitors"
+      ],
+      "answer": "Winning on 3 of 5; you are €4 above on the 128 GB blue."
+    },
+    {
+      "prompt": "Which customer care folders need a reply?",
+      "tools": [
+        "list_care_folders"
+      ],
+      "answer": "5 open folders; 3 are about delivery."
+    },
+    {
+      "prompt": "Set stock to 12 for SKU IPH13-128-BLK.",
+      "tools": [
+        "update_listing"
+      ],
+      "answer": "Listing updated; 12 in stock."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Back Market?",
+      "a": "Yes. Awwtomation hosts a Back Market MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Back Market to Claude?",
+      "a": "Connect Back Market in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Back Market with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Back Market. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Back Market?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Will it replace my other Back Market integration?",
+      "a": "It can. Back Market allows one direct API integration per seller account at a time, so check before connecting if another tool already uses one."
+    },
+    {
+      "q": "Does it work outside Europe?",
+      "a": "Yes. Back Market runs separate platforms for Europe, the US and Asia Pacific, and Awwtomation finds the one your token belongs to."
+    }
+  ]
+}

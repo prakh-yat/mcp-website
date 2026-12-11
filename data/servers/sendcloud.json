@@ -1,0 +1,1064 @@
+{
+  "slug": "sendcloud",
+  "name": "Sendcloud",
+  "logo": "/connections/sendcloud.svg",
+  "category": "shipping",
+  "categoryLabel": "Shipping & returns",
+  "color": "#1d96ff",
+  "seoTitle": "Sendcloud MCP Server: Connect Sendcloud to Claude & ChatGPT",
+  "description": "Hosted Sendcloud MCP server for Claude and ChatGPT. Shipping labels, rates, returns, tracking, pickups and service points.",
+  "h1": "Sendcloud MCP server",
+  "tagline": "Shipments and labels across European carriers, shipping options and rates, returns, tracking, pickups, service points and orders.",
+  "heroSub": "Compare shipping options, make a label, or track a parcel, in plain words.",
+  "answer": "Yes, Sendcloud works with MCP. Connect Sendcloud to Awwtomation with a Public key and Secret key, then add https://app.awwtomation.com/mcp as a remote MCP server in your AI client and approve the consent screen. Your AI gets 132 Sendcloud tools, read-only until you allow writes.",
+  "intro": [
+    "Every current Sendcloud API call (132 tools): shipments and labels, shipping options and rates, duties and taxes, orders, returns and the return portal, tracking, pickups, service points, sender addresses, invoices, shipping rules and support tickets.",
+    "Shops that ship with Sendcloud use it to make labels and follow parcels."
+  ],
+  "connectStep": "In Sendcloud open Settings, then Integrations, and add a Sendcloud API integration. Paste its Public key and Secret key.",
+  "boundaryStep": "A new shipment or return buys a real label and charges your Sendcloud account, so writes stay off until an owner or admin turns them on.",
+  "stats": {
+    "tools": 132,
+    "read": 71,
+    "write": 61,
+    "groups": 20,
+    "triggers": 5
+  },
+  "groups": [
+    "Account",
+    "Addresses",
+    "Analytics",
+    "Billing",
+    "Checkout",
+    "Contracts",
+    "Documents",
+    "Events",
+    "Integrations",
+    "Orders",
+    "Pickups",
+    "Reporting",
+    "Returns",
+    "Service Points",
+    "Settings",
+    "Shipments",
+    "Shipping Options",
+    "Shipping Rules",
+    "Support",
+    "Tracking"
+  ],
+  "tools": [
+    {
+      "name": "sendcloud_get_auth_metadata",
+      "group": "Account",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the Sendcloud user id and integration id these API keys belong to."
+    },
+    {
+      "name": "sendcloud_get_brand",
+      "group": "Account",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one brand with its colours, logo, notification and return portal settings."
+    },
+    {
+      "name": "sendcloud_get_organization",
+      "group": "Account",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the Sendcloud organization: id, name and registration date."
+    },
+    {
+      "name": "sendcloud_get_user",
+      "group": "Account",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the Sendcloud user profile: username, company, invoice address, email, phone and the list of invoices."
+    },
+    {
+      "name": "sendcloud_list_brands",
+      "group": "Account",
+      "access": "read",
+      "curated": false,
+      "summary": "List the brands set up in Sendcloud (name, domain, colours, logo, return portal and tracking page settings)."
+    },
+    {
+      "name": "sendcloud_list_sender_addresses",
+      "group": "Addresses",
+      "access": "read",
+      "curated": true,
+      "summary": "List the sender (warehouse) addresses saved in Sendcloud."
+    },
+    {
+      "name": "sendcloud_validate_address",
+      "group": "Addresses",
+      "access": "read",
+      "curated": true,
+      "summary": "Check a delivery address for a carrier before shipping, and get suggested corrections."
+    },
+    {
+      "name": "sendcloud_create_saved_contact",
+      "group": "Addresses",
+      "access": "write",
+      "curated": false,
+      "summary": "Save a recipient as a contact for later shipments."
+    },
+    {
+      "name": "sendcloud_delete_saved_contact",
+      "group": "Addresses",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a saved contact."
+    },
+    {
+      "name": "sendcloud_get_saved_contact",
+      "group": "Addresses",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one saved contact."
+    },
+    {
+      "name": "sendcloud_get_sender_address",
+      "group": "Addresses",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one saved sender address."
+    },
+    {
+      "name": "sendcloud_list_saved_contacts",
+      "group": "Addresses",
+      "access": "read",
+      "curated": false,
+      "summary": "List saved recipient contacts, newest first."
+    },
+    {
+      "name": "sendcloud_update_saved_contact",
+      "group": "Addresses",
+      "access": "write",
+      "curated": false,
+      "summary": "Change one or more fields of a saved contact."
+    },
+    {
+      "name": "sendcloud_get_carrier_transit_times",
+      "group": "Analytics",
+      "access": "read",
+      "curated": false,
+      "summary": "Get how many days carriers took to deliver, per carrier, over a date window (default the last 90 days)."
+    },
+    {
+      "name": "sendcloud_get_shipping_option_transit_times",
+      "group": "Analytics",
+      "access": "read",
+      "curated": false,
+      "summary": "Get how many days deliveries took per shipping option over a date window (default the last 90 days)."
+    },
+    {
+      "name": "sendcloud_list_invoice_items",
+      "group": "Billing",
+      "access": "read",
+      "curated": true,
+      "summary": "List the separate charges billed to the account (labels, surcharges, insurance, refunds), newest first, invoiced and not yet invoiced."
+    },
+    {
+      "name": "sendcloud_get_invoice",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one Sendcloud invoice with totals and tax."
+    },
+    {
+      "name": "sendcloud_get_invoice_item",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one billed charge."
+    },
+    {
+      "name": "sendcloud_list_exchange_rates",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "List Sendcloud's daily exchange rates for one currency pair, newest first."
+    },
+    {
+      "name": "sendcloud_list_invoices",
+      "group": "Billing",
+      "access": "read",
+      "curated": false,
+      "summary": "List Sendcloud invoices, newest first: number, date, totals, tax and paid status."
+    },
+    {
+      "name": "sendcloud_get_checkout_delivery_options",
+      "group": "Checkout",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the delivery options a shop checkout would show for a cart (from the Dynamic Checkout setup): names, prices and delivery dates."
+    },
+    {
+      "name": "sendcloud_create_contract",
+      "group": "Contracts",
+      "access": "write",
+      "curated": false,
+      "summary": "Add your own carrier contract (account) so labels are bought on it."
+    },
+    {
+      "name": "sendcloud_delete_contract",
+      "group": "Contracts",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a carrier contract."
+    },
+    {
+      "name": "sendcloud_get_contract",
+      "group": "Contracts",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one carrier contract."
+    },
+    {
+      "name": "sendcloud_list_contract_schemas",
+      "group": "Contracts",
+      "access": "read",
+      "curated": false,
+      "summary": "List the fields each carrier needs to add your own contract (account number, user name and so on), for sendcloud_create_contract."
+    },
+    {
+      "name": "sendcloud_list_contracts",
+      "group": "Contracts",
+      "access": "read",
+      "curated": false,
+      "summary": "List carrier contracts on the account (your own carrier accounts and Sendcloud's): id, carrier, name, country, active and default flags."
+    },
+    {
+      "name": "sendcloud_update_contract",
+      "group": "Contracts",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a carrier contract: name, contract_data, active, or default for its carrier."
+    },
+    {
+      "name": "sendcloud_download_parcel_document",
+      "group": "Documents",
+      "access": "read",
+      "curated": true,
+      "summary": "Download one parcel's label or document (customs declaration, air waybill, proof of delivery)."
+    },
+    {
+      "name": "sendcloud_download_parcel_documents",
+      "group": "Documents",
+      "access": "read",
+      "curated": false,
+      "summary": "Download the same document for up to 20 parcels as one file, for printing in bulk."
+    },
+    {
+      "name": "sendcloud_create_event_connection",
+      "group": "Events",
+      "access": "write",
+      "curated": false,
+      "summary": "Add an endpoint Sendcloud sends events to: { \"type\": \"webhook\", \"configuration\": { \"url\" } } or a Klaviyo connection (then authorize it with sendcloud_start_eve"
+    },
+    {
+      "name": "sendcloud_create_event_subscription",
+      "group": "Events",
+      "access": "write",
+      "curated": false,
+      "summary": "Send an event type (parcels.event.created: each tracking event) to a connection."
+    },
+    {
+      "name": "sendcloud_delete_event_connection",
+      "group": "Events",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an event connection and every subscription on it."
+    },
+    {
+      "name": "sendcloud_delete_event_subscription",
+      "group": "Events",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an event subscription; delivery stops at once."
+    },
+    {
+      "name": "sendcloud_get_event_connection",
+      "group": "Events",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one event connection."
+    },
+    {
+      "name": "sendcloud_get_event_subscription",
+      "group": "Events",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one event subscription."
+    },
+    {
+      "name": "sendcloud_list_event_connections",
+      "group": "Events",
+      "access": "read",
+      "curated": false,
+      "summary": "List event connections: the webhook endpoints (or Klaviyo accounts) that Sendcloud sends events to."
+    },
+    {
+      "name": "sendcloud_list_event_subscriptions",
+      "group": "Events",
+      "access": "read",
+      "curated": false,
+      "summary": "List event subscriptions: which event type goes to which connection, and whether it is active."
+    },
+    {
+      "name": "sendcloud_list_events",
+      "group": "Events",
+      "access": "read",
+      "curated": false,
+      "summary": "List recent changes to shipments (create, update, delete) for the organization, with the resource id and time."
+    },
+    {
+      "name": "sendcloud_send_test_event",
+      "group": "Events",
+      "access": "write",
+      "curated": false,
+      "summary": "Send a sample event to a subscription's endpoint to check it works."
+    },
+    {
+      "name": "sendcloud_start_event_connection_authorization",
+      "group": "Events",
+      "access": "write",
+      "curated": false,
+      "summary": "Start the sign-in for a connection that needs it (such as Klaviyo): returns an authorization url for the user to open."
+    },
+    {
+      "name": "sendcloud_update_event_connection",
+      "group": "Events",
+      "access": "write",
+      "curated": false,
+      "summary": "Change an event connection's configuration (send type with configuration)."
+    },
+    {
+      "name": "sendcloud_update_event_subscription",
+      "group": "Events",
+      "access": "write",
+      "curated": false,
+      "summary": "Change an event subscription's connection, event type or active flag."
+    },
+    {
+      "name": "sendcloud_list_integrations",
+      "group": "Integrations",
+      "access": "read",
+      "curated": true,
+      "summary": "List the shop integrations connected to Sendcloud (Shopify, WooCommerce, API and others): id, type, shop name and url, service point and webhook settings, last "
+    },
+    {
+      "name": "sendcloud_create_integration_logs",
+      "group": "Integrations",
+      "access": "write",
+      "curated": false,
+      "summary": "Add an error entry to an integration's connection issue log, shown to the user in Sendcloud."
+    },
+    {
+      "name": "sendcloud_delete_integration",
+      "group": "Integrations",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a shop integration: Sendcloud stops importing its orders."
+    },
+    {
+      "name": "sendcloud_get_integration",
+      "group": "Integrations",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one integration with its shop, service point carriers, webhook and feedback settings."
+    },
+    {
+      "name": "sendcloud_get_shop_order_status_mapping",
+      "group": "Integrations",
+      "access": "read",
+      "curated": false,
+      "summary": "Get how an integration's shop order statuses map onto Sendcloud's status categories."
+    },
+    {
+      "name": "sendcloud_list_integration_logs",
+      "group": "Integrations",
+      "access": "read",
+      "curated": false,
+      "summary": "List connection errors Sendcloud hit while talking to any connected shop (url, method, response code, message)."
+    },
+    {
+      "name": "sendcloud_list_logs_for_integration",
+      "group": "Integrations",
+      "access": "read",
+      "curated": false,
+      "summary": "List connection errors for one integration."
+    },
+    {
+      "name": "sendcloud_list_shop_order_statuses",
+      "group": "Integrations",
+      "access": "read",
+      "curated": false,
+      "summary": "List a shop integration's custom order statuses (Prestashop v2), optionally in another language or with deleted ones."
+    },
+    {
+      "name": "sendcloud_set_shop_order_status_mapping",
+      "group": "Integrations",
+      "access": "write",
+      "curated": false,
+      "summary": "Create or update how an integration's shop order statuses map onto Sendcloud's status categories."
+    },
+    {
+      "name": "sendcloud_set_shop_order_statuses",
+      "group": "Integrations",
+      "access": "write",
+      "curated": false,
+      "summary": "Save a shop integration's custom order statuses, replacing what was there."
+    },
+    {
+      "name": "sendcloud_update_integration",
+      "group": "Integrations",
+      "access": "write",
+      "curated": false,
+      "summary": "Change an integration's shop name or url, service point delivery and carriers, webhook url and on/off, or feedback type."
+    },
+    {
+      "name": "sendcloud_create_label_for_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Buy the label for one imported order and wait for it (synchronous): the answer has the parcel and its document links."
+    },
+    {
+      "name": "sendcloud_create_labels_for_orders",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Buy labels for several imported orders in the background (asynchronous): orders that fail are reported, the rest get labels."
+    },
+    {
+      "name": "sendcloud_get_order",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one order with its items, addresses, customs, payment and shipping details."
+    },
+    {
+      "name": "sendcloud_list_orders",
+      "group": "Orders",
+      "access": "read",
+      "curated": true,
+      "summary": "List shop orders imported into Sendcloud: order number, status, items, addresses, payment and shipping details."
+    },
+    {
+      "name": "sendcloud_upsert_orders",
+      "group": "Orders",
+      "access": "write",
+      "curated": true,
+      "summary": "Create or update orders in an API integration, in one batch."
+    },
+    {
+      "name": "sendcloud_delete_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete an order from Sendcloud."
+    },
+    {
+      "name": "sendcloud_update_order",
+      "group": "Orders",
+      "access": "write",
+      "curated": false,
+      "summary": "Change some fields of an order (addresses, items, shipping details)."
+    },
+    {
+      "name": "sendcloud_create_pickup",
+      "group": "Pickups",
+      "access": "write",
+      "curated": true,
+      "summary": "Book a carrier to collect parcels from an address in a time slot."
+    },
+    {
+      "name": "sendcloud_list_pickups",
+      "group": "Pickups",
+      "access": "read",
+      "curated": true,
+      "summary": "List carrier pickups booked from this account, with carrier, address, time slot and status."
+    },
+    {
+      "name": "sendcloud_cancel_pickup",
+      "group": "Pickups",
+      "access": "write",
+      "curated": false,
+      "summary": "Cancel a booked pickup, if the carrier and the time left allow it."
+    },
+    {
+      "name": "sendcloud_get_pickup",
+      "group": "Pickups",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one pickup: carrier, address, time slot, items and status."
+    },
+    {
+      "name": "sendcloud_create_parcels_report",
+      "group": "Reporting",
+      "access": "write",
+      "curated": false,
+      "summary": "Start a CSV report of outgoing or incoming parcels with the chosen fields and filters."
+    },
+    {
+      "name": "sendcloud_get_parcels_report",
+      "group": "Reporting",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a parcels report's status and, when ready, its CSV download url."
+    },
+    {
+      "name": "sendcloud_cancel_return",
+      "group": "Returns",
+      "access": "write",
+      "curated": true,
+      "summary": "Ask to cancel a return, if the carrier allows it."
+    },
+    {
+      "name": "sendcloud_create_return",
+      "group": "Returns",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a return and announce it to the carrier in the background; poll sendcloud_get_return for the label."
+    },
+    {
+      "name": "sendcloud_get_return",
+      "group": "Returns",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one return: status, addresses, items, refund and the return parcel with its label and tracking."
+    },
+    {
+      "name": "sendcloud_get_shipment_return_portal_url",
+      "group": "Returns",
+      "access": "read",
+      "curated": true,
+      "summary": "Get the branded return portal link for a shipment, to send to the customer."
+    },
+    {
+      "name": "sendcloud_list_returns",
+      "group": "Returns",
+      "access": "read",
+      "curated": true,
+      "summary": "List returns made under these keys between from_date and to_date (both required, ISO 8601), with status, addresses and the return parcel."
+    },
+    {
+      "name": "sendcloud_validate_return",
+      "group": "Returns",
+      "access": "read",
+      "curated": true,
+      "summary": "Check whether a return would be accepted, with the same body as sendcloud_create_return, without creating or announcing anything."
+    },
+    {
+      "name": "sendcloud_create_return_sync",
+      "group": "Returns",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a return and wait for the carrier's label (synchronous)."
+    },
+    {
+      "name": "sendcloud_get_return_portal_settings",
+      "group": "Returns",
+      "access": "read",
+      "curated": false,
+      "summary": "Get a brand's return portal settings: return reasons, delivery options, refund options, carriers and branding."
+    },
+    {
+      "name": "sendcloud_list_service_points",
+      "group": "Service Points",
+      "access": "read",
+      "curated": true,
+      "summary": "Find carrier service points (parcel shops, lockers, post offices) near an address or coordinates in a country: id, carrier, name, address, distance, opening hou"
+    },
+    {
+      "name": "sendcloud_check_service_point_availability",
+      "group": "Service Points",
+      "access": "read",
+      "curated": false,
+      "summary": "Check whether a service point can take parcels right now."
+    },
+    {
+      "name": "sendcloud_get_service_point",
+      "group": "Service Points",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one service point: carrier, address, opening hours and requirements (such as a required post number)."
+    },
+    {
+      "name": "sendcloud_list_service_point_carriers",
+      "group": "Service Points",
+      "access": "read",
+      "curated": false,
+      "summary": "List the carriers enabled for service point delivery on this integration."
+    },
+    {
+      "name": "sendcloud_create_cut_off_time",
+      "group": "Settings",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a cut-off schedule for a shipping option: a time per weekday (HH:MM, warehouse time zone; null means no shipping that day) and an optional active period."
+    },
+    {
+      "name": "sendcloud_get_cut_off_time",
+      "group": "Settings",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one cut-off schedule."
+    },
+    {
+      "name": "sendcloud_get_shipping_defaults",
+      "group": "Settings",
+      "access": "read",
+      "curated": false,
+      "summary": "Get the account's shipping defaults: default weight, shipping method, insurance, customs and label options."
+    },
+    {
+      "name": "sendcloud_list_cut_off_times",
+      "group": "Settings",
+      "access": "read",
+      "curated": false,
+      "summary": "List cut-off schedules (the latest time per weekday a shipping option still ships the same day)."
+    },
+    {
+      "name": "sendcloud_update_cut_off_time",
+      "group": "Settings",
+      "access": "write",
+      "curated": false,
+      "summary": "Change the times or the active period of a cut-off schedule."
+    },
+    {
+      "name": "sendcloud_update_shipping_defaults",
+      "group": "Settings",
+      "access": "write",
+      "curated": false,
+      "summary": "Change the account's shipping defaults."
+    },
+    {
+      "name": "sendcloud_announce_shipment",
+      "group": "Shipments",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a shipment and announce it to the carrier now, waiting for the label (synchronous)."
+    },
+    {
+      "name": "sendcloud_cancel_shipment",
+      "group": "Shipments",
+      "access": "write",
+      "curated": true,
+      "summary": "Cancel an announced shipment, if the carrier allows it."
+    },
+    {
+      "name": "sendcloud_create_shipment",
+      "group": "Shipments",
+      "access": "write",
+      "curated": true,
+      "summary": "Create a shipment and announce it in the background (asynchronous): returns the shipment id at once, then poll sendcloud_get_shipment for the labels."
+    },
+    {
+      "name": "sendcloud_get_shipment",
+      "group": "Shipments",
+      "access": "read",
+      "curated": true,
+      "summary": "Get one shipment: addresses, ship_with, and per parcel the status, tracking number and url, label and document links."
+    },
+    {
+      "name": "sendcloud_list_shipments",
+      "group": "Shipments",
+      "access": "read",
+      "curated": true,
+      "summary": "List shipments made or imported under these keys, newest first, with each parcel's status, tracking number and documents."
+    },
+    {
+      "name": "sendcloud_announce_shipment_with_rules",
+      "group": "Shipments",
+      "access": "write",
+      "curated": false,
+      "summary": "Create and announce a shipment now, letting the account's shipping rules and defaults fill in the carrier, weight or customs (synchronous)."
+    },
+    {
+      "name": "sendcloud_create_shipment_with_rules",
+      "group": "Shipments",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a shipment with shipping rules and defaults applied, announced in the background (asynchronous); poll sendcloud_get_shipment for labels."
+    },
+    {
+      "name": "sendcloud_finalize_deutsche_post_order",
+      "group": "Shipments",
+      "access": "write",
+      "curated": false,
+      "summary": "Close the current Deutsche Post International box and create its air waybill documents for every parcel in it."
+    },
+    {
+      "name": "sendcloud_update_parcel",
+      "group": "Shipments",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a parcel that has no label yet (or failed at the carrier), or ask for its label."
+    },
+    {
+      "name": "sendcloud_upload_customs_document",
+      "group": "Shipments",
+      "access": "write",
+      "curated": false,
+      "summary": "Upload a PDF customs document (commercial invoice, certificate of origin) to attach to international shipments."
+    },
+    {
+      "name": "sendcloud_calculate_duties_and_taxes",
+      "group": "Shipping Options",
+      "access": "read",
+      "curated": true,
+      "summary": "Estimate import duties and taxes for an international shipment from its origin, destination, items (HS code, value, origin country) and shipping cost."
+    },
+    {
+      "name": "sendcloud_list_shipping_options",
+      "group": "Shipping Options",
+      "access": "read",
+      "curated": true,
+      "summary": "Find the shipping options (carrier and service, as a shipping_option_code) that can carry a shipment, with prices when calculate_quotes is true."
+    },
+    {
+      "name": "sendcloud_convert_shipping_methods_to_options",
+      "group": "Shipping Options",
+      "access": "read",
+      "curated": false,
+      "summary": "Translate old v2 shipping method ids into v3 shipping options and their shipping_option_code."
+    },
+    {
+      "name": "sendcloud_get_shipping_method",
+      "group": "Shipping Options",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one v2 shipping method with its carrier, weight range and per-country prices."
+    },
+    {
+      "name": "sendcloud_list_shipping_methods",
+      "group": "Shipping Options",
+      "access": "read",
+      "curated": false,
+      "summary": "List v2 shipping methods (id, name, carrier, weight range, prices per country)."
+    },
+    {
+      "name": "sendcloud_create_shipping_rule",
+      "group": "Shipping Rules",
+      "access": "write",
+      "curated": false,
+      "summary": "Create a shipping rule: when a shipment matches criteria (conditions), apply actions (for example pick a shipping option)."
+    },
+    {
+      "name": "sendcloud_delete_shipping_rule",
+      "group": "Shipping Rules",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a shipping rule; it stops applying to new shipments at once."
+    },
+    {
+      "name": "sendcloud_get_shipping_rule",
+      "group": "Shipping Rules",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one shipping rule with its conditions and actions."
+    },
+    {
+      "name": "sendcloud_get_shipping_rule_action",
+      "group": "Shipping Rules",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one shipping rule action with every value it accepts."
+    },
+    {
+      "name": "sendcloud_get_shipping_rule_condition",
+      "group": "Shipping Rules",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one condition property with every value it accepts."
+    },
+    {
+      "name": "sendcloud_list_shipping_rule_actions",
+      "group": "Shipping Rules",
+      "access": "read",
+      "curated": false,
+      "summary": "List the actions a shipping rule can apply (without their allowed values)."
+    },
+    {
+      "name": "sendcloud_list_shipping_rule_conditions",
+      "group": "Shipping Rules",
+      "access": "read",
+      "curated": false,
+      "summary": "List the properties and operators shipping rule conditions can combine (without their allowed values)."
+    },
+    {
+      "name": "sendcloud_list_shipping_rule_operators",
+      "group": "Shipping Rules",
+      "access": "read",
+      "curated": false,
+      "summary": "List the operators a rule condition can use to compare a property with a value."
+    },
+    {
+      "name": "sendcloud_list_shipping_rules",
+      "group": "Shipping Rules",
+      "access": "read",
+      "curated": false,
+      "summary": "List the shipping rules, in the order they run: name, active flag, conditions and actions."
+    },
+    {
+      "name": "sendcloud_reorder_shipping_rules",
+      "group": "Shipping Rules",
+      "access": "write",
+      "curated": false,
+      "summary": "Set the order the shipping rules run in."
+    },
+    {
+      "name": "sendcloud_update_shipping_rule",
+      "group": "Shipping Rules",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a shipping rule's name, active flag, criteria or actions."
+    },
+    {
+      "name": "sendcloud_list_support_tickets",
+      "group": "Support",
+      "access": "read",
+      "curated": true,
+      "summary": "List support tickets (claims) with status, type, parcel and carrier."
+    },
+    {
+      "name": "sendcloud_answer_requested_ticket_data",
+      "group": "Support",
+      "access": "write",
+      "curated": false,
+      "summary": "Answer a support request on an open ticket: request_id with a comment, file tokens from sendcloud_upload_support_file, or sales data."
+    },
+    {
+      "name": "sendcloud_create_address_change_ticket",
+      "group": "Support",
+      "access": "write",
+      "curated": false,
+      "summary": "Ask the carrier, through Sendcloud support, to change the delivery address of a parcel on its way."
+    },
+    {
+      "name": "sendcloud_create_carrier_support_contact",
+      "group": "Support",
+      "access": "write",
+      "curated": false,
+      "summary": "Add the carrier email Sendcloud forwards claims to for parcels on your own contract."
+    },
+    {
+      "name": "sendcloud_create_damage_ticket",
+      "group": "Support",
+      "access": "write",
+      "curated": false,
+      "summary": "Open a claim for a damaged parcel, with photos and invoices."
+    },
+    {
+      "name": "sendcloud_create_delay_ticket",
+      "group": "Support",
+      "access": "write",
+      "curated": false,
+      "summary": "Open a ticket for a delayed parcel."
+    },
+    {
+      "name": "sendcloud_create_late_delivery_ticket",
+      "group": "Support",
+      "access": "write",
+      "curated": false,
+      "summary": "Open a ticket for a late delivery."
+    },
+    {
+      "name": "sendcloud_create_lost_parcel_ticket",
+      "group": "Support",
+      "access": "write",
+      "curated": false,
+      "summary": "Open a claim for a lost parcel, with its value, description and invoices."
+    },
+    {
+      "name": "sendcloud_create_not_received_ticket",
+      "group": "Support",
+      "access": "write",
+      "curated": false,
+      "summary": "Open a claim for a parcel marked delivered that the customer did not receive."
+    },
+    {
+      "name": "sendcloud_create_other_ticket",
+      "group": "Support",
+      "access": "write",
+      "curated": false,
+      "summary": "Open a support ticket for any other parcel problem (an empty parcel, a missing product)."
+    },
+    {
+      "name": "sendcloud_create_unjust_return_ticket",
+      "group": "Support",
+      "access": "write",
+      "curated": false,
+      "summary": "Open a ticket for a parcel the carrier returned to sender without good reason."
+    },
+    {
+      "name": "sendcloud_delete_carrier_support_contact",
+      "group": "Support",
+      "access": "write",
+      "curated": false,
+      "summary": "Delete a carrier support contact."
+    },
+    {
+      "name": "sendcloud_generate_claim_letter",
+      "group": "Support",
+      "access": "write",
+      "curated": false,
+      "summary": "Generate a claim letter PDF for a parcel (damaged, lost, unjust return or not received) from the items given."
+    },
+    {
+      "name": "sendcloud_generate_sales_invoice",
+      "group": "Support",
+      "access": "write",
+      "curated": false,
+      "summary": "Generate a sales invoice PDF for a parcel from the items, currency and tax rate given, for a claim."
+    },
+    {
+      "name": "sendcloud_get_support_ticket",
+      "group": "Support",
+      "access": "read",
+      "curated": false,
+      "summary": "Get one support ticket with its status, messages and what is still needed."
+    },
+    {
+      "name": "sendcloud_list_carrier_support_contacts",
+      "group": "Support",
+      "access": "read",
+      "curated": false,
+      "summary": "List carrier support contacts: the carrier email Sendcloud forwards claims to for parcels on your own contract."
+    },
+    {
+      "name": "sendcloud_list_requested_ticket_data",
+      "group": "Support",
+      "access": "read",
+      "curated": false,
+      "summary": "List what support is waiting for on open tickets (documents, photos, text or sales data), with each request id."
+    },
+    {
+      "name": "sendcloud_update_carrier_support_contact",
+      "group": "Support",
+      "access": "write",
+      "curated": false,
+      "summary": "Change a carrier support contact's email or language."
+    },
+    {
+      "name": "sendcloud_upload_support_file",
+      "group": "Support",
+      "access": "write",
+      "curated": false,
+      "summary": "Upload a photo or document for a support ticket."
+    },
+    {
+      "name": "sendcloud_get_tracking",
+      "group": "Tracking",
+      "access": "read",
+      "curated": true,
+      "summary": "Get a parcel's current status and tracking events by tracking number: carrier, expected delivery, and each event with time, location and status."
+    },
+    {
+      "name": "sendcloud_list_parcel_statuses",
+      "group": "Tracking",
+      "access": "read",
+      "curated": true,
+      "summary": "List every parcel status (id and message), the values for the parcel_status filter on sendcloud_list_shipments."
+    },
+    {
+      "name": "sendcloud_register_external_parcel",
+      "group": "Tracking",
+      "access": "write",
+      "curated": false,
+      "summary": "Register a parcel shipped outside Sendcloud (its own tracking number and carrier) so Sendcloud tracks it and sends its tracking emails."
+    }
+  ],
+  "triggers": [
+    {
+      "label": "New shipment",
+      "description": "A new shipment or label appears in Sendcloud."
+    },
+    {
+      "label": "New shop order",
+      "description": "A new order is imported into Sendcloud from a connected shop."
+    },
+    {
+      "label": "New return",
+      "description": "A customer return is created in Sendcloud."
+    },
+    {
+      "label": "Pickup booked",
+      "description": "A carrier pickup is booked from this account."
+    },
+    {
+      "label": "Support ticket opened or updated",
+      "description": "A support ticket or claim is opened or changes status."
+    }
+  ],
+  "fields": [
+    {
+      "label": "Public key",
+      "required": true
+    },
+    {
+      "label": "Secret key",
+      "required": true
+    }
+  ],
+  "docsUrl": "https://sendcloud.dev",
+  "prompts": [
+    {
+      "prompt": "What are the cheapest ways to ship a 2 kg parcel to Paris?",
+      "tools": [
+        "list_shipping_options"
+      ],
+      "answer": "Colissimo at €7.90 or DPD at €8.40, both 2 to 3 days."
+    },
+    {
+      "prompt": "Where is the parcel for order 1042?",
+      "tools": [
+        "get_tracking"
+      ],
+      "answer": "Out for delivery with PostNL, due today."
+    },
+    {
+      "prompt": "Which returns came in this week?",
+      "tools": [
+        "list_returns"
+      ],
+      "answer": "11 returns; 8 have arrived back."
+    },
+    {
+      "prompt": "Find service points near 1012 AB Amsterdam.",
+      "tools": [
+        "list_service_points"
+      ],
+      "answer": "6 service points within 1 km; the nearest is 200 m away."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there an MCP server for Sendcloud?",
+      "a": "Yes. Awwtomation hosts a Sendcloud MCP server, so there is nothing to install or keep running. Add Awwtomation to your AI client once and sign in."
+    },
+    {
+      "q": "How do I connect Sendcloud to Claude?",
+      "a": "Connect Sendcloud in Awwtomation, then add Awwtomation as a custom connector in Claude and approve access when it asks. Claude Code users can run one claude mcp add command instead."
+    },
+    {
+      "q": "Can I use Sendcloud with ChatGPT?",
+      "a": "Yes. In ChatGPT on the web, open Plugins and add Awwtomation as a custom MCP server, then sign in and tick Sendcloud. OpenAI lists this for Business, Enterprise and Edu, and for Pro with read and fetch only. It also works in Cursor, Windsurf, Codex and other MCP clients."
+    },
+    {
+      "q": "Can the AI change data in Sendcloud?",
+      "a": "Only if you allow it. Every connection starts read-only, and an owner or admin decides whether it may write."
+    },
+    {
+      "q": "Can I test without paying for labels?",
+      "a": "Yes. Sendcloud's test shipping methods make labels that cost nothing, and the AI can use them when you ask for a test."
+    },
+    {
+      "q": "Which Sendcloud plan do I need?",
+      "a": "API keys work on Sendcloud's plans, but some features, such as the return portal or pickups, depend on your plan. Awwtomation says so when Sendcloud refuses one."
+    }
+  ]
+}
