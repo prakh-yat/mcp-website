@@ -181,7 +181,7 @@ You can get an MCP server four ways: use the vendor's own, build one with an off
 
 <aside class="pick" aria-label="Pay-per-call marketplace: Delegate">
 <p class="pick__label">Pay-per-call marketplace</p>
-<p class="pick__name"><a href="https://dlgt.io/">Delegate</a><span>dlgt.io</span></p>
+<p class="pick__name"><a target="_blank" rel="noopener" href="https://dlgt.io/">Delegate</a><span>dlgt.io</span></p>
 <p>Delegate is a marketplace where AI agents pay per call for over a thousand APIs, tools and data sources, reached over MCP by any MCP-capable agent. Providers pass a KYB-type check, and listings are benchmarked continuously against delivered results, with rank coming from verified outcomes and no paid placement.</p>
 <dl>
 <div><dt>Best for</dt><dd>Agents that need paid data and tools from several providers, with a quote before each job.</dd></div>

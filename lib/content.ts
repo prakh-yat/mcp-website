@@ -68,6 +68,9 @@ function load(kind: string, file: string): Doc {
     return `<h${depth} id="${id}">${text}</h${depth}>`;
   };
   const html = (marked.parse(body, { renderer, async: false }) as string)
+    // Outside links are nofollow by default. A link written in raw HTML with its own
+    // rel before href (e.g. <a target="_blank" rel="noopener" href="...">) is left as
+    // written, which is how an agreed followed link is published.
     .replace(/<a href="(https?:\/\/)/g, '<a rel="nofollow noopener noreferrer" target="_blank" href="$1')
     .replace(/<table>/g, '<div class="prose-table" role="region" aria-label="Table" tabindex="0"><table>')
     .replace(/<\/table>/g, "</table></div>")
