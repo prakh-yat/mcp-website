@@ -119,6 +119,10 @@ export function Footer({ locale = "en" }: { locale?: "en" | "ja" }) {
         <div className="ftr__brand">
           <Logo />
           <p>{ja ? "ClaudeやChatGPT、Cursorなどのクライアントから、ビジネスツールを安全に使えるようにするホスト型MCPサーバーです。" : "Hosted MCP servers that connect your business tools to Claude, ChatGPT, Cursor and other AI clients."}</p>
+          <p className="cfs-badge cfs-badge--footer">
+            <img src="/badges/claude-for-startups.png" alt="Claude for Startups" width={112} height={55} loading="lazy" decoding="async" />
+            <span>{ja ? "Claude for Startups 参加企業" : "Part of Claude for Startups"}</span>
+          </p>
         </div>
         {cols.map((c) => (
           <div key={c.h}>

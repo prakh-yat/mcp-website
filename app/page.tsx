@@ -231,6 +231,10 @@ export default function Home() {
       {/* Hero: awwtomation's own pattern, a coloured ground with the grid, the promise on the left and the product at work on the right */}
       <section className="hero hero--grid hero--brand wrap" data-tone="sky" aria-labelledby="hero-title">
         <div className="hero--brand__copy" data-enter="">
+          <p className="cfs-badge">
+            <img src="/badges/claude-for-startups.png" alt="Claude for Startups" width={128} height={63} decoding="async" />
+            <span>Awwtomation is part of Claude for Startups</span>
+          </p>
           <h1 className="h-hero" id="hero-title">
             Hosted MCP servers for your business tools
           </h1>
