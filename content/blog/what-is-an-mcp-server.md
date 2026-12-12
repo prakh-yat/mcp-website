@@ -7,7 +7,7 @@ category: "MCP basics"
 primary_keyword: "what is an mcp server"
 secondary_keywords: ["mcp server meaning", "mcp server example", "how do mcp servers work", "mcp server examples", "what does an mcp server do"]
 date: "2026-12-06"
-updated: "2026-12-08"
+updated: "2026-12-12"
 summary: "An MCP server is a program that exposes one system, such as Shopify, GitHub or a folder of files, to AI apps through the Model Context Protocol. It lists the tools, resources and prompts it offers, runs a tool when the AI calls it, and returns the result, usually by calling that system's own API."
 faq:
   - q: "What is an MCP server in simple terms?"
@@ -172,11 +172,23 @@ The biggest misconception is that a connected server lets the AI do anything, wh
 
 ## How to get an MCP server
 
-You can get an MCP server three ways: use the vendor's own, build one with an official SDK, or use a hosted provider.
+You can get an MCP server four ways: use the vendor's own, build one with an official SDK, use a hosted provider, or have your agent call paid tools through a marketplace.
 
 - **Use the vendor's server.** Search the product's docs for "MCP". This suits one product you use heavily.
 - **Build your own.** This suits internal systems. Tier 1 SDKs cover TypeScript, Python, C#, Go, Rust and Ruby, and the MCP Inspector helps you test. You own hosting, sign-in and upkeep.
 - **Use a hosted provider.** This suits teams that need several business tools without running servers.
+- **Use a pay-per-call marketplace.** This suits agents that need paid data and tools from several providers, without a subscription to each.
+
+<aside class="pick" aria-label="Pay-per-call marketplace: Delegate">
+<p class="pick__label">Pay-per-call marketplace</p>
+<p class="pick__name"><a href="https://dlgt.io/">Delegate</a><span>dlgt.io</span></p>
+<p>Delegate is a marketplace where AI agents pay per call for over a thousand APIs, tools and data sources, reached over MCP by any MCP-capable agent. Providers pass a KYB-type check, and listings are benchmarked continuously against delivered results, with rank coming from verified outcomes and no paid placement.</p>
+<dl>
+<div><dt>Best for</dt><dd>Agents that need paid data and tools from several providers, with a quote before each job.</dd></div>
+<div><dt>Pricing</dt><dd>No subscription. Each job is quoted before it runs and billed per result.</dd></div>
+<div><dt>Limitation</dt><dd>Delegate lists paid services an agent calls, not open source servers to install yourself.</dd></div>
+</dl>
+</aside>
 
 Before you connect any server, ask five questions:
 
