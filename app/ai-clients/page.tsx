@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Btn, Close, Crumbs, Faq, Head, JsonLd, Mark, StartBtn } from "@/components/ui";
 import { aiClients } from "@/lib/data";
-import { abs, crumbsLd, faqLd, meta } from "@/lib/seo";
+import { crumbsLd, faqLd, guideDirectoryLd, meta } from "@/lib/seo";
 import { MCP_URL } from "@/lib/site";
 
 export const metadata = meta({
@@ -9,6 +9,8 @@ export const metadata = meta({
   description: "Compare MCP clients for chat and coding, including Claude, ChatGPT, Cursor and Codex. Find setup steps, OAuth instructions and remote MCP compatibility.",
   path: "/ai-clients/"
 });
+
+const GUIDE = "Which MCP client fits your work?";
 
 const GROUPS: { id: string; title: string; sub: string }[] = [
   { id: "desktop", title: "Chat assistants", sub: "For reports, questions and everyday work with your data." },
@@ -35,7 +37,9 @@ export default function ClientsHub() {
       <JsonLd data={[
         crumbsLd([{ name: "Home", path: "/" }, { name: "AI clients", path: "/ai-clients/" }]),
         faqLd(FAQ),
-        { "@context": "https://schema.org", "@type": "ItemList", name: "MCP client setup guides", itemListElement: all.map((client, index) => ({ "@type": "ListItem", position: index + 1, name: client.name, url: abs(`/ai-clients/${client.slug}/`) })) }
+        ...guideDirectoryLd("/ai-clients/", "MCP client setup guides",
+          groups.flatMap(g => g.items.map(c => ({ name: c.name, path: `/ai-clients/${c.slug}/` }))),
+          GUIDE, "pick-client")
       ]} />
 
       <section className="hero hero--grid wrap" data-tone="lavender" aria-labelledby="hero-title">
@@ -85,18 +89,19 @@ export default function ClientsHub() {
       </section>
 
       <section className="sec wrap" data-tone="fog" aria-labelledby="pick-client">
-        <div className="split split--aside split--top">
-          <Head id="pick-client" title="Which MCP client fits your work?" />
+        <article className="split split--aside split--top" aria-labelledby="pick-client">
+          <Head id="pick-client" title={GUIDE} />
           <div className="prose">
             <p>Start with the app where you already do the work. Check three things before connecting it: support for a remote HTTP server, OAuth sign-in, and whether your account or workspace lets you add a custom server.</p>
             <ul>
               <li><strong>Reports and business questions.</strong> Use <Link href="/ai-clients/claude-web/">Claude on the web</Link> for a browser-based setup, <Link href="/ai-clients/claude-desktop/">Claude Desktop</Link> for the desktop app, or <Link href="/ai-clients/chatgpt/">ChatGPT</Link> if your plan and workspace allow custom MCP.</li>
               <li><strong>Coding and troubleshooting.</strong> Use <Link href="/ai-clients/cursor/">Cursor</Link> for editor settings, <Link href="/ai-clients/claude-code/">Claude Code</Link> for a terminal setup, or <Link href="/ai-clients/codex/">Codex</Link> for a CLI or IDE workflow.</li>
+              <li><strong>Other clients.</strong> Check the specific app before you connect. The <Link href="/ai-clients/meta-muse/">Muse Code setup guide</Link> distinguishes the coding tool from the consumer app. Check <Link href="/ai-clients/openai-dots/">OpenAI Dots compatibility</Link> or the <Link href="/ai-clients/zcode/">ZCode setup steps</Link> for those clients.</li>
               <li><strong>A first connection.</strong> Connect one business tool in Awwtomation, add <code>{MCP_URL}</code> to your client and approve access. Ask the client to list the connections it can see before trying a report or an action.</li>
             </ul>
             <p>For instructions that start with a specific app, such as Shopify or Google Analytics, <Link href="/setup-guides/">browse the tool setup guides</Link>.</p>
           </div>
-        </div>
+        </article>
       </section>
 
       <Faq items={FAQ} title="MCP client questions" tone="paper" />

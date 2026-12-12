@@ -37,7 +37,10 @@ export default async function GuidePage({ params }: P) {
   const path = `/mcp-servers/${g.server}/${g.client}/`;
   const first = g.prompts.find((p) => p.role === "first_check") || g.prompts[0];
   const rest = g.prompts.filter((p) => p !== first);
-  const siblings = guides().filter((x) => (x.server === g.server || x.client === g.client) && !(x.server === g.server && x.client === g.client)).slice(0, 6);
+  const sameServer = guides().filter(x => x.server === g.server && x.client !== g.client);
+  const sameClient = guides().filter(x => x.client === g.client);
+  const start = sameClient.findIndex(x => x.server === g.server);
+  const siblings = [...sameServer, ...sameClient.slice(start + 1), ...sameClient.slice(0, start)].slice(0, 6);
   const fixes = g.troubleshooting.map((t) => {
     const i = t.indexOf(": ");
     return i > 0 ? { q: t.slice(0, i), a: t.slice(i + 2) } : { q: t, a: "" };

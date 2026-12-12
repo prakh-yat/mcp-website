@@ -18,11 +18,10 @@ const wordmark = (slug: string) => {
 };
 
 export const metadata = meta({
-  title: "Hosted MCP Servers for Business Tools | Claude, ChatGPT, Cursor",
+  title: "Hosted MCP Servers for 400+ Business Tools",
   description:
-    "Connect Shopify, HubSpot, Google Analytics, Stripe and 400+ business tools to Claude, ChatGPT and Cursor with one hosted MCP URL. Read-only by default, free plan.",
-  path: "/",
-  noTitleSuffix: true
+    "Connect Shopify, HubSpot, Stripe and 400+ tools to Claude, ChatGPT or Cursor with one hosted MCP URL. Start free with two read-only connections.",
+  path: "/"
 });
 
 const FAQ = [

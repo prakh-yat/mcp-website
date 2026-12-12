@@ -1,4 +1,5 @@
 import { aiClients, servers, stacks } from "@/lib/data";
+import { PRICING_PLANS } from "@/lib/pricing";
 import { docs } from "@/lib/content";
 import { abs } from "@/lib/seo";
 import { JA_NAME, jaServer, jaServerSlugs } from "@/lib/i18n/ja/data";
@@ -12,7 +13,7 @@ export function GET() {
     "> Hosted MCP servers for business tools. Connect a provider account once, then use it from Claude, ChatGPT, Cursor and other remote MCP clients with OAuth sign-in. Connections start read-only, tool calls are never metered, and there is a free plan.",
     "",
     "## Key pages",
-    `- [Pricing](${abs("/pricing/")}): Free, Starter, Studio, Legendary and Enterprise plans, priced on workspaces and connections.`,
+    `- [Pricing](${abs("/pricing/")}): ${PRICING_PLANS.map(p => p.title).join(", ")} plans, priced on workspaces and connections.`,
     `- [MCP servers](${abs("/mcp-servers/")}): every hosted server, with its tools.`,
     `- [AI clients](${abs("/ai-clients/")}): the MCP clients Awwtomation works with.`,
     `- [FAQ](${abs("/faq/")}): setup, security, clients and plans.`,
@@ -40,7 +41,7 @@ export function GET() {
     `- [Awwtomation（日本語）](${abs("/jp/")}): 業務ツールのためのホスト型MCPサーバー。`,
     `- [MCPサーバーとは](${abs("/jp/mcp-server/")}): ローカル型とホスト型の違いと、使い方。`,
     `- [MCP連携一覧](${abs("/jp/mcp-integration/")}): 400以上のツールのMCPサーバー。`,
-    `- [料金プラン](${abs("/jp/mcp-pricing/")}): Free・Starter・Studio・Scale・Enterprise。`,
+    `- [料金プラン](${abs("/jp/mcp-pricing/")}): ${PRICING_PLANS.map(p => p.title).join("・")}。`,
     `- [ClaudeでMCPを使う](${abs("/jp/claude-mcp/")}): Claudeへのカスタムコネクタの追加手順。`,
     `- [ChatGPTでMCPを使う](${abs("/jp/chatgpt-mcp/")}): ChatGPTへのカスタムMCPサーバーの追加手順。`,
     ...jaServerSlugs().map((slug) => `- [${JA_NAME[slug] || servers().find((x) => x.slug === slug)?.name || slug} MCPサーバー](${abs(jaConnectorPath(slug))}): ${jaServer(slug)?.tagline || ""}`),

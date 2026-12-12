@@ -1,19 +1,13 @@
 import type { Server, ServerSummary } from "./data";
 import { MCP_URL } from "./site";
 
-/**
- * Search copy for an MCP server page. "{Tool} MCP server" is every page's main
- * phrase: it opens the title, the H1, the description and the first answer.
- * The AI clients follow it, as many as fit in a title Google shows whole.
- */
-
 const TITLE_MAX = 60;
 
-/** "Shopify MCP Server for Claude, ChatGPT, Codex & Cursor", shortened to fit 60 characters. */
-export function serverTitle(name: string): string {
+/** Prefer editorial titles. Replace the imported "Connect X" templates that repeat the tool or brand. */
+export function serverTitle({ name, seoTitle }: Pick<Server, "name" | "seoTitle">): string {
+  if (seoTitle && seoTitle.length <= TITLE_MAX && !/(^|: )Connect /i.test(seoTitle)) return seoTitle;
   const options = [
-    `${name} MCP Server for Claude, ChatGPT, Codex & Cursor`,
-    `${name} MCP Server for Claude, ChatGPT & Codex`,
+    `${name} MCP Server for Claude, ChatGPT & Cursor`,
     `${name} MCP Server for Claude & ChatGPT`
   ];
   return options.find((t) => t.length <= TITLE_MAX) ?? `${name} MCP Server`;
@@ -67,11 +61,11 @@ export function setupSteps(s: Server): { title: string; text: string; code?: { l
  */
 export function extraFaq(s: Server): { q: string; a: string }[] {
   const have = s.faq.map((f) => f.q.toLowerCase()).join("\n");
-  const curated = s.tools.filter((t) => t.curated).length;
   const out: { q: string; a: string }[] = [];
+  const { read, write, triggers } = s.stats;
   out.push({
     q: `How many tools does the ${s.name} MCP server have?`,
-    a: `${s.stats.tools} tools: ${s.stats.read} that read and ${s.stats.write} that write${s.stats.triggers ? `, plus ${s.stats.triggers} triggers` : ""}. Write tools stay off until an owner or admin allows writes on the connection.`
+    a: `The ${s.name} server supports ${read} read operations${write ? ` and ${write} write operations` : ""}${triggers ? `, plus ${triggers} triggers` : ""}. ${write ? "Writes stay off until an owner or admin enables them." : "This connection is read-only."}`
   });
   out.push({
     q: `Which AI clients work with the ${s.name} MCP server?`,
@@ -80,7 +74,7 @@ export function extraFaq(s: Server): { q: string; a: string }[] {
   if (!/\bfree\b|plan do i need/.test(have)) {
     out.push({
       q: `Is the ${s.name} MCP server free?`,
-      a: `Yes, to start. The free Common plan connects ${s.name} with ${curated ? `its ${curated} curated` : "its"} read-only tools. The full catalog of ${s.stats.tools} tools, including writes, comes with the Rare plan and above.`
+      a: `Yes, to start. The free Common plan includes a selection of read-only tools for ${s.name}. The Rare plan and above include the full catalog${write ? " and optional write access" : ""}.`
     });
   }
   if (!/need/.test(have) && s.fields.length) {

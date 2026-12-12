@@ -6,9 +6,9 @@ import { SITE_NAME } from "@/lib/site";
 import { abs, crumbsLd, faqLd, meta } from "@/lib/seo";
 
 export const metadata = meta({
-  title: "Awwtomation Pricing: Hosted MCP Server Plans and Limits",
+  title: "MCP Server Pricing and Plan Limits",
   description:
-    "Compare Awwtomation plans for hosted MCP servers: workspace, connection and team limits on Free, Starter, Studio, Legendary and Enterprise. 14-day trial, no card.",
+    "Compare Awwtomation plans by connections, workspaces, team size and access controls. Start free with two read-only connections.",
   path: "/pricing/"
 });
 

@@ -1,3 +1,4 @@
+import { organization, socialImage } from "@/lib/seo";
 import { NOINDEX } from "@/lib/site";
 import type { Metadata, Viewport } from "next";
 import { Archivo, Figtree, Geist_Mono, Noto_Sans_JP } from "next/font/google";
@@ -27,8 +28,8 @@ export const metadata: Metadata = {
   title: { default: title, template: "%s | Awwtomation" },
   description,
   applicationName: SITE_NAME,
-  openGraph: { title, description, url: SITE_URL, siteName: SITE_NAME, type: "website" },
-  twitter: { card: "summary_large_image", title, description },
+  openGraph: { title, description, url: SITE_URL, siteName: SITE_NAME, type: "website", images: [socialImage] },
+  twitter: { card: "summary_large_image", title, description, images: [socialImage] },
   robots: NOINDEX ? { index: false, follow: false, googleBot: { index: false, follow: false } } : { index: true, follow: true }
 };
 export const viewport: Viewport = { themeColor: "#ffffff" };
@@ -42,8 +43,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <JsonLd
           data={[
-            { "@context": "https://schema.org", "@type": "Organization", name: "Awwtomation", url: SITE_URL, logo: `${SITE_URL}/full-logo.svg` },
-            { "@context": "https://schema.org", "@type": "WebSite", name: SITE_NAME, url: SITE_URL }
+            { "@context": "https://schema.org", ...organization },
+            {
+              "@context": "https://schema.org", "@type": "WebSite", "@id": `${SITE_URL}/#website`,
+              name: "Awwtomation", alternateName: SITE_NAME, url: SITE_URL,
+              publisher: { "@id": organization["@id"] }
+            }
           ]}
         />
         <Header menus={menus()} menusJa={menusJa()} />

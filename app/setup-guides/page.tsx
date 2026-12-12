@@ -2,9 +2,11 @@ import Link from "next/link";
 import { Close, Crumbs, JsonLd, Mark, Head } from "@/components/ui";
 import { Tabs } from "@/components/interactive";
 import { aiClient, aiClients, guides } from "@/lib/data";
-import { crumbsLd, meta } from "@/lib/seo";
+import { crumbsLd, guideDirectoryLd, meta } from "@/lib/seo";
 
-export const metadata = meta({ title: "MCP Setup Guides: Connect Tools to Claude & ChatGPT", description: "Step-by-step guides to connect HubSpot, Shopify, Stripe, GA4, Klaviyo, QuickBooks and more to Claude, ChatGPT and Claude Code over MCP.", path: "/setup-guides/" });
+export const metadata = meta({ title: "MCP Setup Guides for Claude and ChatGPT", description: "Step-by-step guides to connect HubSpot, Shopify, Stripe, GA4, Klaviyo, QuickBooks and more to Claude, ChatGPT and Claude Code over MCP.", path: "/setup-guides/" });
+
+const GUIDE = "How to verify your first MCP connection";
 
 const CLIENT_PAGE: Record<string, string> = { claude: "claude-desktop", chatgpt: "chatgpt", "claude-code": "claude-code" };
 
@@ -14,7 +16,12 @@ export default function SetupGuides() {
 
   return (
     <>
-      <JsonLd data={crumbsLd([{ name: "Home", path: "/" }, { name: "Setup guides", path: "/setup-guides/" }])} />
+      <JsonLd data={[
+        crumbsLd([{ name: "Home", path: "/" }, { name: "Setup guides", path: "/setup-guides/" }]),
+        ...guideDirectoryLd("/setup-guides/", "MCP setup guides",
+          all.map(g => ({ name: g.h1, path: `/mcp-servers/${g.server}/${g.client}/` })),
+          GUIDE, "verify-connection")
+      ]} />
 
       <section className="hero hero--grid wrap" data-tone="green" aria-labelledby="hero-title">
         <div className="head head--split" data-enter="">
@@ -75,6 +82,19 @@ export default function SetupGuides() {
         </div>
       </section>
 
+      <section className="sec wrap" data-tone="paper" aria-labelledby="verify-connection">
+        <article className="split split--aside split--top">
+          <Head id="verify-connection" title={GUIDE} />
+          <div className="prose">
+            <p>Start with one account and a result you already know. Keep write access off for the test.</p>
+            <ol>
+              <li>Choose your <Link href="/ai-clients/">AI client</Link> and connect one tool. Ask the assistant to list the accounts it sees. Check the store name or property ID before you request data.</li>
+              <li>Run a small check. For <Link href="/mcp-servers/google-search-console/claude/">Search Console in Claude</Link>, ask for the top five pages by clicks for the last complete week. For <Link href="/mcp-servers/shopify/claude/">Shopify in Claude</Link>, ask for the titles of five active products.</li>
+              <li>Compare the result with the source account. If the numbers differ, check the date range, time zone and filters. If the tool is missing, review the account selected during sign-in and reconnect the client.</li>
+            </ol>
+          </div>
+        </article>
+      </section>
       <Close />
     </>
   );

@@ -2,11 +2,11 @@ import Link from "next/link";
 import { Arrow, Crumbs, JsonLd, TextLink } from "@/components/ui";
 import { ContactForm } from "@/components/ghl-form";
 import { COMPANY } from "@/lib/legal";
-import { SITE_URL, SUPPORT_EMAIL } from "@/lib/site";
-import { abs, crumbsLd, meta } from "@/lib/seo";
+import { SUPPORT_EMAIL } from "@/lib/site";
+import { abs, crumbsLd, meta, organization } from "@/lib/seo";
 
 export const metadata = meta({
-  title: "Contact Awwtomation MCP: Sales, Support, Billing and Security",
+  title: "Contact Awwtomation for Sales and Support",
   description: "Reach the Awwtomation MCP team for sales, setup help, billing, privacy, legal or a security report. Each mailbox goes to the people who handle it.",
   path: "/contact/"
 });
@@ -26,10 +26,8 @@ export default function Contact() {
     "@type": "ContactPage",
     url: abs("/contact/"),
     mainEntity: {
-      "@type": "Organization",
-      name: COMPANY.entity,
-      alternateName: COMPANY.brand,
-      url: SITE_URL,
+      ...organization,
+      legalName: COMPANY.entity,
       contactPoint: BOXES.map((b) => ({ "@type": "ContactPoint", contactType: b.type, email: b.email, availableLanguage: "English" }))
     }
   };

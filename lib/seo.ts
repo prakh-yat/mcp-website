@@ -4,6 +4,16 @@ import { localeForPath, OG_LOCALES, type Locale } from "./i18n/locale";
 import { routePairFor } from "./i18n/routes";
 
 export const abs = (p: string) => `${SITE_URL}${p.startsWith("/") ? p : `/${p}`}`;
+export const organization = {
+  "@type": "Organization", "@id": abs("/#organization"), name: "Awwtomation", url: SITE_URL,
+  logo: { "@type": "ImageObject", url: abs("/favicon.png"), width: 512, height: 512 }
+};
+
+export const socialImage = {
+  url: abs("/awwtomation-mcp.png"), width: 1200, height: 630, type: "image/png",
+  alt: "Awwtomation hosted MCP servers for business tools"
+};
+
 /**
  * hreflang for a path: both pages of a language pair (English is x-default), or the Japanese page
  * alone when it has no English twin. English pages with no Japanese twin get none.
@@ -15,8 +25,10 @@ export function languagesFor(path: string): Record<string, string> | undefined {
 }
 
 export function meta({ title, description, path, noTitleSuffix, keywords, article }: { title: string; description: string; path: string; noTitleSuffix?: boolean; keywords?: string[]; article?: { published: string; modified: string; section?: string } }): Metadata {
-  // Every page title ends "| Awwtomation": strip any existing brand suffix, then add it once.
-  const full = `${title.replace(/\s*[|·]\s*Awwtomation( MCP)?$/, "")} | Awwtomation`;
+  // Keep the subject intact when adding a second brand mention would crowd it out.
+  const subject = title.replace(/\s*[|·]\s*Awwtomation( MCP)?$/, "").trim();
+  const branded = `${subject} | Awwtomation`;
+  const full = noTitleSuffix || /\bAwwtomation\b/i.test(subject) || branded.length > 60 ? subject : branded;
   const t = { absolute: full };
   const locale: Locale = localeForPath(path);
   const languages = languagesFor(path);
@@ -27,10 +39,31 @@ export function meta({ title, description, path, noTitleSuffix, keywords, articl
   return {
     title: t, description, ...(keywords?.length ? { keywords } : {}),
     alternates: { canonical: abs(path), ...(languages ? { languages } : {}) },
-    openGraph: og,
-    twitter: { card: "summary_large_image", title: full, description }
+    openGraph: { ...og, images: [socialImage] },
+    twitter: { card: "summary_large_image", title: full, description, images: [socialImage] }
   };
 }
+/** Describe the directory and the editorial guide within it as separate entities. */
+export function guideDirectoryLd(path: string, name: string, items: { name: string; path: string }[], headline: string, id: string) {
+  const url = abs(path);
+  const guide = `${url}#${id}`;
+  return [
+    {
+      "@context": "https://schema.org", "@type": "CollectionPage", "@id": url, url, name,
+      hasPart: { "@id": guide },
+      mainEntity: {
+        "@type": "ItemList", numberOfItems: items.length,
+        itemListElement: items.map((item, i) => ({ "@type": "ListItem", position: i + 1, name: item.name, url: abs(item.path) }))
+      }
+    },
+    {
+      "@context": "https://schema.org", "@type": "Article", "@id": guide, url: guide, headline,
+      isPartOf: { "@id": url }, inLanguage: "en", image: socialImage.url,
+      author: organization
+    }
+  ];
+}
+
 export const crumbsLd = (items: { name: string; path: string }[]) => ({
   "@context": "https://schema.org", "@type": "BreadcrumbList",
   itemListElement: items.map((x, i) => ({ "@type": "ListItem", position: i + 1, name: x.name, item: abs(x.path) }))

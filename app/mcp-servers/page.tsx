@@ -2,10 +2,10 @@ import Link from "next/link";
 import { Btn, Close, Crumbs, Faq, Head, JsonLd, Mark, StartBtn } from "@/components/ui";
 import { Directory } from "@/components/interactive";
 import { categories, FEATURED, servers, stacks } from "@/lib/data";
-import { crumbsLd, faqLd, meta } from "@/lib/seo";
+import { abs, crumbsLd, faqLd, meta } from "@/lib/seo";
 
 export const metadata = meta({
-  title: "MCP Servers Directory: Hosted MCP Servers for Business Tools",
+  title: "MCP Server Directory for Claude and ChatGPT",
   description: "Browse 400+ hosted MCP servers for Shopify, HubSpot, Google Ads, Stripe, AliExpress and more. Connect any of them to Claude, ChatGPT or Cursor with one URL.",
   path: "/mcp-servers/"
 });
@@ -38,7 +38,7 @@ export default function ServersHub() {
         data={[
           faqLd(FAQ),
           crumbsLd([{ name: "Home", path: "/" }, { name: "MCP servers", path: "/mcp-servers/" }]),
-          { "@context": "https://schema.org", "@type": "ItemList", itemListElement: all.slice(0, 100).map((s, i) => ({ "@type": "ListItem", position: i + 1, name: `${s.name} MCP server`, url: `/mcp-servers/${s.slug}/` })) }
+          { "@context": "https://schema.org", "@type": "ItemList", itemListElement: all.map((s, i) => ({ "@type": "ListItem", position: i + 1, name: `${s.name} MCP server`, url: abs(`/mcp-servers/${s.slug}/`) })) }
         ]}
       />
 
@@ -64,6 +64,10 @@ export default function ServersHub() {
 
       <section className="sec--tight wrap" data-tone="paper" aria-label="Directory">
         <Directory items={all} cats={cats} popular={FEATURED} />
+        <p className="mt">
+          <a className="under" href="/mcp-servers/catalog.csv" download>Download the MCP server directory (CSV)</a>
+          {" "}to compare the read and write tools listed for all {all.length} servers. Large catalogs show a selection.
+        </p>
       </section>
 
       <section className="sec wrap" data-tone="fog" aria-labelledby="stack-title">

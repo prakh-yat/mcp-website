@@ -10,7 +10,7 @@ import { CLIENT_LINES, H1_CLIENTS, extraFaq, formatPrompt, neighbours, serverTit
 import { ToolExplorer } from "@/components/interactive";
 import { aiClient, guides, server, servers, stack, stacks } from "@/lib/data";
 import { StackPage } from "@/components/stack-page";
-import { abs, crumbsLd, faqLd, howToLd, meta } from "@/lib/seo";
+import { abs, crumbsLd, faqLd, howToLd, meta, organization } from "@/lib/seo";
 
 type P = { params: Promise<{ slug: string }> };
 
@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: P) {
   if (st) return meta({ title: st.seo.title, description: st.seo.description, path: `/mcp-servers/${st.slug}/`, noTitleSuffix: true, keywords: st.seo.keywords });
   const s = server(slug);
   if (!s) return {};
-  return meta({ title: serverTitle(s.name), description: s.description, path: `/mcp-servers/${s.slug}/`, noTitleSuffix: true });
+  return meta({ title: serverTitle(s), description: s.description, path: `/mcp-servers/${s.slug}/`, noTitleSuffix: true });
 }
 
 export default async function ServerPage({ params }: P) {
@@ -46,7 +46,10 @@ export default async function ServerPage({ params }: P) {
   const accessOf = (n: string) => (byName.get(n) || s.tools.find((t) => t.name === n || t.name.endsWith(`_${n}`)))?.access || "read";
   const first = s.prompts[0];
   const heroCalls = (first?.tools.length ? first.tools : s.tools.filter((t) => t.curated).slice(0, 3).map((t) => strip(t.name))).slice(0, 4);
-  const related = servers().filter((x) => x.category === s.category && x.slug !== s.slug).slice(0, 8);
+  // Distribute links across each category instead of sending every page to the first eight.
+  const peers = servers().filter(x => x.category === s.category);
+  const related = neighbours(peers, s.slug, new Set(), 8);
+  const workflows = stacks().filter(st => st.members.includes(s.slug));
   const explore = neighbours(servers(), s.slug, new Set(related.map((r) => r.slug)));
   const childGuides = guides().filter((g) => g.server === s.slug);
   const steps = setupSteps(s);
@@ -60,6 +63,7 @@ export default async function ServerPage({ params }: P) {
   }).filter(Boolean) as { client: NonNullable<ReturnType<typeof aiClient>>; line: string; href: string; own: boolean }[];
   const claude = aiClient("claude-desktop")!;
   const writes = s.stats.write > 0;
+  const operations = s.stats.read + s.stats.write;
   const slides = s.prompts.slice(0, 3).map((p) => {
     const ask = formatPrompt(p.prompt);
     const calls = p.tools.map((n) => ({ logo: s.logo, name: n, access: accessOf(n) }));
@@ -105,7 +109,7 @@ export default async function ServerPage({ params }: P) {
             url: abs(path),
             description: s.description,
             featureList: s.tools.filter((t) => t.curated).slice(0, 12).map((t) => t.summary),
-            provider: { "@type": "Organization", name: "Awwtomation", url: abs("/") },
+            provider: organization,
             offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }
           },
           howToLd({ name: `How to connect the ${s.name} MCP server to Claude, ChatGPT and Codex`, description: s.answer, path, steps }),
@@ -129,7 +133,7 @@ export default async function ServerPage({ params }: P) {
             </h1>
             <p className="lead">{s.heroSub}</p>
             <p className="fact">
-              <span>{s.stats.tools} tools</span>
+              <span>{operations} operations</span>
               <span aria-hidden>·</span>
               <span>
                 {s.stats.read} read, {s.stats.write} write
@@ -175,8 +179,8 @@ export default async function ServerPage({ params }: P) {
             ))}
             <dl className="facts mt">
               <div>
-                <dt>Tools</dt>
-                <dd>{s.stats.tools}</dd>
+                <dt>Operations</dt>
+                <dd>{operations}</dd>
               </div>
               <div>
                 <dt>Read</dt>
@@ -201,6 +205,9 @@ export default async function ServerPage({ params }: P) {
       <section className="sec wrap" data-tone="paper" id="tools" aria-labelledby="tools-title">
         <Head id="tools-title" split title={`Supported ${s.name} tools`} sub="Read tools only look. Write tools change data, and stay off until an owner or admin allows writes on the connection." />
         <div className="mt-l">
+          {s.tools.length < operations && (
+            <p className="muted mt-s">This list shows {s.tools.length} tools. See the <a className="under" href={docs}>{s.name} documentation</a> for setup and access details.</p>
+          )}
           <ToolExplorer tools={s.tools} groups={s.groups} prefix={prefix} triggers={s.triggers} />
         </div>
       </section>
@@ -264,6 +271,16 @@ export default async function ServerPage({ params }: P) {
 
       {/* Guides and related */}
       <section className="sec wrap" data-tone="fog" aria-labelledby="more-title">
+        {workflows.length > 0 && (
+          <div className="prose" style={{ marginBottom: "clamp(40px, 5vw, 64px)" }}>
+            <h2>Use {s.name} with other tools</h2>
+            <ul>
+              {workflows.map(st => (
+                <li key={st.slug}><Link href={`/mcp-servers/${st.slug}/`}>{st.name} MCP stack</Link> · {st.summary}</li>
+              ))}
+            </ul>
+          </div>
+        )}
         {childGuides.length > 0 && (
           <div style={{ marginBottom: "clamp(56px, 6vw, 88px)" }}>
             <Head title={`${s.name} setup guides`} />

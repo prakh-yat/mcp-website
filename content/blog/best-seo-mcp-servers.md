@@ -7,7 +7,7 @@ category: "Buyer guide"
 primary_keyword: "best seo mcp servers"
 secondary_keywords: ["seo mcp server", "mcp server for seo", "best mcp server for seo", "seo mcp", "google search console mcp", "best mcps for seo", "seo mcp for agencies"]
 date: "2026-12-06"
-updated: "2026-12-06"
+updated: "2026-12-12"
 summary: "The best SEO MCP servers in 2026 are Ahrefs, Semrush and SE Ranking for keyword and backlink data, DataForSEO for raw SERP data, Google Analytics and Microsoft Clarity for your own traffic, and Screaming Frog for crawls. Google still publishes no Search Console MCP server, so use a community server or a hosted connector."
 faq:
   - q: "What is the best MCP server for SEO?"
@@ -89,6 +89,20 @@ Pick the SEO MCP server that matches your role and the suite you already pay for
 | Local marketer | SE Ranking | Search Console |
 | Developer building SEO tools | DataForSEO | Google Analytics |
 | Agency | Search Console and GA4 per client | One shared research suite |
+
+## How to investigate a page that lost clicks
+
+Start with the [Google Search Console MCP server](/mcp-servers/google-search-console/). Run this check before adding another data source.
+
+> Compare the last 28 complete days with the previous 28 for the same property, country and device. List the five pages that lost the most clicks. For each page, show the queries with the largest losses and the changes in impressions, CTR and position.
+
+| What changed | What to check next |
+|---|---|
+| Impressions fell while position held steady | Check demand for those same queries in [Ahrefs](/mcp-servers/ahrefs/) or [Semrush](/mcp-servers/semrush/). Compare with the same weeks last year if the product is seasonal. |
+| Impressions held steady but CTR fell | Compare titles and search results for the affected queries on the same device. Check whether another URL now appears for the query. |
+| Clicks held steady but enquiries fell | Check organic landing sessions and the enquiry event in [GA4](/mcp-servers/google-analytics-4/). Review clicks and scroll depth in [Microsoft Clarity](/mcp-servers/microsoft-clarity/) for the affected page. |
+
+Keep clicks and sessions in separate columns. Search Console measures visits from search results differently from how Analytics groups sessions. For a recurring report, see the [SEO and content stack](/mcp-servers/seo-content/).
 
 ## Keyword, backlink and competitor MCP servers
 

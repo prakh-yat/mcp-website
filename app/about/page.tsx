@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { Arrow, Check, Close, Crumbs, JsonLd } from "@/components/ui";
 import { COMPANY } from "@/lib/legal";
-import { SITE_URL, SUPPORT_EMAIL } from "@/lib/site";
-import { crumbsLd, meta } from "@/lib/seo";
+import { SUPPORT_EMAIL } from "@/lib/site";
+import { abs, crumbsLd, meta, organization } from "@/lib/seo";
 
 export const metadata = meta({
-  title: "About Awwtomation MCP: Hosted MCP Servers, Run from Australia",
+  title: "About Awwtomation and Our Hosted MCP Servers",
   description: "Why Awwtomation hosts MCP servers for business tools, the product decisions you can check, who uses it, where your data lives and the company behind it.",
   path: "/about/"
 });
@@ -41,21 +41,23 @@ const DATA = [
 ];
 
 export default function About() {
-  const org = {
+  const about = {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    name: COMPANY.entity,
-    alternateName: COMPANY.brand,
-    url: SITE_URL,
-    email: SUPPORT_EMAIL,
-    taxID: COMPANY.abn,
-    areaServed: "Worldwide",
-    address: { "@type": "PostalAddress", addressCountry: "AU" },
-    foundingLocation: { "@type": "Place", name: COMPANY.country }
+    "@type": "AboutPage",
+    url: abs("/about/"),
+    mainEntity: {
+      ...organization,
+      legalName: COMPANY.entity,
+      email: SUPPORT_EMAIL,
+      taxID: COMPANY.abn,
+      areaServed: "Worldwide",
+      address: { "@type": "PostalAddress", addressCountry: "AU" },
+      foundingLocation: { "@type": "Place", name: COMPANY.country }
+    }
   };
   return (
     <>
-      <JsonLd data={[org, crumbsLd([{ name: "Home", path: "/" }, { name: "About", path: "/about/" }])]} />
+      <JsonLd data={[about, crumbsLd([{ name: "Home", path: "/" }, { name: "About", path: "/about/" }])]} />
       <section className="hero hero--grid wrap" data-tone="purple" aria-labelledby="hero-title">
         <div className="head head--split" data-enter="">
           <div>

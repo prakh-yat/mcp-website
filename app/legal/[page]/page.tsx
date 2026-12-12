@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { Arrow, Crumbs, JsonLd } from "@/components/ui";
 import { Inline, LegalBody } from "@/components/legal";
 import { COMPANY, LEGAL_DOCS, legalContent, legalDoc } from "@/lib/legal";
-import { abs, crumbsLd, meta } from "@/lib/seo";
+import { abs, crumbsLd, meta, organization } from "@/lib/seo";
 
 type P = { params: Promise<{ page: string }> };
 export const dynamicParams = false;
@@ -13,7 +13,7 @@ const TONE: Record<string, string> = { customer: "sky", privacy: "green", commer
 
 export async function generateMetadata({ params }: P) {
   const d = legalDoc((await params).page);
-  return d ? meta({ title: `${d.title} | Awwtomation Legal`, description: d.summary, path: d.href, noTitleSuffix: true }) : {};
+  return d ? meta({ title: d.title, description: d.summary, path: d.href }) : {};
 }
 
 export default async function LegalPage({ params }: P) {
@@ -28,7 +28,7 @@ export default async function LegalPage({ params }: P) {
     description: d.summary,
     url: abs(d.href),
     dateModified: "2026-12-06",
-    publisher: { "@type": "Organization", name: COMPANY.entity, alternateName: COMPANY.brand }
+    publisher: { ...organization, legalName: COMPANY.entity }
   };
   return (
     <>

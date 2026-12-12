@@ -3,8 +3,7 @@ import Link from "next/link";
 import { BrandMark, Btn, Close, Crumbs, Faq, JsonLd, Mark, StartBtn } from "./ui";
 import { toolLogo } from "@/lib/tools";
 import type { Doc } from "@/lib/content";
-import { abs, crumbsLd, faqLd } from "@/lib/seo";
-import { SITE_URL } from "@/lib/site";
+import { abs, crumbsLd, faqLd, organization, socialImage } from "@/lib/seo";
 
 const TONE: Record<string, string> = { blog: "yellow", compare: "sky", alternatives: "lavender", "jp/blog": "yellow" };
 const HUB: Record<string, string> = { blog: "Blog", compare: "Compare", alternatives: "Alternatives", "jp/blog": "ブログ" };
@@ -58,11 +57,11 @@ export function Article({ d, more }: { d: Doc; more: Doc[] }) {
   const mins = minutes(d);
   const logo = toolLogo(d.competitor);
   const date = new Date(d.updated).toLocaleDateString(t.dateLocale, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
-  const org = { "@type": "Organization", name: "Awwtomation", url: SITE_URL, logo: { "@type": "ImageObject", url: abs("/favicon.png") } };
   const article = {
     "@context": "https://schema.org",
     "@type": d.kind === "blog" ? "BlogPosting" : "Article",
     headline: d.h1,
+    image: socialImage.url,
     description: d.description,
     datePublished: d.date,
     dateModified: d.updated,
@@ -72,8 +71,8 @@ export function Article({ d, more }: { d: Doc; more: Doc[] }) {
     ...(d.keyword ? { keywords: [d.keyword, ...d.keywords].join(", ") } : {}),
     ...(d.summary ? { abstract: d.summary } : {}),
     mainEntityOfPage: { "@type": "WebPage", "@id": abs(d.slug) },
-    author: org,
-    publisher: org
+    author: organization,
+    publisher: organization
   };
   return (
     <>

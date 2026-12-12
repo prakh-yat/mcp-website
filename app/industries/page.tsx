@@ -5,7 +5,7 @@ import { abs, crumbsLd, meta } from "@/lib/seo";
 
 export const metadata = meta({
   title: "MCP Use Cases by Industry",
-  description: "Explore Model Context Protocol use cases for ecommerce, marketing agencies, marketplace sellers, SaaS teams and accounting firms. See workflows and example prompts.",
+  description: "See how ecommerce, marketing, SaaS and accounting teams use MCP. Try example prompts for ad spend, stock checks and client reports.",
   path: "/industries/",
 });
 

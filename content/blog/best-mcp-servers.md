@@ -7,7 +7,7 @@ category: "Buyer guide"
 primary_keyword: "best mcp servers"
 secondary_keywords: ["top mcp servers", "mcp servers list", "best mcp servers for claude code", "best mcp servers for developers", "best mcp servers for business", "best mcp servers for ecommerce", "best social media mcp servers", "best mcp gateway"]
 date: "2026-12-06"
-updated: "2026-12-08"
+updated: "2026-12-12"
 summary: "The best MCP servers in 2026 are mostly official ones run by the vendor: GitHub, Playwright and Context7 for developers, Notion, Slack and HubSpot for business, Shopify and Stripe for ecommerce, Klaviyo and Meta Ads for marketing, and Firecrawl or Exa for AI agents. Add a gateway only when you need many tools behind one URL."
 faq:
   - q: "What are the best MCP servers in 2026?"
@@ -138,6 +138,16 @@ Watch for multiple stores: three Shopify storefronts mean three connections, and
 
 > "Compare refunds in Stripe this month with Shopify orders marked returned, and list any order that shows up in one but not the other."
 
+### Which connector fits your store?
+
+Choose a connector by the record you need to check. These examples use hosted Awwtomation connections.
+
+| Task | Server | First read-only question |
+|---|---|---|
+| Compare supplier costs | [AliExpress MCP server](/mcp-servers/aliexpress/) | What would one unit of this SKU cost with shipping to my postcode? Show the currency and delivery options separately. |
+| Reconcile a marketplace sale | [Etsy MCP server](/mcp-servers/etsy/) | Which paid receipts from last week have a matching payment entry? List unmatched receipts separately. |
+| Check an instalment payment | [Afterpay MCP server](/mcp-servers/afterpay/) | How much of this payment has been captured or refunded? Show the balance without making changes. |
+
 ## Best MCP servers for marketing and social media
 
 For marketing and social media, the best MCP servers are Klaviyo for email and SMS, Meta Ads for paid social, Google Analytics for traffic, Canva for design and Buffer for scheduling posts.
@@ -152,6 +162,12 @@ For marketing and social media, the best MCP servers are Klaviyo for email and S
 For rankings, backlinks and Search Console data, see our separate guide to the [best SEO MCP servers](/blog/best-seo-mcp-servers/).
 
 > "Pull last week's Meta Ads spend by campaign, match it to GA4 sessions from paid social, and draft three Buffer posts for the campaign with the lowest cost per session."
+
+### First checks for campaigns and memberships
+
+For WhatsApp, ask the [AiSensy MCP server](/mcp-servers/aisensy/) for delivery and read counts for one completed campaign. To investigate failed sends by message status, see the [WhatChimp connector](/mcp-servers/whatchimp/).
+
+For creator campaigns, use [CreatorIQ](/mcp-servers/creatoriq/) to compare reach by creator or [Awin](/mcp-servers/awin/) to separate pending and approved commissions. For paid communities, [Patreon](/mcp-servers/patreon/) shows membership tiers and payment status. Keep campaign reach, commission and recurring membership income separate when reporting results.
 
 ## Best MCP servers for AI agents
 
